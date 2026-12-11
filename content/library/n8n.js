@@ -144,7 +144,7 @@
     ['apis', 'Frankfurter (exchange rates)', 'https://frankfurter.dev/', 'api', 'b', 'أسعار عملات مجانية من غير مفتاح.', 'Free exchange rates with no key.', 'Latest وHistorical.', 'Latest and Historical.'],
     ['apis', 'DummyJSON', 'https://dummyjson.com/', 'api', 'b', 'منتجات ومستخدمين وطلبات وهمية مع pagination وauth.', 'Fake products, users and orders with pagination and auth.', 'Docs: Products وAuth.', 'Docs: Products and Auth.'],
     ['apis', 'Reqres', 'https://reqres.in/', 'api', 'b', 'API وهمي لتجربة GET وPOST وPUT وDELETE.', 'A fake API for trying GET, POST, PUT and DELETE.', 'الأمثلة في الصفحة.', 'The examples on the page.'],
-    ['apis', 'PokéAPI', 'https://pokeapi.co/docs/v2', 'api', 'b', 'API كبير ومنظم بـ pagination، ممتاز للوبات.', 'A big, well-structured API with pagination — great for loops.', 'Resource Lists/Pagination.', 'Resource Lists/Pagination.'],
+    ['apis', 'PokéAPI', 'https://pokeapi.co/', 'api', 'b', 'API كبير ومنظم بـ pagination، ممتاز للوبات.', 'A big, well-structured API with pagination — great for loops.', 'Resource Lists/Pagination.', 'Resource Lists/Pagination.'],
     ['apis', 'NASA Open APIs', 'https://api.nasa.gov/', 'api', 'bi', 'صور وبيانات فضاء بمفتاح مجاني.', 'Space images and data with a free key.', 'APOD.', 'APOD.'],
     ['apis', 'Open Library API', 'https://openlibrary.org/developers/api', 'api', 'b', 'بيانات كتب ومؤلفين وبحث.', 'Book and author data, plus search.', 'Search API.', 'Search API.'],
     ['apis', 'Beeceptor', 'https://beeceptor.com/', 'tool', 'bi', 'تعمل API وهمي بردود مخصّصة للتجربة.', 'Create a mock API with custom responses for testing.', 'اعمل endpoint يرجّع 500 وجرّب retry.', 'Make an endpoint return 500 and test retries.'],
