@@ -46,8 +46,8 @@ function literalKeys(file, has) {
   return out;
 }
 (async () => {
-  const pages = { common: 'index.html', english: 'english.html' };
-  const apps = { common: ['assets/js/journey.js', 'assets/js/account.js'], english: ['assets/js/english-app.js'] };
+  const pages = { common: 'index.html' };
+  const apps = { common: ['assets/js/journey.js', 'assets/js/account.js'] };
   const seen = new Set();
   for (const [name, file] of Object.entries(pages)) {
     const { found, w } = runPage(file);

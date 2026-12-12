@@ -2,7 +2,7 @@
 //   assets/data/search-<part>.js — every searchable thing on the site: [kind, title, snippet, url], in one file per
 //                                 journey plus «tools» (the other pages), so a search can show one part first
 //   assets/data/deck.js         — the review cards (English words, n8n terms, Python terms, grammar rules) for FSRS
-// Texts are {ar, en}: Arabic from the page data, English from the page dictionaries (assets/js/*-en.js).
+// Texts are {ar, en}: the data files keep them that way (tools/data.js).
 // Run it after changing any content: node tools/build_index.js  (npm run build does it with the rest)
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const arabic = require('./data');
@@ -16,14 +16,14 @@ function load(track){
   vm.runInNewContext(read('content/library/' + track + '.js'), win);
   const dict = {};
   const ctx = { I18N_ADD: d => Object.assign(dict, d) }; ctx.window = ctx;
-  ['common-en.js'].concat(track === 'english' ? ['english-en.js'] : []).forEach(f => vm.runInNewContext(read('assets/js/' + f), ctx));
+  vm.runInNewContext(read('assets/js/common-en.js'), ctx);
   const terms = {}; const tw = { JOURNEY_TERMS: terms }; tw.window = tw;
   vm.runInNewContext(read('content/' + track + '/terms.js'), tw);
   const weeks = [];
   const wdir = path.join(ROOT, 'content', track, 'weeks');
   fs.readdirSync(wdir).filter(f => /^w\d\d\.js$/.test(f)).sort().forEach(f =>
     vm.runInNewContext(fs.readFileSync(path.join(wdir, f), 'utf8'), { JOURNEY: { week: w => weeks.push(w) } }));
-  // n8n-data.js keeps {ar, en} pairs: ids and links use the Arabic, the pairs give the English
+  // the data files keep {ar, en} pairs: ids and links use the Arabic, the pairs give the English
   const D = arabic(track === 'english' ? win.EN_DATA : win.N8N_DATA, dict);
   return { D, dict, extra: terms[track] || [], weeks };
 }
