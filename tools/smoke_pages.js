@@ -51,6 +51,17 @@ const pages = JSON.parse(JSON.stringify((() => { const c = {}; c.window = c; req
 const checks = {
   async review({ doc, w }, where){
     await wait(100);
+    check(!doc.querySelector('#today [data-show]') && doc.querySelector('#today a[href="index.html"]'), where + ': no cards before a journey is started');
+    w.localStorage.setItem('journey_n8n_v1', JSON.stringify({ done: { pw01d1_0: true }, answers: { qw01d1_0: 0 }, tests: {} }));
+    { const fresh = await open('review.html', where.endsWith('ar') ? 'ar' : 'en', x => x.localStorage.setItem('journey_n8n_v1', w.localStorage.getItem('journey_n8n_v1')));
+      await wait(200);
+      check(fresh.doc.querySelector('#today [data-show]') && fresh.doc.querySelector('#today [data-deck="n8n"]').getAttribute('aria-pressed') === 'true' && fresh.doc.querySelector('#today [data-deck="python"]').getAttribute('aria-pressed') === 'false', where + ': cards and decks follow the studied weeks');
+      const sus = fresh.doc.querySelector('#today [data-sus="known"]');
+      check(sus, where + ': a card can be set aside');
+      if(sus){ sus.click(); check(fresh.w.SITE.items('srs').some(i => i.sus === 'known') && fresh.doc.querySelector('#today [data-undo]'), where + ': set aside, with undo'); fresh.doc.querySelector('#today [data-undo]').click(); check(!fresh.w.SITE.items('srs').some(i => i.sus), where + ': undo brings it back'); }
+      fresh.w.close(); }
+    // rebuild the queue of this page with the studied week
+    { const sel = doc.querySelector('#today [data-perday]'); sel.dispatchEvent(new w.Event('change', { bubbles: true })); }
     // a full storage must warn once, offer a backup, and tell listeners
     let events = 0;
     doc.addEventListener('site:storage-error', () => events++);
@@ -80,7 +91,11 @@ const checks = {
       opt.click();
       const nx = doc.querySelector('#mistakes [data-next]'); if(nx) nx.click();
     }
-    check(w.SITE.items('mistakes').length === 0, where + ': two right answers clear the mistake');
+    check(w.SITE.items('mistakes').length === 1 && w.SITE.items('mistakes')[0].ok === 1, where + ': two right answers on one day keep the mistake');
+    { const m = w.SITE.get('mistakes'); m['n8n:w01d1q0'].okDay = '2026-01-01'; w.SITE.put('mistakes', m); }
+    doc.querySelector('#mistakes [data-tab="all"]').click();
+    doc.querySelector('#mistakes .q-opt[data-o="1"]').click();
+    check(w.SITE.items('mistakes').length === 0, where + ': a right answer on another day clears it');
     check(doc.querySelector('#stats svg.heat') && doc.querySelectorAll('#stats svg.bars').length === 4, where + ': heatmap and a score chart per journey');
     check(doc.querySelector('#backup [data-export]'), where + ': backup button');
   },

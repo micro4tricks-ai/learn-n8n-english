@@ -251,13 +251,23 @@
   function emit(name, detail){ try{ document.dispatchEvent(new CustomEvent(name, { detail: detail })); }catch(e){} }
   S.emit = emit;
 
+  // weeks of a journey the learner has really studied: a checked task and an answered question, or a sent weekly test
+  S.studiedWeeks = function(track){
+    var p = {}; try{ p = JSON.parse(localStorage.getItem('journey_' + track + '_v1')) || {}; }catch(e){}
+    var done = {}, weeks = {};
+    Object.keys(p.done || {}).forEach(function(k){ var m = /^pw(\d\d)d\d_/.exec(k); if(m && p.done[k]) done[m[1]] = 1; });
+    Object.keys(p.answers || {}).forEach(function(k){ var m = /^qw(\d\d)d\d_/.exec(k); if(m && done[m[1]]) weeks[Number(m[1])] = 1; });
+    Object.keys(p.tests || {}).forEach(function(k){ var m = /^w(\d\d)-test$/.exec(k); if(m && (p.tests[k] || []).length) weeks[Number(m[1])] = 1; });
+    return weeks;
+  };
+
   // ---------- mistakes notebook ----------
   // q: {q, o[], a, why} with {ar, en} texts. Wrong answers from the journey, the exams and the quizzes land here;
   // answering one right twice in the review page clears it.
   S.mistake = function(track, id, q, chosen, from){
     if(!q || !q.o) return;
     var m = S.get('mistakes'), old = m[id] && !m[id].del ? m[id] : null;
-    m[id] = { tr: track, q: q.q, o: q.o, a: q.a, why: q.why || '', chosen: chosen, from: from || '', n: (old ? old.n || 1 : 0) + 1, ok: 0, at: Date.now() };
+    m[id] = { tr: track, q: q.q, o: q.o, a: q.a, why: q.why || '', chosen: chosen, from: from || '', n: (old ? old.n || 1 : 0) + 1, ok: 0, okDay: '', at: Date.now() };
     S.put('mistakes', m);
   };
 

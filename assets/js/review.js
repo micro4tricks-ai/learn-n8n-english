@@ -19,7 +19,23 @@
   X.type('srs', function(el){
     var sched = F ? F.fsrs(F.generatorParameters({ enable_fuzz: true, request_retention: 0.9, maximum_interval: 365 })) : null;
     var prefs = lsGet('site_review_prefs', { decks: { english: true, n8n: true, python: true, js: true, grammar: false }, perDay: 15 });
-    var deck = null, byId = {}, queue = [], cur = null, shown = false, again = [];
+    var deck = null, byId = {}, queue = [], cur = null, shown = false, again = [], undo = null;
+    if(prefs.cap == null) prefs.cap = 60;
+    // until the learner picks decks, only the journeys they started are on
+    var studied = {}, anyStarted = false;
+    function started(t){ return Object.keys(studied[t] || {}).length > 0; }
+    function readStudied(){
+      ['n8n', 'english', 'python', 'js'].forEach(function(t){ studied[t] = S.studiedWeeks(t); });
+      anyStarted = ['n8n', 'english', 'python', 'js'].some(started);
+      if(!prefs.chosen) prefs.decks = { english: started('english'), n8n: started('n8n'), python: started('python'), js: started('js'), grammar: false };
+    }
+    // never a new card from a week not studied yet; bank words come with a started (or hand-picked) journey
+    function eligible(d){
+      if(d.w) return !!(studied[d.tr] || {})[d.w];
+      return d.tr === 'grammar' || started(d.tr);
+    }
+    // cards reviewed today (new ones included) count towards the daily cap
+    function room(){ return prefs.cap ? Math.max(0, prefs.cap - log().n) : Infinity; }
     function log(){ var l = lsGet('site_review_log', {}); return l[S.today()] || { n: 0, fresh: 0, again: 0 }; }
     function bump(rating, fresh){
       var l = lsGet('site_review_log', {}), d = S.today(), x = l[d] || { n: 0, fresh: 0, again: 0 };
@@ -36,19 +52,20 @@
     }
     function state(){ return S.get('srs'); }
     function build(){
+      readStudied();
       var st = state(), now = Date.now(), on = prefs.decks;
       var due = [], fresh = [];
       deck.forEach(function(d){
         if(!on[d.tr]) return;
         var s = st[d.id];
-        if(s && !s.del){ if(new Date(s.c.due).getTime() <= now) due.push({ d: d, due: new Date(s.c.due).getTime() }); }
-        else fresh.push(d);
+        if(s && !s.del){ if(!s.sus && new Date(s.c.due).getTime() <= now) due.push({ d: d, due: new Date(s.c.due).getTime() }); }
+        else if(eligible(d)) fresh.push(d);
       });
       due.sort(function(a, b){ return a.due - b.due; });
       // new cards: the journey's words first (by week), then the rest in bank order
       fresh.sort(function(a, b){ return (a.w || 99) - (b.w || 99); });
-      var room = Math.max(0, (prefs.perDay || 0) - log().fresh);
-      queue = due.map(function(x){ return x.d; }).concat(fresh.slice(0, room));
+      var newRoom = Math.max(0, (prefs.perDay || 0) - log().fresh);
+      queue = due.map(function(x){ return x.d; }).concat(fresh.slice(0, newRoom)).slice(0, room());   // the rest stays due for tomorrow
       again = [];
       cur = null; shown = false;
     }
@@ -74,7 +91,7 @@
       var st = state(), on = prefs.decks, now = Date.now(), dueN = 0, learned = 0, tomorrow = 0, t = new Date(); t.setHours(24 + 23, 59, 59, 0);
       deck.forEach(function(d){
         var s = st[d.id];
-        if(!on[d.tr] || !s || s.del) return;
+        if(!on[d.tr] || !s || s.del || s.sus) return;
         learned++;
         var due = new Date(s.c.due).getTime();
         if(due <= now) dueN++; else if(due <= t.getTime()) tomorrow++;
@@ -86,7 +103,9 @@
       return '<div class="srs-bar"><div class="srs-decks" role="group" aria-label="' + esc(B('البطاقات اللي بتراجعها', 'Cards you review')) + '">' +
         DECKS.map(function(d){ return '<button type="button" class="cat-tab' + (prefs.decks[d.id] ? ' active' : '') + '" data-deck="' + d.id + '" aria-pressed="' + !!prefs.decks[d.id] + '">' + esc(B(d.t[0], d.t[1])) + '</button>'; }).join('') +
         '</div><label class="lib-filter"><span>' + esc(B('بطاقات جديدة في اليوم:', 'New cards a day:')) + '</span><select data-perday>' +
-        [0, 5, 10, 15, 20, 30, 50].map(function(n){ return '<option value="' + n + '"' + (n === prefs.perDay ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label></div>' +
+        [0, 5, 10, 15, 20, 30, 50].map(function(n){ return '<option value="' + n + '"' + (n === prefs.perDay ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
+        '<label class="lib-filter"><span>' + esc(B('أقصى مراجعات في اليوم:', 'Most reviews a day:')) + '</span><select data-cap>' +
+        [30, 60, 100, 200, 0].map(function(n){ return '<option value="' + n + '"' + (n === prefs.cap ? ' selected' : '') + '>' + (n || esc(B('بلا حد', 'No limit'))) + '</option>'; }).join('') + '</select></label></div>' +
         '<p class="srs-counts" aria-live="polite">' + esc(B(
           'راجعت النهارده ' + l.n + ' · جديد النهارده ' + l.fresh + '/' + prefs.perDay + ' · مستحق دلوقتي ' + c.due + ' · في مراجعتك ' + c.learned + ' بطاقة · بكرة ' + c.tomorrow,
           'Reviewed today ' + l.n + ' · new today ' + l.fresh + '/' + prefs.perDay + ' · due now ' + c.due + ' · ' + c.learned + ' cards in review · tomorrow ' + c.tomorrow)) + '</p>';
@@ -95,6 +114,10 @@
       if(!deck){ el.innerHTML = '<p class="sub-note" aria-live="polite">' + esc(B('بيحمّل البطاقات…', 'Loading the cards…')) + '</p>'; return; }
       var h = bar();
       if(!sched){ el.innerHTML = h + '<p class="lock-note">' + esc(B('مكتبة المراجعة ما اتحمّلتش. حدّث الصفحة.', 'The review library did not load. Reload the page.')) + '</p>'; return; }
+      if(undo) h += '<p class="sub-note" role="status">' + esc(B('عُلّقت البطاقة ولن تظهر مجدداً.', 'The card is suspended and will not show again.')) + ' <button type="button" class="ghost-btn" data-undo>' + esc(B('تراجع', 'Undo')) + '</button></p>';
+      if(!cur && !anyStarted && !counts().learned && !prefs.chosen){
+        el.innerHTML = h + '<p class="lock-note">' + esc(B('البطاقات تأتي من الدروس التي تدرسها. ابدأ رحلة أولاً، ثم تظهر كلماتها هنا.', 'Cards come from the lessons you study. Start a journey first and its words show up here.')) + ' <a href="index.html">' + esc(B('اختر رحلة', 'Choose a journey')) + '</a></p>'; return;
+      }
       if(!cur){
         var c = counts();
         h += '<div class="srs-card done"><p class="srs-front">🎉 ' + esc(B('خلّصت مراجعة النهارده', "You're done for today")) + '</p><p class="sub-note">' +
@@ -118,6 +141,8 @@
             return '<button type="button" class="rate r' + r[0] + '" data-rate="' + r[0] + '"><b>' + esc(B(r[1], r[2])) + '</b><span>' + ivl(prev[r[0]].card.due - Date.now()) + '</span><kbd>' + r[0] + '</kbd></button>';
           }).join('') + '</div>';
       }
+      h += '<div class="jr-actions srs-sus"><button type="button" class="ghost-btn" data-sus="known">✓ ' + esc(B('أعرفها جيداً، لا تعرضها', 'I know this well, don\'t show it again')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-sus="hold">⏸ ' + esc(B('علّق البطاقة', 'Suspend')) + '</button></div>';
       el.innerHTML = h + '</div>';
       var f = el.querySelector(shown ? '[data-rate="3"]' : '[data-show]');
       if(f && el._focus){ f.focus(); }
@@ -127,21 +152,36 @@
       var r = sched.next(fresh ? F.createEmptyCard(new Date()) : card(s.c), new Date(), g);
       S.setItem('srs', cur.id, { c: r.card });
       bump(g, fresh);
+      undo = null;
       var due = new Date(r.card.due).getTime();
       if(due - Date.now() < 20 * 60000) again.push({ d: cur, due: due });
+      next();
+    }
+    // a suspended card keeps its schedule, with sus set, so it syncs and can come back
+    function suspend(kind){
+      var s = state()[cur.id];
+      undo = { d: cur, old: s && !s.del ? s : null };
+      S.setItem('srs', cur.id, { c: s && !s.del ? s.c : F.createEmptyCard(new Date()), sus: kind });
       next();
     }
     el.addEventListener('click', function(e){
       var b = e.target.closest('button');
       if(!b) return;
       el._focus = true;
-      if(b.dataset.deck){ prefs.decks[b.dataset.deck] = !prefs.decks[b.dataset.deck]; lsSet('site_review_prefs', prefs); build(); next(); return; }
+      if(b.dataset.sus){ suspend(b.dataset.sus); return; }
+      if(b.hasAttribute('data-undo') && undo){
+        if(undo.old) S.setItem('srs', undo.d.id, { c: undo.old.c }); else S.removeItem('srs', undo.d.id);
+        if(cur) queue.unshift(cur);
+        cur = undo.d; undo = null; shown = false; paint(); return;
+      }
+      if(b.dataset.deck){ prefs.chosen = true; prefs.decks[b.dataset.deck] = !prefs.decks[b.dataset.deck]; lsSet('site_review_prefs', prefs); build(); next(); return; }
       if(b.hasAttribute('data-show')){ shown = true; paint(); return; }
       if(b.hasAttribute('data-say')){ S.speak(L(cur.t)); return; }
       if(b.dataset.rate){ rate(Number(b.dataset.rate)); }
     });
     el.addEventListener('change', function(e){
       if(e.target.hasAttribute('data-perday')){ prefs.perDay = Number(e.target.value); lsSet('site_review_prefs', prefs); build(); next(); }
+      if(e.target.hasAttribute('data-cap')){ prefs.cap = Number(e.target.value); lsSet('site_review_prefs', prefs); build(); next(); }
     });
     document.addEventListener('keydown', function(e){
       if(!cur || !el.offsetParent || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -185,7 +225,7 @@
       }
       var q = cur;
       h += '<div class="q-card mk-card"><div class="qn">' + esc(L(q.from)) + ' · ' + esc(B('غلطت فيه ' + q.n + ' مرة', 'wrong ' + q.n + '×')) +
-        (q.ok ? ' · ' + esc(B('صح مرة، فاضل مرة', 'right once, one more to go')) : '') + '</div><div class="qq">' + fmt(q.q) + '</div><div class="q-opts">' +
+        (q.ok ? ' · ' + esc(B('صح مرة، فاضل مرة في يوم آخر', 'right once, once more on another day')) : '') + '</div><div class="qq">' + fmt(q.q) + '</div><div class="q-opts">' +
         S.order(q.o.length, q.id || JSON.stringify(q.q)).map(function(i){ var o = q.o[i];
           var cls = '';
           if(answered != null){ if(i === q.a) cls = ' right'; else if(i === answered) cls = ' wrong'; }
@@ -218,8 +258,13 @@
         answered = Number(b.dataset.o);
         var m = S.get('mistakes'), x = m[cur.id];
         if(x){
-          if(answered === x.a){ x.ok = (x.ok || 0) + 1; if(x.ok >= 2){ S.removeItem('mistakes', cur.id); S.toast(B('اتشال من الدفتر ✓', 'Cleared from the notebook ✓')); } else S.setItem('mistakes', cur.id, x); }
-          else { x.ok = 0; x.n = (x.n || 1) + 1; S.setItem('mistakes', cur.id, x); }
+          if(answered === x.a){
+            // two right answers on two different days (two in one sitting is only short-term memory)
+            var today = S.today(), first = x.okDay || (x.ok ? S.today(new Date(x.at)) : '');
+            if(x.ok && first !== today){ S.removeItem('mistakes', cur.id); S.toast(B('اتشال من الدفتر ✓', 'Cleared from the notebook ✓')); }
+            else { x.ok = 1; x.okDay = first || today; S.setItem('mistakes', cur.id, x); }
+          }
+          else { x.ok = 0; x.okDay = ''; x.n = (x.n || 1) + 1; S.setItem('mistakes', cur.id, x); }
           cur = Object.assign({ id: cur.id }, x);
         }
         paint(); return;
