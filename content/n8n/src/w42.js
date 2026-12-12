@@ -7,8 +7,8 @@ const Q = (q, o, a, why) => ({ q, o: o.map(x => B(x[0], x[1])), a, why });
 module.exports = {
   level: B('خبير', 'Expert'),
   title: B('الخصوصية وحماية البيانات الشخصية', 'Privacy and protecting personal data'),
-  goal: B('تبني أتمتة بتحترم الناس والقوانين: تعرف البيانات الشخصية وقوانينها في مصر والسعودية وأوروبا (كمهندس، مش محامي)، تقلل البيانات وتحدد مدة الاحتفاظ، تستجيب لطلبات الحذف، تخفي البيانات في اللوج والـ AI، وتعقد اتفاقيات المعالجة صح.',
-          'Build automations that respect people and the law: know personal data and its laws in Egypt, Saudi Arabia and Europe (as an engineer, not a lawyer), minimise data and set retention, answer deletion requests, mask data in logs and AI, and handle processing agreements properly.'),
+  goal: B('تبني أتمتة بتحترم الناس والقوانين: تعرف البيانات الشخصية وقوانينها في مصر والسعودية وأوروبا (كمهندس، مش محامي)، تقلل البيانات وتحدد مدة الاحتفاظ، تستجيب لطلبات الحذف، تخفي البيانات في اللوج والـ AI، وتعقد اتفاقيات المعالجة صح. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.',
+          'Build automations that respect people and the law: know personal data and its laws in Egypt, Saudi Arabia and Europe (as an engineer, not a lawyer), minimise data and set retention, answer deletion requests, mask data in logs and AI, and handle processing agreements properly. This week is a practical overview; mastery takes real operating experience.'),
   days: [
     { title: B('البيانات الشخصية والقوانين', 'Personal data and the laws'),
       goal: B('تعرف إيه اللي محمي وإيه القوانين اللي بتنطبق.', 'Know what is protected and which laws apply.'),

@@ -6,8 +6,8 @@ const Q = (q, o, a, why) => ({ q, o: o.map(x => B(x[0], x[1])), a, why });
 module.exports = {
   level: B('خبير', 'Expert'),
   title: B('بناء Nodes مخصصة بـ TypeScript', 'Building custom nodes in TypeScript'),
-  goal: B('تحوّل تكامل بتكرره في كل workflow لـ node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، تكتب الـ description والـ routing، تكتب execute بأخطاء وpairedItem، تختبر محليًا، وتنشر community node بإصدارات.',
-          'Turn an integration you repeat in every workflow into a real node with a UI and credentials: choose between the declarative and programmatic styles, write the description and routing, write execute with errors and pairedItem, test locally, and publish a versioned community node.'),
+  goal: B('تحوّل تكامل بتكرره في كل workflow لـ node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، تكتب الـ description والـ routing، تكتب execute بأخطاء وpairedItem، تختبر محليًا، وتنشر community node بإصدارات. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.',
+          'Turn an integration you repeat in every workflow into a real node with a UI and credentials: choose between the declarative and programmatic styles, write the description and routing, write execute with errors and pairedItem, test locally, and publish a versioned community node. This week is a practical overview; mastery takes real operating experience.'),
   days: [
     { title: B('إمتى node مخصص؟', 'When a custom node?'),
       goal: B('تعرف الأسلوب الصح والهيكل.', 'Know the right style and the structure.'),

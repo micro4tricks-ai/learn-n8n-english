@@ -1138,8 +1138,8 @@ module.exports = {
       "en": "When something fails"
      },
      "p": {
-      "ar": "اتأكد من البيانات الأول، ولو غلط استخدم Stop and Error برسالة واضحة. واعمل Error Workflow يبدأ بـ Error Trigger واختاره من Settings عشان يبلّغك. ومن Executions افتح التشغيلة الفاشلة واضغط Debug in editor عشان تصلّح على نفس البيانات.",
-      "en": "Check the data first and, if it is wrong, use Stop and Error with a clear message. Build an Error Workflow that starts with Error Trigger and select it in Settings so it alerts you. In Executions, open a failed run and click Debug in editor to fix it against the same data."
+      "ar": "اتأكد من البيانات الأول، ولو غلط استخدم Stop and Error برسالة واضحة. واعمل Error Workflow يبدأ بـ Error Trigger واختاره من Settings عشان يبلّغك. ومن Executions افتح التشغيلة الفاشلة واضغط Debug in editor عشان تصلّح على نفس البيانات. (Debug in editor في Community محتاج تسجيل مجاني.)",
+      "en": "Check the data first and, if it is wrong, use Stop and Error with a clear message. Build an Error Workflow that starts with Error Trigger and select it in Settings so it alerts you. In Executions, open a failed run and click Debug in editor to fix it against the same data. (In the Community Edition, Debug in editor needs a free registration.)"
      },
      "ex": "{{ $json.workflow.name }}\n{{ $json.execution.error.message }}\n{{ $json.execution.url }}"
     }

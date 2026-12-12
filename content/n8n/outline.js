@@ -13,8 +13,8 @@ JOURNEY.outline({
   { n: 7, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'معمارية الـ Workflows المتقدمة', en: 'Advanced workflow architecture' } },
   { n: 8, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'أنظمة الشغل الحقيقية', en: 'Real business systems' } },
   { n: 9, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'ذكاء اصطناعي متقدم', en: 'Advanced AI automation' } },
-  { n: 10, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'هندسة n8n من جوه', en: 'Engineering n8n from the inside' } },
-  { n: 11, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'المؤسسات والأمان والتوسّع', en: 'Enterprise, security and scale' } },
+  { n: 10, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'هندسة n8n من جوه: نظرة عامة', en: 'Engineering n8n from the inside: an overview' } },
+  { n: 11, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'المؤسسات والأمان والتوسّع: نظرة عامة', en: 'Enterprise, security and scale: an overview' } },
   { n: 12, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الخبير: البيع والقيادة', en: 'The expert: selling and leading' } }
  ],
  weeks: [
@@ -60,8 +60,8 @@ JOURNEY.outline({
   { ar: 'المراقبة: Logs وMetrics وتنبيهات ومشروع الشهر', en: 'Observability: logs, metrics, alerts and the month project' },
   { ar: 'الأمان بعمق: الأسرار والصلاحيات والمراجعة', en: 'Security in depth: secrets, access and audit' },
   { ar: 'الخصوصية وحماية البيانات الشخصية', en: 'Privacy and protecting personal data' },
-  { ar: 'التوافر العالي والنسخ الاحتياطي والتعافي', en: 'High availability, backups and recovery' },
-  { ar: 'Kubernetes والتوسّع ومشروع الشهر', en: 'Kubernetes, scaling and the month project' },
+  { ar: 'نظرة عامة: التوافر العالي والنسخ الاحتياطي والتعافي', en: 'Overview: high availability, backups and recovery' },
+  { ar: 'نظرة عامة على Kubernetes والتوسّع ومشروع الشهر', en: 'Overview: Kubernetes, scaling and the month project' },
   { ar: 'بيع الأتمتة: الاكتشاف والتسعير والعروض', en: 'Selling automation: discovery, pricing and proposals' },
   { ar: 'إدارة وكالة أتمتة: الصيانة والـ SLA والتوثيق', en: 'Running an automation agency: maintenance, SLAs and docs' },
   { ar: 'القيادة والتعليم والقوالب', en: 'Leading, teaching and templates' },
