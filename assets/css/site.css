@@ -1265,7 +1265,7 @@ pre.code.editing{outline:2px solid var(--accent);outline-offset:1px;background:v
 .prose{max-width:760px}
 .prose h3{margin:22px 0 6px}
 .prose p,.prose li{line-height:1.9}
-.foot-license{display:block;opacity:.8;font-size:.85rem}
+.foot-license{display:block;font-size:.85rem}
 /* home: the suggested order of the journeys */
 .path-steps{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:path;}
 .path-steps li{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;counter-increment:path;}

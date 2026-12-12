@@ -50,7 +50,12 @@
       if(c.last_review) o.last_review = new Date(c.last_review);
       return o;
     }
-    function state(){ return S.get('srs'); }
+    // entries from a damaged or foreign backup without a schedule are ignored
+    function state(){
+      var m = S.get('srs'), out = {};
+      Object.keys(m).forEach(function(k){ var s = m[k]; if(s && (s.del || s.c && s.c.due)) out[k] = s; });
+      return out;
+    }
     function build(){
       readStudied();
       var st = state(), now = Date.now(), on = prefs.decks;
