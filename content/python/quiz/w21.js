@@ -1,0 +1,63 @@
+const B = (ar, en) => ({ ar, en });
+const C = (ar, en, code) => B(ar + '\n' + code, en + '\n' + code);
+const WHAT = (code) => C('الكود ده بيطبع إيه؟', 'What does this code print?', code);
+const APP = 'from fastapi import FastAPI, HTTPException, Depends, Header\nfrom fastapi.testclient import TestClient\nfrom pydantic import BaseModel\napp = FastAPI()\n';
+module.exports = {
+  options: {
+    d1q0: ['a path parameter', 'a request body field', 'an HTTP header'],
+    d1q1: [B('500 لأن التحويل لـ float وقع', '500, as the float conversion crashed'), B('200 و amount بتفضل نص', '200, and amount stays a string'), B('404 لأن المسار مش موجود', '404, as no such path exists')],
+    d1q2: ['/openapi.json', '/swagger', '/help'],
+    d2q0: ['400', '500', '404'],
+    d2q1: [B('-1 بس', 'only -1'), B('0 و1', '0 and 1'), B('النص "5"', 'the string "5"')],
+    d2q2: [B('تخلي الـ endpoint يرد أسرع بكتير', 'make the endpoint answer much faster'), B('تطلب كلمة سر قبل ما ترد على الطلب', 'require a password before replying'), B('تتحقق من الـ body اللي جاي في الطلب', 'validate the body that arrives in the request')],
+    d3q0: ['404', '201', '401'],
+    d3q1: [B('مرة واحدة وقت تشغيل التطبيق', 'once, when the app starts'), B('بعد ما الرد يتبعت للعميل', 'after the response is sent'), B('بس لو الطلب فيه مفتاح غلط', 'only when a request has a wrong key')],
+    d3q2: [B('أسرع بكتير من == العادية', 'it is much faster than a plain =='), B('بتشفّر المفتاحين بسر قبل ما تقارنهم', 'it encrypts both keys with a secret, then compares them'), B('عشان المفاتيح العربي تشتغل', 'so that Arabic keys work correctly')],
+    d4q0: ['http://localhost:8000', 'http://127.0.0.1:8000', 'http://localhost.docker.network:8000'],
+    d4q1: [B('الـ JSON بعد تحويله لـ dict', 'the JSON after parsing to a dict'), B('الـ URL كامل بالـ query', 'the full URL with its query'), B('رقم الحدث id بس', 'only the event id number')],
+    d4q2: [B('3 مرات، كأنهم 3 طلبات جديدة', '3 times, as 3 new requests'), B('ولا مرة، وكلهم بيترفضوا', 'not at all, as all are rejected'), B('مرتين، والأخير بيتساب', 'twice, and the last is dropped')],
+    d5q0: [B('def مع requests.get في لوب for', 'def with requests.get in a for loop'), B('async def وجواه requests.get', 'async def with requests.get inside'), B('async def مع time.sleep بين الطلبات', 'async def with time.sleep between calls')],
+    d5q1: [B('تسريع الـ queries في الإنتاج', 'making queries faster in production'), B('إخفاء الأسرار من صفحة /docs', 'hiding secrets from the /docs page'), B('تسطيب المكتبات الناقصة', 'installing the missing packages')],
+    d5q2: [B('مسح السجل كله', 'deleting the whole record'), B('قراءة سجل واحد', 'reading a single record'), B('استبدال السجل كله', 'replacing the whole record')],
+    t0: [B('الـ body', 'the body'), B('الـ header', 'a header'), B('الـ query string', 'the query string')],
+    t1: ['HTML', 'XML', B('نص Python', 'Python text')],
+    t2: [B('كل حقل بيتقري من الـ query string', 'each field is read from the query string'), B('X هو شكل الرد اللي بيتبعت للعميل', 'X is the shape of the reply sent back'), B('الطلب بيتحفظ لوحده في جدول اسمه X', 'the request is saved into a table named X')],
+    t3: ['500', '201', '404'],
+    t4: [B('if على المفتاح جوه كل دالة endpoint', 'an if on the key inside every endpoint'), 'add_middleware(CORSMiddleware, allow_headers=["X-API-Key"])', 'FastAPI(title="Tools", version="1.0")'],
+    t5: [B('عدد الطلبات المسموحة لكل عنوان في الدقيقة', 'how many requests per minute one address may send'), B('أنهي مفاتيح API مقبولة', 'which API keys are accepted'), B('سرعة ضغط الردود', 'how fast replies are compressed')],
+    t6: ['response_model', 'Depends', 'HTTPException'],
+    t7: [B('خلص، والنتيجة في الـ body', 'finished, with the result in the body'), B('اترفض، ابعته تاني بعدين', 'refused, send it again later'), B('اتعمل سجل جديد ورقمه في الرد', 'a new record now exists, id in the reply')],
+    t8: [B('هتتبعت مرتين وده عادي', 'it is sent twice, which is fine'), B('n8n مبيعيدش الطلبات الفاشلة أبدًا', 'n8n never retries failed requests'), B('HTTP بيمنع النسخة التانية لوحده', 'HTTP itself blocks the second copy')],
+    t9: [B('بيخلي الـ endpoint أسرع', 'makes the endpoint faster'), B('بيتنقل لـ thread لوحده', 'is moved to a thread by itself'), B('بيبطّأ الطلب ده بس', 'only slows that one request')],
+    t10: [B('try/except حوالين كل query في الكود', 'try/except around every database query'), B('response_model على كل route', 'response_model on every route'), B('تشغيل كل الاختبارات على سيرفر fastapi dev', 'running every test against a fastapi dev server')],
+    t11: [B('جوه الـ URL كـ query', 'in the URL as a query'), B('في Code node كـ constant', 'in a Code node constant'), B('في Set node قبل الطلب', 'in a Set node before it')]
+  },
+  test: [
+    { q: WHAT(APP + '@app.get("/price/{amount}")\ndef price(amount: int, qty: int = 1):\n    return {"total": amount * qty}\n\nprint(TestClient(app).get("/price/20?qty=3").json())'),
+      o: ["{'total': 20}", "{'total': 60}", "{'total': '202020'}", "{'total': 23}"], a: 1, why: B('`amount` من المسار و`qty` من الـ query، والاتنين بيتحولوا لـ int.', '`amount` comes from the path, `qty` from the query, and both become int.') },
+    { q: WHAT(APP + '@app.get("/items/{item_id}")\ndef item(item_id: int):\n    return {"id": item_id}\n\nprint(TestClient(app).get("/items/abc").status_code)'),
+      o: ['200', '404', '422', '500'], a: 2, why: B('"abc" مش int، فـ FastAPI بيرد 422 من غير ما يشغّل الدالة.', '"abc" is not an int, so FastAPI replies 422 without running the function.') },
+    { q: WHAT(APP + 'class Out(BaseModel):\n    id: int\n    name: str\n\n@app.get("/u", response_model=Out)\ndef u():\n    return {"id": 1, "name": "A", "password": "x"}\n\nprint(TestClient(app).get("/u").json())'),
+      o: ["{'id': 1, 'name': 'A', 'password': 'x'}", "{'id': 1, 'name': 'A', 'password': None}", "{'password': 'x'}", "{'id': 1, 'name': 'A'}"], a: 3, why: B('`response_model` بيشيل أي حقل مش في الموديل.', '`response_model` drops every field that is not in the model.') },
+    { q: WHAT('from pydantic import BaseModel\n\nclass Line(BaseModel):\n    qty: int\n\nline = Line.model_validate({"qty": "3"})\nprint(line.qty + 1)'),
+      o: ['4', '31', 'TypeError', 'ValidationError'], a: 0, why: B('Pydantic بيحوّل النص "3" لرقم 3 قبل ما تستخدمه.', 'Pydantic converts the string "3" into the number 3 first.') },
+    { q: WHAT('from pydantic import BaseModel, Field, ValidationError\n\nclass P(BaseModel):\n    qty: int = Field(gt=0)\n    price: float = Field(gt=0)\n\ntry:\n    P(qty=0, price=-5)\nexcept ValidationError as e:\n    print(len(e.errors()))'),
+      o: ['1', '2', '0', '4'], a: 1, why: B('`ValidationError` بيجمع كل الأخطاء مرة واحدة: qty وprice.', '`ValidationError` collects all the errors at once: qty and price.') },
+    { q: WHAT(APP + '@app.get("/o/{oid}")\ndef order(oid: int):\n    raise HTTPException(404, detail=f"no order {oid}")\n\nr = TestClient(app).get("/o/7")\nprint(r.status_code, r.json())'),
+      o: ["200 {'detail': 'no order 7'}", "404 'no order 7'", "404 {'detail': 'no order 7'}", "500 {'detail': 'no order 7'}"], a: 2, why: B('الحالة 404، والرسالة بتيجي جوه المفتاح `detail`.', 'The status is 404 and the message arrives under the `detail` key.') },
+    { q: C('كمّل الفراغ عشان الـ endpoint يستقبل طلب إنشاء:', 'Fill the blank so the endpoint receives the create request:', APP + '@app.____("/orders", status_code=201)\ndef create():\n    return {"ok": True}\n\nprint(TestClient(app).post("/orders").status_code)'),
+      o: ['get', 'put', 'add', 'post'], a: 3, why: B('الإنشاء بيبقى POST. مع `get` أو `put` طلب POST بيرجع 405.', 'Creating uses POST. With `get` or `put`, a POST request gets 405.') },
+    { q: C('كمّل الفراغ عشان ترد 409 للطلب المدفوع:', 'Fill the blank to reply 409 for a paid order:', APP + '@app.post("/pay")\ndef pay():\n    raise ____(409, detail="already paid")\n\nprint(TestClient(app).post("/pay").status_code)'),
+      o: ['HTTPException', 'HTTPError', 'Exception', 'ValueError'], a: 0, why: B('`HTTPException` هي اللي بتتحول لرد HTTP بالكود ده.', '`HTTPException` is what turns into an HTTP reply with that code.') },
+    { q: C('كمّل الفراغ عشان require_key يتنفّذ قبل كل الـ endpoints:', 'Fill the blank so require_key runs before every endpoint:', 'from fastapi import FastAPI, Depends, Header, HTTPException\nfrom fastapi.testclient import TestClient\n\ndef require_key(x_api_key: str = Header(default="")):\n    if x_api_key != "k1":\n        raise HTTPException(401)\n\napp = FastAPI(dependencies=[____(require_key)])\n\n@app.get("/stats")\ndef stats():\n    return {}\n\nprint(TestClient(app).get("/stats").status_code)'),
+      o: ['Header', 'Depends', 'Body', 'Query'], a: 1, why: B('`Depends` بيقول لـ FastAPI يشغّل الدالة الأول، ومن غير مفتاح بترجع 401.', '`Depends` tells FastAPI to run the function first; with no key it returns 401.') },
+    { q: WHAT(APP + '@app.get("/me")\ndef me(x_api_key: str = Header(default="none")):\n    return {"key": x_api_key}\n\nprint(TestClient(app).get("/me", headers={"X-API-Key": "abc"}).json())'),
+      o: ["{'key': 'none'}", "{'key': 'X-API-Key'}", "{'key': 'abc'}", "{'x_api_key': 'abc'}"], a: 2, why: B('`x_api_key` بيتقري من الهيدر `X-API-Key`: الشرطة السفلية بتتحول لشرطة.', '`x_api_key` is read from the `X-API-Key` header: underscores become hyphens.') },
+    { q: WHAT('import asyncio\n\nasync def job(n, delay):\n    await asyncio.sleep(delay)\n    return n\n\nasync def main():\n    print(await asyncio.gather(job(1, 0.2), job(2, 0.1)))\n\nasyncio.run(main())'),
+      o: ['[2, 1]', '[1]', '[0.2, 0.1]', '[1, 2]'], a: 3, why: B('`gather` بترجّع النتايج بترتيب الطلبات، مش بترتيب اللي خلص الأول.', '`gather` returns results in the order of the calls, not the order they finish.') },
+    { q: B('عندك 500 عنصر في n8n محتاجين تنظيف عن طريق API بتاعك. تعمل إيه؟', 'You have 500 items in n8n to clean with your API. What do you do?'),
+      o: [B('تعمل endpoint ياخد list وتبعتهم في طلب واحد', 'add an endpoint taking a list, send them at once'), B('تعمل endpoint مختلف لكل عنصر من الـ 500', 'create a separate endpoint for each of the 500'), B('تبعت العناصر كلها في الـ URL كـ query', 'put all the items in the URL as query text'), B('تشغّل الـ API من جديد قبل كل عنصر', 'restart the API before each item is sent')], a: 0, why: B('طلب واحد بقايمة أسرع بكتير من 500 طلب.', 'One request with a list is much faster than 500 requests.') },
+    { q: B('خدمة بتبعت webhook لـ API بتاعك. أول حاجة تعملها قبل ما تنفّذ أي شغل؟', 'A service sends a webhook to your API. What do you do first, before any work?'),
+      o: [B('تحوّل الـ JSON وتنفّذ على طول عشان متتأخرش', 'parse the JSON and act at once to avoid delay'), B('تتأكد من التوقيع HMAC على الـ body الخام', 'check the HMAC signature on the raw body'), B('تتأكد إن الـ URL فيه كلمة webhook', 'check that the URL contains the word webhook'), B('تفعّل CORS لدومين الخدمة', 'enable CORS for the domain of that service')], a: 1, why: B('من غير التوقيع أي حد يقدر يبعت طلب مزيف. CORS بتخص المتصفح بس.', 'Without the signature anyone can fake a request. CORS only concerns browsers.') }
+  ]
+};
