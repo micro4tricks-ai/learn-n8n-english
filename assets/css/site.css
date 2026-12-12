@@ -971,6 +971,12 @@ pre.run-out{direction:ltr;text-align:left;margin:8px 0 0;font-family:'JetBrains 
 pre.run-out.bad{color:#ffd2c2;}
 pre.run-out.ok::before{content:'▶ ';color:#9fd8b6;}
 pre.code.editing{outline:2px solid var(--accent);outline-offset:1px;background:var(--surface);}
+/* the week's code exercise (journey.js) */
+.jr-ex .ex-task{max-width:74ch;white-space:pre-line;}
+.jr-ex .ex-code{display:block;box-sizing:border-box;width:100%;direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;tab-size:4;white-space:pre;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--surface);color:var(--ink);resize:vertical;}
+.jr-ex .ex-err{direction:ltr;text-align:left;margin:6px 0 0;font-family:'JetBrains Mono',monospace;font-size:12.5px;white-space:pre-wrap;word-break:break-word;}
+.jr-ex .ex-badge{font-size:13px;color:var(--accent-ink);}
+.jr-ex summary{cursor:pointer;margin-top:8px;}
 .run-frame{display:block;width:100%;height:280px;margin-top:8px;border:1px solid var(--border);border-radius:8px;background:#fff;}
 .run-images{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;}
 .run-images figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:8px;padding:6px;max-width:100%;}

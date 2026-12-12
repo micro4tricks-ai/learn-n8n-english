@@ -135,6 +135,49 @@
   };
 
 
+  // ================= code exercises =================
+  // A week may carry `exercises` (content/<track>/exercises): code the learner writes and «تحقّق» grades.
+  // check: {out: 'expected output'} or {test: 'assertions run after the learner’s code'}. A pass is saved as
+  // done['exwNN_<position>']; these keys count for no unlock rule. tools/test_exercises.js uses the same functions.
+  var X = J.exercise = {
+    key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
+    // Python: the assertions follow the code, and the mark is printed only if the run got to the end
+    pySource: function(code, check, mark){ return code + '\n' + (check.test || '') + '\nprint("' + mark + '")\n'; },
+    pyResult: function(r, mark){
+      var out = String(r.out || ''), end = out.lastIndexOf(mark);
+      if(end !== -1) out = out.slice(0, end) + out.slice(end + mark.length);
+      return { ok: !!r.ok && end !== -1, out: out, error: r.error || '' };
+    },
+    // JavaScript: runs one job {code, test, input} → {ok, out, error}. Its source is copied into a worker inside
+    // the sandboxed runner frame, so it must not use anything from this file.
+    // `input` (n8n Code node): the code is a function body that gets $input, $json, items and returns `result`.
+    runJs: async function(job){
+      var out = [], ended = false;
+      function show(x){ if(typeof x === 'string') return x; try{ var s = JSON.stringify(x); return s === undefined ? String(x) : s; }catch(e){ return String(x); } }
+      function canon(v){
+        if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+        if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+        return typeof v === 'number' ? String(v) : String(JSON.stringify(v));
+      }
+      function expect(got, want, label){ if(canon(got) !== canon(want)) throw new Error((label ? label + ' → ' : '') + 'expected ' + show(want) + ', got ' + show(got)); }
+      function assert(value, label){ if(!value) throw new Error(label || 'assertion failed'); }
+      var log = function(){ out.push(Array.prototype.map.call(arguments, show).join(' ')); };
+      var con = { log: log, info: log, warn: log, error: log, debug: log, table: log };
+      try{
+        var AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+        var items = JSON.parse(JSON.stringify(job.input || []));
+        var $input = { all: function(){ return items; }, first: function(){ return items[0]; }, last: function(){ return items[items.length - 1]; } };
+        // items and $json live one scope out, so the code may declare its own `const items = …` as in n8n
+        var body = job.input ? 'const items = $input.all(), $json = (items[0] || {}).json;\nconst result = await (async function(){\n' + job.code + '\n})();' : job.code;
+        var fn = new AsyncFunction('console', 'expect', 'assert', '$input', '__end', body + '\n;\n' + (job.test || '') + '\n;__end();');
+        await fn(con, expect, assert, $input, function(){ ended = true; });
+        return { ok: ended, out: out.join('\n'), error: ended ? '' : 'The code stopped before the check (a top-level return?).' };
+      }catch(e){ return { ok: false, out: out.join('\n'), error: (e && e.name ? e.name + ': ' + e.message : String(e)) }; }
+    },
+    norm: function(s){ return String(s == null ? '' : s).replace(/\r/g, '').split('\n').map(function(l){ return l.replace(/\s+$/, ''); }).join('\n').replace(/\n+$/, ''); },
+    passed: function(check, r){ return !!r.ok && (check.out == null || X.norm(r.out) === X.norm(check.out)); }
+  };
+
   // ================= UI (browser only) =================
   if(typeof document === 'undefined') return;
 
@@ -390,10 +433,11 @@
       return;
     }
     M.main.innerHTML = weekHead(n, '<p>' + esc(L(w.goal)) + '</p>') +
-      '<div class="day-tabs jr-days" id="jrTabs"></div><p class="lock-note" id="jrLock" hidden aria-live="polite"></p><div id="jrDay"></div>' +
+      '<div class="day-tabs jr-days" id="jrTabs"></div><p class="lock-note" id="jrLock" hidden aria-live="polite"></p><div id="jrDay"></div>' + exHtml(w) +
       (window.SITE && SITE.commentsHtml ? SITE.commentsHtml(M.track + '-week-' + pad(n), L(w.title)) : '');
     renderTabs(w);
     renderDay(w);
+    (w.exercises || []).forEach(function(_, i){ paintEx(w, i); });
   }
   function renderTabs(w){
     var el = document.getElementById('jrTabs');
@@ -594,6 +638,126 @@
     h += block(skip ? 1 : 3, skip ? B('اختبار التخطّي', 'Skip test') : T('الاختبار الأسبوعي'), th);
     box.innerHTML = h;
   }
+  // ---- the week's code exercises ----
+  // What the learner typed, the hints opened and the failed attempts stay in memory while the page is open.
+  function exState(n, i){
+    var k = X.key(n, i);
+    return M.ex[k] || (M.ex[k] = { key: k, code: null, hints: 0, fails: 0, result: null, running: false });
+  }
+  function exKind(){ return M.track === 'python' ? 'py' : 'js'; }
+  function exHtml(w){
+    var list = w.exercises || [];
+    if(!list.length || (exKind() === 'py' && !window.PYRUN)) return '';
+    return list.map(function(x, i){
+      var s = exState(w.n, i), code = s.code == null ? x.starter : s.code, id = 'jrex' + i;
+      return '<section class="sp-block jr-ex" id="' + id + '" data-n="' + w.n + '"><h4><span class="step">⌨</span> ' + esc(B('تمرين الأسبوع البرمجي', 'Code exercise of the week')) +
+        ' <span class="ex-badge"></span></h4><p class="ex-task" id="' + id + 't">' + fmt(L(x.task)) + '</p>' +
+        (x.stdin != null ? '<p class="sub-note">' + esc(B('المدخلات التي تصل إلى input()، سطر لكل مرة:', 'What input() receives, one line per call:')) + '</p><pre class="code" tabindex="0">' + esc(x.stdin) + '</pre>' : '') +
+        (x.input ? '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>' : '') +
+        '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" data-i="' + i + '" aria-labelledby="' + id + 't" rows="' +
+          Math.min(22, Math.max(6, code.split('\n').length + 1)) + '">\n' + esc(code) + '</textarea>' +
+        '<div class="jr-run"><button type="button" class="link-btn" data-jx="check" data-i="' + i + '">' + esc(B('تحقّق', 'Check')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-jx="hint" data-i="' + i + '"></button>' +
+        '<button type="button" class="ghost-btn" data-jx="reset" data-i="' + i + '">' + esc(B('أعد الكود الأصلي', 'Restore the starting code')) + '</button></div>' +
+        '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' +
+        '<ol class="ex-hints"></ol><div class="ex-status" role="status"></div><pre class="run-out" hidden></pre><div class="ex-sol"></div></section>';
+    }).join('');
+  }
+  // updates everything around the editor, which is never rebuilt while the learner types
+  function paintEx(w, i){
+    var box = document.getElementById('jrex' + i);
+    if(!box || Number(box.getAttribute('data-n')) !== w.n) return;
+    var x = w.exercises[i], s = exState(w.n, i), passed = !!M.progress.done[s.key], r = s.result;
+    var q = function(sel){ return box.querySelector(sel); };
+    q('.ex-badge').textContent = passed ? '✓ ' + B('اجتزته', 'Passed') : '';
+    q('[data-jx="check"]').disabled = s.running;
+    var hints = x.hints || [], hint = q('[data-jx="hint"]');
+    hint.hidden = s.hints >= hints.length;
+    hint.textContent = B('تلميح', 'Hint') + ' (' + (s.hints + 1) + '/' + hints.length + ')';
+    q('.ex-hints').innerHTML = hints.slice(0, s.hints).map(function(h){ return '<li>' + fmt(L(h)) + '</li>'; }).join('');
+    var st = q('.ex-status'), out = q('.run-out'), h = '';
+    if(s.running) h = '<p class="sub-note">' + esc(s.running) + '</p>';
+    else if(r) h = '<div class="jr-result ' + (r.pass ? 'pass' : 'fail') + '"><b>' + esc(r.pass ? B('أحسنت، الحل صحيح.', 'Well done, that is correct.') : B('لم ينجح بعد.', 'Not yet.')) + '</b>' +
+      (!r.pass && r.error ? '<pre class="ex-err" dir="ltr">' + esc(r.error) + '</pre>' : '') +
+      (!r.pass && !r.error && x.check.out != null ? '<span> ' + esc(B('المخرجات المطلوبة:', 'The output should be:')) + '</span><pre class="ex-err" dir="ltr">' + esc(x.check.out) + '</pre>' : '') + '</div>';
+    st.innerHTML = h;
+    out.hidden = s.running || !r || !r.out;
+    out.textContent = r ? r.out : '';
+    var sol = q('.ex-sol');
+    if(passed || s.fails >= 3){
+      if(!sol.querySelector('details')) sol.innerHTML = '<details><summary>' + esc(B('الحل المقترح', 'A suggested solution')) + '</summary><pre class="code" tabindex="0">' + esc(x.solution) + '</pre></details>';
+    }else sol.innerHTML = s.fails ? '<p class="sub-note">' + esc(B('يظهر الحل المقترح بعد النجاح أو بعد ثلاث محاولات. محاولاتك: ' + s.fails, 'The suggested solution appears after a pass or three attempts. Your attempts: ' + s.fails)) + '</p>' : '';
+  }
+  function runExercise(x, code, onStatus){
+    if(exKind() === 'py'){
+      var mark = '__done_' + Math.random().toString(36).slice(2) + '__';
+      return window.PYRUN.run(X.pySource(code, x.check, mark), onStatus, x.stdin || '').then(function(r){ return X.pyResult(r, mark); });
+    }
+    // JavaScript: a fresh worker in the sandboxed runner frame (sandbox.js), stopped after 5 seconds
+    var v = VERSION ? '?v=' + VERSION : '';
+    return (window.SANDBOX ? Promise.resolve() : SITE.loadScript('assets/js/sandbox.js' + v)).then(function(){
+      return new Promise(function(resolve){
+        var src = 'var run = ' + X.runJs.toString() + ';\nonmessage = function(e){ run(e.data).then(function(r){ postMessage(r); }); };';
+        var wk = window.SANDBOX.worker({ src: src }), done = false;
+        var end = function(r){ if(done) return; done = true; clearTimeout(timer); wk.terminate(); resolve(r); };
+        var timer = setTimeout(function(){ end({ ok: false, out: '', error: B('استغرق الكود أكثر من 5 ثوانٍ فأوقفناه. غالباً فيه تكرار لا ينتهي.', 'The code took more than 5 seconds and was stopped. There is probably a loop that never ends.') }); }, 5000);
+        wk.onmessage = function(e){ end(e.data); };
+        wk.onerror = function(e){ if(e.preventDefault) e.preventDefault(); end({ ok: false, out: '', error: e.message }); };
+        wk.postMessage({ code: code, test: x.check.test || '', input: x.input || null });
+      });
+    });
+  }
+  function checkExercise(w, i){
+    var x = w.exercises[i], s = exState(w.n, i), box = document.getElementById('jrex' + i);
+    if(s.running || !box) return;
+    var code = box.querySelector('textarea').value;
+    s.code = code; s.running = B('يجري التحقق…', 'Checking…');
+    paintEx(w, i);
+    var finish = function(r){
+      s.running = false;
+      s.result = { pass: X.passed(x.check, r), out: String(r.out || '').replace(/\n+$/, ''), error: r.error || '' };
+      if(!s.result.pass) s.fails++;
+      else if(M.progress.done[s.key] !== true){ M.progress.done[s.key] = true; save(); }
+      else if(M.opts.onActivity) M.opts.onActivity();
+      paintEx(w, i);
+    };
+    runExercise(x, code, function(msg){ s.running = msg; paintEx(w, i); }).then(finish, function(){
+      finish({ ok: false, error: B('تعذّر تشغيل الكود. تأكد من الاتصال وحاول مرة أخرى.', 'Could not run the code. Check your connection and try again.') });
+    });
+  }
+  function onExClick(t){
+    var w = weekObj(M.selWeek), i = Number(t.getAttribute('data-i')), what = t.getAttribute('data-jx');
+    if(!w || !w.exercises || !w.exercises[i]) return;
+    var s = exState(w.n, i);
+    if(what === 'check') return checkExercise(w, i);
+    if(what === 'hint') s.hints++;
+    if(what === 'reset'){
+      s.code = null; s.result = null;
+      document.getElementById('jrex' + i).querySelector('textarea').value = w.exercises[i].starter;
+    }
+    paintEx(w, i);
+  }
+  // Tab indents and Enter keeps the indentation; Esc lets the next Tab leave the editor
+  function onExKey(e){
+    var a = e.target;
+    if(!a.classList || !a.classList.contains('ex-code')) return;
+    if(e.key === 'Escape'){ a.exLeave = true; return; }
+    var pad_ = exKind() === 'py' ? '    ' : '  ', add = null;
+    if(e.key === 'Tab' && !e.shiftKey && !a.exLeave && !e.ctrlKey && !e.altKey) add = pad_;
+    else if(e.key === 'Enter' && !e.isComposing){
+      var line = a.value.slice(0, a.selectionStart).split('\n').pop();
+      add = '\n' + line.match(/^\s*/)[0] + (/[:{(\[]\s*$/.test(line) ? pad_ : '');
+    }
+    a.exLeave = false;
+    if(add == null) return;
+    e.preventDefault();
+    a.setRangeText(add, a.selectionStart, a.selectionEnd, 'end');
+    onExInput(e);
+  }
+  function onExInput(e){
+    var a = e.target;
+    if(a.classList && a.classList.contains('ex-code')) exState(M.selWeek, Number(a.getAttribute('data-i'))).code = a.value;
+  }
   function renderAll(){ renderSum(); renderSide(); renderMain(); }
   function scrollToMain(){ try{ M.main.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
   function selectExam(m){
@@ -629,6 +793,7 @@
     if(t.dataset.jweek){ selectWeek(Number(t.dataset.jweek), true); return; }
     if(t.hasAttribute('data-jretry')){ renderMain(); return; }
     if(t.dataset.exam){ selectExam(Number(t.dataset.exam)); return; }
+    if(t.dataset.jx){ onExClick(t); return; }
     if(M.selExam){ onExamClick(t); return; }
     var w = weekObj(M.selWeek);
     if(!w) return;
@@ -810,7 +975,7 @@
     p = normalize(p);
     var wasImported = p.imported;
     importLegacy(p, opts.legacyKey);
-    M = { track: opts.track, outline: outline, span: J.span(opts.track), key: opts.storeKey, progress: p, opts: opts, el: opts.el, testSel: {}, testResult: null, selExam: 0, exam: null };
+    M = { track: opts.track, outline: outline, span: J.span(opts.track), key: opts.storeKey, progress: p, opts: opts, el: opts.el, testSel: {}, testResult: null, selExam: 0, exam: null, ex: {} };
     if(!wasImported) storeLocal();
     opts.el.innerHTML =
       '<div class="jr-bar"><button type="button" class="link-btn jr-today" data-jtoday>▶ ' + T('كمّل من حيث وقفت') + '</button>' +
@@ -821,6 +986,8 @@
     M.main = opts.el.querySelector('.jr-main');
     opts.el.addEventListener('click', onClick);
     opts.el.addEventListener('change', onChange);
+    opts.el.addEventListener('keydown', onExKey);
+    opts.el.addEventListener('input', onExInput);
     document.addEventListener('site:deeplink', onDeepLink);
     M.selWeek = currentWeek();
     var w = weekObj(M.selWeek);
