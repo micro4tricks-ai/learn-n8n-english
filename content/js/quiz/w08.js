@@ -1,0 +1,53 @@
+// JavaScript week 8 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: [B('name مش موجود في اللغة', 'name does not exist in the language'), B('الملف ناقص', 'the file is missing'), B('خاصية name نفسها قيمتها فاضية نص', 'the name property itself holds an empty string')],
+    d1q1: ['TypeError', 'SyntaxError', 'RangeError'],
+    d1q2: [B('آخر سطر في الـ stack', 'the last line'), B('سطور المكتبات', 'the library lines'), B('أي سطر فيه مسار node_modules', 'any line with a node_modules path')],
+    d1q3: [B('الـ SyntaxError اللي بيمنع التشغيل', 'a SyntaxError'), B('اللي بيوقف البرنامج برسالة', 'one that stops the program'), B('اللي رسالته طويلة ومعقدة', 'one with a long complex message')],
+    d2q0: [B('يكمّل السطر اللي بعده', 'it runs the next line'), B('البرنامج كله يقف عند السطر ده', 'the whole program stops at that line'), B('try كلها بتتعاد من الأول', 'the whole try runs again')],
+    d2q1: [B('لو try نجحت بس', 'only on success'), B('لو try فشلت بس', 'only on failure'), B('لو مفيش return', 'only without return')],
+    d2q2: [B('أحسن أسلوب', 'is best practice'), B('بيصلّح الخطأ', 'fixes the error'), B('بيرمي الخطأ تاني', 'rethrows the error')],
+    d2q3: ['"error"', '"oops"', '"something is wrong here"'],
+    d3q0: ['console.log', 'console.trace()', B('try/catch حوالين السطر ده', 'a try/catch around that line')],
+    d3q1: [B('يكمّل للآخر', 'runs to the end'), B('يقفل DevTools', 'closes DevTools'), B('يعدّي الدالة من غير ما يدخلها', 'steps over the function')],
+    d3q2: [B('أعد تشغيل الجهاز', 'restart the computer'), B('امسح الكود', 'delete the code'), B('افتح Elements', 'open Elements')],
+    d3q3: [B('أسرع في التنفيذ', 'it runs faster'), B('بيخفي القيمة', 'it hides the value'), B('بيوقّف الكود عند السطر ده', 'it pauses the code on that line')],
+    d4q0: ['error', 'debug', 'fatal'],
+    d4q1: ['1', '200', '-1'],
+    d4q2: ['"Error!"', '"something went wrong"', '{"event":"error","message":"something went wrong with an order, please check it later"}'],
+    d4q3: [B('رقم الطلب', 'the order number'), B('وقت الحدث', 'the time of the event'), B('سبب الرفض', 'the rejection reason')],
+    d5q0: [B('تفحص في كل دالة تاني وتالت', 'check in every function'), B('متفحصش البيانات', 'do not check the data'), B('تفحص قبل ما تطبع التقرير بس', 'check only before printing the report')],
+    d5q1: [B('يفشل', 'fails'), B('SyntaxError', 'SyntaxError'), B('يطبع false', 'prints false')],
+    d5q2: ['npm start', 'node test', 'node run test'],
+    d5q3: [B('صلّحه على طول', 'fix it at once'), B('تجاهله لو مش بيتكرر', 'ignore it if rare'), B('لفّ الكود كله بـ try', 'wrap it all in try')],
+    t0: ['undefined', 'ReferenceError', 'SyntaxError'],
+    t1: ['""', 'null', 'TypeError'],
+    t2: [B('بيتنفّذ', 'runs'), B('بيتنفّذ لو فيه finally', 'runs if there is a finally'), B('بيتنفّذ لو فيه catch', 'runs if there is a catch')],
+    t3: [B('بيرجّع 1 من غير طباعة', 'returns 1 without printing'), B('بيطبع x ويرجّع undefined', 'prints x and returns undefined'), B('بيرجّع 1 وبعدين مبيطبعش', 'returns 1 and skips finally')],
+    t4: [B('رقم السطر', 'the line number'), B('اسم الملف', 'the file name'), B('نص الـ stack', 'the stack text')],
+    t5: [B('تمسح الخطأ', 'delete the error'), B('تسرّع الكود', 'speed up the code'), B('تكتب الرسالة في ملف', 'write the message to a file')],
+    t6: ['stop;', 'pause();', 'breakpoint();'],
+    t7: ['console.log("ok")', 'return', 'process.exit(0)'],
+    t8: ['[2, 4, 6]', '[6]', '[2, 4]'],
+    t9: ['[["a", 10]]', '{ a: 1 }', '{ 10: "a" }'],
+    t10: ['6', 'NaN', '3'],
+    t11: [B('كمّل ويمكن تنفع', 'carry on and hope'), B('حط 0', 'use 0 instead'), B('امسك الخطأ وتجاهله', 'catch it and ignore it')],
+    t12: [B('يسرّع الكود', 'speed the code up'), B('يغيّر البيانات', 'change the data'), B('يلغي الاختبارات القديمة', 'replace the old tests')]
+  },
+  test: [
+    { q: B('الكود ده بيطبع إيه: `try { null.x; } catch (e) { console.log(e.name); }`', 'What does this print: `try { null.x; } catch (e) { console.log(e.name); }`'), o: ['ReferenceError', 'TypeError', 'SyntaxError', 'undefined'], a: 1, why: B('قراية خاصية من null بترمي TypeError.', 'Reading a property of null throws a TypeError.') },
+    { q: B('الكود ده بيطبع إيه: `try { JSON.parse("{oops"); } catch (e) { console.log(e.name); }`', 'What does this print: `try { JSON.parse("{oops"); } catch (e) { console.log(e.name); }`'), o: ['TypeError', 'ReferenceError', 'SyntaxError', 'undefined'], a: 2, why: B('النص اللي مش JSON صحيح بيخلّي parse ترمي SyntaxError.', 'Text that is not valid JSON makes parse throw a SyntaxError.') },
+    { q: B('الكود ده بيطبع إيه: `let s = ""; try { s += "a"; throw new Error("x"); s += "b"; } catch (e) { s += "c"; } finally { s += "d"; } console.log(s);`', 'What does this print: `let s = ""; try { s += "a"; throw new Error("x"); s += "b"; } catch (e) { s += "c"; } finally { s += "d"; } console.log(s);`'), o: ['abcd', 'acd', 'ac', 'abd'], a: 1, why: B('بعد throw مبيتنفّذش b؛ بنروح لـ catch وبعدين finally.', 'b never runs after the throw; control goes to catch and then finally.') },
+    { q: B('الكود ده بيطبع إيه: `try { throw new Error("bad id"); } catch (e) { console.log(e.message); }`', 'What does this print: `try { throw new Error("bad id"); } catch (e) { console.log(e.message); }`'), o: ['Error bad id', 'bad id', 'Error: bad id', 'undefined'], a: 1, why: B('message فيها النص اللي بعتّه بس، من غير اسم الخطأ.', 'message holds only the text you passed, without the error name.') },
+    { q: B('الكود ده بيطبع إيه: `function f() { try { return "try"; } finally { console.log("finally"); } } f();`', 'What does this print: `function f() { try { return "try"; } finally { console.log("finally"); } } f();`'), o: ['try', 'try finally', 'undefined', 'finally'], a: 3, why: B('finally بتشتغل حتى مع return، والقيمة الراجعة هنا محدش طبعها.', 'finally runs even with return, and nobody prints the returned value here.') },
+    { q: B('كمّل السطر عشان توقف الدالة بخطأ واضح: `if (!email) ___ new Error("missing email");`', 'Complete the line to stop with a clear error: `if (!email) ___ new Error("missing email");`'), o: ['return', 'catch', 'throw', 'console.log'], a: 2, why: B('throw بترمي الخطأ؛ return كانت هترجّع الكائن كأنه قيمة عادية.', 'throw raises the error; return would just hand the object back as a normal value.') },
+    { q: B('كمّل السطر عشان الـ spinner يتقفل في النجاح والفشل: `try { load(); } ___ { hideSpinner(); }`', 'Complete the line so the spinner closes on success and failure: `try { load(); } ___ { hideSpinner(); }`'), o: ['finally', 'catch', 'else', 'then'], a: 0, why: B('finally بتشتغل في الحالتين.', 'finally runs in both cases.') },
+    { q: B('التقرير بيطلع إجمالي غلط من غير أي رسالة خطأ. أول خطوة كويسة؟', 'A report shows a wrong total with no error message. What is a good first step?'), o: [B('تلف الكود كله بـ try/catch فاضية عشان تمسك السبب', 'wrap all the code in an empty try/catch to catch the cause'), B('تحط breakpoint وتتابع القيم خطوة خطوة', 'set a breakpoint and follow the values step by step'), B('تعيد كتابة الأداة من الأول بطريقة مختلفة', 'rewrite the whole tool from scratch in another way'), B('تعدّل الرقم النهائي بإيدك في التقرير', 'correct the final number by hand in the report')], a: 1, why: B('مفيش stack يدلّك، فلازم تشوف القيم وهي بتتغير.', 'There is no stack to guide you, so you must watch the values change.') },
+    { q: B('صف غلط في ملف فيه 1000 صف بيوقّع الأداة كلها. التصميم الأحسن؟', 'One bad row among 1000 crashes the whole tool. What is the better design?'), o: [B('try/catch فاضية حوالين الملف كله وتكمّل في سكوت', 'an empty try/catch around the whole file that carries on silently'), B('تمسح الصف الغلط من الملف الأصلي وتشغّل تاني كل مرة', 'delete the bad row from the source file and rerun every time'), B('try/catch لكل صف، وتسجّل رقمه وسببه', 'a try/catch per row that records its number and reason'), B('تقف عند أول صف غلط من غير ما تقول أنهي صف', 'stop at the first bad row without saying which one')], a: 2, why: B('الأداة تكمّل الصفوف السليمة وتقولك الغلط فين.', 'The tool finishes the good rows and tells you where the bad one is.') },
+    { q: B('طلب fetch رجّع بيانات غريبة. عايز تشوف الحالة والرد الفعلي. تفتح أنهي تبويب في DevTools؟', 'A fetch request returned strange data. You want the status and the actual response. Which DevTools tab?'), o: ['Network', 'Elements', 'Sources', 'Console'], a: 0, why: B('Network بيعرض كل طلب بالحالة والـ headers والرد.', 'Network shows every request with its status, headers and response.') },
+    { q: B('الكود ده بيطبع إيه: `class VError extends Error {} const e = new VError("x"); console.log(e instanceof VError, e instanceof Error);`', 'What does this print: `class VError extends Error {} const e = new VError("x"); console.log(e instanceof VError, e instanceof Error);`'), o: ['true false', 'false true', 'false false', 'true true'], a: 3, why: B('النوع الخاص وارث من Error، فالاتنين true.', 'The custom type extends Error, so both are true.') },
+    { q: B('الكود `catch (e) { throw new Error("import failed", { ___: e }); }` عايز يحتفظ بالخطأ الأصلي. الناقص إيه؟', 'In `catch (e) { throw new Error("import failed", { ___: e }); }` you want to keep the original error. What goes in the blank?'), o: ['cause', 'stack', 'message', 'origin'], a: 0, why: B('خيار cause بيربط الخطأ الجديد بالأصلي.', 'The cause option links the new error to the original one.') }
+  ]
+};

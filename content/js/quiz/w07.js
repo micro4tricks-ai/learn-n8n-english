@@ -1,0 +1,52 @@
+// JavaScript week 7 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['60', '[1, 2, 3]', '[11, 12, 13]'],
+    d1q1: [B('أقل من الأصل', 'smaller than the original'), B('حسب الشرط', 'depends on a condition'), B('أكبر بواحد', 'one item longer')],
+    d1q2: ['o => { o.total = 1; return o; }', 'o => o.total', 'o => { total: 1 }'],
+    d1q3: [B('نص JSON واحد', 'one JSON string'), B('رقم الإجمالي', 'the total as a number'), B('مصفوفة أرقام بس', 'an array of numbers')],
+    d2q0: ['true', '[5]', '[false, true, true]'],
+    d2q1: ['[]', '-1', 'null'],
+    d2q2: ['false', 'undefined', 'TypeError'],
+    d2q3: ['list.includes(x)', 'list.indexOf(x)', 'list.find(x)'],
+    d3q0: ['6', '10', '[11, 12, 13]'],
+    d3q1: ['0', 'undefined', 'null'],
+    d3q2: [B('استخدام const', 'using const'), B('الاسم acc', 'the name acc'), B('قيمة بداية {}', 'starting with {}')],
+    d3q3: [B('سطر واحد أطول', 'a longer one-liner'), B('reduce جوه reduce', 'a reduce inside a reduce'), B('map من غير نتيجة', 'a map with no result')],
+    d4q0: ['[[1, 2, 3]]', '6', '[1, 2, [3]]'],
+    d4q1: ['3', '1', '4'],
+    d4q2: [B('find جوه map لكل طلب', 'find inside map for each order'), B('sort للمصفوفتين', 'sort both arrays'), B('filter جوه map', 'filter inside map')],
+    d4q3: [B('في الآخر', 'last'), B('مش مهم مكانها', 'anywhere'), B('بعد reduce', 'after reduce')],
+    d5q0: [B('اللي في الصفحة دلوقتي', 'what is on the page now'), B('الحالة بس من غير البيانات', 'the state only, without data'), B('آخر زرار اتداس', 'the last clicked button')],
+    d5q1: [B('في innerHTML مباشرة', 'straight into innerHTML'), B('متتعرضش خالص في الجدول', 'it is never shown in the table'), B('بعد trim بس', 'after trim only')],
+    d5q2: [B('مكتوبة بإيدك في HTML', 'typed by hand in HTML'), B('من الـ URL', 'from the URL'), B('من أول طلب بس', 'from the first order')],
+    d5q3: [B('كل البيانات دايمًا', 'always all the data'), B('أول 10 صفوف', 'the first 10 rows'), B('الطلبات المتخبية', 'the hidden orders')],
+    t0: ['["a", "b"]', '"a0b1"', '["a1", "b2"]'],
+    t1: ['[0, 1, "", "x"]', '["x"]', '[true, false]'],
+    t2: ['[8, 12]', 'true', '1'],
+    t3: ['false', '[2, 4]', '[true, true]'],
+    t4: ['7', '0', '5'],
+    t5: [B('شغال عادي', 'works fine'), B('بيبقى أسرع', 'it gets faster'), B('الكائن بيترجّع لوحده', 'acc is returned automatically')],
+    t6: ['[[1], [2, 3]]', '[1, [2, 3]]', '6'],
+    t7: ['5', '1', '2'],
+    t8: ['undefined', '1', '"1"'],
+    t9: [B('sort للعملاء بالتاريخ', 'sort customers by date'), B('reduce جوه reduce', 'reduce inside reduce'), B('Map وتعدّي على الشهر ده بـ map', 'a Map and map over this month')],
+    t10: [B('map ← reduce ← filter', 'map → reduce → filter'), B('reduce ← filter ← map', 'reduce → filter → map'), B('reduce ← map ← filter', 'reduce → map → filter')],
+    t11: ['items.json', 'JSON.stringify(items)', 'items.forEach(i => ({ json: i.json }))']
+  },
+  test: [
+    { q: B('الكود ده بيطبع إيه: `console.log([3, 5, 8].map(n => n % 2 === 0).join());`', 'What does this print: `console.log([3, 5, 8].map(n => n % 2 === 0).join());`'), o: ['8', 'false,false,true', '1,1,0', 'true,true,false'], a: 1, why: B('map بترجّع نتيجة الشرط لكل عنصر، مش العناصر اللي نجحت؛ ده شغل filter.', 'map returns the result of the test for every item, not the items that pass; that is filter.') },
+    { q: B('الكود ده بيطبع إيه: `const o = [{ t: 50 }, { t: 200 }, { t: 120 }]; console.log(o.filter(x => x.t > 100).map(x => x.t).join("+"));`', 'What does this print: `const o = [{ t: 50 }, { t: 200 }, { t: 120 }]; console.log(o.filter(x => x.t > 100).map(x => x.t).join("+"));`'), o: ['50+200+120', '320', '200+120', '120+200'], a: 2, why: B('filter بتسيب اللي فوق 100 بنفس ترتيبهم، وjoin بتلزقهم من غير جمع.', 'filter keeps those above 100 in their original order, and join glues them without adding.') },
+    { q: B('الكود ده بيطبع إيه: `console.log(["a", "b", "a"].reduce((acc, x) => { acc[x] = (acc[x] || 0) + 1; return acc; }, {}).a);`', 'What does this print: `console.log(["a", "b", "a"].reduce((acc, x) => { acc[x] = (acc[x] || 0) + 1; return acc; }, {}).a);`'), o: ['1', '3', 'undefined', '2'], a: 3, why: B('الكائن بيعدّ كل حرف، وa ظهرت مرتين.', 'The object counts each letter, and a appears twice.') },
+    { q: B('الكود ده بيطبع إيه: `console.log([4, 9, 2].some(n => n > 8), [4, 9, 2].every(n => n > 3));`', 'What does this print: `console.log([4, 9, 2].some(n => n > 8), [4, 9, 2].every(n => n > 3));`'), o: ['true false', 'false true', 'true true', 'false false'], a: 0, why: B('some يكفيها واحد (9)، وevery عايزة الكل و2 مش أكبر من 3.', 'some needs just one (9), while every needs all of them and 2 is not above 3.') },
+    { q: B('الكود ده بيطبع إيه: `console.log([10, 20, 30].findIndex(n => n > 15), [10, 20].findIndex(n => n > 50));`', 'What does this print: `console.log([10, 20, 30].findIndex(n => n > 15), [10, 20].findIndex(n => n > 50));`'), o: ['20 undefined', '1 -1', '1 undefined', '2 -1'], a: 1, why: B('findIndex بترجّع مكان أول عنصر ناجح، و-1 لو مفيش.', 'findIndex returns the position of the first match, or -1 if there is none.') },
+    { q: B('كمّل السطر عشان تجمع إجمالي الطلبات: `const sum = orders.___((s, o) => s + o.total, 0);`', 'Complete the line to add up the order totals: `const sum = orders.___((s, o) => s + o.total, 0);`'), o: ['map', 'filter', 'reduce', 'forEach'], a: 2, why: B('reduce هي اللي بتلخّص المصفوفة في قيمة واحدة بمجمّع وقيمة بداية.', 'reduce is the one that folds an array into a single value using an accumulator and a start value.') },
+    { q: B('كمّل السطر عشان تجيب المدن من غير تكرار: `const cities = [...new ___(orders.map(o => o.city))];`', 'Complete the line to get the cities without repeats: `const cities = [...new ___(orders.map(o => o.city))];`'), o: ['Map', 'Array', 'Object', 'Set'], a: 3, why: B('Set بتحتفظ بالقيم الفريدة بس.', 'A Set keeps only unique values.') },
+    { q: B('كتبت `const names = users.map(u => { u.name });` وطلعت مصفوفة كلها undefined. ليه؟', 'You wrote `const names = users.map(u => { u.name });` and got an array of undefined. Why?'), o: [B('مع {} لازم تكتب return قبل u.name', 'with braces you must write return before u.name'), B('map مبتشتغلش مع مصفوفة كائنات', 'map does not work on an array of objects'), B('لازم تدّي map قيمة بداية فاضية', 'map needs an empty starting value'), B('اسم الخاصية لازم يتكتب بين أقواس مربعة', 'the property name must be written in square brackets')], a: 0, why: B('جسم الـ arrow اللي بين {} مبيرجّعش حاجة من غير return؛ أو اكتب u => u.name.', 'A braced arrow body returns nothing without return; or write u => u.name.') },
+    { q: B('عايز تطبع كل طلب في الـ Console بس، من غير ما تبني مصفوفة جديدة. تستخدم إيه؟', 'You only want to log each order, without building a new array. What do you use?'), o: ['map', 'for...of', 'filter', 'reduce'], a: 1, why: B('map وfilter معمولين عشان يرجّعوا مصفوفة؛ للتأثير الجانبي بس استخدم لوب.', 'map and filter exist to return an array; for side effects only, use a loop.') },
+    { q: B('محتاج تعرف لو فيه أي طلب من غير رقم تليفون. أنسب method؟', 'You need to know whether any order lacks a phone number. Which method fits best?'), o: ['every', 'map', 'some', 'reduce'], a: 2, why: B('some بترجّع true أو false وبتقف أول ما تلاقي واحد.', 'some returns true or false and stops at the first match.') },
+    { q: B('الكود ده بيطبع إيه: `console.log(["a b", "c"].flatMap(s => s.split(" ")).length);`', 'What does this print: `console.log(["a b", "c"].flatMap(s => s.split(" ")).length);`'), o: ['2', '4', '1', '3'], a: 3, why: B('كل نص بيتقسم لمصفوفة وflatMap بتفردهم: a وb وc.', 'Each string splits into an array and flatMap flattens them: a, b and c.') },
+    { q: B('الكود ده بيطبع إيه: `console.log(Array.from({ length: 3 }, (_, i) => i * 2).join());`', 'What does this print: `console.log(Array.from({ length: 3 }, (_, i) => i * 2).join());`'), o: ['0,2,4', '2,4,6', '0,1,2', '3,3,3'], a: 0, why: B('i بتبدأ من 0 لحد 2، وكل واحدة بتتضرب في 2.', 'i runs from 0 to 2, and each is multiplied by 2.') }
+  ]
+};
