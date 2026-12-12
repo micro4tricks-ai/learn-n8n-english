@@ -38,6 +38,7 @@ pages.forEach(f => {
   else html = html.replace(/(<meta name="description"[^>]*>\n)/, '$1' + block);
   fs.writeFileSync(p, html);
 });
+const weekPages = require('./build_pages')(SITE);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pages.map(f => '  <url><loc>' + SITE + (f === 'index.html' ? '' : f) + '</loc></url>').join('\n') + '\n</urlset>\n');
-console.log('meta: ' + pages.length + ' pages + sitemap.xml');
+  pages.map(f => SITE + (f === 'index.html' ? '' : f)).concat(weekPages).map(u => '  <url><loc>' + u + '</loc></url>').join('\n') + '\n</urlset>\n');
+console.log('meta: ' + pages.length + ' pages + ' + weekPages.length + ' week pages + sitemap.xml');

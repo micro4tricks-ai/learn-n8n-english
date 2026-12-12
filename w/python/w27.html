@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 27: التزامن: threads وprocesses وasyncio · بايثون للأتمتة والويب</title>
+<meta name="description" content="تختار الأداة الصح لتسريع الشغل: threads للانتظار، processes للحساب التقيل، وasyncio لآلاف الطلبات — مع حدود، ومهلات، وإلغاء، وطوابير منتج/مستهلك، ومن غير race conditions.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
+<meta property="og:title" content="الأسبوع 27: التزامن: threads وprocesses وasyncio · بايثون للأتمتة والويب">
+<meta property="og:description" content="تختار الأداة الصح لتسريع الشغل: threads للانتظار، processes للحساب التقيل، وasyncio لآلاف الطلبات — مع حدود، ومهلات، وإلغاء، وطوابير منتج/مستهلك، ومن غير race conditions.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w27.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 27: التزامن: threads وprocesses وasyncio</h1>
+<p>تختار الأداة الصح لتسريع الشغل: threads للانتظار، processes للحساب التقيل، وasyncio لآلاف الطلبات — مع حدود، ومهلات، وإلغاء، وطوابير منتج/مستهلك، ومن غير race conditions.</p>
+<p><a class="link-btn" href="../../python.html#journey?w=27">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: التزامن مقابل التوازي</h2><p>تعرف نوع الشغل قبل ما تختار الأداة.</p><ul><li>مستني ولا بيحسب؟</li><li>الـ GIL</li><li>قيس قبل ما تختار</li></ul></section>
+<section><h2>اليوم 2: الـ threads بأمان</h2><p>تسرّع شغل الانتظار بـ threads من غير ما البيانات تبوظ.</p><ul><li>as_completed</li><li>race condition</li><li>شارك أقل</li></ul></section>
+<section><h2>اليوم 3: الـ processes للحساب</h2><p>تستخدم كل cores الجهاز في الحساب التقيل.</p><ul><li>ProcessPoolExecutor</li><li>pickle والتكلفة</li><li>مثال حقيقي: صور بالجملة</li></ul></section>
+<section><h2>اليوم 4: asyncio بعمق</h2><p>تشغّل مئات المهام async بحدود ومهلات وأخطاء متحكم فيها.</p><ul><li>TaskGroup</li><li>حد ومهلة</li><li>الإلغاء</li></ul></section>
+<section><h2>اليوم 5: أنماط: منتج ومستهلك</h2><p>تبني خط شغل async بطابور وعمّال وضغط عكسي.</p><ul><li>asyncio.Queue</li><li>الضغط العكسي</li><li>worker pool ثابت</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>سكربتات أتمتة أسرع 10× بالأداة الصح.</p></section>
+<nav><a href="w26.html">الأسبوع السابق</a> <a href="w28.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 23: Python and AI: LLMs and MCP · Python for automation and the web</title>
+<meta name="description" content="Call a language model (Claude) from Python properly: messages, system, tokens and cost; get structured data out of it with Pydantic instead of free text; give it tools from your code; and build an MCP server in Python so any AI assistant (or n8n) can use your data and tools — safely and at a sensibl">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w23.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w23.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w23.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w23.html">
+<meta property="og:title" content="Week 23: Python and AI: LLMs and MCP · Python for automation and the web">
+<meta property="og:description" content="Call a language model (Claude) from Python properly: messages, system, tokens and cost; get structured data out of it with Pydantic instead of free text; give it tools from your code; and build an MCP server in Python so any AI assistant (or n8n) can use your data and tools — safely and at a sensibl">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w23.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w23.html" hreflang="ar" lang="ar">العربية</a></nav>
+<h1>Week 23: Python and AI: LLMs and MCP</h1>
+<p>Call a language model (Claude) from Python properly: messages, system, tokens and cost; get structured data out of it with Pydantic instead of free text; give it tools from your code; and build an MCP server in Python so any AI assistant (or n8n) can use your data and tools — safely and at a sensible cost.</p>
+<p><a class="link-btn" href="../../../python.html#journey?w=23">Start this week in the app</a></p>
+<section><h2>Day 1: A first call to a language model</h2><p>Install the official SDK, send a message with a system prompt, read the reply and the tokens, compute the cost, and handle errors and refusals.</p><ul><li>messages.create</li><li>Tokens and cost</li><li>Errors and refusals</li></ul></section>
+<section><h2>Day 2: Prompts in code and structured data</h2><p>Write prompts as templates with examples, run a multi-turn conversation, and extract validated structured data with Pydantic instead of parsing free text — the heart of any AI automation.</p><ul><li>The prompt as a template</li><li>A multi-turn conversation</li><li>Structured data with Pydantic</li></ul></section>
+<section><h2>Day 3: Tools for the model (tool use)</h2><p>Give the model functions from your code to call (search your database, calculate, fetch the weather) with the tool runner, and know the difference between a reading tool and an acting tool (which needs approval).</p><ul><li>The model asks, your code acts</li><li>@beta_tool and the tool runner</li><li>Tools that act: carefully</li></ul></section>
+<section><h2>Day 4: MCP: your tools for any AI assistant</h2><p>Understand MCP (the protocol connecting assistants to tools and data), build an MCP server in Python with tools and resources, connect it to Claude Desktop or Claude Code, and see how it relates to n8n.</p><ul><li>MCP in plain words</li><li>A first MCP server with MCPServer</li><li>Connecting it, and n8n</li></ul></section>
+<section><h2>Day 5: AI in automation, responsibly</h2><p>Make AI a reliable part of automation: protect privacy, measure quality with an example set, cut cost (batches, caching and a cheaper model where tested), know local models, and put a human in the right place.</p><ul><li>Privacy first</li><li>Measure quality: a small eval</li><li>Cost and local models</li></ul></section>
+<section><h2>Day 6: Review, project and weekly test</h2><p>Build a real AI automation assistant from data to MCP, and pass the test.</p></section>
+<nav><a href="w22.html">Previous week</a> <a href="w24.html">Next week</a></nav>
+</main>
+</body>
+</html>

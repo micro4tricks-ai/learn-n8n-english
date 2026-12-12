@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 18: خوادم HTTP والـ Webhooks بـ Express · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تعمل سيرفر بيستقبل طلبات: الأول بـ node:http عشان تفهم اللي بيحصل، وبعدين بـ Express (routes، middleware، أخطاء)، وتستقبل webhooks من Stripe وShopify وn8n بأمان (توقيع، تكرار، رد سريع)، وتتحقق من البيانات، وتشغّل السيرفر صح.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w18.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
+<meta property="og:title" content="الأسبوع 18: خوادم HTTP والـ Webhooks بـ Express · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تعمل سيرفر بيستقبل طلبات: الأول بـ node:http عشان تفهم اللي بيحصل، وبعدين بـ Express (routes، middleware، أخطاء)، وتستقبل webhooks من Stripe وShopify وn8n بأمان (توقيع، تكرار، رد سريع)، وتتحقق من البيانات، وتشغّل السيرفر صح.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w18.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 18: خوادم HTTP والـ Webhooks بـ Express</h1>
+<p>تعمل سيرفر بيستقبل طلبات: الأول بـ node:http عشان تفهم اللي بيحصل، وبعدين بـ Express (routes، middleware، أخطاء)، وتستقبل webhooks من Stripe وShopify وn8n بأمان (توقيع، تكرار، رد سريع)، وتتحقق من البيانات، وتشغّل السيرفر صح.</p>
+<p><a class="link-btn" href="../../js.html#journey?w=18">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: سيرفر بـ node:http</h2><p>تفهم الطلب والرد من غير أي مكتبة.</p><ul><li>أول سيرفر</li><li>قراءة جسم الطلب</li><li>الـ route</li></ul></section>
+<section><h2>اليوم 2: Express</h2><p>تبني API منظم بـ routes وmiddleware.</p><ul><li>routes ومعاملات</li><li>middleware</li><li>معالج الأخطاء</li></ul></section>
+<section><h2>اليوم 3: استقبال الـ webhooks بأمان</h2><p>تتأكد إن الـ webhook حقيقي، وتعالجه مرة واحدة، وترد بسرعة.</p><ul><li>التحقق من التوقيع</li><li>Express والجسم الخام</li><li>التكرار والرد السريع</li></ul></section>
+<section><h2>اليوم 4: التحقق من البيانات</h2><p>ترفض البيانات الغلط برسالة مفيدة قبل ما توصل لقاعدتك.</p><ul><li>schema بـ Zod</li><li>نفس الفكرة من غير مكتبة</li><li>400 ولا 422؟ وشكل الأخطاء</li></ul></section>
+<section><h2>اليوم 5: تشغيل السيرفر صح</h2><p>سيرفر بيقوم ويقفل وينكشف للنت بأمان.</p><ul><li>health والإيقاف بنظافة</li><li>أمان أساسي</li><li>من جهازك للنت</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مستقبل webhooks حقيقي جاهز للإنتاج.</p></section>
+<nav><a href="w17.html">الأسبوع السابق</a> <a href="w19.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

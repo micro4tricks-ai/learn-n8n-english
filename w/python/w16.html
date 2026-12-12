@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 16: الـ Web scraping ومشروع الشهر · بايثون للأتمتة والويب</title>
+<meta name="description" content="تسحب بيانات من مواقع بشكل مسؤول وقانوني (robots.txt والشروط والسرعة)، بـ requests وBeautiful Soup للصفحات العادية وPlaywright للصفحات اللي بتتبني بـ JavaScript، وتلاقي الـ API المخفي، وتبني مراقب أسعار بيبلّغك بالتغيير — مشروع الشهر الرابع.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w16.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
+<meta property="og:title" content="الأسبوع 16: الـ Web scraping ومشروع الشهر · بايثون للأتمتة والويب">
+<meta property="og:description" content="تسحب بيانات من مواقع بشكل مسؤول وقانوني (robots.txt والشروط والسرعة)، بـ requests وBeautiful Soup للصفحات العادية وPlaywright للصفحات اللي بتتبني بـ JavaScript، وتلاقي الـ API المخفي، وتبني مراقب أسعار بيبلّغك بالتغيير — مشروع الشهر الرابع.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w16.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 16: الـ Web scraping ومشروع الشهر</h1>
+<p>تسحب بيانات من مواقع بشكل مسؤول وقانوني (robots.txt والشروط والسرعة)، بـ requests وBeautiful Soup للصفحات العادية وPlaywright للصفحات اللي بتتبني بـ JavaScript، وتلاقي الـ API المخفي، وتبني مراقب أسعار بيبلّغك بالتغيير — مشروع الشهر الرابع.</p>
+<p><a class="link-btn" href="../../python.html#journey?w=16">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: قبل ما تسحب: الأخلاق والقانون والاستكشاف</h2><p>تعرف امتى الـ scraping مقبول، وتقرا robots.txt بالكود، وتستكشف الصفحة في DevTools، وتدوّر على API رسمي الأول.</p><ul><li>القواعد الذهبية</li><li>robots.txt بالكود</li><li>استكشف الصفحة الأول</li></ul></section>
+<section><h2>اليوم 2: Beautiful Soup</h2><p>تحوّل HTML لشجرة تدوّر فيها بـ find وselect، وتطلّع النصوص والـ attributes، وتحوّل اللينكات النسبية لكاملة.</p><ul><li>من HTML لشجرة</li><li>find وselect والتنقل</li><li>اللينكات النسبية والنضافة</li></ul></section>
+<section><h2>اليوم 3: سحب موقع كامل بالصفحات</h2><p>تمشي على كل صفحات قسم بلينك «next»، وتدخل صفحات التفاصيل، بـ Session وتأخير وcache، وتحفظ النتيجة CSV وExcel.</p><ul><li>لينك next لحد ما يخلص</li><li>cache: متطلبش نفس الصفحة مرتين</li><li>صفحات التفاصيل والحفظ</li></ul></section>
+<section><h2>اليوم 4: الصفحات اللي بتتبني بـ JavaScript: Playwright</h2><p>تسحب من صفحات مبتظهرش بياناتها في الـ HTML الأصلي، بمتصفح حقيقي من Python (Playwright): تستنى العناصر، وتدوس وتملا فورمز، وتاخد screenshot وPDF — وتدوّر على الـ API المخفي الأول.</p><ul><li>ليه requests مش كفاية أحيانًا</li><li>أول سكربت Playwright</li><li>تدوس وتملا وتصوّر</li></ul></section>
+<section><h2>اليوم 5: مراقبة التغييرات والصيانة</h2><p>تحوّل الـ scraper لمراقب: يحفظ لقطة كل مرة، ويقارنها باللي فاتت (سعر نزل، منتج جديد، اتشال)، ويبلّغك، ويقاوم تغيير شكل الموقع.</p><ul><li>لقطة ومقارنة</li><li>لما الموقع يغيّر شكله</li><li>تشغيل دوري وتنبيه</li></ul></section>
+<section><h2>اليوم 6: مشروع الشهر الرابع واختبار الأسبوع</h2><p>تبني مراقب أسعار كامل بالويب كله اللي اتعلمته الشهر ده، وتعدّي اختبار الأسبوع عشان امتحان الشهر يفتح.</p></section>
+<nav><a href="w15.html">الأسبوع السابق</a> <a href="w17.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

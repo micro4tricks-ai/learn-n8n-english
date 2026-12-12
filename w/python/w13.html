@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 13: HTTP والـ APIs بـ requests · بايثون للأتمتة والويب</title>
+<meta name="description" content="تفهم HTTP من جوه (الطلب والرد والـ status والـ headers)، وتنادي أي API بـ requests بأمان (timeout وأخطاء ومفاتيح في .env)، وتلف على الصفحات وتحترم حدود الطلبات، وتتحقق من توقيع webhook، وتبعت بيانات لـ n8n وTelegram — نفس اللي بتعمله HTTP Request node بس بالكود.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w13.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
+<meta property="og:title" content="الأسبوع 13: HTTP والـ APIs بـ requests · بايثون للأتمتة والويب">
+<meta property="og:description" content="تفهم HTTP من جوه (الطلب والرد والـ status والـ headers)، وتنادي أي API بـ requests بأمان (timeout وأخطاء ومفاتيح في .env)، وتلف على الصفحات وتحترم حدود الطلبات، وتتحقق من توقيع webhook، وتبعت بيانات لـ n8n وTelegram — نفس اللي بتعمله HTTP Request node بس بالكود.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w13.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 13: HTTP والـ APIs بـ requests</h1>
+<p>تفهم HTTP من جوه (الطلب والرد والـ status والـ headers)، وتنادي أي API بـ requests بأمان (timeout وأخطاء ومفاتيح في .env)، وتلف على الصفحات وتحترم حدود الطلبات، وتتحقق من توقيع webhook، وتبعت بيانات لـ n8n وTelegram — نفس اللي بتعمله HTTP Request node بس بالكود.</p>
+<p><a class="link-btn" href="../../python.html#journey?w=13">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: HTTP من جوه</h2><p>تقرا أي طلب ورد HTTP: الـ method والـ URL والـ query والـ headers والـ body والـ status، وتعرف الـ status codes المهمة.</p><ul><li>طلب ورد</li><li>أجزاء الـ URL</li><li>الـ status codes</li></ul></section>
+<section><h2>اليوم 2: requests</h2><p>تعمل GET وPOST بـ requests، بـ params وjson وheaders، وtimeout دايمًا، وتتعامل مع الأخطاء بـ raise_for_status، وتستخدم Session.</p><ul><li>GET وJSON</li><li>POST وheaders</li><li>الأخطاء وSession</li></ul></section>
+<section><h2>اليوم 3: المصادقة والأسرار والتوقيعات</h2><p>تبعت API key وBearer token وBasic auth صح، وتفهم OAuth2 بالكلام، وتحفظ الأسرار في .env، وتتحقق من توقيع webhook بـ HMAC.</p><ul><li>أشكال المصادقة</li><li>OAuth2 بالكلام</li><li>توقيع الـ webhook بـ HMAC</li></ul></section>
+<section><h2>اليوم 4: الصفحات وحدود الطلبات وإعادة المحاولة</h2><p>تجيب كل البيانات من API بيقسّمها صفحات (page وoffset وcursor)، وتحترم 429 وRetry-After، وتعيد المحاولة أوتوماتيك بـ HTTPAdapter.</p><ul><li>3 أشكال للصفحات</li><li>429 وRetry-After</li><li>إعادة المحاولة أوتوماتيك</li></ul></section>
+<section><h2>اليوم 5: Python مع n8n وTelegram</h2><p>تبعت بيانات من Python لـ workflow في n8n عن طريق Webhook، وتبعت رسايل Telegram من بوت، وتفهم امتى تكتب Python لوحده وامتى تخليه جزء من n8n.</p><ul><li>Python → n8n Webhook</li><li>Telegram Bot API</li><li>Python ولا n8n؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني جامع بيانات من API حقيقي من أوله لآخره، وتعدّي الاختبار.</p></section>
+<nav><a href="w12.html">الأسبوع السابق</a> <a href="w14.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

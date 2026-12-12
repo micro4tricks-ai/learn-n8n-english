@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 2: النصوص والأرقام والعمليات · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تتحكم في النصوص (تقطيع، بحث، تنضيف، template literals) والأرقام (الحساب والتقريب وMath ومشكلة الكسور)، وتستخدم عمليات المقارنة والمنطق صح — الأساس اللي هتنضّف بيه أي بيانات جاية من فورم أو شيت أو API.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w02.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w02.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w02.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w02.html">
+<meta property="og:title" content="الأسبوع 2: النصوص والأرقام والعمليات · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تتحكم في النصوص (تقطيع، بحث، تنضيف، template literals) والأرقام (الحساب والتقريب وMath ومشكلة الكسور)، وتستخدم عمليات المقارنة والمنطق صح — الأساس اللي هتنضّف بيه أي بيانات جاية من فورم أو شيت أو API.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w02.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w02.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 2: النصوص والأرقام والعمليات</h1>
+<p>تتحكم في النصوص (تقطيع، بحث، تنضيف، template literals) والأرقام (الحساب والتقريب وMath ومشكلة الكسور)، وتستخدم عمليات المقارنة والمنطق صح — الأساس اللي هتنضّف بيه أي بيانات جاية من فورم أو شيت أو API.</p>
+<p><a class="link-btn" href="../../js.html#journey?w=2">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: النصوص من جوه: الطول والحروف والتقطيع</h2><p>تقرا حروف النص وتقطّع منه أجزاء بـ slice وتعرف إن النص مبيتغيرش.</p><ul><li>3 طرق تكتب نص</li><li>length والحروف بالفهرس</li><li>slice: قطّع جزء</li><li>النص مبيتغيرش (immutable)</li><li>النص العربي والاتجاه</li></ul></section>
+<section><h2>اليوم 2: methods النصوص للتنضيف والبحث</h2><p>تنضّف نصوص حقيقية وتدوّر فيها وتقطّعها وتجمّعها: trim وcase وincludes وsplit وjoin وreplaceAll وpadStart.</p><ul><li>trim والحروف الكبيرة والصغيرة</li><li>البحث: includes وstartsWith وindexOf</li><li>split وjoin</li><li>replace وreplaceAll</li><li>padStart وrepeat للتنسيق</li></ul></section>
+<section><h2>اليوم 3: الأرقام والحساب</h2><p>تحسب صح: العمليات الأساسية والباقي والأس، وترتيب العمليات، والتقريب، ومشكلة الكسور العشرية في الفلوس.</p><ul><li>العمليات الأساسية والباقي والأس</li><li>ترتيب العمليات والأقواس</li><li>مشكلة الكسور العشرية</li><li>Math: التقريب والأقصى والعشوائي</li><li>النسب المئوية والخصومات</li></ul></section>
+<section><h2>اليوم 4: المقارنة والمنطق</h2><p>تقارن صح بـ === و&lt;، وتجمع شروط بـ &amp;&amp; و|| و!، وتستخدم ?? و?. و<code>? :</code> من غير ما تقع في فخاخ ==.</p><ul><li>=== و!== دايمًا</li><li>أكبر وأصغر ومقارنة النصوص</li><li>&amp;&amp; و|| و!</li><li>?? و?. : البيانات الناقصة</li><li>الشرط في سطر: ? :</li></ul></section>
+<section><h2>اليوم 5: مشروع صغير: منظّف بيانات العملاء</h2><p>تجمع النصوص والأرقام والمنطق في أداة بتنضّف وتتحقق من صف بيانات عميل وتطلّع تقرير.</p><ul><li>قبل الكود: القواعد مكتوبة</li><li>أول حرف كبير في كل كلمة</li><li>تحقق بسيط من الإيميل والموبايل</li><li>صف واحد من الأول للآخر</li><li>التقرير في الآخر</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع النصوص والأرقام والمنطق، وتسلّم أداة تنضيف كاملة، وتعدّي اختبار الأسبوع.</p></section>
+<nav><a href="w01.html">الأسبوع السابق</a> <a href="w03.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 8: الأخطاء والـ Debugging وأدوات المطوّر ومشروع الشهر · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تقرا رسالة أي خطأ وتعرف مكانه وسببه، وتمسك الأخطاء بـ try/catch/finally وترمي أخطاء واضحة بنفسك، وتستخدم DevTools (breakpoints وwatch وNetwork) وdebugger في Node، وتسجّل لوجات مفيدة — وتسلّم مشروع الشهر التاني: أداة بيانات قوية مبتقعش.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w08.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w08.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w08.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w08.html">
+<meta property="og:title" content="الأسبوع 8: الأخطاء والـ Debugging وأدوات المطوّر ومشروع الشهر · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تقرا رسالة أي خطأ وتعرف مكانه وسببه، وتمسك الأخطاء بـ try/catch/finally وترمي أخطاء واضحة بنفسك، وتستخدم DevTools (breakpoints وwatch وNetwork) وdebugger في Node، وتسجّل لوجات مفيدة — وتسلّم مشروع الشهر التاني: أداة بيانات قوية مبتقعش.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w08.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w08.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 8: الأخطاء والـ Debugging وأدوات المطوّر ومشروع الشهر</h1>
+<p>تقرا رسالة أي خطأ وتعرف مكانه وسببه، وتمسك الأخطاء بـ try/catch/finally وترمي أخطاء واضحة بنفسك، وتستخدم DevTools (breakpoints وwatch وNetwork) وdebugger في Node، وتسجّل لوجات مفيدة — وتسلّم مشروع الشهر التاني: أداة بيانات قوية مبتقعش.</p>
+<p><a class="link-btn" href="../../js.html#journey?w=8">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: قراية رسالة الخطأ</h2><p>تعرف أنواع الأخطاء الأساسية وتقرا الرسالة والـ stack عشان توصل للسطر والسبب في ثواني.</p><ul><li>الخطأ صاحبك مش عدوك</li><li>أشهر 4 أنواع</li><li>الـ stack trace: الطريق للخطأ</li><li>أخطاء من غير رسالة: النتيجة الغلط</li><li>اسأل السؤال الصح</li></ul></section>
+<section><h2>اليوم 2: try وcatch وfinally وthrow</h2><p>تمسك الأخطاء المتوقعة بأدب، وترمي أخطاء برسائل واضحة، وتنضّف في finally، ومتبلعش أخطاء بصمت.</p><ul><li>try/catch: خطة بديلة</li><li>throw: ارمي خطأ واضح</li><li>finally: اللي لازم يحصل في كل الأحوال</li><li>متبلعش الأخطاء</li><li>أخطاء بأنواعك (custom errors)</li></ul></section>
+<section><h2>اليوم 3: DevTools: الـ debugging في المتصفح</h2><p>توقف الكود عند سطر وتشوف القيم وتمشي خطوة خطوة، وتشوف الطلبات في Network، وتستخدم console بذكاء.</p><ul><li>breakpoints: وقّف الكود</li><li>تمشي خطوة خطوة</li><li>Watch وconditional breakpoints</li><li>Network: شوف الطلبات</li><li>console بذكاء</li></ul></section>
+<section><h2>اليوم 4: الـ debugging في Node واللوجات</h2><p>تعمل debug لسكربتات Node من VS Code، وتكتب لوجات مفيدة بمستويات وسياق، وتخلي السكربت يقول نجح ولا فشل للي شغّله.</p><ul><li>VS Code يعمل debug لـ Node</li><li>مستويات اللوج</li><li>لوج مفيد = سياق</li><li>exit code: قول للي شغّلك</li><li>الأخطاء اللي محدش مسكها</li></ul></section>
+<section><h2>اليوم 5: الكود الدفاعي والاختبار البسيط</h2><p>تكتب كود بيتوقّع البيانات الغلط (يتحقق في الحدود، ويفشل بدري بوضوح)، وتختبر دوالك بـ node:test وassert من غير مكتبات.</p><ul><li>اتحقق في الحدود</li><li>افشل بدري وبوضوح</li><li>assert: افتراضات مكتوبة</li><li>node:test: اختبارات من غير مكتبات</li><li>اختبر الحالات الغريبة</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر التاني ومشروعه والاختبار</h2><p>تراجع الشهر (الكائنات وJSON والدوال وmethods المصفوفات والأخطاء)، وتسلّم مشروع الشهر التاني، وتعدّي اختبار الأسبوع وبعده امتحان الشهر.</p></section>
+<nav><a href="w07.html">الأسبوع السابق</a> <a href="w09.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

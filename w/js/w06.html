@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 6: الدوال والنطاق والـ Closures · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تكتب دوال نضيفة بمدخلات ومخرجات واضحة (وقيم افتراضية وrest وdestructuring)، وتفهم الـ arrow functions والنطاق والـ closures والـ callbacks والدوال اللي بترجّع دوال — أساس كل كود أتمتة قابل لإعادة الاستخدام.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w06.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w06.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w06.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w06.html">
+<meta property="og:title" content="الأسبوع 6: الدوال والنطاق والـ Closures · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تكتب دوال نضيفة بمدخلات ومخرجات واضحة (وقيم افتراضية وrest وdestructuring)، وتفهم الـ arrow functions والنطاق والـ closures والـ callbacks والدوال اللي بترجّع دوال — أساس كل كود أتمتة قابل لإعادة الاستخدام.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w06.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w06.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 6: الدوال والنطاق والـ Closures</h1>
+<p>تكتب دوال نضيفة بمدخلات ومخرجات واضحة (وقيم افتراضية وrest وdestructuring)، وتفهم الـ arrow functions والنطاق والـ closures والـ callbacks والدوال اللي بترجّع دوال — أساس كل كود أتمتة قابل لإعادة الاستخدام.</p>
+<p><a class="link-btn" href="../../js.html#journey?w=6">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: الدالة: اسم لشغل بيتكرر</h2><p>تعرّف دوال وتناديها، وتفهم المدخلات (parameters) والمخرجات (return) وليه الدالة تعمل حاجة واحدة.</p><ul><li>تعريف ونداء</li><li>return: الدالة بترجّع قيمة</li><li>parameters وarguments</li><li>الدالة تعمل حاجة واحدة</li><li>الـ hoisting وإمتى الدالة متاحة</li></ul></section>
+<section><h2>اليوم 2: المدخلات الذكية: افتراضي وكائن وrest</h2><p>تدّي الدوال قيم افتراضية، وتبعت لها إعدادات ككائن مفكوك، وتاخد عدد مفتوح من القيم.</p><ul><li>القيم الافتراضية</li><li>كائن إعدادات بدل مدخلات كتير</li><li>rest: عدد مفتوح من القيم</li><li>ترجّع أكتر من قيمة</li><li>الدالة النقية (pure)</li></ul></section>
+<section><h2>اليوم 3: Arrow functions والدوال كقيم</h2><p>تكتب arrow functions صح، وتبعت دوال لدوال (callbacks)، وتخزّن دوال في متغيرات وكائنات ومصفوفات.</p><ul><li>شكل الـ arrow function</li><li>الدوال قيم زي أي قيمة</li><li>callbacks: ابعت دالة تتنفّذ بعدين</li><li>اكتب دالة بتاخد callback</li><li>this والـ arrow functions</li></ul></section>
+<section><h2>اليوم 4: النطاق والـ Closures</h2><p>تفهم مين يشوف أنهي متغير، وإزاي الدالة بتفتكر المتغيرات اللي حواليها (closure)، وتستخدم ده في عدّادات وcache وإعدادات.</p><ul><li>النطاق: من جوه بيشوف برّه</li><li>الـ Closure: الدالة بتفتكر</li><li>دوال بتصنع دوال</li><li>cache بالـ closure (memoize)</li><li>فخ الـ closure في اللوب</li></ul></section>
+<section><h2>اليوم 5: مشروع: مكتبة أدوات تنضيف وتنسيق</h2><p>تجمع الأسبوع في مكتبة دوال صغيرة نقية وقابلة لإعادة الاستخدام، بأسماء واضحة واختبارات، تستخدمها في كل مشاريعك الجاية.</p><ul><li>ليه مكتبة خاصة بيك</li><li>دوال النصوص</li><li>دوال الأرقام والفلوس</li><li>دوال القوايم</li><li>اختبر مكتبتك</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع الدوال والنطاق والـ closures، وتسلّم مكتبة مختبرة ومشروع بيستخدمها، وتعدّي اختبار الأسبوع.</p></section>
+<nav><a href="w05.html">الأسبوع السابق</a> <a href="w07.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

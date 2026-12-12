@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 9: الملفات والفولدرات · بايثون للأتمتة والويب</title>
+<meta name="description" content="تقرا وتكتب ملفات نصية وJSON صح (والعربي سليم)، وتتعامل مع المسارات بـ pathlib، وتنظّم وتنسخ وتنقل فولدرات كاملة بأمان، وتدوّر على ملفات وتكشف المكرر، وتضغط وتفك zip — أول أتمتة حقيقية لشغلك اليومي.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w09.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
+<meta property="og:title" content="الأسبوع 9: الملفات والفولدرات · بايثون للأتمتة والويب">
+<meta property="og:description" content="تقرا وتكتب ملفات نصية وJSON صح (والعربي سليم)، وتتعامل مع المسارات بـ pathlib، وتنظّم وتنسخ وتنقل فولدرات كاملة بأمان، وتدوّر على ملفات وتكشف المكرر، وتضغط وتفك zip — أول أتمتة حقيقية لشغلك اليومي.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w09.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 9: الملفات والفولدرات</h1>
+<p>تقرا وتكتب ملفات نصية وJSON صح (والعربي سليم)، وتتعامل مع المسارات بـ pathlib، وتنظّم وتنسخ وتنقل فولدرات كاملة بأمان، وتدوّر على ملفات وتكشف المكرر، وتضغط وتفك zip — أول أتمتة حقيقية لشغلك اليومي.</p>
+<p><a class="link-btn" href="../../python.html#journey?w=9">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: قراءة وكتابة الملفات</h2><p>تفتح ملف بالوضع الصح والـ encoding الصح جوه with، وتقرا كله أو سطر سطر، وتكتب وتضيف.</p><ul><li>open جوه with، ودايمًا utf-8</li><li>سطر سطر</li><li>كتابة قايمة، وprint لملف</li><li>الكتابة الآمنة (atomic write)</li></ul></section>
+<section><h2>اليوم 2: المسارات بـ pathlib</h2><p>تبني مسارات صح على أي نظام بـ Path و<code>/</code>، وتاخد الاسم والامتداد والفولدر، وتعمل فولدرات، وتدوّر بـ glob.</p><ul><li>Path و/</li><li>فولدرات وملفات</li><li>glob وrglob</li><li>glob وrglob ودمج المسارات</li></ul></section>
+<section><h2>اليوم 3: تنظيم الفولدرات بأمان</h2><p>تنسخ وتنقل وتغيّر أسماء وتمسح بـ shutil وpathlib، ودايمًا بتجرّب بـ dry run الأول، وتعرف حجم وتاريخ أي ملف.</p><ul><li>نسخ ونقل وإعادة تسمية</li><li>dry run قبل أي حاجة خطيرة</li><li>الحجم والتاريخ</li><li>نسخة احتياطية قبل أي تعديل</li></ul></section>
+<section><h2>اليوم 4: البحث في الملفات وكشف المكرر</h2><p>تلف على شجرة فولدرات كاملة، وتدوّر على كلام جوه الملفات، وتكشف الملفات المكررة بالـ hash حتى لو أساميها مختلفة.</p><ul><li>os.walk وrglob</li><li>البحث جوه الملفات</li><li>الملفات المكررة بالـ hash</li><li>اكتشاف الملفات المكررة بذكاء</li></ul></section>
+<section><h2>اليوم 5: JSON في ملفات، وzip، والترميزات</h2><p>تحفظ بياناتك في ملف JSON وترجّعها، وتقرا إعدادات TOML، وتضغط وتفك zip، وتتعامل مع ملفات عربي قديمة بترميز Windows.</p><ul><li>json.dump وjson.load</li><li>إعدادات TOML</li><li>zip والترميز العربي القديم</li><li>الترميز والـ BOM وملفات zip</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني أداة تنظيم ملفات حقيقية آمنة، وتعدّي اختبار الأسبوع.</p></section>
+<nav><a href="w08.html">الأسبوع السابق</a> <a href="w10.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

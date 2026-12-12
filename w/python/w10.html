@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 10: Regex وتنضيف النصوص · بايثون للأتمتة والويب</title>
+<meta name="description" content="تكتب Regular Expressions تلاقي وتطلّع وتبدّل أي شكل في النص: أرقام موبايلات وإيميلات وتواريخ وأسعار وسطور لوج، وتنضّف النص العربي (التشكيل والألف والأرقام الهندي) — وتعرف امتى متستخدمش Regex خالص.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w10.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
+<meta property="og:title" content="الأسبوع 10: Regex وتنضيف النصوص · بايثون للأتمتة والويب">
+<meta property="og:description" content="تكتب Regular Expressions تلاقي وتطلّع وتبدّل أي شكل في النص: أرقام موبايلات وإيميلات وتواريخ وأسعار وسطور لوج، وتنضّف النص العربي (التشكيل والألف والأرقام الهندي) — وتعرف امتى متستخدمش Regex خالص.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w10.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 10: Regex وتنضيف النصوص</h1>
+<p>تكتب Regular Expressions تلاقي وتطلّع وتبدّل أي شكل في النص: أرقام موبايلات وإيميلات وتواريخ وأسعار وسطور لوج، وتنضّف النص العربي (التشكيل والألف والأرقام الهندي) — وتعرف امتى متستخدمش Regex خالص.</p>
+<p><a class="link-btn" href="../../python.html#journey?w=10">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: أول Regex: رموز وكميات</h2><p>تستخدم re.search وre.findall، وتفهم \d و\w و\s و. والكميات + و* و? و{n,m} والأقواس المربعة و^ و$.</p><ul><li>search وfindall</li><li>الرموز الأساسية</li><li>الكميات والمراسي</li><li>regex مقروء: re.VERBOSE وcompile</li></ul></section>
+<section><h2>اليوم 2: المجموعات والتطابقات</h2><p>تطلّع أجزاء من التطابق بالأقواس والأسماء، وتلف على التطابقات بـ finditer، وتستخدم | والكميات الكسولة.</p><ul><li>الأقواس بتمسك أجزاء</li><li>أسماء للمجموعات وfinditer</li><li>| والجشع والكسل</li><li>مجموعات بأسماء وfindall</li></ul></section>
+<section><h2>اليوم 3: الاستبدال والتقسيم والـ flags</h2><p>تبدّل بـ re.sub (بأجزاء من التطابق أو بدالة)، وتقسّم بـ re.split، وتستخدم IGNORECASE وMULTILINE وVERBOSE وcompile.</p><ul><li>re.sub</li><li>استبدال بدالة</li><li>split والـ flags وcompile</li><li>re.sub بدالة ومجموعات مش محفوظة</li></ul></section>
+<section><h2>اليوم 4: تنضيف بيانات حقيقية (والعربي)</h2><p>توحّد أرقام الموبايل والتواريخ والأسعار المكتوبة بأشكال مختلفة، وتنضّف النص العربي: التشكيل وأشكال الألف والياء والتاء المربوطة والأرقام الهندي.</p><ul><li>توحيد أرقام الموبايل</li><li>الأرقام الهندي والتواريخ</li><li>تطبيع النص العربي</li><li>unicodedata وتطبيع النص</li></ul></section>
+<section><h2>اليوم 5: تحليل نصوص شبه منظمة، وامتى مستخدمش Regex</h2><p>تطلّع حقول من رسايل وفواتير ولوجات، وتتحقق من المدخلات، وتعرف إن JSON وCSV وHTML ليهم أدوات أحسن من Regex، وتتجنب الأنماط اللي بتعلّق.</p><ul><li>رسايل بشكل ثابت</li><li>التحقق من المدخلات</li><li>امتى مستخدمش Regex</li><li>تحليل نص لقطع (tokenize)</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تنضّف بيانات عملاء حقيقية الشكل من نص متلخبط لبيانات جاهزة، وتعدّي الاختبار.</p></section>
+<nav><a href="w09.html">الأسبوع السابق</a> <a href="w11.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>
