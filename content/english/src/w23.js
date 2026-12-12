@@ -24,7 +24,7 @@ module.exports = {
         B('اكتب 7 جمل بكلمات النهارده.', 'Write 7 sentences with today\'s words.')
       ],
       words: ['portfolio', 'hobbies / interests', 'application (app)', 'content(s)', 'store', 'drive', 'thumbnail'],
-      read: [{ lib: 'GitHub Pages', what: B('اقرا صفحة البداية وفكّر تنشر البورتفوليو عليها.', 'Read the getting-started page and consider publishing your portfolio there.') }],
+      read: [{ t: 'GitHub Pages', url: 'https://docs.github.com/en/pages/quickstart', what: B('اقرا صفحة البداية وفكّر تنشر البورتفوليو عليها.', 'Read the getting-started page and consider publishing your portfolio there.') }],
       challenge: B('انشر صفحة بورتفوليو بسيطة (GitHub Pages أو README في بروفايلك) فيها 3 مشاريع بالإنجليزي.', 'Publish a simple portfolio page (GitHub Pages or your profile README) with 3 projects in English.'),
       quiz: [
         { q: B('أحسن عنوان مشروع في البورتفوليو:', 'The best portfolio project title:'), o: ['Project 1', 'Invoice Reminder Bot — 30% fewer late payments', 'My code'], a: 1, why: B('بيقول الفايدة.', 'It states the benefit.') },

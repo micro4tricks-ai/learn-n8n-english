@@ -74,7 +74,7 @@ module.exports = {
         W('upstream', 'المشروع الأصلي', 'the original project', 'The fix was merged upstream.'),
         W('fork', 'نسخة منفصلة من المشروع', 'your own copy of a project', 'I tested it in my fork.')
       ],
-      read: [{ lib: 'GitHub Docs', what: B('اقرا «Contributing to a project».', 'Read «Contributing to a project».') }],
+      read: [{ t: 'GitHub Docs', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project', what: B('اقرا «Contributing to a project».', 'Read «Contributing to a project».') }],
       challenge: B('ساهم مساهمة حقيقية صغيرة بالإنجليزي في مشروع مفتوح المصدر (تصحيح توثيق، ترجمة، أو bug صغير): اقرا الدليل، افتح issue لو لازم، واكتب PR description بالهيكل.', 'Make a small real contribution in English to an open-source project (a docs fix, a translation or a small bug): read the guide, open an issue if needed, and write a PR description with the structure.'),
       quiz: [
         Q(B('قبل تغيير كبير:', 'Before a big change:'), ['open an issue and ask', 'send 2,000 lines', 'fork silently forever'], 0, B('سؤال.', 'Ask.')),

@@ -106,7 +106,7 @@ module.exports = {
         B('اكتب 7 جمل بكلمات النهارده.', 'Write 7 sentences with today\'s words.')
       ],
       words: ['fewer / less', 'who / whom', 'file', 'path', 'read / write', 'API', 'JSON'],
-      read: [{ lib: 'Write the Docs Guide', what: B('اقرا صفحة عن «Writing a design doc» أو «Beginner\'s guide to writing documentation».', 'Read a page about writing design docs, or the "Beginner\'s guide to writing documentation".') }],
+      read: [{ t: 'Write the Docs Guide', url: 'https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/', what: B('اقرا صفحة عن «Writing a design doc» أو «Beginner\'s guide to writing documentation».', 'Read a page about writing design docs, or the "Beginner\'s guide to writing documentation".') }],
       challenge: B('اكتب مقال تقني كامل (800+ كلمة) بالإنجليزي عن مشروعك، وانشره على DEV أو Medium أو مدونتك.', 'Write a complete English technical article (800+ words) about your project and publish it on DEV, Medium or your blog.'),
       quiz: [
         { q: B('الفقرة الكويسة بتبدأ بـ:', 'A good paragraph starts with:'), o: [B('جملة موضوع', 'a topic sentence'), B('مثال', 'an example'), B('سؤال عشوائي', 'a random question')], a: 0, why: B('الفكرة الأول.', 'The idea first.') },

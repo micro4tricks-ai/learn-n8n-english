@@ -170,7 +170,7 @@ module.exports = {
         W('review session', 'وقت ثابت لمراجعة الملاحظات', 'a set time to go over your notes', 'My review session is on Sunday.'),
         W('reading log', 'سجل باللي قريته وخلاصته', 'a record of what you read and its takeaway', 'Add the article to the reading log.')
       ],
-      read: ['lib:Anki', { lib: 'Markdown Guide', what: B('اتعلم العناوين والقوايم واللينكات.', 'Learn headings, lists and links.') }],
+      read: ['lib:Anki', { t: 'Markdown Guide', url: 'https://www.markdownguide.org/basic-syntax/', what: B('اتعلم العناوين والقوايم واللينكات.', 'Learn headings, lists and links.') }],
       challenge: B('خلّي قاعدة المعرفة شغالة: 25 ملاحظة مترابطة من الشهر، reading log، 30 بطاقة Anki، وأول review session موثقة.', 'Get your knowledge base running: 25 linked notes from this month, a reading log, 30 Anki cards and a documented first review session.'),
       quiz: [
         Q(B('backlink بيوريك:', 'A backlink shows:'), ['which notes point to this note', 'the note’s size', 'the author'], 0, B('روابط راجعة.', 'Reverse links.')),

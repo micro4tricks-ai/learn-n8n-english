@@ -145,7 +145,7 @@ module.exports = {
         W('approval', 'موافقة', 'official permission', 'We need approval by Thursday.'),
         W('budget request', 'طلب ميزانية', 'a formal request for money', 'The budget request is USD 18,000.')
       ],
-      read: [{ lib: 'Google Developer Documentation Style Guide', what: B('راجع قسم الإيجاز والوضوح.', 'Review the section on concision and clarity.') }],
+      read: [{ t: 'Google Developer Documentation Style Guide', url: 'https://developers.google.com/style/highlights', what: B('راجع قسم الإيجاز والوضوح.', 'Review the section on concision and clarity.') }],
       challenge: B('اكتب decision memo بالإنجليزي (صفحة) لقرار حقيقي: BLUF، 3 اختيارات منهم do nothing، مقارنة بالأرقام، توصية، risk register، contingency، وطلب نعم/لأ بميعاد.', 'Write an English decision memo (one page) for a real decision: BLUF, 3 options including do nothing, a numeric comparison, a recommendation, a risk register, a contingency and a yes/no request with a deadline.'),
       quiz: [
         Q(B('اختيار لازم يكون موجود:', 'An option that should be included:'), ['do nothing', 'a joke option', 'none'], 0, B('مقارنة عادلة.', 'A fair comparison.')),

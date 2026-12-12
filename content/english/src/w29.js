@@ -69,7 +69,7 @@ module.exports = {
         W('out of scope', 'بره النطاق المتفق عليه', 'outside the agreed area', 'Phone orders are out of scope.'),
         W('deferred', 'متأجل لبعدين', 'postponed to later', 'SMS support is deferred to phase 2.')
       ],
-      read: ['lib:Google Technical Writing Courses', { lib: 'The Scrum Guide', what: B('شوف إزاي الأهداف بتتكتب.', 'See how goals are written.') }],
+      read: ['lib:Google Technical Writing Courses', { t: 'The Scrum Guide', url: 'https://scrumguides.org/scrum-guide.html', what: B('شوف إزاي الأهداف بتتكتب.', 'See how goals are written.') }],
       challenge: B('اكمل الـ design doc: أهداف بأرقام وsuccess metrics، و4 non-goals، وin/out of scope، وassumptions — وخلّي حد يقراه ويقولك فهم إيه اللي مش هيتعمل.', 'Complete the design doc: goals with numbers and success metrics, 4 non-goals, in/out of scope, and assumptions — have someone read it and tell you what they understood will not be done.'),
       quiz: [
         Q(B('هدف قابل للقياس:', 'A measurable goal:'), ['«Lost orders under 0.1% in campaigns»', '«Better reliability»', '«Nice system»'], 0, B('رقم.', 'A number.')),

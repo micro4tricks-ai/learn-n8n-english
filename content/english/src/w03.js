@@ -77,7 +77,7 @@ module.exports = {
         { u: B('ملخص «امبارح عملت إيه»', 'A "what I did yesterday" summary'), p: 'Yesterday I fixed the login bug.\nI wrote two unit tests.\nI didn\'t finish the report, so I will do it today.' }
       ],
       words: ['past simple', 'irregular verb', 'early / late', 'launch', 'timestamp', 'duration', 'delay / pause'],
-      read: [{ lib: 'Perfect English Grammar', what: B('اقرا درس «Past simple» وافتح جدول الأفعال الشاذة واحفظ منه 10.', 'Read the "Past simple" lesson, open the irregular verbs list and learn 10 of them.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/past-simple.html', what: B('اقرا درس «Past simple» وافتح جدول الأفعال الشاذة واحفظ منه 10.', 'Read the "Past simple" lesson, open the irregular verbs list and learn 10 of them.') }],
       challenge: B('اكتب «قصة bug» حصلت لك في 8 جمل بالماضي: إيه اللي حصل، ولقيت السبب إزاي، وصلّحته إزاي.', 'Write the story of a bug you had in 8 past-tense sentences: what happened, how you found the cause, and how you fixed it.'),
       quiz: [
         { q: B('ماضي build إيه؟', 'What is the past of build?'), o: ['builded', 'built', 'build'], a: 1, why: B('build فعل شاذ: build ← built.', 'build is irregular: build → built.') },
@@ -125,7 +125,7 @@ module.exports = {
         B('اكتب رسالة حالة (status update) من 3 سطور عن مهمة شغال عليها.', 'Write a 3-line status update about a task you are working on.')
       ],
       words: ['present continuous', 'participle', 'infinitive', 'in advance', 'as soon as possible', 'book (a table / a flight)', 'ASAP'],
-      read: [{ lib: 'EnglishPage', what: B('اقرا صفحة «Present Continuous» وحل أول تمرين.', 'Read the "Present Continuous" page and do the first exercise.') }],
+      read: [{ t: 'EnglishPage', url: 'https://www.englishpage.com/verbpage/presentcontinuous.html', what: B('اقرا صفحة «Present Continuous» وحل أول تمرين.', 'Read the "Present Continuous" page and do the first exercise.') }],
       challenge: B('سجّل صوتك وانت بتقول «status update» لمدة دقيقة: شغال على إيه، خلصت إيه، وهتعمل إيه بعد كده.', 'Record a one-minute status update: what you are working on, what you finished, and what you will do next.'),
       quiz: [
         { q: B('اختار الصح لشغل بيحصل دلوقتي:', 'Choose the correct sentence for work happening now:'), o: ['I work on the API right now.', 'I\'m working on the API right now.', 'I\'m work on the API right now.'], a: 1, why: B('دلوقتي = am/is/are + ing.', 'Now = am/is/are + ing.') },

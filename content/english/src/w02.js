@@ -55,7 +55,7 @@ module.exports = {
         B('اوصف شاشة التطبيق اللي قدامك في 6 جمل بـ there is/are.', 'Describe the app screen in front of you in 6 sentences with there is/are.')
       ],
       words: ['singular / plural', 'countable / uncountable', 'article (a / an / the)', 'pronoun', 'preposition', 'conjunction', 'clause'],
-      read: [{ lib: 'Perfect English Grammar', what: B('دوّر على «there is / there are» وحل تمرين واحد.', 'Search for "there is / there are" and do one exercise.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/there-is-there-are.html', what: B('دوّر على «there is / there are» وحل تمرين واحد.', 'Search for "there is / there are" and do one exercise.') }],
       challenge: B('اكتب «جولة» في مشروعك لزميل جديد في 8 جمل: There is a folder called…، There are three scripts…', 'Write a tour of your project for a new teammate in 8 sentences: There is a folder called…, There are three scripts…'),
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['There is two bugs in this file.', 'There are two bugs in this file.', 'There be two bugs in this file.'], a: 1, why: B('two bugs جمع، فنستخدم There are.', 'two bugs is plural, so we use There are.') },

@@ -50,7 +50,7 @@ module.exports = {
         B('حط also وeven في مكانهم في 4 جمل: It also fails on Linux. It even fails with an empty file.', 'Put also and even in the right place in 4 sentences: It also fails on Linux. It even fails with an empty file.')
       ],
       words: ['operating system (OS)', 'CPU', 'RAM / memory', 'thread', 'cache', 'storage (full)', 'restart / reboot', { t: 'workaround', m: { ar: 'حل مؤقت لحد ما المشكلة تتصلح', en: 'A temporary fix until the real problem is solved' }, ex: 'As a workaround, restart the app.' }],
-      read: [{ lib: 'GitHub Docs', what: B('دوّر على «About issue and pull request templates» واقرا مثال bug report template.', 'Search for "About issue and pull request templates" and read the bug-report template example.') }],
+      read: [{ t: 'GitHub Docs', url: 'https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/about-issue-and-pull-request-templates', what: B('دوّر على «About issue and pull request templates» واقرا مثال bug report template.', 'Search for "About issue and pull request templates" and read the bug-report template example.') }],
       challenge: B('اعمل issue template لمشروعك (bug_report.md) فيه كل الأقسام.', 'Create an issue template for your project (bug_report.md) with all the sections.'),
       quiz: [
         { q: B('ليه قسم Environment مهم؟', 'Why does the Environment section matter?'), o: [B('عشان المشكلة ممكن تحصل على نظام معيّن بس', 'because the bug may happen only on one system'), B('عشان الشكل', 'for looks'), B('مش مهم', 'it doesn\'t')], a: 0, why: B('من غيره صعب تكرر.', 'Without it, reproduction is hard.') },
@@ -74,7 +74,7 @@ module.exports = {
         B('اكتب «Timeline» لمشكلة في 5 سطور بالأوقات والأزمنة الصح.', 'Write a 5-line "Timeline" of a problem with times and the right tenses.')
       ],
       words: ['fail-safe', 'local / global', 'try / except', 'key / value', 'nested list', 'append', 'constructor'],
-      read: [{ lib: 'Perfect English Grammar', what: B('اقرا «Past continuous» و«Past perfect» وحل تمرين من كل واحد.', 'Read "Past continuous" and "Past perfect" and do one exercise from each.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/past-continuous.html', what: B('اقرا «Past continuous» و«Past perfect» وحل تمرين من كل واحد.', 'Read "Past continuous" and "Past perfect" and do one exercise from each.') }],
       challenge: B('اكتب قسم «What happened» لـ bug report في 6 جمل بالتلات أزمنة.', 'Write a 6-sentence "What happened" section for a bug report using all three tenses.'),
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['I uploaded the file when the page crashed.', 'I was uploading the file when the page crashed.', 'I have uploaded the file when the page crashed.'], a: 1, why: B('حاجة كانت مستمرة واتقطعت: was + ing.', 'Something in progress that was interrupted: was + -ing.') },
@@ -100,7 +100,7 @@ module.exports = {
         B('صلّح: `After clicking Save, the page reloads.` لو المقصود المستخدم هو اللي بيدوس.', 'Fix: `After clicking Save, the page reloads.` when you mean the user clicks.')
       ],
       words: ['edge case', 'bottleneck', 'requirement', 'stakeholder', 'sprint (Agile)', 'acceptance testing', 'user story'],
-      read: [{ lib: 'The Scrum Guide', what: B('اقرا تعريف «Product Backlog» و«Sprint» بس.', 'Read only the definitions of "Product Backlog" and "Sprint".') }],
+      read: [{ t: 'The Scrum Guide', url: 'https://scrumguides.org/scrum-guide.html', what: B('اقرا تعريف «Product Backlog» و«Sprint» بس.', 'Read only the definitions of "Product Backlog" and "Sprint".') }],
       challenge: B('اكتب bug report لـ edge case في كودك، بـ severity وimpact وworkaround.', 'Write a bug report for an edge case in your code, with severity, impact and a workaround.'),
       quiz: [
         { q: B('priority بتقول:', 'priority tells:'), o: [B('هنصلحها إمتى', 'when we will fix it'), B('المشكلة خطيرة قد إيه', 'how serious it is'), B('مين لقاها', 'who found it')], a: 0, why: B('severity = خطورة، priority = ترتيب الشغل.', 'severity = seriousness; priority = order of work.') },

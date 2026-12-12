@@ -24,7 +24,7 @@ module.exports = {
         B('اكتب cover letter من 3 فقرات لوظيفة حقيقية شايفها.', 'Write a three-paragraph cover letter for a real job ad you have seen.')
       ],
       words: ['resume / CV', 'cover letter', 'job title', 'position / role', 'vacancy / opening', 'apply / applicant', 'candidate'],
-      read: [{ lib: 'Tech Interview Handbook', what: B('اقرا قسم «Resume» وطبّق 3 نصايح على الـ CV بتاعك.', 'Read the "Resume" section and apply 3 tips to your CV.') }],
+      read: [{ t: 'Tech Interview Handbook', url: 'https://www.techinterviewhandbook.org/resume/', what: B('اقرا قسم «Resume» وطبّق 3 نصايح على الـ CV بتاعك.', 'Read the "Resume" section and apply 3 tips to your CV.') }],
       challenge: B('اكتب CV كامل بالإنجليزي من صفحة واحدة، وخلّي حد يقراه 30 ثانية ويقولك فاكر إيه.', 'Write a complete one-page English CV and ask someone to read it for 30 seconds and tell you what they remember.'),
       quiz: [
         { q: B('أحسن سطر CV:', 'The best CV line:'), o: ['Responsible for the database.', 'Migrated the database to Postgres, cutting query time by 40%.', 'I did database stuff.'], a: 1, why: B('فعل + عمل + نتيجة بالأرقام.', 'Verb + work + a result in numbers.') },
@@ -80,7 +80,7 @@ module.exports = {
         B('اكتب 7 جمل بكلمات النهارده عن خبرتك.', 'Write 7 sentences about your experience with today\'s words.')
       ],
       words: ['background', 'responsible for', 'achieve', 'improve', 'challenge', 'strength / weakness', 'collaborate'],
-      read: [{ lib: 'Tech Interview Handbook', what: B('اقرا قسم «Behavioral interviews» والأسئلة الشائعة.', 'Read the "Behavioral interviews" section and the common questions.') }],
+      read: [{ t: 'Tech Interview Handbook', url: 'https://www.techinterviewhandbook.org/behavioral-interview/', what: B('اقرا قسم «Behavioral interviews» والأسئلة الشائعة.', 'Read the "Behavioral interviews" section and the common questions.') }],
       challenge: B('خلّي حد يسألك 3 أسئلة سلوك عشوائي، ورد بـ STAR من غير ورقة، وسجّل.', 'Have someone ask you 3 random behavioural questions; answer with STAR without notes, and record it.'),
       quiz: [
         { q: B('أطول جزء في STAR:', 'The longest part of STAR:'), o: ['Situation', 'Action', 'Result'], a: 1, why: B('عملت إيه انت.', 'What you did.') },

@@ -50,7 +50,7 @@ module.exports = {
         B('اكتب 3 جمل بـ used to عن طريقة شغل قديمة (We used to deploy on Fridays.).', 'Write 3 sentences with used to about an old way of working (We used to deploy on Fridays.).')
       ],
       words: ['stand-up (daily)', 'scrum', 'agile', 'scrum master / product owner', 'velocity', 'waterfall', 'methodology'],
-      read: [{ lib: 'The Scrum Guide', what: B('اقرا «Scrum Events» ← «Daily Scrum».', 'Read "Scrum Events" → "Daily Scrum".') }],
+      read: [{ t: 'The Scrum Guide', url: 'https://scrumguides.org/scrum-guide.html', what: B('اقرا «Scrum Events» ← «Daily Scrum».', 'Read "Scrum Events" → "Daily Scrum".') }],
       challenge: B('اعمل stand-up يومي بالإنجليزي لمدة 5 أيام (لوحدك أو مع مجموعة) وسجّل آخر واحد.', 'Do a daily English stand-up for 5 days (alone or with a group) and record the last one.'),
       quiz: [
         { q: B('في الـ stand-up، «Yesterday…» بيتقال بـ:', 'In the stand-up, "Yesterday…" uses the:'), o: ['past simple', 'future', 'present perfect continuous'], a: 0, why: B('حاجات خلصت امبارح.', 'Things finished yesterday.') },
@@ -126,7 +126,7 @@ module.exports = {
         B('اختار said ولا told في 6 جمل.', 'Choose said or told in 6 sentences.')
       ],
       words: ['patient / impatient', 'friendly', 'organized', 'honest', 'hard-working', 'scale up', 'plug in'],
-      read: [{ lib: 'Perfect English Grammar', what: B('اقرا «Reported speech» وحل التمرين الأول.', 'Read "Reported speech" and do the first exercise.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/reported-speech.html', what: B('اقرا «Reported speech» وحل التمرين الأول.', 'Read "Reported speech" and do the first exercise.') }],
       challenge: B('اكتب محضر (minutes) لاجتماع حضرته (أو فيديو اجتماع على YouTube) بالإنجليزي: الحاضرين، والنقاط، والقرارات، والمهام.', 'Write English minutes for a meeting you attended (or a meeting video on YouTube): attendees, points, decisions and tasks.'),
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['She said me the build was green.', 'She told me the build was green.', 'She told that the build was green me.'], a: 1, why: B('tell + شخص، say من غير شخص.', 'tell + person; say without a person.') },

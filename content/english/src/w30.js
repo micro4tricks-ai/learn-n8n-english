@@ -103,7 +103,7 @@ module.exports = {
         W('code font', 'خط الكود الثابت العرض', 'the fixed-width font for code', 'Put file names in code font.'),
         W('parallel structure', 'نفس الشكل النحوي لكل عناصر القايمة', 'the same grammatical form for every list item', 'Fix the list’s parallel structure.')
       ],
-      read: ['lib:Markdown Guide', { lib: 'Google Developer Documentation Style Guide', what: B('اقرا «Headings» و«Lists».', 'Read «Headings» and «Lists».') }],
+      read: ['lib:Markdown Guide', { t: 'Google Developer Documentation Style Guide', url: 'https://developers.google.com/style/headings', what: B('اقرا «Headings» و«Lists».', 'Read «Headings» and «Lists».') }],
       challenge: B('نسّق صفحة توثيق طويلة بالكامل حسب القواعد: عناوين sentence case بأفعال، bold للواجهة، code font للكود، قوايم parallel، وأرقام للخطوات.', 'Format a long docs page entirely by the rules: sentence-case headings with verbs, bold for UI, code font for code, parallel lists, and numbers for steps.'),
       quiz: [
         Q(B('عنوان sentence case:', 'A sentence-case heading:'), ['Set up the database', 'Set Up The Database', 'SET UP THE DATABASE'], 0, B('أول حرف بس.', 'Only the first letter.')),

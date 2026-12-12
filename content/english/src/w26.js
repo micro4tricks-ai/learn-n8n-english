@@ -103,7 +103,7 @@ module.exports = {
         W('stale', 'متساب من غير رد فترة طويلة', 'left without a reply for a long time', 'The bot closed the stale issue.'),
         W('maintainer', 'الشخص المسؤول عن المشروع', 'a person responsible for a project', 'Wait for a maintainer to review.')
       ],
-      read: [{ t: 'Open Source Guides', url: 'https://opensource.guide/', what: B('اقرا «Best practices for maintainers» عشان تفهم جملهم.', 'Read «Best practices for maintainers» to understand their phrases.') }, { lib: 'GitHub Docs', what: B('دوّر على «About issues» و«labels».', 'Search for «About issues» and «labels».') }],
+      read: [{ t: 'Open Source Guides', url: 'https://opensource.guide/', what: B('اقرا «Best practices for maintainers» عشان تفهم جملهم.', 'Read «Best practices for maintainers» to understand their phrases.') }, { t: 'GitHub Docs', url: 'https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues', what: B('دوّر على «About issues» و«labels».', 'Search for «About issues» and «labels».') }],
       challenge: B('اختار issue طويل (40+ تعليق) في مشروع بتستخدمه، واكتب ملخص بالإنجليزي: المشكلة، الأسباب اللي اتقالت، الـ workaround، والحالة الحالية.', 'Choose a long issue (40+ comments) in a project you use and write an English summary: the problem, the causes discussed, the workaround and the current status.'),
       quiz: [
         Q(B('«PRs welcome!» معناها:', '«PRs welcome!» means:'), ['the maintainers will accept a fix from you', 'the feature is done', 'the issue is closed'], 0, B('اعملها انت.', 'You can do it.')),

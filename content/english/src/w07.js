@@ -74,7 +74,7 @@ module.exports = {
         B('اكتب رسالة لزميل تقول إنك بقالك وقت بتحاول تحل مشكلة ومحتاج مساعدة.', 'Write a message to a teammate saying you have been trying to solve a problem for a while and need help.')
       ],
       words: ['container', 'Docker image', 'load balancer', 'scalability', 'port', 'localhost', 'cron job'],
-      read: [{ lib: 'EnglishPage', what: B('اقرا «Present Perfect Continuous» وحل التمرين.', 'Read "Present Perfect Continuous" and do the exercise.') }],
+      read: [{ t: 'EnglishPage', url: 'https://www.englishpage.com/verbpage/presentperfectcontinuous.html', what: B('اقرا «Present Perfect Continuous» وحل التمرين.', 'Read "Present Perfect Continuous" and do the exercise.') }],
       challenge: B('اكتب رسالة «I\'m stuck» احترافية: بقالك قد إيه، جربت إيه، وعايز إيه، في 5 جمل.', 'Write a professional "I\'m stuck" message: how long, what you tried, and what you need, in 5 sentences.'),
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['I work on this bug since 10 am.', 'I\'ve been working on this bug since 10 am.', 'I am working on this bug from 10 am.'], a: 1, why: B('حاجة بدأت ولسه مستمرة: have been + ing + since.', 'Something that started and is still going on: have been + -ing + since.') },
