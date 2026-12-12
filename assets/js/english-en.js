@@ -2080,7 +2080,7 @@ window.I18N_ADD && I18N_ADD({
  "عطلان": "not working",
  "يصلّح": "to make it work again",
  "المواعيد والوقت": "Appointments and time",
- "في الميعاد بالظبط / قبل الميعاد بشوية": "exactly at the time / early enough",
+ "on time: في الميعاد المحدد · in time: قبل ما يفوت الأوان": "on time: at the planned time · in time: early enough",
  "بدري / متأخر": "before / after the expected time",
  "الضهر / نص الليل": "12 PM / 12 AM",
  "وربع / إلا ربع": "15 minutes after / before the hour",

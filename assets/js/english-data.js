@@ -1259,7 +1259,7 @@ window.EN_DATA = (function(){
     {"cat": "مكالمات الفيديو والأجهزة", "term": "storage (full)", "mean": "مساحة التخزين", "ex": "My phone storage is full."},
     {"cat": "مكالمات الفيديو والأجهزة", "term": "out of order", "mean": "عطلان", "ex": "The elevator is out of order."},
     {"cat": "مكالمات الفيديو والأجهزة", "term": "fix / repair", "mean": "يصلّح", "ex": "The technician will repair the screen."},
-    {"cat": "المواعيد والوقت", "term": "on time / in time", "mean": "في الميعاد بالظبط / قبل الميعاد بشوية", "ex": "The meeting started on time; I arrived in time."},
+    {"cat": "المواعيد والوقت", "term": "on time / in time", "mean": "on time: في الميعاد المحدد · in time: قبل ما يفوت الأوان", "ex": "The meeting started on time; I arrived in time."},
     {"cat": "المواعيد والوقت", "term": "early / late", "mean": "بدري / متأخر", "ex": "Sorry I'm late, the traffic was bad."},
     {"cat": "المواعيد والوقت", "term": "noon / midnight", "mean": "الضهر / نص الليل", "ex": "The backup runs at midnight."},
     {"cat": "المواعيد والوقت", "term": "a quarter past / to", "mean": "وربع / إلا ربع", "ex": "Let's meet at a quarter past ten."},

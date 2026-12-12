@@ -64,7 +64,7 @@ Every week has five study days (explanation → hands-on practice → words/term
 
 <div dir="rtl">
 
-**بالعربي:** أربع رحلات مجانية في موقع واحد، كل رحلة 48 أسبوعاً (12 شهراً): ثلاث ساعات يومياً في الأشهر الثلاثة الأولى المكثّفة ثم ساعتان. «رحلة n8n» لبناء الأتمتة حتى النودز المخصصة والتوسّع وبيع خدماتك، و«رحلة بايثون» من أول سطر حتى RAG والـ agents والتقييم وMCP والمعمارية والأمان والسحابة، و«رحلة جافاسكريبت» للويب وNode.js وTypeScript حتى Claude API وMCP ونودز n8n وإضافات المتصفح والـ edge، و«إنجليزي المبرمج» من A1 إلى C2. كل أسبوع خمسة أيام مذاكرة ويوم مراجعة ومشروع واختبار، والأسبوع التالي يُفتح عند 70%. التقدّم يُحفظ في المتصفح، ويمكن إنشاء حساب بالبريد الإلكتروني لحفظه أونلاين.
+**بالعربي:** أربع رحلات مجانية في موقع واحد، كل رحلة 48 أسبوعاً (12 شهراً): ثلاث ساعات يومياً في الأشهر الثلاثة الأولى المكثّفة ثم ساعتان. «رحلة n8n» لبناء الأتمتة حتى النودز المخصصة والتوسّع وبيع خدماتك، و«رحلة بايثون» من أول سطر حتى RAG والـ agents والتقييم وMCP والمعمارية والأمان والسحابة، و«رحلة جافاسكريبت» للويب وNode.js وTypeScript حتى Claude API وMCP ونودز n8n وإضافات المتصفح والـ edge، و«إنجليزي المبرمج» من A2 إلى B2 عملياً ثم مهارات متقدمة. كل أسبوع خمسة أيام مذاكرة ويوم مراجعة ومشروع واختبار، والأسبوع التالي يُفتح عند 70%. التقدّم يُحفظ في المتصفح، ويمكن إنشاء حساب بالبريد الإلكتروني لحفظه أونلاين.
 
 </div>
 
@@ -146,16 +146,16 @@ Browser examples run on the page; Node.js and TypeScript examples are checked in
 
 | Month | Weeks | Level | Topic |
 |:-:|:-:|:-:|---|
-| 1 | 1–4 | A1 → A2 | Sentence basics and errors |
-| 2 | 5–8 | A2 | Docs and the language of code |
+| 1 | 1–4 | A2 | Sentence basics and errors |
+| 2 | 5–8 | A2 → B1 | Docs and the language of code |
 | 3 | 9–12 | B1 | Technical writing |
 | 4 | 13–16 | B1 | Communication at work |
 | 5 | 17–20 | B1 → B2 | Listening, pronunciation and presenting |
 | 6 | 21–24 | B2 | Interviews and clients |
 | 7 | 25–28 | B2 | Advanced technical reading: specs, RFCs, papers, summaries |
-| 8 | 29–32 | B2 → C1 | Advanced professional writing: design docs, persuasion, articles |
-| 9 | 33–36 | C1 | Speaking and leading: meetings, feedback, mentoring, talks |
-| 10 | 37–40 | C1 | Business English for freelancers: sales calls, contracts, pricing, support |
+| 8 | 29–32 | B2 | Advanced professional writing: design docs, persuasion, articles |
+| 9 | 33–36 | Advanced skills | Speaking and leading: meetings, feedback, mentoring, talks |
+| 10 | 37–40 | Advanced skills | Business English for freelancers: sales calls, contracts, pricing, support |
 | 11 | 41–44 | Advanced skills | Fluency and nuance: idioms, tone and hedging, advanced grammar, AI/cloud/security vocabulary |
 | 12 | 45–48 | Advanced skills | Expert communication: executive writing, senior interviews, public presence, capstone |
 
