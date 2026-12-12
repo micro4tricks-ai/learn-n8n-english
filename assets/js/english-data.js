@@ -1493,7 +1493,7 @@ window.EN_DATA = (function(){
     {"c": "أقسام الكلام", "h": "التفضيل: the + est / the most", "p": "the + est للكلمات القصيرة (the fastest)، وthe most للطويلة (the most secure). وفي شواذ: good ← better ← the best، bad ← worse ← the worst.", "bad": "This is the most fast option.", "good": "This is the fastest option."},
     {"c": "أقسام الكلام", "h": "حروف الجر للوقت: in / on / at", "p": "at للساعة (at 5 PM)، on لليوم والتاريخ (on Monday, on 3 May)، in للشهر والسنة والفترات (in March, in 2026, in the morning).", "bad": "The meeting is in Monday at the morning.", "good": "The meeting is on Monday in the morning."},
     {"c": "أقسام الكلام", "h": "حروف الجر للمكان", "p": "in جوه حاجة (in the folder)، on على سطح أو صفحة (on the page, on GitHub)، at نقطة أو عنوان (at the office).", "bad": "The file is on the folder in GitHub.", "good": "The file is in the folder on GitHub."},
-    {"c": "الأزمنة", "h": "Past continuous", "p": "was/were + ing لحاجة كانت شغالة في الماضي، وغالبًا حاجة تانية حصلت في النص.", "bad": "I deployed when the server crashed.", "good": "I was deploying when the server crashed."},
+    {"c": "الأزمنة", "h": "Past continuous", "p": "was/were + ing لحاجة كانت شغالة في الماضي، وغالبًا حاجة تانية حصلت في النص.", "bad": "I was deploy when the server crashed.", "good": "I was deploying when the server crashed."},
     {"c": "الأزمنة", "h": "Present perfect continuous", "p": "have/has been + ing لحاجة بدأت في الماضي ولسه مستمرة لحد دلوقتي، وغالبًا مع for وsince.", "bad": "I am waiting for the build since 10 AM.", "good": "I have been waiting for the build since 10 AM."},
     {"c": "الأزمنة", "h": "Past perfect", "p": "had + التصريف التالت لحاجة حصلت قبل حاجة تانية في الماضي.", "bad": "When I arrived, the meeting already started.", "good": "When I arrived, the meeting had already started."},
     {"c": "الأزمنة", "h": "Present perfect ولا past simple", "p": "لو ذكرت وقت محدد خلص (yesterday, last week, in 2024) استخدم past simple. من غير وقت أو لحد دلوقتي استخدم present perfect.", "bad": "I have fixed it yesterday.", "good": "I fixed it yesterday."},
@@ -1565,8 +1565,8 @@ window.EN_DATA = (function(){
     {"c": "كتابة واضحة", "h": "اكتب للقارئ", "p": "العميل مش محتاج تفاصيل الكود؛ المبرمج محتاجها. حدد مين هيقرا قبل ما تكتب.", "bad": "We refactored the ORM layer to fix N+1 queries. (to a client)", "good": "The reports page now loads three times faster. (to a client)"},
     {"c": "كتابة واضحة", "h": "الكليشيهات", "p": "تعبيرات زي think outside the box وat the end of the day بتضعّف الكلام في الشغل. قول المعنى مباشرة.", "bad": "At the end of the day, we need to think outside the box.", "good": "We need a different approach to the caching problem."},
     {"c": "كتابة واضحة", "h": "الأمريكي والبريطاني", "p": "اختار واحد والتزم بيه: color/colour، organize/organise، center/centre. التوثيق التقني غالبًا أمريكي.", "bad": "Organise the colors in the center.", "good": "Organize the colors in the center."},
-    {"c": "كتابة واضحة", "h": "further و farther", "p": "farther للمسافة الحقيقية، further للمعنى (أكتر، زيادة): further details.", "bad": "Contact me for farther details.", "good": "Contact me for further details."},
-    {"c": "كتابة واضحة", "h": "feel good و feel well", "p": "feel good = مبسوط أو مرتاح نفسيًا. feel well = صحتك كويسة.", "bad": "I don't feel good today, I have a fever.", "good": "I don't feel well today, I have a fever."}
+    {"c": "كتابة واضحة", "h": "further و farther", "p": "farther للمسافة الحقيقية، further للمعنى (أكتر، زيادة): further details. (وfurther بتتقال للمسافة كمان.)", "bad": "Contact me for farther details.", "good": "Contact me for further details."},
+    {"c": "كتابة واضحة", "h": "feel good و feel well", "p": "feel good = مبسوط أو مرتاح نفسيًا. feel well = صحتك كويسة.", "bad": "I feel really well about the new release!", "good": "I feel really good about the new release!"}
   ].forEach(function(g){ GRAMMAR.push(g); });
   (function(){
     var TOPIC = {"Present simple للحقايق والتوثيق":"الأزمنة","Past simple للي حصل":"الأزمنة","Present perfect للمحاولات والنتايج":"الأزمنة","Will و going to":"الأزمنة","Present continuous للشغل الجاري":"الأزمنة","Since و for":"الأزمنة","Imperative (الأمر) للخطوات والـ commits":"تركيب الجملة","Passive voice في التوثيق":"تركيب الجملة","If للشروط":"تركيب الجملة","Questions صح":"تركيب الجملة","Relative clauses (who / which / that)":"تركيب الجملة","أدوات الربط":"تركيب الجملة","Can / should / must":"أفعال بقواعد خاصة","Make vs Do vs Take":"أفعال بقواعد خاصة","Gerund ولا to + فعل":"أفعال بقواعد خاصة","said و told":"أفعال بقواعد خاصة","a / an / the":"أقسام الكلام","Countable و uncountable":"أقسام الكلام","Prepositions شائعة":"أقسام الكلام","المقارنة":"أقسام الكلام","Too و enough":"أقسام الكلام","الحروف الكبيرة وأسماء الأدوات":"علامات الترقيم","جمع الاختصارات":"علامات الترقيم","الأرقام والوحدات":"علامات الترقيم"};
@@ -1638,7 +1638,7 @@ window.EN_DATA = (function(){
     {"q": "\"The new version has ___ bugs.\"", "o":["less", "fewer", "little", "much"],"a":1,"why": "bugs بتتعد، فبنقول fewer."},
     {"q": "أنهي جملة أوضح في إيميل لعميل؟", "o":["The bug was fixed by us after it was found.", "We found the bug and fixed it.", "The bug, which was found, was fixed.", "Fixing of the bug was done."],"a":1,"why": "المبني للمعلوم أوضح."},
     {"q": "\"Contact me for ___ details.\"", "o":["farther", "further", "furthest", "far"],"a":1,"why": "further للمعنى (زيادة)."},
-    {"q": "\"I don't feel ___, I have a fever.\"", "o":["good", "well", "nice", "fine good"],"a":1,"why": "feel well = صحتك كويسة."}
+    {"q": "In a sick-leave email: \"I don't feel ___, I have a fever.\"", "o":["good", "well", "nice", "fine good"],"a":1,"why": "feel well = صحتك كويسة."}
   ];
 
   // ================= library =================

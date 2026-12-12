@@ -67,7 +67,7 @@ module.exports = {
           p: B('Hi, I\'m… What brings you here? / What are you working on these days? / How did you get into automation? / That sounds interesting — how does it work?', 'Hi, I\'m… What brings you here? / What are you working on these days? / How did you get into automation? / That sounds interesting — how does it work?'),
           ex: 'A: What do you do in your free time?\nB: I\'m really into hiking. What about you?' },
         { h: B('الهوايات والرأي', 'Hobbies and opinions'),
-          p: B('I\'m into…، I\'m interested in…، I enjoy…، I can\'t stand… (مش بطيق)، It\'s not really my thing. وبعد like/enjoy/can\'t stand: ing.', 'I\'m into…, I\'m interested in…, I enjoy…, I can\'t stand…, It\'s not really my thing. After like/enjoy/can\'t stand: -ing.'),
+          p: B('I\'m into…، I\'m interested in…، I enjoy…، I can\'t stand… (مش بطيق)، It\'s not really my thing. بعد enjoy: -ing. وبعد like وcan\'t stand: -ing أو to + الفعل.', 'I\'m into…, I\'m interested in…, I enjoy…, I can\'t stand…, It\'s not really my thing. After enjoy: -ing. After like and can\'t stand: -ing or to + verb.'),
           ex: 'I\'m interested in AI, but I can\'t stand long meetings.' },
         { h: B('كمّل التواصل', 'Following up'),
           p: B('It was great talking to you. Can I add you on LinkedIn? / Let\'s keep in touch. / I\'m looking forward to it. وابعت رسالة في نفس اليوم فيها حاجة اتكلمتوا فيها.', 'It was great talking to you. Can I add you on LinkedIn? / Let\'s keep in touch. / I\'m looking forward to it. Message them the same day, mentioning something you discussed.'),
@@ -84,7 +84,7 @@ module.exports = {
       challenge: B('احضر event أونلاين أو meetup بالإنجليزي (أو اتكلم في مجتمع تقني)، واتكلم مع حد واحد وابعتله رسالة بعدها.', 'Attend an English online event or meetup (or join a tech community chat), talk to one person, and message them afterwards.'),
       quiz: [
         { q: B('سؤال كويس لحد جديد:', 'A good question for someone new:'), o: ['How much do you earn?', 'What are you working on these days?', 'How old are you?'], a: 1, why: B('عن الشغل ومش شخصي زيادة.', 'About work, not too personal.') },
-        { q: B('اختار الصح:', 'Choose the correct one:'), o: ['I can\'t stand to wait.', 'I can\'t stand waiting.', 'I can\'t stand wait.'], a: 1, why: B('بعد can\'t stand هنا بنستخدم -ing.', 'After can\'t stand, use -ing here.') },
+        { q: B('اختار الصح:', 'Choose the correct one:'), o: ['I can\'t stand to wait.', 'I can\'t stand waiting.', 'I can\'t stand wait.'], a: 1, why: B('بعد can\'t stand: -ing (أو to + الفعل)، مش المصدر لوحده.', 'After can\'t stand: -ing (or to + verb), not the bare verb.') },
         { q: B('«I\'m into photography» معناها:', '"I\'m into photography" means:'), o: [B('بحب التصوير', 'I like photography a lot'), B('أنا جوه التصوير', 'I am inside a photo'), B('بكره التصوير', 'I hate photography')], a: 0, why: B('into = مهتم جدًا.', 'into = keen on.') }
       ] },
 
