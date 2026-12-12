@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('مستندات التصميم والمقترحات', 'Design docs and proposals'),
   goal: B('تكتب مستند تصميم ومقترح تقني بالإنجليزي يقنع فريق أو عميل: هيكل واضح، وأهداف وحدود دقيقة، ومقارنة بدائل بلغة الموازنة، وطلب واضح، واستقبال الملاحظات والرد عليها.',
           'Write a design doc and a technical proposal in English that convince a team or a client: a clear structure, precise goals and limits, comparing alternatives in the language of trade-offs, a clear ask, and receiving and answering feedback.'),
@@ -69,7 +69,7 @@ module.exports = {
         W('out of scope', 'بره النطاق المتفق عليه', 'outside the agreed area', 'Phone orders are out of scope.'),
         W('deferred', 'متأجل لبعدين', 'postponed to later', 'SMS support is deferred to phase 2.')
       ],
-      read: ['lib:Google Technical Writing Courses', { lib: 'The Scrum Guide', what: B('شوف إزاي الأهداف بتتكتب.', 'See how goals are written.') }],
+      read: ['lib:Google Technical Writing Courses', { t: 'The Scrum Guide', url: 'https://scrumguides.org/scrum-guide.html', what: B('شوف إزاي الأهداف بتتكتب.', 'See how goals are written.') }],
       challenge: B('اكمل الـ design doc: أهداف بأرقام وsuccess metrics، و4 non-goals، وin/out of scope، وassumptions — وخلّي حد يقراه ويقولك فهم إيه اللي مش هيتعمل.', 'Complete the design doc: goals with numbers and success metrics, 4 non-goals, in/out of scope, and assumptions — have someone read it and tell you what they understood will not be done.'),
       quiz: [
         Q(B('هدف قابل للقياس:', 'A measurable goal:'), ['«Lost orders under 0.1% in campaigns»', '«Better reliability»', '«Nice system»'], 0, B('رقم.', 'A number.')),

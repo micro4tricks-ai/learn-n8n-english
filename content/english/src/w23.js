@@ -1,7 +1,7 @@
 // Week 23 — Your portfolio and LinkedIn.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('البورتفوليو وLinkedIn', 'Your portfolio and LinkedIn'),
   goal: B('تبني بورتفوليو وبروفايل LinkedIn بالإنجليزي بيبيع شغلك، وتكتب case study لمشروع، وتعمل networking ودردشة عادية مع زمايل من بلاد تانية.',
           'Build an English portfolio and LinkedIn profile that sell your work, write a project case study, and network and make small talk with colleagues from other countries.'),
@@ -24,7 +24,7 @@ module.exports = {
         B('اكتب 7 جمل بكلمات النهارده.', 'Write 7 sentences with today\'s words.')
       ],
       words: ['portfolio', 'hobbies / interests', 'application (app)', 'content(s)', 'store', 'drive', 'thumbnail'],
-      read: [{ lib: 'GitHub Pages', what: B('اقرا صفحة البداية وفكّر تنشر البورتفوليو عليها.', 'Read the getting-started page and consider publishing your portfolio there.') }],
+      read: [{ t: 'GitHub Pages', url: 'https://docs.github.com/en/pages/quickstart', what: B('اقرا صفحة البداية وفكّر تنشر البورتفوليو عليها.', 'Read the getting-started page and consider publishing your portfolio there.') }],
       challenge: B('انشر صفحة بورتفوليو بسيطة (GitHub Pages أو README في بروفايلك) فيها 3 مشاريع بالإنجليزي.', 'Publish a simple portfolio page (GitHub Pages or your profile README) with 3 projects in English.'),
       quiz: [
         { q: B('أحسن عنوان مشروع في البورتفوليو:', 'The best portfolio project title:'), o: ['Project 1', 'Invoice Reminder Bot — 30% fewer late payments', 'My code'], a: 1, why: B('بيقول الفايدة.', 'It states the benefit.') },
@@ -84,7 +84,7 @@ module.exports = {
       challenge: B('احضر event أونلاين أو meetup بالإنجليزي (أو اتكلم في مجتمع تقني)، واتكلم مع حد واحد وابعتله رسالة بعدها.', 'Attend an English online event or meetup (or join a tech community chat), talk to one person, and message them afterwards.'),
       quiz: [
         { q: B('سؤال كويس لحد جديد:', 'A good question for someone new:'), o: ['How much do you earn?', 'What are you working on these days?', 'How old are you?'], a: 1, why: B('عن الشغل ومش شخصي زيادة.', 'About work, not too personal.') },
-        { q: B('اختار الصح:', 'Choose the correct one:'), o: ['I can\'t stand to wait.', 'I can\'t stand waiting.', 'I can\'t stand wait.'], a: 1, why: B('can\'t stand + ing.', 'can\'t stand + -ing.') },
+        { q: B('اختار الصح:', 'Choose the correct one:'), o: ['I can\'t stand to wait.', 'I can\'t stand waiting.', 'I can\'t stand wait.'], a: 1, why: B('بعد can\'t stand هنا بنستخدم -ing.', 'After can\'t stand, use -ing here.') },
         { q: B('«I\'m into photography» معناها:', '"I\'m into photography" means:'), o: [B('بحب التصوير', 'I like photography a lot'), B('أنا جوه التصوير', 'I am inside a photo'), B('بكره التصوير', 'I hate photography')], a: 0, why: B('into = مهتم جدًا.', 'into = keen on.') }
       ] },
 

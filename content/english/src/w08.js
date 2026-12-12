@@ -24,7 +24,7 @@ module.exports = {
         B('اوصف جدول واحد من قاعدة بياناتك في 5 جمل: الأعمدة، والمفتاح، والعلاقات.', 'Describe one table from your database in 5 sentences: columns, key and relations.')
       ],
       words: ['database', 'table', 'row', 'column', 'query', 'primary key', 'foreign key'],
-      read: [{ lib: 'Google Developer Documentation Style Guide', what: B('دوّر على «Active voice» واقرا إمتى بيقترحوا الـ passive.', 'Search for "Active voice" and read when they accept the passive.') }],
+      read: [{ t: 'Google Developer Documentation Style Guide', url: 'https://developers.google.com/style/voice', what: B('دوّر على «Active voice» واقرا إمتى بيقترحوا الـ passive.', 'Search for "Active voice" and read when they accept the passive.') }],
       challenge: B('اكتب قسم «Data model» لمشروعك: جدول لكل table، وتحته 3 جمل passive بتشرح البيانات بتتخزن وتتمسح إزاي.', 'Write a "Data model" section for your project: a table per database table, with 3 passive sentences under each explaining how the data is stored and deleted.'),
       quiz: [
         { q: B('أنهي جملة passive؟', 'Which sentence is passive?'), o: ['The system hashes the password.', 'The password is hashed.', 'The password hashes.'], a: 1, why: B('be + التصريف التالت.', 'be + past participle.') },
@@ -50,7 +50,7 @@ module.exports = {
         B('اكتب ترحيل (migration) لقاعدة بيانات في 5 خطوات passive (The table was renamed…).', 'Write a database migration in 5 passive steps (The table was renamed…).')
       ],
       words: ['insert / update / delete', 'transaction', 'index (database)', 'constraint', 'relational database', 'normalization', 'stored procedure'],
-      read: [{ lib: 'Perfect English Grammar', what: B('اقرا «The Passive Voice» وحل التمرين اللي فيه أزمنة مختلفة.', 'Read "The Passive Voice" and do the exercise with different tenses.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/passive.html', what: B('اقرا «The Passive Voice» وحل التمرين اللي فيه أزمنة مختلفة.', 'Read "The Passive Voice" and do the exercise with different tenses.') }],
       challenge: B('اكتب «migration notes» لتغيير في قاعدة بيانات: اللي اتغيّر (past)، واللي هيتغيّر (future)، واللي لازم يتعمل (must be).', 'Write migration notes for a database change: what was changed (past), what will be changed (future), and what must be done (must be).'),
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['The key must kept secret.', 'The key must be kept secret.', 'The key must be keep secret.'], a: 1, why: B('must + be + kept.', 'must + be + kept.') },
@@ -76,7 +76,7 @@ module.exports = {
         B('اكتب 3 جمل بـ async / await تشرح كود بيستنى API.', 'Write 3 sentences with async / await explaining code that waits for an API.')
       ],
       words: ['DOM', 'event listener', 'callback', 'promise', 'async / await', 'component', 'state'],
-      read: [{ lib: 'Google Technical Writing Courses', what: B('افتح Technical Writing One واقرا وحدة «Active voice versus passive voice».', 'Open Technical Writing One and read the "Active voice versus passive voice" unit.') }],
+      read: [{ t: 'Google Technical Writing Courses', url: 'https://developers.google.com/tech-writing/one/active-voice', what: B('افتح Technical Writing One واقرا وحدة «Active voice versus passive voice».', 'Open Technical Writing One and read the "Active voice versus passive voice" unit.') }],
       challenge: B('خد صفحة توثيق كتبتها قبل كده (أو README) وأعد كتابة كل جملة passive غامضة، واكتب قبل وبعد.', 'Take a docs page you wrote before (or a README) and rewrite every vague passive sentence, showing before and after.'),
       quiz: [
         { q: B('أوضح خطوة للمستخدم:', 'The clearest step for the user:'), o: ['The Save button should be clicked.', 'Click Save.', 'Save is clicked by the user.'], a: 1, why: B('التعليمات = أمر مباشر.', 'Instructions = a direct command.') },
@@ -107,7 +107,7 @@ module.exports = {
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['This role allows to edit posts.', 'This role allows users to edit posts.', 'This role lets users to edit posts.'], a: 1, why: B('allow + شخص + to.', 'allow + someone + to.') },
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['Let me check the logs.', 'Let me to check the logs.', 'Let me checking the logs.'], a: 0, why: B('let + شخص + الفعل من غير to.', 'let + someone + the verb without to.') },
-        { q: B('لو مفتاح API اتسرّب، أول حاجة:', 'If an API key leaks, the first thing to do is:'), o: [B('rotate the key', 'rotate the key'), B('تكتب إيميل', 'write an email'), B('تستنى', 'wait')], a: 0, why: B('غيّر المفتاح فورًا.', 'Change the key immediately.') }
+        { q: B('لو مفتاح API اتسرّب، أول حاجة:', 'If an API key leaks, the first thing to do is:'), o: [B('تعمل rotate للمفتاح', 'rotate the key'), B('تكتب إيميل', 'write an email'), B('تستنى', 'wait')], a: 0, why: B('غيّر المفتاح فورًا.', 'Change the key immediately.') }
       ] },
 
     { title: B('وصف السيستم كامل', 'Describing a whole system'),

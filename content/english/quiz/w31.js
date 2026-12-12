@@ -1,0 +1,47 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['choosing the font and colours', 'choosing the publishing site', 'writing all the code before thinking about the reader'],
+    d1q1: ['at the end', 'after the first step that needs them', 'in the troubleshooting section'],
+    d1q2: ['only at the end', 'it is never shown', 'halfway, once the reader is tired'],
+    d2q0: ['«Do the settings and then continue.»', '«Configure everything the usual way.»', '«The button should be clicked by the user.»'],
+    d2q1: ['is perfectly fine', 'is better because it is shorter', 'can surely be completed by any reader'],
+    d2q2: ['ends the tutorial', 'saves the reader’s work automatically', 'tests the reader and gives a score'],
+    d3q0: ['a list of commands with no story', 'a reference table', 'the solution, with nothing about the problem'],
+    d3q1: ['be a single word each', 'be jokes that catch attention', 'repeat the article title'],
+    d3q2: ['«That’s all, thanks for reading.»', 'no ending at all', 'a new topic not covered before'],
+    d4q0: ['«Some thoughts about webhooks»', '«You will NOT believe this!!!»', '«My latest blog post, part two»'],
+    d4q1: ['your life story', 'every technical detail', 'the full final code from the very first line'],
+    d4q2: ['it is too short', 'it uses numbers in the title', 'the title contains a verb'],
+    d5q0: ['to have time to add more sections', 'because it is a rule', 'so that search engines notice it'],
+    d5q1: ['keep it', 'make it longer with more detail', 'read it faster next time'],
+    d5q2: ['who wrote the article', 'which site gets the most readers', 'which copy was edited last'],
+    t0: ['the length of the article', 'the author’s personal aim in publishing', 'the list of tools needed'],
+    t1: ['lists references at the end', 'is always optional', 'sums up what the reader learnt'],
+    t2: ['the final summary', 'a picture of the result', 'the first full draft of the article'],
+    t3: ['warns of a serious danger', 'is useless filler', 'asks the reader to send you a picture'],
+    t4: ['shortened with «...»', 'untested', 'a screenshot instead of text'],
+    t5: ['is an advert', 'is the title of the first section', 'offers an optional step'],
+    t6: ['having no examples at all', 'being a reference table', 'making every line a command to run'],
+    t7: ['very long paragraphs', 'one block with no headings or lists', 'can be found by search engines'],
+    t8: ['thanks the reader', 'repeats the title', 'sums up the main points'],
+    t9: ['2,000 words', '3 words', '15 characters'],
+    t10: ['broken links', 'code bugs', 'whether the facts are wrong'],
+    t11: ['is always the best choice', 'is illegal', 'doubles the readers automatically']
+  },
+  test: [
+    { q: B('ليه «A tutorial that tries to teach everything teaches nothing»؟ تعمل إيه؟', '«A tutorial that tries to teach everything teaches nothing.» So what should you do?'), o: [B('تحدد هدف واحد ونتيجة واضحة', 'choose one objective and a clear result'), B('تضيف مواضيع أكتر عشان تفيد الكل', 'add more topics so it helps everyone'), B('تشيل النتيجة النهائية', 'remove the end result'), B('تكتبه من غير outline', 'write it without an outline')], a: 0, why: B('القارئ محتاج هدف محدد يوصله.', 'The reader needs one clear goal to reach.') },
+    { q: B('أنهي سطر مكانه في Prerequisites؟', 'Which line belongs under Prerequisites?'), o: [B('«You built a booking bot.»', '«You built a booking bot.»'), B('«Node.js 22 installed»', '«Node.js 22 installed»'), B('«Next, try adding online payments.»', '«Next, try adding online payments.»'), B('«Click Save.»', '«Click Save.»')], a: 1, why: B('ده حاجة لازم تكون موجودة قبل ما تبدأ.', 'It is something you need before starting.') },
+    { q: B('آخر قسمين في outline الدرس غالبًا:', 'The last two sections of a tutorial outline are usually:'), o: [B('Prerequisites وبعدين الـ intro', 'Prerequisites, then the intro'), B('الأخطاء وبعدين السعر', 'errors, then price'), B('recap وبعدين next steps', 'recap, then next steps'), B('المراجع وبعدين العنوان', 'references, then the title')], a: 2, why: B('بتلخص وبعدين تقترح الخطوة الجاية.', 'You sum up and then suggest what to do next.') },
+    { q: B('أنهي خطوة مكتوبة صح؟', 'Which step is written correctly?'), o: [B('«You might want to think about running it.»', '«You might want to think about running it.»'), B('«Running of the workflow is done.»', '«Running of the workflow is done.»'), B('«Run it, fix things, deploy, and share.»', '«Run it, fix things, deploy, and share.»'), B('«Click Execute. You should see 3 items.»', '«Click Execute. You should see 3 items.»')], a: 3, why: B('فعل أمر واحد وبعده المتوقع يظهر.', 'One imperative action followed by what the reader should see.') },
+    { q: B('محتاج تعرض snippet القارئ هيلزقه في Code node. تعمل إيه؟', 'You show a snippet the reader will paste into a Code node. What do you do?'), o: [B('تختبره وتقول يتلزق فين', 'test it and say where to paste it'), B('تكتب أهم سطرين بس', 'give only the two key lines'), B('تحطه كصورة', 'show it as an image'), B('تسيب القارئ يخمّن مكانه', 'let the reader guess where it goes')], a: 0, why: B('الكود لازم يبقى كامل ومتجرب ومكانه واضح.', 'Code must be complete, tested and clearly placed.') },
+    { q: B('كل قد إيه تقريبًا تحط checkpoint؟', 'About how often do you add a checkpoint?'), o: [B('مرة واحدة في آخر الدرس', 'once, at the very end'), B('كل 3–4 خطوات', 'every 3–4 steps'), B('بعد كل كلمة صعبة', 'after every difficult word'), B('كل 30 خطوة', 'every 30 steps')], a: 1, why: B('عشان القارئ يتأكد قبل ما يبعد.', 'So the reader can confirm progress before going far.') },
+    { q: B('أنهي hook أقوى لمقال؟', 'Which is the strongest hook for an article?'), o: [B('«In this article I will write about queues.»', '«In this article I will write about queues.»'), B('«Queues are a data structure.»', '«Queues are a data structure.»'), B('«One night, our bot lost 60 orders.»', '«One night, our bot lost 60 orders.»'), B('«Hello everyone, welcome to my blog.»', '«Hello everyone, welcome to my blog.»')], a: 2, why: B('موقف ورقم بيشدوا القارئ.', 'A scene with a number makes readers continue.') },
+    { q: B('فقرة في مقالك 14 سطر. في المراجعة:', 'A paragraph in your article is 14 lines long. While editing you:'), o: [B('تسيبها لأنها مفصلة', 'keep it because it is detailed'), B('تخليها bold كلها', 'make all of it bold'), B('تضيف لها جمل تانية', 'add more sentences to it'), B('تقسمها وتحذف الزيادة', 'split it and cut the extra words')], a: 3, why: B('الفقرات أقل من 5 سطور.', 'Keep paragraphs under five lines.') },
+    { q: B('«The script was run by us.» بعد المراجعة:', '«The script was run by us.» After editing:'), o: [B('«We ran the script.»', '«We ran the script.»'), B('«The script was being run by us.»', '«The script was being run by us.»'), B('«Running of the script happened.»', '«Running of the script happened.»'), B('«By us the script runs.»', '«By us the script runs.»')], a: 0, why: B('مبني للمعلوم أقصر وأوضح.', 'The active voice is shorter and clearer.') },
+    { q: B('«teaser» معناها:', 'A «teaser» is:'), o: [B('العنوان الرئيسي جوه المقال', 'the main heading inside the article'), B('النص اللي بيظهر لما المقال يتشارك', 'the text shown when the article is shared'), B('أصعب فقرة في المقال', 'the hardest paragraph in the article'), B('جزء مخفي للمشتركين بس', 'a hidden part only subscribers can read')], a: 1, why: B('هو اللي بيخلي الناس تضغط أو لأ.', 'It is what makes people click or not.') },
+    { q: B('هتنشر نفس المقال على مدونتك وبعدين dev.to. تعمل إيه؟', 'You publish an article on your blog and then on dev.to. What do you do?'), o: [B('تغيّر العنوان وخلاص', 'just change the title'), B('تنشر النسخة التانية زي ما هي من غير أي إعدادات', 'publish the second copy with no settings'), B('تحط canonical URL للأصل', 'set a canonical URL to the original'), B('تمسح نسخة المدونة', 'delete the blog copy')], a: 2, why: B('عشان محركات البحث تعرف الأصل.', 'So search engines know which one is the original.') },
+    { q: B('بتشارك المقال على LinkedIn. الأحسن:', 'You share your article on LinkedIn. What works best?'), o: [B('لينك لوحده من غير أي كلام عشان الناس تفتحه بدافع الفضول', 'a bare link, so people open it out of curiosity'), B('المقال كله في تعليق', 'the whole article in a comment'), B('«Click here NOW!!!» مع اللينك', '«Click here NOW!!!» with the link'), B('teaser بالمشكلة والنتيجة مع اللينك', 'a teaser with the problem and result, plus the link')], a: 3, why: B('شارك بمقدمة قصيرة مش لينك عريان.', 'Share with a teaser, not a bare link.') },
+    { q: B('LanguageTool في الـ self-edit بيستخدم لـ:', 'In self-editing, LanguageTool is used to:'), o: [B('تلاقي أخطاء اللغة', 'find language mistakes'), B('تختبر الكود', 'test the code'), B('تنشر المقال على أكتر من موقع', 'publish the article on sites'), B('تعمل صور للمقال', 'make pictures for the article')], a: 0, why: B('أداة تدقيق لغوي.', 'It is a grammar and spelling checker.') }
+  ]
+};

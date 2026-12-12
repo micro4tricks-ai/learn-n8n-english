@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('المحاضرات والعروض الكبيرة ومشروع الشهر', 'Talks, big presentations and the month project'),
   goal: B('تقدّم talk بالإنجليزي في meetup أو مؤتمر أو أونلاين: فكرة واحدة كبيرة، شرايح بسيطة، إلقاء واثق، ديمو آمن، أسئلة وأجوبة هادية — وتختم شهر التحدث والقيادة بعرض حقيقي.',
           'Give a talk in English at a meetup, a conference or online: one big idea, simple slides, confident delivery, a safe demo, calm Q&A — and finish the speaking-and-leading month with a real presentation.'),

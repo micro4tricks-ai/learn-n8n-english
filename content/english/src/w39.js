@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('التسعير والفواتير والتفاوض', 'Pricing, invoices and negotiation'),
   goal: B('تتكلم عن الفلوس بالإنجليزي من غير كسوف: تبعت عرض سعر واضح، تبرر سعرك بالقيمة، تتفاوض بمرونة من غير ما تخسر، تكتب فواتير دولية صح، وتتابع الفواتير المتأخرة وتزوّد أسعارك بأدب وحزم.',
           'Talk about money in English without embarrassment: send a clear quote, justify your price with value, negotiate flexibly without losing out, write correct international invoices, and chase late invoices and raise your rates politely but firmly.'),

@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1 → C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('قواعد متقدمة للدقة', 'Advanced grammar for precision'),
   goal: B('تستخدم القواعد اللي بتفرّق الكاتب المتمكن: الشرط المختلط والمقلوب، التوكيد بالـ cleft والقلب، الجمل المختصرة، التخلص من الغموض، والإيجاز — عشان تقول اللي تقصده بالظبط في سطور أقل.',
           'Use the grammar that marks a skilled writer: mixed and inverted conditionals, emphasis with cleft sentences and inversion, reduced clauses, removing ambiguity, and concision — so you say exactly what you mean in fewer lines.'),
@@ -36,7 +36,7 @@ module.exports = {
         W('had we known', 'لو كنا عرفنا', 'if we had known', 'Had we known, we would have waited.'),
         W('were it not for', 'لولا', 'if it weren’t for', 'Were it not for backups, we’d have lost data.')
       ],
-      read: [{ lib: 'Perfect English Grammar', what: B('اقرا «mixed conditionals».', 'Read «mixed conditionals».') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/mixed-conditionals.html', what: B('اقرا «mixed conditionals».', 'Read «mixed conditionals».') }],
       challenge: B('اكتب postmortem بالإنجليزي (150 كلمة) لمشكلة حقيقية فيه 3 third conditionals، 2 mixed، و2 inverted — وراجع إن مفيش «if … would have».', 'Write an English postmortem (150 words) about a real problem with 3 third conditionals, 2 mixed and 2 inverted — and check that there is no «if … would have».'),
       quiz: [
         Q(B('الصح:', 'Correct:'), ['If we had tested it, it wouldn’t have failed.', 'If we would have tested it, it wouldn’t fail.', 'If we tested it, it wouldn’t have fail.'], 0, B('had + would have.', 'had + would have.')),
@@ -140,7 +140,7 @@ module.exports = {
         W('dangling modifier', 'وصف مالوش صاحب', 'a modifier with no clear subject', 'Fix the dangling modifier in line 3.'),
         W('parallelism', 'التوازي النحوي', 'using the same grammatical form', 'Bullet lists need parallelism.')
       ],
-      read: [{ lib: 'Purdue OWL', what: B('دوّر على «dangling modifiers» و«parallel structure».', 'Search for «dangling modifiers» and «parallel structure».') }],
+      read: [{ t: 'Purdue OWL', url: 'https://owl.purdue.edu/owl/general_writing/mechanics/dangling_modifiers_and_how_to_correct_them.html', what: B('دوّر على «dangling modifiers» و«parallel structure».', 'Search for «dangling modifiers» and «parallel structure».') }],
       challenge: B('اكتب 10 requirements بالإنجليزي لمشروع automation: من غير ضمير غامض، ولا modifier في مكان غلط، وبتوازي كامل — وادّيهم لحد يحاول يلاقي أي جملة ليها معنيين.', 'Write 10 English requirements for an automation project: no unclear pronouns, no misplaced modifiers, and full parallelism — and give them to someone to find any sentence with two meanings.'),
       quiz: [
         Q(B('dangling modifier:', 'A dangling modifier:'), ['Having finished the update, the server restarted.', 'Having finished the update, I restarted the server.', 'After the update, I restarted it.'], 0, B('مين خلّص؟', 'Who finished?')),

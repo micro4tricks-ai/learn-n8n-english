@@ -1,7 +1,7 @@
 // Week 3 — Simple tenses: present, past and future.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'A1 → A2',
+  level: 'A2',
   title: B('الأزمنة البسيطة: الحاضر والماضي والمستقبل', 'Simple tenses: present, past and future'),
   goal: B('تحكي عن شغلك في أي وقت: اللي بيحصل دايمًا، واللي حصل، واللي هيحصل، واللي شغال دلوقتي، وتقول المواعيد صح.',
           'Talk about your work at any time: what always happens, what happened, what will happen, what is happening now, and say times and dates correctly.'),
@@ -48,7 +48,7 @@ module.exports = {
         B('اكتب جدول أسبوعك (meetings، مواعيد، deadlines) بـ in / on / at: on Monday، at 10، in the morning.', 'Write your weekly schedule (meetings, appointments, deadlines) with in / on / at: on Monday, at 10, in the morning.'),
         B('قول بصوت عالي 8 مواعيد: 7:15، 8:30، 11:45، 12:00 بالليل وبالنهار…', 'Say 8 times out loud: 7:15, 8:30, 11:45, 12:00 day and night…')
       ],
-      words: ['noon / midnight', 'a quarter past / to', 'half past', 'alarm', 'calendar', 'reminder', 'on time / in time'],
+      words: ['noon / midnight', 'a quarter past / to', 'half past', 'alarm', 'calendar', 'reminder', { t: 'on time / in time', m: B('on time: في الميعاد المحدد بالظبط · in time: بدري كفاية، قبل ما يفوت الأوان', 'on time: at the planned time · in time: early enough, before it is too late'), ex: 'The meeting started on time, and I joined in time to hear the introduction.' }],
       read: [{ lib: 'EnglishClub', what: B('دوّر على «telling the time» واقرا الدرس وجرب التمرين.', 'Search for "telling the time", read the lesson and try the exercise.') }],
       challenge: B('ابعت لنفسك (أو لزميل) رسالة بالإنجليزي بتحدد فيها ميعاد اجتماع: اليوم والساعة والمدة، باستخدام on/at/for.', 'Send yourself (or a teammate) an English message setting up a meeting: the day, the time and how long, using on/at/for.'),
       quiz: [
@@ -77,7 +77,7 @@ module.exports = {
         { u: B('ملخص «امبارح عملت إيه»', 'A "what I did yesterday" summary'), p: 'Yesterday I fixed the login bug.\nI wrote two unit tests.\nI didn\'t finish the report, so I will do it today.' }
       ],
       words: ['past simple', 'irregular verb', 'early / late', 'launch', 'timestamp', 'duration', 'delay / pause'],
-      read: [{ lib: 'Perfect English Grammar', what: B('اقرا درس «Past simple» وافتح جدول الأفعال الشاذة واحفظ منه 10.', 'Read the "Past simple" lesson, open the irregular verbs list and learn 10 of them.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/past-simple.html', what: B('اقرا درس «Past simple» وافتح جدول الأفعال الشاذة واحفظ منه 10.', 'Read the "Past simple" lesson, open the irregular verbs list and learn 10 of them.') }],
       challenge: B('اكتب «قصة bug» حصلت لك في 8 جمل بالماضي: إيه اللي حصل، ولقيت السبب إزاي، وصلّحته إزاي.', 'Write the story of a bug you had in 8 past-tense sentences: what happened, how you found the cause, and how you fixed it.'),
       quiz: [
         { q: B('ماضي build إيه؟', 'What is the past of build?'), o: ['builded', 'built', 'build'], a: 1, why: B('build فعل شاذ: build ← built.', 'build is irregular: build → built.') },
@@ -125,7 +125,7 @@ module.exports = {
         B('اكتب رسالة حالة (status update) من 3 سطور عن مهمة شغال عليها.', 'Write a 3-line status update about a task you are working on.')
       ],
       words: ['present continuous', 'participle', 'infinitive', 'in advance', 'as soon as possible', 'book (a table / a flight)', 'ASAP'],
-      read: [{ lib: 'EnglishPage', what: B('اقرا صفحة «Present Continuous» وحل أول تمرين.', 'Read the "Present Continuous" page and do the first exercise.') }],
+      read: [{ t: 'EnglishPage', url: 'https://www.englishpage.com/verbpage/presentcontinuous.html', what: B('اقرا صفحة «Present Continuous» وحل أول تمرين.', 'Read the "Present Continuous" page and do the first exercise.') }],
       challenge: B('سجّل صوتك وانت بتقول «status update» لمدة دقيقة: شغال على إيه، خلصت إيه، وهتعمل إيه بعد كده.', 'Record a one-minute status update: what you are working on, what you finished, and what you will do next.'),
       quiz: [
         { q: B('اختار الصح لشغل بيحصل دلوقتي:', 'Choose the correct sentence for work happening now:'), o: ['I work on the API right now.', 'I\'m working on the API right now.', 'I\'m work on the API right now.'], a: 1, why: B('دلوقتي = am/is/are + ing.', 'Now = am/is/are + ing.') },

@@ -23,7 +23,7 @@ module.exports = {
         B('اكتب قسم Features فيه 5 نقط، كل نقطة بتبدأ بكلمة بالخط التقيل.', 'Write a Features section with 5 bullet points, each starting with a bold word.'),
         B('اكتب 4 عناوين بطريقة Title Case وSentence case وقارن.', 'Write 4 headings in Title Case and in Sentence case and compare them.')
       ],
-      words: ['heading / title', 'paragraph', 'bullet point', 'bold / italics', 'code block', 'hash / pound sign #', 'ampersand &'],
+      words: ['heading / title', 'paragraph', 'bullet point', 'bold / italics', 'code block', 'hash / pound sign #', 'ampersand &', { t: 'changelog', m: { ar: 'سجل التغييرات بين الإصدارات', en: 'A record of changes between versions' }, ex: 'See the changelog for breaking changes.' }, { t: 'breaking change', m: { ar: 'تغيير بيبوّظ الكود القديم', en: 'A change that breaks existing code' }, ex: 'Version 2.0 has breaking changes.' }],
       read: [{ lib: 'Make a README', what: B('اقرا الصفحة كلها واستخدم القالب اللي في الآخر.', 'Read the whole page and use the template at the end.') }],
       challenge: B('خد README مشروع مشهور على GitHub وحلّل أقسامه، واكتب 5 حاجات هتاخدها منه.', 'Take the README of a popular GitHub project, analyse its sections, and write 5 things you will borrow from it.'),
       quiz: [

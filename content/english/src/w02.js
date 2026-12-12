@@ -1,7 +1,7 @@
 // Week 2 — The English sentence: subject, verb, object.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'A1',
+  level: 'A2',
   title: B('الجملة الإنجليزية: الفاعل والفعل والمفعول', 'The English sentence: subject, verb, object'),
   goal: B('تبني جملة إنجليزي سليمة من غير ما تترجم حرفيًا من العربي: الترتيب، وفعل to be، والأسماء وأدواتها، والسؤال، والنفي.',
           'Build a correct English sentence without translating word for word from Arabic: word order, the verb to be, nouns and articles, questions, and negatives.'),
@@ -55,7 +55,7 @@ module.exports = {
         B('اوصف شاشة التطبيق اللي قدامك في 6 جمل بـ there is/are.', 'Describe the app screen in front of you in 6 sentences with there is/are.')
       ],
       words: ['singular / plural', 'countable / uncountable', 'article (a / an / the)', 'pronoun', 'preposition', 'conjunction', 'clause'],
-      read: [{ lib: 'Perfect English Grammar', what: B('دوّر على «there is / there are» وحل تمرين واحد.', 'Search for "there is / there are" and do one exercise.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/there-is-there-are.html', what: B('دوّر على «there is / there are» وحل تمرين واحد.', 'Search for "there is / there are" and do one exercise.') }],
       challenge: B('اكتب «جولة» في مشروعك لزميل جديد في 8 جمل: There is a folder called…، There are three scripts…', 'Write a tour of your project for a new teammate in 8 sentences: There is a folder called…, There are three scripts…'),
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['There is two bugs in this file.', 'There are two bugs in this file.', 'There be two bugs in this file.'], a: 1, why: B('two bugs جمع، فنستخدم There are.', 'two bugs is plural, so we use There are.') },
@@ -152,7 +152,7 @@ module.exports = {
         { q: B('أنهي جملة صح؟', 'Which sentence is correct?'), o: ['The database very big.', 'The database is very big.', 'The database are very big.'], a: 1, why: B('صفة بعد الفاعل المفرد: is.', 'An adjective after a singular subject needs is.') },
         { q: B('أنهي جملة صح؟', 'Which sentence is correct?'), o: ['I wrote a script simple.', 'I wrote a simple script.', 'I wrote simple a script.'], a: 1, why: B('الصفة قبل الاسم، والأداة قبل الاتنين.', 'The adjective comes before the noun, and the article before both.') },
         { q: B('اختار الأداة الصح: `I found ___ error in ___ login page.`', 'Choose the right articles: `I found ___ error in ___ login page.`'), o: ['a / a', 'an / the', 'the / an'], a: 1, why: B('an قبل error (صوت متحرك)، وthe لأن صفحة الدخول معروفة.', 'an before error (vowel sound), and the because the login page is a known one.') },
-        { q: B('أنهي جملة صح؟', 'Which sentence is correct?'), o: ['There are an error in line 5.', 'There is an error in line 5.', 'It has an error in line 5 there.'], a: 1, why: B('خطأ واحد: There is an error.', 'One error: There is an error.') },
+        { q: B('أنهي جملة صح؟', 'Which sentence is correct?'), o: ['There are an error in line 5.', 'There is an error on line 5.', 'It has an error in line 5 there.'], a: 1, why: B('خطأ واحد: There is an error.', 'One error: There is an error.') },
         { q: B('جمع library إيه؟', 'What is the plural of library?'), o: ['librarys', 'libraries', 'libraryes'], a: 1, why: B('حرف ساكن + y ← ies.', 'Consonant + y → ies.') },
         { q: B('أنهي كلمة مش معدودة؟', 'Which word is uncountable?'), o: ['feedback', 'commit', 'request'], a: 0, why: B('feedback مش معدودة: some feedback، مش a feedback.', 'feedback is uncountable: some feedback, not "a feedback".') },
         { q: B('أنهي سؤال صح؟', 'Which question is correct?'), o: ['How I can run the tests?', 'How can I run the tests?', 'How can run I the tests?'], a: 1, why: B('can بتيجي قبل الفاعل في السؤال.', 'can comes before the subject in a question.') },

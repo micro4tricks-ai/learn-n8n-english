@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['the background and history first, then the ask', 'a long story that builds up to the end', 'a list of every meeting that was held'],
+    d1q1: ['so it is now exactly two hours', 'so we measured the response time well', 'so the team worked very hard all last month'],
+    d1q2: ['it needs two more meetings before a decision', 'it has lots of detail but no request', 'it has options but no cost or deadline'],
+    d2q0: ['Invoice project', 'Some thoughts about our invoices and the finance team', 'Update on the work of the last three months'],
+    d2q1: ['situation → question → complication → answer', 'complication → situation → answer → question', 'summary → complication → questions → appendix'],
+    d2q2: ['all the evidence first, then the main idea', 'introduction, then evidence, then conclusion', 'three equal main ideas with nothing on top'],
+    d3q0: ['the time the project takes to be built', 'the date salaries are paid', 'the period when you can ask for a refund'],
+    d3q1: ['the price of the cheapest option', 'the fine if the project is late', 'the cost of stopping the project halfway'],
+    d3q2: ['the colours and fonts in the slides', 'long paragraphs that show your effort', 'lots of technical words that show skill'],
+    d4q0: ['a weak decoy option', 'only the option you like', 'two impossible options'],
+    d4q1: ['a deadline', 'the chance that a risk happens', 'the person who owns the risk'],
+    d4q2: ['Let me know your thoughts on this sometime, whenever you have a moment.', 'We need some budget for this soon, if possible.', 'What do you think?'],
+    d5q0: ['on track, no action', 'fully blocked and needs a decision', 'finished, delivered and closed'],
+    d5q1: ['compared with the quarter just before', 'compared with last week', 'the average of all years since the start'],
+    d5q2: ['an apology only', 'the name of whoever caused the delay', 'a promise that it will turn green by itself'],
+    t0: ['the full history', 'a greeting paragraph asking how they are', 'a technical account of how the system works'],
+    t1: ['being paid too little for the job', 'always arriving late to meetings', 'having plenty of time to read it all'],
+    t2: ['a password', 'a technical word you must repeat', 'the first word of every paragraph'],
+    t3: ['solution', 'summary', 'suggestion'],
+    t4: ['a difficult word nobody understands', 'the agreed context everyone knows', 'the recommendation we offer at the end'],
+    t5: ['(cost − gain) ÷ gain', 'gain × cost ÷ 100', 'gain ÷ number of months'],
+    t6: ['the speed at which the system runs', 'the most we are allowed to spend in a day', 'the total actually spent last year'],
+    t7: ['a discount on the purchase price', 'the price we pay for doing nothing at all', 'a new job offer that came our way'],
+    t8: ['the cash machine at a shop counter', 'a log file of all the errors that happened', 'a list of customers who have not paid'],
+    t9: ['one good option and two very weak ones', 'just one option so nobody is confused', 'ten options with no recommendation'],
+    t10: ['quick bug report', 'quality budget record', 'quarterly backup routine'],
+    t11: ['leave it out of the report completely', 'quietly change the target so it looks met', 'say the target never really mattered']
+  },
+  test: [
+    { q: B('أنهي سطر أول هو BLUF؟', 'Which first line follows BLUF?'), o: ['As you know, our team has been studying invoices for months.', 'Please approve USD 5,000 for a backup server by Sunday.', 'I hope you are well and had a lovely weekend.', 'There are several things I would like to share about backups.'], a: 1, why: B('الطلب بالمبلغ والميعاد في أول سطر.', 'The request, amount and deadline come in the first line.') },
+    { q: B('تكلفة المشروع 10,000 دولار والعائد في أول سنة 30,000. الـ ROI؟', 'A project costs USD 10,000 and gains USD 30,000 in year one. What is the ROI?'), o: ['300%', '30%', '200%', '20%'], a: 2, why: B('(30,000 − 10,000) ÷ 10,000 = 2 = 200%.', '(30,000 − 10,000) ÷ 10,000 = 2, which is 200%.') },
+    { q: B('التكلفة 12,000 دولار مرة واحدة، والتوفير 3,000 في الشهر. الـ payback period؟', 'The one-off cost is USD 12,000 and the saving is USD 3,000 a month. What is the payback period?'), o: ['3 months', '12 months', '9 months', '4 months'], a: 3, why: B('12,000 ÷ 3,000 = 4 شهور.', '12,000 ÷ 3,000 = 4 months.') },
+    { q: B('«Volume will double next year, and hiring takes six months.» دي أنهي جزء في SCQA؟', '“Volume will double next year, and hiring takes six months.” Which part of SCQA is this?'), o: ['complication', 'situation', 'question', 'answer'], a: 0, why: B('ده اللي اتغير أو المشكلة.', 'It is what changes: the problem.') },
+    { q: B('كتبت تحت الفكرة الرئيسية 3 أسباب. تحط إيه تحت كل سبب؟', 'Under your main idea you wrote three reasons. What goes under each reason?'), o: [B('مقدمة تانية', 'another introduction'), B('الأدلة والأرقام بتاعته', 'its evidence and numbers'), B('فكرة رئيسية جديدة', 'a new main idea'), B('تاريخ الفريق', 'the history of the team')], a: 1, why: B('pyramid: فكرة، تحتها أسباب، تحت كل سبب دليل.', 'The pyramid: idea, then reasons, then evidence under each reason.') },
+    { q: B('المدير سألك: «وإيه الـ downside؟» بيسأل عن:', 'An executive asks, “What’s the downside?” What is he asking about?'), o: [B('المكسب الإضافي الممكن', 'the possible extra gain'), B('آخر صفحة في التقرير', 'the last page of the report'), B('الخسارة المحتملة', 'the possible loss'), B('السعر بعد الخصم', 'the price after a discount')], a: 2, why: B('downside = الخسارة المحتملة، وupside = المكسب الإضافي.', 'Downside is the potential loss; upside is the potential extra gain.') },
+    { q: B('ليه تعرض worst case جنب base case؟', 'Why show a worst case next to the base case?'), o: [B('عشان تخوّف المدير يرفض', 'to scare the executive into saying no'), B('عشان العرض يبقى أطول', 'to make the document longer'), B('لأن الـ worst case هو المتوقع', 'because the worst case is the expected one'), B('عشان المدير يشوف الخسارة محدودة قد إيه وإنك صادق', 'so they see how limited the risk is and that you are honest')], a: 3, why: B('المدير الشاطر بيدور على التفاؤل الزيادة، وده بيبني الثقة.', 'Good executives look for over-optimism; this builds trust.') },
+    { q: B('بعتّ decision memo ومفيش رد. أنهي follow-up أحسن؟', 'You sent a decision memo and got no reply. Which follow-up is best?'), o: ['A decision by Monday keeps the pilot before year-end. Happy to take questions.', 'Did you even read my memo? I am still waiting.', 'Just checking in!', 'I will assume the answer is yes and start tomorrow.'], a: 0, why: B('نفس الطلب مع أثر التأخير وعرض المساعدة.', 'It repeats the ask with the impact of delay and offers help.') },
+    { q: B('الإطلاق ممكن يتأخر أسبوع لأن Meta لسه بتراجع الـ templates. اللون؟', 'The launch may slip a week because Meta is still reviewing the templates. Which status?'), o: ['Green', 'Amber', 'Red', 'No colour until it is certain'], a: 1, why: B('at risk ومحتاج متابعة = Amber. متخبيهوش لحد ما يبقى أحمر.', 'At risk and needing attention is Amber. Do not hide it until it turns red.') },
+    { q: B('عايز تقارن Q3 السنة دي بـ Q2 السنة دي. اسم المقارنة؟', 'You compare this year’s Q3 with this year’s Q2. What is this comparison called?'), o: ['year-over-year', 'run-rate', 'quarter-over-quarter', 'payback period'], a: 2, why: B('quarter-over-quarter = مقارنة بالربع اللي قبله.', 'Quarter-over-quarter compares with the previous quarter.') },
+    { q: B('حطيت في أول الـ QBR صندوق فيه 4 أرقام رئيسية. عنوانه إيه؟', 'You open a QBR with a box of four main numbers. What is it called?'), o: ['Appendix', 'Risk register', 'Contingency', 'At a glance'], a: 3, why: B('«at a glance» = تتفهم من نظرة واحدة.', '“At a glance” means readable in one quick look.') },
+    { q: B('أنهي فقرة في التحديث بتحوّل الأرقام لقصة؟', 'Which part of an update turns numbers into a story?'), o: ['We missed the returns target because there is no API; we’re testing a CSV workaround.', 'Orders: 38,400. Hours: 1,150. Rate: 99.6%. Incidents: 1.', 'It was a very busy and interesting quarter for everyone.', 'Please see the attached spreadsheet for all details.'], a: 0, why: B('بتقول إيه حصل وليه وإيه الخطوة الجاية، بأمانة.', 'It says what happened, why and what is next, honestly.') }
+  ]
+};

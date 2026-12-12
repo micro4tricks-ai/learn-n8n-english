@@ -31,7 +31,7 @@ module.exports = { days: [
       B('راجع الـ README: أي اسم ملف أو أمر مش في inline code؟', 'Review the README: any file name or command not in inline code?')],
     words: [W('inline code', 'كود صغير جوه الجملة بين علامتين `', 'short code inside a sentence between backticks', 'Put file names in inline code.'),
       W('expected output', 'النتيجة اللي المفروض تظهر', 'the result that should appear', 'Show the expected output after each command.')],
-    quiz: [Q(B('بعد الأمر في الـ README كويس تكتب:', 'After a command in a README it helps to write:'), ['the expected output', 'your phone number', 'nothing'], 0, B('القارئ يتأكد إنه نجح.', 'The reader can check it worked.'))] },
+    quiz: [Q(B('بعد الأمر في الـ README كويس تكتب:', 'After a command in a README it helps to write:'), [B('النتيجة المتوقعة', 'the expected output'), 'your phone number', 'nothing'], 0, B('القارئ يتأكد إنه نجح.', 'The reader can check it worked.'))] },
   { learn: [L(B('شيل الكلام الزيادة', 'Cut the extra words'),
       B('عبارات طويلة ليها بديل قصير: `in order to` ← `to`، `at this point in time` ← `now`، `due to the fact that` ← `because`، `is able to` ← `can`، `make a decision` ← `decide`، `it is important to note that` ← (امسحها). والكلام المكرر (redundant): `past history`، `end result`، `free gift`.',
         'Long phrases have short versions: `in order to` → `to`, `at this point in time` → `now`, `due to the fact that` → `because`, `is able to` → `can`, `make a decision` → `decide`, `it is important to note that` → (delete it). And redundant pairs: `past history`, `end result`, `free gift`.'),

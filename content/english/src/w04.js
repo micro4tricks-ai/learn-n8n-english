@@ -24,7 +24,7 @@ module.exports = {
         B('اكتب 6 جمل مقارنة بين أدوات أو لغات (Python is easier than…, the fastest…).', 'Write 6 comparison sentences about tools or languages (Python is easier than…, the fastest…).'),
         B('صلّح: `This query is more fast.` و`It is the most easiest way.` و`Go is more faster than Python.`', 'Fix: `This query is more fast.`, `It is the most easiest way.` and `Go is more faster than Python.`')
       ],
-      words: ['string', 'integer', 'float', 'boolean', 'data type', 'constant', 'operator'],
+      words: ['string', 'integer', 'float', 'boolean', 'data type', 'constant', 'operator', { t: 'traceback', m: { ar: 'تتبع مسار الخطأ اللي بايثون بيطبعه', en: 'The error path Python prints' }, ex: 'The traceback shows where the error happened.' }, { t: 'syntax error', m: { ar: 'خطأ في صياغة الكود', en: 'An error in how the code is written' }, ex: 'A missing colon causes a syntax error.' }, { t: 'exception', m: { ar: 'استثناء (خطأ وقت التشغيل)', en: 'An exception (a run-time error)' }, ex: 'The code catches the exception and logs it.' }, { t: 'debug', m: { ar: 'تصحيح الأخطاء', en: 'Finding and fixing errors' }, ex: 'I spent an hour debugging this function.' }],
       read: [{ lib: 'Python Tutorial (الرسمي)', what: B('اقرا فصل «An Informal Introduction to Python» وردد الأمثلة بصوت عالي.', 'Read the chapter "An Informal Introduction to Python" and say the examples out loud.') }],
       challenge: B('اشرح لحد (أو لنفسك في تسجيل) 5 سطور كود فيها حسابات ومقارنات، بالإنجليزي من غير ما تقرا من ورقة.', 'Explain 5 lines of code with calculations and comparisons to someone (or in a recording) in English, without reading from notes.'),
       quiz: [
@@ -49,7 +49,7 @@ module.exports = {
         B('اكمل بحرف الجر الصح: add ___ the list، remove ___ the list، ___ index 3، a list ___ strings.', 'Fill in the right preposition: add ___ the list, remove ___ the list, ___ index 3, a list ___ strings.'),
         B('اكتب 4 جمل بـ much/many و4 بـ a few/a little عن بيانات مشروعك.', 'Write 4 sentences with much/many and 4 with a few/a little about your project\'s data.')
       ],
-      words: ['list', 'dictionary', 'tuple', 'set', 'array', 'index', 'slice'],
+      words: ['list', 'dictionary', 'tuple', 'set', 'array', 'index', 'slice', { t: 'expected', m: { ar: 'كان متوقع', en: 'What was expected' }, ex: 'expected 2 arguments, got 3' }, { t: 'got', m: { ar: 'اللي وصل فعلاً (في رسائل الأخطاء)', en: 'What actually arrived (in error messages)' }, ex: 'expected str, got int' }, { t: 'unexpected', m: { ar: 'مش متوقع', en: 'Not expected' }, ex: 'SyntaxError: unexpected EOF while parsing' }, { t: 'out of range', m: { ar: 'برّه الحدود المسموحة', en: 'Outside the allowed limits' }, ex: 'list index out of range' }],
       read: [{ lib: 'Python Tutorial (الرسمي)', what: B('اقرا فصل «Data Structures» لحد القواميس، ولاحظ الأفعال: append, remove, pop, contains.', 'Read the "Data Structures" chapter up to dictionaries, and notice the verbs: append, remove, pop, contains.') }],
       challenge: B('خد response JSON حقيقي من أي API واكتب 6 جمل تشرح شكله: The response contains a list of…, each item has…', 'Take a real JSON response from any API and write 6 sentences describing it: The response contains a list of…, each item has…'),
       quiz: [
@@ -77,7 +77,7 @@ module.exports = {
       code: [
         { u: B('Pseudocode بالإنجليزي', 'Pseudocode in English'), p: 'For each order in the list:\n    If the order is paid, skip it.\n    Otherwise, send a reminder.\nStop when there are no more orders.' }
       ],
-      words: ['loop', 'for loop', 'while loop', 'break', 'continue', 'iterate', 'infinite loop'],
+      words: ['loop', 'for loop', 'while loop', 'break', 'continue', 'iterate', 'infinite loop', { t: 'raise', m: { ar: 'يرمي خطأ', en: 'To throw an error' }, ex: 'The function raises ValueError if the input is empty.' }, { t: 'catch / handle', m: { ar: 'يمسك الخطأ ويتعامل معاه', en: 'To catch an error and deal with it' }, ex: 'Catch the exception and log it.' }],
       read: [{ lib: 'Automate the Boring Stuff (النسخة الإنجليزي)', what: B('اقرا فصل «Flow Control» وردد جمل الشرح عن if وwhile وfor.', 'Read the "Flow Control" chapter and repeat the sentences that explain if, while and for.') }],
       challenge: B('اكتب لعبة «خمّن الرقم» كـ pseudocode بالإنجليزي كامل، وبعدين اكتبها كود بأي لغة.', 'Write a "guess the number" game as full English pseudocode, then write it as code in any language.'),
       quiz: [
@@ -102,7 +102,7 @@ module.exports = {
         B('صلّح: `Each users have an ID.` و`One of the method is slow.` و`Every files are saved.`', 'Fix: `Each users have an ID.`, `One of the method is slow.` and `Every files are saved.`'),
         B('ارسم (على ورق) 3 classes ليهم علاقة ببعض واكتب تحت كل واحد جملة بالإنجليزي.', 'Draw 3 related classes on paper and write one English sentence under each.')
       ],
-      words: ['class', 'object', 'method', 'attribute', 'instance', 'inheritance', 'self'],
+      words: ['class', 'object', 'method', 'attribute', 'instance', 'inheritance', 'self', { t: 'time out', m: { ar: 'الوقت خلص قبل ما الرد يوصل', en: 'Time ran out before the reply arrived' }, ex: 'The request timed out after 30 seconds.' }, { t: 'hang / freeze', m: { ar: 'يعلّق ومبيستجيبش', en: 'Gets stuck and stops responding' }, ex: 'The app hangs when I click Save.' }, { t: 'deprecated', m: { ar: 'قديم ولسه شغال بس هيتشال', en: 'Old, still working, but going away' }, ex: 'This function is deprecated and will be removed in 3.0.' }],
       read: [{ lib: 'Python Tutorial (الرسمي)', what: B('اقرا فصل «Classes» لحد «A First Look at Classes».', 'Read the "Classes" chapter up to "A First Look at Classes".') }],
       challenge: B('اكتب docstring بالإنجليزي لـ class كامل: سطر بيقول هو إيه، وقايمة attributes، وسطر لكل method.', 'Write an English docstring for a whole class: one line saying what it is, a list of attributes, and one line per method.'),
       quiz: [

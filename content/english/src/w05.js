@@ -23,7 +23,7 @@ module.exports = {
         B('لوّن كل must وshould وcan في صفحة توثيق، واكتب الفرق بينهم بمثال من الصفحة.', 'Highlight every must, should and can on a docs page, and write the difference between them with an example from the page.'),
         B('اكتب 5 جمل «Before you start, you must…» لمشروعك.', 'Write 5 "Before you start, you must…" sentences for your project.')
       ],
-      words: ['module', 'package', 'import', 'library', 'framework', 'dependency', 'install'],
+      words: ['module', 'package', 'import', 'library', 'framework', 'dependency', 'install', { t: 'argument', m: { ar: 'وسيط — القيمة اللي بتبعتها للدالة', en: 'The value you pass to a function' }, ex: 'Pass the file name as the first argument.' }, { t: 'parameter', m: { ar: 'مُعامل — الاسم اللي بتستقبل بيه الدالة الوسيط', en: 'The name a function uses to receive an argument' }, ex: 'The function has two parameters: name and age.' }, { t: 'return', m: { ar: 'إرجاع قيمة من الدالة', en: 'Giving a value back from a function' }, ex: 'The function returns None if nothing is found.' }, { t: 'returns', m: { ar: 'بيرجّع', en: 'Gives back' }, ex: 'Returns a list of strings.' }, { t: 'raises', m: { ar: 'بيرمي (خطأ)', en: 'Throws (an error)' }, ex: 'Raises KeyError if the key is not found.' }],
       read: [{ lib: 'Diátaxis', what: B('اقرا الصفحة الرئيسية وافهم الأنواع الأربعة للتوثيق.', 'Read the home page and understand the four kinds of documentation.') }],
       challenge: B('اكتب صفحة «Getting started» لمشروعك: Prerequisites، Install، Verify، في 10 سطور.', 'Write a "Getting started" page for your project: Prerequisites, Install, Verify, in 10 lines.'),
       quiz: [
@@ -52,7 +52,7 @@ module.exports = {
       code: [
         { u: B('وصف endpoint في 3 سطور', 'An endpoint in three lines'), p: 'POST /orders creates a new order.\nThe request body must contain the product ID and the quantity.\nOn success, it returns 201 Created and the new order.' }
       ],
-      words: ['response', 'server', 'client', 'endpoint', 'status code', 'browser', 'download / upload'],
+      words: ['response', 'server', 'client', 'endpoint', 'status code', 'browser', 'download / upload', { t: 'default value', m: { ar: 'القيمة الافتراضية لو ما حددتش حاجة', en: 'The value used if you don\'t set one' }, ex: 'The default value of timeout is 30 seconds.' }, { t: 'defaults to', m: { ar: 'القيمة الافتراضية هي', en: 'The default value is' }, ex: 'Defaults to None.' }, { t: 'if omitted', m: { ar: 'لو ما اتبعتش', en: 'If not provided' }, ex: 'If omitted, the current date is used.' }],
       read: [{ lib: 'MDN: HTTP response status codes', what: B('اقرا الفئات الخمسة (1xx إلى 5xx) واحفظ 10 أكواد.', 'Read the five classes (1xx to 5xx) and learn 10 codes.') }],
       challenge: B('اكتب «API cheat sheet» لخدمة واحدة: 5 endpoints، كل واحد في سطرين بالإنجليزي.', 'Write an "API cheat sheet" for one service: 5 endpoints, each in two lines of English.'),
       quiz: [
@@ -78,8 +78,8 @@ module.exports = {
         B('اكتب «قواعد الأسرار» لفريقك في 5 جمل بـ must / must not / have to.', 'Write your team\'s "secrets rules" in 5 sentences with must / must not / have to.'),
         B('ترجم للعربي في دماغك بس (من غير ما تكتب) 3 رسايل خطأ auth حقيقية، وبعدين اكتب سببها بالإنجليزي.', 'Understand 3 real auth error messages without writing a translation, then write their cause in English.')
       ],
-      words: ['authentication', 'token', 'API key', 'credentials', 'OAuth', 'access token', 'HTTPS / SSL certificate'],
-      read: [{ lib: 'OWASP Cheat Sheet Series', what: B('افتح «Secrets Management Cheat Sheet» واقرا المقدمة وأول 3 نصايح.', 'Open the "Secrets Management Cheat Sheet" and read the introduction and the first 3 tips.') }],
+      words: ['authentication', 'token', 'API key', 'credentials', 'OAuth', 'access token', 'HTTPS / SSL certificate', { t: 'iterable', m: { ar: 'حاجة تقدر تلف عليها (list، string…)', en: 'Something you can loop over (list, string…)' }, ex: 'Accepts any iterable, such as a list or a tuple.' }, { t: 'callable', m: { ar: 'حاجة تقدر تناديها زي الدالة', en: 'Something you can call like a function' }, ex: 'key must be a callable that takes one argument.' }, { t: 'supported', m: { ar: 'مدعوم', en: 'Works with / is allowed' }, ex: 'Only UTF-8 is supported.' }],
+      read: [{ t: 'OWASP Cheat Sheet Series', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html', what: B('افتح «Secrets Management Cheat Sheet» واقرا المقدمة وأول 3 نصايح.', 'Open the "Secrets Management Cheat Sheet" and read the introduction and the first 3 tips.') }],
       challenge: B('اكتب قسم «Authentication» لـ README مشروع بيستخدم API: تجيب المفتاح منين، وتحطه فين (.env)، وإيه اللي متعملوش.', 'Write an "Authentication" section for the README of a project that uses an API: where to get the key, where to put it (.env), and what not to do.'),
       quiz: [
         { q: B('401 Unauthorized غالبًا معناها:', '401 Unauthorized usually means:'), o: [B('الـ token ناقص أو غلط', 'the token is missing or wrong'), B('الصفحة مش موجودة', 'the page does not exist'), B('السيرفر واقع', 'the server is down')], a: 0, why: B('401 = مش عارفينك. راجع الـ token.', '401 = not recognised. Check the token.') },
@@ -104,8 +104,8 @@ module.exports = {
         B('اقرا صفحة rate limits لخدمة حقيقية واكتب الحدود في 3 جمل.', 'Read the rate-limits page of a real service and write the limits in 3 sentences.'),
         B('اكتب 3 query strings بإيدك: `?q=python&limit=5&page=2` واشرح كل جزء.', 'Write 3 query strings by hand: `?q=python&limit=5&page=2` and explain each part.')
       ],
-      words: ['header', 'payload', 'HTTP method (GET / POST)', 'query string', 'pagination', 'rate limit', 'retry'],
-      read: [{ lib: 'GitHub Docs', what: B('افتح صفحة «Using pagination in the REST API» واقرا أول قسمين.', 'Open "Using pagination in the REST API" and read the first two sections.') }],
+      words: ['header', 'payload', 'HTTP method (GET / POST)', 'query string', 'pagination', 'rate limit', 'retry', { t: 'backward compatible', m: { ar: 'متوافق مع الإصدارات القديمة', en: 'Works with older versions' }, ex: 'The new version is backward compatible.' }, { t: 'note / warning', m: { ar: 'ملاحظة / تحذير في التوثيق', en: 'A note / warning in the docs' }, ex: 'Note: available since version 2.0.' }],
+      read: [{ t: 'GitHub Docs', url: 'https://docs.github.com/en/rest/using-the-rest-api/using-pagination-in-the-rest-api', what: B('افتح صفحة «Using pagination in the REST API» واقرا أول قسمين.', 'Open "Using pagination in the REST API" and read the first two sections.') }],
       challenge: B('اكتب سكربت صغير بيجيب كل الصفحات من endpoint، واكتب فوقه تعليق بالإنجليزي بيشرح الـ pagination والـ rate limit.', 'Write a small script that fetches every page from an endpoint, with an English comment above it explaining the pagination and the rate limit.'),
       quiz: [
         { q: B('«limit: optional, defaults to 20» معناها:', '"limit: optional, defaults to 20" means:'), o: [B('لازم تبعته', 'you must send it'), B('لو مبعتوش هيبقى 20', 'if you don\'t send it, it will be 20'), B('أقصى حاجة 20', 'the maximum is 20')], a: 1, why: B('default = القيمة لو محددتش.', 'default = the value when you don\'t set one.') },

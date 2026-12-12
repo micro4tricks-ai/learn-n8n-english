@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['an example from work', 'the reason', 'the problem to solve'],
+    d1q1: ['«This is a much better and more modern way»', '«I am really sure about it»', '«Most big companies are doing it like this now»'],
+    d1q2: ['the technical details of the solution', 'sorry for talking long', 'a list of all the tools you used'],
+    d2q0: ['code style', 'new tools', 'screen colours and fonts'],
+    d2q1: ['explain your whole solution first', 'send them a long document with every detail', 'ask them if they agree or not'],
+    d2q2: ['buying ready software', 'saying yes without joining in', 'a price discount'],
+    d3q0: ['answer with evidence', 'ask to clarify', 'say they got it wrong'],
+    d3q1: ['reject all of it so you do not look weak', 'move to a stronger point of yours', 'agree to it all and drop your idea'],
+    d3q2: ['«Any other complaints from you?»', '«So you agree with me now, right?»', '«OK, I have finished my answer.»'],
+    d4q0: ['is given free before anyone asks', 'is the first thing you offer', 'is made in secret'],
+    d4q1: ['the lowest price you accept', 'the final agreed price', 'your option if there is no deal'],
+    d4q2: ['the least you accept in the deal', 'the first number said in the talk', 'a discount you offer at the end'],
+    d5q0: ['just "No" and nothing else', 'a long apology with no clear answer', 'a promise to try when you know you cannot'],
+    d5q1: ['refuse and give no reason', 'accept everything and work late', 'say yes now and delay it quietly'],
+    d5q2: ['say nothing until the deadline', 'blame the other team', 'deliver half the work with no warning'],
+    t0: ['plan, review, execute, publish', 'problem, solution, cost, delivery date', 'point, objection, reply, deal'],
+    t1: ['a strong word like "amazing"', 'your feeling that it is right', 'what most say'],
+    t2: ['the money you will get from the project', 'what the talk has', 'the features you have built'],
+    t3: ['present for 20 minutes', 'send them the price', 'start by saying their worries are baseless'],
+    t4: ['deciding alone and telling them', 'hiding the plan', 'sending the final plan on launch day'],
+    t5: ['closing the talk', 'asking to clarify', 'answering with evidence'],
+    t6: ['win the argument', 'leave the meeting', 'insist until they accept it'],
+    t7: ['a hidden threat', 'a polite refusal', 'a free concession'],
+    t8: ['the first price you offer', 'the price you hope to get', 'the final agreed price'],
+    t9: ['you win and they lose', 'no one gains', 'you win twice in one deal'],
+    t10: ['shows you fear the client', 'begins a story', 'confirms you will do the task'],
+    t11: ['clear and rude', 'kind but vague', 'never changing your view at all']
+  },
+  test: [
+    { q: B('في PREP، الجملة دي دورها إيه: «Last campaign we lost 60 orders»؟', 'In PREP, what is the role of "Last campaign we lost 60 orders"?'), o: [B('النقطة الأساسية', 'the main point'), B('السبب العام', 'the general reason'), B('المثال أو الدليل', 'the example or proof'), B('الفايدة للمستمع', 'the listener’s benefit')], a: 2, why: B('حدث حقيقي برقم من الشغل، فده المثال.', 'A real event with a number is the example.') },
+    { q: B('أنهي جملة بتنهي الحجة بفايدة للمستمع؟', 'Which line ends an argument with a benefit for the listener?'), o: [B('…وإحنا هنستخدم queue مبنية على Postgres.', '"…and we will use a queue built on Postgres."'), B('…يعني مفيش مكالمات بالليل عن طلبات ضايعة.', '"…which means no more late-night calls about lost orders."'), B('…وآسف لو كنت طولت عليكم في الكلام ده.', '"…and sorry if I have taken too long."'), B('…وده اللي الشركات الكبيرة كلها بتعمله.', '"…and all the big companies do this."')], a: 1, why: B('دي نتيجة تهم المستمع نفسه.', 'It is a result the listener cares about.') },
+    { q: B('مش متأكد من رقم بتقوله في العرض. تعمل إيه؟', 'You are not sure about a number in your talk. What do you do?'), o: [B('تقول إنك مش متأكد وإنه تقدير', 'Say you are not sure and it is an estimate'), B('تقوله بثقة عشان العرض يبقى أقوى', 'Say it firmly to make the talk stronger'), B('تكبّر الرقم شوية', 'Make it a bit bigger'), B('تشيل الأدلة كلها وتستخدم صفات', 'Drop all proof and use adjectives')], a: 0, why: B('الأمانة في عدم اليقين بتحافظ على ثقة الناس فيك.', 'Being honest about doubt keeps people’s trust.') },
+    { q: B('بتعرض نفس الحل على صاحب المحل. أنهي جملة أنسب له؟', 'You show the same solution to a shop owner. Which line suits them best?'), o: ['«The stack stays on Postgres.»', '«The code is easy to maintain.»', '«The API follows REST rules.»', '«You won’t lose orders on busy nights.»'], a: 3, why: B('صاحب الشغل بيهتم بالفلوس والعملاء.', 'A business owner cares about money and customers.') },
+    { q: B('عايز تشرك زميل في الخطة عشان يتبناها. أنهي جملة؟', 'You want a colleague to own the plan too. Which line?'), o: ['«Here is the final plan. Please follow it.»', '«I’d love your input on the rollout plan.»', '«You don’t need to read the plan yet.»', '«I will tell you when everything is done.»'], a: 1, why: B('طلب رأيه بدري بيعمل buy-in.', 'Asking for input early builds buy-in.') },
+    { q: B('العميل قال «It’s too expensive». أنهي رد هو «طلب توضيح»؟', 'The client says "It’s too expensive." Which reply asks to clarify?'), o: ['«That’s a fair point about budget.»', '«Last campaign you lost 18,000 EGP.»', '«Which part of the price feels high?»', '«Does that change the picture for you?»'], a: 2, why: B('سؤال عن تفاصيل الاعتراض هو خطوة التوضيح.', 'A question about the details of the objection clarifies it.') },
+    { q: B('في feel-felt-found، جزء «found» بيقول إيه؟', 'In feel-felt-found, what does the "found" part say?'), o: [B('اللي العملاء التانيين اكتشفوه بعد التجربة', 'what other clients learned after trying it'), B('إنك فاهم إحساس العميل دلوقتي', 'that you understand the client’s feeling now'), B('إن ناس تانية كان عندها نفس القلق', 'that other people had the same worry'), B('الغلط اللي لقيته في كلام العميل', 'the mistake you saw in the client’s words')], a: 0, why: B('feel: فاهمك، felt: غيرك حس كده، found: اللي اكتشفوه.', 'Feel: I understand; felt: others felt it; found: what they learned.') },
+    { q: B('أنهي صيغة هي قلب التفاوض؟', 'Which form is the heart of negotiation?'), o: ['«We must have…»', '«If you…, we can…»', '«I want you to…»', '«We will do anything you need.»'], a: 1, why: B('كل تنازل قصاده حاجة.', 'Each concession gets something back.') },
+    { q: B('العميل قال رقم واطي جدًا. تعمل إيه؟', 'The client names a very low number. What do you do?'), o: [B('تتخانق معاه على الرقم نفسه', 'Argue with them about the number itself'), B('توافق فورًا عشان متخسرهوش', 'Accept at once so you do not lose them'), B('تسكت وتنهي الاجتماع من غير كلام', 'Go quiet and end the meeting'), B('ترجّع الكلام للقيمة ونطاق الشغل', 'Bring the talk back to value and scope')], a: 3, why: B('الرد على الرقم بيثبته؛ القيمة والنطاق بيغيروا المرجع.', 'Arguing about the number fixes it in place; value and scope move the reference.') },
+    { q: B('ليه تحدد walk-away point قبل التفاوض؟', 'Why set a walk-away point before negotiating?'), o: [B('عشان تقوله للعميل في أول الكلام', 'So you can tell the client at the start'), B('عشان متوافقش على حاجة تضرك', 'So you do not agree to something that hurts you'), B('عشان تخلي العميل يخسر', 'So the client loses'), B('عشان تبقى هي أول رقم تعرضه', 'So it can be the first number you offer')], a: 1, why: B('حدك بيخليك هادي وبيمنع اتفاق وحش.', 'Your limit keeps you calm and stops a bad deal.') },
+    { q: B('«Happy to take it on. If I do, the report will slip.» بتعمل إيه؟', 'What does "Happy to take it on. If I do, the report will slip." do?'), o: [B('بتبين المقابل عشان المدير يختار الأولوية', 'shows the cost so the manager picks a priority'), B('بترفض الطلب من غير أي شرح', 'refuses the request with no explanation'), B('بتوعد إن الاتنين هيخلصوا في ميعادهم', 'promises both will be done on time'), B('بتشتكي من التقرير نفسه', 'complains about the report itself')], a: 0, why: B('ده push back مهذب: لو ضفنا حاجة، حاجة تانية تتحرك.', 'A polite push back: if we add this, something else moves.') },
+    { q: B('أنهي جملة بتدير التوقعات صح؟', 'Which line manages expectations well?'), o: ['«It will be ready Thursday, 100%, no matter what.»', '«I can’t say anything about the date.»', '«It should be ready Thursday, assuming we get API access Monday.»', '«Don’t ask me until it is finished.»'], a: 2, why: B('موعد معاه الافتراض اللي بيعتمد عليه.', 'A date together with what it depends on.') }
+  ]
+};

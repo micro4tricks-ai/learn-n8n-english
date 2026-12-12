@@ -5,7 +5,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('لغة العقود ونطاق العمل', 'The language of contracts and scope'),
   goal: B('تقرا وتكتب عقود ونطاقات عمل بالإنجليزي كمحترف حر: تفهم هيكل العقد وكلماته الثابتة (shall وmay وmust)، تكتب نطاق عمل واضح بمعايير قبول وافتراضات، تفهم بنود الدفع والإنهاء، وتعرف معنى بنود المخاطر (المسؤولية والسرية والملكية) — وتعرف إمتى لازم محامي.',
           'Read and write contracts and scopes of work in English as a professional freelancer: understand a contract’s structure and fixed words (shall, may, must), write a clear scope with acceptance criteria and assumptions, understand payment and termination clauses, and know what risk clauses mean (liability, confidentiality, ownership) — and when you need a lawyer.'),

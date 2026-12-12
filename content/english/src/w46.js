@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('مقابلات المستوى السينيور', 'Senior-level interviews'),
   goal: B('تعدّي مقابلات الوظايف الكبيرة بالإنجليزي: تحكي مسيرتك كقصة تأثير، تقود مقابلة system design بصوت عالي، تحكي قصص قيادة وفشل بنضج، تسأل أسئلة ذكية وتلاحظ العلامات الحمرا، وتتفاوض على العرض كله مش المرتب بس.',
           'Pass senior job interviews in English: tell your career as a story of impact, lead a system design interview out loud, tell leadership and failure stories with maturity, ask smart questions and spot red flags, and negotiate the whole offer, not just the salary.'),
@@ -37,7 +37,7 @@ module.exports = {
         W('influence without authority', 'تأثير من غير سلطة', 'persuading people who don’t report to you', 'Influence without authority is a senior skill.'),
         W('cross-functional', 'بين أقسام مختلفة', 'involving several departments', 'It was a cross-functional project.')
       ],
-      read: [{ lib: 'Tech Interview Handbook', what: B('اقرا عن المقابلات السلوكية للسينيور.', 'Read about behavioural interviews for senior roles.') }],
+      read: [{ t: 'Tech Interview Handbook', url: 'https://www.techinterviewhandbook.org/behavioral-interview/', what: B('اقرا عن المقابلات السلوكية للسينيور.', 'Read about behavioural interviews for senior roles.') }],
       challenge: B('سجّل «Tell me about yourself» بالإنجليزي في دقيقتين بالظبط بخيط واحد و3 أرقام، واسمعها وقيّم: هل بتبان سينيور ولا mid؟ أعد التسجيل.', 'Record «Tell me about yourself» in English in exactly two minutes with one thread and 3 numbers, then listen and judge: do you sound senior or mid? Record it again.'),
       quiz: [
         Q(B('صياغة سينيور:', 'Senior wording:'), ['I designed and delivered it, and coached two juniors.', 'I helped a bit.', 'I was told to build it.'], 0, B('نطاق.', 'Scope.')),
@@ -109,7 +109,7 @@ module.exports = {
         W('values', 'القيم', 'principles a company believes in', 'Prepare a story for each of their values.'),
         W('culture fit', 'التوافق مع ثقافة الشركة', 'matching a company’s way of working', 'The last round checks culture fit.')
       ],
-      read: [{ lib: 'Tech Interview Handbook', what: B('اقرا عن behavioural questions.', 'Read about behavioural questions.') }],
+      read: [{ t: 'Tech Interview Handbook', url: 'https://www.techinterviewhandbook.org/behavioral-interview/', what: B('اقرا عن behavioural questions.', 'Read about behavioural questions.') }],
       challenge: B('جهّز «بنك قصص» بالإنجليزي: 8 قصص (فشل، خلاف، إرشاد، تأثير من غير سلطة، قرار صعب، عميل صعب، مشروع ناجح، غلطة تقنية) — كل واحدة 90 ثانية، وسجّل 3 منهم.', 'Prepare an English «story bank»: 8 stories (failure, conflict, mentoring, influence without authority, a hard decision, a difficult client, a successful project, a technical mistake) — each 90 seconds — and record 3 of them.'),
       quiz: [
         Q(B('failure story كويسة:', 'A good failure story:'), ['a real failure, your responsibility, what changed after', 'I work too hard', 'it was my team’s fault'], 0, B('نضج.', 'Maturity.')),
@@ -181,7 +181,7 @@ module.exports = {
         W('counteroffer', 'عرض مضاد', 'a counter-proposal or retention offer', 'My manager made a counteroffer.'),
         W('reference check', 'التحقق من المراجع', 'contacting your former colleagues', 'Brief your referees before the reference check.')
       ],
-      read: [{ lib: 'Tech Interview Handbook', what: B('اقرا قسم negotiating the offer.', 'Read the section on negotiating the offer.') }],
+      read: [{ t: 'Tech Interview Handbook', url: 'https://www.techinterviewhandbook.org/negotiation/', what: B('اقرا قسم negotiating the offer.', 'Read the section on negotiating the offer.') }],
       challenge: B('اعمل تمثيل مكالمة عرض وظيفي 10 دقايق بالإنجليزي: شكر، طلب وقت، سؤال عن total compensation، تفاوض على بندين بأسباب، وقبول مهذب — واكتب إيميل القبول النهائي.', 'Role-play a 10-minute offer call in English: thanks, asking for time, asking about total compensation, negotiating two items with reasons, and a polite acceptance — then write the final acceptance email.'),
       quiz: [
         Q(B('مقارنة عرضين:', 'Comparing two offers:'), ['by total compensation', 'by salary only', 'by office location only'], 0, B('إجمالي.', 'Total.')),

@@ -1,7 +1,7 @@
 // Week 22 — The job offer, the workplace and business travel.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('العرض الوظيفي وبيئة الشغل والسفر', 'The job offer, the workplace and business travel'),
   goal: B('تتفاوض على عرض شغل، وتفهم كلام الموارد البشرية والأجازات والاستقالة، وتسافر لشغل بالإنجليزي من المطار للفندق للمكتب.',
           'Negotiate a job offer, understand the language of HR, leave and resignation, and travel for work in English from the airport to the hotel to the office.'),
@@ -26,7 +26,7 @@ module.exports = {
         B('اكتب 7 جمل بكلمات النهارده.', 'Write 7 sentences with today\'s words.')
       ],
       words: ['job offer', 'salary', 'benefits', 'references', 'relocate', 'career goals', 'promotion'],
-      read: [{ lib: 'Tech Interview Handbook', what: B('اقرا قسم «Negotiation» وطلّع 3 نصايح.', 'Read the "Negotiation" section and pick out 3 tips.') }],
+      read: [{ t: 'Tech Interview Handbook', url: 'https://www.techinterviewhandbook.org/negotiation/', what: B('اقرا قسم «Negotiation» وطلّع 3 نصايح.', 'Read the "Negotiation" section and pick out 3 tips.') }],
       challenge: B('مثّل مكالمة تفاوض على عرض شغل (5 دقايق) مع حد، واكتب بعدها إيميل بيأكد اللي اتفقتوا عليه.', 'Role-play a 5-minute job-offer negotiation call with someone, then write an email confirming what you agreed.'),
       quiz: [
         { q: B('notice period هي:', 'The notice period is:'), o: [B('المدة اللي لازم تبلّغ بيها قبل ما تسيب الشغل', 'how long you must warn before leaving a job'), B('فترة الأجازة', 'the holiday period'), B('وقت الاجتماع', 'meeting time')], a: 0, why: B('غالبًا شهر.', 'Often one month.') },

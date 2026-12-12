@@ -4,10 +4,10 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('الكتابة للمديرين التنفيذيين', 'Writing for executives'),
-  goal: B('تكتب لمدير تنفيذي معندوش غير دقيقتين: الخلاصة في الأول، رسالة واحدة واضحة، قضية بيزنس بالأرقام، مذكرة قرار باختيارات وتوصية، وتحديث ربع سنوي يتقري في نظرة — بإنجليزي مستوى C2.',
-          'Write for an executive who has two minutes: the bottom line first, one clear message, a business case in numbers, a decision memo with options and a recommendation, and a quarterly update readable at a glance — in C2-level English.'),
+  goal: B('تكتب لمدير تنفيذي معندوش غير دقيقتين: الخلاصة في الأول، رسالة واحدة واضحة، قضية بيزنس بالأرقام، مذكرة قرار باختيارات وتوصية، وتحديث ربع سنوي يتقري في نظرة — بإنجليزي دقيق ومختصر.',
+          'Write for an executive who has two minutes: the bottom line first, one clear message, a business case in numbers, a decision memo with options and a recommendation, and a quarterly update readable at a glance — in precise, concise English.'),
   days: [
     { title: B('عقلية المدير التنفيذي', 'The executive mindset'),
       goal: B('تفهم المدير التنفيذي بيقرا إزاي وليه.', 'Understand how and why executives read.'),
@@ -82,7 +82,7 @@ module.exports = {
       goal: B('تبرر أي مشروع بلغة الفلوس.', 'Justify any project in the language of money.'),
       learn: [
         L(B('العائد', 'The return'),
-          B('**business case** = الحجة المالية للمشروع. **ROI** (return on investment) = (المكسب − التكلفة) ÷ التكلفة. **payback period** = إمتى الاستثمار يرجع. اكتب الرقم والطريقة: «ROI of 230% in year one (USD 60K saved ÷ USD 18K cost)».', 'A **business case** = the financial argument for a project. **ROI** (return on investment) = (gain − cost) ÷ cost. The **payback period** = when the investment pays for itself. Give the number and the method: «ROI of 230% in year one (USD 60K saved − USD 18K cost, ÷ USD 18K)».'),
+          B('**business case** = الحجة المالية للمشروع. **ROI** (return on investment) = (المكسب − التكلفة) ÷ التكلفة. **payback period** = إمتى الاستثمار يرجع. اكتب الرقم والطريقة: «ROI of 178% in year one (USD 60K saved, USD 21.6K total cost)».', 'A **business case** = the financial argument for a project. **ROI** (return on investment) = (gain − cost) ÷ cost. The **payback period** = when the investment pays for itself. Give the number and the method: «ROI of 178% in year one (USD 60K saved − USD 21.6K cost, ÷ USD 21.6K)».'),
           'cost:     USD 18,000 setup + USD 3,600/year running\nsaving:   USD 60,000/year in staff time\nROI yr 1: (60,000 − 21,600) ÷ 21,600 ≈ 178%\npayback:  about 4 months'),
         L(B('تكلفة عدم الفعل', 'The cost of doing nothing'),
           B('**cost of inaction** = تمن إننا منعملش حاجة (أخطاء، توظيف، عملاء بيمشوا) — غالبًا أقوى حجة. **opportunity cost** = اللي بنخسره لما نختار ده بدل حاجة تانية. **run-rate** = الرقم الحالي محسوب على سنة («a run-rate of USD 5,000 a month»).', 'The **cost of inaction** = the price of doing nothing (errors, hiring, lost customers) — often the strongest argument. **opportunity cost** = what we lose by choosing this instead of something else. A **run-rate** = the current figure projected over a year («a run-rate of USD 5,000 a month»).'),
@@ -145,7 +145,7 @@ module.exports = {
         W('approval', 'موافقة', 'official permission', 'We need approval by Thursday.'),
         W('budget request', 'طلب ميزانية', 'a formal request for money', 'The budget request is USD 18,000.')
       ],
-      read: [{ lib: 'Google Developer Documentation Style Guide', what: B('راجع قسم الإيجاز والوضوح.', 'Review the section on concision and clarity.') }],
+      read: [{ t: 'Google Developer Documentation Style Guide', url: 'https://developers.google.com/style/highlights', what: B('راجع قسم الإيجاز والوضوح.', 'Review the section on concision and clarity.') }],
       challenge: B('اكتب decision memo بالإنجليزي (صفحة) لقرار حقيقي: BLUF، 3 اختيارات منهم do nothing، مقارنة بالأرقام، توصية، risk register، contingency، وطلب نعم/لأ بميعاد.', 'Write an English decision memo (one page) for a real decision: BLUF, 3 options including do nothing, a numeric comparison, a recommendation, a risk register, a contingency and a yes/no request with a deadline.'),
       quiz: [
         Q(B('اختيار لازم يكون موجود:', 'An option that should be included:'), ['do nothing', 'a joke option', 'none'], 0, B('مقارنة عادلة.', 'A fair comparison.')),

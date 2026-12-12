@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('تقديم الملاحظات والإرشاد', 'Giving feedback and mentoring'),
   goal: B('تدّي وتستقبل ملاحظات بالإنجليزي بطريقة بتبني الناس مش بتجرحهم، وتدير جلسات إرشاد بأسئلة واستماع، ومقابلات فردية بتساعد في النمو.',
           'Give and receive feedback in English in a way that builds people up rather than hurts them, run mentoring sessions with questions and listening, and hold one-to-ones that support growth.'),

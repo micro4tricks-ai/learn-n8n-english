@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['I helped a bit with some small parts of the invoice workflow.', 'I was told to build it, so I did what was asked.', 'I built the invoice workflow by myself.'],
+    d1q1: ['your full CV read aloud, line by line', 'your hobbies and your childhood', 'a list of every tool and language you know'],
+    d1q2: ['giving orders to your own reports', 'waiting until you have a title', 'asking their manager to force them'],
+    d2q0: ['draw the database tables at once', 'name a cloud provider and explain why', 'write code for the hardest part'],
+    d2q1: ['a letter with sums written on it', 'an exact benchmark run on the server', 'the final approved project budget'],
+    d2q2: ['Queues are always the best choice.', 'I don’t know, whatever you prefer.', 'I’ll use a queue because I like it.'],
+    d3q0: ['a fake weakness like “I work too hard”', 'a big problem that was all the team’s fault', 'a success story with no mistake in it at all'],
+    d3q1: ['proving you were right and they were wrong from the start', 'what people in the office said about them', 'how you got the manager to take your side'],
+    d3q2: ['memorise the company’s full history', 'memorise one answer to use for any question', 'wait for the questions and improvise then'],
+    d4q0: ['How many days of holiday can I take in the first year?', 'I have no questions, everything is clear.', 'So, did I get the job or not?'],
+    d4q1: ['a clear hiring process with set steps', 'honest answers about the team’s problems', 'an interviewer who has read your CV'],
+    d4q2: ['It’s a really great and famous company.', 'I need a job, and you happen to be hiring now.', 'Your office is close to my home.'],
+    d5q0: ['by base salary alone', 'by office location only', 'by the size of the signing bonus'],
+    d5q1: ['I want the maximum you can possibly pay.', 'Whatever you usually pay is fine with me.', 'I currently earn very little, so anything helps.'],
+    d5q2: ['You have to pay me more, or I won’t join.', 'My friends say that other companies pay double.', 'I need more money because my rent is very high.'],
+    t0: ['a junior role supervised by a senior', 'a people manager with no technical role', 'an engineer who only finishes their own tasks'],
+    t1: ['your life story from childhood', 'one word that sums you up', 'every line of your CV'],
+    t2: ['a broken function that needs a fix', 'a maths term used in statistics', 'staying inside one department'],
+    t3: ['drawing every component in detail', 'choosing the tools and languages', 'calculating the exact final cost'],
+    t4: ['measuring the size of the server room', 'the final bill from the cloud', 'guessing how long coding will take'],
+    t5: ['any single bug in the code', 'one test that failed in the pipeline', 'the one page where users log in'],
+    t6: ['describe your past projects aloud', 'think silently, then give the answer', 'just read the question out loud'],
+    t7: ['mostly about who was to blame', 'mostly about the technical details', 'an invented one that makes you look good'],
+    t8: ['having the same hobbies as the team', 'following the dress code only', 'being friends with everyone after work'],
+    t9: ['a group interview with many candidates', 'an online test you do on your own', 'separate one-to-one talks on different days'],
+    t10: ['a yearly rise in your salary', 'a cash bonus at the end of the year', 'money paid when you first sign'],
+    t11: ['reviewing the code from your take-home', 'checking the offer letter for mistakes', 'you asking about the company’s reputation']
+  },
+  test: [
+    { q: B('أنهي جملة على مستوى staff مش بس senior؟', 'Which sentence shows staff level, not only senior level?'), o: ['I fixed three bugs in the order workflow last week.', 'I set the retry standards that five teams now use.', 'I delivered our reporting tool on time.', 'I completed all the tickets assigned to me.'], a: 1, why: B('staff = تأثير على فرق كتير واتجاه تقني.', 'Staff level means influence across many teams and technical direction.') },
+    { q: B('الـ Finance مش بيتبعوك ومش مقتنعين بالأتمتة. أنسب خطوة؟', 'Finance does not report to you and doubts automation. What is the best step?'), o: [B('تطلب من مديرك يأمرهم', 'ask your manager to order them'), B('تطبّقها من غير ما تقولهم', 'roll it out without telling them'), B('prototype صغير على بياناتهم الحقيقية يثبت الفايدة', 'build a small prototype on their real data to show the value'), B('تبعتلهم مقالات عن الـ AI', 'send them articles about AI')], a: 2, why: B('الإقناع من غير سلطة بيكون بالبيانات والـ prototype والعلاقة.', 'Influence without authority uses data, prototypes and relationships.') },
+    { q: B('50,000 طلب في اليوم يطلعوا تقريبًا كام طلب في الثانية في المتوسط؟', 'About how many orders a second is 50,000 orders a day, on average?'), o: ['60', '6', '600', '0.6'], a: 3, why: B('اليوم 86,400 ثانية تقريبًا، فـ 50,000 ÷ 86,400 ≈ 0.6.', 'A day has 86,400 seconds, so 50,000 ÷ 86,400 ≈ 0.6.') },
+    { q: B('«The database is now a single point of failure.» تقترح إيه بعدها؟', '“The database is now a single point of failure.” What do you suggest next?'), o: ['So I’d add a replica.', 'So I’d make the server bigger.', 'So I’d add more webhooks.', 'So I’d add an index to it.'], a: 0, why: B('نسخة تانية بتخلي وقوع واحدة ما يوقعش النظام.', 'A replica means one failure does not bring the system down.') },
+    { q: B('المحاور قال: «Design a WhatsApp order bot.» أنهي سؤال أول كويس؟', 'The interviewer says, “Design a WhatsApp order bot.” Which is a good first question?'), o: ['Which colour should the buttons be?', 'How many orders a day do we expect?', 'Can I start coding now?', 'Do you like Kubernetes?'], a: 1, why: B('بتحدد حجم المشكلة قبل التصميم.', 'It sizes the problem before you design.') },
+    { q: B('في قصة فشل مدتها دقيقتين، أكبر جزء المفروض يبقى عن إيه؟', 'In a two-minute failure story, what should take the most time?'), o: [B('تفاصيل الغلطة والـ error messages', 'the details of the mistake and error messages'), B('الظروف اللي كانت ضدك', 'the conditions that were against you'), B('اللي حصل بعدها: اتعلمت إيه وغيرت إيه', 'what came after: what you learned and changed'), B('مين في الفريق ما ساعدش', 'who in the team did not help')], a: 2, why: B('حوالي 60% من القصة عن اللي بعد الفشل.', 'About 60% of the story is about what came after the failure.') },
+    { q: B('في panel interview، واحد سألك سؤال. تبص فين وإنت بترد؟', 'In a panel interview, one person asks you a question. Where do you look as you answer?'), o: [B('على الأرض', 'at the floor'), B('على الأكبر منصبًا بس', 'only at the most senior person'), B('على اللي سأل طول الوقت ومتبصش لحد تاني', 'only at the asker, never at the others'), B('على الكل، وتبدأ وتختم بصاحب السؤال', 'at everyone, starting and ending with the asker')], a: 3, why: B('كده بتشرك الجميع وبتقدّر صاحب السؤال.', 'This includes everyone while respecting the person who asked.') },
+    { q: B('المحاور قال: «We’re like a family here; we don’t count hours.» ده غالبًا:', 'The interviewer says, “We’re like a family here; we don’t count hours.” This is probably:'), o: ['a red flag', 'a green flag', 'a signing bonus', 'a reference check'], a: 0, why: B('ممكن معناها ساعات مفتوحة من غير حدود. اسأل عن أمثلة.', 'It may mean open-ended hours. Ask for concrete examples.') },
+    { q: B('عرض A: مرتب 70K بس. عرض B: 62K + bonus 10% + equity 8K. أنهي أعلى إجمالي؟', 'Offer A: USD 70K salary only. Offer B: 62K + 10% bonus + 8K equity. Which has the higher total?'), o: [B('A لأن مرتبه أعلى', 'A, because its salary is higher'), B('B، حوالي 76K', 'B, at about 76K'), B('متساويين عند 70K', 'They are equal at 70K'), B('B، حوالي 90K', 'B, at about 90K')], a: 1, why: B('62 + 6.2 + 8 = 76.2 ألف. قارن بالـ total compensation.', '62 + 6.2 + 8 = 76.2K. Compare total compensation.') },
+    { q: B('وصلك العرض وعايز وقت تفكر. تقول إيه؟', 'You receive an offer and want time to think. What do you say?'), o: ['I must think. Don’t contact me.', 'OK, I accept, but I may change my mind.', 'Thank you, I’m excited. Could I have until Thursday to review it?', 'Is this your best? It is quite low.'], a: 2, why: B('شكر، حماس، وطلب وقت محدد.', 'Thank them, show interest and ask for a specific time.') },
+    { q: B('المرتب الأساسي ثابت ومش هيتغير. أنهي بديل ممكن تتفاوض عليه؟', 'The base salary is fixed. What else could you negotiate?'), o: [B('الـ reference check', 'the reference check'), B('مين يعمل الـ panel', 'who sits on the panel'), B('طول الـ take-home', 'the length of the take-home'), B('signing bonus أو ميزانية تعليم', 'a signing bonus or a learning budget')], a: 3, why: B('العرض كله قابل للتفاوض مش المرتب بس.', 'The whole offer can be negotiated, not just the salary.') },
+    { q: B('أنهي حاجة المفروض تعملها قبل الـ reference check؟', 'What should you do before a reference check?'), o: [B('تبلّغ الأشخاص دول قبلها', 'tell those people beforehand'), B('تديهم إجابات يحفظوها', 'give them answers to memorise'), B('تحط أسامي ناس ما اشتغلتش معاهم', 'list people you never worked with'), B('تستنى لما يتفاجئوا بالمكالمة', 'let the call surprise them')], a: 0, why: B('من الذوق إنهم يعرفوا ويبقوا مستعدين.', 'It is polite and helps them be ready.') }
+  ]
+};

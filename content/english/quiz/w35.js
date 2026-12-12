@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['background', 'benefit', 'because'],
+    d1q1: ['«You are not careful enough with tests.»', '«You never write tests.»', '«Your work was bad last week.»'],
+    d1q2: ['«Good job, everyone, keep going»', 'general with no detail', 'late praise at year end for the whole team'],
+    d2q0: ['«You must add a retry before I approve.»', '«Why is there no retry?»', '«This retry logic is wrong.»'],
+    d2q1: ['«Nice» is a rude word to use at work', 'it has no praise at all', 'the «but» should come at the start'],
+    d2q2: ['«Fix the case of the empty list now.»', '«You forgot the empty list again.»', '«The empty list code is bad work.»'],
+    d3q0: ['«Yes, but I had a good reason for that.»', '«I don’t think that is true.»', '«Why are you saying this now?»'],
+    d3q1: ['ignore it because it is unclear', 'defend yourself in detail', 'guess what they meant'],
+    d3q2: ['write it on the team board', 'turn it down politely', 'defend your view'],
+    d4q0: ['the mentor', 'the team lead', 'both equally, but the mentor picks'],
+    d4q1: ['«Why didn’t you just do it?»', '«Can you do it the way I do it?»', '«Did you finish the task, yes or no?»'],
+    d4q2: ['at the start, before they talk', 'every time they make a mistake', 'never, in any kind of mentoring'],
+    d5q0: ['the manager who set the time', 'the client', 'both of them, but the manager goes first'],
+    d5q1: ['an impossible goal that shows drive', 'a very easy goal', 'a task from your normal daily work'],
+    d5q2: ['a full status report on tasks', 'a new topic, never looking back', 'a complaint about the team'],
+    t0: ['situation, bug, improvement', 'summary, behaviour, information', 'skill, goal, intention'],
+    t1: ['«You are a careless person at work.»', '«You always break the main branch.»', '«Your attitude to tests is bad.»'],
+    t2: ['two months later at the review', 'after ten notes have piled up', 'while you are still angry about it'],
+    t3: ['«You need to change this now.»', '«This is obviously wrong.»', '«I told you this before.»'],
+    t4: ['say «but» in a softer voice', 'drop the praise', 'give the note first, then «but nice work»'],
+    t5: ['ready to hear any feedback', 'quiet and listening to you closely', 'attacking other people’s work'],
+    t6: ['deny it', 'agree without understanding it', 'give vague feedback back to them'],
+    t7: ['the person who guides others', 'the manager who rates you', 'a code reviewer'],
+    t8: ['«Why didn’t you think of that?»', '«Do you agree with my plan?»', '«Did you even read the docs?»'],
+    t9: ['cutting in with the fix', 'planning your reply while they talk', 'filling every silence with talk'],
+    t10: ['a short regular meeting', 'time to talk about growth', 'a space for the person’s problems and ideas'],
+    t11: ['come to work on time', 'rewrite the whole system in one day', 'answer your emails']
+  },
+  test: [
+    { q: B('«In Monday’s stand-up». ده أنهي جزء في SBI؟', '"In Monday’s stand-up" is which part of SBI?'), o: [B('السلوك', 'Behaviour'), B('الموقف', 'Situation'), B('التأثير', 'Impact'), B('الخطوة الجاية', 'Next step')], a: 1, why: B('بيحدد إمتى وفين.', 'It says when and where.') },
+    { q: B('أنهي جملة هي «التأثير»؟', 'Which sentence is the Impact part?'), o: ['«In the client call yesterday…»', '«…you explained the queue with a diagram.»', '«…you are very good at this.»', '«…and the client approved the budget.»'], a: 3, why: B('التأثير هو النتيجة اللي حصلت بسبب السلوك.', 'Impact is what happened because of the behaviour.') },
+    { q: B('ليه نتجنب «always» و«never» في الملاحظة؟', 'Why avoid "always" and "never" in feedback?'), o: [B('بتخلي الشخص يدافع عن نفسه', 'They make the person defensive'), B('غلط نحويًا في الإنجليزي', 'They are wrong in English grammar'), B('بتخلي الملاحظة لطيفة زيادة', 'They make feedback too gentle'), B('بتستخدم في المدح بس', 'They are only used in praise')], a: 0, why: B('الشخص هيدور على استثناء بدل ما يسمع الفكرة.', 'The person looks for an exception instead of hearing the point.') },
+    { q: B('في code review، أنهي تعليق بيخلي الزميل يفكر بنفسه؟', 'In a code review, which comment makes your colleague think for themselves?'), o: ['«Handle the timeout case here.»', '«You missed the timeout again.»', '«What happens if this call times out?»', '«The timeout part is not acceptable.»'], a: 2, why: B('السؤال بيخليه يلاقي المشكلة والحل.', 'A question lets them find the problem and the fix.') },
+    { q: B('أنهي نسخة بتحافظ على المدح وبتوصل الملاحظة؟', 'Which version keeps the praise and still gives the note?'), o: ['«Great design, but you forgot the docs.»', '«Great design, and a short README would make it complete.»', '«Great design, as usual you skipped the docs.»', '«The design is OK, but honestly the docs are bad.»'], a: 1, why: B('«and» بتضيف الخطوة من غير ما تمسح المدح.', '"And" adds the step without erasing the praise.') },
+    { q: B('زميلك قالك ملاحظة وانت مش موافق. أول حاجة؟', 'A colleague gives you feedback and you disagree. What comes first?'), o: [B('تشرح ليه هو غلطان', 'Explain why they are wrong'), B('تقاطعه قبل ما يكمل', 'Stop them before they finish'), B('تقوله «Yes, but» وتكمل رأيك', 'Say "Yes, but" and give your view'), B('تشكره وتسمعه للآخر', 'Thank them and hear them out')], a: 3, why: B('الشكر والاستماع الأول حتى لو مش موافق.', 'Thank and listen first, even if you disagree.') },
+    { q: B('جربت خطوة بعد ملاحظة. أنهي رسالة متابعة مناسبة بعد أسبوعين؟', 'You tried a change after feedback. Which follow-up fits two weeks later?'), o: ['«I’ve been trying the one-line status. Is it better?»', '«I changed it, so please stop mentioning it.»', '«As you can see, my updates are fine now.»', '«You never told me if it was good.»'], a: 0, why: B('بتوري إنك أخدت الكلام بجد وبتسأل عن النتيجة.', 'It shows you acted on it and asks about the result.') },
+    { q: B('الـ mentee قال «I’m stuck». أنهي رد كوتشينج؟', 'Your mentee says "I’m stuck." Which reply is coaching?'), o: ['«Send it to me, I’ll finish it.»', '«What have you tried so far?»', '«You should have asked earlier.»', '«It’s easy, just read the docs.»'], a: 1, why: B('سؤال مفتوح بيساعده يفكر.', 'An open question helps them think.') },
+    { q: B('أنهي جملة بتعرض خبرتك من غير ما تفرضها؟', 'Which line offers your experience without forcing it?'), o: ['«Listen, I’ll tell you what to do.»', '«In my case I did it this way, so do the same.»', '«Would it help if I shared what I did?»', '«I won’t share my view, work it out alone.»'], a: 2, why: B('بتستأذن قبل ما تنصح.', 'You ask before giving advice.') },
+    { q: B('الـ mentee قال إن شرح التأخير للعميل صعب. أنهي رد فيه active listening؟', 'A mentee says explaining delays to clients is hard. Which reply shows active listening?'), o: ['«That’s not hard at all.»', '«Anyway, let’s talk about the code.»', '«I had a worse week than you, believe me.»', '«So the hard part is telling the client?»'], a: 3, why: B('بتعيد صياغة كلامه عشان تتأكد إنك فهمت.', 'You restate their words to check you understood.') },
+    { q: B('في الـ 1:1، أنهي سؤال بيتكلم عن الطاقة والاتجاه؟', 'In a 1:1, which question is about energy and direction?'), o: ['«What has energised you lately?»', '«Is ticket 42 closed yet?»', '«How many hours did you log?»', '«Why is the sprint late?»'], a: 0, why: B('ده سؤال نمو، مش تقرير حالة.', 'It is a growth question, not a status report.') },
+    { q: B('خلصت الـ 1:1. تعمل إيه؟', 'The 1:1 has just ended. What do you do?'), o: [B('تعتمد على الذاكرة لحد المرة الجاية', 'Rely on memory until next time'), B('تبعت ملخص المشاكل لكل الفريق', 'Send the problems to the whole team'), B('تكتب اللي اتفقتوا عليه في ملف مشترك', 'Write what you agreed in a shared file'), B('تستنى التقييم السنوي', 'Wait for the yearly review')], a: 2, why: B('المتابعة المكتوبة بتبين إنك فاكر ومهتم.', 'A written follow-up shows you remember and care.') }
+  ]
+};

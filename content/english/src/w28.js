@@ -33,8 +33,7 @@ module.exports = {
         W('executive summary', 'ملخص قصير لمدير مشغول', 'a short summary for a busy manager', 'Put the executive summary at the top.'),
         W('gist', 'الفكرة الأساسية', 'the main idea', 'I got the gist of the talk.'),
         W('omit', 'تشيل/متذكرش', 'to leave out', 'Omit the details the reader does not need.'),
-        W('condense', 'تختصر من غير ما يضيع المعنى', 'to shorten without losing meaning', 'Condense the report to one page.')
-      ],
+        W('condense', 'تختصر من غير ما يضيع المعنى', 'to shorten without losing meaning', 'Condense the report to one page.'), { t: 'paraphrase', m: { ar: 'تقول نفس المعنى بكلام تاني', en: 'to say the same meaning in other words' }, ex: 'Paraphrase the error for the client.' }],
       read: ['lib:Google Technical Writing Courses', 'lib:Plain Language Guidelines'],
       challenge: B('اختار تقرير أو مقال طويل (1500+ كلمة) واكتب له: one-liner، وexecutive summary، وملخص صفحة — وخلّي AI يقارن ملخصك بالأصل ويقولك لو فاتك حاجة مهمة.', 'Pick a long report or article (1,500+ words) and write: a one-liner, an executive summary and a one-page summary — then ask an AI to compare yours with the original and say if you missed anything important.'),
       quiz: [
@@ -171,7 +170,7 @@ module.exports = {
         W('review session', 'وقت ثابت لمراجعة الملاحظات', 'a set time to go over your notes', 'My review session is on Sunday.'),
         W('reading log', 'سجل باللي قريته وخلاصته', 'a record of what you read and its takeaway', 'Add the article to the reading log.')
       ],
-      read: ['lib:Anki', { lib: 'Markdown Guide', what: B('اتعلم العناوين والقوايم واللينكات.', 'Learn headings, lists and links.') }],
+      read: ['lib:Anki', { t: 'Markdown Guide', url: 'https://www.markdownguide.org/basic-syntax/', what: B('اتعلم العناوين والقوايم واللينكات.', 'Learn headings, lists and links.') }],
       challenge: B('خلّي قاعدة المعرفة شغالة: 25 ملاحظة مترابطة من الشهر، reading log، 30 بطاقة Anki، وأول review session موثقة.', 'Get your knowledge base running: 25 linked notes from this month, a reading log, 30 Anki cards and a documented first review session.'),
       quiz: [
         Q(B('backlink بيوريك:', 'A backlink shows:'), ['which notes point to this note', 'the note’s size', 'the author'], 0, B('روابط راجعة.', 'Reverse links.')),

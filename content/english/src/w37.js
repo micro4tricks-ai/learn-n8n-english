@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('مكالمات البيع والاكتشاف', 'Sales calls and discovery'),
   goal: B('تدير مكالمة بيع بالإنجليزي مع عميل أجنبي بثقة: تفتح بشكل دافي ومنظم، تسأل أسئلة اكتشاف مهذبة وعميقة، تسمع وتتأكد إنك فهمت، تعرض قيمتك بلغة الفوايد مش المميزات، وتقفل بخطوة جاية وإيميل متابعة احترافي.',
           'Run a sales call in English with an international client confidently: open warmly and with structure, ask polite and deep discovery questions, listen and confirm you understood, present your value in the language of benefits not features, and close with a next step and a professional follow-up email.'),

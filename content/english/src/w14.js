@@ -23,7 +23,7 @@ module.exports = {
         B('اكتب وقول تعريف بنفسك في 3 جمل لاجتماع أول مرة.', 'Write and say a 3-sentence self-introduction for a first meeting.'),
         B('اوصف هيكل فريقك أو شركة تعرفها في 5 جمل (manager، department، head of…).', 'Describe your team\'s structure (or a company you know) in 5 sentences (manager, department, head of…).')
       ],
-      words: ['agenda', 'minutes (of a meeting)', 'conference call', 'colleague', 'manager / supervisor', 'department', 'head of (a team)'],
+      words: ['agenda', 'minutes (of a meeting)', 'conference call', 'colleague', 'manager / supervisor', 'department', 'head of (a team)', { t: 'blocker', m: { ar: 'حاجة موقفة شغلك', en: 'Something that\'s stopping your work' }, ex: 'No blockers today.' }, { t: 'roll back', m: { ar: 'يرجّع لنسخة قديمة', en: 'To go back to an older version' }, ex: 'We rolled back the last deploy.' }],
       read: [{ lib: 'BBC Learning English', what: B('دوّر على «meetings» في Business English واسمع درس.', 'Search for "meetings" in Business English and listen to a lesson.') }],
       challenge: B('سجّل تعريف بنفسك (30 ثانية) لاجتماع أول مرة مع فريق دولي، واسمعه وصلّح النطق.', 'Record a 30-second self-introduction for a first meeting with an international team, listen to it and fix your pronunciation.'),
       quiz: [
@@ -50,7 +50,7 @@ module.exports = {
         B('اكتب 3 جمل بـ used to عن طريقة شغل قديمة (We used to deploy on Fridays.).', 'Write 3 sentences with used to about an old way of working (We used to deploy on Fridays.).')
       ],
       words: ['stand-up (daily)', 'scrum', 'agile', 'scrum master / product owner', 'velocity', 'waterfall', 'methodology'],
-      read: [{ lib: 'The Scrum Guide', what: B('اقرا «Scrum Events» ← «Daily Scrum».', 'Read "Scrum Events" → "Daily Scrum".') }],
+      read: [{ t: 'The Scrum Guide', url: 'https://scrumguides.org/scrum-guide.html', what: B('اقرا «Scrum Events» ← «Daily Scrum».', 'Read "Scrum Events" → "Daily Scrum".') }],
       challenge: B('اعمل stand-up يومي بالإنجليزي لمدة 5 أيام (لوحدك أو مع مجموعة) وسجّل آخر واحد.', 'Do a daily English stand-up for 5 days (alone or with a group) and record the last one.'),
       quiz: [
         { q: B('في الـ stand-up، «Yesterday…» بيتقال بـ:', 'In the stand-up, "Yesterday…" uses the:'), o: ['past simple', 'future', 'present perfect continuous'], a: 0, why: B('حاجات خلصت امبارح.', 'Things finished yesterday.') },
@@ -126,7 +126,7 @@ module.exports = {
         B('اختار said ولا told في 6 جمل.', 'Choose said or told in 6 sentences.')
       ],
       words: ['patient / impatient', 'friendly', 'organized', 'honest', 'hard-working', 'scale up', 'plug in'],
-      read: [{ lib: 'Perfect English Grammar', what: B('اقرا «Reported speech» وحل التمرين الأول.', 'Read "Reported speech" and do the first exercise.') }],
+      read: [{ t: 'Perfect English Grammar', url: 'https://www.perfect-english-grammar.com/reported-speech.html', what: B('اقرا «Reported speech» وحل التمرين الأول.', 'Read "Reported speech" and do the first exercise.') }],
       challenge: B('اكتب محضر (minutes) لاجتماع حضرته (أو فيديو اجتماع على YouTube) بالإنجليزي: الحاضرين، والنقاط، والقرارات، والمهام.', 'Write English minutes for a meeting you attended (or a meeting video on YouTube): attendees, points, decisions and tasks.'),
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['She said me the build was green.', 'She told me the build was green.', 'She told that the build was green me.'], a: 1, why: B('tell + شخص، say من غير شخص.', 'tell + person; say without a person.') },

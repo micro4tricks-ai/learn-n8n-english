@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('أدلة الأسلوب والتوثيق الاحترافي', 'Style guides and professional documentation'),
   goal: B('تكتب توثيق بمستوى الشركات الكبيرة: صوت ونبرة ثابتين، اختيار كلمات شامل ومحترم، تنسيق موحّد، النوع الصح من التوثيق لكل هدف، وتوثيق بيتراجع ويتحدّث زي الكود.',
           'Write documentation at the level of big companies: a consistent voice and tone, inclusive and respectful word choice, uniform formatting, the right kind of document for each purpose, and docs that are reviewed and updated like code.'),
@@ -103,7 +103,7 @@ module.exports = {
         W('code font', 'خط الكود الثابت العرض', 'the fixed-width font for code', 'Put file names in code font.'),
         W('parallel structure', 'نفس الشكل النحوي لكل عناصر القايمة', 'the same grammatical form for every list item', 'Fix the list’s parallel structure.')
       ],
-      read: ['lib:Markdown Guide', { lib: 'Google Developer Documentation Style Guide', what: B('اقرا «Headings» و«Lists».', 'Read «Headings» and «Lists».') }],
+      read: ['lib:Markdown Guide', { t: 'Google Developer Documentation Style Guide', url: 'https://developers.google.com/style/headings', what: B('اقرا «Headings» و«Lists».', 'Read «Headings» and «Lists».') }],
       challenge: B('نسّق صفحة توثيق طويلة بالكامل حسب القواعد: عناوين sentence case بأفعال، bold للواجهة، code font للكود، قوايم parallel، وأرقام للخطوات.', 'Format a long docs page entirely by the rules: sentence-case headings with verbs, bold for UI, code font for code, parallel lists, and numbers for steps.'),
       quiz: [
         Q(B('عنوان sentence case:', 'A sentence-case heading:'), ['Set up the database', 'Set Up The Database', 'SET UP THE DATABASE'], 0, B('أول حرف بس.', 'Only the first letter.')),

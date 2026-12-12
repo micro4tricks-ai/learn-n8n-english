@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('تقارير الأعطال والـ postmortems ومشروع الشهر', 'Incident reports, postmortems and the month project'),
   goal: B('تتواصل بالإنجليزي وقت العطل وبعده بهدوء ودقة: تحديثات حالة واضحة، تقرير postmortem من غير لوم، جدول زمني دقيق، لغة الأسباب، وخطوات متابعة قابلة للتنفيذ.',
           'Communicate in English during and after an outage calmly and precisely: clear status updates, a blameless postmortem, an exact timeline, the language of causes, and actionable follow-up items.'),
@@ -175,7 +175,7 @@ module.exports = {
       challenge: B('اكمل الـ postmortem بقسم Action items (5 خطوات قابلة للتنفيذ مصنّفة)، واكتب إيميل المشاركة، واعرضه في 3 دقايق بصوت عالي.', 'Finish the postmortem with an Action items section (5 classified actionable items), write the sharing email, and present it aloud in 3 minutes.'),
       quiz: [
         Q(B('خطوة قابلة للتنفيذ:', 'An actionable item:'), ['verb + owner + date + ticket', '«Be careful»', '«Improve things»'], 0, B('واضحة.', 'Clear.')),
-        Q(B('تنبيه قبل انتهاء المفتاح نوعه:', 'An alert before a key expires is a:'), ['detect action', 'prevent action', 'process action'], 0, B('اكتشاف أسرع.', 'Faster detection.')),
+        Q(B('حسب تقسيم الدرس، تنبيه بيقولك إن مفتاح قرب ينتهي نوعه:', 'In this lesson\'s grouping, an alert that says a key will expire soon is a:'), ['detect action', 'prevent action', 'process action'], 0, B('اكتشاف أسرع.', 'Faster detection.')),
         Q(B('بعد شهر:', 'A month later:'), ['check whether the items were done', 'forget it', 'write a new postmortem'], 0, B('متابعة.', 'Follow up.'))
       ] },
 

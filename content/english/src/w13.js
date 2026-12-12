@@ -23,7 +23,7 @@ module.exports = {
         B('اكتب رسالة TL;DR لخبر طويل (3 سطور → سطر).', 'Write a TL;DR of a long update (3 lines → 1 line).'),
         B('اكتب status لو هتبقى OOO: التاريخ، ومين يغطّي، وإزاي يوصلولك في الطوارئ.', 'Write an OOO status: the dates, who is covering, and how to reach you in an emergency.')
       ],
-      words: ['FYI', 'TL;DR', 'IMO / IMHO', 'EOD', 'OOO', 'AFAIK', 'TBD'],
+      words: ['FYI', 'TL;DR', 'IMO / IMHO', 'EOD', 'OOO', 'AFAIK', 'TBD', { t: 'heads-up', m: { ar: 'تنبيه مسبق', en: 'An advance warning' }, ex: 'Heads-up: the server restarts at 10 PM.' }, { t: 'ETA', m: { ar: 'الوقت المتوقع للانتهاء', en: 'The expected time of completion' }, ex: 'What is the ETA for the fix?' }],
       read: [{ lib: 'DEV Community', what: B('دوّر على مقال عن «async communication» أو «remote work Slack» واقراه.', 'Find an article about "async communication" or "remote work on Slack" and read it.') }],
       challenge: B('اقضي يوم كامل بتكتب كل رسايل الشات بتاعتك بالإنجليزي (مع فريق أو مجموعة مذاكرة).', 'Spend a whole day writing all your chat messages in English (with a team or a study group).'),
       quiz: [
@@ -49,7 +49,7 @@ module.exports = {
         B('اكتب رسالة DM لزميل مش تعرفه بتطلب فيه مساعدة صغيرة.', 'Write a DM to a colleague you don\'t know asking for a small favour.'),
         B('اكتب «BTW» رسالتين بتضيف فيها معلومة جانبية.', 'Write two "BTW" messages adding a side note.')
       ],
-      words: ['BTW', 'DM', 'MVP', 'POC', 'SLA', 'KPI', 'excited'],
+      words: ['BTW', 'DM', 'MVP', 'POC', 'SLA', 'KPI', 'excited', { t: 'follow up', m: { ar: 'يتابع', en: 'To check back later' }, ex: 'I will follow up by email tomorrow.' }, { t: 'touch base', m: { ar: 'تتواصل بسرعة عشان تطمن على حاجة', en: 'to make brief contact to check on something' }, ex: 'Let’s touch base on Thursday.' }],
       read: [{ lib: 'freeCodeCamp News', what: B('دوّر على مقال عن «MVP» واقراه.', 'Search for an article about "MVP" and read it.') }],
       challenge: B('اكتب رسالة إعلان في قناة الفريق عن ميزة جديدة: إيه هي، وليه، وعايزين feedback على إيه، بنبرة متحمسة ومحترفة.', 'Write an announcement in the team channel about a new feature: what it is, why, and what feedback you want, in an excited but professional tone.'),
       quiz: [
@@ -75,7 +75,7 @@ module.exports = {
         B('اكتب خطوات «backup and restore» لقاعدة بياناتك بالأفعال المركبة.', 'Write "backup and restore" steps for your database using phrasal verbs.'),
         B('اكتب رسالة للفريق إنك اكتشفت (found out) سبب مشكلة وجالك (came up with) حل.', 'Write a team message saying you found out the cause of a problem and came up with a fix.')
       ],
-      words: ['log in / log out', 'sign up', 'back up', 'shut down', 'come up with', 'find out', 'spin up'],
+      words: ['log in / log out', 'sign up', 'back up', 'shut down', 'come up with', 'find out', 'spin up', { t: 'run into', m: { ar: 'يقابل (مشكلة)', en: 'To come across (a problem)' }, ex: 'I ran into an error with the API.' }, { t: 'look into', m: { ar: 'يبحث ويحقق في', en: 'To investigate' }, ex: 'I will look into it today.' }, { t: 'figure out', m: { ar: 'يفهم / يلاقي حل', en: 'To understand / find a solution' }, ex: 'I figured out why the test fails.' }],
       read: [{ lib: 'EnglishClub', what: B('دوّر على «phrasal verbs» واقرا صفحة الشرح الأساسية.', 'Search for "phrasal verbs" and read the main explanation page.') }],
       challenge: B('راجع كل الأزرار والعناوين في تطبيقك: login ولا log in؟ setup ولا set up؟ وصلّح الغلط.', 'Check every button and heading in your app: login or log in? setup or set up? Fix the wrong ones.'),
       quiz: [

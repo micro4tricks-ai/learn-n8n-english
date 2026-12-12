@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('دعم العملاء والمحادثات الصعبة ومشروع الشهر', 'Customer support, hard conversations and the month project'),
   goal: B('تتعامل مع أصعب لحظات الشغل الحر بالإنجليزي: ردود دعم إنسانية ومحددة، عميل غاضب تهدّيه، أخبار وحشة تقولها بصراحة، «لأ» بتحمي حدودك من غير ما تخسر العميل، واعتذار حقيقي — وتسلّم مشروع شهر الإنجليزي للفري لانسرز.',
           'Handle the hardest moments of freelance work in English: human and specific support replies, calming an angry client, delivering bad news honestly, a «no» that protects your boundaries without losing the client, and a sincere apology — and deliver the freelancer-English month project.'),
@@ -38,7 +38,7 @@ module.exports = {
         W('personalise', 'تخصص للشخص', 'to tailor to the person', 'Personalise the template with their details.'),
         W('positive language', 'لغة بتركز على الممكن', 'wording that focuses on what is possible', 'Use positive language in support replies.')
       ],
-      read: [{ lib: 'Mailchimp Content Style Guide', what: B('اقرا Voice and tone.', 'Read Voice and tone.') }],
+      read: [{ t: 'Mailchimp Content Style Guide', url: 'https://styleguide.mailchimp.com/voice-and-tone/', what: B('اقرا Voice and tone.', 'Read Voice and tone.') }],
       challenge: B('اكتب 3 ردود دعم حقيقية بالإنجليزي (مشكلة تقنية، سؤال متكرر، طلب مش ممكن): تعاطف محدد، الحالة، الحل، الخطوة — وراجعهم بـ Hemingway Editor.', 'Write 3 real support replies in English (a technical problem, a repeated question, an impossible request): a specific empathy statement, the status, the fix, the next step — and check them in Hemingway Editor.'),
       quiz: [
         Q(B('جملة تعاطف أحسن:', 'A better empathy statement:'), ['I can see how frustrating it is to have orders stuck before the weekend.', 'We apologise for any inconvenience.', 'It happens.'], 0, B('محددة.', 'Specific.')),

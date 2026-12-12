@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('حضورك العام: المحاضرات والمصادر المفتوحة', 'Your public presence: talks and open source'),
   goal: B('تبني اسم في المجتمع التقني الدولي بالإنجليزي: تقدّم مقترحات محاضرات بتتقبل، تساهم في مشاريع مفتوحة المصدر بلغة محترمة ومحددة، تدير مشروعك الخاص، تكتب للجمهور بانتظام، وتحافظ على نفسك من الاحتراق.',
           'Build a name in the international tech community in English: submit talk proposals that get accepted, contribute to open-source projects with respectful, precise language, maintain your own project, write publicly on a regular basis, and protect yourself from burnout.'),
@@ -74,7 +74,7 @@ module.exports = {
         W('upstream', 'المشروع الأصلي', 'the original project', 'The fix was merged upstream.'),
         W('fork', 'نسخة منفصلة من المشروع', 'your own copy of a project', 'I tested it in my fork.')
       ],
-      read: [{ lib: 'GitHub Docs', what: B('اقرا «Contributing to a project».', 'Read «Contributing to a project».') }],
+      read: [{ t: 'GitHub Docs', url: 'https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project', what: B('اقرا «Contributing to a project».', 'Read «Contributing to a project».') }],
       challenge: B('ساهم مساهمة حقيقية صغيرة بالإنجليزي في مشروع مفتوح المصدر (تصحيح توثيق، ترجمة، أو bug صغير): اقرا الدليل، افتح issue لو لازم، واكتب PR description بالهيكل.', 'Make a small real contribution in English to an open-source project (a docs fix, a translation or a small bug): read the guide, open an issue if needed, and write a PR description with the structure.'),
       quiz: [
         Q(B('قبل تغيير كبير:', 'Before a big change:'), ['open an issue and ask', 'send 2,000 lines', 'fork silently forever'], 0, B('سؤال.', 'Ask.')),

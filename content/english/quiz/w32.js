@@ -1,0 +1,47 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: [B('Investigating', 'Investigating'), B('Identified', 'Identified'), B('Resolved', 'Resolved')],
+    d1q1: ['names the engineer at fault, to be open', 'full of internal system names', 'promises an exact time to the minute'],
+    d1q2: [B('«It will be fixed in 3 minutes, guaranteed.»', '«It will be fixed in 3 minutes, guaranteed.»'), B('«No idea.»', '«No idea.»'), B('«It will never happen again, we promise you.»', '«It will never happen again, we promise you.»')],
+    d2q0: ['that nobody made any mistake at all', 'hiding the cause so nobody is upset', 'a report that mentions no errors'],
+    d2q1: ['the name of the engineer who caused it', 'how the team felt during the outage', 'the plan to stop it happening again'],
+    d2q2: ['it praises whoever fixed it fastest', 'it blames the outage on luck', 'it proves that we need no changes'],
+    d3q0: ['the future', 'the imperative', 'the present continuous'],
+    d3q1: ['it was fully fixed', 'it was ignored', 'it was raised to a higher level'],
+    d3q2: ['from discovery to the fix', 'the length of the review meeting', 'from the start until things are normal'],
+    d4q0: ['the lesson', 'the mitigation', 'the action item'],
+    d4q1: ['you find a person to blame', 'after exactly two questions', 'you reach the answer «human error»'],
+    d4q2: [B('«Everything was completely down.»', '«Everything was completely down.»'), B('«Nothing really happened.»', '«Nothing really happened.»'), B('«All customers lost their orders.»', '«All customers lost their orders.»')],
+    d5q0: [B('«Be more careful»', '«Be more careful»'), B('«Improve monitoring»', '«Improve monitoring»'), B('«The team should think about alerts»', '«The team should think about alerts»')],
+    d5q1: [B('repair action', 'repair action'), B('process action', 'process action'), B('mitigate action', 'mitigate action')],
+    d5q2: ['forget about it', 'write a new postmortem for the same outage', 'delete the items that were not done'],
+    t0: [B('root cause', 'root cause'), B('5 whys', '5 whys'), B('outage impact', 'outage impact')],
+    t1: ['lists open bugs', 'is a project timeline', 'shares the blame across the team'],
+    t2: [B('«The user will…»', '«The user will…»'), B('«One might…»', '«One might…»'), B('«We are going to…»', '«We are going to…»')],
+    t3: ['a full lesson for beginners', 'a list of all parameters', 'why it was designed this way'],
+    t4: ['a long story', 'only a picture', 'five commands in a row with no result'],
+    t5: ['shortens links', 'hides the post from search', 'marks the most recently edited copy'],
+    t6: ['the issue is fixed', 'nobody knows anything yet', 'a fix is applied and being watched'],
+    t7: ['names who to punish', 'skips the cause', 'states that no mistakes happened'],
+    t8: ['a future plan', 'an opinion', 'time + an order in the future tense'],
+    t9: [B('started by', 'started by'), B('fixed by', 'fixed by'), B('discovered by', 'discovered by')],
+    t10: ['stop there', 'blame the person', 'delete it and leave the cause empty'],
+    t11: ['says «be careful»', 'has no owner', 'is assigned to everyone with no date']
+  },
+  test: [
+    { q: B('لسه عارفين إن فيه مشكلة وبندوّر على السبب. حالة الـ status page:', 'You know there is a problem and are still looking for the cause. The status is:'), o: [B('Monitoring', 'Monitoring'), B('Investigating', 'Investigating'), B('Identified', 'Identified'), B('Resolved', 'Resolved')], a: 1, why: B('Investigating: عارفين المشكلة ولسه بندوّر.', '«Investigating» means you know about the problem and are looking.') },
+    { q: B('تحديث «We are looking into it.» ناقصه إيه أهم حاجة؟', 'An update says «We are looking into it.» What important thing is missing?'), o: [B('اسم المبرمج', 'the developer’s name'), B('تفاصيل الـ stack trace', 'the stack trace details'), B('ميعاد التحديث الجاي', 'the time of the next update'), B('اعتذار من صفحة كاملة', 'a full-page apology')], a: 2, why: B('العميل محتاج يعرف هيسمع منك إمتى.', 'Customers need to know when they will hear from you again.') },
+    { q: B('مين بيلخص الموقف كل 30 دقيقة في القناة الداخلية؟', 'Who sums up the situation every 30 minutes in the incident channel?'), o: [B('العميل', 'the customer'), B('مراجع الـ PR', 'the PR reviewer'), B('صاحب المستند', 'the doc owner'), B('الـ incident commander', 'the incident commander')], a: 3, why: B('ده دور الـ incident commander.', 'That is the incident commander’s job.') },
+    { q: B('أنهي جملة blameless؟', 'Which sentence is blameless?'), o: [B('«The change was deployed without a test.»', '«The change was deployed without a test.»'), B('«Omar broke production again.»', '«Omar broke production again.»'), B('«Sara forgot, as usual.»', '«Sara forgot, as usual.»'), B('«The developer was careless with the key.»', '«The developer was careless with the key.»')], a: 0, why: B('بتوصف اللي حصل في النظام من غير ما تلوم حد.', 'It describes what happened without blaming a person.') },
+    { q: B('مفتاح كان هيخلص بكرة واكتشفتوه بالصدفة قبل ما يعمل عطل. ده:', 'You found by chance a key that would expire tomorrow, before any outage. This is a:'), o: [B('outage', 'outage'), B('near miss', 'near miss'), B('root cause', 'root cause'), B('rollback', 'rollback')], a: 1, why: B('مشكلة كانت هتحصل وما حصلتش.', 'A near miss is a problem that almost happened.') },
+    { q: B('الـ alert اشتغل ومهندس الـ on-call قال «أنا معاها». الفعل:', 'The alert fired and the on-call engineer said «I’m on it». The engineer:'), o: [B('escalated the alert', 'escalated the alert'), B('mitigated the alert', 'mitigated the alert'), B('acknowledged the alert', 'acknowledged the alert'), B('rolled back the alert', 'rolled back the alert')], a: 2, why: B('acknowledge: أكد إنه شاف وهيتعامل.', 'To acknowledge is to confirm you saw it and are handling it.') },
+    { q: B('الإصدار الجديد كسر الدفع فرجّعتوا القديم. تكتب:', 'The new release broke payments, so you returned to the old one. You write:'), o: [B('«We escalated the release.»', '«We escalated the release.»'), B('«We detected the release.»', '«We detected the release.»'), B('«We resolved back the release.»', '«We resolved back the release.»'), B('«We rolled back the release.»', '«We rolled back the release.»')], a: 3, why: B('roll back = ترجع للنسخة القديمة.', 'To roll back is to return to the previous version.') },
+    { q: B('العطل بدأ 13:58، الـ alert جه 14:05، واتحل 14:50. الـ time to detect:', 'An outage started at 13:58, the alert fired at 14:05 and it was fixed at 14:50. Time to detect:'), o: [B('7 دقايق', '7 minutes'), B('45 دقيقة', '45 minutes'), B('52 دقيقة', '52 minutes'), B('5 دقايق', '5 minutes')], a: 0, why: B('من البداية 13:58 لحد الاكتشاف 14:05.', 'From the start at 13:58 to detection at 14:05.') },
+    { q: B('«Orders failed intermittently.» يعني:', '«Orders failed intermittently.» This means:'), o: [B('كل الأوردرات فشلت طول الوقت', 'every order failed all the time'), B('الفشل كان بيحصل ويقف ويرجع', 'the failures came and went'), B('الأوردرات فشلت مرة واحدة بس', 'orders failed only once'), B('الفشل كان متعمد', 'the failures were intentional')], a: 1, why: B('intermittently = على فترات متقطعة.', '«Intermittently» means stopping and starting.') },
+    { q: B('رسالة خطأ عامة أخّرت التشخيص. في التقرير:', 'A vague error message delayed diagnosis. In the report:'), o: [B('«The outage was triggered by the message.»', '«The outage was triggered by the message.»'), B('«The root cause was the message.»', '«The root cause was the message.»'), B('«It was exacerbated by a vague message.»', '«It was exacerbated by a vague message.»'), B('«It was mitigated by a vague message.»', '«It was mitigated by a vague message.»')], a: 2, why: B('الرسالة زوّدت المشكلة مش هي اللي بدأتها.', 'The message made it worse but did not start it.') },
+    { q: B('أنهي بند يعتبر mitigate action؟', 'Which item is a mitigate action?'), o: [B('تدوير المفاتيح أوتوماتيك', 'rotate keys automatically'), B('alert قبل انتهاء المفتاح بـ 14 يوم', 'alert 14 days before a key expires'), B('إضافة template للـ postmortem', 'add a postmortem template'), B('تحويل أوتوماتيك للدفع عند الاستلام', 'automatic fallback to cash on delivery')], a: 3, why: B('بيقلل الضرر لو العطل حصل.', 'It reduces the harm when an outage happens.') },
+    { q: B('طلعت بـ 25 action item من postmortem واحد. المشكلة:', 'One postmortem produced 25 action items. What is the problem?'), o: [B('غالبًا مش هيتعملوا كلهم؛ اختار 3–7', 'they will probably not get done; pick 3–7'), B('مفيش مشكلة، كل ما زادوا أحسن', 'there is none: more is always better'), B('لازم يبقوا بند واحد بس', 'there must be only one item'), B('المفروض ما يبقاش ليهم أصحاب', 'they should not have owners')], a: 0, why: B('عدد معقول عشان يتنفذوا فعلًا.', 'Keep the number reasonable so the items get done.') },
+    { q: B('الـ postmortem بيبدأ بـ Summary. حجمه تقريبًا:', 'A postmortem starts with a Summary. About how long is it?'), o: [B('كلمة واحدة', 'one word'), B('3 جمل', 'three sentences'), B('10 صفحات', 'ten pages'), B('الجدول الزمني كله', 'the whole timeline')], a: 1, why: B('ملخص قصير للي حصل والأثر والحل.', 'A short summary of what happened, the impact and the fix.') }
+  ]
+};

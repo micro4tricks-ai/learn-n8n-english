@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['a spelling mistake', 'a company brand name', 'a word to stress when reading aloud'],
+    d1q1: ['a phone call to agree it', 'a one-sided edit sent in a message', 'editing your own copy without telling them'],
+    d1q2: ['a signature in red ink', 'the clause on late fees', 'a red line that cancels the whole contract'],
+    d2q0: ['reports are required', 'reports are forbidden', 'reports must be sent if the Client asks'],
+    d2q1: ['may', 'might', 'could'],
+    d2q2: ['at the earliest chance', 'quickly', 'in a reasonable time, depending on work'],
+    d3q0: ['the client is happy', 'the system works well', 'the work is of the highest possible quality'],
+    d3q1: ['a warranty', 'an acceptance criterion', 'a change request'],
+    d3q2: ['free extra work', 'a warranty defect', 'work to do now and discuss later'],
+    d4q0: ['a 30% discount on the invoice', 'payment in 30 instalments', 'payment 30 days before the work starts'],
+    d4q1: ['at any time with no reason', 'after a normal 30 days’ notice', 'as soon as any reply is a day late'],
+    d4q2: ['No way, net 90 is a joke.', 'Fine, net 180 is OK for us too.', 'We cannot work with you on these terms.'],
+    d5q0: ['responsibility with no limit', 'a discount on the fees', 'the minimum amount the client must pay'],
+    d5q1: ['send an invoice', 'ask for a deposit', 'ask for a spoken promise of secrecy'],
+    d5q2: ['because of', 'therefore', 'subject to'],
+    t0: ['a signature font', 'a witness only', 'the lawyer who wrote the contract'],
+    t1: ['old legal words', 'Latin phrases', 'very long sentences covering every case'],
+    t2: ['the Client must ask for them', 'the Client cannot ask for them', 'only the Provider decides on revisions'],
+    t3: ['The Provider will reply as soon as possible.', 'Reasonable support is provided to the Client.', 'The Provider will try to reply quickly when it can.'],
+    t4: ['spoken aloud', 'optional', 'only on stamped, notarised paper'],
+    t5: ['the payment date', 'the company logo', 'the client’s personal opinion of the work'],
+    t6: ['the contract becomes void at once', 'nothing changes at all', 'the Provider alone pays the difference'],
+    t7: ['a late fee', 'a refund to the client', 'the last payment after delivery'],
+    t8: ['the holiday days', 'the time to pay', 'the time in which defects are fixed'],
+    t9: ['to sign a contract', 'to cancel a deal', 'to keep information secret'],
+    t10: ['the developer owns everything', 'no one owns anything', 'the client owns all your old tools and templates'],
+    t11: ['a very large payment', 'a hard deadline', 'a right to end the contract at will']
+  },
+  test: [
+    { q: B('أنهي مستند بيحمل تفاصيل كل مشروع تحت الاتفاقية الإطارية (MSA)؟', 'Which document holds each project’s details under a framework agreement (MSA)?'), o: ['NDA', 'SOW', 'invoice', 'redline'], a: 1, why: B('الـ MSA فيه الشروط العامة والـ SOW تفاصيل المشروع.', 'The MSA holds the general terms and the SOW the project details.') },
+    { q: B('اقرا: «Could we cap liability at the fees paid?» ده إيه؟', '"Could we cap liability at the fees paid?" What is this?'), o: [B('اقتراح بديل في التفاوض', 'a counter-proposal'), B('توقيع على العقد', 'a signature on the contract'), B('رفض نهائي للعقد', 'a final refusal of the deal'), B('إشعار بإنهاء العقد', 'a notice to end the contract')], a: 0, why: B('اقتراح تعديل على بند قبل التوقيع.', 'It suggests a change to a clause before signing.') },
+    { q: B('«The Provider shall not share Client data.» ده إيه؟', '"The Provider shall not share Client data." What is this?'), o: [B('حق اختياري', 'an optional right'), B('التزام بالمشاركة', 'a duty to share'), B('منع', 'a prohibition'), B('توصية مش ملزمة', 'a non-binding tip')], a: 2, why: B('shall not = ممنوع.', '"Shall not" forbids it.') },
+    { q: B('في عقد مكتوب فيه «The parties hereby agree». معنى hereby؟', 'In "The parties hereby agree", what does "hereby" mean?'), o: [B('بعد كده', 'later on'), B('شفويًا', 'by word of mouth'), B('لو أمكن', 'if possible'), B('بموجب هذا المستند', 'by this document')], a: 3, why: B('يعني الاتفاق بيتم بالمستند نفسه.', 'The agreement is made by this very document.') },
+    { q: B('«ongoing support» في عقدك. أنهي صياغة أأمن؟', 'Your contract says "ongoing support". Which wording is safer?'), o: ['Full support for anything the Client needs.', 'Fixing defects reported within 30 days of go-live.', 'Support will be given in a reasonable way.', 'The Provider supports the system as usual.'], a: 1, why: B('محددة بنوع الشغل ومدته.', 'It fixes the kind of work and the time limit.') },
+    { q: B('العميل عدّى فترة المراجعة من غير ما يبلغ بأي عيب، والعقد فيه «deemed accepted». النتيجة؟', 'The review period ends with no defect reported, and the contract says "deemed accepted". What follows?'), o: [B('الشغل يعتبر مقبول', 'the work counts as accepted'), B('الشغل يعتبر مرفوض', 'the work counts as rejected'), B('العقد يتلغي', 'the contract is cancelled'), B('لازم مراجعة تانية', 'a second review is required')], a: 0, why: B('السكوت بعد المدة = قبول حسب البند.', 'Under the clause, silence after the period means acceptance.') },
+    { q: B('الضمان ٣٠ يوم، والعميل عدّل الـ workflow بنفسه فباظ. حسب البند المعتاد؟', 'During a 30-day warranty, the client edits the workflow and breaks it. Under a usual clause?'), o: [B('تصلحه ببلاش لأنه في المدة', 'Free fix, as it is within the period'), B('العقد كله بيتلغي', 'The whole contract ends'), B('التعديلات دي خارج الضمان', 'Client edits are excluded from the warranty'), B('الضمان بيتمد ٣٠ يوم', 'The warranty extends by 30 days')], a: 2, why: B('الضمان بيستثني تعديلات العميل.', 'The warranty does not cover changes made by the client.') },
+    { q: B('الـ workflow اتسلم والعميل طلب تقرير جديد مش في النطاق. أول خطوة؟', 'After delivery the client asks for a new report outside the scope. First step?'), o: [B('تعمله فورًا من غير كلام', 'Build it at once, no discussion'), B('ترفض وتقفل الموضوع', 'Refuse and drop the matter'), B('تضيفه للفاتورة من غير ما تقوله', 'Add it to the invoice silently'), B('تكتب change request بتقدير', 'Write a change request with an estimate')], a: 3, why: B('أي شغل جديد: وصف وتقدير وموافقة مكتوبة قبل البدء.', 'New work needs a description, an estimate and written approval first.') },
+    { q: B('فاتورة متأخرة ١٦ يوم والعقد بيسمح بوقف الشغل بعد ١٥. تعمل إيه؟', 'An invoice is 16 days overdue and the contract allows a pause after 15. What do you do?'), o: [B('تمسح ملفات العميل', 'Delete the client’s files'), B('تبعت إشعار مكتوب وبعدها توقف', 'Give written notice, then pause'), B('توقف في السكوت من غير ما تقول', 'Stop quietly without saying'), B('تنهي العقد وتحتفظ بالبيانات', 'End the contract and keep the data')], a: 1, why: B('البند بيقول التوقف بعد إشعار مكتوب.', 'The clause allows a pause after written notice.') },
+    { q: B('العقد بينتهي. أنهي حاجة من التزامات ما بعد الإنهاء المعتادة؟', 'The contract ends. Which is a usual duty after termination?'), o: [B('تسلم الملفات وتمسح بيانات العميل', 'hand over files and delete client data'), B('تحتفظ ببيانات العميل لاستخدامها بعدين', 'keep the client data for later use'), B('ترجع كل الفلوس اللي أخدتها', 'repay all the money received'), B('تكمل الشغل ببلاش', 'finish the work for free')], a: 0, why: B('التسليم والدفع عن الشغل المنجز ومسح البيانات.', 'Handover, payment for work done, and data deletion.') },
+    { q: B('بند «Neither party is liable for indirect losses» معناه؟', 'What does "Neither party is liable for indirect losses" mean?'), o: [B('المطوّر بس هو المعفي', 'only the Provider is excused'), B('مفيش أي مسؤولية خالص', 'there is no liability at all'), B('الطرفين مش مسؤولين عن الخسائر غير المباشرة', 'neither side pays for indirect losses'), B('كل طرف بيدفع خسائر التاني', 'each side pays the other’s losses')], a: 2, why: B('Neither party = ولا طرف، والمقصود الخسائر غير المباشرة بس.', '"Neither party" means both are excused, for indirect losses only.') },
+    { q: B('أنهي بند بيقول قانون أنهي بلد بيحكم العقد؟', 'Which clause says which country\'s law applies to the contract?'), o: ['force majeure', 'confidentiality', 'renewal', 'governing law'], a: 3, why: B('governing law بيحدد قانون أنهي دولة، وغالبًا بييجي معاه اختيار المحاكم.', 'Governing law names the country’s law; it often comes with a choice of courts.') }
+  ]
+};
