@@ -64,7 +64,7 @@ module.exports = {
         { t: 'scope creep', m: B('الشغل بيكبر شوية بشوية من غير اتفاق', 'work growing little by little without an agreement'), ex: '"Just one more small thing…"' },
         { t: 'lead generation', m: B('جذب عملاء محتملين', 'attracting potential clients'), ex: 'LinkedIn posts, templates' },
         { t: 'upwork', m: B('منصة عمل حر عالمية', 'a global freelancing platform'), ex: 'Search "n8n"' }],
-      read: [{ t: 'n8n Community forum', url: 'https://community.n8n.io/', what: B('شوف أسئلة الناس — هي نفسها احتياجات عملاء.', 'Look at people\'s questions — they are client needs.') }],
+      read: [{ t: 'n8n Community forum', url: 'https://community.n8n.io/', what: B('شوف أسئلة الناس — هي نفسها احتياجات عملاء.', 'Look at people\'s questions — they are client needs.') }, { t: B('وحدة مشتركة: العمل الحر', 'Shared module: Freelancing'), url: 'modules.html#freelance', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('ابعت عرض حقيقي واحد على الأقل (أو اعرض على شركة تعرفها)، وسجّل: اتبعت إمتى، والرد، واتعلمت إيه.', 'Send at least one real proposal (or pitch a business you know), and record when you sent it, the reply and what you learned.'),
       quiz: [
         { q: B('أول سطر في العرض:', 'The first line of a proposal:'), o: [B('مشكلة العميل', 'the client\'s problem'), B('«أنا خبير»', '"I am an expert"'), B('السعر', 'the price')], a: 0, why: B('يثبت إنك فهمت.', 'It proves you understood.') },

@@ -206,6 +206,16 @@ const checks = {
     check(doc.querySelectorAll('#keys .sheet').length >= 6, where + ': shortcut sheets');
     check(total('#terms') >= 150, where + ': glossary terms');
   },
+  async modules({ doc }, where){
+    ['regex', 'sql', 'docker', 'git', 'freelance'].forEach(id => {
+      const s = doc.getElementById(id);
+      if(!s) return check(false, where + ': module ' + id);
+      s.querySelector('h2').click();   // drawn on first opening
+      check(s.querySelectorAll('.md-card').length >= 8, where + ': ' + id + ' cards');
+      check(s.querySelectorAll('details.ans').length >= 3, where + ': ' + id + ' answers are folded');
+      check(s.querySelector('.md-links a[href*="#journey?w="]') && s.querySelector('.md-links a[href^="https://"]'), where + ': ' + id + ' week and doc links');
+    });
+  },
   async sheets({ doc }, where){
     const n = doc.querySelectorAll('#sheets .sheet').length;
     check(n >= 8, where + ': sheets (' + n + ')');

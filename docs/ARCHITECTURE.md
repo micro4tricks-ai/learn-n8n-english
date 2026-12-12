@@ -19,6 +19,7 @@ except the optional services listed under [Outside services](#outside-services).
 | `prompts.html` | Prompt library, prompt course, my prompts | sections + `assets/js/prompts.js` |
 | `sheets.html` | Printable cheat sheets | sections only |
 | `tips.html` | Computer and phone tips, checklists, shortcut sheets, glossary | sections only (`content/sections/tips*.js`) |
+| `modules.html` | Topics the journeys share (Regex, SQL, Docker, Git, freelancing), linked from week reading lists | sections (`content/sections/modules*.js`, type `module`) + `assets/js/modules.js`. An example with `run` (`py`, `node`, `sql`, `git`, `docker`, `compose`) was run when written and `out` is its output; after changing one run `node tools/check_modules.js` (add `--docker` for the Docker ones) |
 | `progress.html` | «My achievements»: the four journeys read from the browser, a printable summary, a certificate per passed monthly exam | sections (`content/sections/progress.js`) + `assets/js/achieve.js` + the four outlines |
 
 Runnable examples: `journey.js` adds a Run/Edit bar to any example with `run`, and calls the page's `runCode`; Node.js examples (`node: 1`) show a note on running them locally instead. On `python.html` that is `assets/js/pyrun.js` (Pyodide in a module worker: loads the libraries the code imports, 15 s limit, returns printed output and saved images) for Python, and a `sandbox="allow-scripts"` iframe for HTML/JavaScript. The lab's Python playground uses the same `pyrun.js`.

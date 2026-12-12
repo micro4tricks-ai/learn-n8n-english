@@ -38,7 +38,7 @@ module.exports = {
         { t: 'WHERE clause', m: B('الشرط اللي بيختار الصفوف', 'the condition that picks rows'), ex: "WHERE status = 'paid'" },
         { t: 'rowcount', m: B('عدد الصفوف اللي اتأثرت بـ UPDATE أو DELETE', 'the number of rows an UPDATE or DELETE touched'), ex: 'cur.rowcount' }
       ],
-      read: [{ lib: 'sqlite3 — DB-API interface', what: B('اقرا Tutorial كله.', 'Read the whole Tutorial.') }, { lib: 'SQLBolt', what: B('الدروس 1 لـ 4.', 'Lessons 1 to 4.') }],
+      read: [{ lib: 'sqlite3 — DB-API interface', what: B('اقرا Tutorial كله.', 'Read the whole Tutorial.') }, { lib: 'SQLBolt', what: B('الدروس 1 لـ 4.', 'Lessons 1 to 4.') }, { t: B('وحدة مشتركة: SQL', 'Shared module: SQL'), url: 'modules.html#sql', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل `products.db` فيه 15 منتج (اسم وفئة وسعر ومخزون)، واكتب سكربت بيطبع: المنتجات اللي خلصت، وأغلى 3 في كل فئة (3 استعلامات أو لوب)، وبعدين يزوّد سعر فئة معيّنة 10% بـ UPDATE واحد.', 'Create `products.db` with 15 products (name, category, price, stock) and write a script that prints the out-of-stock products and the 3 most expensive per category (3 queries or a loop), then raises one category’s prices by 10% with a single UPDATE.'),
       quiz: [
         { q: B('`DELETE FROM orders` من غير WHERE:', '`DELETE FROM orders` without WHERE:'), o: [B('بيمسح كل الطلبات', 'deletes every order'), B('بيطلّع خطأ', 'raises an error'), B('ميعملش حاجة', 'does nothing')], a: 0, why: B('جرّب بـ SELECT الأول دايمًا.', 'Always try with SELECT first.') },

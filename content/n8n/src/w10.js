@@ -29,7 +29,7 @@ module.exports = {
         { t: 'character class', m: B('مجموعة حروف بين [ ] أو اختصار زي \\d', 'a set of characters in [ ] or a shortcut like \\d'), ex: '[0-9], \\d, \\w' },
         { t: 'anchor (^ $)', m: B('علامات أول وآخر النص', 'marks for the start and end of text'), ex: '^start … end$' },
         { t: 'escape (\\)', m: B('شرطة مايلة بتخلي الحرف الخاص عادي', 'a backslash that makes a special character literal'), ex: '\\. matches a real dot' }],
-      read: ['lib:RegexOne', 'lib:regex101'],
+      read: ['lib:RegexOne', 'lib:regex101', { t: B('وحدة مشتركة: التعبيرات النمطية', 'Shared module: Regular expressions'), url: 'modules.html#regex', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل «regex cheat sheet» شخصي بـ 15 pattern بتستخدمها، كل واحد بمثال بيطابق ومثال مبيطابقش.', 'Make a personal regex cheat sheet of 15 patterns you use, each with a matching and a non-matching example.'),
       quiz: [
         { q: B('`\\d+` بتطابق:', '`\\d+` matches:'), o: [B('رقم واحد أو أكتر', 'one or more digits'), B('حروف', 'letters'), B('مسافة', 'a space')], a: 0, why: B('\\d رقم، + مرة أو أكتر.', '\\d a digit, + one or more.') },

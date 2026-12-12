@@ -103,7 +103,7 @@ module.exports = {
         W('pretty print', 'كتابة JSON بمسافات وسطور مقروءة', 'writing JSON with readable spaces and lines', 'Pretty print the export for clean diffs.'),
         W('change log', 'ملف بيسجّل التغييرات في كل إصدار', 'a file recording the changes in each release', 'Update the change log before tagging.')
       ],
-      read: ['lib:n8n Docs: CLI commands', 'lib:Pro Git'],
+      read: ['lib:n8n Docs: CLI commands', 'lib:Pro Git', { t: B('وحدة مشتركة: Git', 'Shared module: Git'), url: 'modules.html#git', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل backup آلي لكل الـ workflows في repo خاص على GitHub كل ليلة، بـ commit message فيها أسماء اللي اتغيّر، وtags للإصدارات اللي بتنشرها.', 'Set up an automatic nightly backup of all workflows to a private GitHub repo, with a commit message naming what changed, and tags for the releases you deploy.'),
       quiz: [
         Q(B('ميزة Git عن history الـ workflow:', 'Git’s advantage over workflow history:'), [['المشروع كله وأسباب التغيير وbackup بره', 'the whole project, reasons for changes, and an off-server backup'], ['أسرع', 'faster'], ['مفيش فرق', 'no difference']], 0, B('مرجع كامل.', 'A full record.')),

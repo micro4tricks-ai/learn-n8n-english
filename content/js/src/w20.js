@@ -41,7 +41,7 @@ module.exports = {
         W('unicode flag', 'الـ flag u لفهم الحروف كاملة', 'the u flag for whole characters', 'Use the unicode flag with Arabic.'),
         W('matchall', 'دالة بترجّع كل التطابقات بالتفاصيل', 'a method returning every match with details', 'matchAll gives each group and index.')
       ],
-      read: [{ lib: 'MDN: Regular expressions', what: B('اقرا Writing a regular expression pattern.', 'Read Writing a regular expression pattern.') }, { t: 'regex101', url: 'https://regex101.com/', what: B('جرّب واشرح أي نمط (اختار ECMAScript).', 'Test and explain any pattern (choose ECMAScript).') }],
+      read: [{ lib: 'MDN: Regular expressions', what: B('اقرا Writing a regular expression pattern.', 'Read Writing a regular expression pattern.') }, { t: 'regex101', url: 'https://regex101.com/', what: B('جرّب واشرح أي نمط (اختار ECMAScript).', 'Test and explain any pattern (choose ECMAScript).') }, { t: B('وحدة مشتركة: التعبيرات النمطية', 'Shared module: Regular expressions'), url: 'modules.html#regex', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل صفحة «مختبر regex» صغيرة: خانة نمط، flags، نص، وتلوين التطابقات وعرض الـ groups — باستخدام matchAll.', 'Build a small «regex lab» page: a pattern box, flags, a text, highlighting the matches and showing the groups — using matchAll.'),
       quiz: [
         Q(B('\\d{3,}:', '\\d{3,}:'), [['3 أرقام أو أكتر', '3 or more digits'], ['3 بالظبط', 'exactly 3'], ['أقل من 3', 'fewer than 3']], 0, B('مفتوح.', 'Open-ended.')),

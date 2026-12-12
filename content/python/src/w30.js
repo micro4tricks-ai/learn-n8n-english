@@ -38,7 +38,7 @@ module.exports = {
         W('connection pool', 'مجموعة اتصالات جاهزة بتتعاد', 'a set of ready connections that are reused', 'The connection pool holds ten connections.'),
         W('dsn', 'نص بيانات الاتصال بقاعدة البيانات', 'the text holding database connection details', 'Read the DSN from the environment.')
       ],
-      read: [{ t: 'psycopg 3 documentation', url: 'https://www.psycopg.org/psycopg3/docs/basic/usage.html', what: B('اقرا Basic module usage.', 'Read Basic module usage.') }, 'lib:sqlite3 — DB-API interface'],
+      read: [{ t: 'psycopg 3 documentation', url: 'https://www.psycopg.org/psycopg3/docs/basic/usage.html', what: B('اقرا Basic module usage.', 'Read Basic module usage.') }, 'lib:sqlite3 — DB-API interface', { t: B('وحدة مشتركة: SQL', 'Shared module: SQL'), url: 'modules.html#sql', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل Postgres في Docker، وسكربت بيستورد CSV طلبات بـ psycopg بـ parameterized queries داخل transaction واحدة، وجرّب CSV فيه سطر بايظ وشوف الـ rollback.', 'Run Postgres in Docker and write a script that imports a CSV of orders with psycopg using parameterised queries in one transaction, then try a CSV with a broken line and watch the rollback.'),
       quiz: [
         Q(B('SQL بـ f-string فيها مدخلات مستخدم:', 'SQL built with an f-string from user input:'), [['خطر SQL injection', 'an SQL injection risk'], ['أسرع', 'faster'], ['أوضح', 'clearer']], 0, B('placeholders.', 'Use placeholders.')),

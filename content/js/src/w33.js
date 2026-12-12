@@ -42,7 +42,7 @@ module.exports = {
         W('sql injection', 'حقن أوامر SQL عبر مدخلات', 'injecting SQL commands through input', 'String-built queries invite SQL injection.'),
         W('parameterized query', 'استعلام بقيم منفصلة ? أو $1', 'a query with separate values, ? or $1', 'Always use a parameterized query.')
       ],
-      read: [{ lib: 'SQLBolt', what: B('حل الدروس 1–6.', 'Do lessons 1–6.') }, { t: 'Node.js: SQLite', url: 'https://nodejs.org/api/sqlite.html', what: B('اقرا DatabaseSync وStatementSync.', 'Read DatabaseSync and StatementSync.') }],
+      read: [{ lib: 'SQLBolt', what: B('حل الدروس 1–6.', 'Do lessons 1–6.') }, { t: 'Node.js: SQLite', url: 'https://nodejs.org/api/sqlite.html', what: B('اقرا DatabaseSync وStatementSync.', 'Read DatabaseSync and StatementSync.') }, { t: B('وحدة مشتركة: SQL', 'Shared module: SQL'), url: 'modules.html#sql', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('حوّل state.json وملفات الطلبات في مشروع الشهر الرابع لقاعدة SQLite: جداول orders وcustomers، إدخال بـ prepared statements، واستعلامات التقارير كلها SQL.', 'Move the month 4 project’s state.json and order files into an SQLite database: orders and customers tables, inserts with prepared statements, and every report query in SQL.'),
       quiz: [
         Q(B('أمان مدخلات المستخدم في SQL:', 'Safe user input in SQL:'), [['parameterized query', 'a parameterized query'], ['replace للعلامات', 'replacing quotes'], ['base64', 'base64']], 0, B('الوحيد.', 'The only way.')),

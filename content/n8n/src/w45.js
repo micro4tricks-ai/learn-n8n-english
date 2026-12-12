@@ -36,7 +36,7 @@ module.exports = {
         W('payback period', 'المدة لحد ما المشروع يرجّع تكلفته', 'how long until a project pays for itself', 'The payback period is under 3 months.'),
         W('opportunity scoring', 'ترتيب أفكار الأتمتة بالقيمة والصعوبة', 'ranking automation ideas by value and difficulty', 'Opportunity scoring picked the quick win.')
       ],
-      read: [{ t: 'n8n: ROI of automation (blog)', url: 'https://blog.n8n.io/', what: B('دوّر على مقالات قصص العملاء والعائد.', 'Look for customer stories and ROI posts.') }],
+      read: [{ t: 'n8n: ROI of automation (blog)', url: 'https://blog.n8n.io/', what: B('دوّر على مقالات قصص العملاء والعائد.', 'Look for customer stories and ROI posts.') }, { t: B('وحدة مشتركة: العمل الحر', 'Shared module: Freelancing'), url: 'modules.html#freelance', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل «تقرير فرص الأتمتة» لشركة حقيقية (صاحب أو محل): رسم عمليتين، حساب ROI وpayback بأرقامهم، ترتيب 5 أفكار، واقتراح مرحلة أولى — في صفحتين.', 'Write an «automation opportunities report» for a real business (a friend’s or a shop): two process maps, ROI and payback with their numbers, 5 ranked ideas and a proposed phase 1 — in two pages.'),
       quiz: [
         Q(B('أحسن مصدر لأرقام العائد:', 'The best source of ROI numbers:'), [['أرقام العميل نفسه', 'the client’s own numbers'], ['تخمينك', 'your guess'], ['إعلانات', 'adverts']], 0, B('مقنع.', 'Convincing.')),

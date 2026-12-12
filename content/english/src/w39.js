@@ -38,7 +38,7 @@ module.exports = {
         W('exchange rate', 'سعر الصرف', 'the rate between two currencies', 'The exchange rate changed last week.'),
         W('bank transfer', 'تحويل بنكي', 'sending money between bank accounts', 'Payment is by bank transfer.')
       ],
-      read: [{ lib: 'BBC Learning English', what: B('دوّر على «talking about money».', 'Search for «talking about money».') }],
+      read: [{ lib: 'BBC Learning English', what: B('دوّر على «talking about money».', 'Search for «talking about money».') }, { t: B('وحدة مشتركة: العمل الحر', 'Shared module: Freelancing'), url: 'modules.html#freelance', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('ابعت (أو جهّز) عرض سعر حقيقي بالإنجليزي: إيميل + جدول سعر + الصلاحية + العملة والرسوم + المستبعد — من غير ولا اعتذار، وراجعه بـ LanguageTool.', 'Send (or prepare) a real quote in English: an email + a price table + validity + currency and fees + exclusions — with no apology, checked with LanguageTool.'),
       quiz: [
         Q(B('quote مقابل estimate:', 'A quote vs an estimate:'), ['a quote is a specific price', 'they are identical', 'an estimate is binding'], 0, B('ملزم.', 'Binding.')),

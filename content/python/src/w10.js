@@ -37,7 +37,7 @@ module.exports = {
         { t: 'anchor', m: B('رمز بيطابق مكان مش حرف: ^ و$ و\\b', 'a symbol matching a position, not a character: ^, $ and \\b'), ex: '^INV-' },
         { t: 'fullmatch', m: B('بيطلب النص كله يطابق النمط؛ للتحقق', 'requires the whole text to match; for validation'), ex: 're.fullmatch(r"\\d{11}", phone)' }
       ],
-      read: [{ lib: 'Regular Expression HOWTO', what: B('اقرا Simple Patterns لحد Repeating Things.', 'Read Simple Patterns up to Repeating Things.') }, 'lib:regex101'],
+      read: [{ lib: 'Regular Expression HOWTO', what: B('اقرا Simple Patterns لحد Repeating Things.', 'Read Simple Patterns up to Repeating Things.') }, 'lib:regex101', { t: B('وحدة مشتركة: التعبيرات النمطية', 'Shared module: Regular expressions'), url: 'modules.html#regex', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اكتب `extract.py` بياخد ملف نص ويطبع: كل الإيميلات من غير تكرار، وكل أرقام الموبايل المصرية، وكل التواريخ بالشكل YYYY-MM-DD، وكل اللينكات — كل نوع مع عدده.', 'Write `extract.py` that takes a text file and prints every email without repeats, every Egyptian mobile number, every date as YYYY-MM-DD and every link — each type with its count.'),
       quiz: [
         { q: B('`re.findall(r"\\d+", "a1b22c333")`:', '`re.findall(r"\\d+", "a1b22c333")`:'), o: ['["1", "22", "333"]', '[1, 22, 333]', '["1", "2", "2", "3", "3", "3"]'], a: 0, why: B('+ بتلم الأرقام ورا بعض، والنتيجة نصوص.', '+ groups consecutive digits, and results are strings.') },

@@ -43,7 +43,7 @@ module.exports = {
         W('.dockerignore', 'ملف استبعاد من الـ build', 'files excluded from the build context', 'Add .env to .dockerignore.'),
         W('non-root user', 'مستخدم عادي مش root', 'a user without admin rights', 'Run Node as a non-root user.')
       ],
-      read: [{ lib: 'Docker: Node.js guide', what: B('اقرا Containerize وDevelop.', 'Read Containerize and Develop.') }],
+      read: [{ lib: 'Docker: Node.js guide', what: B('اقرا Containerize وDevelop.', 'Read Containerize and Develop.') }, { t: B('وحدة مشتركة: Docker', 'Shared module: Docker'), url: 'modules.html#docker', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل Dockerfile إنتاج لخدمة المتجر: multi-stage بـ TypeScript، npm ci بكاش، slim مثبّتة، USER node، HEALTHCHECK، CMD بصيغة exec، و.dockerignore — وقارن الحجم وزمن إعادة البناء بنسخة ساذجة.', 'Write a production Dockerfile for the shop service: multi-stage with TypeScript, cached npm ci, a pinned slim base, USER node, a HEALTHCHECK, an exec-form CMD and a .dockerignore — and compare size and rebuild time with a naive version.'),
       quiz: [
         Q(B('npm install ولا npm ci في الصورة؟', 'npm install or npm ci in the image?'), [['npm ci', 'npm ci'], ['npm install', 'npm install'], ['yarn global', 'yarn global']], 0, B('lockfile.', 'Lockfile.')),

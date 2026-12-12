@@ -110,7 +110,7 @@ module.exports = {
         W('rebase', 'إعادة تطبيق commits فوق فرع تاني', 'replaying commits on top of another branch', 'Rebase onto main before merging.'),
         W('merge conflict', 'تعارض تغييرين في نفس المكان', 'two changes clashing in one place', 'Resolve the merge conflict and run tests.')
       ],
-      read: [{ lib: 'Conventional Commits', what: B('اقرا Summary.', 'Read the Summary.') }, { lib: 'Pro Git (book)', what: B('اقرا Git Branching.', 'Read Git Branching.') }],
+      read: [{ lib: 'Conventional Commits', what: B('اقرا Summary.', 'Read the Summary.') }, { lib: 'Pro Git (book)', what: B('اقرا Git Branching.', 'Read Git Branching.') }, { t: B('وحدة مشتركة: Git', 'Shared module: Git'), url: 'modules.html#git', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اشتغل أسبوع كامل بـ feature branches وPRs على مشروعك (حتى لوحدك)، بـ conventional commits، وCI على كل PR، وsquash merge — وراجع تاريخ main في الآخر.', 'Work a full week with feature branches and PRs on your project (even alone), using conventional commits, CI on every PR and squash merges — then review main’s history.'),
       quiz: [
         Q(B('"fix(phone): accept Arabic digits":', '"fix(phone): accept Arabic digits":'), [['patch', 'a patch release'], ['major', 'a major release'], ['ولا حاجة', 'nothing']], 0, B('fix.', 'fix.')),

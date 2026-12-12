@@ -190,7 +190,7 @@ module.exports = {
         { t: '.gitignore', m: B('ملف بيقول لـ Git يتجاهل ملفات معيّنة', 'a file telling Git which files to ignore'), ex: '.venv/\n.env' },
         { t: 'README', m: B('ملف الشرح الأساسي للمشروع', 'the main explanation file of a project'), ex: 'README.md' }
       ],
-      read: [{ lib: 'Python Tutorial (python.org)', what: B('اقرا 6.4 Packages.', 'Read 6.4 Packages.') }, { lib: 'The Twelve-Factor App', what: B('اقرا III. Config بس.', 'Read only III. Config.') }],
+      read: [{ lib: 'Python Tutorial (python.org)', what: B('اقرا 6.4 Packages.', 'Read 6.4 Packages.') }, { lib: 'The Twelve-Factor App', what: B('اقرا III. Config بس.', 'Read only III. Config.') }, { t: B('وحدة مشتركة: Git', 'Shared module: Git'), url: 'modules.html#git', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('جهّز «قالب مشروع» خاص بيك (فولدر فيه .gitignore و.env.example وREADME وrequirements.txt وpackage فاضي وmain.py بـ main()) وارفعه على GitHub كـ template repository.', 'Prepare your own «project template» (a folder with .gitignore, .env.example, README, requirements.txt, an empty package and a main.py with main()) and push it to GitHub as a template repository.'),
       quiz: [
         { q: B('API key المفروض يبقى في:', 'An API key belongs in:'), o: [B('.env ومتجاهل في Git', '.env, ignored by Git'), B('main.py', 'main.py'), B('README', 'the README')], a: 0, why: B('عشان ميتسربش.', 'So it never leaks.') },
