@@ -25,50 +25,25 @@ module.exports = {
    "learn": [
     {
      "h": {
-      "ar": "كل حاجة عبارة عن items",
-      "en": "Everything is items"
+      "ar": "البيانات عبارة عن items",
+      "en": "Data is a list of items"
      },
      "p": {
-      "ar": "البيانات بتتنقل بين النودات كـ array، وكل عنصر فيها item جواه مفتاح `json` (وممكن `binary` للملفات). مفيش «object واحد»؛ دايمًا قايمة.",
-      "en": "Data moves between nodes as an array, and each element is an item holding a `json` key (and possibly `binary` for files). There's never “one object” — it's always a list."
+      "ar": "البيانات بتتنقل بين النودات كقايمة، وكل عنصر فيها item جواه `json`. والنود بتشتغل على كل item لوحده: لو دخل 3 هيخرج 3، من غير ما تعمل Loop.",
+      "en": "Data moves between nodes as a list, and each element is an item holding `json`. A node works on each item separately: three go in, three come out, with no loop needed."
      },
      "ex": "[\n  { \"json\": { \"name\": \"Ali\",  \"age\": 30 } },\n  { \"json\": { \"name\": \"Sara\", \"age\": 17 } }\n]"
     },
     {
      "h": {
-      "ar": "النود بتشتغل على كل item لوحدها",
-      "en": "A node runs on each item separately"
+      "ar": "الـ Expression: قيمة بتتحسب",
+      "en": "Expressions: computed values"
      },
      "p": {
-      "ar": "لو دخل Edit Fields تلات items، هيخرج تلاتة، والـ Expression بيتحسب مرة لكل item. عشان كده مش محتاج Loop في 90% من الحالات.",
-      "en": "If three items enter Edit Fields, three come out, and the expression is evaluated once per item. That's why you don't need a loop in 90% of cases."
+      "ar": "أي حقل تقدر تحوله من Fixed لـ Expression وتكتب بين `{{ }}`. و`$json` هو بيانات الـ item الحالي الجاي من النود اللي قبلها مباشرة.",
+      "en": "You can switch any field from Fixed to Expression and write between `{{ }}`. `$json` is the data of the current item coming from the node directly before."
      },
-     "ex": {
-      "ar": "3 items ← Edit Fields ← 3 items\n{{ $json.name }}  →  \"Ali\" ثم \"Sara\" ثم \"Omar\"",
-      "en": "3 items → Edit Fields → 3 items\n{{ $json.name }}  →  \"Ali\" then \"Sara\" then \"Omar\""
-     }
-    },
-    {
-     "h": {
-      "ar": "الـ Expression هو JavaScript بين {{ }}",
-      "en": "An expression is JavaScript between {{ }}"
-     },
-     "p": {
-      "ar": "أي حقل تقدر تحوله من Fixed لـ Expression. جواه JavaScript عادي، و`$json` هو الـ item الحالي من النود اللي قبلها مباشرة.",
-      "en": "You can switch any field from Fixed to Expression. Inside it is plain JavaScript, and `$json` is the current item from the node directly before."
-     },
-     "ex": "{{ $json.first + \" \" + $json.last }}\n{{ $json.age >= 18 ? \"adult\" : \"minor\" }}\n{{ $json.tags?.length ?? 0 }}"
-    },
-    {
-     "h": {
-      "ar": "القراءة من نود معيّنة",
-      "en": "Reading from a specific node"
-     },
-     "p": {
-      "ar": "لو محتاج بيانات من نود أبعد، استخدم اسمها. `.item` بيجيب الـ item المرتبط بالحالي (paired item)، و`.first()` بيجيب أول واحد.",
-      "en": "If you need data from a node further back, use its name. `.item` gets the item linked to the current one (paired item), and `.first()` gets the first one."
-     },
-     "ex": "{{ $(\"Webhook\").item.json.body.email }}\n{{ $(\"Get Settings\").first().json.currency }}"
+     "ex": "{{ $json.name }}\n{{ $json.first + \" \" + $json.last }}\n{{ $json.age >= 18 ? \"adult\" : \"minor\" }}"
     },
     {
      "h": {
@@ -87,8 +62,8 @@ module.exports = {
       "en": "Pin Data: pin it and keep going"
      },
      "p": {
-      "ar": "بعد ما نود تطلّع بيانات، ثبّتها (Pin). النودات اللي بعدها هتشتغل على البيانات المثبتة من غير ما تنادي الـ API أو تستنى Webhook تاني.",
-      "en": "Once a node outputs data, pin it. The nodes after it will run on the pinned data without calling the API or waiting for another webhook."
+      "ar": "بعد ما نود تطلّع بيانات، ثبّتها (📌 Pin). التشغيلات التجريبية بعد كده بتستخدم البيانات المثبتة من غير ما تنادي الـ API أو تستنى Webhook تاني. التشغيل الحقيقي مبيتأثرش.",
+      "en": "Once a node outputs data, pin it (📌). Later test runs use the pinned data without calling the API or waiting for another webhook. Production runs are not affected."
      },
      "ex": {
       "ar": "Output ← أيقونة الدبوس 📌 ← Pinned",
@@ -194,55 +169,12 @@ module.exports = {
      "ex": "Execution #1532 · Succeeded · 1.2s"
     },
     {
-     "t": "test vs production",
-     "m": {
-      "ar": "وضع التجربة مقابل التشغيل الفعلي",
-      "en": "Test mode versus the live run"
-     },
-     "ex": "/webhook-test/lead  vs  /webhook/lead"
-    },
-    {
-     "t": "export / import",
-     "m": {
-      "ar": "تصدير / استيراد Workflow كملف JSON",
-      "en": "Export / import a workflow as a JSON file"
-     },
-     "ex": "Download → workflow.json → Import from File"
-    },
-    {
-     "t": "Manual Trigger",
-     "m": {
-      "ar": "بتضغط Execute بإيدك — للتجربة",
-      "en": "You click Execute yourself — for testing"
-     },
-     "ex": {
-      "ar": "Execute workflow ▶ (للتجربة)",
-      "en": "Execute workflow ▶ (for testing)"
-     }
-    },
-    {
-     "t": "Webhook",
-     "m": {
-      "ar": "رابط بيستقبل طلبات ويشغّل الـ Workflow",
-      "en": "A URL that receives requests and starts the workflow"
-     },
-     "ex": "POST https://n8n.me/webhook/lead"
-    },
-    {
      "t": "item",
      "m": {
       "ar": "عنصر — سجل واحد من البيانات",
       "en": "A single record of data"
      },
      "ex": "{ \"json\": { \"name\": \"Ali\" } }"
-    },
-    {
-     "t": "field",
-     "m": {
-      "ar": "حقل جوه الـ item (زي name)",
-      "en": "A field inside the item (like name)"
-     },
-     "ex": "name, email, phone"
     },
     {
      "t": "expression",
@@ -253,95 +185,12 @@ module.exports = {
      "ex": "{{ $json.price * 1.14 }}"
     },
     {
-     "t": "nested",
+     "t": "Webhook",
      "m": {
-      "ar": "متداخل — حاجة جوه حاجة",
-      "en": "Nested — one thing inside another"
+      "ar": "رابط بيستقبل طلبات ويشغّل الـ Workflow",
+      "en": "A URL that receives requests and starts the workflow"
      },
-     "ex": "$json.address.geo.lat"
-    },
-    {
-     "t": "pin data",
-     "m": {
-      "ar": "تثبيت بيانات تجريبية في نود",
-      "en": "Pinning test data on a node"
-     },
-     "ex": {
-      "ar": "📌 Output ثابت للتجربة",
-      "en": "📌 Fixed output for testing"
-     }
-    },
-    {
-     "t": "Edit Fields (Set)",
-     "m": {
-      "ar": "إضافة أو تعديل حقول",
-      "en": "Add or edit fields"
-     },
-     "ex": "fullName = {{ $json.first }} {{ $json.last }}"
-    },
-    {
-     "t": "Respond to Webhook",
-     "m": {
-      "ar": "بيرد على اللي كلّم الـ Webhook",
-      "en": "Replies to whoever called the webhook"
-     },
-     "ex": "Respond With: JSON · Code: 200"
-    },
-    {
-     "t": "paired item",
-     "m": {
-      "ar": "الربط بين الـ item الخارج والـ item اللي دخل وطلّعه",
-      "en": "The link between an output item and the input item that produced it"
-     },
-     "ex": "{{ $(\"Webhook\").item.json.email }}"
-    },
-    {
-     "t": "$json",
-     "m": {
-      "ar": "بيانات الـ item الحالي من النود اللي قبلها",
-      "en": "The current item's data from the previous node"
-     },
-     "ex": "{{ $json.email }}"
-    },
-    {
-     "t": "$input",
-     "m": {
-      "ar": "كل الـ items الداخلة للنود الحالية",
-      "en": "All the items coming into the current node"
-     },
-     "ex": "$input.all() · $input.first()"
-    },
-    {
-     "t": "$now / $today",
-     "m": {
-      "ar": "الوقت الحالي / بداية النهارده كـ DateTime",
-      "en": "The current time / the start of today as a DateTime"
-     },
-     "ex": "{{ $today.toISODate() }}"
-    },
-    {
-     "t": "parameter (node)",
-     "m": {
-      "ar": "إعداد جوه النود زي URL أو Operation",
-      "en": "A setting inside the node, such as URL or Operation"
-     },
-     "ex": "Operation: Append Row"
-    },
-    {
-     "t": "Fixed vs Expression",
-     "m": {
-      "ar": "قيمة ثابتة مقابل قيمة محسوبة لكل item",
-      "en": "A fixed value versus a value computed per item"
-     },
-     "ex": "Fixed: Cairo · Expression: {{ $json.city }}"
-    },
-    {
-     "t": "Schema view",
-     "m": {
-      "ar": "عرض أسماء الحقول وأنواعها، ومنه بتسحب لأي Expression",
-      "en": "Shows field names and types, and you can drag from it into any expression"
-     },
-     "ex": "drag \"email\" → {{ $json.email }}"
+     "ex": "POST https://n8n.me/webhook/lead"
     }
    ],
    "read": [
@@ -354,67 +203,11 @@ module.exports = {
      }
     },
     {
-     "t": "n8n Docs: Expressions",
-     "url": "https://docs.n8n.io/code/expressions/",
-     "what": {
-      "ar": "Expressions ← وبعدين صفحة Built-in methods and variables.",
-      "en": "Expressions → then the Built-in methods and variables page."
-     }
-    },
-    {
      "t": "n8n Course: Level 1",
      "url": "https://docs.n8n.io/courses/level-one/",
      "what": {
-      "ar": "الفصول 1–4 في اليوم 1 و2، والباقي في اليوم 3.",
-      "en": "Chapters 1–4 on days 1 and 2, and the rest on day 3."
-     }
-    },
-    {
-     "t": "n8n Docs: Webhook node",
-     "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
-     "what": {
-      "ar": "Node parameters و Webhook URLs و Respond.",
-      "en": "Node parameters, Webhook URLs and Respond."
-     }
-    },
-    {
-     "t": "n8n Docs: Built-in methods and variables",
-     "url": "https://docs.n8n.io/build/code-in-n8n/use-built-in-shortcuts",
-     "what": {
-      "ar": "Current node input و Output of other nodes و Date and time.",
-      "en": "Current node input, Output of other nodes, and Date and time."
-     }
-    },
-    {
-     "t": "n8n Docs: Keyboard shortcuts",
-     "url": "https://docs.n8n.io/keyboard-shortcuts/",
-     "what": {
-      "ar": "اطبعها أو احفظ أول 10.",
-      "en": "Print them, or memorise the first 10."
-     }
-    },
-    {
-     "t": "JSON.org",
-     "url": "https://www.json.org/json-en.html",
-     "what": {
-      "ar": "الرسومات بس (5 دقايق)، وهتفهم ليه JSON بيرفض فاصلة زيادة.",
-      "en": "Just the diagrams (5 minutes) — you'll see why JSON rejects a trailing comma."
-     }
-    },
-    {
-     "t": "Webhook.site",
-     "url": "https://webhook.site/",
-     "what": {
-      "ar": "افتحه وابعتله من HTTP Request وشوف الـ Body والـ Headers.",
-      "en": "Open it, send to it from HTTP Request, and look at the body and headers."
-     }
-    },
-    {
-     "t": "JSONLint",
-     "url": "https://jsonlint.com/",
-     "what": {
-      "ar": "الصق أي JSON مش شغال وشوف السطر اللي فيه المشكلة.",
-      "en": "Paste any broken JSON and see the line with the problem."
+      "ar": "ابدأ الفصول الأولى بس، وكمّل الباقي على مدار الأسبوع.",
+      "en": "Start with the first chapters only, and continue through the week."
      }
     }
    ],
@@ -528,73 +321,23 @@ module.exports = {
       "en": "Anatomy of an HTTP request"
      },
      "p": {
-      "ar": "أي طلب فيه: Method (GET للقراءة، POST للإرسال، PUT/PATCH للتعديل، DELETE للحذف) وURL وHeaders وBody. والرد فيه Status Code وBody.",
-      "en": "Every request has a method (GET to read, POST to send, PUT/PATCH to update, DELETE to remove), a URL, headers and a body. The response has a status code and a body."
+      "ar": "أي طلب فيه: Method (GET للقراءة، POST للإرسال) وURL وHeaders وBody. الـ Query في آخر الرابط بعد `?`، والـ Body بيتبعت مع POST. والرد فيه Status Code وBody. في HTTP Request تقدر تلصق مثال من التوثيق بزرار Import cURL.",
+      "en": "Every request has a method (GET to read, POST to send), a URL, headers and a body. The query sits at the end of the URL after `?`; the body is sent with POST. The reply has a status code and a body. In HTTP Request you can paste an example from the docs with Import cURL."
      },
      "ex": "POST https://api.example.com/v1/leads\nContent-Type: application/json\nAuthorization: Bearer sk_123\n\n{ \"name\": \"Ali\", \"email\": \"ali@x.com\" }"
     },
     {
      "h": {
-      "ar": "Status Codes اللي لازم تحفظها",
-      "en": "Status codes you must know"
+      "ar": "IF وFilter وSwitch وMerge",
+      "en": "IF, Filter, Switch and Merge"
      },
      "p": {
-      "ar": "2xx نجاح، 4xx غلط منك، 5xx غلط من السيرفر. أهمهم 200 و201 و400 و401 و403 و404 و429 و500.",
-      "en": "2xx success, 4xx your mistake, 5xx the server's mistake. The key ones are 200, 201, 400, 401, 403, 404, 429 and 500."
-     },
-     "ex": {
-      "ar": "401 = مين انت؟ (المفتاح غلط)\n403 = عارفك بس ممنوع\n429 = بالراحة، طلبات كتير",
-      "en": "401 = who are you? (wrong key)\n403 = I know you, but you're not allowed\n429 = slow down, too many requests"
-     }
-    },
-    {
-     "h": {
-      "ar": "Query مقابل Body",
-      "en": "Query vs body"
-     },
-     "p": {
-      "ar": "الـ Query في آخر الرابط بعد `?` وبيستخدم غالبًا مع GET للفلترة. الـ Body بيتبعت مع POST وفيه البيانات نفسها كـ JSON.",
-      "en": "The query sits at the end of the URL after `?` and is mostly used with GET for filtering. The body is sent with POST and carries the data itself as JSON."
-     },
-     "ex": "GET /posts?userId=1&_limit=5\nPOST /posts   body: { \"title\": \"Hi\" }"
-    },
-    {
-     "h": {
-      "ar": "طرق المصادقة (Authentication)",
-      "en": "Authentication methods"
-     },
-     "p": {
-      "ar": "API Key في Header أو Query، أو Bearer Token، أو Basic (user/pass)، أو OAuth2. في n8n حطها دايمًا في Credential (Header Auth مثلاً) مش جوه الـ URL.",
-      "en": "An API key in a header or the query, a Bearer token, Basic (user/pass), or OAuth2. In n8n always put it in a credential (Header Auth, for example), not in the URL."
-     },
-     "ex": "Header Auth →  Name: Authorization\n              Value: Bearer YOUR_TOKEN"
-    },
-    {
-     "h": {
-      "ar": "IF وFilter وSwitch",
-      "en": "IF, Filter and Switch"
-     },
-     "p": {
-      "ar": "IF بيقسم لمسارين true/false. Filter بيسيب اللي بيطابق بس ويرمي الباقي. Switch بيوزّع على أكتر من مسار بقواعد، وفيه Fallback للي مطابقش حاجة.",
-      "en": "IF splits into two paths, true/false. Filter keeps what matches and drops the rest. Switch routes to several paths using rules, with a fallback for anything that matches none."
+      "ar": "IF بيقسم لمسارين true/false. Filter بيسيب اللي بيطابق بس. Switch بيوزّع على أكتر من مسار. وMerge بيرجّع المسارات لبعض، أو يربط قايمتين بحقل مشترك.",
+      "en": "IF splits into two paths, true and false. Filter keeps only what matches. Switch routes to several paths. Merge brings paths back together, or joins two lists on a shared field."
      },
      "ex": {
       "ar": "IF:     {{ $json.total }} > 1000  → VIP / عادي\nSwitch: status = new | paid | refunded",
       "en": "IF:     {{ $json.total }} > 1000  → VIP / regular\nSwitch: status = new | paid | refunded"
-     }
-    },
-    {
-     "h": {
-      "ar": "Merge: رجّع المسارات لبعض",
-      "en": "Merge: bring the paths back together"
-     },
-     "p": {
-      "ar": "Append بيحط الاتنين ورا بعض. Combine by Matching Fields بيعمل join على حقل مشترك (زي VLOOKUP). Combine by Position بيدمج الأول مع الأول.",
-      "en": "Append puts both one after the other. Combine by Matching Fields joins on a shared field (like VLOOKUP). Combine by Position merges first with first."
-     },
-     "ex": {
-      "ar": "users.id  ⟷  posts.userId\n→ كل post معاه اسم صاحبه",
-      "en": "users.id  ⟷  posts.userId\n→ every post carries its author's name"
      }
     }
    ],
@@ -663,54 +406,6 @@ module.exports = {
    ],
    "words": [
     {
-     "t": "HTTP Request",
-     "m": {
-      "ar": "بيكلّم أي API",
-      "en": "Calls any API"
-     },
-     "ex": "GET https://api.github.com/users/n8n-io"
-    },
-    {
-     "t": "IF",
-     "m": {
-      "ar": "شرط بيقسم المسار لـ true وfalse",
-      "en": "A condition that splits the path into true and false"
-     },
-     "ex": "{{ $json.total }} > 1000 → true / false"
-    },
-    {
-     "t": "Filter",
-     "m": {
-      "ar": "بيكمّل بس بالـ items اللي بتحقق الشرط",
-      "en": "Continues only with the items that meet the condition"
-     },
-     "ex": "Keep items where status = \"paid\""
-    },
-    {
-     "t": "Switch",
-     "m": {
-      "ar": "بيوزّع الـ items على أكتر من مسار",
-      "en": "Routes items to more than one path"
-     },
-     "ex": "Rules: new | paid | refunded | fallback"
-    },
-    {
-     "t": "Merge",
-     "m": {
-      "ar": "دمج مسارين",
-      "en": "Merges two paths"
-     },
-     "ex": "Combine by Matching Fields: id = userId"
-    },
-    {
-     "t": "Sort / Limit",
-     "m": {
-      "ar": "ترتيب / تحديد عدد الـ items",
-      "en": "Sort / limit the number of items"
-     },
-     "ex": "Sort: amount desc → Limit: 5"
-    },
-    {
      "t": "API",
      "m": {
       "ar": "واجهة بيتكلم بيها برنامج مع برنامج",
@@ -719,28 +414,12 @@ module.exports = {
      "ex": "api.open-meteo.com/v1/forecast"
     },
     {
-     "t": "endpoint",
+     "t": "HTTP Request",
      "m": {
-      "ar": "عنوان محدد في الـ API",
-      "en": "A specific address in an API"
+      "ar": "بيكلّم أي API",
+      "en": "Calls any API"
      },
-     "ex": "GET /v1/users/{id}"
-    },
-    {
-     "t": "GET / POST",
-     "m": {
-      "ar": "طلب لجلب بيانات / لإرسال بيانات",
-      "en": "A request to fetch data / to send data"
-     },
-     "ex": "GET /users  ·  POST /users { … }"
-    },
-    {
-     "t": "query parameter",
-     "m": {
-      "ar": "قيمة في آخر الرابط بعد ؟",
-      "en": "A value at the end of the URL after ?"
-     },
-     "ex": "?page=2&limit=50"
+     "ex": "GET https://api.github.com/users/n8n-io"
     },
     {
      "t": "status code",
@@ -751,20 +430,12 @@ module.exports = {
      "ex": "200 OK · 404 Not Found"
     },
     {
-     "t": "API key",
+     "t": "query parameter",
      "m": {
-      "ar": "مفتاح بيعرّفك للـ API",
-      "en": "A key that identifies you to the API"
+      "ar": "قيمة في آخر الرابط بعد ؟",
+      "en": "A value at the end of the URL after ?"
      },
-     "ex": "X-API-Key: sk_live_…"
-    },
-    {
-     "t": "header",
-     "m": {
-      "ar": "معلومات إضافية بتتبعت مع الطلب",
-      "en": "Extra information sent with the request"
-     },
-     "ex": "Content-Type: application/json"
+     "ex": "?page=2&limit=50"
     },
     {
      "t": "body",
@@ -775,117 +446,29 @@ module.exports = {
      "ex": "{ \"title\": \"Hi\", \"userId\": 1 }"
     },
     {
-     "t": "cURL",
+     "t": "IF",
      "m": {
-      "ar": "أمر لإرسال طلب — n8n بيستورده",
-      "en": "A command for sending a request — n8n can import it"
+      "ar": "شرط بيقسم المسار لـ true وfalse",
+      "en": "A condition that splits the path into true and false"
      },
-     "ex": "curl -H \"Authorization: Bearer X\" https://…"
+     "ex": "{{ $json.total }} > 1000 → true / false"
     },
     {
-     "t": "HTTP method",
+     "t": "Switch",
      "m": {
-      "ar": "نوع الطلب: GET وPOST وPUT وPATCH وDELETE",
-      "en": "The request type: GET, POST, PUT, PATCH and DELETE"
+      "ar": "بيوزّع الـ items على أكتر من مسار",
+      "en": "Routes items to more than one path"
      },
-     "ex": "PATCH /users/5 { \"city\": \"Giza\" }"
-    },
-    {
-     "t": "Bearer token",
-     "m": {
-      "ar": "توكن بيتبعت في Authorization header",
-      "en": "A token sent in the Authorization header"
-     },
-     "ex": "Authorization: Bearer abc123"
-    },
-    {
-     "t": "Header Auth",
-     "m": {
-      "ar": "Credential بتحط header ثابت في كل طلب",
-      "en": "A credential that adds a fixed header to every request"
-     },
-     "ex": "Name: X-API-Key · Value: sk_…"
-    },
-    {
-     "t": "Content-Type",
-     "m": {
-      "ar": "بيعرّف السيرفر شكل الـ body",
-      "en": "Tells the server the format of the body"
-     },
-     "ex": "application/json · multipart/form-data"
-    },
-    {
-     "t": "Import cURL",
-     "m": {
-      "ar": "لصق أمر curl من التوثيق فـ n8n يملا النود",
-      "en": "Paste a curl command from the docs and n8n fills in the node"
-     },
-     "ex": "HTTP Request → Import cURL"
-    },
-    {
-     "t": "Fallback Output",
-     "m": {
-      "ar": "مسار Switch للـ items اللي مطابقتش أي قاعدة",
-      "en": "A Switch path for items that matched no rule"
-     },
-     "ex": "Switch → Options → Fallback Output: Extra Output"
-    },
-    {
-     "t": "Combine by Matching Fields",
-     "m": {
-      "ar": "وضع في Merge بيعمل join على حقل مشترك",
-      "en": "A Merge mode that joins on a shared field"
-     },
-     "ex": "Input1.id = Input2.userId"
+     "ex": "Rules: new | paid | refunded | fallback"
     }
    ],
    "read": [
     {
-     "t": "n8n Course: Level 1",
-     "url": "https://docs.n8n.io/courses/level-one/",
-     "what": {
-      "ar": "الفصول 1–4 في اليوم 1 و2، والباقي في اليوم 3.",
-      "en": "Chapters 1–4 on days 1 and 2, and the rest on day 3."
-     }
-    },
-    {
      "t": "n8n Docs: HTTP Request node",
      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
      "what": {
-      "ar": "Node parameters و Pagination.",
-      "en": "Node parameters and Pagination."
-     }
-    },
-    {
-     "t": "n8n Docs: Splitting with conditionals",
-     "url": "https://docs.n8n.io/flow-logic/splitting/",
-     "what": {
-      "ar": "الصفحة كلها (10 دقايق).",
-      "en": "The whole page (10 minutes)."
-     }
-    },
-    {
-     "t": "n8n Docs: Merging data",
-     "url": "https://docs.n8n.io/flow-logic/merging/",
-     "what": {
-      "ar": "الصفحة كلها، وجرّب كل وضع على بيانات صغيرة.",
-      "en": "The whole page, and try each mode on a small dataset."
-     }
-    },
-    {
-     "t": "n8n Workflow Templates",
-     "url": "https://n8n.io/workflows/",
-     "what": {
-      "ar": "كل يوم: افتح Template واحد في نفس موضوع اليوم، واستورده، واقرا كل نود فيه.",
-      "en": "Every day: open one template on the day's topic, import it, and read every node in it."
-     }
-    },
-    {
-     "t": "MDN: An overview of HTTP",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
-     "what": {
-      "ar": "الصفحة كلها (15 دقيقة).",
-      "en": "The whole page (15 minutes)."
+      "ar": "Node parameters بس.",
+      "en": "Node parameters only."
      }
     },
     {
@@ -894,51 +477,6 @@ module.exports = {
      "what": {
       "ar": "اقرا 2xx و4xx كويس، والباقي مرجع.",
       "en": "Read 2xx and 4xx carefully; the rest is reference."
-     }
-    },
-    {
-     "t": "MDN: HTTP request methods",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods",
-     "what": {
-      "ar": "الصفحة الرئيسية + GET و POST.",
-      "en": "The main page + GET and POST."
-     }
-    },
-    {
-     "t": "Postman Learning Center",
-     "url": "https://learning.postman.com/",
-     "what": "Getting started ← Sending your first request."
-    },
-    {
-     "t": "Everything curl",
-     "url": "https://everything.curl.dev/",
-     "what": {
-      "ar": "HTTP with curl ← Method و Post و Headers.",
-      "en": "HTTP with curl → Method, Post and Headers."
-     }
-    },
-    {
-     "t": "JSONPlaceholder",
-     "url": "https://jsonplaceholder.typicode.com/",
-     "what": {
-      "ar": "Resources و Routes: جرّب كل واحد في HTTP Request.",
-      "en": "Resources and Routes: try each one in HTTP Request."
-     }
-    },
-    {
-     "t": "httpbin",
-     "url": "https://httpbin.org/",
-     "what": {
-      "ar": "/anything و /status/500 و /delay/5.",
-      "en": "/anything, /status/500 and /delay/5."
-     }
-    },
-    {
-     "t": "Public APIs",
-     "url": "https://github.com/public-apis/public-apis",
-     "what": {
-      "ar": "اختار API من غير Auth وابني عليه Workflow.",
-      "en": "Pick an API with no auth and build a workflow on it."
      }
     }
    ],
@@ -1036,30 +574,16 @@ module.exports = {
    "learn": [
     {
      "h": {
-      "ar": "Credentials وOAuth2",
-      "en": "Credentials and OAuth2"
-     },
-     "p": {
-      "ar": "Credential = بيانات دخول محفوظة مشفّرة. OAuth2 (جوجل مثلاً) بيفتحلك صفحة تسجيل دخول وترجع لـ n8n من غير ما تكتب باسوورد. لو n8n على جهازك محتاج Client ID وSecret من Google Cloud.",
-      "en": "A credential = saved, encrypted login details. OAuth2 (Google, for example) opens a sign-in page and returns you to n8n without typing a password. If n8n runs on your machine you need a Client ID and Secret from Google Cloud."
-     },
-     "ex": {
-      "ar": "Google Cloud → APIs & Services → Credentials\n→ OAuth client ID → Web application\n→ Redirect URI (انسخه من n8n)",
-      "en": "Google Cloud → APIs & Services → Credentials\n→ OAuth client ID → Web application\n→ Redirect URI (copy it from n8n)"
-     }
-    },
-    {
-     "h": {
       "ar": "أنواع الـ Triggers",
       "en": "Types of triggers"
      },
      "p": {
-      "ar": "Webhook = الخدمة بتكلمك أول ما يحصل حدث. Polling = n8n بيسأل كل فترة «في جديد؟» (زي Google Sheets Trigger). Schedule = على وقت ثابت.",
-      "en": "Webhook = the service calls you the moment something happens. Polling = n8n asks every so often “anything new?” (like the Google Sheets Trigger). Schedule = at a fixed time."
+      "ar": "Webhook = الخدمة بتكلمك أول ما يحصل حدث. Polling = n8n بيسأل كل فترة «في جديد؟» (زي Google Sheets Trigger). Schedule = على وقت ثابت، وممكن تكتبه Cron من 5 خانات: دقيقة، ساعة، يوم، شهر، يوم الأسبوع. اضبط الـ Timezone في Workflow Settings.",
+      "en": "Webhook = the service calls you the moment something happens. Polling = n8n asks every so often “anything new?” (like the Google Sheets Trigger). Schedule = at a fixed time, which you can write as a 5-field cron: minute, hour, day, month, weekday. Set the timezone in Workflow Settings."
      },
      "ex": {
-      "ar": "Webhook: فوري\nPolling: كل دقيقة مثلاً\nSchedule: 0 9 * * *",
-      "en": "Webhook: instant\nPolling: every minute, for example\nSchedule: 0 9 * * *"
+      "ar": "0 9 * * 0-4    الساعة 9، من الأحد للخميس\n*/15 * * * *   كل ربع ساعة",
+      "en": "0 9 * * 0-4    9 AM, Sunday to Thursday\n*/15 * * * *   every 15 minutes"
      }
     },
     {
@@ -1074,40 +598,15 @@ module.exports = {
      "ex": "Operation: Append or Update Row\nColumn to match on: email"
     },
     {
-     "h": "Telegram Bot",
+     "h": {
+      "ar": "بوت تيليجرام والرسائل",
+      "en": "Telegram bot and messages"
+     },
      "p": {
-      "ar": "من @BotFather بتاخد Token. عشان تبعت محتاج Chat ID: ابعت أي رسالة للبوت وشغّل Telegram Trigger وهتلاقيه في `message.chat.id`.",
-      "en": "You get a token from @BotFather. To send messages you need a Chat ID: send the bot any message, run a Telegram Trigger, and you'll find it in `message.chat.id`."
+      "ar": "من @BotFather بتاخد Token. عشان تبعت محتاج Chat ID: ابعت رسالة للبوت وشغّل Telegram Trigger هتلاقيه في `message.chat.id`. ولتنسيق الرسالة اختار HTML (في تيليجرام Parse Mode، وفي Gmail Email Type).",
+      "en": "You get a token from @BotFather. To send you need a Chat ID: message the bot, run a Telegram Trigger, and find it in `message.chat.id`. To format the text choose HTML (Parse Mode in Telegram, Email Type in Gmail)."
      },
      "ex": "{{ $json.message.chat.id }}\n{{ $json.message.text }}"
-    },
-    {
-     "h": {
-      "ar": "Cron في Schedule Trigger",
-      "en": "Cron in the Schedule Trigger"
-     },
-     "p": {
-      "ar": "5 خانات: دقيقة، ساعة، يوم في الشهر، شهر، يوم في الأسبوع (0 = الأحد). اضبط الـ Timezone في Workflow Settings.",
-      "en": "5 fields: minute, hour, day of month, month, day of week (0 = Sunday). Set the timezone in Workflow Settings."
-     },
-     "ex": {
-      "ar": "0 9 * * 0-4    الساعة 9، من الأحد للخميس\n*/15 * * * *   كل ربع ساعة\n0 8 1 * *      أول كل شهر 8 الصبح",
-      "en": "0 9 * * 0-4    9 AM, Sunday to Thursday\n*/15 * * * *   every 15 minutes\n0 8 1 * *      the 1st of each month at 8 AM"
-     }
-    },
-    {
-     "h": {
-      "ar": "رسائل منسّقة",
-      "en": "Formatted messages"
-     },
-     "p": {
-      "ar": "في Telegram اختار Parse Mode = HTML عشان تستخدم <b> و<i>. وفي Gmail اختار Email Type = HTML. خلي الـ Expressions جوه النص.",
-      "en": "In Telegram choose Parse Mode = HTML so you can use <b> and <i>. In Gmail choose Email Type = HTML. Keep the expressions inside the text."
-     },
-     "ex": {
-      "ar": "<b>عميل جديد</b>\nالاسم: {{ $json.name }}\nالمصدر: {{ $json.source }}",
-      "en": "<b>New customer</b>\nName: {{ $json.name }}\nSource: {{ $json.source }}"
-     }
     }
    ],
    "practice": [
@@ -1189,20 +688,20 @@ module.exports = {
      }
     },
     {
+     "t": "secret",
+     "m": {
+      "ar": "معلومة سرية زي مفتاح أو توكن",
+      "en": "a confidential value such as a key or token"
+     },
+     "ex": "Never paste a secret into a node field."
+    },
+    {
      "t": "Schedule Trigger",
      "m": {
       "ar": "تشغيل على جدول زمني",
       "en": "Runs on a time schedule"
      },
      "ex": "Cron: 0 9 * * 0-4"
-    },
-    {
-     "t": "Google Sheets Trigger",
-     "m": {
-      "ar": "بيشتغل لما يتضاف صف جديد",
-      "en": "Fires when a new row is added"
-     },
-     "ex": "Trigger On: Row Added · Poll: every minute"
     },
     {
      "t": "polling",
@@ -1216,44 +715,12 @@ module.exports = {
      }
     },
     {
-     "t": "Telegram Trigger",
+     "t": "cron",
      "m": {
-      "ar": "بيشتغل لما البوت يستقبل رسالة",
-      "en": "Fires when the bot receives a message"
+      "ar": "جدولة أوامر على Linux",
+      "en": "Scheduling commands on Linux"
      },
-     "ex": "Updates: message → {{ $json.message.text }}"
-    },
-    {
-     "t": "mapping",
-     "m": {
-      "ar": "ربط أعمدة الشيت بحقول البيانات",
-      "en": "Linking sheet columns to data fields"
-     },
-     "ex": "Sheet column \"Email\" ← {{ $json.email }}"
-    },
-    {
-     "t": "Append / Update Row",
-     "m": {
-      "ar": "إضافة صف / تعديل صف",
-      "en": "Add a row / update a row"
-     },
-     "ex": "Append or Update · match on: email"
-    },
-    {
-     "t": "OAuth2",
-     "m": {
-      "ar": "تسجيل دخول آمن بيربط n8n بحسابك",
-      "en": "Secure sign-in that connects n8n to your account"
-     },
-     "ex": "Sign in with Google → Allow"
-    },
-    {
-     "t": "token",
-     "m": {
-      "ar": "رمز دخول",
-      "en": "An access token"
-     },
-     "ex": "Bearer eyJhbGciOi…"
+     "ex": "0 8 * * *"
     },
     {
      "t": "Chat ID",
@@ -1264,87 +731,15 @@ module.exports = {
      "ex": "message.chat.id = 123456789"
     },
     {
-     "t": "cron",
-     "m": {
-      "ar": "جدولة أوامر على Linux",
-      "en": "Scheduling commands on Linux"
-     },
-     "ex": "0 8 * * *"
-    },
-    {
-     "t": "Redirect URI",
-     "m": {
-      "ar": "العنوان اللي جوجل بترجّعك عليه بعد تسجيل الدخول",
-      "en": "The address Google sends you back to after signing in"
-     },
-     "ex": "http://localhost:5678/rest/oauth2-credential/callback"
-    },
-    {
-     "t": "scope",
-     "m": {
-      "ar": "الصلاحيات اللي بتطلبها من الحساب",
-      "en": "The permissions you request from the account"
-     },
-     "ex": "https://www.googleapis.com/auth/spreadsheets"
-    },
-    {
      "t": "Append or Update (upsert)",
      "m": {
       "ar": "يعدّل لو موجود ويضيف لو مش موجود",
       "en": "Updates if it exists, adds if it doesn't"
      },
      "ex": "Column to match on: email"
-    },
-    {
-     "t": "Parse Mode",
-     "m": {
-      "ar": "تنسيق رسالة تيليجرام: HTML أو Markdown",
-      "en": "Telegram message formatting: HTML or Markdown"
-     },
-     "ex": "<b>bold</b> · <i>italic</i>"
-    },
-    {
-     "t": "Timezone",
-     "m": {
-      "ar": "منطقة التوقيت للـ Workflow أو الـ instance",
-      "en": "The time zone of the workflow or instance"
-     },
-     "ex": "Settings → Timezone: Africa/Cairo"
     }
    ],
    "read": [
-    {
-     "t": "n8n Course: Level 1",
-     "url": "https://docs.n8n.io/courses/level-one/",
-     "what": {
-      "ar": "الفصول 1–4 في اليوم 1 و2، والباقي في اليوم 3.",
-      "en": "Chapters 1–4 on days 1 and 2, and the rest on day 3."
-     }
-    },
-    {
-     "t": "n8n Docs: Google credentials",
-     "url": "https://docs.n8n.io/integrations/builtin/credentials/google/",
-     "what": {
-      "ar": "OAuth2 single service ← افتحها جنبك وانت بتعمل الإعداد.",
-      "en": "OAuth2 single service → keep it open beside you while you set up."
-     }
-    },
-    {
-     "t": "n8n Docs: Schedule Trigger",
-     "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/",
-     "what": {
-      "ar": "Custom (Cron) و Common issues.",
-      "en": "Custom (Cron) and Common issues."
-     }
-    },
-    {
-     "t": "n8n Docs: Credentials",
-     "url": "https://docs.n8n.io/credentials/",
-     "what": {
-      "ar": "Add and edit credentials و Credential sharing.",
-      "en": "Add and edit credentials, and Credential sharing."
-     }
-    },
     {
      "t": "n8n Docs: Google Sheets node",
      "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/",
@@ -1354,24 +749,11 @@ module.exports = {
      }
     },
     {
-     "t": "n8n Docs: Telegram node",
-     "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/",
+     "t": "n8n Docs: Schedule Trigger",
+     "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/",
      "what": {
-      "ar": "Message operations و Common issues.",
-      "en": "Message operations and Common issues."
-     }
-    },
-    {
-     "t": "n8n Docs: Gmail node",
-     "url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/",
-     "what": "Message operations."
-    },
-    {
-     "t": "crontab.guru",
-     "url": "https://crontab.guru/",
-     "what": {
-      "ar": "جرّب فيه كل الـ Cron اللي في اليوم 3.",
-      "en": "Try every cron from day 3 in it."
+      "ar": "Custom (Cron) و Common issues.",
+      "en": "Custom (Cron) and Common issues."
      }
     }
    ],
@@ -1481,17 +863,6 @@ module.exports = {
    "learn": [
     {
      "h": {
-      "ar": "وضعين لنود Code",
-      "en": "The Code node's two modes"
-     },
-     "p": {
-      "ar": "Run Once for All Items: الكود بيشتغل مرة ويشوف كل الـ items بـ `$input.all()`، وبيرجّع array. Run Once for Each Item: بيشتغل لكل item لوحده بـ `$json`، وبيرجّع item واحد.",
-      "en": "Run Once for All Items: the code runs once, sees every item via `$input.all()`, and returns an array. Run Once for Each Item: it runs for each item separately via `$json` and returns one item."
-     },
-     "ex": "// All Items\nreturn $input.all().map(i => ({ json: { n: i.json.name } }));\n\n// Each Item\nreturn { json: { ...$json, n: $json.name } };"
-    },
-    {
-     "h": {
       "ar": "map وfilter وreduce",
       "en": "map, filter and reduce"
      },
@@ -1514,36 +885,14 @@ module.exports = {
     },
     {
      "h": {
-      "ar": "التواريخ بـ Luxon",
-      "en": "Dates with Luxon"
+      "ar": "التواريخ والتنضيف",
+      "en": "Dates and cleaning"
      },
      "p": {
-      "ar": "`$now` و`$today` كائنات DateTime. تقدر تضيف وتطرح وتنسّق وتحسب الفرق. النص بتحوّله لتاريخ بـ `.toDateTime()`.",
-      "en": "`$now` and `$today` are DateTime objects. You can add, subtract, format and calculate differences. Turn a string into a date with `.toDateTime()`."
+      "ar": "`$now` تاريخ Luxon: تقدر تضيف وتنسّق. ولتنضيف النصوص استخدم دوال زي `trim()` و`toLowerCase()`، و`replace(/\\D/g, \"\")` اللي بيشيل أي حاجة مش رقم.",
+      "en": "`$now` is a Luxon date: you can add to it and format it. To clean text use functions such as `trim()` and `toLowerCase()`, and `replace(/\\D/g, \"\")`, which removes everything that is not a digit."
      },
-     "ex": "{{ $now.plus({ days: 3 }).toFormat(\"yyyy-MM-dd\") }}\n{{ $today.startOf(\"month\").toISODate() }}\n{{ $json.due.toDateTime().diff($now, \"days\").days.round(0) }}"
-    },
-    {
-     "h": {
-      "ar": "دوال n8n الجاهزة",
-      "en": "n8n built-in functions"
-     },
-     "p": {
-      "ar": "n8n بيضيف دوال مختصرة على النصوص والأرقام والمصفوفات جوه الـ Expressions، فبتوفر عليك كود كتير.",
-      "en": "n8n adds shortcut functions for strings, numbers and arrays inside expressions, which saves you a lot of code."
-     },
-     "ex": "{{ $json.name.toTitleCase() }}\n{{ $json.text.extractEmail() }}\n{{ $json.prices.sum() }}\n{{ $json.list.removeDuplicates() }}"
-    },
-    {
-     "h": {
-      "ar": "Regex للتنضيف",
-      "en": "Regex for cleaning"
-     },
-     "p": {
-      "ar": "بتستخدمه لما البيانات مكتوبة بأشكال مختلفة. `replace(/\\D/g, \"\")` بيشيل أي حاجة مش رقم.",
-      "en": "Use it when data is written in different formats. `replace(/\\D/g, \"\")` removes anything that isn't a digit."
-     },
-     "ex": "{{ $json.phone.replace(/\\D/g, \"\").replace(/^20/, \"0\") }}\n\"+20 100-123-4567\"  →  \"01001234567\""
+     "ex": "{{ $now.plus({ days: 3 }).toFormat(\"yyyy-MM-dd\") }}\n{{ $json.email.trim().toLowerCase() }}\n{{ $json.phone.replace(/\\D/g, \"\") }}"
     }
    ],
    "practice": [
@@ -1604,12 +953,12 @@ module.exports = {
    ],
    "words": [
     {
-     "t": "Remove Duplicates",
+     "t": "Code node",
      "m": {
-      "ar": "إزالة التكرار",
-      "en": "Removes duplicates"
+      "ar": "نود بتكتب فيها JavaScript",
+      "en": "A node where you write JavaScript"
      },
-     "ex": "Compare: Selected Fields → email"
+     "ex": "return $input.all().filter(i => i.json.ok);"
     },
     {
      "t": "Aggregate",
@@ -1620,36 +969,12 @@ module.exports = {
      "ex": "10 items → 1 item { names: [...] }"
     },
     {
-     "t": "Code node",
-     "m": {
-      "ar": "نود بتكتب فيها JavaScript",
-      "en": "A node where you write JavaScript"
-     },
-     "ex": "return $input.all().filter(i => i.json.ok);"
-    },
-    {
      "t": "Split Out",
      "m": {
       "ar": "بيفتح array لـ items منفصلة",
       "en": "Turns an array into separate items"
      },
      "ex": "Field to Split Out: tags"
-    },
-    {
-     "t": "Date & Time",
-     "m": {
-      "ar": "نود للتعامل مع التواريخ",
-      "en": "A node for working with dates"
-     },
-     "ex": "Add to Date: 7 days"
-    },
-    {
-     "t": "Summarize",
-     "m": {
-      "ar": "مجموع وعدد ومتوسط مع Group By",
-      "en": "Sum, count and average with Group By"
-     },
-     "ex": "Sum amount · Group by city"
     },
     {
      "t": "map / filter / reduce",
@@ -1660,20 +985,12 @@ module.exports = {
      "ex": "arr.map(x => x * 2)"
     },
     {
-     "t": "spread",
+     "t": "Luxon",
      "m": {
-      "ar": "نسخ ودمج بـ ...",
-      "en": "Copy and merge with ..."
+      "ar": "مكتبة التواريخ جوه n8n",
+      "en": "The date library inside n8n"
      },
-     "ex": "{ ...$json, status: \"new\" }"
-    },
-    {
-     "t": "optional chaining",
-     "m": {
-      "ar": "قراءة آمنة: a?.b?.c",
-      "en": "Safe access: a?.b?.c"
-     },
-     "ex": "$json.user?.address?.city"
+     "ex": "$now.plus({ days: 1 }).toFormat(\"dd/MM\")"
     },
     {
      "t": "regex",
@@ -1684,195 +1001,29 @@ module.exports = {
      "ex": "/01[0125]\\d{8}/"
     },
     {
-     "t": "Run Once for All Items",
+     "t": "optional chaining",
      "m": {
-      "ar": "وضع Code بيشتغل مرة على كل الـ items",
-      "en": "A Code mode that runs once over all items"
+      "ar": "قراءة آمنة: a?.b?.c",
+      "en": "Safe access: a?.b?.c"
      },
-     "ex": "const items = $input.all();"
-    },
-    {
-     "t": "Run Once for Each Item",
-     "m": {
-      "ar": "وضع Code بيشتغل لكل item لوحده",
-      "en": "A Code mode that runs for each item separately"
-     },
-     "ex": "return { json: { ...$json, ok: true } };"
-    },
-    {
-     "t": "Luxon",
-     "m": {
-      "ar": "مكتبة التواريخ جوه n8n",
-      "en": "The date library inside n8n"
-     },
-     "ex": "$now.plus({ days: 1 }).toFormat(\"dd/MM\")"
-    },
-    {
-     "t": "ISO 8601",
-     "m": {
-      "ar": "الشكل القياسي للتاريخ والوقت",
-      "en": "The standard date and time format"
-     },
-     "ex": "2026-09-23T14:30:00+03:00"
-    },
-    {
-     "t": "data transformation functions",
-     "m": {
-      "ar": "دوال n8n الجاهزة على النصوص والمصفوفات",
-      "en": "n8n's built-in functions for strings and arrays"
-     },
-     "ex": ".toTitleCase() · .sum() · .isEmail()"
-    },
-    {
-     "t": "normalize",
-     "m": {
-      "ar": "توحيد شكل البيانات قبل المقارنة أو الحفظ",
-      "en": "Making data consistent before comparing or saving it"
-     },
-     "ex": "\" Ali@X.com \" → \"ali@x.com\""
-    },
-    {
-     "t": "type casting",
-     "m": {
-      "ar": "تحويل نوع لنوع (نص لرقم مثلاً)",
-      "en": "Converting one type to another (text to number, for example)"
-     },
-     "ex": "Number(\"150\") · String(20)"
-    },
-    {
-     "t": "null / undefined",
-     "m": {
-      "ar": "مفيش قيمة / الحقل مش موجود أصلاً",
-      "en": "No value / the field doesn't exist at all"
-     },
-     "ex": "$json.phone ?? \"N/A\""
+     "ex": "$json.user?.address?.city"
     }
    ],
    "read": [
     {
-     "t": "n8n Docs: Expressions",
-     "url": "https://docs.n8n.io/code/expressions/",
-     "what": {
-      "ar": "Expressions ← وبعدين صفحة Built-in methods and variables.",
-      "en": "Expressions → then the Built-in methods and variables page."
-     }
-    },
-    {
-     "t": "n8n Course: Level 2",
-     "url": "https://docs.n8n.io/courses/level-two/",
-     "what": {
-      "ar": "Understanding data structures و Processing different data types في اليوم 4، وError handling في اليوم 5.",
-      "en": "Understanding data structures and Processing different data types on day 4, and Error handling on day 5."
-     }
-    },
-    {
      "t": "n8n Docs: Code node",
      "url": "https://docs.n8n.io/build/code-in-n8n/using-the-code-node",
      "what": {
-      "ar": "الصفحة كلها + Code node cookbook.",
-      "en": "The whole page + the Code node cookbook."
-     }
-    },
-    {
-     "t": "n8n Docs: Data transformation functions",
-     "url": "https://docs.n8n.io/code/builtin/data-transformation-functions/",
-     "what": {
-      "ar": "Strings و Arrays الأول، والباقي مرجع.",
-      "en": "Strings and Arrays first; the rest is reference."
-     }
-    },
-    {
-     "t": {
-      "ar": "n8n Docs: Luxon (التواريخ)",
-      "en": "n8n Docs: Luxon (dates)"
-     },
-     "url": "https://docs.n8n.io/code/cookbook/luxon/",
-     "what": {
-      "ar": "الصفحة كلها، وجرّب كل مثال في Edit Fields.",
-      "en": "The whole page, and try every example in Edit Fields."
-     }
-    },
-    {
-     "t": "n8n Docs: Built-in methods and variables",
-     "url": "https://docs.n8n.io/build/code-in-n8n/use-built-in-shortcuts",
-     "what": {
-      "ar": "Current node input و Output of other nodes و Date and time.",
-      "en": "Current node input, Output of other nodes, and Date and time."
-     }
-    },
-    {
-     "t": "Eloquent JavaScript",
-     "url": "https://eloquentjavascript.net/",
-     "what": {
-      "ar": "الفصول 1–5: القيم، والدوال، وData Structures، وHigher-order functions (map/filter/reduce).",
-      "en": "Chapters 1–5: values, functions, data structures and higher-order functions (map/filter/reduce)."
-     }
-    },
-    {
-     "t": "The Modern JavaScript Tutorial",
-     "url": "https://javascript.info/",
-     "what": {
-      "ar": "Part 1: الفصول 2 و4 و5 (Fundamentals، Objects، Data types). وابدأ بصفحة Array methods.",
-      "en": "Part 1: chapters 2, 4 and 5 (Fundamentals, Objects, Data types). Start with the Array methods page."
+      "ar": "أول الصفحة والوضعين بس.",
+      "en": "The introduction and the two modes only."
      }
     },
     {
      "t": "javascript.info: Array methods",
      "url": "https://javascript.info/array-methods",
      "what": {
-      "ar": "الصفحة كلها + التمارين في الآخر.",
-      "en": "The whole page + the exercises at the end."
-     }
-    },
-    {
-     "t": "MDN JavaScript Reference",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference",
-     "what": {
-      "ar": "Standard built-in objects ← Array و String.",
-      "en": "Standard built-in objects → Array and String."
-     }
-    },
-    {
-     "t": "Luxon Docs",
-     "url": "https://moment.github.io/luxon/",
-     "what": {
-      "ar": "A quick tour و Formatting.",
-      "en": "A quick tour and Formatting."
-     }
-    },
-    {
-     "t": "RegexOne",
-     "url": "https://regexone.com/",
-     "what": {
-      "ar": "الدروس 1–10 (ساعة واحدة).",
-      "en": "Lessons 1–10 (one hour)."
-     }
-    },
-    {
-     "t": "regex101",
-     "url": "https://regex101.com/",
-     "what": {
-      "ar": "اختار Flavor = ECMAScript (JavaScript) عشان يطابق n8n.",
-      "en": "Choose Flavor = ECMAScript (JavaScript) so it matches n8n."
-     }
-    },
-    {
-     "t": "MDN: Regular expressions",
-     "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions",
-     "what": {
-      "ar": "Writing a regular expression pattern و Using regular expressions.",
-      "en": "Writing a regular expression pattern and Using regular expressions."
-     }
-    },
-    {
-     "t": {
-      "ar": "موسوعة حسوب: JavaScript",
-      "en": "Hsoub Wiki: JavaScript"
-     },
-     "url": "https://wiki.hsoub.com/JavaScript",
-     "what": {
-      "ar": "Array و String ← map وfilter وreduce.",
-      "en": "Array and String → map, filter and reduce."
+      "ar": "map وfilter وreduce بس.",
+      "en": "map, filter and reduce only."
      }
     }
    ],
@@ -1973,8 +1124,8 @@ module.exports = {
     {
      "h": "Sub-workflows",
      "p": {
-      "ar": "Workflow صغير بيبدأ بـ Execute Workflow Trigger (When Executed by Another Workflow)، وبتناديه من أي Workflow بنود Execute Workflow. زي الدالة: اكتبها مرة واستخدمها كتير.",
-      "en": "A small workflow that starts with Execute Workflow Trigger (When Executed by Another Workflow), which you call from any workflow with the Execute Workflow node. Like a function: write it once, use it many times."
+      "ar": "Workflow صغير بيبدأ بـ Execute Workflow Trigger، وبتناديه بنود Execute Workflow. زي الدالة: تكتبه مرة وتستخدمه كتير، وخرج آخر نود فيه هو اللي بيرجع.",
+      "en": "A small workflow that starts with Execute Workflow Trigger and is called with the Execute Workflow node. Like a function: write it once, use it many times; the output of its last node is returned."
      },
      "ex": {
       "ar": "Main: … → Execute Workflow (\"Clean Phone\")\nSub:  Execute Workflow Trigger → Code → (آخر نود = الرد)",
@@ -1983,47 +1134,14 @@ module.exports = {
     },
     {
      "h": {
-      "ar": "إعدادات النود اللي بتنقذك",
-      "en": "Node settings that save you"
+      "ar": "لما حاجة تفشل",
+      "en": "When something fails"
      },
      "p": {
-      "ar": "Retry On Fail (عدد المحاولات والانتظار)، وOn Error (Stop / Continue / Continue using error output)، وAlways Output Data، وExecute Once.",
-      "en": "Retry On Fail (number of tries and wait), On Error (Stop / Continue / Continue using error output), Always Output Data, and Execute Once."
-     },
-     "ex": "HTTP Request → Settings\n  Retry On Fail: ✓  Max Tries: 3  Wait: 2000ms\n  On Error: Continue (using error output)"
-    },
-    {
-     "h": "Error Workflow",
-     "p": {
-      "ar": "Workflow بيبدأ بـ Error Trigger، وبتختاره من Settings بتاع أي Workflow تاني. لما أي تشغيلة تفشل بيتنفذ ويبعتلك التفاصيل.",
-      "en": "A workflow that starts with Error Trigger, which you select in any other workflow's Settings. Whenever a run fails it executes and sends you the details."
+      "ar": "اتأكد من البيانات الأول، ولو غلط استخدم Stop and Error برسالة واضحة. واعمل Error Workflow يبدأ بـ Error Trigger واختاره من Settings عشان يبلّغك. ومن Executions افتح التشغيلة الفاشلة واضغط Debug in editor عشان تصلّح على نفس البيانات. (Debug in editor في Community محتاج تسجيل مجاني.)",
+      "en": "Check the data first and, if it is wrong, use Stop and Error with a clear message. Build an Error Workflow that starts with Error Trigger and select it in Settings so it alerts you. In Executions, open a failed run and click Debug in editor to fix it against the same data. (In the Community Edition, Debug in editor needs a free registration.)"
      },
      "ex": "{{ $json.workflow.name }}\n{{ $json.execution.error.message }}\n{{ $json.execution.url }}"
-    },
-    {
-     "h": {
-      "ar": "Validation قبل ما تكمّل",
-      "en": "Validate before you continue"
-     },
-     "p": {
-      "ar": "اتأكد من البيانات قبل ما تكتب في شيت أو تبعت لعميل. لو غلط: Stop and Error برسالة واضحة، أو مسار «مرفوض».",
-      "en": "Check the data before writing to a sheet or sending to a client. If it's wrong: Stop and Error with a clear message, or a “rejected” path."
-     },
-     "ex": "IF: {{ $json.email.isEmail() && $json.name.trim() !== \"\" }}\n  false → Stop and Error: \"Invalid lead: missing email\""
-    },
-    {
-     "h": {
-      "ar": "سجل التشغيلات (Executions)",
-      "en": "The executions log"
-     },
-     "p": {
-      "ar": "كل تشغيلة ليها سجل فيه بيانات كل نود. من تشغيلة فاشلة اضغط Debug in editor (أو Copy to editor) عشان البيانات بتاعتها تتحمّل في الـ Editor وتصلّح عليها.",
-      "en": "Every run has a log with each node's data. From a failed run click Debug in editor (or Copy to editor) to load its data into the editor and fix things against it."
-     },
-     "ex": {
-      "ar": "Executions → فاشلة → Debug in editor → صلّح → شغّل تاني",
-      "en": "Executions → failed → Debug in editor → fix → run again"
-     }
     }
    ],
    "practice": [
@@ -2094,14 +1212,6 @@ module.exports = {
    ],
    "words": [
     {
-     "t": "Error Trigger",
-     "m": {
-      "ar": "بيشتغل لما Workflow تاني يفشل",
-      "en": "Fires when another workflow fails"
-     },
-     "ex": "{{ $json.execution.error.message }}"
-    },
-    {
      "t": "Loop Over Items",
      "m": {
       "ar": "المرور على الـ items على دفعات",
@@ -2110,36 +1220,12 @@ module.exports = {
      "ex": "Batch Size: 10 → loop / done"
     },
     {
-     "t": "Wait",
+     "t": "Error Trigger",
      "m": {
-      "ar": "إيقاف مؤقت في نص الـ Workflow",
-      "en": "Pauses in the middle of a workflow"
+      "ar": "بيشتغل لما Workflow تاني يفشل",
+      "en": "Fires when another workflow fails"
      },
-     "ex": "Resume: After Time Interval · 2 seconds"
-    },
-    {
-     "t": "Execute Workflow",
-     "m": {
-      "ar": "بينادي على Workflow تاني",
-      "en": "Calls another workflow"
-     },
-     "ex": "Workflow: \"Clean Phone\" (sub-workflow)"
-    },
-    {
-     "t": "rate limit",
-     "m": {
-      "ar": "حد أقصى لعدد الطلبات",
-      "en": "A maximum number of requests"
-     },
-     "ex": "60 requests / minute"
-    },
-    {
-     "t": "pagination",
-     "m": {
-      "ar": "تقسيم النتائج على صفحات",
-      "en": "Splitting results across pages"
-     },
-     "ex": "?page=1 → ?page=2 → … empty"
+     "ex": "{{ $json.execution.error.message }}"
     },
     {
      "t": "Retry On Fail",
@@ -2148,46 +1234,6 @@ module.exports = {
       "en": "Retry automatically"
      },
      "ex": "Max Tries: 3 · Wait: 2000ms"
-    },
-    {
-     "t": "On Error",
-     "m": {
-      "ar": "إعداد بيحدد إيه يحصل لو النود فشلت",
-      "en": "A setting that decides what happens if the node fails"
-     },
-     "ex": "Continue (using error output)"
-    },
-    {
-     "t": "Error Workflow",
-     "m": {
-      "ar": "Workflow بيتنفذ لما تاني يفشل",
-      "en": "A workflow that runs when another one fails"
-     },
-     "ex": "Settings → Error Workflow: \"Error Alert\""
-    },
-    {
-     "t": "Stop and Error",
-     "m": {
-      "ar": "إيقاف متعمّد برسالة خطأ",
-      "en": "A deliberate stop with an error message"
-     },
-     "ex": "Error Message: \"Invalid email\""
-    },
-    {
-     "t": "Executions log",
-     "m": {
-      "ar": "سجل التشغيلات ونتايجها",
-      "en": "The log of runs and their results"
-     },
-     "ex": "Executions → Filter: Error"
-    },
-    {
-     "t": "batch",
-     "m": {
-      "ar": "دفعة: مجموعة items بتتعالج مع بعض",
-      "en": "A group of items processed together"
-     },
-     "ex": "Batch Size: 10"
     },
     {
      "t": "sub-workflow",
@@ -2199,6 +1245,14 @@ module.exports = {
       "ar": "Execute Workflow Trigger → … → رد",
       "en": "Execute Workflow Trigger → … → response"
      }
+    },
+    {
+     "t": "rate limit",
+     "m": {
+      "ar": "حد أقصى لعدد الطلبات",
+      "en": "A maximum number of requests"
+     },
+     "ex": "60 requests / minute"
     },
     {
      "t": "error output",
@@ -2215,60 +1269,9 @@ module.exports = {
       "en": "Checking data is valid before using it"
      },
      "ex": "{{ $json.email.isEmail() }}"
-    },
-    {
-     "t": "idempotent",
-     "m": {
-      "ar": "تشغيله مرتين بيدي نفس النتيجة من غير تكرار",
-      "en": "Running it twice gives the same result with no duplicates"
-     },
-     "ex": {
-      "ar": "Upsert on email بدل Append",
-      "en": "Upsert on email instead of Append"
-     }
-    },
-    {
-     "t": "Debug in editor",
-     "m": {
-      "ar": "تحميل بيانات تشغيلة قديمة في الـ Editor",
-      "en": "Loading an old run's data into the editor"
-     },
-     "ex": "Executions → Debug in editor"
-    },
-    {
-     "t": "Always Output Data",
-     "m": {
-      "ar": "النود تطلّع item فاضي بدل ما توقف المسار",
-      "en": "The node outputs an empty item instead of stopping the path"
-     },
-     "ex": "Settings → Always Output Data ✓"
-    },
-    {
-     "t": "Execute Once",
-     "m": {
-      "ar": "النود تشتغل على أول item بس",
-      "en": "The node runs on the first item only"
-     },
-     "ex": "Settings → Execute Once ✓"
     }
    ],
    "read": [
-    {
-     "t": "n8n Course: Level 2",
-     "url": "https://docs.n8n.io/courses/level-two/",
-     "what": {
-      "ar": "Understanding data structures و Processing different data types في اليوم 4، وError handling في اليوم 5.",
-      "en": "Understanding data structures and Processing different data types on day 4, and Error handling on day 5."
-     }
-    },
-    {
-     "t": "n8n Docs: Looping",
-     "url": "https://docs.n8n.io/flow-logic/looping/",
-     "what": {
-      "ar": "الصفحة كلها، وخصوصًا Node exceptions.",
-      "en": "The whole page, especially Node exceptions."
-     }
-    },
     {
      "t": "n8n Docs: Error handling",
      "url": "https://docs.n8n.io/flow-logic/error-handling/",
@@ -2283,14 +1286,6 @@ module.exports = {
      "what": {
       "ar": "Create a sub-workflow و Call a sub-workflow.",
       "en": "Create a sub-workflow and Call a sub-workflow."
-     }
-    },
-    {
-     "t": "httpbin",
-     "url": "https://httpbin.org/",
-     "what": {
-      "ar": "/anything و /status/500 و /delay/5.",
-      "en": "/anything, /status/500 and /delay/5."
      }
     }
    ],

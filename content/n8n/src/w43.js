@@ -5,9 +5,9 @@ const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => B(x[0], x[1])), a, why });
 module.exports = {
   level: B('خبير', 'Expert'),
-  title: B('التوافر العالي والنسخ الاحتياطي والاستعادة', 'High availability, backups and recovery'),
-  goal: B('تخلّي أتمتة العميل تستحمل وقوع أي جزء: تحدد أهداف الاستعادة بالأرقام (RTO/RPO)، تبني توافر عالي لكل طبقة، نسخ احتياطي بنقطة زمنية، خطة كوارث متجرّبة، تحديثات من غير توقف، ومنع ضياع الطلبات وقت الأعطال.',
-          'Make a client’s automation survive the failure of any part: set recovery targets in numbers (RTO/RPO), build high availability per layer, point-in-time backups, a tested disaster plan, upgrades without downtime, and no lost orders during outages.'),
+  title: B('نظرة عامة: التوافر العالي والنسخ الاحتياطي والتعافي', 'Overview: high availability, backups and recovery'),
+  goal: B('تاخد فكرة عملية عن إزاي أتمتة العميل تستحمل وقوع أي جزء: أهداف الاستعادة بالأرقام (RTO/RPO)، التوافر العالي لكل طبقة، النسخ بنقطة زمنية، خطة الكوارث، والتحديث من غير توقف. ده مدخل مش إتقان: التطبيق الحقيقي محتاج تدريب وخبرة تشغيل.',
+          'Get a practical picture of how a client’s automation survives the loss of a part: recovery targets in numbers (RTO/RPO), availability per layer, point-in-time backups, a disaster plan and upgrades without downtime. This is an introduction, not mastery: doing it for real takes drills and operating experience.'),
   days: [
     { title: B('أهداف الاستعادة', 'Recovery targets'),
       goal: B('تعرف العميل يستحمل يوقف قد إيه ويخسر قد إيه.', 'Know how long the client can be down and how much they can lose.'),

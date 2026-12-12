@@ -26,6 +26,7 @@ module.exports = {
         B('شغّل n8n audit واكتب 3 حاجات هتصلحها.', 'Run n8n audit and write 3 things you\'ll fix.')
       ],
       words: [
+        { t: 'encrypt', m: B('تحوّل بيانات لشكل محدش يقراه من غير مفتاح', 'to turn data into a form nobody can read without a key'), ex: 'n8n encrypts stored credentials.' },
         { t: 'user management', m: B('إدارة المستخدمين وصلاحياتهم في n8n', 'managing users and their permissions in n8n'), ex: 'owner, admin, member' },
         { t: '2FA (MFA)', m: B('دخول بخطوتين: باسورد + كود', 'two-step login: password + code'), ex: 'Enable it for every account.' },
         { t: 'NODES_EXCLUDE', m: B('متغيّر بيقفل nodes معينة', 'a variable that disables specific nodes'), ex: 'executeCommand' },
@@ -43,13 +44,13 @@ module.exports = {
       goal: B('تدير الأسرار صح: مشاركة محدودة، وتغيير دوري، ومفاتيح بأقل صلاحية.', 'Manage secrets properly: limited sharing, regular rotation and least-privilege keys.'),
       learn: [
         { h: B('مشاركة الـ credentials', 'Sharing credentials'),
-          p: B('في n8n تقدر تشارك credential مع مستخدم يستخدمه من غير ما يشوف قيمته. ده أحسن من إنك تبعت الباسورد في شات.', 'In n8n you can share a credential so a user can use it without seeing its value. Much better than sending the password in a chat.'),
+          p: B('في n8n تقدر تشارك credential مع مستخدم يستخدمه من غير ما يشوف قيمته. ده أحسن من إنك تبعت الباسورد في شات. ملحوظة: مشاركة الـ credentials مش موجودة في Community Edition؛ محتاجة خطة مدفوعة.', 'In n8n you can share a credential so a user can use it without seeing its value. Much better than sending the password in a chat. Note: credential sharing is not in the Community Edition; it needs a paid plan.'),
           ex: 'Share "Stripe (live)" with Ali → he can use it, not read it' },
         { h: B('المفاتيح بأقل صلاحية', 'Least-privilege keys'),
           p: B('لما تعمل API key في أي خدمة، اختار صلاحيات محدودة (قراءة بس لو كفاية)، ومفتاح لكل عميل أو workflow، عشان لو واحد اتسرّب تقفله لوحده.', 'When you create an API key in any service, choose limited permissions (read-only if enough), and one key per client or workflow, so a leak can be revoked on its own.'),
           ex: 'Stripe restricted key: read charges only' },
         { h: B('التغيير الدوري والتسرب', 'Rotation and leaks'),
-          p: B('غيّر المفاتيح المهمة كل فترة، وفورًا لو حد ساب الفريق أو لو المفتاح ظهر في Git أو لوج. والشركات الكبيرة بتستخدم external secrets (vault) بدل ما الأسرار تبقى في n8n.', 'Rotate important keys periodically, and immediately if someone leaves or a key shows up in Git or a log. Larger companies use external secrets (a vault) instead of keeping secrets in n8n.'),
+          p: B('غيّر المفاتيح المهمة كل فترة، وفورًا لو حد ساب الفريق أو لو المفتاح ظهر في Git أو لوج. والشركات الكبيرة بتستخدم external secrets (vault) بدل ما الأسرار تبقى في n8n. (External secrets ميزة Enterprise.)', 'Rotate important keys periodically, and immediately if someone leaves or a key shows up in Git or a log. Larger companies use external secrets (a vault) instead of keeping secrets in n8n. (External secrets is an Enterprise feature.)'),
           ex: 'Key leaked in a commit → revoke → create new → update credential' }
       ],
       practice: [

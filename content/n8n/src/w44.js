@@ -5,9 +5,9 @@ const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => B(x[0], x[1])), a, why });
 module.exports = {
   level: B('خبير', 'Expert'),
-  title: B('Kubernetes والتوسّع ومشروع الشهر', 'Kubernetes, scaling and the month project'),
-  goal: B('تشغّل n8n على Kubernetes لما الحجم يستاهل: تفهم المفاهيم الأساسية، تنشر queue mode بـ manifests أو Helm، تدير الأسرار والإعدادات، تكبّر الـ workers آليًا على طول الطابور، تحدّث بأمان بـ GitOps — وتعرف إمتى Kubernetes مبالغة. وتسلّم مشروع الشهر الحادي عشر.',
-          'Run n8n on Kubernetes when the size justifies it: understand the core concepts, deploy queue mode with manifests or Helm, manage secrets and config, autoscale workers on queue length, update safely with GitOps — and know when Kubernetes is overkill. And deliver the eleventh month’s project.'),
+  title: B('نظرة عامة على Kubernetes والتوسّع ومشروع الشهر', 'Overview: Kubernetes, scaling and the month project'),
+  goal: B('تاخد نظرة عامة على n8n فوق Kubernetes: المفاهيم الأساسية، شكل نشر queue mode، الأسرار والإعدادات، توسيع الـ workers مع الطابور، وGitOps — وتعرف إمتى Kubernetes مبالغة. ده مدخل مش إتقان: تشغيل cluster في الإنتاج تخصص لوحده. وتسلّم مشروع الشهر الحادي عشر.',
+          'Get an overview of n8n on Kubernetes: the basic concepts, what a queue-mode deployment looks like, secrets and settings, scaling workers with the queue, and GitOps — and learn when Kubernetes is overkill. This is an introduction, not mastery: running a production cluster is a speciality of its own. Then hand in the month 11 project.'),
   days: [
     { title: B('Kubernetes ليه وإمتى', 'Kubernetes: why and when'),
       goal: B('تفهم الأساسيات وتقرر بصراحة.', 'Understand the basics and decide honestly.'),
@@ -184,7 +184,7 @@ module.exports = {
       ] },
 
     { title: B('مراجعة الشهر الحادي عشر ومشروعه', 'Month 11 review and project'),
-      goal: B('n8n بمستوى مؤسسات: آمن وخاص ومستمر وبيكبر.', 'Enterprise-grade n8n: secure, private, continuous and scalable.'),
+      goal: B('صورة كاملة للمؤسسات: الأمان والخصوصية والاستمرارية والتوسّع.', 'The whole enterprise picture: security, privacy, continuity and scale.'),
       review: [
         B('الأمان: threat model، الأسرار، الأدوار وSSO، webhooks وCode، التدقيق (أسبوع 41).', 'Security: threat model, secrets, roles and SSO, webhooks and Code, audits (week 41).'),
         B('الخصوصية: القوانين، التقليل، الاحتفاظ، الطلبات، masking، DPA وDPIA (أسبوع 42).', 'Privacy: laws, minimisation, retention, requests, masking, DPA and DPIA (week 42).'),
