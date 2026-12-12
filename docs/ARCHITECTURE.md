@@ -55,6 +55,7 @@ A store is a map `{id: {…, at}}` in `localStorage` under `site_<key>`. A remov
 so removals sync too. Merging keeps the newer `at` per id (`SITE.merge`).
 
 The synced keys are `SITE.SYNC_KEYS`: `srs` (review schedule), `mistakes`, `lab` (solved challenges),
+`links` (project links),
 `prompts` (my prompts), `fav` (starred cards), `speak` (best scores), `done` (finished lessons).
 To sync a new store, add its key there — `account.js` does the rest (table `user_store`, one row per key).
 

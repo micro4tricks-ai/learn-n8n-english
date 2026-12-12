@@ -26,7 +26,7 @@ function evilItem(i){
 }
 function seed(){
   const ls = {};
-  ['srs', 'mistakes', 'lab', 'prompts', 'fav', 'speak', 'done'].forEach(k => {
+  ['srs', 'mistakes', 'lab', 'prompts', 'fav', 'speak', 'done', 'links'].forEach(k => {
     const m = {};
     for(let i = 0; i < 3; i++) m[(i === 0 ? 'n:webhook' : k + ':' + P + i)] = evilItem(i);
     ls['site_' + k] = JSON.stringify(m);

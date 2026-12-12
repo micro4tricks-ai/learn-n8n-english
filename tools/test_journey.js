@@ -12,6 +12,12 @@ assert.strictEqual(J.L(null), '');
 
 assert.strictEqual(J.rules.testId(1), 'w01-test');
 assert.strictEqual(J.rules.testId(12), 'w12-test');
+assert.strictEqual(J.drawTest(30, [], 1).length, 12);
+assert.strictEqual(new Set(J.drawTest(30, [], 1)).size, 12);
+assert.ok(J.drawTest(24, [{ qs: J.drawTest(24, [], 5) }], 9).every(i => !J.drawTest(24, [], 5).includes(i)));   // unseen first
+assert.strictEqual(J.rules.retryAt([{ score: 1, total: 12, at: 5 }]), 0);
+assert.strictEqual(J.rules.retryAt([{ score: 1, total: 12, at: 5 }, { score: 2, total: 12, at: 9 }]), 9 + J.rules.WAIT);
+assert.strictEqual(J.rules.retryAt([{ score: 12, total: 12, at: 5 }, { score: 2, total: 12, at: 9 }]), 0);
 assert.strictEqual(J.rules.weekPassed([{ score: 6, total: 10 }, { score: 7, total: 10 }]), true);
 assert.strictEqual(J.rules.weekPassed([{ score: 69, total: 100 }]), false);
 assert.strictEqual(J.rules.weekPassed([]), false);

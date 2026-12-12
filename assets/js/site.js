@@ -218,7 +218,7 @@
     document.body.appendChild(bar);
   };
   document.addEventListener('DOMContentLoaded', function(){ S.backupReminder(); });
-  S.SYNC_KEYS = ['srs', 'mistakes', 'lab', 'prompts', 'fav', 'speak', 'done'];
+  S.SYNC_KEYS = ['srs', 'mistakes', 'lab', 'prompts', 'fav', 'speak', 'done', 'links'];
   S.get = function(key){ try{ return JSON.parse(localStorage.getItem(PREFIX + key)) || {}; }catch(e){ return {}; } };
   S.put = function(key, map, quiet){
     S.write(PREFIX + key, JSON.stringify(map));

@@ -33,6 +33,14 @@
 
   J.rules = {
     PASS: 0.7,
+    // the weekly test draws TEST_N questions from the week's bank; SKIP is the score that passes a week without studying its days
+    TEST_N: 12, SKIP: 0.85, WAIT: 30 * 60 * 1000,
+    // after two attempts that did not pass, the next one opens WAIT after the last
+    retryAt: function(attempts, pass){
+      attempts = attempts || [];
+      if(attempts.length < 2 || best(attempts) >= (pass || J.rules.PASS)) return 0;
+      return Math.max.apply(null, attempts.map(function(t){ return t.at || 0; })) + J.rules.WAIT;
+    },
     pad: pad,
     testId: function(n){ return 'w' + pad(n) + '-test'; },
     best: best,
@@ -95,6 +103,16 @@
     if(m[2] != null){ var t = w.days[5] && w.days[5].test; return t ? t[Number(m[2])] || null : null; }
     var d = w.days[Number(m[3]) - 1];
     return d && d.quiz ? d.quiz[Number(m[4])] || null : null;
+  };
+
+  // Indexes of the questions for one attempt: ones not seen in earlier attempts come first.
+  J.drawTest = function(size, attempts, seed, n){
+    var rnd = (function(a){ return function(){ a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(seed);
+    var seen = {};
+    (attempts || []).forEach(function(t){ (t.qs || []).forEach(function(i){ seen[i] = (seen[i] || 0) + 1; }); });
+    var all = [];
+    for(var i = 0; i < size; i++) all.push({ i: i, k: (seen[i] || 0) + rnd() });
+    return all.sort(function(a, b){ return a.k - b.k; }).slice(0, n || J.rules.TEST_N).map(function(x){ return x.i; });
   };
 
   // Union of two progress objects: anything done anywhere stays done, all test attempts are kept.
@@ -475,36 +493,73 @@
     if(ans != null) h += '<div class="q-why">' + (ans === q.a ? '✓ ' + T('صح.') + ' ' : '✗ ' + T('الإجابة الصح متعلّمة بالأخضر.') + ' ') + fmt(L(q.why)) + '</div>';
     return h + '</div>';
   }
+  function skipAttempts(n){ return M.progress.tests['w' + pad(n) + '-skip'] || []; }
+  // the same draw stays on screen until the attempt is sent
+  function testDraw(w, day){
+    var list = attempts(w.n).concat(skipAttempts(w.n)), key = M.track + ':' + w.n + ':' + list.length;
+    if(!M.draw || M.draw.key !== key) M.draw = { key: key, qs: J.drawTest(day.test.length, list, Date.now() % 2147483647) };
+    return M.draw.qs;
+  }
+  function projectBlock(w, day){
+    var id = M.track + ':w' + pad(w.n), saved = window.SITE && SITE.get ? (SITE.get('links') || {})[id] : null, url = saved && !saved.del ? saved.u : '';
+    var checks = [B('يعمل من البداية إلى النهاية على بيانات تجريبية', 'It runs from start to finish on test data'),
+      B('لا توجد كلمات سر أو مفاتيح داخل الملفات', 'No passwords or keys inside the files'),
+      B('كتبت سطرين يشرحان ما يفعله وكيف أشغّله', 'I wrote two lines saying what it does and how to run it')];
+    return '<div class="challenge">' + fmt(L(day.project)) + '<div style="margin-top:10px">' +
+      checks.map(function(c, i){ return checkbox('chk' + i + 'projw' + pad(w.n), c); }).join('') + checkbox('projw' + pad(w.n), T('خلّصت المشروع')) + '</div>' +
+      '<div class="proj-link"><label>' + esc(B('رابط المشروع (GitHub أو ملف)، اختياري:', 'Project link (GitHub or a file), optional:')) +
+      ' <input type="url" dir="ltr" data-jlink="' + id + '" value="' + esc(url || '') + '" placeholder="https://"></label>' +
+      (url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(B('افتح', 'Open')) + ' ↗</a>' : '') + '</div></div>';
+  }
   function renderTestDay(w, day, box){
+    var skip = M.skip && !weekPassed(w.n);
+    var tries = skip ? skipAttempts(w.n) : attempts(w.n);
     var list = attempts(w.n), best = J.rules.best(list), passed = weekPassed(w.n), r = M.testResult;
+    var need = skip ? J.rules.SKIP : J.rules.PASS;
     var h = '<div class="sp-head"><h3>' + esc(L(day.title)) + '</h3><p>' + esc(L(day.goal)) + '</p></div>';
-    h += block(1, T('راجع الأسبوع'), '<ul class="jr-review">' + day.review.map(function(x){ return '<li>' + deepTag(x) + fmt(L(x)) + '</li>'; }).join('') + '</ul>');
-    h += block(2, T('مشروع الأسبوع'), '<div class="challenge">' + fmt(L(day.project)) +
-      '<div style="margin-top:10px">' + checkbox('projw' + pad(w.n), T('خلّصت المشروع')) + '</div></div>');
-    var th = '<p class="sub-note">' + TF('{n} سؤال. محتاج 70% أو أكتر عشان الأسبوع {next} يفتح. تقدر تعيده أكتر من مرة، وأحسن درجة هي اللي بتتحسب.', { n: day.test.length, next: w.n + 1 }) + '</p>';
-    if(list.length) th += '<p class="jr-attempts">' + TF('محاولاتك: {c} · أحسن درجة: {b}%', { c: list.length, b: Math.round(best * 100) }) + (passed ? ' ✓' : '') + '</p>';
-    day.test.forEach(function(q, i){
-      if(r){ th += quizCard(q, i, 't' + i, r.answers[i], 'jt', w.n + ':t' + i); return; }
-      th += '<div class="q-card"><div class="qn">Q' + (i + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">' +
-        optOrder(q, w.n + ':t' + i).map(function(oi){ var o = q.o[oi];
-          var on = M.testSel[i] === oi;
-          return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-jt="' + i + '" data-o="' + oi + '" aria-pressed="' + on + '">' + qfmt(L(o)) + '</button>';
-        }).join('') + '</div></div>';
-    });
-    if(r){
-      var ok = r.score / r.total >= J.rules.PASS;
-      th += '<div class="jr-result ' + (ok ? 'pass' : 'fail') + '" role="status"><b>' + TF('درجتك: {s} من {t} ({p}%)', { s: r.score, t: r.total, p: Math.round(r.score / r.total * 100) }) + '</b> ' +
-        (ok ? (w.n < N() ? TF('نجحت 🎉 الأسبوع {n} اتفتح.', { n: w.n + 1 }) : T('نجحت 🎉 الامتحان النهائي اتفتح.')) : T('لسه أقل من 70%. راجع الأسئلة اللي غلطت فيها وأيامها، وبعدين أعد الاختبار.')) + '</div>' +
-        '<div class="jr-actions"><button type="button" class="ghost-btn" data-jretake>' + T('أعد الاختبار') + '</button>' +
-        (ok && w.n % 4 === 0 && examOpen(w.n / 4) ? '<button type="button" class="ghost-btn" data-exam="' + (w.n / 4) + '">' +
-          (w.n === N() ? '🎓 ' + T('الامتحان النهائي') : '📝 ' + TF('امتحان الشهر {n}', { n: w.n / 4 })) + '</button>' : '') +
-        (ok && w.n < N() ? '<button type="button" class="link-btn" data-jweek="' + (w.n + 1) + '">' + TF('ابدأ الأسبوع {n}', { n: w.n + 1 }) + ' ' + T('←') + '</button>' : '') + '</div>';
-    }else{
-      var picked = day.test.filter(function(_, i){ return M.testSel[i] != null; }).length;
-      th += '<div class="jr-actions"><button type="button" class="link-btn" data-jsubmit' + (picked === day.test.length ? '' : ' disabled') + '>' + T('سلّم الاختبار') + '</button>' +
-        '<span class="sub-note">' + TF('جاوبت {a} من {n}', { a: picked, n: day.test.length }) + '</span></div>';
+    if(!skip){
+      h += block(1, T('راجع الأسبوع'), '<ul class="jr-review">' + day.review.map(function(x){ return '<li>' + deepTag(x) + fmt(L(x)) + '</li>'; }).join('') + '</ul>');
+      h += block(2, T('مشروع الأسبوع'), projectBlock(w, day));
     }
-    h += block(3, T('الاختبار الأسبوعي'), th);
+    var qs = r ? r.qs : testDraw(w, day);
+    var th = '<p class="sub-note">' + esc(skip
+      ? B('اختبار التخطّي: ' + qs.length + ' سؤالاً من بنك الأسبوع. تحتاج 85% أو أكثر ليُحسب الأسبوع ناجحاً دون دراسة أيامه.', 'Skip test: ' + qs.length + ' questions from the week’s bank. 85% or more passes the week without studying its days.')
+      : B(qs.length + ' سؤالاً تُسحب من ' + day.test.length + ' في كل محاولة. تحتاج 70% أو أكثر ليُفتح ما بعد هذا الأسبوع، وأفضل درجة هي المحسوبة.', qs.length + ' questions drawn from ' + day.test.length + ' on each attempt. 70% or more opens what comes after this week; your best score counts.')) + '</p>';
+    if(tries.length) th += '<p class="jr-attempts">' + TF('محاولاتك: {c} · أحسن درجة: {b}%', { c: tries.length, b: Math.round(J.rules.best(tries) * 100) }) + (passed ? ' ✓' : '') + '</p>';
+    var wait = !r && !passed ? J.rules.retryAt(tries, need) : 0;
+    if(wait > Date.now()){
+      var at = new Date(wait), hm = pad(at.getHours()) + ':' + pad(at.getMinutes());
+      th += '<div class="jr-result fail" role="status"><b>' + esc(B('المحاولة التالية تُفتح الساعة ' + hm, 'The next attempt opens at ' + hm)) + '</b> ' +
+        esc(B('استغل الوقت: راجع دروس الأسبوع، وأجب عن أسئلتك الخاطئة في ', 'Use the time: reread the week’s lessons and answer your wrong questions in the ')) +
+        '<a href="review.html">' + esc(B('دفتر الأخطاء', 'mistakes notebook')) + '</a>.</div>';
+    }else{
+      qs.forEach(function(qi, k){
+        var q = day.test[qi];
+        if(!q) return;
+        if(r){ th += quizCard(q, k, 't' + qi, r.answers[k], 'jt', w.n + ':t' + qi); return; }
+        th += '<div class="q-card"><div class="qn">Q' + (k + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">' +
+          optOrder(q, w.n + ':t' + qi).map(function(oi){ var o = q.o[oi];
+            var on = M.testSel[qi] === oi;
+            return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-jt="' + qi + '" data-o="' + oi + '" aria-pressed="' + on + '">' + qfmt(L(o)) + '</button>';
+          }).join('') + '</div></div>';
+      });
+      if(r){
+        var ok = r.score / r.total >= need;
+        th += '<div class="jr-result ' + (ok ? 'pass' : 'fail') + '" role="status"><b>' + TF('درجتك: {s} من {t} ({p}%)', { s: r.score, t: r.total, p: Math.round(r.score / r.total * 100) }) + '</b> ' +
+          (ok ? (w.n < N() ? TF('نجحت 🎉 الأسبوع {n} اتفتح.', { n: w.n + 1 }) : T('نجحت 🎉 الامتحان النهائي اتفتح.'))
+            : skip ? esc(B('أقل من 85%. ادرس أيام الأسبوع، ثم ادخل الاختبار العادي.', 'Under 85%. Study the week’s days, then take the normal test.'))
+            : esc(B('أقل من 70% حتى الآن. راجع الأسئلة التي أخطأت فيها ثم أعد الاختبار.', 'Under 70% so far. Go over what you missed, then retake the test.'))) + '</div>' +
+          '<div class="jr-actions">' + (ok && skip ? '' : '<button type="button" class="ghost-btn" data-jretake>' + T('أعد الاختبار') + '</button>') +
+          (ok && w.n % 4 === 0 && examOpen(w.n / 4) ? '<button type="button" class="ghost-btn" data-exam="' + (w.n / 4) + '">' +
+            (w.n === N() ? '🎓 ' + T('الامتحان النهائي') : '📝 ' + TF('امتحان الشهر {n}', { n: w.n / 4 })) + '</button>' : '') +
+          (ok && w.n < N() ? '<button type="button" class="link-btn" data-jweek="' + (w.n + 1) + '">' + TF('ابدأ الأسبوع {n}', { n: w.n + 1 }) + ' ' + T('←') + '</button>' : '') + '</div>';
+      }else{
+        var picked = qs.filter(function(qi){ return M.testSel[qi] != null; }).length;
+        th += '<div class="jr-actions"><button type="button" class="link-btn" data-jsubmit' + (picked === qs.length ? '' : ' disabled') + '>' + T('سلّم الاختبار') + '</button>' +
+          '<span class="sub-note">' + TF('جاوبت {a} من {n}', { a: picked, n: qs.length }) + '</span></div>';
+      }
+    }
+    h += block(skip ? 1 : 3, skip ? B('اختبار التخطّي', 'Skip test') : T('الاختبار الأسبوعي'), th);
     box.innerHTML = h;
   }
   function renderAll(){ renderSum(); renderSide(); renderMain(); }
@@ -517,7 +572,7 @@
     renderSide(); renderMain(); scrollToMain();
   }
   function selectWeek(n, scroll){
-    M.selWeek = n; M.selExam = 0; M.testSel = {}; M.testResult = null;
+    M.selWeek = n; M.selExam = 0; M.testSel = {}; M.testResult = null; M.skip = false;
     var w = weekObj(n);
     M.selDay = w ? pickDay(w) : 1;
     M.el.classList.remove('side-open');
@@ -549,12 +604,19 @@
       if(!dayOpen(w, d)){
         lock.textContent = d === 6 ? T('يوم الاختبار لسه مقفول 🔒 خلّص الخمس أيام الأول.')
           : TF('اليوم {d} لسه مقفول 🔒 خلّص اليوم {p} الأول: كل مهام «اتمرّن بإيدك»، ونسبة النجاح في اختباره.', { d: d, p: d - 1 });
+        if(d === 6 && weekOpen(w.n)) lock.insertAdjacentHTML('beforeend', ' <button type="button" class="ghost-btn" data-jskip>' + esc(B('تعرف هذا الأسبوع؟ اختبار تخطٍّ (85%)', 'Know this week? Take the skip test (85%)')) + '</button>');
         lock.hidden = false;
         return;
       }
       lock.hidden = true;
-      M.selDay = d; M.testSel = {}; M.testResult = null;
+      M.selDay = d; M.testSel = {}; M.testResult = null; M.skip = false;
       renderTabs(w); renderDay(w);
+      return;
+    }
+    if(t.hasAttribute('data-jskip') && weekOpen(w.n)){
+      M.selDay = 6; M.skip = true; M.testSel = {}; M.testResult = null;
+      document.getElementById('jrLock').hidden = true;
+      renderTabs(w); renderDay(w); scrollToMain();
       return;
     }
     var day = w.days[M.selDay - 1];
@@ -604,14 +666,16 @@
       return;
     }
     if(t.hasAttribute('data-jsubmit')){
-      var answers = day.test.map(function(_, i){ return M.testSel[i]; });
+      var skip = M.skip && !weekPassed(w.n), qs = testDraw(w, day);
+      var answers = qs.map(function(qi){ return M.testSel[qi]; });
       if(answers.some(function(a){ return a == null; })) return;
-      var score = day.test.filter(function(q, i){ return answers[i] === q.a; }).length;
-      var attempt = { score: score, total: day.test.length, at: Date.now(), answers: answers };
-      var id = J.rules.testId(w.n);
+      var score = qs.filter(function(qi, k){ return answers[k] === day.test[qi].a; }).length;
+      var attempt = { score: score, total: qs.length, at: Date.now(), answers: answers, qs: qs };
+      // a skip test counts as the weekly test only from 85%, so a lower one is logged apart and passes nothing
+      var id = skip && score / qs.length < J.rules.SKIP ? 'w' + pad(w.n) + '-skip' : J.rules.testId(w.n);
       (M.progress.tests[id] || (M.progress.tests[id] = [])).push(attempt);
       M.testResult = attempt;
-      day.test.forEach(function(q, i){ if(answers[i] !== q.a) wrong('w' + pad(w.n) + 't' + i, q, answers[i], { ar: 'اختبار الأسبوع {w}', en: 'Week {w} test' }, { w: w.n }); });
+      qs.forEach(function(qi, k){ var q = day.test[qi]; if(answers[k] !== q.a) wrong('w' + pad(w.n) + 't' + qi, q, answers[k], { ar: 'اختبار الأسبوع {w}', en: 'Week {w} test' }, { w: w.n }); });
       save();
       if(M.opts.onAttempt) M.opts.onAttempt(id, attempt);
       emit('journey:attempt', { track: M.track, testId: id, attempt: attempt });
@@ -647,6 +711,16 @@
     if(t.hasAttribute('data-jprint')){ document.body.classList.add('print-cert'); window.print(); document.body.classList.remove('print-cert'); }
   }
   function onChange(e){
+    var link = e.target.dataset && e.target.dataset.jlink;
+    if(link && window.SITE && SITE.setItem){
+      var url = e.target.value.trim();
+      if(!url) SITE.removeItem('links', link);
+      else if(/^https?:\/\/\S+$/i.test(url)) SITE.setItem('links', link, { u: url.slice(0, 300) });
+      else { e.target.setCustomValidity(B('اكتب رابطاً يبدأ بـ https://', 'Enter a link starting with https://')); e.target.reportValidity(); return; }
+      e.target.setCustomValidity('');
+      renderDay(weekObj(M.selWeek));
+      return;
+    }
     var id = e.target.dataset && e.target.dataset.jdone;
     if(!id) return;
     if(e.target.checked) M.progress.done[id] = true; else delete M.progress.done[id];

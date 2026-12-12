@@ -54,13 +54,18 @@ function journeyChecks(doc, w, where) {
   doc.querySelector('#jrTabs .day-tab[data-day="6"]').click();
   check(!doc.querySelector('#jrTabs .day-tab[data-day="6"]').classList.contains('locked'), where + ': test day open');
   const test = week.days[5].test;
-  // a failing attempt keeps week 2 locked
-  test.forEach((q, i) => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + ((q.a + 1) % q.o.length) + '"]').click());
+  // each attempt draws 12 from the week's bank; a failing one keeps week 2 locked
+  const drawn = () => [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt)))];
+  const answer = right => drawn().forEach(i => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + (right ? test[i].a : (test[i].a + 1) % test[i].o.length) + '"]').click());
+  const first = drawn();
+  check(first.length === Math.min(12, test.length), where + ': the test draws ' + first.length + ' questions');
+  answer(false);
   doc.querySelector('#jrDay [data-jsubmit]').click();
   check(doc.querySelector('.jr-result.fail'), where + ': low score fails');
   check(doc.querySelector('.jr-week[data-week="2"]').classList.contains('locked'), where + ': week 2 still locked after failing');
   doc.querySelector('#jrDay [data-jretake]').click();
-  test.forEach((q, i) => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + q.a + '"]').click());
+  check(test.length < 24 || drawn().every(i => !first.includes(i)), where + ': a retake brings other questions');
+  answer(true);
   doc.querySelector('#jrDay [data-jsubmit]').click();
   check(doc.querySelector('.jr-result.pass'), where + ': full score passes');
   check(!doc.querySelector('.jr-week[data-week="2"]').classList.contains('locked'), where + ': week 2 opens after passing');
@@ -68,6 +73,23 @@ function journeyChecks(doc, w, where) {
   doc.querySelector('.jr-week[data-week="2"]').click();
   if (J.weeks[J.track()][2]) check(doc.querySelectorAll('#jrTabs .day-tab').length === 6, where + ': week 2 opens with 6 days');
   else check(doc.querySelector('.jr-main .sub-note'), where + ': week 2 shows coming soon');
+  // the skip test passes an open week from 85% without studying its days
+  if (J.weeks[J.track()][2]) {
+    doc.querySelector('.jr-week[data-week="2"]').click();
+    doc.querySelector('#jrTabs .day-tab[data-day="6"]').click();
+    const skip = doc.querySelector('#jrLock [data-jskip]');
+    check(skip, where + ': a skip test is offered on an open week');
+    if (skip) {
+      skip.click();
+      const bank = J.weeks[J.track()][2].days[5].test;
+      const go = right => [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt)))].forEach(i => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + (right ? bank[i].a : (bank[i].a + 1) % bank[i].o.length) + '"]').click());
+      go(false); doc.querySelector('#jrDay [data-jsubmit]').click();
+      doc.querySelector('#jrDay [data-jretake]').click(); go(false); doc.querySelector('#jrDay [data-jsubmit]').click();
+      doc.querySelector('#jrDay [data-jretake]').click();
+      check(!doc.querySelector('#jrDay [data-jsubmit]') && doc.querySelector('#jrDay a[href="review.html"]'), where + ': two failed attempts bring a wait');
+      check(J.getProgress().tests['w02-skip'].length === 2 && !J.getProgress().tests['w02-test'], where + ': failed skips are logged apart');
+    }
+  }
   doc.querySelector('.jr-week[data-week="9"]').click();
   check(doc.querySelector('.jr-main .lock-note'), where + ': week 9 shows lock note');
   doc.querySelector('[data-jtoday]').click();
