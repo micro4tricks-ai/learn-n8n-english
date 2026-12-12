@@ -1,0 +1,76 @@
+// JavaScript week 15 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: [B('أي عدد', 'any number'), B('لازم اتنين', 'exactly two'), B('لازم واحد', 'exactly one')],
+    d1q1: ['"main": "index.js"', B('دايمًا', 'always'), '"module": true'],
+    d1q2: ['string', 'undefined', B('الموديول نفسه على طول', 'the module itself, right away')],
+
+    d2q0: [B('أيوه', 'yes'), B('بس بـ npm ci', 'only with npm ci'), B('لو مفيش lockfile', 'if no lockfile')],
+    d2q1: ['Git', 'src/', 'package.json'],
+    d2q2: ['npm update', 'npm i latest', 'npm init'],
+
+    d3q0: [B('الكود', 'the code'), 'index.html', 'package.json'],
+    d3q1: [B('التوكنات الحقيقية متشفّرة', 'the real tokens, encrypted'), B('الكود اللي بيقرا الإعدادات', 'the code that reads settings'), B('نسخة كاملة من ملف .env', 'a full copy of the .env file')],
+    d3q2: [B('أعيد تشغيله كل ساعة', 'restart it hourly'), B('زوّد المهلة', 'raise the timeout'), B('امسك الخطأ واسكت', 'catch and ignore')],
+
+    d4q0: [B('أبطأ في التنفيذ من العادي', 'slower to run than usual'), B('قديم ومتوافق مع المتصفحات القديمة', 'legacy, for very old browsers'), B('يشتغل فورًا قبل ما الـ HTML يتقري', 'run at once, before the HTML parses')],
+    d4q1: [B('يضغط أسماء المتغيرات', 'shortens variable names'), B('يقسم الكود لملفات', 'splits code into files'), B('يعيد ترتيب الكود', 'reorders the code')],
+    d4q2: [B('لازم React من الأول', 'needs React first'), B('لازم Vite عشان تشتغل', 'needs Vite to run at all'), B('لازم كل المكتبات من npm', 'needs every library from npm')],
+
+    d5q0: [B('لازم مكتبة uuid', 'the uuid package is required'), 'Math.random()', 'Date.now().toString()'],
+    d5q1: [B('نسخة أحدث من express', 'a newer version of express'), B('غلطة إملا npm بيصلّحها لوحده', 'a typo that npm corrects by itself'), B('اسم تاني رسمي لنفس المكتبة', 'an official alias of the same library')],
+    d5q2: [B('أخطاء الكود بتاعك', 'bugs in your code'), B('البطء', 'slowness'), B('مكتبات مش مستخدمة', 'unused packages')],
+
+    t0: [B('named export', 'a named export'), B('كل الـ exports', 'every export at once'), B('الملف نفسه كنص', 'the file as text')],
+    t1: [B('الـ default بس', 'only the default'), B('نسخة من الملف تقدر تعدّل فيها', 'a copy of the module you can edit'), B('أول export بس', 'the first export only')],
+    t2: ['ESM', 'AMD', 'TypeScript'],
+    t3: ['dependency', 'built-in', 'peerDependency'],
+    t4: [B('أيوه', 'yes'), B('لو بـ npm ci', 'with npm ci'), B('لو مفيش lockfile', 'if no lockfile')],
+    t5: [B('يتمسح', 'is deleted'), B('سري', 'is secret'), B('يتحط في .gitignore', 'goes in .gitignore')],
+    t6: [B('في Git', 'in Git'), B('في الصفحة', 'in the page'), B('في package.json', 'in package.json')],
+    t7: ['require("env")', 'fs.env()', 'process.env.load()'],
+    t8: [B('يربط الكود المضغوط بسطور الأصل', 'maps minified code to source lines'), B('يسجّل نسخ المكتبات المتثبتة', 'records installed package versions'), B('يرتّب ملفات الـ npm في node_modules', 'sorts npm files inside node_modules')],
+    t9: [B('السرعة', 'speed'), B('فحص أنواع المتغيرات', 'type checking'), B('تقليل حجم الملف اللي المستخدم بيحمّله', 'shrinking the file that users download')],
+    t10: [B('ثبّتها وخلاص', 'just install it'), B('ثبّت اتنين وقارن', 'install two to compare'), B('انسخ كود المكتبة كله في مشروعك', 'copy the whole package into your code')],
+    t11: [B('يتخطّى devDependencies', 'skips devDependencies'), B('يتخطّى فحص audit', 'skips the audit check'), B('يمنع تحديث الـ lockfile بس', 'only blocks lockfile updates')]
+  },
+  test: [
+    { q: B('الكود ده بيطبع إيه: `const accepts=(range,v)=>{const [a,b]=range.slice(1).split("."),[x,y]=v.split(".");return x===a&&+y>=+b};console.log(accepts("^2.3.0","2.9.1"),accepts("^2.3.0","3.0.0"))`', 'What does this print: `const accepts=(range,v)=>{const [a,b]=range.slice(1).split("."),[x,y]=v.split(".");return x===a&&+y>=+b};console.log(accepts("^2.3.0","2.9.1"),accepts("^2.3.0","3.0.0"))`'),
+      o: ['true false', 'true true', 'false false', 'false true'], a: 0,
+      why: B('^ (للإصدارات من 1 وطالع) بيقبل أي minor/patch أعلى في نفس الـ major: 2.9.1 أيوه و3.0.0 لأ.', '^ (for versions 1 and up) accepts higher minor and patch within the same major: 2.9.1 yes, 3.0.0 no.') },
+    { q: B('الكود ده بيطبع إيه: `const cfg={port:Number(undefined||3000),debug:Boolean("false")};console.log(cfg.port,cfg.debug)`', 'What does this print: `const cfg={port:Number(undefined||3000),debug:Boolean("false")};console.log(cfg.port,cfg.debug)`'),
+      o: ['NaN false', '3000 true', '3000 false', 'undefined true'], a: 1,
+      why: B('undefined || 3000 بيدّي 3000، وأي نص مش فاضي (حتى "false") بيبقى true. متغيرات البيئة نصوص.', 'undefined || 3000 gives 3000, and any non-empty string (even "false") is true. Env variables are strings.') },
+    { q: B('الكود ده بيطبع إيه: `const need=["API_URL","TOKEN"],env={API_URL:"x",TOKEN:""};console.log(need.filter(k=>!env[k]).join())`', 'What does this print: `const need=["API_URL","TOKEN"],env={API_URL:"x",TOKEN:""};console.log(need.filter(k=>!env[k]).join())`'),
+      o: ['API_URL', 'API_URL,TOKEN', 'TOKEN', 'true'], a: 2,
+      why: B('النص الفاضي falsy، فـ TOKEN بيتعدّ ناقص. كده تتحقق من الإعدادات أول التشغيل.', 'An empty string is falsy, so TOKEN counts as missing. That is how to check settings at start-up.') },
+    { q: B('الكود ده بيطبع إيه: `console.log(typeof require, typeof module.exports)` في ملف CommonJS', 'What does this print: `console.log(typeof require, typeof module.exports)` in a CommonJS file'),
+      o: ['undefined undefined', 'function undefined', 'object object', 'function object'], a: 3,
+      why: B('في ملف CommonJS: require دالة وmodule.exports كائن فاضي في الأول. في ESM مفيش require.', 'In a CommonJS file require is a function and module.exports starts as an empty object. ESM has no require.') },
+    { q: B('كمّل السطر عشان تستورد الـ named export: `import ___ from "./math.mjs";` (الملف فيه `export function add`)', 'Complete the line to import the named export: `import ___ from "./math.mjs";` (the file has `export function add`)'),
+      o: ['{ add }', 'add', '* add', '(add)'], a: 0,
+      why: B('الـ named export بيتاخد بأقواس معقوفة بنفس الاسم. من غيرها بتطلب الـ default.', 'A named export is imported in braces by the same name. Without them you ask for the default.') },
+    { q: B('كمّل السطر عشان تحمّل مكتبة وقت الحاجة بس: `const pdf = await ___("./pdf.mjs");`', 'Complete the line to load a module only when needed: `const pdf = await ___("./pdf.mjs");`'),
+      o: ['require', 'import', 'load', 'include'], a: 1,
+      why: B('import() الديناميكي بيرجّع Promise وبيتستخدم جوه الشروط والدوال.', 'Dynamic import() returns a promise and can be used inside conditions and functions.') },
+    { q: B('لقيت التوكن اترفع بالغلط على GitHub. أول حاجة تعملها؟', 'You pushed a token to GitHub by mistake. What do you do first?'),
+      o: [B('أمسح السطر وأعمل commit جديد بس', 'delete the line and just commit again'), B('أضيف .env لـ .gitignore وخلاص', 'add .env to .gitignore and stop there'), B('ألغي التوكن وأعمل واحد جديد', 'revoke the token and create a new one'), B('أخلّي الـ repo private وأسيب التوكن', 'make the repo private and keep the token')], a: 2,
+      why: B('التوكن لسه في التاريخ وممكن يكون اتسرق؛ لازم تلغيه، وبعدين تنضّف وتمنع التكرار.', 'The token stays in history and may already be copied, so revoke it, then clean up and prevent repeats.') },
+    { q: B('المشروع شغال عندك ومش على السيرفر بسبب نسخ مختلفة من المكتبات. تعمل إيه؟', 'The project works on your machine but not on the server because library versions differ. What do you do?'),
+      o: [B('أنسخ node_modules بإيدي للسيرفر', 'copy node_modules to the server by hand'), B('أعمل npm update على السيرفر', 'run npm update on the server'), B('أمسح package-lock.json من Git', 'remove package-lock.json from Git'), B('أرفع الـ lockfile وأستخدم npm ci', 'commit the lockfile and use npm ci')], a: 3,
+      why: B('npm ci بيثبّت بالظبط اللي في package-lock.json.', 'npm ci installs exactly what package-lock.json records.') },
+    { q: B('`import { readFile } from "fs/promises"` بيدّي «Cannot use import statement outside a module». الحل؟', '`import { readFile } from "fs/promises"` gives «Cannot use import statement outside a module». The fix?'),
+      o: [B('"type": "module" أو امتداد .mjs', '"type": "module" or an .mjs file'), B('أثبّت مكتبة fs من npm', 'install the fs package from npm'), B('أشيل الأقواس من حوالين readFile', 'remove the braces around readFile'), B('أشغّل الملف بـ npm بدل node', 'run the file with npm, not node')], a: 0,
+      why: B('Node بيعامل الملف كـ CommonJS من غير "type": "module" أو .mjs.', 'Without "type": "module" or .mjs, Node treats the file as CommonJS.') },
+    { q: B('عايز أمر `npm run report` يشغّل `node report.mjs`. تكتبه فين؟', 'You want `npm run report` to run `node report.mjs`. Where do you write it?'),
+      o: [B('في ملف .env', 'in the .env file'), B('في scripts جوه package.json', 'under scripts in package.json'), B('في package-lock.json', 'in package-lock.json'), B('في dependencies', 'under dependencies')], a: 1,
+      why: B('مفتاح scripts في package.json هو قايمة أوامر المشروع.', 'The scripts key in package.json lists the project’s commands.') },
+    { q: B('مكتبة محتاجها: آخر تحديث من 6 سنين، وعندها postinstall غريب. قرارك؟', 'A package you want was last updated 6 years ago and has a strange postinstall. Your decision?'),
+      o: [B('أثبّتها لأن القديم معناه مستقر', 'install it, old means stable'), B('أثبّتها global عشان متأثرش على المشروع', 'install it globally to protect the project'), B('أدوّر على بديل موثوق أو built-in', 'look for a trusted alternative or a built-in'), B('أثبّتها وأشغّل npm audit بعدها', 'install it and run npm audit afterwards')], a: 2,
+      why: B('postinstall بيشغّل كود على جهازك وقت التثبيت، والإهمال علامة خطر. audit مبيلقطش كل حاجة.', 'postinstall runs code on your machine at install time and neglect is a warning sign; audit does not catch everything.') },
+    { q: B('صفحة Vite فيها `import.meta.env.VITE_API_KEY`. المشكلة؟', 'A Vite page uses `import.meta.env.VITE_API_KEY` for a secret key. What is the problem?'),
+      o: [B('Vite مبيقراش ملفات .env خالص', 'Vite never reads .env files'), B('لازم الاسم يبقى SECRET_ مش VITE_', 'the name must start with SECRET_, not VITE_'), B('المتغير بيشتغل على السيرفر بس', 'the variable only works on the server'), B('القيمة بتتحط في الكود اللي المستخدم يقدر يقراه', 'the value ends up in code the user can read')], a: 3,
+      why: B('أي متغير VITE_ بيتكتب جوه ملفات الواجهة وقت الـ build. الأسرار تفضل على السيرفر.', 'Every VITE_ variable is baked into the front-end files at build time. Secrets stay on the server.') }
+  ]
+};

@@ -1,0 +1,76 @@
+// JavaScript week 17 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['string', 'number', 'array'],
+    d1q1: [B('تجاهله وكمّل', 'ignore it, go on'), B('كود خروج 0', 'exit code 0'), B('خمّن أقرب اختيار', 'guess the closest one')],
+    d1q2: [B('كل أمر يبقى ليه package.json', 'each command gets its own package.json'), B('السكربت يبقى أسرع', 'the script runs faster'), B('parseArgs مبيشتغلش من غيرها', 'parseArgs cannot run without it')],
+
+    d2q0: [B('الملف مش موجود', 'the file is missing'), B('الفولدر فيه ملفات تانية', 'the folder has other files'), B('الملف فاضي', 'the file is empty')],
+    d2q1: [B('كل 15 ساعة', 'every 15 hours'), B('يوم 15 في الشهر', 'on the 15th'), B('15 مرة في الساعة', '15 times an hour')],
+    d2q2: ['07:00 UTC', '10:00 UTC', '03:00 UTC'],
+
+    d3q0: [B('شكلها أجمل وأسهل للعين في التيرمنال', 'they look prettier to the eye in a terminal'), B('دايمًا أصغر في الحجم من النص العادي', 'they are always smaller than plain text'), B('بتعمل rotation لنفسها لما تكبر', 'they rotate by themselves as they grow')],
+    d3q1: [B('كامل عشان نعرف نعمل debug', 'in full, to help debugging'), B('كامل بس متشفّر بـ base64', 'in full but base64 encoded'), B('أيوه، طالما اللوج على السيرفر', 'yes, if the log is on a server')],
+    d3q2: [B('السرعة', 'speed'), B('ترتيب السطور', 'sorting lines'), B('تصغّر حجم ملف اللوج على الديسك', 'shrink the log file on disk')],
+
+    d4q0: [B('يتمسح على طول', 'is deleted at once'), B('يفضل في inbox زي ما هو', 'stays in inbox as it is'), B('يروح لـ done/', 'goes to done/')],
+    d4q1: [B('يغيّر أسماء الملفات', 'rename the files'), B('يستنى الكتابة تخلص', 'wait until writing ends'), B('يقرا الملف بدالك', 'read the file for you')],
+    d4q2: [B('جزء من مشروع أكبر', 'part of a bigger project'), B('ملف مضغوط ومتقسّم', 'a compressed split file'), B('ملف فشل ومحتاج إعادة', 'a failed file to retry')],
+
+    d5q0: ['readline', B('يستنى للأبد', 'waits forever'), 'process.stdin'],
+    d5q1: [B('ألوان زي التيرمنال', 'terminal colours'), B('spinner بيلف بـ \\r', 'a spinner using \\r'), B('جدول بأكواد ANSI', 'an ANSI-coded table')],
+    d5q2: [B('ضغط على الشبكة', 'network congestion'), B('سكربت شغال ببطء شديد', 'a script that runs slowly'), B('لوج كبير قوي', 'a huge log file')],
+
+    t0: ['alias()', 'argv[1]', 'long: "m"'],
+    t1: ['type: "array"', B('مينفعش', 'impossible'), 'repeat: true'],
+    t2: [B('كل 7 دقايق أيام الشغل', 'every 7 minutes on weekdays'), B('يوم 7 في الشهر', 'on the 7th'), B('1 الصبح أيام 7', '1 a.m. on the 7th')],
+    t3: [B('الاتنين يكملوا جنب بعض', 'both continue side by side'), B('التاني يستنى في طابور', 'the second one waits in a queue'), B('الأول يتقفل فورًا', 'the first one is killed')],
+    t4: [B('استنى لحد ما يتشال', 'wait until it goes'), B('امسحه من غير أي فحص', 'delete it without any check'), B('عمره ما يتلمس', 'never touch it')],
+    t5: [B('رسالة نصية بس من غير أي تفاصيل', 'only a text message with no details'), B('التوكن المستخدم في الطلب', 'the token used in the request'), B('كل متغيرات البيئة مع كل سطر', 'all env variables on every line')],
+    t6: [B('اطبع على console بدل الملف', 'print to console instead'), B('لوج أقل تفاصيل', 'less detailed logs'), B('أعد تشغيل السكربت كل يوم', 'restart the script every day')],
+    t7: [B('يتمسح على طول', 'is deleted at once'), B('يتعاد كل تشغيلة', 'is retried every run'), B('يتنقل لـ done/', 'moves to done/')],
+    t8: ['fs.watch', B('الاتنين ممنوعين', 'neither'), 'fs.watch + recursive: true'],
+    t9: [B('يتعالج فورًا أول ما يظهر في الفولدر', 'processed the moment it shows in the folder'), B('يتمسح ونطلب من اللي بعته يبعته تاني', 'deleted, and the sender is asked to resend it'), B('يتنقل لـ failed/ من غير ما يتقرا', 'moved straight to failed/ without reading')],
+    t10: [B('مفيش أي مخرج هيتطبع', 'nothing will be printed'), B('الـ stdout اتقفل بسبب خطأ', 'stdout closed due to an error'), B('المخرج رايح للتيرمنال مباشرة', 'output goes straight to a terminal')],
+    t11: [B('اقفل البرنامج كله بخطأ', 'crash the whole program'), B('أعد المحاولة للأبد', 'retry the alert forever'), B('اقفل التنبيهات في المرات الجاية', 'turn off alerts for future runs')]
+  },
+  test: [
+    { q: B('الكود ده بيطبع إيه: `const {parseArgs}=require("util");const {values}=parseArgs({args:["--dry-run","-m","2026-09"],options:{"dry-run":{type:"boolean"},month:{type:"string",short:"m"}}});console.log(values.month, values["dry-run"])`', 'What does this print: `const {parseArgs}=require("util");const {values}=parseArgs({args:["--dry-run","-m","2026-09"],options:{"dry-run":{type:"boolean"},month:{type:"string",short:"m"}}});console.log(values.month, values["dry-run"])`'),
+      o: ['2026-09 true', '-m true', 'undefined true', '2026-09 undefined'], a: 0,
+      why: B('-m اختصار month وبياخد القيمة اللي بعده، و--dry-run boolean يعني true.', '-m is short for month and takes the next value; --dry-run is boolean so it is true.') },
+    { q: B('الكود ده بيطبع إيه: `console.log(new Date("2026-03-01T07:00:00+03:00").toISOString())`', 'What does this print: `console.log(new Date("2026-03-01T07:00:00+03:00").toISOString())`'),
+      o: ['2026-03-01T07:00:00.000Z', '2026-03-01T04:00:00.000Z', '2026-03-01T10:00:00.000Z', '2026-03-01T04:00:00+03:00'], a: 1,
+      why: B('7 الصبح بتوقيت +03 = 04:00 UTC، وtoISOString دايمًا UTC وبينتهي بـ Z.', '7 a.m. at +03 is 04:00 UTC, and toISOString is always UTC ending in Z.') },
+    { q: B('الكود ده بيطبع إيه: `console.log(JSON.stringify({level:"info",msg:"done",runId:7}))`', 'What does this print: `console.log(JSON.stringify({level:"info",msg:"done",runId:7}))`'),
+      o: ['{level:"info",msg:"done",runId:7}', '{"level":"info","msg":"done","runId":"7"}', '{"level":"info","msg":"done","runId":7}', 'info done 7'], a: 2,
+      why: B('ده سطر JSON lines: المفاتيح والنصوص بين "" والأرقام من غيرها.', 'This is one JSON-lines entry: keys and strings are quoted, numbers are not.') },
+    { q: B('الكود ده بيطبع إيه: `const files=["a.csv","b.csv.part","c.txt"];console.log(files.filter(f=>f.endsWith(".csv")).join())`', 'What does this print: `const files=["a.csv","b.csv.part","c.txt"];console.log(files.filter(f=>f.endsWith(".csv")).join())`'),
+      o: ['a.csv,b.csv.part', 'a.csv,c.txt', 'b.csv.part', 'a.csv'], a: 3,
+      why: B('endsWith(".csv") بيتجاهل ملف .part اللي لسه بيتكتب.', 'endsWith(".csv") skips the .part file that is still being written.') },
+    { q: B('كمّل السطر عشان الفتح يفشل لو ملف القفل موجود: `await open("job.lock", ___);`', 'Complete the line so opening fails when the lock file exists: `await open("job.lock", ___);`'),
+      o: ['"wx"', '"w"', '"a"', '"r"'], a: 0,
+      why: B('x معناها إنشاء حصري: لو الملف موجود بيرمي EEXIST.', 'x means exclusive create: it throws EEXIST if the file exists.') },
+    { q: B('كمّل السطر عشان تنقل الملف المكتمل: `await ___("inbox/a.csv", "done/a.csv");`', 'Complete the line to move the finished file: `await ___("inbox/a.csv", "done/a.csv");`'),
+      o: ['move', 'rename', 'copyFile', 'unlink'], a: 1,
+      why: B('rename من fs/promises بينقل الملف. copyFile بيسيب الأصلي، ومفيش دالة اسمها move.', 'rename from fs/promises moves a file. copyFile leaves the original and there is no move function.') },
+    { q: B('سكربت مجدول كل 5 دقايق ومرة أخد 9 دقايق. إيه اللي يمنع تشغيلتين مع بعض؟', 'A script scheduled every 5 minutes once took 9 minutes. What prevents two runs at once?'),
+      o: [B('console.log في أول السكربت', 'a console.log at the start'), B('try/catch حوالين الكود كله', 'try/catch around all the code'), B('ملف قفل يتعمل حصريًا ويتمسح في الآخر', 'a lock file created exclusively and removed at the end'), B('متغير running = true جوه الكود يتغيّر في أول السكربت وآخره', 'a running = true variable set and reset inside the code itself')], a: 2,
+      why: B('كل تشغيلة process جديدة، فالمتغير مبيتشافش بينهم؛ لازم حاجة برّه زي ملف القفل.', 'Each run is a new process so a variable is not shared; you need something outside, such as a lock file.') },
+    { q: B('السكربت بالليل فشل ومحدش عرف غير بعد أسبوع. أهم إضافة؟', 'A nightly script failed and nobody knew for a week. What is the most important addition?'),
+      o: [B('ألوان أكتر في المخرج', 'more colours in the output'), B('رسائل console.log أطول', 'longer console.log messages'), B('readline يسأل قبل كل خطوة', 'readline asking before each step'), B('تنبيه عند الفشل وheartbeat عند الغياب', 'an alert on failure and a heartbeat for silence')], a: 3,
+      why: B('التنبيه بيمسك الفشل، والـ heartbeat بيمسك إن السكربت مشتغلش أصلاً.', 'An alert catches failures and a heartbeat catches a script that never ran.') },
+    { q: B('cron بيشغّل `node report.js` بيقع، وفي التيرمنال شغال. أول حاجة تعملها؟', 'cron runs `node report.js` and it fails, but it works in your terminal. What do you do first?'),
+      o: [B('أسجّل المخرج والخطأ في ملف وأراجع المسارات', 'log output and errors to a file and check the paths'), B('أعيد تثبيت Node وكل المكتبات من الأول خالص', 'reinstall Node and every package again from scratch'), B('أخلّي الجدولة كل دقيقة', 'schedule it every minute'), B('أشغّله بصلاحيات admin', 'run it with admin rights')], a: 0,
+      why: B('cron بيشتغل بـ PATH وcwd مختلفين؛ اللوج هيقولك السبب.', 'cron runs with a different PATH and cwd; the log will show the cause.') },
+    { q: B('سكربت `clean` بيمسح ملفات قديمة وإنت لسه مش متأكد من الفلتر. تشغّله إزاي الأول؟', 'A `clean` script deletes old files and you are not sure of its filter yet. How do you run it first?'),
+      o: [B('على فولدر الإنتاج مباشرة وأشوف', 'straight on the production folder and see'), B('بـ --dry-run وأراجع القايمة', 'with --dry-run and review the list'), B('بـ --yes عشان ميوقفش', 'with --yes so it does not stop'), B('من cron بالليل', 'from cron at night')], a: 1,
+      why: B('dry run بيوريك هيعمل إيه من غير ما يعمله.', 'A dry run shows what would happen without doing it.') },
+    { q: B('`values.limit` جاي من parseArgs بـ type: "string" والمقارنة `values.limit > 100` بتتصرف غريب لما القيمة "abc". الصح؟', '`values.limit` comes from parseArgs as type "string" and `values.limit > 100` misbehaves for "abc". The right approach?'),
+      o: [B('غيّر الـ type لـ "number" في parseArgs', 'change the type to "number" in parseArgs'), B('قارنه بالنص "100" بدل الرقم', 'compare it with the string "100" instead'), B('حوّله بـ Number وافحص Number.isInteger واطبع usage', 'convert with Number, check Number.isInteger and print usage'), B('سيبه، JavaScript هتحوّل النص لرقم وتطلّع الخطأ من نفسها', 'leave it, JavaScript converts the string and reports the error')], a: 2,
+      why: B('parseArgs عنده string وboolean بس، و"abc" > 100 بتبقى false من غير أي خطأ.', 'parseArgs only has string and boolean, and "abc" > 100 is silently false.') },
+    { q: B('ملف لوج بقى 4 جيجا على السيرفر. تعمل إيه؟', 'A log file on the server has reached 4 GB. What do you do?'),
+      o: [B('أوقف كتابة اللوج خالص', 'stop logging altogether'), B('أمسح ملف اللوج بعد كل تشغيلة', 'delete the log file after every run'), B('أنقل اللوج لفولدر Git', 'move the log into the Git repo'), B('أعمل rotation وأمسح القديم بعد مدة', 'rotate logs and delete old ones after a while')], a: 3,
+      why: B('الـ rotation بيقسّم اللوج بالتاريخ أو الحجم ويحتفظ بمدة محددة.', 'Rotation splits logs by date or size and keeps a set period.') }
+  ]
+};

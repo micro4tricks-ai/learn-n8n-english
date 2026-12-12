@@ -1,0 +1,53 @@
+// JavaScript week 4 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['arr[1]', 'arr.first', 'arr.at(1)'],
+    d1q1: [B('TypeError', 'TypeError'), B('بيعمل مصفوفة جديدة', 'makes a new array'), B('بيتجاهل السطر', 'silently ignored')],
+    d1q2: ['RangeError', '"b"', 'null'],
+    d1q3: [B('نص طويل', 'one long string'), B('كائن واحد', 'one single object'), B('مصفوفة أرقام', 'an array of numbers')],
+    d2q0: ['[1, 2]', '1', '[3]'],
+    d2q1: ['push + pop', 'splice + sort', 'unshift + shift'],
+    d2q2: ['sort()', 'reverse()', 'push()'],
+    d2q3: ['true', 'undefined', '0'],
+    d3q0: ['[2, 3, 4]', '[1, 2]', '[1, 2, 3]'],
+    d3q1: [B('نسخة جديدة مستقلة', 'a new independent copy'), B('نسخة سطحية', 'a shallow copy of it'), B('نسخة بتتحدّث من a بس', 'a copy that only follows a')],
+    d3q2: ['[...arr]', 'arr.slice()', 'arr.concat()'],
+    d3q3: ['2', '[1, 2, 3]', '3'],
+    d4q0: ['[1, 2, 10]', '[10, 2, 1]', '[2, 1, 10]'],
+    d4q1: ['(a, b) => a - b', '(a, b) => a > b', '(a, b) => a + b'],
+    d4q2: ['34.67', '100', '1'],
+    d4q3: ['[1, 1, 2]', '2', '{1, 2}'],
+    d5q0: [B('اعرض التقرير', 'present the report'), B('رتّب البيانات', 'sort the data'), B('احسب الإجمالي', 'calculate the totals')],
+    d5q1: [B('أسرع بكتير في التشغيل', 'it runs much faster'), B('r[3] بتبدأ العد من 1 فبتجيب العمود اللي قبله', 'r[3] counts from 1, so it reads the previous column'), B('r.qty بتحوّل القيمة لرقم لوحدها', 'r.qty converts the value to a number by itself')],
+    d5q2: [B('تتحوّل 1', 'becomes 1'), B('تتحسب صفر وتعدّي', 'counts as zero and passes'), B('تتمسح من غير أثر', 'is deleted with no trace')],
+    d5q3: [B('sort بس', 'only a sort'), B('splice في لوب', 'splice in a loop'), B('Set للمدن', 'a Set of cities')],
+    t0: ['5', 'undefined', '6'],
+    t1: [B('يرمي TypeError عشان const', 'throw a TypeError because of const'), B('يسيبها فاضية', 'leave it empty'), B('يعمل نسخة', 'make a copy')],
+    t2: ['pop()', 'slice(1)', 'unshift()'],
+    t3: ['["a","c"]', '"b"', '["b","c"]'],
+    t4: ['sort()', 'reverse()', 'splice()'],
+    t5: [B('نسخة كاملة مستقلة حتى للكائنات', 'a fully independent copy, objects too'), B('نفس المصفوفة باسم تاني', 'the same array under a second name'), B('مصفوفة جديدة فيها أسماء الخصائص بس', 'a new array of only the property names')],
+    t6: ['[100, 20, 3]', '[100, 3, 20]', '[20, 100, 3]'],
+    t7: ['2', 'undefined', '1'],
+    t8: ['0', 'null', 'undefined'],
+    t9: [B('كل القيم متساوية', 'all values are equal'), B('المصفوفة فاضية', 'the array is empty'), B('عايز مجموع القيم', 'you need the sum of values')],
+    t10: ['names.sort()', 'names.splice()', 'names.slice()'],
+    t11: [B('يتصلّح بالتخمين ويتحسب مع الباقي', 'is fixed by guessing and counted with the rest'), B('يتجاهل في سكوت من غير أي تسجيل', 'is silently ignored with no record'), B('يوقّف الأداة كلها من أول ما يظهر', 'stops the whole tool as soon as it appears')],
+    t12: [B('اعرض ← اقرا ← احسب ← حوّل ← نضّف', 'present → read → calculate → convert → clean'), B('احسب ← اقرا ← نضّف ← حوّل ← اعرض', 'calculate → read → clean → convert → present'), B('اقرا ← احسب ← اعرض ← حوّل ← نضّف', 'read → calculate → present → convert → clean')]
+  },
+  test: [
+    { q: B('الكود ده بيطبع إيه: `const a = [10, 20, 30]; console.log(a[a.length - 1], a.length);`', 'What does this print: `const a = [10, 20, 30]; console.log(a[a.length - 1], a.length);`'), o: ['20 3', '30 2', '30 3', 'undefined 3'], a: 2, why: B('آخر عنصر مكانه length - 1 يعني 2، وطول المصفوفة 3.', 'The last item is at length - 1, which is 2, and the length is 3.') },
+    { q: B('الكود ده بيطبع إيه: `const a = [1, 2]; const b = a; b.push(3); console.log(a.length, b.length);`', 'What does this print: `const a = [1, 2]; const b = a; b.push(3); console.log(a.length, b.length);`'), o: ['3 3', '2 3', '2 2', '3 2'], a: 0, why: B('a وb اسمين لنفس المصفوفة، فالإضافة بتبان في الاتنين.', 'a and b are two names for one array, so the push shows in both.') },
+    { q: B('الكود ده بيطبع إيه: `const a = [1, 2, 3, 4, 5]; const r = a.splice(1, 2); console.log(r.join(), a.join());`', 'What does this print: `const a = [1, 2, 3, 4, 5]; const r = a.splice(1, 2); console.log(r.join(), a.join());`'), o: ['2,3 1,2,3,4,5', '2 1,3,4,5', '1,2 3,4,5', '2,3 1,4,5'], a: 3, why: B('splice(1, 2) بتشيل عنصرين بداية من المكان 1 وترجّعهم، والأصل بيتغير.', 'splice(1, 2) removes two items starting at position 1, returns them and changes the original.') },
+    { q: B('الكود ده بيطبع إيه: `const list = [{ n: 2 }]; const copy = [...list]; copy[0].n = 9; console.log(list[0].n);`', 'What does this print: `const list = [{ n: 2 }]; const copy = [...list]; copy[0].n = 9; console.log(list[0].n);`'), o: ['2', '9', 'undefined', 'TypeError'], a: 1, why: B('النسخة سطحية: الكائن اللي جوه هو نفسه في المصفوفتين.', 'The copy is shallow: the object inside is shared by both arrays.') },
+    { q: B('الكود ده بيطبع إيه: `console.log([5, 40, 100].sort().join());`', 'What does this print: `console.log([5, 40, 100].sort().join());`'), o: ['5,40,100', '100,40,5', '100,5,40', '40,5,100'], a: 1, why: B('sort من غير دالة بترتّب كنصوص: "100" قبل "40" قبل "5".', 'sort without a function compares as text: "100" comes before "40" and "5".') },
+    { q: B('الكود ده بيطبع إيه: `const [first, ...rest] = ["a", "b", "c"]; console.log(first, rest.length);`', 'What does this print: `const [first, ...rest] = ["a", "b", "c"]; console.log(first, rest.length);`'), o: ['a 2', 'a 3', 'b 2', 'a 1'], a: 0, why: B('first بياخد أول عنصر، وrest بيجمع الباقي: عنصرين.', 'first takes the first item and rest collects the other two.') },
+    { q: B('كمّل السطر عشان تضيف طلب في آخر الطابور: `queue.___(order);`', 'Complete the line to add an order to the end of the queue: `queue.___(order);`'), o: ['unshift', 'push', 'append', 'shift'], a: 1, why: B('push بتضيف في الآخر. unshift بتضيف في الأول، وappend مش method للمصفوفات.', 'push adds at the end. unshift adds at the start, and append is not an array method.') },
+    { q: B('كمّل السطر عشان تنسخ الأسماء وترتّب النسخة من غير ما الأصل يتغير: `const sorted = names.___((a, b) => a.localeCompare(b, "ar"));`', 'Complete the line to get a sorted copy of the names without changing the original: `const sorted = names.___((a, b) => a.localeCompare(b, "ar"));`'), o: ['sort', 'order', 'toSorted', 'sorted'], a: 2, why: B('toSorted بترجّع مصفوفة جديدة؛ sort بترتّب الأصل نفسه.', 'toSorted returns a new array, while sort reorders the original itself.') },
+    { q: B('تقرير المتوسط طلع 2000 مع إن أغلب الطلبات حوالي 100، عشان طلب واحد بـ 20000. تعرض إيه كمان؟', 'The average in a report is 2000 although most orders are about 100, because one order is 20000. What else should you show?'), o: [B('الوسيط (median) جنب المتوسط', 'the median next to the average'), B('أكبر طلب بس بدل المتوسط', 'only the largest order instead of the average'), B('المتوسط تاني بعد ما ترتّب الطلبات', 'the average again after sorting the orders'), B('متوسط أول 10 طلبات في القايمة بس', 'the average of the first 10 orders only')], a: 0, why: B('الوسيط هو القيمة اللي في النص بعد الترتيب، فمبيتأثرش بالقيمة الشاذة.', 'The median is the middle value after sorting, so one extreme value barely affects it.') },
+    { q: B('دالة بتقارن `if (list === [])` عشان تعرف المصفوفة فاضية وعمرها ما بتتحقق. إيه الصح؟', 'A check `if (list === [])` for an empty array is never true. What is correct?'), o: [B('if (list == [])', 'if (list == [])'), B('if (list === null)', 'if (list === null)'), B('if (!list)', 'if (!list)'), B('if (list.length === 0)', 'if (list.length === 0)')], a: 3, why: B('[] بيعمل مصفوفة جديدة فالمقارنة false دايمًا، والمصفوفة الفاضية truthy. افحص الطول.', '[] creates a new array so the comparison is always false, and an empty array is truthy. Check the length.') },
+    { q: B('الكود ده بيطبع إيه: `console.log([...new Set(["a", "b", "a"])].join("-"));`', 'What does this print: `console.log([...new Set(["a", "b", "a"])].join("-"));`'), o: ['a-b-a', 'a-b', 'b-a', 'a-a-b'], a: 1, why: B('Set بتشيل المكرر وبتحافظ على ترتيب أول ظهور.', 'A Set drops duplicates and keeps the order of first appearance.') },
+    { q: B('في أداة التقرير صف فيه كمية "3" كنص. إيه الخطوة الصح قبل الحساب؟', 'In the report tool a row has the quantity "3" as text. What is the right step before calculating?'), o: [B('تجمعها على طول لأن + بيحوّل النص لرقم', 'add it directly because + turns text into numbers'), B('تعتبر الصف غلط وتمسحه من غير تسجيل', 'treat the row as bad and delete it without a record'), B('تحوّلها بـ Number وتتأكد إنها مش NaN', 'convert it with Number and check it is not NaN'), B('تقارنها بـ 3 بـ === قبل أي حاجة', 'compare it with 3 using === before anything')], a: 2, why: B('البيانات الخام نصوص؛ حوّلها وتحقق من النتيجة، واعزل اللي ميتحوّلش.', 'Raw data is text; convert it, check the result and set aside rows that cannot be converted.') }
+  ]
+};

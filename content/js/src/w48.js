@@ -208,7 +208,7 @@ module.exports = {
         Q(B('مفتاح Claude في الإضافة:', 'A Claude key in the extension:'), [['ممنوع', 'forbidden'], ['عادي', 'fine'], ['مشفّر base64', 'base64-encoded']], 0, B('سيرفر.', 'Server.')),
         Q(B('webhooks لما الـ API بيتنشر:', 'Webhooks while the API redeploys:'), [['Worker على الـ edge بطابور', 'an edge Worker with a queue'], ['تضيع', 'they are lost'], ['المزود يستنى', 'the provider waits']], 0, B('طابور.', 'Queue.')),
         Q(B('حساب تقيل في Node:', 'Heavy computation in Node:'), [['worker threads', 'worker threads'], ['async', 'async'], ['setTimeout', 'setTimeout']], 0, B('CPU.', 'CPU.')),
-        Q(B('الـ domain يعرف Express؟', 'Does the domain know Express?'), [['لأ', 'no'], ['أيوه', 'yes'], ['أحيانًا', 'sometimes']], 0, B('حدود.', 'Boundaries.')),
+        Q(B('دالة في الـ domain تستقبل req وres بتوع Express؟', 'Should a domain function receive Express req and res?'), [['لأ', 'no'], ['أيوه', 'yes'], ['أحيانًا', 'sometimes']], 0, B('حدود.', 'Boundaries.')),
         Q(B('__proto__ في JSON مستخدم:', '__proto__ in user JSON:'), [['ارفضه', 'reject it'], ['ادمجه', 'merge it'], ['احفظه', 'store it']], 0, B('pollution.', 'Pollution.')),
         Q(B('النشر للإنتاج بـ:', 'Deploy to production by:'), [['digest اتجرّب على staging', 'a digest tested on staging'], ['latest', 'latest'], ['build على السيرفر', 'a build on the server']], 0, B('ثبات.', 'Immutability.')),
         Q(B('تنبيه يصحّي حد:', 'An alert that wakes someone:'), [['burn rate عالي على SLO', 'a high burn rate on an SLO'], ['CPU 70%', 'CPU at 70%'], ['أي warning', 'any warning']], 0, B('أعراض.', 'Symptoms.')),

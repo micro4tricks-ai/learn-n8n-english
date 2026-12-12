@@ -1,0 +1,76 @@
+// JavaScript week 16 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['string', 'JSON', 'Array'],
+    d1q1: [B('افحص وبعدين اقرا', 'check, then read'), B('اعمل ملف فاضي كل مرة', 'create an empty one every run'), B('اقرا وتجاهل أي خطأ', 'read, ignore every error')],
+    d1q2: [B('في الأول', 'at the start'), B('في نص الشغل', 'halfway through'), B('قبل قراية الـ input', 'before reading the input')],
+
+    d2q0: ['process.cwd()', B('مسار نسبي', 'a relative path'), 'os.homedir()'],
+    d2q1: ['a/../b', 'a/b', 'a'],
+    d2q2: [B('استخدمه زي ما هو', 'use it as is'), B('شيل المسافات بس', 'only trim the spaces'), B('حط قبله ./', 'prefix it with ./')],
+
+    d3q0: ['process.argv[0]', 'process.argv[1]', 'process.args[0]'],
+    d3q1: [B('فشل', 'failure'), B('تحذير', 'a warning'), B('اتلغى', 'cancelled')],
+    d3q2: ['stdout', 'stdin', 'argv'],
+
+    d4q0: ['exec', 'eval', 'execSync'],
+    d4q1: ['execFile', 'exec', 'execSync'],
+    d4q2: ['catch', 'try', 'then'],
+
+    d5q0: [B('writeFile عادي على الملف نفسه', 'a plain writeFile on the same file'), B('appendFile على الملف القديم', 'appendFile onto the old file'), B('امسح القديم وبعدين اكتب الجديد', 'delete the old one, then write')],
+    d5q1: [B('ملف CSV واحد اسمه ** جوه reports', 'one CSV file named ** inside reports'), B('الفولدرات بس من غير أي ملفات', 'only folders, with no files at all'), B('ملفات CSV في reports نفسها بس', 'CSV files directly in reports only')],
+    d5q2: [B('يسأل قبل كل خطوة وينفّذها', 'asks before each step, then does it'), B('يشغّل أسرع لأنه بيتخطّى القراية', 'runs faster because it skips reading'), B('ينفّذ من غير ما يطبع أي رسالة', 'does the work but prints nothing')],
+
+    t0: ['a Buffer', 'an object', 'an array'],
+    t1: [B('مفيش صلاحية', 'no permission'), B('JSON بايظ', 'bad JSON'), B('الملف موجود قبل كده', 'the file already exists')],
+    t2: [B('يمسح الفولدر القديم ويعمله من أول وجديد', 'deletes the old folder and creates it again'), B('يفشل لو الفولدر موجود قبل كده', 'fails if the folder is already there'), B('يعمل آخر فولدر بس ويفشل لو الأب ناقص', 'creates only the last folder and fails if a parent is missing')],
+    t3: ['os.join(a, b)', B('جمع بـ "\\\\"', 'joining with "\\\\"'), 'process.cwd() + name'],
+    t4: ['process.cwd()', B('مسار نسبي', 'a relative path'), 'process.argv[0]'],
+    t5: [B('اسم السكربت', 'the script name'), B('مسار node', 'the node path'), B('عدد الـ arguments', 'the argument count')],
+    t6: ['stdout', 'stdin', 'argv'],
+    t7: [B('try/catch حوالين main بس', 'a try/catch around main only'), B('إعادة تشغيل السكربت لوحده', 'the script restarts by itself'), B('exit code 0 من غير أي تنظيف', 'exit code 0 with no clean-up')],
+    t8: ['exec("git " + input)', 'eval(input)', 'execSync(input)'],
+    t9: [B('في فولدر المشروع ونسيبها للأبد هناك', 'kept in the project folder forever'), B('في Git عشان نقدر نرجعلها بعدين', 'committed to Git so we can get them back'), B('على سطح المكتب بأسماء ثابتة ومن غير مسح', 'on the desktop with fixed names, never deleted')],
+    t10: ['appendFile', B('كتابة أسرع', 'a faster write'), 'writeFileSync'],
+    t11: [B('يستنى حد يكتب إدخال قبل ما يبدأ الشغل', 'waits for someone to type before it starts'), B('يفتح نافذة تأكيد قبل كل خطوة في الشغل', 'opens a confirm window before each step'), B('يرجّع exit code 0 دايمًا حتى لو فشل', 'always returns exit code 0, even on failure')]
+  },
+  test: [
+    { q: B('الكود ده بيطبع إيه: `const p=require("path").posix;console.log(p.join("data","2026","..","out.json"))`', 'What does this print: `const p=require("path").posix;console.log(p.join("data","2026","..","out.json"))`'),
+      o: ['data/out.json', 'data/2026/out.json', 'data/2026/../out.json', 'out.json'], a: 0,
+      why: B('join بينضّف المسار: ".." بتشيل 2026.', 'join normalises the path: ".." removes 2026.') },
+    { q: B('الكود ده بيطبع إيه: `const p=require("path");console.log(p.basename("sales.report.csv",".csv"), p.extname("a.tar.gz"))`', 'What does this print: `const p=require("path");console.log(p.basename("sales.report.csv",".csv"), p.extname("a.tar.gz"))`'),
+      o: ['sales .tar.gz', 'sales.report .gz', 'sales.report .tar.gz', 'sales.report.csv .gz'], a: 1,
+      why: B('basename بيشيل الامتداد اللي حددته بس، وextname بيرجّع آخر امتداد.', 'basename strips only the suffix you give, and extname returns the last extension.') },
+    { q: B('الكود ده بيطبع إيه: `const safe=n=>n.replace(/[^a-z0-9-]/gi,"_");console.log(safe("../Acme Co"))`', 'What does this print: `const safe=n=>n.replace(/[^a-z0-9-]/gi,"_");console.log(safe("../Acme Co"))`'),
+      o: ['../Acme_Co', 'Acme_Co', '___Acme_Co', '.._Acme_Co'], a: 2,
+      why: B('النقطتين والسلاش والمسافة مش من الحروف المسموحة، فكل واحد بيبقى _ (3 قبل Acme).', 'Both dots, the slash and the space are not allowed characters, so each becomes _ (3 before Acme).') },
+    { q: B('الكود ده بيطبع إيه: `try{require("fs").readFileSync("missing-zzz.txt")}catch(e){console.log(e.code)}`', 'What does this print: `try{require("fs").readFileSync("missing-zzz.txt")}catch(e){console.log(e.code)}`'),
+      o: ['EACCES', '404', 'undefined', 'ENOENT'], a: 3,
+      why: B('لو الملف مش موجود e.code بيبقى ENOENT.', 'For a missing file, e.code is ENOENT.') },
+    { q: B('كمّل السطر عشان تقرا النص مش Buffer: `await readFile("notes.txt", ___)`', 'Complete the line to read text, not a Buffer: `await readFile("notes.txt", ___)`'),
+      o: ['"utf8"', '"text"', '"string"', 'true'], a: 0,
+      why: B('الـ encoding "utf8" بيخلي readFile يرجّع نص.', 'The "utf8" encoding makes readFile return a string.') },
+    { q: B('كمّل السطر عشان السكربت يبلّغ إنه فشل من غير ما يقطع الشغل الباقي: `process.___ = 1;`', 'Complete the line to report failure without cutting off the remaining work: `process.___ = 1;`'),
+      o: ['exit', 'exitCode', 'code', 'status'], a: 1,
+      why: B('process.exitCode بيتسجّل والبرنامج يكمّل وينهي لوحده. exit دالة بتقفل فورًا.', 'process.exitCode is recorded and the program finishes on its own. exit is a function that quits at once.') },
+    { q: B('سكربت بيبعت تقرير من state.json وبيقع أحيانًا وسط الإرسال. إمتى تحدّث الـ state؟', 'A script sends reports tracked in state.json and sometimes crashes mid-send. When do you update the state?'),
+      o: [B('قبل ما يبدأ أي إرسال', 'before any sending starts'), B('مرة واحدة أول التشغيل', 'once, when it starts'), B('بعد ما الإرسال ينجح', 'after the send succeeds'), B('عمره ما يتحدّث', 'it is never updated')], a: 2,
+      why: B('لو حدّثت قبل الإرسال ووقع، التقرير هيتعدّ مبعوت وهو مبعتش.', 'If you update first and then crash, the report counts as sent although it was not.') },
+    { q: B('سكربت بيشتغل من التيرمنال وبيفشل من cron بـ ENOENT على config.json. السبب الأرجح؟', 'A script works from your terminal but fails from cron with ENOENT on config.json. Most likely why?'),
+      o: [B('cron بيشغّل الملف CommonJS مش ESM', 'cron runs the file as CommonJS, not ESM'), B('لازم config.json يتضاف في PATH', 'config.json must be added to PATH'), B('لازم config.json يبقى executable', 'config.json must be executable'), B('المسار نسبي والـ cwd مختلف', 'the path is relative and the cwd differs')], a: 3,
+      why: B('المسار النسبي بيتحسب من مكان التشغيل. استخدم import.meta.dirname.', 'A relative path is resolved from where the process was started. Use import.meta.dirname.') },
+    { q: B('عايز تمرّر اسم ملف من المستخدم لأمر خارجي. ليه execFile أأمن من exec؟', 'You pass a user’s file name to an external command. Why is execFile safer than exec?'),
+      o: [B('الاسم بيتبعت كـ argument من غير shell يفسّره', 'the name is passed as an argument with no shell parsing it'), B('لأنه بيشفّر الاسم قبل ما يبعته', 'because it encrypts the name before sending it'), B('لأنه بيمنع أي مسار فيه مسافات', 'because it rejects any path that has spaces'), B('لأنه بيشتغل من غير صلاحيات خالص', 'because it runs with no permissions at all')], a: 0,
+      why: B('exec بيعدّي النص على shell فممكن `; rm -rf` يتنفذ؛ execFile مبيفتحش shell افتراضيًا.', 'exec hands the string to a shell, so `; rm -rf` could run; execFile does not open a shell by default.') },
+    { q: B('`await writeFile("out/2026/report.json", data)` بيدّي ENOENT. التصليح؟', '`await writeFile("out/2026/report.json", data)` throws ENOENT. The fix?'),
+      o: [B('أعمل الملف بإيدي كل مرة قبل التشغيل', 'create the file by hand before each run'), B('mkdir للفولدر بـ recursive: true قبل الكتابة', 'mkdir the folder with recursive: true before writing'), B('أستخدم appendFile بدلها', 'use appendFile instead'), B('أغيّر الـ encoding لـ base64', 'change the encoding to base64')], a: 1,
+      why: B('writeFile بيعمل الملف بس مبيعملش الفولدرات الناقصة.', 'writeFile creates the file but not missing folders.') },
+    { q: B('عايز تقرا مخرج أمر بيطلع مئات الميجابايت. إيه المناسب؟', 'You want to read the output of a command that produces hundreds of megabytes. What fits?'),
+      o: [B('execFile وتخزّن المخرج كله في متغير', 'execFile, keeping all output in a variable'), B('exec مع maxBuffer أكبر ما يمكن', 'exec with the largest possible maxBuffer'), B('spawn وتعالج الـ stdout على أجزاء', 'spawn and process stdout in chunks'), B('eval على نص الأمر', 'eval on the command string')], a: 2,
+      why: B('spawn بيديك stream، فمش محتاج تحط كل المخرج في الذاكرة.', 'spawn gives a stream, so the whole output never has to sit in memory.') },
+    { q: B('سكربت بيطبع JSON لـ n8n، وكمان رسائل «skipped». تعمل إيه؟', 'A script prints JSON for n8n and also «skipped» messages. What do you do?'),
+      o: [B('أطبع الاتنين بـ console.log ورا بعض', 'print both with console.log, one after another'), B('أشيل رسائل التحذير خالص من الكود', 'remove the warning messages from the code'), B('أكتب الـ JSON في stderr', 'write the JSON to stderr'), B('البيانات في stdout والرسائل في stderr', 'data to stdout and messages to stderr')], a: 3,
+      why: B('كده اللي بيقرا stdout يلاقي JSON نضيف، والرسائل لسه ظاهرة.', 'Whoever reads stdout gets clean JSON and the messages are still visible.') }
+  ]
+};

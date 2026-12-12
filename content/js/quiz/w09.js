@@ -1,0 +1,52 @@
+// JavaScript week 9 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: [B('3', '3'), B('على قد ما تحب', 'as many as you like'), B('واحد لكل قسم في الصفحة', 'one per section')],
+    d1q1: ['<meta name="arabic">', '<html lang="en">', '<meta lang="ar">'],
+    d1q2: [B('خط تخين بس', 'just bold'), B('عنوان', 'a heading'), B('كلام مايل', 'italic text')],
+    d1q3: [B('سري تمامًا ومحدش يقدر يشوفه', 'is completely secret from everyone'), B('بيظهر كنص في الصفحة', 'shows on the page as text'), B('بيتمسح قبل ما الملف يوصل للمتصفح', 'is removed before reaching the browser')],
+    d2q0: ['<aside>', '<header>', '<section>'],
+    d2q1: ['<ul>', '<dl>', '<menu>'],
+    d2q2: ['href="faq"', 'href="/faq.html"', 'href=".faq"'],
+    d2q3: [B('block وليه معنى', 'block with meaning'), B('عنوان صغير', 'a small heading'), B('block من غير معنى', 'block with no meaning')],
+    d3q0: [B('من غير alt خالص', 'no alt at all'), 'alt="image"', 'alt="decoration"'],
+    d3q1: [B('تنسيق الصفحة', 'page layout'), B('القوايم', 'lists'), B('الفورمات', 'form layout')],
+    d3q2: [B('يلوّن العمود كله بلون العنوان تلقائيًا', 'colours the whole column like its heading'), B('يخلي الجدول يترتّب لما تدوس على العنوان', 'makes the table sort when the heading is clicked'), B('يثبّت العنوان وقت الـ scroll', 'keeps the heading fixed on scroll')],
+    d3q3: [B('متتحمّلش خالص', 'never loads'), B('تتحمّل أول حاجة', 'loads first'), B('تتحمّل بجودة أقل', 'loads in lower quality')],
+    d4q0: [B('بيتبعت باسم فاضي', 'is sent with an empty name'), B('بيتبعت باسم الـ id بتاعه', 'is sent under its id'), B('بيمنع إرسال الفورم كله', 'blocks the whole form')],
+    d4q1: [B('checkbox بنفس الـ name', 'checkboxes with the same name'), B('select فيها multiple', 'a select with multiple'), B('radio كل واحد بـ name مختلف', 'radio buttons with different names')],
+    d4q2: [B('كفاية لوحده ومش محتاج تحقق في السيرفر', 'enough on its own, with no server check needed'), B('بيبطّأ الصفحة فالأحسن تشيله خالص', 'slows the page, so it is better removed'), B('بيمنع أي حد يبعت بيانات غلط للسيرفر', 'stops anyone from sending bad data to the server')],
+    d4q3: [B('الـ body', 'the body'), B('الكوكيز', 'cookies'), B('الـ headers', 'the headers')],
+    d5q0: ['<div onclick="save()">', '<span class="btn">', '<a href="#">'],
+    d5q1: [B('حط ARIA على كل حاجة', 'put ARIA on everything'), B('ARIA بديل للـ label', 'ARIA replaces labels'), B('حط role على كل div', 'add a role to every div')],
+    d5q2: ['<h2>', '<meta name="keywords">', '<header>'],
+    d5q3: ['favicon', 'alt', 'og:url'],
+    t0: ['<html>', '<head>', '<meta charset="utf-8">'],
+    t1: ['<title>', '<meta>', '<head>'],
+    t2: ['<h4>', '<strong>', '<h1>'],
+    t3: ['<aside>', '<section>', '<ul class="nav">'],
+    t4: ['<ul><li>', '<ol><li>', '<table><tr><td>'],
+    t5: ['target="new"', 'href="_blank"', 'target="_self" rel="external"'],
+    t6: [B('مربع فاضي من غير أي كلام', 'an empty box with no text'), B('الـ title', 'the title'), B('اسم ملف الصورة', 'the file name')],
+    t7: ['<td>', '<caption>', '<thead scope="col">'],
+    t8: ['type="text"', 'type="phone"', 'type="mobile"'],
+    t9: ['1012345678', '010-1234-5678', '010123456789'],
+    t10: ['<label id="em">', '<label name="em">', '<label href="#em">'],
+    t11: ['alt="Close"', 'title only', 'name="Close"']
+  },
+  test: [
+    { q: B('الكود ده بيطبع إيه: `console.log(/^01[0-9]{9}$/.test("01012345678"), /^01[0-9]{9}$/.test("010-1234-5678"));`', 'What does this print: `console.log(/^01[0-9]{9}$/.test("01012345678"), /^01[0-9]{9}$/.test("010-1234-5678"));`'), o: ['true true', 'false true', 'true false', 'false false'], a: 2, why: B('النمط عايز 01 وبعدها 9 أرقام ورا بعض، والشرطات مش أرقام.', 'The pattern needs 01 followed by nine digits, and dashes are not digits.') },
+    { q: B('الكود ده بيطبع إيه: `console.log(new URLSearchParams({ q: "red pen", page: "2" }).toString());`', 'What does this print: `console.log(new URLSearchParams({ q: "red pen", page: "2" }).toString());`'), o: ['q=red pen&page=2', 'q=red+pen&page=2', 'q=red-pen&page=2', 'q:red pen,page:2'], a: 1, why: B('ده شكل البيانات في رابط فورم GET: المسافة بتبقى + والحقول بينها &.', 'This is how a GET form puts data in the link: a space becomes + and fields are joined with &.') },
+    { q: B('الكود ده بيطبع إيه: `const items = ["Home", "Shop"]; console.log("<ul>" + items.map(i => "<li>" + i + "</li>").join("") + "</ul>");`', 'What does this print: `const items = ["Home", "Shop"]; console.log("<ul>" + items.map(i => "<li>" + i + "</li>").join("") + "</ul>");`'), o: ['<ul><li>Home</li><li>Shop</li></ul>', '<ul><li>Home</li>,<li>Shop</li></ul>', '<ul><li>HomeShop</li></ul>', '<ul>Home Shop</ul>'], a: 0, why: B('كل عنصر بيتلف في li، وjoin("") بتلزقهم من غير فواصل.', 'Each item is wrapped in li, and join("") glues them with no commas.') },
+    { q: B('الكود ده بيطبع إيه: `const h = [1, 2, 2, 3]; console.log(h.filter(n => n === 1).length === 1 ? "ok" : "fix");`', 'What does this print: `const h = [1, 2, 2, 3]; console.log(h.filter(n => n === 1).length === 1 ? "ok" : "fix");`'), o: ['fix', '1', 'true', 'ok'], a: 3, why: B('فحص بسيط لعناوين الصفحة: فيه h1 واحد بالظبط فيطلع ok.', 'A simple heading check: there is exactly one h1, so it prints ok.') },
+    { q: B('كمّل السطر عشان الحقل ميتبعتش فاضي: `<input name="email" type="email" ___>`', 'Complete the line so the field cannot be sent empty: `<input name="email" type="email" ___>`'), o: ['needed', 'required', 'pattern', 'placeholder'], a: 1, why: B('required بتمنع الإرسال والحقل فاضي؛ placeholder مجرد تلميح.', 'required blocks sending while the field is empty; a placeholder is only a hint.') },
+    { q: B('كمّل السطر عشان اللابل يتربط بالحقل: `<label ___="phone">Phone</label> <input id="phone">`', 'Complete the line to tie the label to the field: `<label ___="phone">Phone</label> <input id="phone">`'), o: ['id', 'name', 'for', 'to'], a: 2, why: B('for في اللابل لازم تساوي id الحقل.', 'The label’s for must match the field’s id.') },
+    { q: B('فورم بيتبعت بس قيمة خانة الاسم مش بتوصل للسيرفر. الحقل `<input id="name" type="text">`. السبب؟', 'A form is sent but the name value never reaches the server. The field is `<input id="name" type="text">`. Why?'), o: [B('type="text" مبيتبعتش غير مع required', 'type="text" is only sent together with required'), B('الحقل معندوش name، والإرسال بيعتمد عليه', 'the field has no name, which sending relies on'), B('لازم id يبقى اسمه value عشان يتبعت', 'the id must be called value to be sent'), B('الفورم محتاج method="get" عشان يبعت النصوص', 'the form needs method="get" to send text')], a: 1, why: B('المتصفح بيبعت name=value؛ id للربط والتنسيق بس.', 'The browser sends name=value pairs; id is only for linking and styling.') },
+    { q: B('فورم تسجيل دخول فيه كلمة سر. تختار method إيه وليه؟', 'A login form has a password. Which method do you pick, and why?'), o: [B('get، عشان كلمة السر تبقى في الرابط وسهل تتحفظ', 'get, so the password sits in the link and is easy to save'), B('get، لأنه أسرع وأأمن من post في المتصفح', 'get, because it is faster and safer than post'), B('post، لأنه بيشفّر كلمة السر من غير HTTPS', 'post, because it encrypts the password without HTTPS'), B('post، عشان كلمة السر متظهرش في الرابط', 'post, so the password does not appear in the link')], a: 3, why: B('post بيحط البيانات في الـ body؛ والتشفير نفسه بييجي من HTTPS.', 'post puts the data in the body; encryption itself comes from HTTPS.') },
+    { q: B('صفحة كل زراير الحفظ فيها `<div>` عليها click، ومستخدم الكيبورد مش قادر يوصلها. الإصلاح الأفضل؟', 'Every save button on a page is a `<div>` with a click handler, and keyboard users cannot reach them. What is the best fix?'), o: [B('تستخدم `<button>` بدل الـ div', 'use `<button>` instead of the div'), B('تزوّد aria-label على كل div', 'add aria-label to every div'), B('تحط cursor: pointer على الـ div', 'add cursor: pointer to the div'), B('تضيف title يشرح إنه زرار', 'add a title saying it is a button')], a: 0, why: B('button بيتوصل له بـ Tab ويشتغل بـ Enter وSpace من غير أي كود زيادة.', 'A button is reachable by Tab and works with Enter and Space with no extra code.') },
+    { q: B('صورة رسم بياني للمبيعات مهمة للمحتوى. تكتب alt إيه؟', 'A sales chart image matters to the content. What alt do you write?'), o: ['alt=""', 'alt="chart"', 'alt="Sales rose from 100 to 250 in March"', 'alt="chart-final-2.png"'], a: 2, why: B('الـ alt يوصّل المعلومة اللي في الصورة، مش اسمها أو نوعها.', 'alt should convey the information in the image, not its name or type.') },
+    { q: B('عايز تعرض أسعار 3 باقات بمميزاتها في صفوف وأعمدة. أنسب عنصر؟', 'You want to show prices and features of 3 plans in rows and columns. Which element fits best?'), o: ['<div>', '<table>', '<ol>', '<figure>'], a: 1, why: B('دي بيانات جدولية ليها عناوين صفوف وأعمدة.', 'This is tabular data with row and column headings.') },
+    { q: B('الكود ده بيطبع إيه: `const title = "Orders | My Shop"; console.log(title.split("|")[0].trim().length);`', 'What does this print: `const title = "Orders | My Shop"; console.log(title.split("|")[0].trim().length);`'), o: ['7', '16', '2', '6'], a: 3, why: B('الجزء الأول "Orders " وبعد trim طوله 6.', 'The first part is "Orders " and after trim its length is 6.') }
+  ]
+};
