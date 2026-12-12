@@ -54,7 +54,7 @@ module.exports = {
           "vars: [ $json.first_name || 'عميلنا العزيز', $json.last_product, $json.date ]"),
         L(B('ساعات الهدوء', 'Quiet hours'),
           B('محدش عايز رسالة تسويق الساعة 2 بالليل. حط **quiet hours** (مثلًا من 9 بالليل لـ 9 الصبح بتوقيت العميل)، والعامل يأجّل `send_after` للصبح. وفي رمضان والأعياد اظبط المواعيد حسب عادات الناس.', 'Nobody wants a marketing message at 2 a.m. Set **quiet hours** (e.g. from 9 p.m. to 9 a.m. in the customer’s time zone), and the worker postpones `send_after` to the morning. In Ramadan and holidays adjust the times to people’s habits.'),
-          "const h = DateTime.now().setZone('Africa/Cairo').hour;\nif (h >= 21 || h < 9) → send_after = tomorrow 09:00")
+          "const h = DateTime.now().setZone('Africa/Cairo').hour;\nif (h >= 21) → send_after = tomorrow 09:00\nif (h < 9)   → send_after = today 09:00")
       ],
       practice: [
         B('اعمل جدول outbox وعامل بيبعت 10 في الدقيقة (لنفسك أو أرقام اختبار).', 'Create an outbox table and a worker sending 10 per minute (to yourself or test numbers).'),

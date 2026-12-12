@@ -52,10 +52,10 @@ module.exports = {
           'attempt 1 → wait 1 s · attempt 2 → 2 s · attempt 3 → 4 s · attempt 4 → 8 s · give up'),
         L(B('jitter: شوية عشوائية', 'Jitter: a little randomness'),
           B('لو 500 تنفيذ فشلوا مع بعض وكلهم أعادوا بعد 4 ثواني بالظبط، هيضربوا الخدمة مع بعض تاني. **jitter** بيضيف وقت عشوائي صغير لكل واحد (مثلًا 4 ثواني ± ثانية) فيتوزّعوا.', 'If 500 runs failed together and all retry after exactly 4 seconds, they hit the service together again. **Jitter** adds a small random amount to each (e.g. 4 seconds ± 1) so they spread out.'),
-          "const base = 1000 * 2 ** attempt;          // 2, 4, 8 s…\nconst wait = Math.min(60000, base) * (0.5 + Math.random());"),
+          "const base = 1000 * 2 ** attempt;          // 2, 4, 8 s…\nconst wait = Math.min(60000, base) * (0.5 + Math.random() * 0.5);   // never above 60 s"),
         L(B('Retry-After والـ loop المخصص', 'Retry-After and a custom loop'),
           B('Retry On Fail في النود سهل بس بفاصل ثابت. لما الخدمة بترد 429 ومعاها header `Retry-After: 30`، استنى الوقت ده بالظبط. اعمل loop مخصص: HTTP (On Error: error output) ← Code يحسب الانتظار ← Wait ← رجوع، مع عدّاد.', 'Retry On Fail in a node is easy but has a fixed gap. When a service answers 429 with a `Retry-After: 30` header, wait exactly that long. Build a custom loop: HTTP (On Error: error output) → Code computes the wait → Wait → back, with a counter.'),
-          "const ra = Number($json.error?.headers?.['retry-after']);\nconst attempt = ($json.attempt ?? 0) + 1;\nconst wait = ra ? ra * 1000 : Math.min(60000, 1000 * 2 ** attempt) * (0.5 + Math.random());\nreturn { json: { ...$json, attempt, waitMs: Math.round(wait) } };")
+          "const ra = Number($json.error?.headers?.['retry-after']);\nconst attempt = ($json.attempt ?? 0) + 1;\nconst wait = ra ? ra * 1000 : Math.min(60000, 1000 * 2 ** attempt) * (0.5 + Math.random() * 0.5);\nreturn { json: { ...$json, attempt, waitMs: Math.round(wait) } };")
       ],
       practice: [
         B('اعمل loop إعادة مخصص بـ backoff وjitter وحد 5 محاولات.', 'Build a custom retry loop with backoff, jitter and a 5-try limit.'),
