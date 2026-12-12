@@ -1,7 +1,7 @@
 // Week 2 — The English sentence: subject, verb, object.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'A1',
+  level: 'A2',
   title: B('الجملة الإنجليزية: الفاعل والفعل والمفعول', 'The English sentence: subject, verb, object'),
   goal: B('تبني جملة إنجليزي سليمة من غير ما تترجم حرفيًا من العربي: الترتيب، وفعل to be، والأسماء وأدواتها، والسؤال، والنفي.',
           'Build a correct English sentence without translating word for word from Arabic: word order, the verb to be, nouns and articles, questions, and negatives.'),

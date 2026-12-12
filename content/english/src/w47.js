@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('حضورك العام: المحاضرات والمصادر المفتوحة', 'Your public presence: talks and open source'),
   goal: B('تبني اسم في المجتمع التقني الدولي بالإنجليزي: تقدّم مقترحات محاضرات بتتقبل، تساهم في مشاريع مفتوحة المصدر بلغة محترمة ومحددة، تدير مشروعك الخاص، تكتب للجمهور بانتظام، وتحافظ على نفسك من الاحتراق.',
           'Build a name in the international tech community in English: submit talk proposals that get accepted, contribute to open-source projects with respectful, precise language, maintain your own project, write publicly on a regular basis, and protect yourself from burnout.'),

@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('أدلة الأسلوب والتوثيق الاحترافي', 'Style guides and professional documentation'),
   goal: B('تكتب توثيق بمستوى الشركات الكبيرة: صوت ونبرة ثابتين، اختيار كلمات شامل ومحترم، تنسيق موحّد، النوع الصح من التوثيق لكل هدف، وتوثيق بيتراجع ويتحدّث زي الكود.',
           'Write documentation at the level of big companies: a consistent voice and tone, inclusive and respectful word choice, uniform formatting, the right kind of document for each purpose, and docs that are reviewed and updated like code.'),

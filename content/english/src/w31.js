@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('كتابة الدروس والمقالات', 'Writing tutorials and articles'),
   goal: B('تكتب درس تقني الناس تقدر تمشي فيه لآخره، ومقال بيتقري ويتشارك: تخطيط، خطوات بنتايج، قصة، عناوين جذابة، مراجعة ذاتية، ونشر.',
           'Write a technical tutorial people can follow to the end, and an article that gets read and shared: planning, steps with results, a story, strong titles, self-editing and publishing.'),

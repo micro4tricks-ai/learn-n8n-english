@@ -1,7 +1,7 @@
 // Week 21 — Technical interviews.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('المقابلات التقنية', 'Technical interviews'),
   goal: B('تجهّز CV وcover letter بالإنجليزي، وتعدّي مقابلة: تعريف نفسك، وأسئلة السلوك بطريقة STAR، والجزء التقني وانت بتفكر بصوت عالي، وتسأل أسئلتك في الآخر.',
           'Prepare an English CV and cover letter, and get through an interview: introducing yourself, behavioural questions with STAR, the technical round while thinking aloud, and your own questions at the end.'),

@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('الإقناع والرد على الاعتراضات', 'Persuasion and handling objections'),
   goal: B('تقنع بالإنجليزي من غير ضغط: حجة مرتبة، بلغة مصلحة اللي قدامك، ورد هادي على الاعتراضات، وتفاوض بمقايضات، و«لأ» مهذبة بتحافظ على العلاقة.',
           'Persuade in English without pressure: a well-ordered argument in the listener’s interests, calm answers to objections, negotiation through trade-offs, and a polite «no» that keeps the relationship.'),

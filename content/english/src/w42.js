@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1 → C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('النبرة والتلطيف والفروق الثقافية', 'Tone, hedging and cultural nuance'),
   goal: B('تتحكم في درجة اليقين والقوة في كلامك بالظبط، تقرا اللي بين السطور في الإيميلات، تفهم إن الصراحة بتختلف من ثقافة لثقافة، وتكتب بنبرة دافية ومحترفة من غير ما تبان ضعيف أو حاد.',
           'Control exactly how certain and how strong you sound, read between the lines in emails, understand that directness differs across cultures, and write with a warm, professional tone without sounding weak or harsh.'),

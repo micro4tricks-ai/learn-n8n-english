@@ -1,7 +1,7 @@
 // Week 22 — The job offer, the workplace and business travel.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('العرض الوظيفي وبيئة الشغل والسفر', 'The job offer, the workplace and business travel'),
   goal: B('تتفاوض على عرض شغل، وتفهم كلام الموارد البشرية والأجازات والاستقالة، وتسافر لشغل بالإنجليزي من المطار للفندق للمكتب.',
           'Negotiate a job offer, understand the language of HR, leave and resignation, and travel for work in English from the airport to the hotel to the office.'),

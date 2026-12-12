@@ -1,7 +1,7 @@
 // Week 3 — Simple tenses: present, past and future.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'A1 → A2',
+  level: 'A2',
   title: B('الأزمنة البسيطة: الحاضر والماضي والمستقبل', 'Simple tenses: present, past and future'),
   goal: B('تحكي عن شغلك في أي وقت: اللي بيحصل دايمًا، واللي حصل، واللي هيحصل، واللي شغال دلوقتي، وتقول المواعيد صح.',
           'Talk about your work at any time: what always happens, what happened, what will happen, what is happening now, and say times and dates correctly.'),
@@ -48,7 +48,7 @@ module.exports = {
         B('اكتب جدول أسبوعك (meetings، مواعيد، deadlines) بـ in / on / at: on Monday، at 10، in the morning.', 'Write your weekly schedule (meetings, appointments, deadlines) with in / on / at: on Monday, at 10, in the morning.'),
         B('قول بصوت عالي 8 مواعيد: 7:15، 8:30، 11:45، 12:00 بالليل وبالنهار…', 'Say 8 times out loud: 7:15, 8:30, 11:45, 12:00 day and night…')
       ],
-      words: ['noon / midnight', 'a quarter past / to', 'half past', 'alarm', 'calendar', 'reminder', 'on time / in time'],
+      words: ['noon / midnight', 'a quarter past / to', 'half past', 'alarm', 'calendar', 'reminder', { t: 'on time / in time', m: B('on time: في الميعاد المحدد بالظبط · in time: بدري كفاية، قبل ما يفوت الأوان', 'on time: at the planned time · in time: early enough, before it is too late'), ex: 'The meeting started on time, and I joined in time to hear the introduction.' }],
       read: [{ lib: 'EnglishClub', what: B('دوّر على «telling the time» واقرا الدرس وجرب التمرين.', 'Search for "telling the time", read the lesson and try the exercise.') }],
       challenge: B('ابعت لنفسك (أو لزميل) رسالة بالإنجليزي بتحدد فيها ميعاد اجتماع: اليوم والساعة والمدة، باستخدام on/at/for.', 'Send yourself (or a teammate) an English message setting up a meeting: the day, the time and how long, using on/at/for.'),
       quiz: [

@@ -1,29 +1,29 @@
-// English week 48 — The C2 capstone: proving and keeping your English.
+// English week 48 — The final capstone: proving and keeping your English.
 const B = (ar, en) => ({ ar, en });
 const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('مشروع التخرج النهائي: تثبت إنجليزيك وتحافظ عليه', 'The final capstone: proving and keeping your English'),
-  goal: B('تجمع 12 شهر في مشروع تخرج: تقيّم مستواك بأمانة بمقاييس CEFR، تبني حافظة كتابة احترافية، تسجّل عرض ومحادثات صعبة، تعالج الأخطاء المتجذرة، وتحط نظام يحافظ على مستوى C2 ويطوّره — وتبدأ تعلّم غيرك.',
-          'Bring 12 months together in a capstone: assess your level honestly against CEFR, build a professional writing portfolio, record a presentation and difficult conversations, treat your fossilised errors, and set up a system to keep and grow your C2 level — and start teaching others.'),
+  goal: B('تجمع 12 شهر في مشروع تخرج: تقيّم مستواك بأمانة بمقاييس CEFR، تبني حافظة كتابة احترافية، تسجّل عرض ومحادثات صعبة، تعالج الأخطاء المتجذرة، وتحط نظام يحافظ على مستواك ويطوّره — وتبدأ تعلّم غيرك.',
+          'Bring 12 months together in a capstone: assess your level honestly against CEFR, build a professional writing portfolio, record a presentation and difficult conversations, treat your fossilised errors, and set up a system to keep and grow your level — and start teaching others.'),
   days: [
     { title: B('انت فين بالظبط؟', 'Where exactly are you?'),
       goal: B('تقييم أمين بمقاييس دولية.', 'An honest assessment against international standards.'),
       learn: [
         L(B('مقاييس CEFR', 'The CEFR scales'),
-          B('**CEFR** (الإطار الأوروبي المرجعي) بيوصف المستويات من A1 لـ C2 بـ **can-do statement** («I can…»). C2 مش «زي الناطق الأصلي» — هو **proficiency** (تمكّن): تفهم تقريبًا كل حاجة بسهولة، وتعبّر بطلاقة ودقة وتفرق بين الفروق الدقيقة في المواقف المعقدة.', 'The **CEFR** (Common European Framework of Reference) describes levels A1 to C2 with a **can-do statement** («I can…»). C2 is not «like a native speaker» — it is **proficiency**: you understand virtually everything with ease and express yourself fluently and precisely, distinguishing fine shades of meaning in complex situations.'),
-          'C2 can-do statements (paraphrased)\n☐ I can follow a fast technical discussion between native speakers.\n☐ I can write a complex report with a clear, logical structure.\n☐ I can rephrase smoothly when I can’t find a word.\n☐ I can adapt my tone to any audience — executive, client, friend.'),
+          B('**CEFR** (الإطار الأوروبي المرجعي) بيوصف المستويات من A1 لـ C2 بـ **can-do statement** («I can…»). هدف الرحلة **B2** عملي في الشغل: تفهم الكلام الرئيسي في نقاش تقني، وتشرح رأيك بوضوح، وتكتب نص مفصّل. C1 وC2 (**proficiency**) مراحل أبعد محتاجة وقت وممارسة بعد الرحلة.', 'The **CEFR** (Common European Framework of Reference) describes levels A1 to C2 with a **can-do statement** («I can…»). The aim of this journey is practical **B2** at work: you follow the main points of a technical discussion, explain your view clearly and write detailed text. C1 and C2 (**proficiency**) are further stages that take more time and practice after the journey.'),
+          'B2 can-do statements (paraphrased)\n☐ I can follow the main points of a technical discussion.\n☐ I can write a clear, detailed report about my work.\n☐ I can explain a problem and defend my solution.\n☐ I can adapt my tone to a manager, a client or a teammate.'),
         L(B('أبعاد التقييم', 'What gets assessed'),
           B('الامتحانات الدولية بتقيّم على أبعاد: **fluency** (الطلاقة من غير وقفات كتير)، الدقة، **complexity** (تنوع التراكيب)، **coherence** (منطق الأفكار) و**cohesion** (ربط الجمل بالروابط)، و**intelligibility** (إن كلامك يتفهم بسهولة — أهم من الـ **accent**). اعمل **self-assessment** على كل بُعد من 1–5.', 'International exams assess on dimensions: **fluency** (speaking without many pauses), accuracy, **complexity** (variety of structures), **coherence** (the logic of ideas) and **cohesion** (linking sentences with connectors), and **intelligibility** (being easily understood — more important than your **accent**). Do a **self-assessment** of each dimension from 1–5.'),
           'self-assessment (1–5)\nfluency          4  still pause when tired\naccuracy         4  articles, prepositions\ncomplexity       4  avoid inversion in speech\ncoherence        5\ncohesion         4  overuse «also»\nintelligibility  5'),
         L(B('اختبار تجريبي', 'A mock test'),
-          B('اعمل **mock test** بعينات رسمية مجانية (Cambridge C2 Proficiency أو IELTS) بتوقيت حقيقي. **band score** = درجة IELTS من 9 (C2 تقريبًا 8.5–9). الهدف مش الشهادة — الهدف تعرف نقط ضعفك بأرقام. والشهادة مفيدة لو وظيفة أو هجرة بتطلبها.', 'Do a **mock test** with free official samples (Cambridge C2 Proficiency or IELTS) under real timing. A **band score** = an IELTS score out of 9 (C2 is roughly 8.5–9). The goal is not the certificate — it is knowing your weak points in numbers. A certificate is useful if a job or visa requires it.'),
-          'mock test log\ndate        part        score   weakest area\n2026-10-04  reading     38/40   inference questions\n2026-10-04  listening   35/40   numbers in fast speech\n2026-10-05  writing     7.5     cohesion: too many «also»\n2026-10-05  speaking    8       long pauses in part 3')
+          B('اعمل **mock test** بعينات رسمية مجانية (Cambridge B2 First أو IELTS) بتوقيت حقيقي. **band score** = درجة IELTS من 9 (B2 تقريبًا 5.5–6.5). الهدف مش الشهادة — الهدف تعرف نقط ضعفك بأرقام. والشهادة مفيدة لو وظيفة أو هجرة بتطلبها.', 'Do a **mock test** with free official samples (Cambridge B2 First or IELTS) under real timing. A **band score** = an IELTS score out of 9 (B2 is roughly 5.5–6.5). The goal is not the certificate — it is knowing your weak points in numbers. A certificate is useful if a job or visa requires it.'),
+          'mock test log\ndate        part        score   weakest area\n2026-10-04  reading     30/40   inference questions\n2026-10-04  listening   28/40   numbers in fast speech\n2026-10-05  writing     6.0     cohesion: too many «also»\n2026-10-05  speaking    6.5     long pauses in part 3')
       ],
       practice: [
-        B('اقرا can-do statements لـ C1 وC2 وعلّم.', 'Read the C1 and C2 can-do statements and tick them.'),
+        B('اقرا can-do statements لـ B2 وC1 وعلّم.', 'Read the B2 and C1 can-do statements and tick them.'),
         B('اعمل self-assessment على 6 أبعاد.', 'Do a self-assessment on 6 dimensions.'),
         B('اعمل mock test reading وlistening بتوقيت.', 'Take a timed reading and listening mock test.'),
         B('سجّل جزء speaking واسمعه بقايمة الأبعاد.', 'Record a speaking part and review it against the dimensions.')
@@ -125,7 +125,7 @@ module.exports = {
           B('سجّل عرض 15 دقيقة عن مشروع حقيقي (البروفة **rehearsal** مرتين قبلها): BLUF، قصة، أرقام، ديمو، وخاتمة. بعدها 10 دقايق أسئلة حقيقية من حد. اسمع واحسب: وقفات، أخطاء error log، وإزاي رديت على سؤال صعب.', 'Record a 15-minute presentation on a real project (do the **rehearsal** twice beforehand): BLUF, story, numbers, demo, and close. Then 10 minutes of real questions from someone. Listen and count: pauses, error-log mistakes, and how you handled a hard question.'),
           'review sheet\n☐ BLUF in the first 30 seconds\n☐ 3 numbers that matter\n☐ fewer than 5 long pauses\n☐ 0 «discuss about»\n☐ hard question: paused, rephrased, answered, checked'),
         L(B('الكلام المرتجل', 'Impromptu speaking'),
-          B('C2 بيبان في **impromptu** speaking (من غير تحضير): حد يديك موضوع وتتكلم دقيقتين. الصيغة: رأي ← سبب ← مثال ← رجوع للرأي. ولو الكلمة هربت: لف حواليها («the thing that…»، «what you might call…») — ده مهارة C2 مش ضعف.', 'C2 shows in **impromptu** speaking (without preparation): someone gives you a topic and you speak for two minutes. The formula: opinion → reason → example → back to the opinion. And if a word escapes you: talk around it («the thing that…», «what you might call…») — that is a C2 skill, not a weakness.'),
+          B('الطلاقة الحقيقية بتبان في **impromptu** speaking (من غير تحضير): حد يديك موضوع وتتكلم دقيقتين. الصيغة: رأي ← سبب ← مثال ← رجوع للرأي. ولو الكلمة هربت: لف حواليها («the thing that…»، «what you might call…») — دي مهارة متقدمة مش ضعف.', 'Real fluency shows in **impromptu** speaking (without preparation): someone gives you a topic and you speak for two minutes. The formula: opinion → reason → example → back to the opinion. And if a word escapes you: talk around it («the thing that…», «what you might call…») — that is an advanced skill, not a weakness.'),
           'topic: "Should small companies use AI agents?"\n"I’d say yes — but only for narrow tasks at first. The reason is that small teams can’t afford a public mistake. For example, one of my clients started with an agent that only drafts replies, and a person sends them. So: yes, but start small and keep a human in charge."'),
         L(B('محادثات صعبة متسجّلة', 'Recorded difficult conversations'),
           B('سجّل 3 تمثيليات مع حد (أو بالأدوار): عميل غاضب، تفاوض سعر، ومقابلة سينيور. كن **articulate** (بتعبّر بوضوح وسلاسة) تحت الضغط. قيّم بنفس الأبعاد، وقارن بتسجيل من الشهور الأولى لو عندك.', 'Record 3 role-plays with someone (or playing both roles): an angry client, a price negotiation, and a senior interview. Be **articulate** (expressing yourself clearly and smoothly) under pressure. Assess with the same dimensions, and compare with a recording from the early months if you have one.'),
@@ -152,7 +152,7 @@ module.exports = {
         Q(B('articulate:', 'Articulate:'), ['expressing ideas clearly', 'an article', 'very loud'], 0, B('وضوح.', 'Clarity.'))
       ] },
 
-    { title: B('الحفاظ على C2 وتطويره', 'Keeping and growing C2'),
+    { title: B('الحفاظ على مستواك وتطويره', 'Keeping and growing your level'),
       goal: B('نظام مدى الحياة مش امتحان واحد.', 'A lifelong system, not a single exam.'),
       learn: [
         L(B('نظامك الغذائي اللغوي', 'Your input diet'),
@@ -163,7 +163,7 @@ module.exports = {
           'card front: "the price of doing nothing" (2 words)\ncard back:  cost of inaction — "The cost of inaction is two new hires by June."\nintervals:  1d → 3d → 7d → 21d → 2 months'),
         L(B('خطة السنة والمساءلة', 'The year plan and accountability'),
           B('اكتب **learning plan** للسنة الجاية بأهداف قابلة للقياس (محاضرة دولية، 12 مقال، شهادة لو محتاجها). **accountability partner** = حد بتتابعوا بعض كل أسبوعين. و**language exchange**: تعلّم حد عربي ويعلّمك إنجليزي. والأهم: **teach to learn** — لما تشرح لغيرك بتثبت أكتر. انت دلوقتي **lifelong learner**.', 'Write a **learning plan** for next year with measurable goals (an international talk, 12 articles, a certificate if you need one). An **accountability partner** = someone you check in with every two weeks. And a **language exchange**: teach someone Arabic while they help you with English. Most importantly: **teach to learn** — explaining to others deepens your own knowledge. You are now a **lifelong learner**.'),
-          'learning plan 2027\nQ1  give a talk at an online meetup · 3 articles\nQ2  mock C2 exam: target 8.5 · contribute 2 PRs\nQ3  speak at a regional conference · start a newsletter\nQ4  mentor 2 Arabic speakers learning tech English\ncheck-in: every other Sunday with my accountability partner')
+          'learning plan 2027\nQ1  give a talk at an online meetup · 3 articles\nQ2  mock IELTS: target 6.5 · contribute 2 PRs\nQ3  speak at a regional conference · start a newsletter\nQ4  mentor 2 Arabic speakers learning tech English\ncheck-in: every other Sunday with my accountability partner')
       ],
       practice: [
         B('اكتب input diet أسبوعي.', 'Write a weekly input diet.'),
@@ -172,7 +172,7 @@ module.exports = {
         B('دوّر على accountability partner أو language exchange.', 'Find an accountability partner or a language exchange.')
       ],
       words: [
-        W('input diet', 'نظامك من الاستماع والقراءة', 'your regular listening and reading mix', 'A rich input diet keeps C2 alive.'),
+        W('input diet', 'نظامك من الاستماع والقراءة', 'your regular listening and reading mix', 'A rich input diet keeps your English alive.'),
         W('immersion', 'الانغماس في اللغة', 'surrounding yourself with a language', 'Immersion doesn’t require travel.'),
         W('spaced repetition', 'المراجعة المتباعدة', 'reviewing at growing intervals', 'Spaced repetition beats cramming.'),
         W('learning plan', 'خطة تعلّم', 'a plan for what to learn and when', 'My learning plan has four quarterly goals.'),
@@ -182,7 +182,7 @@ module.exports = {
         W('lifelong learner', 'متعلم مدى الحياة', 'someone who keeps learning always', 'Every expert is a lifelong learner.')
       ],
       read: [{ lib: '6 Minute English (BBC)', what: B('خليها جزء ثابت من الـ input diet.', 'Make it a fixed part of your input diet.') }],
-      challenge: B('اكتب «نظام C2 مدى الحياة» بالإنجليزي: input diet أسبوعي، 100 بطاقة spaced repetition، learning plan بأهداف ربع سنوية، accountability partner متفق معاه — واعمل أول جلسة شرح مجانية لحد بيتعلم (teach to learn).', 'Write your English «lifelong C2 system»: a weekly input diet, 100 spaced-repetition cards, a learning plan with quarterly goals, an agreed accountability partner — and run your first free explanation session for a learner (teach to learn).'),
+      challenge: B('اكتب «نظام إنجليزي مدى الحياة» بالإنجليزي: input diet أسبوعي، 100 بطاقة spaced repetition، learning plan بأهداف ربع سنوية، accountability partner متفق معاه — واعمل أول جلسة شرح مجانية لحد بيتعلم (teach to learn).', 'Write your English «lifelong English system»: a weekly input diet, 100 spaced-repetition cards, a learning plan with quarterly goals, an agreed accountability partner — and run your first free explanation session for a learner (teach to learn).'),
       quiz: [
         Q(B('spaced repetition:', 'Spaced repetition:'), ['reviewing at growing intervals', 'reviewing everything daily forever', 'reading fast'], 0, B('فترات.', 'Intervals.')),
         Q(B('للحفاظ على المستوى:', 'To maintain your level:'), ['30–45 minutes of English daily', 'one exam and stop', 'nothing'], 0, B('استمرار.', 'Consistency.')),
@@ -190,7 +190,7 @@ module.exports = {
       ] },
 
     { title: B('مراجعة الرحلة واختبار التخرج', 'Journey review and graduation test'),
-      goal: B('من «Hello sir, I want to ask» لإنجليزي C2 محترف.', 'From «Hello sir, I want to ask» to professional C2 English.'),
+      goal: B('من «Hello sir, I want to ask» لإنجليزي شغل محترف وواثق.', 'From «Hello sir, I want to ask» to confident professional English at work.'),
       review: [
         B('الأساس والقواعد والنطق والكتابة اليومية (شهور 1–3).', 'Foundations, grammar, pronunciation and everyday writing (months 1–3).'),
         B('الاجتماعات والمقابلات والتوثيق والقراءة التقنية (شهور 4–6).', 'Meetings, interviews, documentation and technical reading (months 4–6).'),
@@ -198,7 +198,7 @@ module.exports = {
         B('إنجليزي الفري لانسرز: البيع والعقود والفلوس والدعم (شهر 10).', 'Freelancer English: sales, contracts, money and support (month 10).'),
         B('الدقة والنبرة والإدارة العليا والمقابلات والحضور العام (شهور 11–12).', 'Precision, tone, senior management, interviews and public presence (months 11–12).')
       ],
-      project: B('مشروع التخرج النهائي: (1) mock test كامل وجدول self-assessment، (2) error log بخطة علاج ونتيجتها، (3) writing portfolio منشور بـ 8 مستندات وstyle sheet ومقارنة قبل وبعد، (4) أداء شفهي متسجّل (عرض + أسئلة + impromptu + 3 تمثيليات)، (5) نظام C2 مدى الحياة وlearning plan للسنة الجاية، و(6) جلسة شرح لحد بيتعلم. وفي الآخر: رسالة بالإنجليزي لنفسك في أول يوم من الرحلة.', 'The final capstone: (1) a full mock test and a self-assessment table, (2) an error log with a treatment plan and its result, (3) a published writing portfolio of 8 documents with a style sheet and a before-and-after comparison, (4) a recorded spoken performance (presentation + questions + impromptu + 3 role-plays), (5) a lifelong C2 system and a learning plan for next year, and (6) a session teaching a learner. And finally: a letter in English to yourself on day one of the journey.'),
+      project: B('مشروع التخرج النهائي: (1) mock test كامل وجدول self-assessment، (2) error log بخطة علاج ونتيجتها، (3) writing portfolio منشور بـ 8 مستندات وstyle sheet ومقارنة قبل وبعد، (4) أداء شفهي متسجّل (عرض + أسئلة + impromptu + 3 تمثيليات)، (5) نظام إنجليزي مدى الحياة وlearning plan للسنة الجاية، و(6) جلسة شرح لحد بيتعلم. وفي الآخر: رسالة بالإنجليزي لنفسك في أول يوم من الرحلة.', 'The final capstone: (1) a full mock test and a self-assessment table, (2) an error log with a treatment plan and its result, (3) a published writing portfolio of 8 documents with a style sheet and a before-and-after comparison, (4) a recorded spoken performance (presentation + questions + impromptu + 3 role-plays), (5) a lifelong C2 system and a learning plan for next year, and (6) a session teaching a learner. And finally: a letter in English to yourself on day one of the journey.'),
       test: [
         Q(B('أول سطر في إيميل لمدير تنفيذي:', 'The first line of an email to an executive:'), ['the recommendation and the ask', 'a long background', 'Hope you are well, I am writing to…'], 0, B('BLUF.', 'BLUF.')),
         Q(B('الصح:', 'Correct:'), ['We discussed the scope.', 'We discussed about the scope.', 'We discussed on the scope.'], 0, B('غلط متجذر.', 'A fossilised error.')),

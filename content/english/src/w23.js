@@ -1,7 +1,7 @@
 // Week 23 — Your portfolio and LinkedIn.
 const B = (ar, en) => ({ ar, en });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('البورتفوليو وLinkedIn', 'Your portfolio and LinkedIn'),
   goal: B('تبني بورتفوليو وبروفايل LinkedIn بالإنجليزي بيبيع شغلك، وتكتب case study لمشروع، وتعمل networking ودردشة عادية مع زمايل من بلاد تانية.',
           'Build an English portfolio and LinkedIn profile that sell your work, write a project case study, and network and make small talk with colleagues from other countries.'),

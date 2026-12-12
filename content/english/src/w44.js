@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1 → C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('مصطلحات الذكاء الاصطناعي والسحابة والأمان ومشروع الشهر', 'The vocabulary of AI, cloud and security + month project'),
   goal: B('تتكلم بثقة ودقة عن أنظمة الذكاء الاصطناعي والبنية السحابية والأمان مع مهندسين ومديرين وعملاء: المصطلحات المتقدمة، اللغة المستخدمة في التقارير والعقود، وإزاي تشرحها لحد مش تقني — وتسلّم مشروع الشهر الحادي عشر.',
           'Talk confidently and precisely about AI systems, cloud infrastructure and security with engineers, managers and clients: the advanced terms, the language used in reports and contracts, and how to explain it all to non-technical people — and deliver the month 11 project.'),

@@ -4,10 +4,10 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('الكتابة للمديرين التنفيذيين', 'Writing for executives'),
-  goal: B('تكتب لمدير تنفيذي معندوش غير دقيقتين: الخلاصة في الأول، رسالة واحدة واضحة، قضية بيزنس بالأرقام، مذكرة قرار باختيارات وتوصية، وتحديث ربع سنوي يتقري في نظرة — بإنجليزي مستوى C2.',
-          'Write for an executive who has two minutes: the bottom line first, one clear message, a business case in numbers, a decision memo with options and a recommendation, and a quarterly update readable at a glance — in C2-level English.'),
+  goal: B('تكتب لمدير تنفيذي معندوش غير دقيقتين: الخلاصة في الأول، رسالة واحدة واضحة، قضية بيزنس بالأرقام، مذكرة قرار باختيارات وتوصية، وتحديث ربع سنوي يتقري في نظرة — بإنجليزي دقيق ومختصر.',
+          'Write for an executive who has two minutes: the bottom line first, one clear message, a business case in numbers, a decision memo with options and a recommendation, and a quarterly update readable at a glance — in precise, concise English.'),
   days: [
     { title: B('عقلية المدير التنفيذي', 'The executive mindset'),
       goal: B('تفهم المدير التنفيذي بيقرا إزاي وليه.', 'Understand how and why executives read.'),

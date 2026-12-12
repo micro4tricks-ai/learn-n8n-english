@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('مستندات التصميم والمقترحات', 'Design docs and proposals'),
   goal: B('تكتب مستند تصميم ومقترح تقني بالإنجليزي يقنع فريق أو عميل: هيكل واضح، وأهداف وحدود دقيقة، ومقارنة بدائل بلغة الموازنة، وطلب واضح، واستقبال الملاحظات والرد عليها.',
           'Write a design doc and a technical proposal in English that convince a team or a client: a clear structure, precise goals and limits, comparing alternatives in the language of trade-offs, a clear ask, and receiving and answering feedback.'),

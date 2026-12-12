@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('إدارة الاجتماعات', 'Running meetings'),
   goal: B('تدير اجتماع بالإنجليزي من أوله لآخره: تحضير بهدف وجدول، افتتاح وإدارة الوقت، مشاركة الكل، الوصول لقرار، وختام بمحضر وخطوات واضحة.',
           'Run a meeting in English from start to finish: preparation with an objective and agenda, opening and managing time, involving everyone, reaching a decision, and closing with minutes and clear actions.'),

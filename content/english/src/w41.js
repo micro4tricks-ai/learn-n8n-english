@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1 → C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('التعبيرات الاصطلاحية والأفعال المركبة في التِك', 'Idioms and phrasal verbs in tech'),
   goal: B('تفهم وتستخدم اللغة اللي الفرق التقنية بتتكلمها فعلًا في الاجتماعات والسلاك: أفعال مركبة لدورة حياة البرنامج وحل المشاكل، تعبيرات البيزنس والتِك، وإمتى تتجنبها وتكتب بإنجليزي بسيط عشان جمهور دولي.',
           'Understand and use the language tech teams really speak in meetings and on Slack: phrasal verbs for the software lifecycle and problem-solving, business and tech idioms, and when to avoid them and write plain English for an international audience.'),

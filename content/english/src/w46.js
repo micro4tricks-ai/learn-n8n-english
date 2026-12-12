@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('مقابلات المستوى السينيور', 'Senior-level interviews'),
   goal: B('تعدّي مقابلات الوظايف الكبيرة بالإنجليزي: تحكي مسيرتك كقصة تأثير، تقود مقابلة system design بصوت عالي، تحكي قصص قيادة وفشل بنضج، تسأل أسئلة ذكية وتلاحظ العلامات الحمرا، وتتفاوض على العرض كله مش المرتب بس.',
           'Pass senior job interviews in English: tell your career as a story of impact, lead a system design interview out loud, tell leadership and failure stories with maturity, ask smart questions and spot red flags, and negotiate the whole offer, not just the salary.'),

@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'B2 → C1',
+  level: 'B2',
   title: B('تقارير الأعطال والـ postmortems ومشروع الشهر', 'Incident reports, postmortems and the month project'),
   goal: B('تتواصل بالإنجليزي وقت العطل وبعده بهدوء ودقة: تحديثات حالة واضحة، تقرير postmortem من غير لوم، جدول زمني دقيق، لغة الأسباب، وخطوات متابعة قابلة للتنفيذ.',
           'Communicate in English during and after an outage calmly and precisely: clear status updates, a blameless postmortem, an exact timeline, the language of causes, and actionable follow-up items.'),

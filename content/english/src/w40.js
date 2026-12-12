@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('دعم العملاء والمحادثات الصعبة ومشروع الشهر', 'Customer support, hard conversations and the month project'),
   goal: B('تتعامل مع أصعب لحظات الشغل الحر بالإنجليزي: ردود دعم إنسانية ومحددة، عميل غاضب تهدّيه، أخبار وحشة تقولها بصراحة، «لأ» بتحمي حدودك من غير ما تخسر العميل، واعتذار حقيقي — وتسلّم مشروع شهر الإنجليزي للفري لانسرز.',
           'Handle the hardest moments of freelance work in English: human and specific support replies, calming an angry client, delivering bad news honestly, a «no» that protects your boundaries without losing the client, and a sincere apology — and deliver the freelancer-English month project.'),

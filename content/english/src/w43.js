@@ -4,7 +4,7 @@ const L = (h, p, ex) => ({ h, p, ex });
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
-  level: 'C1 → C2',
+  level: { ar: 'مهارات متقدمة', en: 'Advanced skills' },
   title: B('قواعد متقدمة للدقة', 'Advanced grammar for precision'),
   goal: B('تستخدم القواعد اللي بتفرّق الكاتب المتمكن: الشرط المختلط والمقلوب، التوكيد بالـ cleft والقلب، الجمل المختصرة، التخلص من الغموض، والإيجاز — عشان تقول اللي تقصده بالظبط في سطور أقل.',
           'Use the grammar that marks a skilled writer: mixed and inverted conditionals, emphasis with cleft sentences and inversion, reduced clauses, removing ambiguity, and concision — so you say exactly what you mean in fewer lines.'),
