@@ -178,7 +178,7 @@ const checks = {
   },
   async progress({ doc, w }, where){
     check(doc.querySelectorAll('#summary .ach-track').length === 5, where + ': a card per journey and one for workplace English');
-    check(/مفيش شهادات|No certificates/.test(doc.querySelector('#certs').textContent), where + ': no certificates at first');
+    check(/لا توجد إنجازات|Nothing here yet/.test(doc.querySelector('#certs').textContent), where + ': no certificates at first');
     // week 1 and the month-1 exam passed → one certificate, with the name typed above
     const t = Date.UTC(2026, 9, 1);
     w.localStorage.setItem('journey_n8n_v1', JSON.stringify({ done: { pw01d1_0: true }, answers: {}, tests: { 'w01-test': [{ score: 9, total: 10, at: t }], 'm1-exam': [{ score: 4, total: 10, at: t }, { score: 16, total: 20, at: t + 1 }] }, updatedAt: t }));
@@ -194,7 +194,9 @@ const checks = {
     w.SITE.setItem('done', 'a2:greet', { s: 5, n: 5 }); w.SITE.setItem('done', 'a2:standup', { s: 4, n: 5 });
     w.SITE.setItem('done', 'work-exam:a2', { s: 18, n: 20, day: '2026-10-26' });
     check(/2 (من|of) 27/.test(doc.querySelectorAll('#summary .ach-track')[4].textContent), where + ': workplace English modules counted');
-    check(doc.querySelectorAll('#certs .cert').length === 2 && /A2/.test(doc.querySelectorAll('#certs .cert')[1].textContent), where + ': a workplace English certificate');
+    const certs = [...doc.querySelectorAll('#certs .cert')];
+    check(certs.length === 2 && /إنجليزي الشغل|Workplace English/.test(certs[1].textContent), where + ': a workplace English badge');
+    check(certs.every(c => c.querySelector('.cert-disclaimer') && !/\b[ABC][12]\b/.test(c.textContent)), where + ': every badge says it is not accredited and names no CEFR level');
   }
 };
 
