@@ -43,6 +43,9 @@ function journeyChecks(doc, w, where) {
   check(doc.querySelector('.jr-week[data-week="2"]').classList.contains('locked'), where + ': week 2 locked');
   check(doc.querySelectorAll('#jrTabs .day-tab').length === 6, where + ': 6 day tabs');
   check(doc.querySelectorAll('#jrTabs .day-tab.locked').length === 5, where + ': days 2-6 locked at start');
+  check(doc.querySelector('.day-feedback a[href*="/issues/new?title="]'), where + ': a day offers a mistake report');
+  doc.querySelector('.day-feedback [data-jvote="up"]').click();
+  check(doc.querySelector('.day-feedback [data-jvote="up"]').getAttribute('aria-pressed') === 'true', where + ': the day vote is kept');
   // finish days 1-5 through the UI
   const week = J.weeks[J.track()][1];
   for (const day of week.days.slice(0, 5)) {
@@ -68,6 +71,7 @@ function journeyChecks(doc, w, where) {
   answer(true);
   doc.querySelector('#jrDay [data-jsubmit]').click();
   check(doc.querySelector('.jr-result.pass'), where + ': full score passes');
+  check(doc.querySelector('.jr-actions [data-jshare]'), where + ': a passed week can be shared');
   check(!doc.querySelector('.jr-week[data-week="2"]').classList.contains('locked'), where + ': week 2 opens after passing');
   check(J.getProgress().tests['w01-test'].length === 2, where + ': both attempts recorded');
   doc.querySelector('.jr-week[data-week="2"]').click();

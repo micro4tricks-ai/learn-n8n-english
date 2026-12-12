@@ -358,7 +358,7 @@
           'Completed the «' + tn + '» journey: ' + N() + ' weeks and ' + M.span.days + ' days, ' + N() + ' weekly tests, ' + (LAST() - 1) + ' monthly exams, and the final exam with a best score of ' + pct + '%.')) + '</p>' +
         '<p class="mono">' + new Date(at ? at.at : Date.now()).toISOString().slice(0, 10) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' +
         '<p class="cert-disclaimer">' + esc(B('هذه إفادة ذاتية من موقع تعليمي مجاني. ليست شهادة معتمدة من جهة تعليمية أو مهنية، ولا تُعد مؤهلاً رسمياً.', 'This is a self-study record from a free learning site. It is not an accredited certificate and is not a formal qualification.')) + '</p>' +
-        '<button type="button" class="ghost-btn" data-jprint>' + B('اطبع الإفادة', 'Print the record') + '</button></div>';
+        '<button type="button" class="ghost-btn" data-jprint>' + B('اطبع الإفادة', 'Print the record') + '</button> ' + shareBtn(B('أتممت رحلة «' + tn + '» (' + N() + ' أسبوعاً) 🎓', 'I completed the «' + tn + '» journey (' + N() + ' weeks) 🎓')) + '</div>';
     }
     M.main.innerHTML = h;
   }
@@ -477,8 +477,28 @@
       (answered ? ' <button type="button" class="ghost-btn" data-jreset>' + T('امسح الإجابات وجاوب تاني') + '</button>' : '') + '</div>';
     h += block(++step, T('اختبار اليوم'), qh);
     if(st.done) h += '<button type="button" class="link-btn jr-next" data-jnext>' + (day.d === 5 ? T('يوم الاختبار') : TF('اليوم {d}', { d: day.d + 1 })) + ' ' + T('←') + '</button>';
+    h += feedbackRow(w, day);
     box.innerHTML = h;
     if(M.opts.onDay) M.opts.onDay(w, day);
+  }
+  // was the day useful, and a way to report a mistake (a prefilled GitHub issue; nothing is sent by itself)
+  var REPO = 'https://github.com/micro4tricks-ai/learn-n8n-english';
+  function fbVotes(){ try{ return JSON.parse(localStorage.getItem('site_day_votes')) || {}; }catch(e){ return {}; } }
+  function feedbackRow(w, day){
+    var id = M.track + '/w' + pad(w.n) + 'd' + day.d, v = fbVotes()[id];
+    var title = 'Problem in ' + M.track + ' week ' + w.n + ' day ' + day.d;
+    var body = B('ما الخطأ؟ انسخ الجملة أو السؤال هنا:', 'What is wrong? Paste the sentence or question here:') + '\n\n\n---\n' + id;
+    var btn = function(x, label){ return '<button type="button" class="ghost-btn" data-jvote="' + x + '" aria-pressed="' + (v === x) + '">' + label + '</button>'; };
+    return '<div class="day-feedback"><span>' + esc(v ? B('شكراً على رأيك.', 'Thanks for the feedback.') : B('هل أفادك هذا اليوم؟', 'Was this day useful?')) + '</span>' +
+      btn('up', '👍 ' + esc(B('مفيد', 'Useful'))) + btn('down', '👎 ' + esc(B('غير مفيد', 'Not useful'))) +
+      '<a href="' + esc(REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body)) + '" target="_blank" rel="noopener">' + esc(B('أبلغ عن خطأ', 'Report a mistake')) + ' ↗</a></div>';
+  }
+  function shareBtn(text){ return '<button type="button" class="ghost-btn" data-jshare="' + esc(text) + '">↗ ' + esc(B('شارك', 'Share')) + '</button>'; }
+  function share(text){
+    var url = location.origin + location.pathname;
+    if(navigator.share){ navigator.share({ text: text, url: url }).catch(function(){}); return; }
+    if(M.opts.copy) M.opts.copy(text + ' ' + url); else if(navigator.clipboard) navigator.clipboard.writeText(text + ' ' + url);
+    if(window.SITE && SITE.toast) SITE.toast(B('نُسخ النص والرابط', 'Text and link copied'));
   }
   // options are shown in a stable shuffled order (most correct answers are written first in the sources)
   function optOrder(q, key){ return window.SITE && SITE.order ? SITE.order(q.o.length, M.track + ':' + key) : q.o.map(function(_, i){ return i; }); }
@@ -550,6 +570,7 @@
             : skip ? esc(B('أقل من 85%. ادرس أيام الأسبوع، ثم ادخل الاختبار العادي.', 'Under 85%. Study the week’s days, then take the normal test.'))
             : esc(B('أقل من 70% حتى الآن. راجع الأسئلة التي أخطأت فيها ثم أعد الاختبار.', 'Under 70% so far. Go over what you missed, then retake the test.'))) + '</div>' +
           '<div class="jr-actions">' + (ok && skip ? '' : '<button type="button" class="ghost-btn" data-jretake>' + T('أعد الاختبار') + '</button>') +
+          (ok ? shareBtn(B('أنهيت الأسبوع ' + w.n + ' في رحلة المبرمج 🎉', 'I passed week ' + w.n + ' of Developer Journey 🎉')) : '') +
           (ok && w.n % 4 === 0 && examOpen(w.n / 4) ? '<button type="button" class="ghost-btn" data-exam="' + (w.n / 4) + '">' +
             (w.n === N() ? '🎓 ' + T('الامتحان النهائي') : '📝 ' + TF('امتحان الشهر {n}', { n: w.n / 4 })) + '</button>' : '') +
           (ok && w.n < N() ? '<button type="button" class="link-btn" data-jweek="' + (w.n + 1) + '">' + TF('ابدأ الأسبوع {n}', { n: w.n + 1 }) + ' ' + T('←') + '</button>' : '') + '</div>';
@@ -586,6 +607,7 @@
   function onClick(e){
     var t = e.target.closest ? e.target.closest('button') : null;
     if(!t || !M.el.contains(t) || t.disabled) return;
+    if(t.dataset.jshare){ share(t.dataset.jshare); return; }
     if(t.hasAttribute('data-jtoday')){ selectWeek(currentWeek(), true); return; }
     if(t.hasAttribute('data-jside')){
       var open = M.el.classList.toggle('side-open');
@@ -620,6 +642,16 @@
       return;
     }
     var day = w.days[M.selDay - 1];
+    if(t.dataset.jvote){
+      var votes = fbVotes(), id = M.track + '/w' + pad(w.n) + 'd' + day.d;
+      if(votes[id] === t.dataset.jvote) return;
+      votes[id] = t.dataset.jvote;
+      if(window.SITE && SITE.write) SITE.write('site_day_votes', JSON.stringify(votes));
+      // an anonymous count in the visit counter, nothing about the learner
+      if(window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: 'vote/' + id + '/' + t.dataset.jvote, event: true });
+      renderDay(w);
+      return;
+    }
     if(t.hasAttribute('data-jvs')){
       var vpre = t.parentNode.previousElementSibling;
       SITE.openInEditor(vpre.innerText, t.getAttribute('data-jvs'), M.track + '-w' + pad(M.selWeek) + '-d' + M.selDay);
