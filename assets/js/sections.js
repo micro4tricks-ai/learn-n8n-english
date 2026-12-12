@@ -79,6 +79,13 @@
   function favKey(sec, it){ return sec.id + ':' + it.id; }
   function isFav(sec, it){ var f = S.get('fav')[favKey(sec, it)]; return !!(f && !f.del); }
 
+  // ---------- text: headed blocks of small markdown (policy, about, changelog) ----------
+  X.type('text', function(el, sec){
+    el.innerHTML = '<div class="prose">' + (sec.items || []).map(function(it){
+      return (it.h ? '<h3>' + esc(L(it.h)) + '</h3>' : '') + S.md(it.body);
+    }).join('') + '</div>';
+  });
+
   // ---------- cards ----------
   X.type('cards', function(el, sec){
     var cats = sec.cats || [], tab = 'all', q = '', open = {};

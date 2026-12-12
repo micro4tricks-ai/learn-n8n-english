@@ -591,6 +591,15 @@
 
   // ---------- comments (giscus) and analytics (GoatCounter), both off until configured ----------
   var CFG = window.SITE_CONFIG || {};
+  function commentsTheme(){
+    var t = document.documentElement.getAttribute('data-theme');
+    if(!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return t;
+  }
+  document.addEventListener('site:theme', function(){
+    var f = document.querySelector('iframe.giscus-frame');
+    if(f && f.contentWindow) f.contentWindow.postMessage({ giscus: { setConfig: { theme: commentsTheme() } } }, 'https://giscus.app');
+  });
   S.comments = function(el, term){
     var g = CFG.giscus;
     if(!el || !g || !g.repoId || !g.categoryId) return false;
@@ -598,7 +607,7 @@
     var s = document.createElement('script');
     s.src = 'https://giscus.app/client.js';
     var attrs = { repo: g.repo, 'repo-id': g.repoId, category: g.category, 'category-id': g.categoryId, mapping: 'specific', term: term,
-      strict: '1', 'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top', theme: 'light', lang: LANG, loading: 'lazy' };
+      strict: '1', 'reactions-enabled': '1', 'emit-metadata': '0', 'input-position': 'top', theme: commentsTheme(), lang: LANG, loading: 'lazy' };
     Object.keys(attrs).forEach(function(k){ s.setAttribute('data-' + k, attrs[k]); });
     s.crossOrigin = 'anonymous'; s.async = true;
     el.appendChild(s);
@@ -627,7 +636,7 @@
     var s = document.createElement('script');
     s.async = true;
     s.setAttribute('data-goatcounter', 'https://' + CFG.goatcounter + '.goatcounter.com/count');
-    s.src = 'https://gc.zgo.at/count.js';
+    s.src = 'assets/js/vendor/goatcounter.js';   // self-hosted copy of gc.zgo.at/count.js (ISC)
     document.head.appendChild(s);
   }
 

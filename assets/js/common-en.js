@@ -212,5 +212,7 @@ window.I18N_ADD && I18N_ADD({
  "📈 من الصفر لأول عمل": "📈 Zero to first job",
  "مشروع واختبار كل أسبوع، وامتحان نهائي بإفادة إتمام ذاتية": "A project and a test every week, and a final exam with a self-study completion record",
  "📈 من A2 إلى B2 عملي": "📈 A2 to practical B2",
- "أربع رحلات تعلم مجانية بالعربي والإنجليزي، كل واحدة 12 شهراً من البداية حتى الجاهزية لأول عمل: أتمتة n8n، وبايثون، وجافاسكريبت والويب، والإنجليزي التقني للمبرمجين.": "Four free learning journeys in Arabic and English, each 12 months from the start to ready for a first job: n8n automation, Python, JavaScript and the web, and technical English for developers."
+ "أربع رحلات تعلم مجانية بالعربي والإنجليزي، كل واحدة 12 شهراً من البداية حتى الجاهزية لأول عمل: أتمتة n8n، وبايثون، وجافاسكريبت والويب، والإنجليزي التقني للمبرمجين.": "Four free learning journeys in Arabic and English, each 12 months from the start to ready for a first job: n8n automation, Python, JavaScript and the web, and technical English for developers.",
+ "تواصل معنا": "Contact us",
+ "الكود برخصة MIT، والمحتوى التعليمي برخصة CC BY-NC-SA 4.0": "Code under the MIT licence, learning content under CC BY-NC-SA 4.0"
 });

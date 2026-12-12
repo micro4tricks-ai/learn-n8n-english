@@ -59,6 +59,7 @@
     if((next === 'dark') === !!(sysDark && sysDark.matches)){ root.removeAttribute('data-theme'); try{ localStorage.removeItem('site_theme'); }catch(x){} }
     else { root.setAttribute('data-theme', next); set('site_theme', next); }
     paintTheme();
+    try{ document.dispatchEvent(new CustomEvent('site:theme')); }catch(x){}
   });
   if(sysDark && sysDark.addEventListener) sysDark.addEventListener('change', paintTheme);
   paintTheme();

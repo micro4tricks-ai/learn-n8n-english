@@ -19,12 +19,13 @@ pages.forEach(p => {
     const v = u.match(/\?v=(\w+)/); if(v) version = v[1];
   }
 });
+fs.readdirSync(path.join(ROOT, 'assets/fonts')).filter(f => f.endsWith('.woff2')).forEach(f => all.add('assets/fonts/' + f));
 // files a script loads on demand (not named in any page): the search index, the review deck, the lab's sql.js
 ['assets/data/search-index.js', 'assets/data/deck.js', 'assets/js/vendor/supabase.js', 'content/python/terms.js', 'content/js/terms.js', 'assets/js/vendor/sqljs/sql-wasm.js', 'assets/js/vendor/sqljs/sql-wasm.wasm'].forEach(f => all.add(f + '?v=' + version));
 [...all].filter(f => f.endsWith('?v=__V__')).forEach(f => { all.delete(f); all.add(f.replace('__V__', version)); });
 [...all].forEach(f => { const p = f.split('?')[0]; if(p !== './' && !fs.existsSync(path.join(ROOT, p))) { console.error('missing file: ' + p); process.exitCode = 1; } });
 // the shared shell: pages, the stylesheet, icons and the scripts every page loads
-const SHELL = /^(\.\/|[\w-]+\.html|manifest\.webmanifest|assets\/(icons\/|favicon|logo|css\/site\.css)|assets\/js\/(i18n|site|sections|ui|plan|account|config)\.js|content\/pages\.js)/;
+const SHELL = /^(\.\/|[\w-]+\.html|manifest\.webmanifest|assets\/(icons\/|fonts\/|favicon|logo|css\/site\.css)|assets\/js\/(i18n|site|sections|ui|plan|account|config)\.js|content\/pages\.js)/;
 const files = [...all].filter(f => SHELL.test(f)).sort(), lazy = [...all].filter(f => !SHELL.test(f)).sort();
 const size = list => list.reduce((n, f) => n + (f === './' ? 0 : fs.statSync(path.join(ROOT, f.split('?')[0])).size), 0);
 const tpl = fs.readFileSync(path.join(__dirname, 'sw.template.js'), 'utf8');

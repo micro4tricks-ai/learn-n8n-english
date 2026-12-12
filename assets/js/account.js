@@ -9,6 +9,8 @@
 
   function T(s){ return window.T ? window.T(s) : s; }
   function TF(s, v){ return window.TF ? window.TF(s, v) : s; }
+  function B(ar, en){ return window.LANG === 'en' ? en : ar; }
+  function privacyLink(){ return '<a href="privacy.html">' + esc(B('سياسة الخصوصية', 'privacy policy')) + '</a>'; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 
   // The Supabase library (about 200 KB) loads only when it is needed: a saved session, an email link being
@@ -31,6 +33,7 @@
     try{ return !!localStorage.getItem('journey-auth'); }catch(e){ return false; }
   }
   var user = null, pendingEmail = '', status = 'idle', lastSync = 0, lastError = '';
+  var del = 0, wipe = false;   // account deletion: 0 idle, 1 asked, 2 asked again
 
   // ---------------- UI ----------------
   var btn = document.createElement('button');
@@ -60,7 +63,7 @@
         '<p class="acct-status" role="status">' + esc(statusLine()) + '</p>' +
         '<div class="acct-row"><button type="button" class="link-btn" data-a="sync">' + T('زامن دلوقتي') + '</button>' +
         '<button type="button" class="ghost-btn" data-a="out">' + T('اخرج') + '</button></div>' +
-        '<p class="sub-note">' + T('لما تخرج، تقدمك بيفضل على الجهاز ده، ونسخته الأونلاين بتفضل محفوظة في حسابك.') + '</p>';
+        '<p class="sub-note">' + T('لما تخرج، تقدمك بيفضل على الجهاز ده، ونسخته الأونلاين بتفضل محفوظة في حسابك.') + '</p>' + deleteBox() + '<p class="sub-note">' + privacyLink() + '</p>';
     }else if(pendingEmail){
       h += '<p>' + TF('بعتنا رابط دخول على {e}. افتح الإيميل ودوس على الرابط وهتدخل على طول. ولو الإيميل فيه كود أرقام، اكتبه هنا.', { e: '<b>' + esc(pendingEmail) + '</b>' }) + '</p>' +
         '<form data-f="code"><label for="acctCode">' + T('الكود (لو وصلك)') + '</label>' +
@@ -72,12 +75,46 @@
         '<form data-f="email"><label for="acctEmail">' + T('الإيميل') + '</label>' +
         '<input id="acctEmail" class="acct-in" type="email" autocomplete="email" dir="ltr" required>' +
         '<div class="acct-row"><button type="submit" class="link-btn">' + T('ابعت رابط الدخول') + '</button></div></form>' +
+        '<p class="sub-note">' + esc(B('بإرسال الرابط توافق على حفظ بريدك وتقدمك كما تشرح ', 'By sending the link you agree that your email and progress are stored as described in the ')) + privacyLink() + '.</p>' +
         '<p class="sub-note">' + T('الحساب اختياري. من غيره تقدمك بيتحفظ في المتصفح بس.') + '</p>';
     }
     h += '<p class="acct-msg" role="alert">' + esc(lastError) + '</p>';
     dlg.innerHTML = h;
   }
+  function deleteBox(){
+    if(!del) return '<div class="acct-row"><button type="button" class="ghost-btn" data-a="del">' + esc(B('احذف حسابي وبياناتي', 'Delete my account and data')) + '</button></div>';
+    return '<div class="acct-del" role="group"><p class="lock-note">' + esc(del === 1
+        ? B('سيُحذف حسابك وكل ما حُفظ أونلاين نهائياً. هل أنت متأكد؟', 'Your account and everything saved online will be deleted for good. Are you sure?')
+        : B('تأكيد أخير: لا يمكن التراجع بعد الضغط.', 'Last check: this cannot be undone.')) + '</p>' +
+      '<label><input type="checkbox" data-wipe' + (wipe ? ' checked' : '') + '> ' + esc(B('امسح أيضاً التقدم المحفوظ على هذا الجهاز', 'Also clear the progress saved on this device')) + '</label>' +
+      '<div class="acct-row"><button type="button" class="link-btn" data-a="del">' + esc(del === 1 ? B('نعم، احذف', 'Yes, delete') : B('احذف نهائياً', 'Delete for good')) + '</button>' +
+      '<button type="button" class="ghost-btn" data-a="nodel">' + esc(B('إلغاء', 'Cancel')) + '</button></div></div>';
+  }
+  function clearDevice(){
+    var keys = [];
+    for(var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if(/^(site_(?!lang|theme|zoom)|journey_|eng_plan|n8n_plan)/.test(k)) keys.push(k); }
+    keys.forEach(function(k){ localStorage.removeItem(k); });
+  }
+  function deleteAccount(){
+    clearTimeout(timer);
+    ready().then(function(c){
+      return c.rpc('delete_my_account').then(function(r){
+        if(r.error) throw r.error;
+        return c.auth.signOut({ scope: 'local' });
+      });
+    }).then(function(){
+      if(wipe) clearDevice();
+      user = null; del = 0; lastSync = 0; status = 'idle';
+      window.SITE.toast(B('حُذف حسابك وبياناته.', 'Your account and its data were deleted.'));
+      if(wipe) setTimeout(function(){ location.reload(); }, 900); else render();
+    }, function(e){
+      del = 0;
+      lastError = B('تعذّر الحذف الآن. راسلنا عبر صفحة المشروع على GitHub لنحذفه يدوياً. ', 'Deleting failed for now. Ask through the project page on GitHub and we will delete it by hand. ') + ((e && e.message) || '');
+      render();
+    });
+  }
   function open(){
+    del = 0; wipe = false;
     lastError = '';
     ready().catch(function(e){ fail(e); });
     render();
@@ -96,8 +133,11 @@
     if(act === 'close') close();
     if(act === 'back'){ pendingEmail = ''; lastError = ''; render(); }
     if(act === 'sync') syncNow();
+    if(act === 'del'){ if(del < 2){ del++; render(); } else deleteAccount(); }
+    if(act === 'nodel'){ del = 0; render(); }
     if(act === 'out') ready().then(function(c){ return c.auth.signOut(); }).then(function(){ user = null; lastSync = 0; status = 'idle'; render(); }, fail);
   });
+  dlg.addEventListener('change', function(e){ if(e.target.hasAttribute && e.target.hasAttribute('data-wipe')) wipe = e.target.checked; });
   dlg.addEventListener('submit', function(e){
     e.preventDefault();
     var f = e.target.getAttribute('data-f');
