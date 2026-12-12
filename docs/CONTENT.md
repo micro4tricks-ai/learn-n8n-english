@@ -104,7 +104,7 @@ Rules the validator enforces (`node tools/test_content.js`, also part of `npm te
 - Every word is unique within a track: check before you add one (the build tells you which week already teaches it).
 - Examples are written for this site. Topics may follow a reference book, but never copy its text or examples; link to free or official resources only.
 - Sample keys and secrets must never look like a real provider’s format (use `example-…` values).
-- Arabic is Egyptian and plain; English is simple and correct. The `why` of every question explains the right answer, not just repeats it.
+- Interface text, headings and descriptions are Modern Standard Arabic (not dialect). Lessons may stay Egyptian, in plain words. English is simple and correct. The `why` of every question explains the right answer, not just repeats it.
 - Test questions check the week's goals, not trivia. Mix recall, reading code/text, and "what would you do" questions.
 
 ## 5. Check your work
