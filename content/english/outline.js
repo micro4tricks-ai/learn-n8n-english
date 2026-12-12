@@ -15,7 +15,7 @@ JOURNEY.outline({
   { n: 9, level: { ar: 'مهارات متقدمة', en: 'Advanced skills' }, title: { ar: 'التحدث والقيادة', en: 'Speaking and leading' } },
   { n: 10, level: { ar: 'مهارات متقدمة', en: 'Advanced skills' }, title: { ar: 'إنجليزي البيزنس للفريلانسر', en: 'Business English for freelancers' } },
   { n: 11, level: { ar: 'مهارات متقدمة', en: 'Advanced skills' }, title: { ar: 'الطلاقة والدقة', en: 'Fluency and nuance' } },
-  { n: 12, level: { ar: 'مهارات متقدمة', en: 'Advanced skills' }, title: { ar: 'تواصل الخبراء', en: 'Expert communication' } }
+  { n: 12, level: { ar: 'مهارات متقدمة', en: 'Advanced skills' }, title: { ar: 'التواصل المتقدم', en: 'Advanced communication' } }
  ],
  weeks: [
   { ar: 'أول خطوة: أخطاء قصيرة وأفعال الكمبيوتر وجمل بسيطة', en: 'First steps: short errors, computer verbs and simple sentences' },

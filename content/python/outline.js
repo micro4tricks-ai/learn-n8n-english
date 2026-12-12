@@ -15,7 +15,7 @@ JOURNEY.outline({
   { n: 9, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'أتمتة الويب والـ APIs المتقدمة', en: 'Advanced web automation and APIs' } },
   { n: 10, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'هندسة الذكاء الاصطناعي', en: 'AI engineering' } },
   { n: 11, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الجودة والمعمارية', en: 'Quality and architecture' } },
-  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الخبير في الإنتاج', en: 'The expert in production' } }
+  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الاحتراف في الإنتاج', en: 'Professional work in production' } }
  ],
  weeks: [
   { ar: 'البداية: Python والمتغيرات والأنواع', en: 'Getting started: Python, variables and types' },

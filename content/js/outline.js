@@ -15,7 +15,7 @@ JOURNEY.outline({
   { n: 9, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'الباك إند والبيانات', en: 'Back-end and data' } },
   { n: 10, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الذكاء الاصطناعي والإضافات', en: 'AI and extensions' } },
   { n: 11, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الأداء والمعمارية والأمان', en: 'Performance, architecture and security' } },
-  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الخبير في الإنتاج', en: 'The expert in production' } }
+  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الاحتراف في الإنتاج', en: 'Professional work in production' } }
  ],
  weeks: [
   { ar: 'البداية: جافاسكريبت في المتصفح وNode والمتغيرات والأنواع', en: 'Getting started: JavaScript in the browser and Node, variables and types' },

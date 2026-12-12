@@ -76,6 +76,11 @@ assert.notDeepStrictEqual(a1, b1);
 assert.strictEqual(new Set(a1).size, 20);
 [1, 2, 3, 4].forEach(n => assert.strictEqual(a1.filter(id => id.startsWith('w0' + n)).length, 5));
 assert.strictEqual(J.drawExam('n8n', 12, 7).length, 48);
+// questions already met come last, so an exam is made of new ones while a week has enough of them
+{ const seen = J.seenQuestions({ answers: { qw01d1_0: 0 }, tests: { 'w01-test': [{ qs: [0, 1] }], 'm1-exam': [{ qs: ['w02t3'] }] } });
+  assert.deepStrictEqual(Object.keys(seen).sort(), ['w01d1q0', 'w01t0', 'w01t1', 'w02t3']);
+  const first = J.drawExam('n8n', 1, 42), all = {}; first.forEach(i => all[i] = 1);
+  assert.ok(J.drawExam('n8n', 1, 42, all).every(i => !all[i])); }
 assert.strictEqual(J.drawExam('n8n', 6, 7).length, 20);
 assert.deepStrictEqual(J.span('n8n'), { weeks: 48, months: 12, days: 288 });
 assert.strictEqual(J.question('n8n', 'w03t5').q, '3-t-5');

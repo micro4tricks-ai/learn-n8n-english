@@ -100,7 +100,7 @@ Content is written from the topics of a large reference shelf of programming boo
 | 9 | 33–36 | Professional | Advanced AI automation: multi-agent systems, evaluation and guardrails, custom MCP tools, voice and vision |
 | 10 | 37–40 | Advanced | Engineering n8n from the inside: custom nodes, the API, performance, observability |
 | 11 | 41–44 | Advanced | Enterprise, security and scale: privacy, HA/DR, Kubernetes |
-| 12 | 45–48 | Advanced | The expert: selling, agency operations, leading, capstone |
+| 12 | 45–48 | Advanced | Going professional: selling, agency operations, leading, capstone |
 
 Also on the page: **worked workflows** from real work, a glossary with flashcards, common errors explained, links to the cheat sheets and the other journeys, and a library of free resources.
 
@@ -119,7 +119,7 @@ Also on the page: **worked workflows** from real work, a glossary with flashcard
 | 9 | 33–36 | Professional | Advanced web automation and APIs: Playwright, scraping ethics, FastAPI, integrations |
 | 10 | 37–40 | Advanced | AI engineering: embeddings and RAG, agents, evals, MCP servers |
 | 11 | 41–44 | Advanced | Quality and architecture: performance, design patterns, testing in depth, security |
-| 12 | 45–48 | Advanced | The expert in production: CI/CD and containers, cloud, observability, capstone |
+| 12 | 45–48 | Advanced | Professional work in production: CI/CD and containers, cloud, observability, capstone |
 
 Most examples have a **Run** button: Python runs in the browser (Pyodide, with pandas, sqlite3, Beautiful Soup and matplotlib), and HTML/JavaScript run in a sandboxed frame. You can edit the code and feed `input()`. Also on the page: a glossary by month, printable cheat sheets, automation projects, common errors explained and a library of free books, courses and docs.
 
@@ -138,7 +138,7 @@ Most examples have a **Run** button: Python runs in the browser (Pyodide, with p
 | 9 | 33–36 | Professional | Back-end and data: SQL with node:sqlite, auth, real time, queues |
 | 10 | 37–40 | Advanced | AI and extensions: the Claude API, MCP servers, custom n8n nodes, browser extensions |
 | 11 | 41–44 | Advanced | Performance, architecture and security: the event loop and streams, patterns, web security, the edge |
-| 12 | 45–48 | Advanced | The expert in production: Docker, CI/CD and monitoring, freelancing, capstone |
+| 12 | 45–48 | Advanced | Professional work in production: Docker, CI/CD and monitoring, freelancing, capstone |
 
 Browser examples run on the page; Node.js and TypeScript examples are checked in Node and come with a note on how to run them on your computer (`node main.mjs` / `node main.ts`).
 
@@ -157,7 +157,7 @@ Browser examples run on the page; Node.js and TypeScript examples are checked in
 | 9 | 33–36 | Advanced skills | Speaking and leading: meetings, feedback, mentoring, talks |
 | 10 | 37–40 | Advanced skills | Business English for freelancers: sales calls, contracts, pricing, support |
 | 11 | 41–44 | Advanced skills | Fluency and nuance: idioms, tone and hedging, advanced grammar, AI/cloud/security vocabulary |
-| 12 | 45–48 | Advanced skills | Expert communication: executive writing, senior interviews, public presence, capstone |
+| 12 | 45–48 | Advanced skills | Advanced communication: executive writing, senior interviews, public presence, capstone |
 
 Also on the page: worked texts, a vocabulary bank with audio, ready-made sentences, grammar rules by topic with a grammar quiz, error messages and HTTP codes, references and a library.
 

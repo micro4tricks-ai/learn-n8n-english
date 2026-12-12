@@ -85,7 +85,8 @@
     return out;
   };
   // Deterministic pick for a seed: `per` random questions from each week of the exam's range.
-  J.drawExam = function(track, m, seed){
+  // `seen`: pool ids the learner has already met; each week gives its unseen questions first
+  J.drawExam = function(track, m, seed, seen){
     var rnd = (function(a){ return function(){ a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; })(seed);
     var span = J.span(track), r = J.rules.examWeeks(m, span.months), per = J.rules.examPerWeek(m, span.months), ids = [];
     for(var n = r[0]; n <= r[1]; n++){
@@ -93,6 +94,7 @@
       if(!w) continue;
       var pool = J.pool(w);
       for(var i = pool.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)), x = pool[i]; pool[i] = pool[j]; pool[j] = x; }
+      if(seen) pool.sort(function(a, b){ return (seen[a.id] ? 1 : 0) - (seen[b.id] ? 1 : 0); });
       pool.slice(0, per).forEach(function(p){ ids.push(p.id); });
     }
     return ids;
@@ -113,6 +115,17 @@
     var all = [];
     for(var i = 0; i < size; i++) all.push({ i: i, k: (seen[i] || 0) + rnd() });
     return all.sort(function(a, b){ return a.k - b.k; }).slice(0, n || J.rules.TEST_N).map(function(x){ return x.i; });
+  };
+
+  // Pool ids already answered: day quizzes, weekly tests and earlier exams.
+  J.seenQuestions = function(progress){
+    var seen = {};
+    Object.keys((progress && progress.answers) || {}).forEach(function(k){ var x = /^qw(\d\d)d(\d)_(\d+)$/.exec(k); if(x) seen['w' + x[1] + 'd' + x[2] + 'q' + x[3]] = 1; });
+    Object.keys((progress && progress.tests) || {}).forEach(function(k){
+      var w = /^w(\d\d)-(?:test|skip)$/.exec(k);
+      (progress.tests[k] || []).forEach(function(t){ (t.qs || []).forEach(function(q){ seen[w ? 'w' + w[1] + 't' + q : q] = 1; }); });
+    });
+    return seen;
   };
 
   // Union of two progress objects: anything done anywhere stays done, all test attempts are kept.
@@ -369,7 +382,7 @@
       });
       return;
     }
-    if(!E || E.m !== m) E = M.exam = { m: m, qs: J.drawExam(M.track, m, Date.now() % 2147483647), sel: {}, result: null };
+    if(!E || E.m !== m) E = M.exam = { m: m, qs: J.drawExam(M.track, m, Date.now() % 2147483647, J.seenQuestions(M.progress)), sel: {}, result: null };
     var list = examAttempts(m), best = J.rules.best(list), res = E.result, qs = E.qs;
     var h = examHead(m) + '<p class="sub-note">' + TF('{n} سؤالاً مختاراً من اختبارات الأسابيع {a}–{b} وتمارينها. تحتاج إلى 70% أو أكثر. كل محاولة تأتي بأسئلة مختلفة، وتُحتسب أفضل درجة.', { n: qs.length, a: r[0], b: r[1] }) + '</p>';
     if(list.length) h += '<p class="jr-attempts">' + TF('محاولاتك: {c} · أحسن درجة: {b}%', { c: list.length, b: Math.round(best * 100) }) + (examPassed(m) ? ' ✓' : '') + '</p>';
