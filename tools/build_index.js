@@ -100,7 +100,8 @@ const push = (k, t, s, u) => index[part].push([k, t, short(s), u]);
   });
   D.GRAMMAR.forEach(g => {
     push('g', bi(g.h), bi(g.p), 'english.html#grammar?q=' + q(g.good));
-    deck.push({ id: 'g:' + g.h, tr: 'grammar', t: bi(g.h), m: bi(g.p), ex: '✗ ' + g.bad + '\n✓ ' + g.good, c: bi(g.c) });
+    // `id` keeps a card's saved progress when its heading is reworded
+    deck.push({ id: 'g:' + (g.id || g.h), tr: 'grammar', t: bi(g.h), m: bi(g.p), ex: '✗ ' + g.bad + '\n✓ ' + g.good, c: bi(g.c) });
   });
   D.PHRASES.forEach(p => push('p', p.p, bi(p.u), 'english.html#phrases?q=' + q(p.p)));
   D.ERRORS.forEach(e => { const t = bi(e.msg); push('e', t, bi(e.meaning), link('errors.html#errors?f=english', t)); });

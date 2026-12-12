@@ -381,7 +381,7 @@ window.N8N_DATA = (function(){
       c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
       w: 9,
       t: 'On Error',
-      m: {ar: 'إعداد يحدد ماذا يحدث إذا فشلت العقدة', en: 'A setting that decides what happens if the node fails'},
+      m: {ar: 'إعداد يحدد ماذا يحدث إذا فشلت النود', en: 'A setting that decides what happens if the node fails'},
       ex: 'Continue (using error output)',
       s: 5
     },
@@ -556,7 +556,7 @@ window.N8N_DATA = (function(){
       w: 1,
       s: 1,
       t: '$json',
-      m: {ar: 'بيانات الـ item الحالي من العقدة السابقة', en: 'The current item\'s data from the previous node'},
+      m: {ar: 'بيانات الـ item الحالي من النود السابقة', en: 'The current item\'s data from the previous node'},
       ex: '{{ $json.email }}'
     },
     {
@@ -580,7 +580,7 @@ window.N8N_DATA = (function(){
       w: 1,
       s: 1,
       t: 'parameter (node)',
-      m: {ar: 'إعداد داخل العقدة مثل URL أو Operation', en: 'A setting inside the node, such as URL or Operation'},
+      m: {ar: 'إعداد داخل النود مثل URL أو Operation', en: 'A setting inside the node, such as URL or Operation'},
       ex: 'Operation: Append Row'
     },
     {
@@ -636,7 +636,7 @@ window.N8N_DATA = (function(){
       w: 2,
       s: 2,
       t: 'Import cURL',
-      m: {ar: 'لصق أمر curl من التوثيق فيملأ n8n العقدة', en: 'Paste a curl command from the docs and n8n fills in the node'},
+      m: {ar: 'لصق أمر curl من التوثيق فيملأ n8n النود', en: 'Paste a curl command from the docs and n8n fills in the node'},
       ex: 'HTTP Request → Import cURL'
     },
     {
@@ -798,7 +798,7 @@ window.N8N_DATA = (function(){
       w: 9,
       s: 5,
       t: 'Always Output Data',
-      m: {ar: 'العقدة تُخرج item فارغاً بدل إيقاف المسار', en: 'The node outputs an empty item instead of stopping the path'},
+      m: {ar: 'النود تُخرج item فارغاً بدل إيقاف المسار', en: 'The node outputs an empty item instead of stopping the path'},
       ex: 'Settings → Always Output Data ✓'
     },
     {
@@ -806,7 +806,7 @@ window.N8N_DATA = (function(){
       w: 9,
       s: 5,
       t: 'Execute Once',
-      m: {ar: 'العقدة تعمل على أول item فقط', en: 'The node runs on the first item only'},
+      m: {ar: 'النود تعمل على أول item فقط', en: 'The node runs on the first item only'},
       ex: 'Settings → Execute Once ✓'
     },
     {
@@ -1290,14 +1290,14 @@ window.N8N_DATA = (function(){
       m: 'Referenced node is unexecuted',
       a: {ar: 'الـ Expression يشير إلى عقدة لم تُشغَّل بعد.', en: 'The expression points to a node that hasn\'t run yet.'},
       cs: {ar: 'تجرّب عقدة من منتصف الـ Workflow من دون تشغيل ما قبلها.', en: 'You\'re testing a node in the middle of the workflow without running the ones before it.'},
-      f: {ar: 'شغّل من البداية مرة، أو ثبّت (Pin) بيانات العقدة السابقة.', en: 'Run it from the start once, or pin the previous node\'s data.'}
+      f: {ar: 'شغّل من البداية مرة، أو ثبّت (Pin) بيانات النود السابقة.', en: 'Run it from the start once, or pin the previous node\'s data.'}
     },
     {
       c: 'n8n',
       m: 'Referenced node doesn\'t exist',
       a: {ar: 'الـ Expression يشير إلى عقدة اسمها غير موجود.', en: 'The expression points to a node name that doesn\'t exist.'},
-      cs: {ar: 'غيّرت اسم العقدة وتركت الاسم القديم في الـ Expression.', en: 'You renamed the node and left the old name in the expression.'},
-      f: {ar: 'صحّح الاسم ليطابق اسم العقدة بالضبط.', en: 'Fix the name so it matches the node name exactly.'}
+      cs: {ar: 'غيّرت اسم النود وتركت الاسم القديم في الـ Expression.', en: 'You renamed the node and left the old name in the expression.'},
+      f: {ar: 'صحّح الاسم ليطابق اسم النود بالضبط.', en: 'Fix the name so it matches the node name exactly.'}
     },
     {
       c: 'n8n',

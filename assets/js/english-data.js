@@ -4419,6 +4419,7 @@ window.EN_DATA = (function(){
       good: 'The file is in the folder on GitHub.'
     },
     {
+      id: 'Present simple للحقايق والتوثيق',
       h: {ar: 'Present simple للحقائق والتوثيق', en: 'Present simple for facts and docs'},
       p: {ar: 'مع he/she/it نضيف s للفعل. وهذا هو الزمن الأساسي في التوثيق وREADME.', en: 'With he/she/it we add s to the verb. It\'s the main tense in docs and READMEs.'},
       bad: 'The function return a list.',
@@ -4426,6 +4427,7 @@ window.EN_DATA = (function(){
       c: {ar: 'الأزمنة', en: 'Tenses'}
     },
     {
+      id: 'Past simple للي حصل',
       h: {ar: 'Past simple لما حدث', en: 'Past simple for what happened'},
       p: {ar: 'في bug reports والـ standups: الفعل في الماضي.', en: 'In bug reports and standups: the verb in the past.'},
       bad: 'Yesterday I finish the login page.',
@@ -4433,6 +4435,7 @@ window.EN_DATA = (function(){
       c: {ar: 'الأزمنة', en: 'Tenses'}
     },
     {
+      id: 'Present perfect للمحاولات والنتايج',
       h: {ar: 'Present perfect للمحاولات والنتائج', en: 'Present perfect for attempts and results'},
       p: {ar: 'have/has + التصريف الثالث: لما حدث وما زال له أثر، أو من دون وقت محدد.', en: 'have/has + the third form: for what happened and still has an effect, or with no specific time.'},
       bad: 'I tried already restart it.',
@@ -4454,6 +4457,7 @@ window.EN_DATA = (function(){
       c: {ar: 'الأزمنة', en: 'Tenses'}
     },
     {
+      id: 'Present continuous للشغل الجاري',
       h: {ar: 'Present continuous للعمل الجاري', en: 'Present continuous for work in progress'},
       p: {ar: 'am/is/are + ing لشيء تعمل فيه الآن.', en: 'am/is/are + -ing for something you are doing now.'},
       bad: 'I work on the bug now.',
@@ -4483,6 +4487,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'الأزمنة', en: 'Tenses'},
+      id: 'Present perfect ولا past simple',
       h: {ar: 'Present perfect أم past simple', en: 'Present perfect or past simple'},
       p: {ar: 'إذا ذكرت وقتاً محدداً انتهى (yesterday, last week, in 2024) فاستخدم past simple. من دون وقت أو حتى الآن استخدم present perfect.', en: 'With a finished time (yesterday, last week, in 2024) use the past simple. With no time, or up to now, use the present perfect.'},
       bad: 'I have fixed it yesterday.',
@@ -4490,6 +4495,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'الأزمنة', en: 'Tenses'},
+      id: 'أفعال مبتجيش في المستمر',
       h: {ar: 'أفعال لا تأتي في المستمر', en: 'Verbs not used in the continuous'},
       p: {ar: 'أفعال الحالة مثل know وunderstand وneed وwant وbelong وmean لا نقولها بـ ing.', en: 'State verbs like know, understand, need, want, belong and mean are not normally used with -ing.'},
       bad: 'I am understanding the problem now.',
@@ -4525,6 +4531,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'الأزمنة', en: 'Tenses'},
+      id: 'does + الفعل من غير s',
       h: {ar: 'does + الفعل من دون s', en: 'Does + verb without -s'},
       p: {ar: 'مع does وdoesn\'t يأتي الفعل من دون s.', en: 'With does and doesn\'t, the verb has no -s.'},
       bad: 'The API doesn\'t returns an error.',
@@ -4552,6 +4559,7 @@ window.EN_DATA = (function(){
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'}
     },
     {
+      id: 'Questions صح',
       h: {ar: 'Questions بشكل صحيح', en: 'Correct questions'},
       p: {ar: 'السؤال يبدأ بـ Do/Does/Did أو is/are أو can، وبعدها الفاعل.', en: 'A question starts with Do/Does/Did, is/are or can, followed by the subject.'},
       bad: 'Why the script not working?',
@@ -4616,6 +4624,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'السؤال الغير مباشر',
       h: {ar: 'السؤال غير المباشر', en: 'Indirect questions'},
       p: {ar: 'بعد Can you tell me / Do you know ترجع الجملة إلى ترتيبها العادي من دون do/does.', en: 'After Can you tell me / Do you know, use normal word order without do/does.'},
       bad: 'Can you tell me where is the config file?',
@@ -4630,6 +4639,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'الشرط zero (حقايق)',
       h: {ar: 'الشرط zero (حقائق)', en: 'Zero conditional (facts)'},
       p: {ar: 'If + مضارع، مضارع: لشيء يحدث دائماً. مثل سلوك الكود.', en: 'If + present, present: for something that always happens, like code behaviour.'},
       bad: 'If the token will expire, the request fails.',
@@ -4637,6 +4647,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'الشرط التاني (تخيّل)',
       h: {ar: 'الشرط الثاني (تخيّل)', en: 'Second conditional (imaginary)'},
       p: {ar: 'If + ماضي، would + فعل: لشيء غير حقيقي أو مستبعد الآن.', en: 'If + past, would + verb: for an unreal or unlikely situation now.'},
       bad: 'If I have more time, I would rewrite it.',
@@ -4644,6 +4655,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'الشرط التالت (ندم على الماضي)',
       h: {ar: 'الشرط الثالث (ندم على الماضي)', en: 'Third conditional (past regret)'},
       p: {ar: 'If + had + التصريف الثالث، would have + التصريف الثالث: لشيء لم يحدث في الماضي.', en: 'If + had + past participle, would have + past participle: for something that did not happen.'},
       bad: 'If we tested it, we would avoid the bug.',
@@ -4651,6 +4663,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'المبني للمجهول في الأزمنة التانية',
       h: {ar: 'المبني للمجهول في الأزمنة الأخرى', en: 'Passive in other tenses'},
       p: {ar: 'الماضي: was/were + V3. المضارع التام: has been + V3. المستقبل: will be + V3.', en: 'Past: was/were + V3. Present perfect: has been + V3. Future: will be + V3.'},
       bad: 'The bug was fix last week and will deploy tomorrow.',
@@ -4658,6 +4671,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'التوازي في القوايم',
       h: {ar: 'التوازي في القوائم', en: 'Parallel structure in lists'},
       p: {ar: 'العناصر في القائمة يجب أن تكون بالشكل نفسه: كلها ing أو كلها أفعال أو كلها أسماء.', en: 'Items in a list should have the same form: all -ing, all verbs, or all nouns.'},
       bad: 'The tool is for testing, to deploy and monitoring.',
@@ -4665,6 +4679,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'الجمل المتلزقة (run-on / comma splice)',
       h: {ar: 'الجمل الملتصقة (run-on / comma splice)', en: 'Run-on sentences and comma splices'},
       p: {ar: 'لا تلصق جملتين كاملتين بفاصلة فقط. افصلهما بنقطة، أو استخدم and/but/so، أو فاصلة منقوطة.', en: 'Don\'t join two full sentences with only a comma. Use a period, and/but/so, or a semicolon.'},
       bad: 'The test failed, I fixed it.',
@@ -4679,6 +4694,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'تركيب الجملة', en: 'Sentence structure'},
+      id: 'الوصف اللي في المكان الغلط (dangling modifier)',
       h: {ar: 'الوصف الذي في المكان الخطأ (dangling modifier)', en: 'Dangling modifiers'},
       p: {ar: 'العبارة التي في أول الجملة يجب أن تصف الفاعل الذي بعدها مباشرة.', en: 'An opening phrase must describe the subject that comes right after it.'},
       bad: 'After reading the docs, the bug was easy.',
@@ -4706,6 +4722,7 @@ window.EN_DATA = (function(){
       c: {ar: 'أفعال بقواعد خاصة', en: 'Verbs with special rules'}
     },
     {
+      id: 'Gerund ولا to + فعل',
       h: {ar: 'Gerund أم to + فعل', en: 'Gerund or to + verb'},
       p: {ar: 'بعض الأفعال يأتي بعدها ing: avoid وfinish وsuggest وconsider وkeep. وبعضها يأتي بعدها to: want وneed وdecide وplan.', en: 'Some verbs take -ing after them: avoid, finish, suggest, consider, keep. Others take to: want, need, decide, plan.'},
       bad: 'I suggest to use a cache.',
@@ -4763,6 +4780,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أفعال بقواعد خاصة', en: 'Verbs with special rules'},
+      id: 'أفعال من غير حرف جر',
       h: {ar: 'أفعال من دون حرف جر', en: 'Verbs without a preposition'},
       p: {ar: 'discuss وcontact وenter وreach وanswer وask يأتي بعدها المفعول مباشرة.', en: 'discuss, contact, enter, reach, answer and ask take the object directly.'},
       bad: 'Let\'s discuss about the design.',
@@ -4826,6 +4844,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'علامات الترقيم', en: 'Punctuation'},
+      id: 'الفاصلة في القوايم',
       h: {ar: 'الفاصلة في القوائم', en: 'Commas in lists'},
       p: {ar: 'افصل عناصر القائمة بفواصل. والفاصلة قبل and الأخيرة (Oxford comma) اختيارية لكنها توضّح.', en: 'Separate list items with commas. The comma before the final and (Oxford comma) is optional but clearer.'},
       bad: 'We use Python JavaScript and SQL.',
@@ -4910,6 +4929,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'علامات الترقيم', en: 'Punctuation'},
+      id: 'الأرقام بالحروف ولا بالأرقام',
       h: {ar: 'الأرقام بالحروف أم بالأرقام', en: 'Numbers in words or digits'},
       p: {ar: 'في الكتابة العادية: الأرقام من 1 إلى 9 بالحروف، و10 وأكثر بالأرقام. والجملة لا تبدأ برقم.', en: 'In normal writing: write one to nine as words and 10 or more as digits. Don\'t start a sentence with a digit.'},
       bad: '3 tests failed and nine passed.',
@@ -4917,6 +4937,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
+      id: 'متنساش الفعل to be',
       h: {ar: 'لا تنسَ الفعل to be', en: 'Don\'t forget the verb to be'},
       p: {ar: 'في العربية نقول «السيرفر واقع» من دون فعل. في الإنجليزية يجب استخدام is/are/am.', en: 'Arabic can drop the verb ("the server down"). English needs is/are/am.'},
       bad: 'The server down and the logs empty.',
@@ -4931,6 +4952,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
+      id: 'متكررش الضمير',
       h: {ar: 'لا تكرر الضمير', en: 'Don\'t repeat the pronoun'},
       p: {ar: 'في العربية نقول «المدير هو قال». في الإنجليزية يُذكر الفاعل مرة واحدة فقط.', en: 'Arabic often repeats the subject ("the manager he said"). English uses the subject once.'},
       bad: 'My manager he approved the plan.',
@@ -4952,6 +4974,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
+      id: 'since مش من',
       h: {ar: 'since لا من', en: 'Not "from" for time up to now'},
       p: {ar: 'في العربية «بشتغل هنا من سنتين». في الإنجليزية for two years مع present perfect، لا from.', en: 'Arabic says "I work here from two years". English: I have worked here for two years.'},
       bad: 'I work here from two years.',
@@ -4959,6 +4982,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
+      id: 'even و also مكانهم',
       h: {ar: 'موضع even و also', en: 'Where also and even go'},
       p: {ar: 'also وeven قبل الفعل العادي وبعد to be، لا في أول الجملة مثل «كمان» بالعربية.', en: 'also and even go before a normal verb and after to be, not at the start like Arabic "kaman".'},
       bad: 'Also I fixed the tests.',
@@ -4980,6 +5004,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
+      id: 'كلام بيتكرر من غير لزوم',
       h: {ar: 'كلام يتكرر دون حاجة', en: 'Words that repeat the meaning'},
       p: {ar: 'return back وrepeat again وfree gift وfuture plans: الكلمة الثانية زائدة.', en: 'return back, repeat again, free gift, future plans: the second word adds nothing.'},
       bad: 'Please return back the laptop and repeat the test again.',
@@ -4987,6 +5012,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
+      id: 'could have مش could of',
       h: {ar: 'could have لا could of', en: 'Could have, not could of'},
       p: {ar: 'could\'ve تُنطق مثل could of، لكنها تُكتب could have / should have / would have.', en: 'could\'ve sounds like "could of", but it is written could have / should have / would have.'},
       bad: 'We could of caught this bug earlier.',
@@ -4994,6 +5020,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
+      id: 'a lot مش alot',
       h: {ar: 'a lot لا alot', en: 'A lot, not alot'},
       p: {ar: 'a lot كلمتان دائماً. وallow (يسمح) كلمة أخرى تماماً.', en: 'a lot is always two words. allow (permit) is a different word.'},
       bad: 'Thanks alot for the help.',
@@ -5022,6 +5049,7 @@ window.EN_DATA = (function(){
     },
     {
       c: {ar: 'كتابة واضحة', en: 'Clear writing'},
+      id: 'شيل الكلام الزيادة (fluff)',
       h: {ar: 'احذف الكلام الزائد (fluff)', en: 'Cut the fluff'},
       p: {ar: 'احذف very وreally وbasically وin order to وat this point in time.', en: 'Remove very, really, basically, in order to and at this point in time.'},
       bad: 'At this point in time we are basically really ready.',
