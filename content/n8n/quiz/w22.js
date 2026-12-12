@@ -104,7 +104,7 @@ module.exports = {
       [B('لما تغيّر الرقم وتعمل up -d', 'when you change the number and run up -d'), B('مع كل reboot للسيرفر', 'on every server reboot'), B('أول ما تنزل نسخة جديدة', 'as soon as a new release is out'), B('مع كل docker compose restart', 'on every docker compose restart')], 0,
       B('التاج المثبّت بيخلّي التحديث قرارك انت.', 'A pinned tag makes updating your decision.')),
     Q(B('في workflow بيانات حساسة: أنهي إعداد يقلّل البيانات المحفوظة في n8n؟', 'For a sensitive-data workflow, which setting reduces the data n8n stores?'),
-      [B('Retry On Fail على كل النودز', 'Retry On Fail on every node'), B('متحفظش بيانات التنفيذات الناجحة', 'do not save successful execution data'), B('Pin Data على الـ Webhook', 'Pin Data on the Webhook node'), B('Sticky note فيها تحذير', 'a sticky note with a warning')], 1,
+      [B('Retry On Fail على كل النودز', 'Retry On Fail on every node'), B('متحفظش بيانات التنفيذات الناجحة', 'do not save successful execution data'), B('Pin Data على نود الـ Webhook الأولى', 'Pin Data on the first Webhook node'), B('Sticky note فيها تحذير', 'a sticky note with a warning')], 1,
       B('اللي متحفظش مش هيتسرّب؛ ومعاه pruning للقديم.', 'Data never saved cannot leak; combine this with pruning old runs.')),
     Q(B('`"sara@x.com".replace(/^(.).*(@.*)$/, "$1***$2")` بيرجّع إيه؟', 'What does `"sara@x.com".replace(/^(.).*(@.*)$/, "$1***$2")` return?'),
       ['***@x.com', 'sara***@x.com', 's***@x.com', 's***'], 2,

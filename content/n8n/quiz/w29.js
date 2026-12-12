@@ -108,7 +108,7 @@ module.exports = {
       ['22%', '35%', '140%', '58%'], 3,
       B('7 ÷ (7 + 5) = 58%؛ المفتوحة مش داخلة.', '7 ÷ (7 + 5) = 58%; open deals are not counted.')),
     Q(B('صفقة اتنقلت لـ Lost. الأتمتة المفيدة هنا؟', 'A deal moves to Lost. Which automation is useful?'),
-      [B('تسأل عن السبب وتسجّله في lost_reason', 'Ask why and record it in lost_reason'), B('تمسح الصفقة والعميل', 'Delete the deal and the contact'), B('تشغّل onboarding', 'Run onboarding'), B('تعمل مهمة متابعة كل ساعة', 'Create a follow-up task every hour')], 0,
+      [B('تسأل عن السبب وتسجّله في lost_reason', 'Ask why and record it in lost_reason'), B('تمسح الصفقة والعميل', 'Delete the deal and the contact'), B('تشغّل onboarding', 'Run onboarding'), B('تعمل مهمة متابعة للمندوب كل ساعة', 'Create a follow-up task for the rep every hour')], 0,
       B('أسباب الخسارة بتظهر في التقرير الأسبوعي وبتحسّن العرض.', 'Loss reasons feed the weekly report and improve the offer.')),
     Q(B('مزامنة بين CRM ونظام فواتير. خانة `payment_status` مين المرجع ليها؟', 'You sync a CRM and an invoicing system. Which is the source of truth for `payment_status`?'),
       [B('الـ CRM دايمًا', 'Always the CRM'), B('نظام الفواتير', 'The invoicing system'), B('الشيت اللي في النص', 'The sheet in between'), B('اللي webhook بتاعه وصل الأول', 'Whichever webhook arrived first')], 1,
@@ -117,7 +117,7 @@ module.exports = {
       [B('بيمنع أي تعديل من إنسان', 'Blocks every edit made by a person'), B('بيرجّع القيمة القديمة للنظامين', 'Restores the old value in both systems'), B('بيوقف تحديث مفيهوش تغيير فيقطع الحلقة', 'Stops an update with no change, breaking the loop'), B('بيمنع إنشاء عملاء جداد', 'Blocks new customers from being created')], 2,
       B('لو مفيش تغيير فعلي، مفيش داعي تبعت تحديث يرجعلك تاني.', 'With no real change there is no reason to send an update that bounces back.')),
     Q(B('مندوب فتح صفقة في الـ CRM ومش لاقي المكالمات والإيميلات اللي حصلت. الأتمتة ناقصها إيه؟', 'A rep opens a deal in the CRM and cannot see the calls and emails that happened. What is the automation missing?'),
-      [B('custom property للمندوب', 'A custom property for the rep'), B('مرحلة pipeline جديدة', 'A new pipeline stage'), B('UTM على رابط الفورم', 'UTM fields on the form link'), B('تسجيلهم activities مربوطة بالصفقة', 'Logging them as activities linked to the deal')], 3,
+      [B('custom property فيها اسم المندوب', 'A custom property holding the rep name'), B('مرحلة pipeline جديدة', 'A new pipeline stage'), B('UTM على رابط الفورم', 'UTM fields on the form link'), B('تسجيلهم activities مربوطة بالصفقة', 'Logging them as activities linked to the deal')], 3,
       B('الـ activities هي تاريخ التعامل المربوط بالشخص والصفقة.', 'Activities are the contact history linked to the person and the deal.'))
   ]
 };

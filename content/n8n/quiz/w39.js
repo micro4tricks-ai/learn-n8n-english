@@ -89,7 +89,7 @@ module.exports = {
   },
   test: [
     Q(B('في queue mode، أنهي أمر بيشغّل نسخة وظيفتها تنفّذ الـ executions من الطابور؟', 'In queue mode, which command starts an instance whose job is running executions from the queue?'),
-      ['n8n start', 'n8n webhook', 'n8n worker --concurrency=10', 'n8n execute --all'], 2,
+      ['n8n start', 'n8n webhook', 'n8n worker --concurrency=10', 'n8n execute --all --concurrency'], 2,
       B('`n8n worker` بياخد المهام من Bull/Redis، و`--concurrency` بيحدد كام في نفس الوقت.', '`n8n worker` takes jobs from Bull/Redis, and `--concurrency` sets how many run at once.')),
     Q(B('الواجهة بتتقل لما الفريق يجرّب workflows تقيلة يدوي. أنهي إعداد يساعد؟', 'The UI slows when the team test-runs heavy workflows by hand. Which setting helps?'),
       ['OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS=true', 'EXECUTIONS_DATA_SAVE_ON_SUCCESS=all', 'EXECUTIONS_MODE=regular', 'N8N_DEFAULT_BINARY_DATA_MODE=default'], 0,
@@ -98,7 +98,7 @@ module.exports = {
       ['10', '60', '30', '600'], 1,
       B('6 نسخ × 10 = 60، ولازم تبقى أقل من max_connections.', '6 instances × 10 = 60, which must stay under max_connections.')),
     Q(B('`redis-cli llen bull:jobs:wait` بيرجّع رقم بيزيد من 50 لـ 900. معناه إيه؟', '`redis-cli llen bull:jobs:wait` keeps rising from 50 to 900. What does it mean?'),
-      [B('900 worker مستنيين مهام', '900 workers are waiting for jobs'), B('900 تشغيلة فشلت واتمسحت', '900 runs failed and were removed'), B('Redis استهلك 900 ميجا', 'Redis is using 900 MB'), B('المهام بتدخل أسرع ما الـ workers بتنفّذ', 'Jobs arrive faster than workers can run them')], 3,
+      [B('فيه 900 worker فاضيين مستنيين مهام توصلهم', 'There are 900 idle workers waiting for jobs'), B('900 تشغيلة فشلت واتمسحت', '900 runs failed and were removed'), B('Redis استهلك 900 ميجا', 'Redis is using 900 MB'), B('المهام بتدخل أسرع ما الـ workers بتنفّذ', 'Jobs arrive faster than workers can run them')], 3,
       B('ده عدد المهام المستنية (queue depth)؛ زيادته معناها محتاج workers أو concurrency.', 'It is the number of waiting jobs (queue depth); growth means more workers or concurrency are needed.')),
     Q(B('الذروة 120 تشغيلة في الدقيقة وكل تشغيلة 4 ثواني شغل worker. في المتوسط كام slot مشغول؟', 'The peak is 120 runs a minute, each needing 4 seconds of worker time. On average how many slots are busy?'),
       ['8', '4', '30', '480'], 0,
@@ -119,10 +119,10 @@ module.exports = {
       [B('`worker --concurrency` على الـ workers', '`worker --concurrency` on the workers'), B('الـ persistence بتاعة AOF وإن ليها volume', 'AOF persistence and that it has a volume'), B('`DB_POSTGRESDB_POOL_SIZE`', '`DB_POSTGRESDB_POOL_SIZE`'), B('TTL الـ DNS', 'The DNS TTL')], 1,
       B('من غير AOF متخزن على volume، الطابور بيضيع مع إعادة التشغيل.', 'Without AOF stored on a volume, the queue is lost on restart.')),
     Q(B('قايمة المنتجات بتتجاب من API مع كل طلب وهي بتتغير مرة في اليوم. أحسن تحسين؟', 'The product list is fetched from an API on every order but changes once a day. What is the best improvement?'),
-      [B('تزوّد webhook processors', 'Add more webhook processors'), B('تحط Retry On Fail على الطلب', 'Put Retry On Fail on the request'), B('تكاشها في Data Table وتحدّثها دوريًا', 'Cache it in a Data Table and refresh it on a schedule'), B('تحفظها base64 جوه كل item', 'Store it as base64 inside every item')], 2,
+      [B('تزوّد webhook processors', 'Add more webhook processors'), B('تحط Retry On Fail على الطلب', 'Put Retry On Fail on the request'), B('تكاشها في Data Table وتحدّثها دوريًا', 'Cache it in a Data Table and refresh it on a schedule'), B('تحفظ القايمة كلها base64 جوه كل item معدّي', 'Store the whole list as base64 inside every item')], 2,
       B('البيانات الثابتة نسبيًا تتكاش، فالطلب لكل order يختفي.', 'Cache data that rarely changes and the per-order request disappears.')),
     Q(B('أنهي وصف صح لـ horizontal scaling في n8n queue mode؟', 'Which describes horizontal scaling in n8n queue mode?'),
-      [B('CPU وRAM أكتر لنفس السيرفر', 'More CPU and RAM for the same server'), B('فهارس أكتر في Postgres', 'More indexes in Postgres'), B('رفع مهلة الـ webhook', 'Raising the webhook timeout'), B('نسخ أكتر من الـ workers وwebhook processors', 'More instances of workers and webhook processors')], 3,
+      [B('CPU وRAM أكتر بكتير لنفس السيرفر الواحد', 'Much more CPU and RAM for the same single server'), B('فهارس أكتر في Postgres', 'More indexes in Postgres'), B('رفع مهلة الـ webhook', 'Raising the webhook timeout'), B('نسخ أكتر من الـ workers وwebhook processors', 'More instances of workers and webhook processors')], 3,
       B('الأفقي = عدد نسخ أكتر؛ الرأسي = سيرفر أكبر.', 'Horizontal means more instances; vertical means a bigger server.'))
   ]
 };

@@ -102,7 +102,7 @@ module.exports = {
       [B('عشان الموديل يبقى مجاني', 'so that the model becomes free'), B('مكان واحد للصلاحيات والـ logs والتعديل', 'one place for permissions, logs and changes'), B('عشان مبقاش محتاج مصادقة', 'so that authentication is no longer needed'), B('عشان الأداة تشتغل من غير workflow', 'so the tool runs without any workflow')], 1,
       B('كل الـ clients بتستخدم نفس الأداة بنفس الحماية والسجل.', 'All clients share the same tool with the same protection and log.')),
     Q(B('أنهي خطوة بتحوّل 👎 لتحسين حقيقي الشهر الجاي؟', 'Which step turns a 👎 into a real improvement next month?'),
-      [B('تمسح المحادثة من السجل', 'delete the conversation from the log'), B('تزوّد temperature للموديل', 'raise the model\'s temperature'), B('تخفي زرار الـ 👎 من المستخدمين', 'hide the 👎 button from users'), B('تضيف السؤال لـ evaluation set وتعيد الاختبار', 'add the question to the evaluation set and retest')], 3,
+      [B('تمسح المحادثة دي من السجل عشان متتكررش تاني', 'delete that conversation from the log so it is gone'), B('تزوّد temperature للموديل', 'raise the model\'s temperature'), B('تخفي زرار الـ 👎 من المستخدمين', 'hide the 👎 button from users'), B('تضيف السؤال لـ evaluation set وتعيد الاختبار', 'add the question to the evaluation set and retest')], 3,
       B('المثال الفاشل يبقى اختبار دائم تقيس عليه أي تعديل.', 'The failed example becomes a permanent test for every change.'))
   ]
 };

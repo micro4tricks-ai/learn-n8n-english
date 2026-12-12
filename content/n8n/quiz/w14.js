@@ -40,7 +40,7 @@ module.exports = {
       B('تعمل Pin لخرج نود الـ List', 'pin the output of the List node')],
 
     t0: ['binary', 'file', 'json'],
-    t1: ['GENERIC_TIMEZONE', 'WEBHOOK_URL', 'N8N_ENCRYPTION_KEY'],
+    t1: ['GENERIC_TIMEZONE', 'WEBHOOK_URL', 'N8N_ENCRYPTION_KEY=large-files-on-disk'],
     t2: [B('غيّر الـ encoding لـ UTF-8 BOM', 'change the encoding to UTF-8 with BOM'),
       B('لف كل سطر بين "" قبل القراءة', 'wrap each line in quotes before reading'),
       B('اقرا الملف كـ XLSX بدل CSV', 'read the file as XLSX instead of CSV')],
@@ -98,7 +98,7 @@ module.exports = {
       [B('عشان SFTP مبيسمحش بالنقل قبل التنزيل بساعة', 'Because SFTP only allows a move an hour after download'), B('عشان الملف يتنقل وهو متشفّر', 'So the file is encrypted while it is moved'), B('عشان لو المعالجة فشلت الملف يفضل ويتعاد', 'So a file that fails processing stays and is retried'), B('عشان حجم الملف يقل بعد المعالجة', 'So the file is smaller after processing')], 2,
       B('لو نقلته قبل المعالجة وفشلت، مش هيتاخد تاني.', 'If you move it first and processing fails, it is never picked up again.')),
     Q(B('الملف متخزّن في S3 بـ `bucket: my-backups` و`key: n8n/2026-09-28.sql`. إيه اللي بيحدد الملف جوه الحاوية؟', 'A file is stored in S3 with `bucket: my-backups` and `key: n8n/2026-09-28.sql`. What identifies the file inside the container?'),
-      ['my-backups', '2026-09-28', '.sql', 'n8n/2026-09-28.sql'], 3,
+      ['my-backups/n8n only', '2026-09-28', '.sql', 'n8n/2026-09-28.sql'], 3,
       B('الـ bucket هو الحاوية، والـ key هو مسار الملف كله جواها.', 'The bucket is the container; the key is the whole path of the file in it.'))
   ]
 };

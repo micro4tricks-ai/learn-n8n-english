@@ -52,7 +52,7 @@ module.exports = {
       B('صورة من الـ canvas وأسماء النودات', 'a canvas screenshot and the node names'),
       B('الـ secret وأسماء الـ credentials', 'the secret and the credential names')],
     d5q3: [B('رقم إصدار n8n المستخدم', 'the n8n version in use'),
-      B('شرح كل node من جوه', 'how each node works inside'),
+      B('شرح كل نود جوه الـ workflow شغالة إزاي', 'how each node inside the workflow works'),
       B('تاريخ آخر تعديل', 'the last edit date')],
 
     t0: [B('كل الـ routes بتاعة المشروع', 'all the routes of a project'),
@@ -91,16 +91,16 @@ module.exports = {
       ['"42"', '"v1"', '"total"', '"orders"'], 2,
       B('query هي اللي بعد ?؛ أما 42 فبتوصل في params.id.', 'The query is what follows ?; 42 arrives in params.id.')),
     Q(B('أنهي رد خطأ ماشي على الشكل الموحّد `{ok, data}` أو `{ok, error}`؟', 'Which error reply follows the shared `{ok, data}` or `{ok, error}` shape?'),
-      ['{"ok":false,"error":{"code":"not_found","message":"no such order"}}', '{"ok":true,"data":"error: no such order"}', '"no such order"', '{"success":0,"msg":"no such order"}'], 0,
+      ['{"ok":false,"error":{"code":"not_found","message":"no such order"}}', '{"ok":true,"data":"error: no such order","error":null,"status":404}', '"no such order"', '{"success":0,"msg":"no such order"}'], 0,
       B('ok بـ false ومعاه object فيه code و message.', 'ok is false, with an object holding code and message.')),
     Q(B('الشرط `$json.body.email?.isEmail() && Number($json.body.qty) > 0` والطلب فيه إيميل صح و qty = "0". النتيجة؟', 'The check is `$json.body.email?.isEmail() && Number($json.body.qty) > 0`. The email is valid and qty is "0". What happens?'),
       [B('يكمّل لأن الإيميل صح', 'it continues, as the email is valid'), B('يروح على false ويتردّ 422', 'it goes to false and gets a 422'), B('يقف بخطأ لأن qty نص', 'it errors because qty is text'), B('يكمّل لأن "0" نص مش فاضي', 'it continues, as "0" is non-empty text')], 1,
       B('Number("0") = 0 وهو مش أكبر من صفر، فالشرط كله false.', 'Number("0") is 0, which is not above zero, so the whole check is false.')),
     Q(B('طلب فيه 3 حقول غلط. أحسن سلوك للـ validation؟', 'A request has three bad fields. What is the best validation behaviour?'),
-      [B('ترجّع أول خطأ بس وتقف', 'return only the first error and stop'), B('تحفظ اللي ينفع وترمي الباقي', 'save what is usable and drop the rest'), B('ترجّع 500 لأن الطلب كبير', 'return 500 as the request is large'), B('تجمّع الأخطاء التلاتة وترجّعهم مع بعض', 'collect all three errors and return them together')], 3,
+      [B('ترجّع أول خطأ بس وتقف', 'return only the first error and stop'), B('تحفظ الحقول السليمة وترمي الباقي من غير رد', 'save the good fields and silently drop the rest'), B('ترجّع 500 لأن الطلب كبير', 'return 500 as the request is large'), B('تجمّع الأخطاء التلاتة وترجّعهم مع بعض', 'collect all three errors and return them together')], 3,
       B('المستخدم يصلّح كل حاجة مرة واحدة بدل تلات محاولات.', 'The caller fixes everything in one go instead of three tries.')),
     Q(B('حسبت HMAC على الـ JSON بعد ما اتعمله parse واتكتب من جديد، والتوقيع مبيطابقش. ليه؟', 'You computed the HMAC on the JSON after parsing and rewriting it, and the signature never matches. Why?'),
-      [B('البايتات اتغيرت؛ لازم الحساب على الـ raw body', 'the bytes changed; hash the raw body'), B('HMAC مبيشتغلش على أي JSON', 'HMAC cannot work on any JSON'), B('لازم SHA256 يتحسب مرتين', 'SHA256 has to be applied twice'), B('الـ secret لازم يتبعت في الـ body', 'the secret must be sent in the body')], 0,
+      [B('البايتات اتغيرت؛ لازم الحساب على الـ raw body', 'the bytes changed; hash the raw body'), B('HMAC مبيشتغلش على أي JSON', 'HMAC cannot work on any JSON'), B('لازم SHA256 يتحسب مرتين', 'SHA256 has to be applied twice'), B('الـ secret لازم يتبعت مع الـ body عشان يتحسب', 'the secret must travel in the body to be used')], 0,
       B('مسافة أو ترتيب مختلف بيغيّر التوقيع كله؛ فعّل Raw Body.', 'A different space or order changes the whole signature; turn on Raw Body.')),
     Q(B('التوقيع اللي جاي مش مطابق للي حسبته. أنهي رد من الدرس؟', 'The incoming signature does not match yours. Which response does the lesson call for?'),
       ['200', '401', '201', '301'], 1,
@@ -121,7 +121,7 @@ module.exports = {
       ['GET /v1/orders/42/delete', 'POST /v1/delete?order=42', 'DELETE /v1/orders/42', 'GET /v1/remove42'], 2,
       B('المسار يسمّي المورد والـ method يقول الفعل.', 'The path names the resource and the method states the action.')),
     Q(B('عدّلت شرط الـ validation في POST /orders. قبل ما تسلّم، تعمل إيه؟', 'You changed the validation in POST /orders. What do you do before handing it over?'),
-      [B('تجرب الطلب الصح بس مرة', 'try the good request once'), B('تستنى العملاء يبلّغوا', 'wait for clients to report'), B('تغيّر v1 لـ v2 وخلاص', 'just change v1 to v2'), B('تشغّل مجموعة الاختبارات كلها تاني', 'run the whole test set again')], 3,
+      [B('تجرب الطلب الصح بس مرة', 'try the good request once'), B('تستنى العملاء يبلّغوا لو فيه مشكلة', 'wait for clients to report any problem'), B('تغيّر v1 لـ v2 وخلاص', 'just change v1 to v2'), B('تشغّل مجموعة الاختبارات كلها تاني', 'run the whole test set again')], 3,
       B('أي تعديل ممكن يكسر حالة كانت شغالة، فالاختبارات كلها بتتعاد.', 'Any change can break a case that worked, so all tests are run again.'))
   ]
 };

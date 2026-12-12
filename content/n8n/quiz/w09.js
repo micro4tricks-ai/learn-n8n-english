@@ -48,7 +48,7 @@ module.exports = {
     d5q1: [B('رقم عشوائي بيتغيّر', 'a random number'),
       B('رقم ثابت باسم واضح', 'a clearly named const'),
       B('رقم الـ execution', 'the execution number')],
-    d5q2: [B('بتعدّل مدخلها', 'changes its own input'),
+    d5q2: [B('بتعدّل الـ input اللي جالها', 'changes the input it got'),
       B('بتعتمد على الساعة', 'depends on the clock'),
       B('بتكتب في Sheet', 'writes to a sheet')],
     d5q3: [B('بيعيد بالكلام اللي كل سطر بيعمله', 'repeats in words what each line does'),

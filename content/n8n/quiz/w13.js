@@ -18,7 +18,7 @@ module.exports = {
 
     d3q0: ['WHERE email = \'{{ $json.email }}\'', 'WHERE email = \'{{ $json.email.trim() }}\'', 'WHERE email LIKE \'%{{ $json.email }}%\''],
     d3q1: ['SELECT LAST_INSERT_ID();', 'OUTPUT inserted.id', 'SELECT NEW.id'],
-    d3q2: ['Insert', 'Update', 'Select'],
+    d3q2: ['Insert or Ignore', 'Update', 'Select'],
 
     d4q0: ['FLOAT', 'TEXT', 'DOUBLE PRECISION'],
     d4q1: [B('INDEX عادي على الإيميل', 'a plain INDEX on email'),
@@ -87,7 +87,7 @@ module.exports = {
     Q(B('`SELECT * FROM leads WHERE status = "new";` طلّع خطأ column "new" does not exist. ليه؟',
         '`SELECT * FROM leads WHERE status = "new";` fails with column "new" does not exist. Why?'),
       [B('التنصيص المزدوج معناه اسم عمود؛ النص بين \'', 'double quotes mean a column name; text needs \''),
-        B('لازم == بدل = في الشرط', 'the condition needs == instead of ='),
+        B('لازم تكتب == بدل = في شرط الـ WHERE', 'the WHERE condition needs == instead of ='),
         B('لازم الجدول يتعمله index على status', 'the table needs an index on status'),
         B('كلمة status محجوزة في SQL', 'status is a reserved word in SQL')], 0,
       B('في Postgres التنصيص المزدوج للأسماء، والمفرد للنصوص.', 'In Postgres double quotes are for names and single quotes are for text.')),

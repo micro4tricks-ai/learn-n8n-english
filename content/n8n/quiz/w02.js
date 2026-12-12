@@ -42,7 +42,7 @@ module.exports = {
       B('تفاصيل الاتصال خطوة بخطوة', 'every step of the connection'),
       B('إعادة المحاولة لو الطلب فشل', 'a retry when the request fails')],
 
-    d5q0: ['HTTP Request3', 'HTTP - GET - v2', 'Shopify'],
+    d5q0: ['HTTP Request3', 'HTTP Request (نسخة تانية v2)', 'Shopify'],
     d5q1: [B('تعطيل الـ nodes اللي حواليها مؤقتًا', 'disable the nodes around it for a while'),
       B('تخزين قيمة تقراها من expression', 'store a value that an expression can read'),
       B('حفظ الباسوردات جنب النود اللي محتاجاها', 'keep passwords next to the node that needs them')],
@@ -103,7 +103,7 @@ module.exports = {
       [B('يصدّر الـ workflows المفعّلة بس', 'exports only the active workflows'), B('يحط كل workflow في ملف لوحده', 'writes each workflow to its own file'), B('يفصل الـ credentials في ملف تاني', 'puts the credentials in a second file'), B('يعمل commit منفصل لكل workflow', 'makes a separate commit for each one')], 1,
       B('ملف لكل workflow يخلّي git diff واضح ومعروف أنهي واحد اتغيّر.', 'One file per workflow keeps git diff readable and shows which one changed.')),
     Q(B('في أمر Docker بتاع n8n، `-v n8n_data:/home/node/.n8n` بيعمل إيه؟', 'In the n8n Docker command, what does `-v n8n_data:/home/node/.n8n` do?'),
-      [B('يحدد إصدار n8n اللي هيشتغل', 'picks the n8n version to run'), B('يفتح بورت المحرر على جهازك', 'opens the editor port on your machine'), B('يعرض logs الحاوية بالتفصيل', 'shows detailed container logs'), B('يحفظ بيانات n8n في volume بره الحاوية', 'keeps n8n data in a volume outside the container')], 3,
+      [B('يحدد إصدار n8n اللي هيشتغل', 'picks the n8n version to run'), B('يفتح بورت المحرر على جهازك عشان تدخل من المتصفح', 'opens the editor port so your browser can reach it'), B('يعرض logs الحاوية بالتفصيل', 'shows detailed container logs'), B('يحفظ بيانات n8n في volume بره الحاوية', 'keeps n8n data in a volume outside the container')], 3,
       B('الـ volume بيفضل موجود حتى لو الحاوية اتمسحت، فالـ workflows والـ credentials مبتضيعش.', 'The volume survives removing the container, so workflows and credentials are kept.')),
     Q(B('نقلت بيانات n8n لجهاز جديد من غير نفس `N8N_ENCRYPTION_KEY`. إيه المشكلة؟', 'You move your n8n data to a new machine without the same `N8N_ENCRYPTION_KEY`. What goes wrong?'),
       [B('الـ workflows كلها بتتمسح من القاعدة', 'every workflow is deleted from the database'), B('الـ credentials المحفوظة مش هتتفك تشفيرها', 'the saved credentials cannot be decrypted'), B('الـ Schedule بيشتغل بتوقيت غلط', 'schedules run in the wrong time zone'), B('روابط الـ webhook بتتغير لـ localhost', 'webhook URLs change to localhost')], 1,

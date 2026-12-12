@@ -52,7 +52,7 @@ module.exports = {
 
     t0: [B('كتاب 200 صفحة', 'a 200-page book'),
       B('في دماغ القائد', 'in the lead’s head'),
-      B('ثابتة ومتتغيرش', 'fixed and never updated')],
+      B('تتكتب مرة ومتتغيرش بعدها', 'written once and never changed')],
     t1: [B('تمسك غلط الـ juniors وتسجّله عليهم', 'catching juniors’ mistakes and recording them'),
       B('تأخّر النشر لحد ما الكل يتفق على الذوق', 'delaying release until everyone agrees on taste'),
       B('تخلّي شخص واحد بس اللي فاهم كل workflow', 'keeping one person the only expert on each workflow')],
@@ -82,7 +82,7 @@ module.exports = {
       B('تمسح الـ workflow من غير ما تقول', 'delete the workflow without saying'),
       B('تستنى لحد ما حد من برّه يكتشفه ويستغلّه', 'wait until an outsider finds it and abuses it')],
     t11: [B('ادعاءات «أنا خبير»', 'claims of being an expert'),
-      B('إعلانات مكثفة شهر واحد', 'one month of heavy adverts'),
+      B('إعلانات مكثفة لمدة شهر واحد', 'one month of very heavy advertising'),
       B('نسخ محتوى الناس', 'reposting others’ content')]
   },
   test: [
@@ -105,7 +105,7 @@ module.exports = {
       [B('حرج: فريق الأتمتة بكل المعايير', 'critical: the automation team, all standards'),
         B('شخصي: يبنيه براحته', 'personal: built freely'),
         B('فريق: مراجعة زميل بس كفاية', 'team: a peer review alone'),
-        B('ملوش مستوى لأنه داخلي', 'no tier, since it is internal')], 0,
+        B('ملوش مستوى لأنه استخدام داخلي', 'no tier, since it is for internal use')], 0,
       B('المدفوعات من المستوى الحرج: DoD كامل وstaging وموافقة المسؤول.', 'Payments are critical: the full DoD, staging and owner sign-off.')),
     Q(B('حسب جدول المستويات، إيه المطلوب قبل ما workflow مستوى «فريق» يشتغل في الإنتاج؟', 'By the tiers table, what is required before a «team» tier workflow goes to production?'),
       [B('ولا شرط، التدريب كفاية', 'no gate; training is enough'),
@@ -126,7 +126,7 @@ module.exports = {
       [B('HTTP Request: الـ pagination بتقف بعد صفحة 2', 'HTTP Request: pagination stops after page 2'),
         B('n8n مش شغال، حلوها بسرعة', 'n8n is broken, please fix it fast'),
         B('مشكلة', 'problem'),
-        B('سؤال عن حاجة غريبة حصلت امبارح', 'a question about something odd yesterday')], 0,
+        B('سؤال عن حاجة غريبة حصلت امبارح بالليل', 'A question about something odd that happened')], 0,
       B('العنوان المحدد بيقول النود والسلوك، وده بيسهّل إعادة المشكلة.', 'A specific title names the node and behaviour, which makes it easier to reproduce.')),
     Q(B('خطة نمو الـ junior (12 أسبوع): إيه المناسب لأسابيع 9–12؟', 'In the 12-week junior growth plan, what fits weeks 9–12?'),
       [B('يتفرج على مكالمات العملاء بس', 'only shadowing client calls'),

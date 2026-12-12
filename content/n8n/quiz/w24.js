@@ -65,7 +65,7 @@ module.exports = {
       B('طلب الـ testimonial', 'the testimonial request')],
     t5: ['hourly pricing', 'fixed price by node count', 'a flat retainer'],
     t6: ['retainer', 'change request', 'SLA'],
-    t7: ['retainer', 'milestone', 'SLA'],
+    t7: ['retainer', 'new milestone', 'SLA'],
     t8: [B('على إيميلك الشخصي', 'under your personal email'),
       B('مكتوبة في handover.pdf', 'written into handover.pdf'),
       B('مشتركة بينك وبين العميل', 'shared between you and the client')],
@@ -88,10 +88,10 @@ module.exports = {
       [B('تعملها وتزوّدها على آخر فاتورة من غير ما تقول', 'do it and add it to the final invoice without saying'), B('ترفض تكلّمه لحد ما يدفع الباقي', 'stop replying until the balance is paid'), B('تعملها وتلغي بند التعديلات', 'do it and drop the revision clause'), B('توضّح إنها برّه الاتفاق وتعرض سعر ليها', 'say it is outside the agreement and quote for it')], 3,
       B('الحد المكتوب بيحمي الطرفين؛ الزيادة change request بسعر واضح قبل التنفيذ.', 'The written limit protects both sides; extra work is a change request priced before it is done.')),
     Q(B('إعلان شغل: «محتاج حد يربط فورم الموقع بالـ CRM». أنسب بداية لعرضك؟', 'A job post says "I need my website form connected to my CRM". How should your proposal open?'),
-      [B('«الـ leads من الفورم مش بتوصل الـ CRM بسرعة؛ هحلّها كده…»', '"Form leads are not reaching your CRM fast enough; here is how I would fix it…"'), B('«أنا خبير n8n معتمد وعندي خبرة كبيرة جدًا…»', '"I am a certified n8n expert with a great deal of experience…"'), B('«سعري 30 دولار في الساعة، تحب نبدأ امتى؟»', '"My rate is $30 an hour, when shall we start?"'), B('«ابعتلي دخول الموقع والـ CRM عشان أبص»', '"Send me logins to your site and CRM so I can look"')], 0,
+      [B('«الـ leads من الفورم مش بتوصل الـ CRM بسرعة؛ هحلّها كده…»', '"Form leads are not reaching your CRM fast enough; here is how I would fix it…"'), B('«أنا خبير n8n معتمد، وعندي خبرة كبيرة جدًا في كل أنواع الربط…»', '"I am a certified n8n expert with a great deal of experience in every integration…"'), B('«سعري 30 دولار في الساعة، تحب نبدأ امتى؟»', '"My rate is $30 an hour, when shall we start?"'), B('«ابعتلي دخول الموقع والـ CRM عشان أبص»', '"Send me logins to your site and CRM so I can look"')], 0,
       B('أول سطر يثبت إنك فهمت مشكلته هو.', 'The first line proves you understood the client\'s problem.')),
     Q(B('في مكالمة الاكتشاف، أنهي سؤال بيساعدك تحسب قيمة الأتمتة؟', 'In a discovery call, which question helps you work out the automation\'s value?'),
-      [B('«بتحب أنهي لون في الـ dashboard؟»', '"Which dashboard colour do you like?"'), B('«الشغل اليدوي ده بياخد وقت قد إيه كل أسبوع؟»', '"How long does this manual work take each week?"'), B('«سمعت عن n8n قبل كده؟»', '"Have you heard of n8n before?"'), B('«أقصى مبلغ معاك كام؟»', '"What is the most you can spend?"')], 1,
+      [B('«بتحب أنهي لون وأنهي خط في الـ dashboard؟»', '"Which colour and font do you like for the dashboard?"'), B('«الشغل اليدوي ده بياخد وقت قد إيه كل أسبوع؟»', '"How long does this manual work take each week?"'), B('«سمعت عن n8n قبل كده؟»', '"Have you heard of n8n before?"'), B('«أقصى مبلغ معاك كام؟»', '"What is the most you can spend?"')], 1,
       B('الوقت الحالي هو الأساس لحساب التوفير.', 'The current time spent is the basis for the saving.')),
     Q(B('العميل بيقول كل يومين «حاجة صغيرة كمان»، والمشروع كبر من غير فلوس زيادة. ده اسمه؟', 'The client keeps adding "one more small thing" and the project grows with no extra pay. What is this?'),
       ['retainer', 'milestone', 'scope creep', 'upsell'], 2,
@@ -112,7 +112,7 @@ module.exports = {
       [B('على بيانات عملاء حقيقية في الإنتاج', 'on real customer data in production'), B('متختبرهاش لحد آخر يوم', 'not at all until the last day'), B('بفيديو demo', 'with the demo video'), B('لوحدها بـ pinned data', 'on its own with pinned data')], 3,
       B('الغلطة بتبقى محصورة في جزء واحد وسهل تلاقيها.', 'A fault stays inside one part and is easy to find.')),
     Q(B('capstone بيعدّي 5 من 6 معايير، وناقص إن الـ backup متجربش. الحكم؟', 'A capstone passes 5 of 6 checks; the missing one is that the backup was never restored. What now?'),
-      [B('تجرّب الاسترجاع وتوثّقه قبل التسليم', 'run a restore test and document it before delivery'), B('تسلّم لأن 5 من 6 كفاية', 'deliver, since 5 out of 6 is enough'), B('تشيل بند الـ backup من القايمة', 'remove backups from the checklist'), B('تقول للعميل إنه اتجرّب', 'tell the client it was tested')], 0,
+      [B('تجرّب الاسترجاع وتوثّقه قبل التسليم', 'run a restore test and document it before delivery'), B('تسلّم عادي لأن 5 من 6 نسبة كفاية', 'deliver anyway, since 5 out of 6 is enough'), B('تشيل بند الـ backup من القايمة', 'remove backups from the checklist'), B('تقول للعميل إنه اتجرّب', 'tell the client it was tested')], 0,
       B('الهدف 6/6، ونسخة متجربتش مش مضمونة.', 'The aim is 6/6, and an untested backup cannot be relied on.'))
   ]
 };

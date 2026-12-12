@@ -78,7 +78,7 @@ module.exports = {
       B('الـ Client ID بيتغيّر كل أسبوع', 'the Client ID changes every week'),
       B('n8n بيمسح الـ credential كل أسبوع', 'n8n deletes the credential weekly')],
     t6: ['Unauthorized', 'Request Timeout', 'Service Unavailable'],
-    t7: ['400 و422', '401 و403', '404 و405'].map((ar, i) => B(ar, ['400 and 422', '401 and 403', '404 and 405'][i])),
+    t7: ['400 و401 و404 و422', '401 و403', '404 و405'].map((ar, i) => B(ar, ['400, 401, 404 and 422', '401 and 403', '404 and 405'][i])),
     t8: [B('الانتظار بيقل كل مرة', 'the wait shrinks each time'),
       B('عدد الطلبات بيتضاعف', 'the number of calls doubles'),
       B('إعادة فورية من غير حد', 'instant retries with no limit')],
@@ -90,7 +90,7 @@ module.exports = {
   },
   test: [
     Q(B('API بترجّع `next_cursor` مع كل صفحة. إزاي تجيب الصفحة اللي بعدها؟', 'An API returns `next_cursor` with each page. How do you get the next page?'),
-      [B('تزوّد `?page=` واحد كل مرة', 'increase `?page=` by one each time'), B('تعيد نفس الطلب من غير تغيير', 'repeat the same request unchanged'), B('تبعت قيمة next_cursor في الطلب اللي بعده', 'send the next_cursor value in the next request'), B('تزوّد الـ Timeout للطلب', 'raise the request Timeout')], 2,
+      [B('تزوّد `?page=` واحد كل مرة لحد ما الرد يرجع خطأ', 'increase `?page=` by one until the API errors'), B('تعيد نفس الطلب من غير تغيير', 'repeat the same request unchanged'), B('تبعت قيمة next_cursor في الطلب اللي بعده', 'send the next_cursor value in the next request'), B('تزوّد الـ Timeout للطلب', 'raise the request Timeout')], 2,
       B('في cursor pagination المؤشر اللي راجع هو اللي بيحدد الصفحة التالية.', 'In cursor pagination, the returned marker names the next page.')),
     Q(B('في Pagination بتاعة HTTP Request: page = `{{ $pageCount + 1 }}`. أول طلب بيبعت page بكام؟', 'In HTTP Request Pagination, page = `{{ $pageCount + 1 }}`. What page does the first request send?'),
       ['1', '0', '2', '100'], 0,
@@ -120,10 +120,10 @@ module.exports = {
       [B('الطلبات كتير أوي في الدقيقة', 'too many requests this minute'), B('الـ endpoint مش موجود', 'the endpoint does not exist'), B('المفتاح ملوش صلاحية على الحاجة دي', 'the key is not allowed to do this'), B('الـ body فيه JSON مكسور', 'the body holds broken JSON')], 2,
       B('401 و403 مشاكل مصادقة وصلاحيات؛ راجع صلاحيات المفتاح.', '401 and 403 are about authentication and permission; check what the key may do.')),
     Q(B('لقيت في ملف workflow متصدّر: `Authorization: Bearer example-key` مكتوبة في header. تعمل إيه؟', 'An exported workflow file contains `Authorization: Bearer example-key` typed in a header. What do you do?'),
-      [B('تنقله لـ credential وتغيّر المفتاح المكشوف', 'move it to a credential and replace the exposed key'), B('تغيّر اسم الـ header في النود بس', 'just rename the header in the node'), B('تعمل commit عادي لأن الملف JSON', 'commit it as usual, since the file is JSON'), B('تحط الملف كله في sticky note', 'put the whole file in a sticky note')], 0,
+      [B('تنقله لـ credential وتغيّر المفتاح المكشوف', 'move it to a credential and replace the exposed key'), B('تغيّر اسم الـ header في النود بس', 'just rename the header in the node'), B('تعمل commit عادي لأن الملف مجرد JSON مش كود', 'commit it as usual, since it is only JSON'), B('تحط الملف كله في sticky note', 'put the whole file in a sticky note')], 0,
       B('مفتاح اتكتب في ملف يعتبر مكشوف؛ خزّنه في credential واطلع مفتاح جديد.', 'A key written into a file counts as exposed; store it in a credential and issue a new one.')),
     Q(B('الـ API بتستقبل ملف فاتورة ومعاه وصف. إزاي تبني الـ body في HTTP Request؟', 'An API takes an invoice file plus a description. How do you build the body in HTTP Request?'),
-      [B('JSON فيه الوصف واسم الملف', 'JSON with the description and file name'), B('Form-Data: حقل n8n Binary File وحقل نص', 'Form-Data: an n8n Binary File field and a text field'), B('Raw فيه الوصف بس', 'Raw with only the description'), B('query فيه الملف والوصف', 'a query holding the file and description')], 1,
+      [B('JSON فيه الوصف واسم الملف', 'JSON with the description and file name'), B('Form-Data: حقل n8n Binary File وحقل نص', 'Form-Data: an n8n Binary File field and a text field'), B('Raw فيه الوصف بس', 'Raw with only the description'), B('query parameters فيها محتوى الملف والوصف', 'query parameters holding the file and text')], 1,
       B('multipart بيشيل الملف والحقول النصية في طلب واحد.', 'Multipart carries the file and the text fields in one request.'))
   ]
 };

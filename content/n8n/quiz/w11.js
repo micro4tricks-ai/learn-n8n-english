@@ -5,12 +5,12 @@ const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
   options: {
     d1q0: ['IF', 'Filter', 'Merge'],
-    d1q1: [B('String() على الطرفين', 'String() on both'),
+    d1q1: [B('String() على الطرفين قبل المقارنة', 'String() on both sides'),
       B('تحط 50 بين تنصيص', 'put 50 in quotes'),
       B('trim() على الـ 100', 'trim() on "100"')],
     d1q2: ['Merge', 'Switch', 'Sort'],
     d1q3: [B('روح لأول مخرج', 'use the first output'),
-      B('روح لآخر مخرج في القايمة', 'use the last output in the list'),
+      B('استخدم آخر مخرج موجود في القايمة', 'use the last output in the list'),
       B('روح للمخرج رقم 1', 'use output number 1')],
 
     d2q0: [B('كلها في نفس اللحظة بالتوازي', 'all at the same moment, in parallel'),
@@ -47,7 +47,7 @@ module.exports = {
       B('تنفيذ جديد من نفس الـ workflow يبدأ', 'a new execution of the workflow starts')],
 
     d5q0: ['fan-in', 'batching', 'a polling loop'],
-    d5q1: ['Split Out', 'Filter', 'Remove Duplicates'],
+    d5q1: ['Split Out', 'Filter', 'Remove Duplicates (All Fields)'],
     d5q2: [B('Retry On Fail مع `.item`', 'keep `.item` and add Retry On Fail'),
       B('فعّل Always Output Data', 'turn on Always Output Data'),
       B('اعمل restart لـ n8n', 'restart n8n')],
@@ -66,7 +66,7 @@ module.exports = {
     t6: [B('بعد كل دفعة', 'after each batch'),
       B('قبل أول دفعة تبدأ', 'before the first batch'),
       B('لما دفعة تفشل', 'when a batch fails')],
-    t7: ['Wait After Time Interval', 'Schedule Trigger', 'Merge: Choose Branch'],
+    t7: ['Wait After Time Interval (24 hours, then continue)', 'Schedule Trigger', 'Merge: Choose Branch'],
     t8: [B('بيستهلك الذاكرة 3 أيام', 'uses memory for 3 days'),
       B('بيتلغي مع أول restart', 'is cancelled by a restart'),
       B('بيشغّل الـ workflow من الأول بعدها', 'reruns the workflow from the start')],
@@ -76,7 +76,7 @@ module.exports = {
     t10: [B('item لكل عنصر في الـ list', 'one item for each list element'),
       B('item واحد من كل فرع', 'one item from each branch'),
       B('آخر item بس', 'only the last item')],
-    t11: ['Wait 1s', 'Retry On Fail', 'Batch Size = 1']
+    t11: ['Wait 1s', 'Retry On Fail', 'Batch Size = 1 and no Wait node']
   },
 
   test: [
@@ -93,7 +93,7 @@ module.exports = {
       [B('تحوّل لوضع Expression', 'switch to Expression mode'),
         B('تكرر نفس القاعدة مرتين', 'write the same rule twice'),
         B('تفعّل Send data to all matching outputs', 'enable "Send data to all matching outputs"'),
-        B('تحط Merge قبل الـ Switch', 'put a Merge before the Switch')], 2,
+        B('تحط Merge قبل الـ Switch يضاعف الـ item', 'put a Merge before the Switch to copy it')], 2,
       B('افتراضيًا الـ item بيروح لأول قاعدة مطابقة، والخيار ده بيبعته لكل المطابقين.', 'By default an item goes to the first matching rule; this option sends it to every match.')),
     Q(B('30 item داخلين Loop Over Items بـ Batch Size = 5. النود اللي على مخرج loop هيشتغل كام مرة؟',
         '30 items enter Loop Over Items with batch size 5. How many times does the node on the loop output run?'),
@@ -102,7 +102,7 @@ module.exports = {
     Q(B('بتسأل API كل 30 ثانية «التقرير جهز؟». إيه اللي لازم يكون في الـ loop؟',
         'You ask an API every 30 seconds whether a report is ready. What must the loop include?'),
       [B('عدّاد محاولات بحد أقصى وفرع تنبيه', 'a try counter with a maximum and an alert branch'),
-        B('Retry On Fail بس على نود الـ HTTP', 'only Retry On Fail on the HTTP node'),
+        B('تفعّل Retry On Fail بس على نود الـ HTTP Request', 'only turn on Retry On Fail for the HTTP Request'),
         B('Merge بيستنى التقرير', 'a Merge that waits for the report'),
         B('Always Output Data على الـ IF', 'Always Output Data on the IF')], 0,
       B('من غير حد أقصى ممكن الـ loop يلف للأبد لو التقرير عمره ما جهز.', 'Without a maximum the loop can run forever if the report never becomes ready.')),
@@ -120,7 +120,7 @@ module.exports = {
     Q(B('متابعة بعد 30 يوم، والعميل عايز يشوف المواعيد ويعدّلها. الأوضح؟',
         'A follow-up is due in 30 days, and the client wants to see and change the dates. The clearest design?'),
       [B('نود Wait لمدة 30 يوم', 'a 30-day Wait node'),
-        B('loop بيعد الأيام يوم يوم', 'a loop counting the days one by one'),
+        B('loop جوه workflow واحد بيعد الأيام يوم يوم بـ Wait', 'a loop in one workflow counting days with a Wait'),
         B('Wait On Webhook Call', 'a Wait On Webhook Call'),
         B('Schedule يومي بيقرا follow_up_at من شيت', 'a daily Schedule reading follow_up_at from a sheet')], 3,
       B('الميعاد في الشيت ظاهر وممكن يتعدّل، عكس تنفيذ مستني جوه n8n.', 'A date in a sheet is visible and editable, unlike an execution waiting inside n8n.')),
@@ -133,7 +133,7 @@ module.exports = {
       B('لو خطوة محتاجة نتيجة خطوة تانية، وصّلهم ورا بعض بدل ما تعتمد على ترتيب الرسمة.', 'When one step needs another\'s result, chain them instead of relying on canvas order.')),
     Q(B('IF: لو فيه طلبات جديدة ابعت تقرير. المطلوب التقرير يتبعت حتى لو مفيش. تعمل إيه؟',
         'An IF leads to a report when there are new orders, but it must be sent even with none. What do you do?'),
-      [B('Retry On Fail على نود التقرير', 'Retry On Fail on the report node'),
+      [B('Retry On Fail على نود التقرير لحد ما يبعت', 'Retry On Fail on the report node until it sends'),
         B('Always Output Data وتتعامل مع الـ item الفاضي', 'Always Output Data, and handle the empty item'),
         B('Execute Once على نود التقرير', 'Execute Once on the report node'),
         B('No Operation قبل التقرير', 'No Operation before the report')], 1,

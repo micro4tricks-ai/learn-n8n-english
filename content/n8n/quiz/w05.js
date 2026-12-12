@@ -4,7 +4,7 @@ const Q = (q, o, a, why) => ({ q, o, a, why });
 
 module.exports = {
   options: {
-    d1q0: ['Append Row', 'Get Row(s)', 'Create Sheet'],
+    d1q0: ['Append Row', 'Get Row(s)', 'Create Spreadsheet'],
     d1q1: [B('عشان الشيت يفضل مترتب', 'to keep the sheet sorted'),
       B('عشان Gmail يبعت لكل صف', 'so Gmail can mail each row'),
       B('عشان القراية تبقى أسرع', 'to make reading faster')],
@@ -17,7 +17,7 @@ module.exports = {
 
     d2q0: [B('لينك في نص الرسالة', 'a link in the message text'),
       B('base64 في حقل JSON', 'base64 in a JSON field'),
-      B('مسار ملف على جهازك', 'a file path on your machine')],
+      B('مسار الملف على جهازك', 'a file path on your machine')],
     d2q1: [B('عادي، ابعتهم كلهم مرة واحدة', 'fine, send them all at once'),
       B('تمام طالما حاططهم كلهم في BCC', 'fine as long as all are in BCC'),
       B('تمام لو كل رسالة ليها Subject', 'fine if each one has a subject')],
@@ -83,7 +83,7 @@ module.exports = {
     t9: [B('تخلّي اسم البوت صعب التخمين', 'give the bot a hard-to-guess name'),
       B('متعلنش عن أوامره في BotFather', 'leave its commands out of BotFather'),
       B('تحط الـ token في اسم الـ workflow', 'put the token in the workflow name')],
-    t10: [B('نص الرسالة كلها', 'the whole message text'),
+    t10: [B('نص الرسالة اللي فيها الأزرار كلها', 'the whole text of the message'),
       B('رقم المحادثة', 'the chat number'),
       B('توكن البوت', 'the bot token')],
     t11: [B('يبعت ويكمّل على طول من غير انتظار', 'sends and continues without waiting'),
@@ -119,10 +119,10 @@ module.exports = {
       [B('تعمل Callback → Answer Query', 'add Callback → Answer Query'), B('تبعت الرسالة تاني بزراير جديدة', 'send the message again with new buttons'), B('تزوّد Wait قبل الرد', 'add a Wait before replying'), B('تغيّر الـ Parse Mode', 'change the Parse Mode')], 0,
       B('Answer Query بتقول لـ Telegram إن الضغطة اتعالجت.', 'Answer Query tells Telegram that the press was handled.')),
     Q(B('البوت بيستقبل الرسايل بس ضغطات الزراير مبتوصلش للـ workflow. السبب غالبًا؟', 'The bot receives messages, but button presses never reach the workflow. The likely cause?'),
-      [B('الزراير فيها callback data أصلًا', 'the buttons carry callback data'), B('الـ chat.id مكتوب كرقم', 'the chat.id is written as a number'), B('update النوع callback_query مش متفعّل في الـ trigger', 'the callback_query update is not enabled in the trigger'), B('الـ Parse Mode متظبط على HTML', 'Parse Mode is set to HTML')], 2,
+      [B('الزراير فيها callback data أصلًا', 'the buttons carry callback data'), B('الـ chat.id متكتوب كرقم في نود الإرسال مش كنص', 'the chat.id is typed as a number in the send node'), B('update النوع callback_query مش متفعّل في الـ trigger', 'the callback_query update is not enabled in the trigger'), B('الـ Parse Mode متظبط على HTML', 'Parse Mode is set to HTML')], 2,
       B('لازم تختار callback_query مع message في Updates.', 'You have to select callback_query along with message under Updates.')),
     Q(B('عميل داس "تأكيد" مرتين على نفس الحجز. الأفضل؟', 'A client presses "Confirm" twice on the same booking. What is best?'),
-      [B('تسجّل صف تأكيد جديد كل مرة', 'record a new confirmation row each time'), B('تشوف الحالة في الشيت وترد «اتأكد قبل كده»', 'check the status in the sheet and reply "already confirmed"'), B('تعمل block للعميل من البوت', 'block the client from the bot'), B('تمسح الحجز عشان اتكرر', 'delete the booking because it repeated')], 1,
+      [B('تسجّل صف تأكيد جديد في الشيت مع كل ضغطة وتبعت رسالة تانية', 'record a new confirmation row and send a message on every press'), B('تشوف الحالة في الشيت وترد «اتأكد قبل كده»', 'check the status in the sheet and reply "already confirmed"'), B('تعمل block للعميل من البوت', 'block the client from the bot'), B('تمسح الحجز عشان اتكرر', 'delete the booking because it repeated')], 1,
       B('الزرار ممكن يتداس أكتر من مرة، فاتأكد من الحالة قبل ما تعمل الحاجة.', 'A button can be pressed more than once, so check the status before acting.')),
     Q(B('بعت رسالة HTML للعملاء وبعض التطبيقات مبتعرضش HTML. تزوّد إيه؟', 'You send clients HTML email and some apps do not show HTML. What do you add?'),
       [B('JavaScript يكتشف نوع التطبيق', 'JavaScript that detects the app'), B('ملف CSS مرفق مع الرسالة', 'a CSS file attached to the email'), B('صورة أكبر في أول الرسالة', 'a bigger image at the top'), B('نسخة نص عادي من الرسالة', 'a plain-text version of the message')], 3,

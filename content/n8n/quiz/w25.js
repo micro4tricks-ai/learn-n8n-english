@@ -113,16 +113,16 @@ module.exports = {
       [B('الـ workflow كله يقف بـ error', 'the whole workflow stops with an error'), B('الرسالة تتبعت مرتين', 'the message is sent twice'), B('جزء الواتساب يتخطّى والباقي يكمّل', 'the WhatsApp part is skipped and the rest runs'), B('الـ workflow يتعمله deactivate', 'the workflow gets deactivated')], 2,
       B('الـ flag بيقفل جزء واحد من غير تعديل الـ workflow.', 'The flag switches off one part without editing the workflow.')),
     Q(B('مشروعك: الأحداث 2,000 في اليوم وPostgres شغال، وقررت الطابور في جدول بدل Redis. تكتب ده فين؟', 'With 2,000 events a day and Postgres already running, you chose a table queue over Redis. Where do you record why?'),
-      [B('في اسم الـ workflow', 'in the workflow\'s name'), B('في pinned data', 'in pinned data'), B('في static data بتاعة العامل', 'in the worker\'s static data'), B('في ADR: السياق والقرار والبدائل', 'in an ADR: context, decision, alternatives')], 3,
+      [B('في اسم الـ workflow', 'in the workflow\'s name'), B('في pinned data', 'in pinned data'), B('في static data بتاعة الـ workflow العامل', 'in the static data of the worker workflow'), B('في ADR: السياق والقرار والبدائل', 'in an ADR: context, decision, alternatives')], 3,
       B('الـ ADR بيحفظ سبب القرار والبديل المرفوض.', 'An ADR keeps the reason and the rejected alternative.')),
     Q(B('عندك chat id متكتب في 12 نود Telegram. أنهي تعديل يطبّق «single source of truth»؟', 'A chat id is typed into 12 Telegram nodes. Which change gives a single source of truth?'),
-      [B('قيمة واحدة في الإعدادات وكل النودز تقرا منها', 'one value in settings that every node reads'), B('تنسخ الـ id في sticky note', 'copy the id into a sticky note'), B('تحط نفس الـ id في 12 Edit Fields', 'put the same id in 12 Edit Fields nodes'), B('تسمّي كل نود باسم الـ id', 'name each node after the id')], 0,
+      [B('قيمة واحدة في الإعدادات وكل النودز تقرا منها', 'one value in settings that every node reads'), B('تنسخ الـ id في sticky note', 'copy the id into a sticky note'), B('تكتب نفس الـ id في 12 نود Edit Fields', 'put the same id in 12 Edit Fields nodes'), B('تسمّي كل نود باسم الـ id', 'name each node after the id')], 0,
       B('تغيّر مرة واحدة والكل يتحدّث.', 'Change it once and everything follows.')),
     Q(B('موزّع بيستقبل order وcomplaint، ووصلت رسالة نوعها مش معروف. التصميم الصح؟', 'A router handles order and complaint, and a message of unknown kind arrives. What is the right design?'),
       [B('تتعامل كطلب وخلاص', 'treat it as an order'), B('مسار fallback لمراجعة بشرية', 'a fallback route to human review'), B('تتساب من غير مسار فتختفي', 'leave it with no route so it vanishes'), B('تتبعت للمسارين مع بعض', 'send it down both routes')], 1,
       B('المجهول لازم له مكان واضح بدل ما يضيع.', 'Unknown input needs a clear destination rather than being lost.')),
     Q(B('مسودة sub-workflow اسمه `svc: notify` بيستقبل «accept all data»، وواحد بينادي بـ `txt` بدل `text`. الأنسب عشان الغلطة تبان بدري؟', 'A `svc: notify` sub-workflow accepts all data and a caller sends `txt` instead of `text`. What makes such mistakes show early?'),
-      [B('تزوّد Retry On Fail عند اللي بينادي', 'add Retry On Fail in the caller'), B('تحط القيمة الفاضية وتكمّل', 'fill an empty value and carry on'), B('تغيّر اسم الـ workflow', 'rename the workflow'), B('تحدد المدخلات بالاسم والنوع في تريجر الخدمة', 'define inputs by name and type on the service trigger')], 3,
+      [B('تزوّد Retry On Fail عند اللي بينادي', 'add Retry On Fail in the caller'), B('تحط قيمة فاضية مكان الناقص وتكمّل عادي', 'fill the missing one with an empty value and carry on'), B('تغيّر اسم الـ workflow', 'rename the workflow'), B('تحدد المدخلات بالاسم والنوع في تريجر الخدمة', 'define inputs by name and type on the service trigger')], 3,
       B('الخانات المحددة بتظهر لللي بينادي فيملاها صح.', 'Defined fields appear to the caller, who then fills them correctly.'))
   ]
 };

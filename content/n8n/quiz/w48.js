@@ -48,7 +48,7 @@ module.exports = {
       B('تتعلم كل أداة جديدة من غير تركيز', 'chase every new tool with no focus'),
       B('تعيد الـ 48 أسبوع من الأول بالترتيب قبل أي شغل', 'redo all 48 weeks in order before taking work')],
 
-    t0: [B('«نظام أحسن وأسرع»', '«a better, faster system»'),
+    t0: [B('«نظام أحسن وأسرع بكتير من القديم»', '"a much better and faster system"'),
       B('«العميل يبقى مبسوط»', '«the client is happy»'),
       B('«نستخدم أحدث AI»', '«we use the newest AI»')],
     t1: [B('لوحة المديرين', 'the managers’ dashboard'), B('OCR الروشتات', 'prescription OCR'), B('الـ node المخصص', 'the custom node')],
@@ -76,7 +76,7 @@ module.exports = {
       B('المعمارية ساعة كاملة وبعدين أسئلة', 'a full hour of architecture, then questions'),
       B('شرايح عن الوكالة من غير ديمو حي', 'slides about the agency, no live demo')],
     t11: [B('بيعرف كل أداة', 'knows every tool'),
-      B('مبيطلبش مراجعة', 'never asks for review'),
+      B('عمره ما بيطلب أي مراجعة', 'never asks for any review'),
       B('بيخبّي طريقته', 'keeps methods secret')]
   },
   test: [
@@ -102,7 +102,7 @@ module.exports = {
         B('يتبعت للعميل رسالة الخطأ التقنية', 'send the customer the technical error')], 0,
       B('مفيش رسالة تضيع، والعميل عارف إن في رد جاي، والإنسان يقدر يكمّل.', 'No message is lost, the customer knows a reply is coming and a person can carry on.')),
     Q(B('أنهي واحد من دول vertical slice لمشروع الصيدلية؟', 'Which of these is a vertical slice for the pharmacy project?'),
-      [B('كل جداول القاعدة', 'all the database tables'),
+      [B('كل جداول القاعدة وعلاقاتها', 'all the database tables first'),
         B('طلب نصي ← موافقة ← تأكيد', 'text order → approval → confirmation'),
         B('كل شاشات اللوحة', 'all dashboard screens'),
         B('كل تنبيهات المشروع', 'all the project alerts')], 1,
@@ -119,7 +119,7 @@ module.exports = {
     Q(B('قبل التشغيل بيوم: 4 تنبيهات متجرّبة وواحد لسه متجرّبش، والـ gate بيطلب الخمسة. القرار؟', 'A day before launch four alerts are tested and one is not, and the gate requires all five. What is the decision?'),
       [B('تختبره الأول، والـ gate يفضل مقفول', 'test it first; the gate stays closed'),
         B('تشغّل، لأن 80% كفاية', 'launch, since 80% is enough'),
-        B('تشيل التنبيه من القايمة', 'remove that alert from the list'),
+        B('تشيل التنبيه ده من القايمة المطلوبة', 'remove that alert from the required list'),
         B('تعلّم عليه ✓ وتختبره بعدين', 'tick it now and test it later')], 0,
       B('الـ go-live gate كله لازم يكمل؛ تنبيه متجرّبش ممكن ميوصلش.', 'The whole gate must pass; an untested alert may never arrive.')),
     Q(B('في ساعات الـ canary ظهرت مشكلة خطيرة. حسب launch plan الصيدلية، الرجوع إزاي؟', 'A serious problem appears during the canary. By the pharmacy launch plan, how do you roll back?'),

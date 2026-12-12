@@ -93,7 +93,7 @@ module.exports = {
       [B('يترفض لأن 4 أكبر من 3', 'Rejected, as 4 is more than 3'), B('يترفض لأن t بالمللي ثانية', 'Rejected, as t is in milliseconds'), B('يعدّي لأن 240 ثانية أقل من 300', 'It passes, as 240 seconds is under 300'), B('يعدّي حتى لو التوقيع غلط', 'It passes even with a bad signature')], 2,
       B('4 دقايق = 240 ثانية، جوه نافذة الـ 5 دقايق.', '4 minutes = 240 seconds, inside the 5-minute window.')),
     Q(B('بتتحقق من webhook من Shopify وحسبت الـ HMAC بـ `digest("hex")` فكل الطلبات بتترفض. تصلّح إيه؟', 'Verifying a Shopify webhook you use `digest("hex")` and every request is rejected. What do you fix?'),
-      [B('تستخدم SHA1 بدل SHA256', 'Use SHA1 instead of SHA256'), B('تحسب على الـ JSON المتحوّل', 'Compute over the parsed JSON'), B('تضيف t ونقطة قبل الـ body', 'Add t and a dot before the body'), B('تقارن بـ base64 لأن الـ header بيه', 'Compare in base64, as the header uses it')], 3,
+      [B('تستخدم SHA1 بدل SHA256', 'Use SHA1 instead of SHA256'), B('تحسب على الـ JSON المتحوّل', 'Compute over the parsed JSON'), B('تضيف قيمة t ونقطة قبل الـ raw body', 'Add the t value and a dot before the body'), B('تقارن بـ base64 لأن الـ header بيه', 'Compare in base64, as the header uses it')], 3,
       B('X-Shopify-Hmac-Sha256 قيمته base64 وبتتحسب على الـ body الخام.', 'X-Shopify-Hmac-Sha256 is base64, computed over the raw body.')),
     Q(B('نفس webhook الدفع (نفس event id) وصل تاني بعد ما اتعالج. ترد إزاي؟', 'The same payment webhook (same event id) arrives again after being processed. How do you respond?'),
       [B('ترد 200 ومتعملش حاجة', 'Reply 200 and do nothing'), B('ترد 500 عشان يتعاد تاني', 'Reply 500 so it is resent'), B('تشحن تاني لأن التوقيع سليم', 'Ship again, the signature is valid'), B('تمسح الطلب وتعمله من الأول', 'Delete the order and recreate it')], 0,
@@ -105,7 +105,7 @@ module.exports = {
       ['12,360', '12,000', '11,640', '360'], 2,
       B('12,000 − 360 = 11,640.', '12,000 − 360 = 11,640.')),
     Q(B('مدفوعات المزوّد للطلبات 1,2,3 وجدولك فيه 2,3,4 مدفوعين. تقرير المطابقة يطلّع إيه؟', 'The provider has payments for orders 1,2,3 and your table marks 2,3,4 paid. What does reconciliation report?'),
-      [B('2 و3 مشاكل', '2 and 3 are issues'), B('4 بس: دفع من غير طلب', '4 only: a payment with no order'), B('مفيش لأن العدد 3 في الاتنين', 'Nothing, both sides count 3'), B('1 دفع من غير طلب و4 «مدفوع» من غير دفع', '1 paid with no order and 4 «paid» with no payment')], 3,
+      [B('2 و3 مشاكل', '2 and 3 are issues'), B('طلب 4 بس: دفع عندنا ملوش طلب عند المزود', 'Order 4 only: a payment with no matching order'), B('مفيش لأن العدد 3 في الاتنين', 'Nothing, both sides count 3'), B('1 دفع من غير طلب و4 «مدفوع» من غير دفع', '1 paid with no order and 4 «paid» with no payment')], 3,
       B('المطابقة برقم الطلب مش بالعدد، واللي ملوش مقابل في أي ناحية يتراجع.', 'Matching is by order number, not count; anything unmatched on either side is reviewed.')),
     Q(B('طلب `total_price: "1250.00"` والـ event فيه `amount_received: 12500`. تعمل إيه؟', 'An order has `total_price: "1250.00"` and the event says `amount_received: 12500`. What do you do?'),
       [B('تنبيه ومتشحنش: المدفوع 125 بس', 'Alert and do not ship: only 125 was paid'), B('تشحن لأن الأرقام متساوية', 'Ship, the numbers are equal'), B('تقسم إجمالي الطلب على 10', 'Divide the order total by 10'), B('تشحن لأن المدفوع أكبر', 'Ship, more than enough was paid')], 0,
@@ -117,7 +117,7 @@ module.exports = {
       [B('استرجاع ← موافقة ← فحص الطلب', 'Refund → approval → check the order'), B('رسالة للعميل ← استرجاع ← فحص', 'Message → refund → checks'), B('فحص ← موافقة ← استرجاع ← تحديث', 'Checks → approval → refund → update'), B('تحديث المخزون ← استرجاع ← موافقة', 'Update stock → refund → approval')], 2,
       B('الفلوس متخرجش قبل الفحص والموافقة، وبعدها نحدّث النظام.', 'No money leaves before checks and approval; the system is updated after.')),
     Q(B('webhook اتفتح dispute بموعد 7 أيام. الأتمتة المناسبة؟', 'A dispute webhook arrives with a 7-day deadline. What should automation do?'),
-      [B('تستنى المطابقة الشهرية', 'Wait for the monthly reconciliation'), B('تعمل refund تاني فوقه', 'Issue a refund on top of it'), B('تمسح الطلب من الجدول', 'Delete the order from the table'), B('تجمع الفاتورة وإثبات التسليم وتنبّه', 'Gather the invoice and delivery proof, and alert')], 3,
+      [B('تستنى المطابقة الشهرية وتراجعه وقتها', 'Wait for the monthly reconciliation to review it'), B('تعمل refund تاني فوقه', 'Issue a refund on top of it'), B('تمسح الطلب من الجدول', 'Delete the order from the table'), B('تجمع الفاتورة وإثبات التسليم وتنبّه', 'Gather the invoice and delivery proof, and alert')], 3,
       B('الرد على النزاع محتاج أدلة قبل الموعد.', 'Answering a dispute needs evidence before the deadline.'))
   ]
 };
