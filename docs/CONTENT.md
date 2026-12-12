@@ -129,3 +129,7 @@ The original entries live in `assets/js/<track>-data.js` (Arabic, translated thr
 - Link only free or official resources, and check every link before you add it.
 - Say exactly what to read (a chapter, a page, a section), not "read it all".
 - The level filter reads the `lvl` text: beginner / intermediate / advanced, a range, or "all levels".
+
+## Model names and image versions
+
+Write `__CLAUDE_OPUS__`, `__CLAUDE_SONNET__`, `__CLAUDE_HAIKU__` or `__PYTHON_IMAGE__` in week sources. The values live in `content/versions.js`.
