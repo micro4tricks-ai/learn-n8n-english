@@ -355,6 +355,11 @@ All external resources are links to their official websites or to books their au
 
 ## License
 
+Code: MIT. Learning content in `content/`: [CC BY-NC-SA 4.0](content/LICENSE.md).
+
+الكود برخصة MIT، والمحتوى التعليمي برخصة CC BY-NC-SA 4.0.
+
+
 The code is released under the [MIT License](LICENSE). Linked resources keep their own licenses.
 
 ---
