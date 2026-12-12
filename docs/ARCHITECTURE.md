@@ -27,7 +27,7 @@ except the optional services listed under [Outside services](#outside-services).
 Runnable examples: `journey.js` adds a Run/Edit bar to any example with `run`, and calls the page's `runCode`; Node.js examples (`node: 1`) show a note on running them locally instead. On `python.html` that is `assets/js/pyrun.js` (Pyodide in a module worker: loads the libraries the code imports, 15 s limit, returns printed output and saved images) for Python, and a `sandbox="allow-scripts"` iframe for HTML/JavaScript. The lab's Python playground uses the same `pyrun.js`.
 
 Every page loads, in this order: `i18n.js` → `<script>I18N.en('common-en', …)</script>` → `content/pages.js` → `config.js` →
-`site.js` → (page data and app) → `plan.js` → `ui.js` → `account.js`.
+`site.js` → `store.js` → `backup.js` → `speech.js` → `search.js` → `tools.js` → `shell.js` → (page data and app) → `plan.js` → `ui.js` → `account.js`.
 
 Kept light on a phone:
 - **English dictionaries** load on English pages only: `I18N.en(names…)` writes their `<script>` tags in place when the language is English (an Arabic page never downloads them). The jsdom tools swap the call for plain tags first (`tools/dicts.js`). A text kept from an Arabic page as `{ar: x, en: x}` is looked up again when shown in English.
@@ -43,7 +43,13 @@ Kept light on a phone:
 |---|---|
 | `assets/js/i18n.js` | Arabic/English switch. `T()`, `TF()`, `TDEEP()` translate Arabic source text through the dictionaries; `{ar, en}` values pick the language directly. `I18N.bi(s)` gives `{ar, en}` for a dictionary string. |
 | `content/pages.js` | **The list of pages.** The top menu, the «More» menu, the footer, the home page cards and the search all read it. |
-| `assets/js/site.js` | The shell: menu and footer, site search (Ctrl+K or `/`), deep links (`#section?q=…`, `?m=<id>` opens a module or lesson, `sheets.html#sheets?f=<track>` filters the sheets), `SITE.addCard` (put a card in the review), stores + sync hooks, mistakes notebook, activity/streak, backup, speech, giscus comments, GoatCounter, service worker registration, `SITE.dialog()`, the learner's own n8n (`SITE.n8n`: `base/setBase/ping/open/call`), «open in VS Code» (`SITE.openInEditor(code, ext, name)`: downloads the file, then `vscode://file/<downloads folder>/<name>`; or vscode.dev by paste) and the session data meter (`SITE.netPage/netSession/netAdd`: resource timing, plus what the code-runner's workers report through `sandbox.js`). Everything is on `window.SITE`. |
+| `assets/js/site.js` | The base of the shell: frame guard, bilingual text and escaping helpers, small markdown, copy, script loading, deep link parameters (`#section?q=…`), events, file download, the page list. Everything of the shell is on `window.SITE`; the files below add to it and load right after it, in this order. |
+| `assets/js/store.js` | Safe writes to the browser, the synced stores, mistakes notebook, `SITE.addCard` (put a card in the review), activity, streak and heatmap. |
+| `assets/js/backup.js` | Backup export and import, and the reminder. |
+| `assets/js/speech.js` | English speech through the browser’s voices. |
+| `assets/js/search.js` | Site search (Ctrl+K or `/`) over `assets/data/search-<part>.js`. |
+| `assets/js/tools.js` | `SITE.dialog()`, the learner’s own n8n (`SITE.n8n`: `base/setBase/ping/open/call`), «open in VS Code» (`SITE.openInEditor(code, ext, name)`: downloads the file, then `vscode://file/<downloads folder>/<name>`; or vscode.dev by paste) and the session data meter (`SITE.netPage/netSession/netAdd`: resource timing, plus what the code-runner’s workers report through `sandbox.js`). |
+| `assets/js/shell.js` | Menu and footer from `content/pages.js`, sections drawn when first opened (`SITE.whenOpen`), links to the shared views, giscus comments, GoatCounter, service worker registration. Deep links are followed by `ui.js` (`?m=<id>` opens a module or lesson, `sheets.html#sheets?f=<track>` filters the sheets). |
 | `assets/js/sections.js` | Builds a page from data (see below). |
 | `assets/js/ui.js` | The settings menu (text size, light/dark, data used), collapsible sections, following deep links (fills a section's search box or finds the card), the back-to-top button, and the keyboard shortcuts (`?` lists them; `G` + letter opens a page, `[` `]` move between days, `T`, `U`, `L`, `+`/`−`). |
 | `assets/js/journey.js` | The 48-week engine (12 months; months 1–3 intensive with 180-minute days and the «intensive hour»): unlock rules, day view, tests, exams, certificate. Emits `journey:change` / `journey:attempt`, records wrong answers with `SITE.mistake()`, opens `#journey?w=5&d=2`. |
@@ -75,7 +81,7 @@ SECTIONS.add({
   page: 'prompts',            // the page id (content/pages.js)
   id: 'library',              // the section id = its link: prompts.html#library
   order: 1,
-  kind: 'pr',                 // optional: put the items in the site search (see KINDS in site.js)
+  kind: 'pr',                 // optional: put the items in the site search (see KINDS in search.js)
   title: { ar: '…', en: '…' },
   nav: { ar: '…', en: '…' },  // optional short name for the section bar
   desc: { ar: '…', en: '…' }, // small markdown: `code`, **bold**, [link](https://…), lists

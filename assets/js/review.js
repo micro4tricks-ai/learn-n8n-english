@@ -1,6 +1,6 @@
 /* review.html: spaced review (FSRS via vendor/ts-fsrs), the mistakes notebook, stats and backup.
  * Review cards come from assets/data/deck.js (built by tools/build_index.js); their schedule is the
- * `srs` store, mistakes the `mistakes` store (both synced with the account, see site.js). */
+ * `srs` store, mistakes the `mistakes` store (both synced with the account, see store.js). */
 (function(){
   var S = window.SITE, X = window.SECTIONS, B = S.B, L = S.L, esc = S.esc;
   var F = window.FSRS;
@@ -294,7 +294,7 @@
   });
 
   // ---------------- stats ----------------
-  function heat(){ return S.heatmap(26); }   // the shared study-day map (site.js)
+  function heat(){ return S.heatmap(26); }   // the shared study-day map (store.js)
   function journeyOf(track){
     var p = lsGet('journey_' + track + '_v1', null) || {}, tests = p.tests || {}, out = [];
     for(var n = 1; n <= 48; n++){

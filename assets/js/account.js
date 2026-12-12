@@ -186,7 +186,7 @@
       try{ localStorage.setItem(LOG_KEY(), JSON.stringify(logged)); }catch(e){}
     });
   }
-  // The site's other stores (site.js: review cards, mistakes, lab, prompts…): one user_store row per key,
+  // The site's other stores (store.js: review cards, mistakes, lab, prompts…): one user_store row per key,
   // merged item by item with the local copy; only the rows that changed are written back.
   function syncStores(){
     var S = window.SITE;

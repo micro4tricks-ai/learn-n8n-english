@@ -260,7 +260,7 @@ content/
 assets/
   css/site.css          Shared styles (RTL/LTR via html[dir], responsive breakpoints)
   js/i18n.js            Language switch + T()/TF()/TDEEP() helpers
-  js/site.js            Shell: menu, site search, deep links, stores, backup, speech, comments, offline
+  js/site.js … shell.js  Shell: site.js (helpers), store, backup, speech, search, tools, shell (menu, offline)
   js/sections.js        Builds a page from sections (cards, lessons, sheets, or a page's own types)
   js/review.js lab.js lab-expr.js speak.js prompts.js      The tool pages' own section types
   data/                 Generated: search index and review deck

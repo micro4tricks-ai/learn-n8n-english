@@ -272,7 +272,7 @@
     onDay: function(w, day){ focusDay = day; focusWeek = w.n; renderFocus(); }
   });
   renderExamples();
-  // the long lists are drawn when their section first opens (assets/js/site.js: whenOpen)
+  // the long lists are drawn when their section first opens (assets/js/shell.js: whenOpen)
   renderModeRow();
   renderCatTabs();
   SITE.whenOpen('terms', renderTerms);
