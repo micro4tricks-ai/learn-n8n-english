@@ -200,7 +200,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
 - 🌐 **Arabic ⇄ English on every page** — the UI, lessons, tasks, quizzes and vocabulary all switch language and direction (RTL ↔ LTR).
 - 📱 **Fits any screen** — from a 320 px phone (one column, no sideways scrolling) to a tablet (two columns), a desktop (a sidebar with the weeks next to the lesson) and wide screens (more columns).
 - 🃏 **Flashcards** with a "Got it" pile, search, and audio pronunciation with a stop button.
-- 🔠 **Adjustable text size** (A− / A+) in the header.
+- 🔠 **Adjustable text size** (A− / A+) in the ⚙️ settings menu in the header, next to light/dark.
 - 📚 **Library** of 831 free resources (official docs, books, courses, practice APIs, podcasts, tools), each with what to read — filter by section, level, language and done/not done. Every link was checked.
 - 🔍 **Search the whole site** — `Ctrl K` / `/` from any page; results open the exact card, week or day (links like `n8n.html#journey?w=5&d=2`).
 - 🔁 **Spaced review and a mistakes notebook** — see [The tools](#the-tools).
@@ -209,7 +209,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
 - ⚙️ **Your own n8n** — the lab's «Test yourself on your own n8n»: 12 exercises whose starter workflow opens in the n8n on your computer with one click; the site sends real data to your webhook and checks the reply (checked against a real n8n with `npm run test:n8n`).
 - 💻 **Open in VS Code** — every code example in the journeys and the lab opens in VS Code on your computer, in vscode.dev, or as a downloaded file.
 - ⌨️ **Keyboard shortcuts** — `?` lists them: search, back to the top, `G` + letter to jump to a page, `[` `]` between days, text size.
-- 📶 **Data meter** — the footer shows how much data this session used (what came from the cache, and Python's download, included).
+- 📶 **Data meter** — the ⚙️ settings menu shows how much data this session used (what came from the cache, and Python's download, included).
 - ↑ **Back to the top** — a button appears once you scroll down.
 - 🪶 **Lightweight** — plain HTML, CSS and JavaScript; week content loads only when you open that week, and the big tools (Python, SQL) only when you use them.
 

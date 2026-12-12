@@ -279,6 +279,10 @@ const checks = {
     }
     check(doc.querySelectorAll('.topbar .more-menu a').length >= 5, 'the More menu lists the tool pages');
     check(doc.querySelector('.topbar .nav-toggle') && doc.querySelector('.topbar .search-mini'), 'phone menu button and search button');
+    const sm = doc.querySelector('.topbar .set-menu');
+    check(sm && sm.querySelector('[data-font="+"]') && sm.querySelector('[data-font="-"]') && sm.querySelector('[data-theme-toggle]') && sm.querySelector('.net-chip'), 'one settings menu with text size, light/dark and data used');
+    check(!doc.querySelector('.site-foot .net-chip') && !doc.querySelector('.more-list [data-tool="net"]'), 'the data meter is only in the settings menu');
+    if(sm){ sm.open = true; sm.querySelector('[data-font="+"]').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); check(!sm.open && doc.activeElement === sm.querySelector('summary'), 'Esc closes the settings menu and returns focus to it'); }
     // the ☀️/🌙 button: a choice that differs from the system is stored, choosing the system again forgets it
     const th = doc.querySelector('[data-theme-toggle]');
     check(th, 'the light/dark button');
