@@ -261,6 +261,16 @@
     return weeks;
   };
 
+  // a question or option with code on several lines: the sentence first, the code in its own left-to-right block
+  S.codeText = function(s, inline){
+    var lines = String(s == null ? '' : s).split('\n');
+    if(lines.length < 2) return inline(lines[0]);
+    var f = lines[0];
+    var prose = /[؀-ۿ]/.test(f) && !/["'=(#]\s*$/.test(f) || /^(What|Which|Fill|Complete|How|Why|Given|This|These|After|Before|Read|Look)\s+\w+\s+\w+/.test(f) || /[A-Za-z] [A-Za-z].*\?\s*$/.test(f);
+    var head = prose ? inline(lines.shift()) : '';
+    return head + '<code class="q-code" dir="ltr">' + S.esc(lines.join('\n')) + '</code>';
+  };
+
   // ---------- mistakes notebook ----------
   // q: {q, o[], a, why} with {ar, en} texts. Wrong answers from the journey, the exams and the quizzes land here;
   // answering one right twice in the review page clears it.

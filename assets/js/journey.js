@@ -133,6 +133,7 @@
       return /^`[^`]+`$/.test(p) ? '<code>' + esc(p.slice(1, -1)) + '</code>' : esc(p).replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>');
     }).join('');
   }
+  function qfmt(s){ return SITE.codeText(s, fmt); }
   var VERSION = (function(){
     try{ var m = (document.currentScript.src || '').match(/[?&]v=(\d+)/); return m ? m[1] : ''; }catch(e){ return ''; }
   })();
@@ -315,10 +316,10 @@
       var q = J.question(M.track, id), wk = '<div class="jr-from mono">' + TF('من الأسبوع {n}', { n: Number(id.slice(1, 3)) }) + '</div>';
       if(!q) return;
       if(res){ h += quizCard(q, i, 'e' + i, res.answers[i], 'je', id).replace('<div class="q-card">', '<div class="q-card">' + wk); return; }
-      h += '<div class="q-card">' + wk + '<div class="qn">Q' + (i + 1) + '</div><div class="qq">' + fmt(L(q.q)) + '</div><div class="q-opts">' +
+      h += '<div class="q-card">' + wk + '<div class="qn">Q' + (i + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">' +
         optOrder(q, id).map(function(oi){ var o = q.o[oi];
           var on = E.sel[i] === oi;
-          return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-je="' + i + '" data-o="' + oi + '" aria-pressed="' + on + '">' + fmt(L(o)) + '</button>';
+          return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-je="' + i + '" data-o="' + oi + '" aria-pressed="' + on + '">' + qfmt(L(o)) + '</button>';
         }).join('') + '</div></div>';
     });
     if(res){
@@ -464,11 +465,11 @@
   // options are shown in a stable shuffled order (most correct answers are written first in the sources)
   function optOrder(q, key){ return window.SITE && SITE.order ? SITE.order(q.o.length, M.track + ':' + key) : q.o.map(function(_, i){ return i; }); }
   function quizCard(q, i, id, ans, kind, key){
-    var h = '<div class="q-card"><div class="qn">Q' + (i + 1) + '</div><div class="qq">' + fmt(L(q.q)) + '</div><div class="q-opts">';
+    var h = '<div class="q-card"><div class="qn">Q' + (i + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">';
     optOrder(q, key || M.selWeek + ':' + id).forEach(function(oi){ var o = q.o[oi];
       var cls = '';
       if(ans != null){ if(oi === q.a) cls = ' right'; else if(oi === ans) cls = ' wrong'; }
-      h += '<button type="button" class="q-opt' + cls + '" data-' + kind + '="' + id + '" data-o="' + oi + '"' + (ans != null ? ' disabled' : '') + '>' + fmt(L(o)) + '</button>';
+      h += '<button type="button" class="q-opt' + cls + '" data-' + kind + '="' + id + '" data-o="' + oi + '"' + (ans != null ? ' disabled' : '') + '>' + qfmt(L(o)) + '</button>';
     });
     h += '</div>';
     if(ans != null) h += '<div class="q-why">' + (ans === q.a ? '✓ ' + T('صح.') + ' ' : '✗ ' + T('الإجابة الصح متعلّمة بالأخضر.') + ' ') + fmt(L(q.why)) + '</div>';
@@ -484,10 +485,10 @@
     if(list.length) th += '<p class="jr-attempts">' + TF('محاولاتك: {c} · أحسن درجة: {b}%', { c: list.length, b: Math.round(best * 100) }) + (passed ? ' ✓' : '') + '</p>';
     day.test.forEach(function(q, i){
       if(r){ th += quizCard(q, i, 't' + i, r.answers[i], 'jt', w.n + ':t' + i); return; }
-      th += '<div class="q-card"><div class="qn">Q' + (i + 1) + '</div><div class="qq">' + fmt(L(q.q)) + '</div><div class="q-opts">' +
+      th += '<div class="q-card"><div class="qn">Q' + (i + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">' +
         optOrder(q, w.n + ':t' + i).map(function(oi){ var o = q.o[oi];
           var on = M.testSel[i] === oi;
-          return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-jt="' + i + '" data-o="' + oi + '" aria-pressed="' + on + '">' + fmt(L(o)) + '</button>';
+          return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-jt="' + i + '" data-o="' + oi + '" aria-pressed="' + on + '">' + qfmt(L(o)) + '</button>';
         }).join('') + '</div></div>';
     });
     if(r){

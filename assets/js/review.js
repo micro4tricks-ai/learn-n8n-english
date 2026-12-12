@@ -225,11 +225,11 @@
       }
       var q = cur;
       h += '<div class="q-card mk-card"><div class="qn">' + esc(L(q.from)) + ' · ' + esc(B('غلطت فيه ' + q.n + ' مرة', 'wrong ' + q.n + '×')) +
-        (q.ok ? ' · ' + esc(B('صح مرة، فاضل مرة في يوم آخر', 'right once, once more on another day')) : '') + '</div><div class="qq">' + fmt(q.q) + '</div><div class="q-opts">' +
+        (q.ok ? ' · ' + esc(B('صح مرة، فاضل مرة في يوم آخر', 'right once, once more on another day')) : '') + '</div><div class="qq">' + S.codeText(q.q, fmt) + '</div><div class="q-opts">' +
         S.order(q.o.length, q.id || JSON.stringify(q.q)).map(function(i){ var o = q.o[i];
           var cls = '';
           if(answered != null){ if(i === q.a) cls = ' right'; else if(i === answered) cls = ' wrong'; }
-          return '<button type="button" class="q-opt' + cls + '" data-o="' + i + '"' + (answered != null ? ' disabled' : '') + '>' + fmt(o) + '</button>';
+          return '<button type="button" class="q-opt' + cls + '" data-o="' + i + '"' + (answered != null ? ' disabled' : '') + '>' + S.codeText(o, fmt) + '</button>';
         }).join('') + '</div>';
       if(answered != null){
         var ok = answered === q.a;
