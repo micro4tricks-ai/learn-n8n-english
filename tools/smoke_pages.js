@@ -524,6 +524,30 @@ const checks = {
       r.w.close();
     }
   }
+  // review: English cards can be asked meaning first; the card keeps its id and schedule
+  {
+    const win = {}; win.window = win;
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/deck.js'), 'utf8'), win);
+    const word = win.SITE_DECK.find(d => d.tr === 'english' && d.id.startsWith('e:'));
+    const phrase = win.SITE_DECK.find(d => d.id.startsWith('wk:'));
+    const due = id => JSON.stringify({ [id]: { c: { due: '2026-01-01T00:00:00Z', stability: 1, difficulty: 5, elapsed_days: 0, scheduled_days: 1, learning_steps: 0, reps: 1, lapses: 0, state: 2 }, add: 1, at: 1 } });
+    for(const [card, lang, turned] of [[word, 'ar', true], [word, 'en', true], [phrase, 'ar', true], [phrase, 'en', false]]){
+      const where = 'review reverse ' + card.id + ' ' + lang;
+      const { doc, w, errors } = await open('review.html', lang, w => w.localStorage.setItem('site_srs', due(card.id)));
+      await wait(600);
+      const front = () => doc.querySelector('#today .srs-front');
+      check(front() && front().textContent.includes(card.t), where + ': the word comes first by default');
+      const box = doc.querySelector('#today [data-reverse]'); box.checked = true; box.dispatchEvent(new w.Event('change', { bubbles: true }));
+      check(front().textContent.includes(card.t) !== turned, where + (turned ? ': the meaning comes first' : ': a phrase with no English meaning stays word first'));
+      check(JSON.parse(w.localStorage.getItem('site_review_prefs')).reverse === true, where + ': the choice is kept');
+      doc.querySelector('#today [data-show]').click();
+      check(doc.querySelector('#today .srs-back').textContent.includes(turned ? card.t : card.m.en), where + ': the answer side');
+      doc.querySelector('#today [data-rate="3"]').click();
+      check(Object.keys(w.SITE.get('srs')).join() === card.id, where + ': the rating goes to the same card');
+      if(errors.length){ failed = true; console.log('  ERRORS:', errors.slice(0, 5)); }
+      w.close();
+    }
+  }
   // all cheat sheets are on sheets.html, filtered by track; the track pages link there
   {
     const a = await open('sheets.html#sheets?f=python', 'ar');

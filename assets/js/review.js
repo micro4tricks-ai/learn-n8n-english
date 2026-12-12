@@ -29,6 +29,9 @@
       anyStarted = ['n8n', 'english', 'python', 'js'].some(started);
       if(!prefs.chosen) prefs.decks = { english: started('english'), n8n: started('n8n'), python: started('python'), js: started('js'), grammar: false };
     }
+    // English cards can be asked the other way round: the meaning first, then the word. Same card, same schedule.
+    // A workplace phrase (wk:) has only its module title as the English «meaning», so it turns round in Arabic only.
+    function reversed(d){ return !!prefs.reverse && d.tr === 'english' && (window.LANG !== 'en' || d.id.indexOf('wk:') !== 0); }
     // never a new card from a week not studied yet; bank words come with a started (or hand-picked) journey
     function eligible(d){
       if(d.w) return !!(studied[d.tr] || {})[d.w];
@@ -110,7 +113,8 @@
         '</div><label class="lib-filter"><span>' + esc(B('بطاقات جديدة في اليوم:', 'New cards a day:')) + '</span><select data-perday>' +
         [0, 5, 10, 15, 20, 30, 50].map(function(n){ return '<option value="' + n + '"' + (n === prefs.perDay ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label>' +
         '<label class="lib-filter"><span>' + esc(B('أقصى مراجعات في اليوم:', 'Most reviews a day:')) + '</span><select data-cap>' +
-        [30, 60, 100, 200, 0].map(function(n){ return '<option value="' + n + '"' + (n === prefs.cap ? ' selected' : '') + '>' + (n || esc(B('بلا حد', 'No limit'))) + '</option>'; }).join('') + '</select></label></div>' +
+        [30, 60, 100, 200, 0].map(function(n){ return '<option value="' + n + '"' + (n === prefs.cap ? ' selected' : '') + '>' + (n || esc(B('بلا حد', 'No limit'))) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="task srs-reverse"><input type="checkbox" data-reverse' + (prefs.reverse ? ' checked' : '') + '> ' + esc(B('كلمات الإنجليزي: المعنى أولاً ثم الكلمة', 'English words: meaning first, then the word')) + '</label></div>' +
         '<p class="srs-counts" aria-live="polite">' + esc(B(
           'راجعت النهارده ' + l.n + ' · جديد النهارده ' + l.fresh + '/' + prefs.perDay + ' · مستحق دلوقتي ' + c.due + ' · في مراجعتك ' + c.learned + ' بطاقة · بكرة ' + c.tomorrow,
           'Reviewed today ' + l.n + ' · new today ' + l.fresh + '/' + prefs.perDay + ' · due now ' + c.due + ' · ' + c.learned + ' cards in review · tomorrow ' + c.tomorrow)) + '</p>';
@@ -129,17 +133,18 @@
           esc(B('بكرة مستنيك ' + c.tomorrow + ' بطاقة. تقدر تزوّد عدد البطاقات الجديدة من فوق لو عايز تكمّل.', c.tomorrow + ' cards are waiting tomorrow. Raise the new cards a day above to keep going.')) + '</p></div>';
         el.innerHTML = h; return;
       }
-      var s = state()[cur.id], fresh = !s || s.del || !s.c.reps, isWord = cur.tr !== 'grammar';
+      var s = state()[cur.id], fresh = !s || s.del || !s.c.reps, isWord = cur.tr !== 'grammar', back = reversed(cur);
+      var say = isWord && S.canSpeak && cur.tr === 'english' ? ' <button type="button" class="speak" data-say aria-label="' + esc(B('انطق', 'Pronounce')) + '">🔊</button>' : '';
       h += '<div class="srs-card" data-card><div class="srs-meta"><span class="tag">' + esc(B(DECKS.filter(function(d){ return d.id === cur.tr; })[0].t[0], DECKS.filter(function(d){ return d.id === cur.tr; })[0].t[1])) + '</span>' +
         (cur.c ? '<span class="tag">' + esc(L(cur.c)) + '</span>' : '') + (fresh ? '<span class="tag new">' + esc(B('جديدة', 'New')) + '</span>' : '') +
         '<span class="srs-left">' + esc(B('فاضل ' + (queue.length + again.length + 1), (queue.length + again.length + 1) + ' left')) + '</span></div>' +
-        '<div class="srs-front"' + (isWord ? ' dir="ltr" lang="en"' : '') + '>' + esc(L(cur.t)) +
-        (isWord && S.canSpeak && cur.tr === 'english' ? ' <button type="button" class="speak" data-say aria-label="' + esc(B('انطق', 'Pronounce')) + '">🔊</button>' : '') + '</div>';
+        (back ? '<div class="srs-front rev">' + fmt(cur.m) + '</div>'
+          : '<div class="srs-front"' + (isWord ? ' dir="ltr" lang="en"' : '') + '>' + esc(L(cur.t)) + say + '</div>');
       if(!shown){
         h += '<button type="button" class="link-btn srs-show" data-show>' + esc(B('اعرض الإجابة', 'Show the answer')) + ' <kbd>Space</kbd></button>';
       }else{
         var prev = sched.repeat(s && !s.del ? card(s.c) : F.createEmptyCard(new Date()), new Date());
-        h += '<div class="srs-back"><p class="srs-mean">' + fmt(cur.m) + '</p>' +
+        h += '<div class="srs-back">' + (back ? '<p class="srs-front" dir="ltr" lang="en">' + esc(L(cur.t)) + say + '</p>' : '<p class="srs-mean">' + fmt(cur.m) + '</p>') +
           (cur.ex ? '<p class="srs-ex" dir="ltr">' + esc(L(cur.ex)).replace(/\n/g, '<br>') + '</p>' : '') + '</div>' +
           '<div class="srs-rate" role="group" aria-label="' + esc(B('افتكرتها إزاي؟', 'How well did you recall it?')) + '">' +
           [[1, 'نسيتها', 'Again'], [2, 'صعبة', 'Hard'], [3, 'تمام', 'Good'], [4, 'سهلة', 'Easy']].map(function(r){
@@ -186,6 +191,7 @@
     });
     el.addEventListener('change', function(e){
       if(e.target.hasAttribute('data-perday')){ prefs.perDay = Number(e.target.value); lsSet('site_review_prefs', prefs); build(); next(); }
+      if(e.target.hasAttribute('data-reverse')){ prefs.reverse = e.target.checked; lsSet('site_review_prefs', prefs); shown = false; paint(); }
       if(e.target.hasAttribute('data-cap')){ prefs.cap = Number(e.target.value); lsSet('site_review_prefs', prefs); build(); next(); }
     });
     document.addEventListener('keydown', function(e){

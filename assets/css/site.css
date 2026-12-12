@@ -834,6 +834,8 @@ details.lesson .ok{color:var(--accent-ink);}
 .srs-meta .srs-left{margin-inline-start:auto;font-size:13px;color:var(--muted);}
 .tag.new{background:var(--accent-2-soft);color:var(--accent-2);}
 .srs-front{font-family:'Cairo';font-weight:800;font-size:clamp(24px,5vw,34px);line-height:1.35;text-align:center;overflow-wrap:anywhere;margin:0;}
+.srs-front.rev{font-size:clamp(19px,4vw,26px);}
+.srs-reverse{font-size:13.5px;}
 .srs-front[dir="ltr"]{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;}
 .srs-show{justify-self:center;}
 .srs-show kbd,.rate kbd{font-family:'JetBrains Mono';font-size:11px;}
