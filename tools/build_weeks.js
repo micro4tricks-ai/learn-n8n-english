@@ -7,7 +7,7 @@
 //   words: ['variable', …]            → the bank entry (English vocabulary / n8n glossary): meaning + example
 //   learn: ['g:Past simple للي حصل']  → an English grammar rule (heading, explanation, wrong → right)
 //   read:  ['lib:BBC Learning English', {lib:'…', what:{ar,en}}] → a library entry (its own note, or `what`)
-// English for bank entries comes from the page dictionaries (assets/js/<track>-en.js); a missing one stops the build.
+// English for bank entries comes from the {ar, en} pairs of the page data (tools/data.js); a missing one stops the build.
 //
 // The python and js tracks have no page data file: their words are written in the weeks and their library is
 // content/library/<track>.js (window.PY_DATA / window.JS_DATA).
@@ -20,6 +20,7 @@
 //
 // usage: node tools/build_weeks.js english|n8n|python|js [--check]
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const arabic = require('./data');
 const ROOT = path.resolve(__dirname, '..');
 const track = process.argv[2];
 const CODE = track === 'python' || track === 'js';   // tracks whose words and library live in content/
@@ -33,7 +34,9 @@ if (!CODE) vm.runInNewContext(js(track === 'english' ? 'english-data.js' : 'n8n-
 const dict = {};
 const ctx = { I18N_ADD: d => Object.assign(dict, d) };
 ctx.window = { I18N_ADD: ctx.I18N_ADD };
-['common-en.js'].concat(CODE ? [] : [track + '-en.js']).forEach(f => vm.runInNewContext(js(f), ctx));
+vm.runInNewContext(js('common-en.js'), ctx);
+// the data files keep {ar, en} pairs: ids and word lookups use the Arabic, the pairs give the English
+if (!CODE) { const k = track === 'english' ? 'EN_DATA' : 'N8N_DATA'; win[k] = arabic(win[k], dict); }
 
 const problems = [];
 function en(ar, where) {

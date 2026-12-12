@@ -25,7 +25,7 @@ fs.readdirSync(path.join(ROOT, 'assets/fonts')).filter(f => f.endsWith('.woff2')
 [...all].filter(f => f.endsWith('?v=__V__')).forEach(f => { all.delete(f); all.add(f.replace('__V__', version)); });
 [...all].forEach(f => { const p = f.split('?')[0]; if(p !== './' && !fs.existsSync(path.join(ROOT, p))) { console.error('missing file: ' + p); process.exitCode = 1; } });
 // the shared shell: pages, the stylesheet, icons and the scripts every page loads
-const SHELL = /^(\.\/|[\w-]+\.html|manifest\.webmanifest|assets\/(icons\/|fonts\/|favicon|logo|css\/site\.css)|assets\/js\/(i18n|site|sections|ui|plan|account|config)\.js|content\/pages\.js)/;
+const SHELL = /^(\.\/|[\w-]+\.html|manifest\.webmanifest|assets\/(icons\/|fonts\/|favicon|logo|css\/site\.css)|assets\/js\/(i18n|site|store|backup|speech|search|tools|shell|sections|ui|plan|account|config)\.js|content\/pages\.js)/;
 const files = [...all].filter(f => SHELL.test(f)).sort(), lazy = [...all].filter(f => !SHELL.test(f)).sort();
 const size = list => list.reduce((n, f) => n + (f === './' ? 0 : fs.statSync(path.join(ROOT, f.split('?')[0])).size), 0);
 const tpl = fs.readFileSync(path.join(__dirname, 'sw.template.js'), 'utf8');

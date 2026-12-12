@@ -215,5 +215,9 @@ window.I18N_ADD && I18N_ADD({
  "أربع رحلات تعلم مجانية بالعربي والإنجليزي، كل واحدة 12 شهراً من البداية حتى الجاهزية لأول عمل: أتمتة n8n، وبايثون، وجافاسكريبت والويب، والإنجليزي التقني للمبرمجين.": "Four free learning journeys in Arabic and English, each 12 months from the start to ready for a first job: n8n automation, Python, JavaScript and the web, and technical English for developers.",
  "تواصل معنا": "Contact us",
  "الكود برخصة MIT، والمحتوى التعليمي برخصة CC BY-NC-SA 4.0": "Code under the MIT licence, learning content under CC BY-NC-SA 4.0",
- "خطة الأسابيع الثمانية والأربعين": "The 48 weeks, one page each"
+ "خطة الأسابيع الثمانية والأربعين": "The 48 weeks, one page each",
+ "عربي": "Arabic",
+ "n8n علامة تجارية لشركة n8n GmbH، وهذا الموقع مستقل لا يتبعها": "n8n is a trademark of n8n GmbH; this site is independent and not affiliated",
+ "رحلة n8n: 48 أسبوعاً من الصفر حتى أول عمل، بدروس يومية واختبارات وأمثلة محلولة وبطاقات مصطلحات.": "The n8n journey: 48 weeks from zero to a first job, with daily lessons, tests, worked examples and term cards.",
+ "إنجليزي تقني للمبرمجين: 48 أسبوعاً من A2 نحو B2 العملي، بنصوص محلولة ومفردات بالنطق واختبارات ومكتبة.": "Technical English for developers: 48 weeks from A2 towards a practical B2, with worked texts, vocabulary with pronunciation, quizzes and a library."
 });

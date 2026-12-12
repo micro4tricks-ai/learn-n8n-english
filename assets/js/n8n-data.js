@@ -1,2095 +1,2680 @@
-// n8n page data (Arabic source). English comes from n8n-en.js via T().
+// n8n page data. Texts with Arabic are {ar, en}; a plain string is shown as it is in both languages.
+// Used by assets/js/n8n-app.js, errors.js, library.js and the build tools (tools/data.js).
+// Add quiz questions at the end only: saved answers are stored by position.
 window.N8N_DATA = (function(){
-  var REVIEW = 'راجع مصطلحات الأسبوع في البنك: غطّي المعنى وحاول تفتكره من الكلمة بس';
-
-  // Each day: [ [n8n focus, [tasks]], [language focus, [tasks]] ]
-  var WEEKS = [];
-
-  // ---------------- Week 1 ----------------
-  WEEKS.push({
-    n:1, n8:'التشغيل والأساسيات', lg:'الطرفية وGit وGitHub',
-    title:'تشغيل n8n وفهم الأساسيات',
-    goal:'في آخر الأسبوع يبقى n8n شغال على جهازك، وتبني Workflow بيستقبل طلب من الإنترنت، وتحفظ شغلك على GitHub.',
-    node:{name:'Edit Fields (Set)', mean:'بيضيف أو يعدّل أو يشيل حقول في البيانات — أكتر نود هتستخدمها.', ex:'greeting = Hello {{ $json.name }}', exAr:'بيبني حقل جديد من قيمة موجودة.'},
-    lang:{name:'الطرفية (PowerShell) + Git وGitHub', mean:'الطرفية بتخليك تشغّل n8n وPython، وGit بيحفظ شغلك ويرفعه على GitHub كبورتفوليو.'},
-    days:{
-      sat:[
-        ['تثبيت وتشغيل n8n',[
-          'نزّل Node.js (نسخة LTS) من nodejs.org، وافتح PowerShell واكتب `npx n8n` — أو ابدأ تجربة n8n Cloud المجانية لو مش عايز تثبّت',
-          'افتح `http://localhost:5678` واعمل حساب المالك (Owner) أول مرة',
-          'اعمل Workflow جديد، سمّيه «01 - Hello n8n» واحفظه (Ctrl+S)'
-        ]],
-        ['PowerShell أساسيات',[
-          'جرّب `cd` و`dir` و`mkdir n8n-journey` و`cd n8n-journey`',
-          'اعمل ملف بـ `New-Item notes.txt` واكتب فيه بـ `notepad notes.txt` واقراه بـ `Get-Content notes.txt`'
-        ]]
-      ],
-      sun:[
-        ['المفاهيم الأساسية',[
-          'اقرا صفحة Key concepts في docs.n8n.io (بالإنجليزي) وعلّم أي مصطلح جديد في البنك',
-          'ابني: Manual Trigger ← Edit Fields، واضغط Execute Workflow',
-          'افتح Output كل نود وبدّل بين Table وJSON وSchema'
-        ]],
-        ['Git: أول commit',[
-          'نزّل Git من git-scm.com وتأكد بـ `git --version`، واضبط `git config --global user.name` و`user.email`',
-          'في فولدر n8n-journey شغّل `git init` ثم `git add .` ثم `git commit -m "first commit"`'
-        ]]
-      ],
-      mon:[
-        ['الـ Items وشكل البيانات',[
-          'افهم إن كل نود بتستقبل وبتطلّع قايمة items، وكل item فيه json',
-          'في Edit Fields ضيف 3 حقول: `name` و`age` و`city`',
-          'حط نود Code مؤقتًا بالكود ده وشوف Edit Fields بتشتغل على كل item: `return [{json:{name:"Ali"}},{json:{name:"Sara"}},{json:{name:"Omar"}}];`'
-        ]],
-        ['GitHub',[
-          'اعمل حساب GitHub وrepository اسمه `n8n-journey`',
-          'اربطه: `git remote add origin <الرابط>` ثم `git branch -M main` ثم `git push -u origin main` (أو استخدم GitHub Desktop)',
-          'افتح صفحة الـ repo وتأكد إن الملف ظهر'
-        ]]
-      ],
-      tue:[
-        ['Expressions أول مرة',[
-          'في حقل نصي اضغط Expression بدل Fixed واكتب: `أهلاً {{ $json.name }}`',
-          'ضيف حقل `today` قيمته `{{ $now.toFormat("yyyy-MM-dd") }}`',
-          'استخدم معاينة النتيجة تحت الحقل بدل التخمين'
-        ]],
-        ['الفروع والتاريخ',[
-          'بعد كل تعديل استخدم `git status` و`git log --oneline`',
-          'اعمل branch: `git switch -c experiment`، عدّل ملف، ارجع `git switch main` وادمج بـ `git merge experiment`'
-        ]]
-      ],
-      wed:[
-        ['Schedule Trigger',[
-          'ابدأ Workflow جديد بـ Schedule Trigger كل دقيقة ← Edit Fields بيضيف الوقت الحالي',
-          'فعّل الـ Workflow (Activate / Publish حسب الإصدار) وسيبه 3 دقايق، وبعدين افتح تبويب Executions',
-          'وقّف الـ Workflow بعد التجربة'
-        ]],
-        ['.gitignore وMarkdown',[
-          'اعمل `.gitignore` فيه `.env` و`.venv/` و`node_modules/` — ومتحطش أسرار في أي repo',
-          'اكتب `README.md` بـ Markdown: عنوان `#` وقايمة `-` وكتلة كود بثلاث backticks'
-        ]]
-      ],
-      thu:[
-        ['Webhook',[
-          'ابدأ Workflow بنود Webhook، انسخ الـ Test URL وافتحه في المتصفح وزوّد في آخره `?name=Ali`',
-          'شوف فين ظهر `name` في الـ Output، وجرّب تبعت POST من webhook.site أو curl وشوف `body`',
-          'افهم الفرق: Test URL بيشتغل مرة واحدة وانت مستني، Production URL بيشتغل لما الـ Workflow يتفعّل'
-        ]],
-        ['شغلك على GitHub',[
-          'صدّر الـ Workflow كملف JSON وحطه في الـ repo',
-          'اعمل commit بإنجليزي واضح: `Add hello-webhook workflow` وارفعه بـ `git push`'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: Webhook (GET) ← Edit Fields ← Respond to Webhook بيرد بـ «أهلاً {name}» (في Webhook اختار Respond: Using Respond to Webhook Node)'
-        ]],
-        ['مراجعة اللغة',[
-          'اكتب من الذاكرة أوامر Git الخمسة الأساسية',
-          'اشرح في جملة إنجليزي الفرق بين commit وpush'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 2 ----------------
-  WEEKS.push({
-    n:2, n8:'البيانات والـ APIs', lg:'JSON وHTTP وcURL',
-    title:'البيانات والـ APIs',
-    goal:'هتجيب بيانات حقيقية من API، وتفلترها وترتبها وتحوّلها للشكل المطلوب، وتفهم لغة الويب اللي بتتكلم بيها الـ APIs.',
-    node:{name:'IF', mean:'بيقسّم مسار البيانات لاتنين حسب شرط.', ex:'{{ $json.id }}  is greater than  5', exAr:'true يروح مسار، وfalse يروح مسار تاني.'},
-    lang:{name:'JSON + HTTP + cURL', mean:'كل API بيتكلم JSON فوق HTTP. لو فهمتهم مش هتتوه في أي خدمة جديدة.'},
-    days:{
-      sat:[
-        ['أول API',[
-          'نود HTTP Request: GET على `https://jsonplaceholder.typicode.com/users` — لاحظ إن الـ 10 مستخدمين بقوا 10 items',
-          'افتح Output بشكل JSON وحدد مسار `address.city` لأول مستخدم'
-        ]],
-        ['JSON: القواعد',[
-          'قواعد JSON: مفاتيح بعلامات تنصيص مزدوجة، من غير فاصلة أخيرة، والأنواع string وnumber وboolean وnull وarray وobject',
-          'اكتب JSON عن كتاب فيه قايمة مؤلفين (array of objects)'
-        ]]
-      ],
-      sun:[
-        ['Query Parameters والـ Status',[
-          'ضيف Query Parameter على `/posts` زي `_limit=3` وشوف الفرق',
-          'من Options فعّل Include Response Headers and Status وشوف الـ status code',
-          'جرّب رابط غلط وشوف الخطأ اللي n8n بيطلّعه'
-        ]],
-        ['JSON: أدوات وأخطاء',[
-          'نسّق JSON بـ VS Code (Shift+Alt+F) أو jsonlint.com',
-          'غلّط عمدًا (فاصلة زيادة، علامة تنصيص مفردة) وشوف رسالة الخطأ',
-          'في Console المتصفح (F12) جرّب `JSON.parse` و`JSON.stringify`'
-        ]]
-      ],
-      mon:[
-        ['IF وFilter',[
-          'IF: المستخدمين اللي `id` بتاعهم أكبر من 5 يروحوا مسار true والباقي false',
-          'جرّب Filter على نفس البيانات — الفرق: Filter بيكمّل بس اللي بينطبق، وIF بيقسم لمسارين',
-          'ضيف Edit Fields على كل مسار يضيف حقل `label` مختلف'
-        ]],
-        ['HTTP: الفكرة',[
-          'افهم request وresponse: method وURL وheaders وbody وstatus',
-          'افتح تبويب Network في المتصفح (F12) وشوف طلبات أي صفحة',
-          'احفظ status codes: 200 و201 و400 و401 و403 و404 و429 و500'
-        ]]
-      ],
-      tue:[
-        ['Switch وMerge',[
-          'Switch: وزّع المستخدمين على 3 مسارات حسب قواعد (Rules) على `id`',
-          'Merge: ارجع اجمع المسارات في مسار واحد (Append)',
-          'اقرا عن Fallback Output: إيه اللي بيحصل للـ items اللي مطابقتش أي قاعدة؟'
-        ]],
-        ['cURL',[
-          'في PowerShell استخدم `curl.exe` (مش `curl` لأنها alias): `curl.exe https://jsonplaceholder.typicode.com/users/1`',
-          'اعمل ملف `body.json` وابعت POST: `curl.exe -X POST -H "Content-Type: application/json" -d "@body.json" https://jsonplaceholder.typicode.com/posts`'
-        ]]
-      ],
-      wed:[
-        ['ترتيب وتجميع',[
-          'Sort بالاسم، وبعدها Limit لأول 5',
-          'Remove Duplicates على حقل معيّن (جرّب على بيانات فيها تكرار)',
-          'Aggregate: حوّل الـ 5 items لـ item واحد فيه قايمة الأسماء'
-        ]],
-        ['قراءة مسارات JSON',[
-          'اتدرب تقرا مسار قيمة جوه JSON: `data.users[0].address.city`',
-          'قارنه بنفس المسار كـ Expression في n8n: `{{ $json.data.users[0].address.city }}`',
-          'هات شكل JSON من 3 APIs مختلفة وارسم شجرته على ورقة'
-        ]]
-      ],
-      thu:[
-        ['Edit Fields المتقدم',[
-          'جرّب Manual Mapping مقابل JSON mode في Edit Fields',
-          'فعّل الخيار Include Other Input Fields وشوف الفرق في الـ Output',
-          'استخدم مسار متداخل زي `address.city` في اسم الحقل'
-        ]],
-        ['URL وQuery string',[
-          'قسّم URL لأجزاءه: البروتوكول والدومين والمسار والـ query والـ fragment',
-          'ابني URL فيه 3 query parameters وافهم الترميز (`%20` للمسافة)',
-          'في n8n جرّب تحط قيم الـ query من Expressions'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: هات `/users` ← فلتر ← رتّب ← أول 5 ← حوّلهم لـ items فيها `fullName` و`email` بس'
-        ]],
-        ['مراجعة اللغة',[
-          'اشرح الفرق بين GET وPOST بمثال من الـ Workflow بتاعك',
-          'اكتب 3 جمل إنجليزي تشرح فيها الـ Workflow (ابدأ بـ This workflow fetches …)'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 3 ----------------
-  WEEKS.push({
-    n:3, n8:'الربط بـ Sheets وTelegram وGmail', lg:'Python 1: الأساسيات',
-    title:'الربط بالخدمات + أول Python',
-    goal:'هتربط n8n بخدمات حقيقية بتستخدمها، وتبدأ Python من الصفر بحيث تكتب سكربتات صغيرة.',
-    node:{name:'Google Sheets', mean:'بيقرا ويكتب ويعدّل صفوف في جداول جوجل.', ex:'Operation: Append Row · Sheet: Leads', exAr:'كل صف في الشيت بيتحول لـ item، والعكس.'},
-    lang:{name:'Python 1: الأساسيات', mean:'المتغيرات والنصوص والشروط والحلقات — أساس أي سكربت أتمتة.'},
-    days:{
-      sat:[
-        ['Credentials وOAuth',[
-          'افهم إن Credentials في n8n بتتخزن مشفّرة ومبتظهرش جوه الـ Workflow',
-          'لو n8n على جهازك: في Google Cloud Console اعمل Project، فعّل Sheets API وGmail API، واعمل OAuth Client (Web application). على n8n Cloud بتسجّل دخول بجوجل مباشرة',
-          'حط الـ Redirect URL اللي n8n بيوريهولك في الـ Client، وأضف حسابك كـ Test user في OAuth consent screen'
-        ]],
-        ['Python: تثبيت وأول سكربت',[
-          'نزّل Python 3.12+ من python.org وفعّل Add python.exe to PATH، وتأكد بـ `python --version`',
-          'اكتب `hello.py` فيه `print("Hello")` و`input()` وشغّله بـ `python hello.py`'
-        ]]
-      ],
-      sun:[
-        ['Sheets — قراءة',[
-          'اعمل Google Sheet فيه 10 صفوف بيانات وهمية (الصف الأول أسماء الأعمدة)',
-          'نود Google Sheets ← Get Row(s) وشوف كل صف بقى item',
-          'جرّب Filters على عمود بدل ما تسحب الشيت كله'
-        ]],
-        ['Python: متغيرات وأنواع',[
-          'أنواع: `int` و`float` و`str` و`bool`، وتحويل بـ `int()` و`str()`',
-          'f-strings: `f"Hello {name}"` وعمليات: `+ - * / // % **`'
-        ]]
-      ],
-      mon:[
-        ['Sheets — كتابة',[
-          'Append Row: أضف صف من نود Edit Fields',
-          'Update Row باستخدام عمود مطابقة (Column to match on)',
-          'جرّب Append or Update Row وافهم إمتى تستخدمه'
-        ]],
-        ['Python: نصوص',[
-          'جرّب `.upper()` و`.strip()` و`.split()` و`.replace()` وslicing زي `s[0:3]`',
-          'اكتب سكربت ينضّف إيميل: `strip` ثم `lower`'
-        ]]
-      ],
-      tue:[
-        ['Telegram Bot',[
-          'كلّم @BotFather على تيليجرام: `/newbot` وخُد الـ Token',
-          'اعمل Telegram Credential في n8n وحط فيه الـ Token',
-          'ابعت رسالة لنفسك بنود Telegram ← Send Message (محتاج Chat ID: ابعت رسالة للبوت وقراها بـ Telegram Trigger)'
-        ]],
-        ['Python: شروط',[
-          '`if` و`elif` و`else` وعوامل المقارنة `== != > <` و`and` و`or` و`not`',
-          'اكتب سكربت يحدد خصم حسب المبلغ'
-        ]]
-      ],
-      wed:[
-        ['Gmail',[
-          'نود Gmail ← Send بنفس إعداد جوجل — أو نود Send Email بـ SMTP وApp Password لو الـ OAuth واقف معاك',
-          'ابعت لنفسك إيميل فيه بيانات صف من الشيت باستخدام Expressions في الموضوع والنص',
-          'اكتب نص الإيميل بالإنجليزي كتمرين كتابة'
-        ]],
-        ['Python: حلقات',[
-          '`for` على `range()` وعلى نص، و`while` مع `break`',
-          'اكتب جدول ضرب وسكربت يعدّ تكرار كل حرف في كلمة'
-        ]]
-      ],
-      thu:[
-        ['Sheets Trigger',[
-          'Google Sheets Trigger على حدث Row Added (بيفحص كل فترة — polling)',
-          'ضيف صف يدوي في الشيت وراقب تشغيل الـ Workflow (ممكن ياخد دقيقة)',
-          'فعّل الـ Workflow وسيب الطرفية شغالة، وتأكد إنه لسه بيشتغل'
-        ]],
-        ['Python: مشروع صغير',[
-          'سكربت يسأل عن الاسم والعمر ويطبع رسالة مخصصة مع شرط',
-          'ارفعه على GitHub في repo `python-practice`'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: أي صف جديد في Sheet ← رسالة Telegram فيها بياناته بشكل مرتب'
-        ]],
-        ['مراجعة اللغة',[
-          'راجع أخطاء SyntaxError وNameError وIndentationError من قسم الأخطاء',
-          'حل 5 تمارين Python بسيطة (CS50P أو Exercism)'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 4 ----------------
-  WEEKS.push({
-    n:4, n8:'APIs بجد والتكرار', lg:'Python 2: قوائم ودوال وملفات',
-    title:'APIs بجد + Python للبيانات',
-    goal:'هتتعامل مع APIs بمفاتيح وحدود طلبات، وتكتب سكربت Python يقرا ملفات وJSON ويتعامل مع الأخطاء.',
-    node:{name:'HTTP Request', mean:'بيكلّم أي API على الإنترنت — الباب لأي خدمة مالهاش نود جاهزة.', ex:'GET api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.24&current_weather=true', exAr:'طقس القاهرة الحالي، من غير مفتاح API.'},
-    lang:{name:'Python 2: قوائم وقواميس ودوال وملفات', mean:'بعد الأسبوع ده تقدر تعالج بيانات JSON وCSV بكود بدل ما تعمل كل حاجة بإيدك.'},
-    days:{
-      sat:[
-        ['Loop Over Items',[
-          'افهم إن n8n بتمرّ تلقائيًا على كل item — إمتى تحتاج Loop صريح؟ (دفعات، أو حدود طلبات)',
-          'جرّب Loop Over Items بـ Batch Size = 2 على 6 items وشوف مسار loop ومسار done'
-        ]],
-        ['Python: قوائم',[
-          '`list`: `append` و`remove` و`pop` و`len` وslicing و`sort`',
-          'حلقة `for` على قايمة وقارنها بـ list comprehension بسيط'
-        ]]
-      ],
-      sun:[
-        ['Wait وحدود الطلبات',[
-          'ضيف Wait ثانية جوه الـ Loop قبل كل طلب',
-          'اقرا عن خطأ 429 (Too Many Requests) وإزاي Wait وBatch Size بيحلوه',
-          'جرّب Retry On Fail من إعدادات نود HTTP Request'
-        ]],
-        ['Python: قواميس',[
-          '`dict`: `d["k"]` و`d.get("k", default)` و`.items()`',
-          'اعمل قايمة من dicts (شبه JSON) وحلقة تطبع كل عنصر'
-        ]]
-      ],
-      mon:[
-        ['API بمفتاح',[
-          'اعمل حساب مجاني على API بيحتاج مفتاح (زي OpenWeatherMap) وخُد الـ API Key',
-          'استخدم Credential من نوع Header Auth أو Query Auth بدل ما تكتب المفتاح في الـ URL',
-          'جرّب Import cURL: الصق أمر curl من التوثيق وسيب n8n يملا النود'
-        ]],
-        ['Python: دوال',[
-          '`def` و`return` وparameters وقيم افتراضية',
-          'اكتب دالة `clean_email(email)` ودالة تحسب مجموع قايمة'
-        ]]
-      ],
-      tue:[
-        ['POST وJSON Body',[
-          'ابعت POST لـ `https://jsonplaceholder.typicode.com/posts` بـ JSON Body فيه `title` و`body`',
-          'خلّي قيم الـ Body جاية بـ Expressions من نود قبلها',
-          'افتح الرد وشوف الـ `id` اللي رجع (الـ API وهمي، بس بيرد فعلاً)'
-        ]],
-        ['Python: ملفات',[
-          '`with open("f.txt", "w", encoding="utf-8") as f:` للكتابة، و`"r"` للقراءة',
-          'اكتب سكربت يقرا ملف نصي سطر سطر ويعدّ الكلمات'
-        ]]
-      ],
-      wed:[
-        ['Pagination',[
-          'جرّب API بيرجع صفحات: `/posts?_page=1&_limit=10`',
-          'من Options في HTTP Request فعّل Pagination (Update a Parameter in Each Request)',
-          'اجمع كل الصفحات في Workflow واحد وعدّ الـ items'
-        ]],
-        ['Python: JSON',[
-          '`import json` ثم `json.load(f)` و`json.dump(data, f, indent=2, ensure_ascii=False)`',
-          'اقرا ملف الـ Workflow اللي صدّرته من n8n واطبع أسماء النودات (المفتاح `nodes` وجواه `name`)'
-        ]]
-      ],
-      thu:[
-        ['Sub-workflows',[
-          'اعمل Workflow صغير يبدأ بـ Execute Workflow Trigger (مثلاً بينضّف رقم تليفون)',
-          'نادي عليه من Workflow تاني بنود Execute Workflow',
-          'افهم إمتى تقسّم Workflow كبير لأجزاء'
-        ]],
-        ['Python: try / except',[
-          '`try` و`except ValueError` و`finally` و`raise`',
-          'اكتب دالة بتحوّل نص لرقم وترجّع 0 لو الإدخال غلط'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: Schedule الساعة 8 الصبح ← Open-Meteo لـ 3 مدن ← سطر لكل مدينة في Sheet ← ملخص على Telegram (اكتبه بالإنجليزي)'
-        ]],
-        ['مشروع Python',[
-          'سكربت بيقرا CSV فيه (اسم، مبلغ)، يجمع المبلغ لكل اسم في dict، ويكتب النتيجة في ملف JSON',
-          'ارفعه على GitHub مع README قصير'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 5 ----------------
-  WEEKS.push({
-    n:5, n8:'نود Code وتحويل البيانات', lg:'JavaScript 1',
-    title:'نود Code + أساسيات JavaScript',
-    goal:'نود Code هي الحل لأي حاجة مفيش لها نود جاهزة، واللغة اللي بتشتغل بيها JavaScript. هتتعلم الاتنين مع بعض.',
-    node:{name:'Code', mean:'بتكتب فيها JavaScript بنفسك لما النودات الجاهزة متكفيش.', ex:'return $input.all().filter(i => i.json.age >= 18);', exAr:'بترجّع بس الـ items اللي عمرها 18 أو أكتر.'},
-    lang:{name:'JavaScript 1: الأساسيات', mean:'نفس اللغة اللي جوه نود Code والـ Expressions، وكمان أساس أي شغل ويب.'},
-    days:{
-      sat:[
-        ['نود Code: المفهوم',[
-          'افتح نود Code واقرا الأمثلة اللي فيها',
-          'الفرق بين Run Once for All Items (بتستخدم `$input.all()`) وRun Once for Each Item (بتستخدم `$json`)',
-          'ارجع دايمًا items بشكل `[{ json: {...} }]`'
-        ]],
-        ['JS: متغيرات وأنواع',[
-          '`const` و`let` (وابعد عن `var`)، والأنواع: string وnumber وboolean وnull وundefined',
-          'جرّب في Console المتصفح (F12) وتأكد من النواتج',
-          'Template literals: نص بين علامتي backtick وجواه `${name}`'
-        ]]
-      ],
-      sun:[
-        ['قراءة وكتابة بيانات في Code',[
-          'استخدم `$input.first().json` لأول item، و`$input.all()` لكلهم',
-          'ارجع items جديدة فيها حقول محسوبة',
-          'استخدم `console.log` وافتح Console المتصفح (F12) وشوف الناتج'
-        ]],
-        ['JS: دوال',[
-          '`function f(a){ return a * 2; }` و`const f = (a) => a * 2`',
-          'اكتب دالة تحسب الضريبة، وافهم الفرق بين `return` و`console.log`'
-        ]]
-      ],
-      mon:[
-        ['Group by بالكود',[
-          'اعمل Code بيجمّع الـ users حسب `address.city` ويرجّع عدد كل مدينة',
-          'قارنه بنود Summarize وشوف أنهي أبسط'
-        ]],
-        ['JS: Arrays',[
-          '`push` و`length` و`slice` و`includes` و`join`',
-          '`for...of` على مصفوفة، واقرا `[1,2,3].map(x => x * 2)`'
-        ]]
-      ],
-      tue:[
-        ['Date & Time',[
-          'نود Date & Time: format وadd وsubtract',
-          'Luxon في Expressions: `{{ $now.plus({ days: 7 }).toFormat("yyyy-MM-dd") }}`',
-          'اعمل حقل `dueDate` بعد 7 أيام من النهارده'
-        ]],
-        ['JS: map وfilter وreduce',[
-          '`map` بتحوّل، `filter` بتفلتر، `reduce` بتجمّع',
-          'نفّذ التلاتة على مصفوفة أسعار، ولاحظ إن `$input.all().map(...)` نفس الفكرة'
-        ]]
-      ],
-      wed:[
-        ['Split Out وAggregate',[
-          'Split Out بيفتح array جوه item لـ items منفصلة',
-          'Aggregate بيعمل العكس — جرّب الاتنين على حقل `tags`'
-        ]],
-        ['JS: Objects',[
-          '`obj.key` و`obj["key"]`، وdestructuring `const { name, age } = user`',
-          'spread: `{ ...a, b: 1 }` وoptional chaining: `user?.address?.city`'
-        ]]
-      ],
-      thu:[
-        ['الإشارة لنودات تانية',[
-          '`$("اسم النود").all()` و`.first()` و`.item` لقراءة بيانات نود قبلها',
-          'اعمل Workflow بيقارن بيانات من نودين مختلفين'
-        ]],
-        ['JS: JSON وDates',[
-          '`JSON.parse` و`JSON.stringify(obj, null, 2)`',
-          '`new Date()` و`toISOString()`، والفرق بين `==` و`===`'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: من `/users` اعمل Code node يطلّع لكل مدينة عدد المستخدمين ويرتبهم من الأكتر للأقل'
-        ]],
-        ['مراجعة اللغة',[
-          'اكتب 3 دوال صغيرة وشغّلها في Code node بدل Console',
-          'اكتب شرح كود الـ Code node بتاعك في تعليقات إنجليزي'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 6 ----------------
-  WEEKS.push({
-    n:6, n8:'تنظيف ومعالجة البيانات', lg:'JavaScript 2 + Regex',
-    title:'معالجة البيانات + Regex',
-    goal:'البيانات الحقيقية دايمًا وسخة. هتتعلم تنضّفها وتجمّعها وتقارنها، وتستخدم Regex تمسك الأنماط.',
-    node:{name:'Summarize', mean:'بيحسب مجموع وعدد ومتوسط مع تجميع حسب حقل (زي pivot).', ex:'Field: amount · Sum · Group by: city', exAr:'مجموع المبالغ لكل مدينة.'},
-    lang:{name:'JavaScript 2 + Regex', mean:'Regex بتمسك أرقام التليفونات والإيميلات والتواريخ من أي نص، وبتشتغل في n8n وJS وPython.'},
-    days:{
-      sat:[
-        ['تنظيف النصوص',[
-          'في Edit Fields استخدم Expressions: `trim()` و`toLowerCase()` و`replace()`',
-          'وحّد شكل أرقام التليفون وشيل الرموز الزيادة'
-        ]],
-        ['JS: Strings',[
-          '`split` و`join` و`trim` و`replace` و`slice` و`startsWith`',
-          'اكتب دالة `slugify("Hello World")` بترجّع `hello-world`'
-        ]]
-      ],
-      sun:[
-        ['Regex في n8n',[
-          'في IF جرّب شرط matches regex',
-          'في Expression: `{{ $json.text.match(/\\d+/g) }}` بتجيب كل الأرقام',
-          'استخرج رقم فاتورة من نص حر'
-        ]],
-        ['Regex: الأساسيات',[
-          'افتح regex101.com وجرّب: `\\d` و`\\w` و`\\s` و`.` و`+` و`*` و`?` و`^` و`$`',
-          'اكتب نمط موبايل مصري: `01[0125]\\d{8}`'
-        ]]
-      ],
-      mon:[
-        ['Summarize وSort',[
-          'Summarize: عدّ ومجموع ومتوسط مع Group By',
-          'رتّب النتيجة بـ Sort من الأكبر للأصغر',
-          'قارن مع Code الأسبوع اللي فات'
-        ]],
-        ['Regex: Groups وFlags',[
-          'الأقواس `()` للـ groups و`|` لـ أو، والـ flags: `g` و`i`',
-          'اكتب نمط إيميل بسيط `[\\w.+-]+@[\\w-]+\\.[\\w.]+` واستخرج الدومين بـ group'
-        ]]
-      ],
-      tue:[
-        ['Compare Datasets',[
-          'نود Compare Datasets بتقارن مصدرين وتفرّق بين: موجود في A بس، موجود في B بس، متطابق، مختلف',
-          'قارن نسختين من نفس الشيت'
-        ]],
-        ['Regex في JS وPython',[
-          'JS: `str.match(/re/g)` و`re.test(str)`',
-          'Python: `import re` ثم `re.findall(r"\\d+", text)` و`re.sub`',
-          'اكتب نفس النمط في اللغتين وقارن'
-        ]]
-      ],
-      wed:[
-        ['Merge المتقدم',[
-          'أوضاع Merge: Append وCombine by Matching Fields (زي join) وCombine by Position',
-          'اعمل join بين users وposts على `userId`'
-        ]],
-        ['JS: ترتيب وبحث',[
-          '`sort((a, b) => a.x - b.x)` و`find` و`some` و`every`',
-          '`Object.keys` و`Object.entries`'
-        ]]
-      ],
-      thu:[
-        ['مشروع: منظّف بيانات',[
-          'Workflow: Sheet فيه بيانات وسخة ← تنظيف (Regex وtrim) ← تجميع ← تقرير Telegram',
-          'ثبّت بيانات تجريبية (Pin Data) عشان تختبر براحتك'
-        ]],
-        ['JS: try/catch وthrow',[
-          '`try { } catch (e) { }`',
-          'في Code: `throw new Error("email is required")` بيوقف الـ Workflow برسالة واضحة'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: من نص فيه 5 أرقام تليفون مكتوبة بأشكال مختلفة، طلّعهم كلهم بشكل موحّد'
-        ]],
-        ['مراجعة اللغة',[
-          'اكتب 5 أنماط Regex من الذاكرة (رقم، موبايل، إيميل، رابط، تاريخ)',
-          'راجع أخطاء JavaScript في قسم الأخطاء'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 7 ----------------
-  WEEKS.push({
-    n:7, n8:'ملفات وHTML وScraping', lg:'HTML/CSS + Python 3',
-    title:'الملفات وسحب البيانات من الويب',
-    goal:'هتتعامل مع ملفات CSV وExcel وPDF، وتسحب بيانات من صفحات ويب بـ n8n وبـ Python.',
-    node:{name:'HTML', mean:'بيستخرج محتوى من صفحة HTML باستخدام CSS selectors.', ex:'Extract HTML Content · CSS Selector: span.text', exAr:'بيسحب كل نصوص الاقتباسات من الصفحة.'},
-    lang:{name:'HTML/CSS + Python 3', mean:'لازم تفهم هيكل الصفحة (HTML) والـ selectors عشان تسحب منها، وPython بتديك تحكم أكتر.'},
-    days:{
-      sat:[
-        ['قراءة الملفات',[
-          'Extract From File: CSV وXLSX وPDF',
-          'افهم إن الملفات في n8n بتتنقل كـ binary data مش كنص',
-          'ارفع ملف CSV صغير واقراه في Workflow'
-        ]],
-        ['HTML: الأساسيات',[
-          'tags: `h1` و`p` و`a` و`img` و`ul` و`li` و`div` و`span` و`table`',
-          'attributes: `id` و`class` و`href`',
-          'اكتب صفحة بسيطة وافتحها في المتصفح'
-        ]]
-      ],
-      sun:[
-        ['Convert to File',[
-          'Convert to File: من JSON لـ CSV أو XLSX',
-          'ابعت الملف كمرفق في Gmail'
-        ]],
-        ['CSS selectors',[
-          '`tag` و`.class` و`#id` و`parent > child` و`[attr=value]`',
-          'في DevTools (Ctrl+Shift+C) اختار عنصر واعمل Copy selector',
-          'تدرب على لعبة CSS Diner (flukeout.github.io)'
-        ]]
-      ],
-      mon:[
-        ['تحميل صفحة أو ملف',[
-          'HTTP Request بـ Response Format = File لتحميل ملف',
-          'حمّل صفحة HTML كنص وشوف شكلها'
-        ]],
-        ['HTML في الإيميل',[
-          'في Gmail node اختار Email Type = HTML',
-          'اعمل جدول بسيط وزرار رابط بـ inline styles'
-        ]]
-      ],
-      tue:[
-        ['نود HTML',[
-          'Extract HTML Content بـ CSS selectors على `quotes.toscrape.com` (موقع تدريب مخصص)',
-          'اسحب النصوص والمؤلفين كحقول منفصلة'
-        ]],
-        ['Python: requests',[
-          '`pip install requests` ثم `requests.get(url, params=..., timeout=10)`',
-          '`r.status_code` و`r.json()` و`r.raise_for_status()`'
-        ]]
-      ],
-      wed:[
-        ['Scraping بأدب',[
-          'اقرا `robots.txt` وشروط استخدام أي موقع قبل السحب',
-          'حط Wait بين الطلبات، وفعّل Pagination للصفحات المتعددة'
-        ]],
-        ['Python: BeautifulSoup',[
-          '`pip install beautifulsoup4` ثم `soup.select("div.quote span.text")`',
-          'اسحب نفس البيانات وقارن النتيجة مع نود HTML'
-        ]]
-      ],
-      thu:[
-        ['مشروع: Scraper',[
-          'Schedule ← HTTP Request ← HTML ← Google Sheet ← Telegram',
-          'خلّي الـ Workflow يتجاهل الاقتباسات المكررة (Remove Duplicates)'
-        ]],
-        ['Python: CSV وpandas',[
-          '`csv.DictWriter` لكتابة CSV',
-          '`pip install pandas openpyxl` ثم `pd.read_csv` و`df.head()` و`df.to_excel`'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: سحب اقتباسات 3 صفحات وحفظها في Sheet مع العدد الكلي'
-        ]],
-        ['مراجعة اللغة',[
-          'قارن نفس الـ scraping في n8n وPython: امتى تستخدم كل واحد؟',
-          'اكتب النتيجة في 3 جمل إنجليزي'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 8 ----------------
-  WEEKS.push({
-    n:8, n8:'قواعد البيانات', lg:'SQL',
-    title:'قواعد البيانات و SQL',
-    goal:'Sheets مش كفاية لما البيانات تكبر. هتتعلم SQL وتربط n8n بقاعدة بيانات حقيقية.',
-    node:{name:'Postgres', mean:'بيتصل بقاعدة PostgreSQL وينفّذ استعلامات وعمليات إضافة وتعديل.', ex:'SELECT city, COUNT(*) FROM customers GROUP BY city;', exAr:'عدد العملاء في كل مدينة.'},
-    lang:{name:'SQL', mean:'لغة الاستعلام عن البيانات. أساسية لأي شغل أتمتة فيه داتا.'},
-    days:{
-      sat:[
-        ['إعداد قاعدة بيانات',[
-          'اعمل قاعدة Postgres مجانية على Supabase أو Neon',
-          'اعمل Credential في n8n بمعلومات الاتصال (host وdatabase وuser وpassword)'
-        ]],
-        ['SQL: SELECT',[
-          'sqlbolt.com الدروس 1–4: `SELECT` و`FROM` و`WHERE` و`ORDER BY` و`LIMIT`',
-          'اكتب 5 استعلامات على جدول تدريب'
-        ]]
-      ],
-      sun:[
-        ['Postgres: قراءة',[
-          'نود Postgres ← Select وتنفيذ Execute Query',
-          'جيب بيانات جدول وحوّلها لـ items'
-        ]],
-        ['SQL: تجميع',[
-          '`GROUP BY` و`COUNT` و`SUM` و`AVG` و`HAVING`',
-          'احسب عدد العملاء لكل مدينة'
-        ]]
-      ],
-      mon:[
-        ['Postgres: إضافة وتعديل',[
-          'Insert وInsert or Update وUpdate وDelete',
-          'ضيف صفوف من Edit Fields لجدول'
-        ]],
-        ['SQL: JOIN',[
-          '`INNER JOIN` و`LEFT JOIN`، وارسم جدولين على ورقة وحدد الرابط بينهم',
-          'اكتب استعلام يجيب اسم العميل مع كل طلب'
-        ]]
-      ],
-      tue:[
-        ['Sheet ← قاعدة بيانات',[
-          'انقل صفوف Google Sheet لجدول في Postgres',
-          'تعامل مع القيم الفاضية والتواريخ'
-        ]],
-        ['SQL: INSERT وUPDATE وDELETE',[
-          '`INSERT INTO ... VALUES` و`UPDATE ... SET ... WHERE` و`DELETE ... WHERE`',
-          'قاعدة ذهبية: اكتب `WHERE` قبل أي تعديل أو حذف'
-        ]]
-      ],
-      wed:[
-        ['أمان الاستعلامات',[
-          'استخدم Query Parameters (`$1` و`$2`) بدل لصق القيم في نص SQL',
-          'افهم ليه ده بيمنع SQL Injection'
-        ]],
-        ['SQL: تصميم الجداول',[
-          '`CREATE TABLE` وأنواع البيانات و`PRIMARY KEY` و`FOREIGN KEY` و`NOT NULL` و`UNIQUE`',
-          'صمم جدولين `customers` و`orders`'
-        ]]
-      ],
-      thu:[
-        ['مشروع: تقرير من DB',[
-          'Schedule ← استعلام تجميع ← رسالة Telegram بملخص المبيعات',
-          'خلّي الـ Workflow يسجّل نتيجة كل تشغيلة في جدول Log'
-        ]],
-        ['SQL: تمرين',[
-          'اكتب 5 استعلامات على `customers` و`orders`',
-          'جرّب استعلام بتواريخ: آخر 7 أيام'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: Workflow كامل بيسحب من API ← بيخزّن في Postgres ← بيطلّع تقرير'
-        ]],
-        ['مراجعة اللغة',[
-          'اكتب من الذاكرة: SELECT بـ JOIN وGROUP BY',
-          'راجع أخطاء SQL في قسم الأخطاء'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 9 ----------------
-  WEEKS.push({
-    n:9, n8:'الأخطاء والموثوقية', lg:'Python 4: كود منظّم',
-    title:'الأخطاء والموثوقية',
-    goal:'الـ Workflow اللي بيشتغل مرة مش كفاية. هتخليه يتحمل الأعطال ويبلّغك، وتنظّم كود Python بشكل احترافي.',
-    node:{name:'Error Trigger', mean:'بيشغّل Workflow لما Workflow تاني يفشل — جرس الإنذار بتاعك.', ex:'{{ $json.workflow.name }} failed: {{ $json.execution.error.message }}', exAr:'رسالة التنبيه اللي هتوصلك على تيليجرام.'},
-    lang:{name:'Python 4: بيئات وتنظيم واختبار', mean:'venv وlogging وpytest بيحوّلوا السكربت لكود تقدر تعتمد عليه.'},
-    days:{
-      sat:[
-        ['Executions وDebugging',[
-          'افتح تبويب Executions وقارن بين تشغيلة ناجحة وفاشلة',
-          'على تشغيلة فاشلة جرّب Debug in editor عشان تعيد التجربة بنفس البيانات',
-          'جرّب Pin Data على نود الـ API عشان تكمّل بناء من غير ما تكلّم الـ API كل مرة'
-        ]],
-        ['Python: venv',[
-          '`python -m venv .venv` ثم `.\\.venv\\Scripts\\Activate.ps1`',
-          'لو PowerShell منع التفعيل: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`',
-          '`pip install requests` ثم `pip freeze > requirements.txt`'
-        ]]
-      ],
-      sun:[
-        ['الخطأ على مستوى النود',[
-          'في Settings بتاعة النود: On Error ← جرّب Stop Workflow وContinue وContinue (using error output)',
-          'فعّل Retry On Fail (3 محاولات) على نود بيكلّم خدمة خارجية',
-          'وجّه مسار الـ error output لصفحة Sheet اسمها Failures'
-        ]],
-        ['Python: Modules',[
-          'قسّم السكربت لملفين واستخدم `import`',
-          'افهم `if __name__ == "__main__":` وليه بنكتبها'
-        ]]
-      ],
-      mon:[
-        ['Error Trigger',[
-          'اعمل Workflow جديد بـ Error Trigger ← Telegram بيبعتلك اسم الـ Workflow ورسالة الخطأ',
-          'من Settings بتاعة أي Workflow اختار Error Workflow ده',
-          'خلّي Workflow يفشل عمدًا (URL غلط) وتأكد إن التنبيه وصلك'
-        ]],
-        ['Python: logging',[
-          '`import logging` و`logging.basicConfig(level=logging.INFO)`',
-          '`logging.info` و`warning` و`error` بدل `print`'
-        ]]
-      ],
-      tue:[
-        ['Validation وStop and Error',[
-          'قبل أي عملية مهمة حط IF بيتأكد إن `email` موجود وشكله صحيح',
-          'لو لأ ← Stop and Error برسالة واضحة بالإنجليزي',
-          'جرّب 5 مدخلات مختلفة (فاضي، مسافات، إيميل غلط…)'
-        ]],
-        ['Python: أنواع الأخطاء',[
-          '`ValueError` و`KeyError` و`FileNotFoundError` و`requests.RequestException`',
-          'اكتب retry بسيط: 3 محاولات مع `time.sleep(2)`'
-        ]]
-      ],
-      wed:[
-        ['إعدادات الـ Workflow',[
-          'Workflow Settings: Error Workflow وTimeout وSave successful/failed executions',
-          'اعرف قد إيه بتخزّن الـ Executions وليه ده مهم للأداء'
-        ]],
-        ['Python: اختبار بسيط',[
-          '`assert clean_email(" A@x.com ") == "a@x.com"`',
-          '`pip install pytest` واكتب 3 tests وشغّلهم بـ `pytest`'
-        ]]
-      ],
-      thu:[
-        ['الأمان',[
-          'راجع إن مفيش API key مكتوب جوه نود أو Code — كله في Credentials',
-          'أمّن الـ Webhook بـ Authentication (Header Auth أو Basic Auth)',
-          'قبل ما تشارك ملف JSON راجعه: اتأكد مفيهوش روابط Webhook أو بيانات شخصية'
-        ]],
-        ['Python: الأسرار',[
-          '`os.environ.get("API_KEY")` بدل كتابة المفتاح في الكود',
-          '`pip install python-dotenv` وملف `.env` (واتأكد إنه في `.gitignore`)'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: خد Workflow الطقس من الأسبوع 4 وضيف له Retry وError Workflow وتحقق من البيانات'
-        ]],
-        ['مراجعة اللغة',[
-          'حوّل سكربت Python القديم لكود منظّم: دوال وlogging وtests',
-          'اشرح في 3 جمل إنجليزي إيه اللي بيحصل لو الـ API وقع'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 10 ----------------
-  WEEKS.push({
-    n:10, n8:'النشر والاستضافة', lg:'Docker وYAML وLinux',
-    title:'تشغيل n8n فعليًا 24 ساعة',
-    goal:'n8n على جهازك بيقف لما تقفله. هتتعلم Docker وتفهم الاستضافة، عشان الـ Workflows تشتغل طول الوقت.',
-    node:{name:'Webhook (Production)', mean:'الـ Webhook بيشتغل فعليًا بس لما n8n نفسه شغال ومتاح من الإنترنت.', ex:'WEBHOOK_URL=https://n8n.example.com/', exAr:'متغيّر بيقول لـ n8n عنوانه العام.'},
-    lang:{name:'Docker + YAML + Linux/Bash', mean:'أغلب استضافة n8n الجدية بتتم بـ Docker على سيرفر لينكس.'},
-    days:{
-      sat:[
-        ['خيارات النشر',[
-          'اقرا خيارات الاستضافة: n8n Cloud، أو VPS + Docker، أو جهازك',
-          'اكتب ملاحظة: أنهي خيار يناسب مشروعك وليه (السعر، التحكم، الصيانة)'
-        ]],
-        ['YAML',[
-          'قواعد YAML: مسافات مش tabs، `key: value`، القوائم بـ `-`، والتعليقات بـ `#`',
-          'حوّل JSON صغير لـ YAML وارجع'
-        ]]
-      ],
-      sun:[
-        ['n8n بـ Docker',[
-          'نزّل Docker Desktop وشغّله',
-          'شغّل: `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`',
-          'تأكد إن الـ Workflows بتفضل موجودة بعد إعادة التشغيل (بسبب الـ volume)'
-        ]],
-        ['Docker: المفاهيم',[
-          'الفرق بين image وcontainer وvolume',
-          '`docker ps` و`docker images` و`docker logs` و`docker stop`، وجرّب `docker run hello-world`'
-        ]]
-      ],
-      mon:[
-        ['docker-compose',[
-          'اعمل `docker-compose.yml` لـ n8n (الصورة والمنفذ والـ volume)',
-          'شغّله بـ `docker compose up -d` وراقبه بـ `docker compose logs -f`'
-        ]],
-        ['Docker Compose',[
-          'اقرا `services` و`image` و`ports` و`volumes` و`environment`',
-          'وقّف بـ `docker compose down` وارجع شغّل وتأكد إن البيانات لسه موجودة'
-        ]]
-      ],
-      tue:[
-        ['متغيرات البيئة في n8n',[
-          'ضبط المنطقة الزمنية: `GENERIC_TIMEZONE` و`TZ`',
-          '`WEBHOOK_URL` و`N8N_ENCRYPTION_KEY` — خد نسخة من مفتاح التشفير وخزّنها في مكان آمن',
-          'راجع توثيق environment variables في docs.n8n.io'
-        ]],
-        ['Linux / Bash',[
-          '`ls` و`cd` و`pwd` و`mkdir` و`rm` و`cp` و`mv` و`cat` و`nano`',
-          'جرّبهم في WSL أو أي سيرفر تجريبي'
-        ]]
-      ],
-      wed:[
-        ['Webhook من الإنترنت',[
-          'افهم ليه Production Webhook محتاج عنوان عام وHTTPS',
-          'جرّب Cloudflare Tunnel أو ngrok للتجربة'
-        ]],
-        ['SSH',[
-          '`ssh user@server_ip` للدخول لسيرفر',
-          '`ssh-keygen` لعمل مفاتيح، وفكرة الـ public والـ private key'
-        ]]
-      ],
-      thu:[
-        ['Backup وتحديث',[
-          'صدّر الـ Workflows، وخد نسخة من الـ volume ومن مفتاح التشفير',
-          'اقرا إزاي تحدّث n8n (سحب صورة جديدة) وإزاي ترجع لو حصلت مشكلة'
-        ]],
-        ['Bash script وcron',[
-          'اكتب `backup.sh` بسيط بيعمل نسخة احتياطية بتاريخ اليوم',
-          'افهم صيغة cron: `0 8 * * *` (نفس فكرة Schedule Trigger)'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: شغّل n8n بـ docker compose واستورد فيه أحد الـ Workflows بتاعتك وتأكد إنه شغال'
-        ]],
-        ['مراجعة اللغة',[
-          'اكتب `docker-compose.yml` من الذاكرة',
-          'اكتب README بالإنجليزي بيشرح خطوات تشغيل n8n بـ Docker'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 11 ----------------
-  WEEKS.push({
-    n:11, n8:'Python والذكاء الاصطناعي مع n8n', lg:'Python 5: FastAPI + AI',
-    title:'ربط Python والذكاء الاصطناعي بـ n8n',
-    goal:'n8n بيدير الشغل، وPython بتعمل اللي مفيش له نود، والذكاء الاصطناعي بيفهم النص. هتربط التلاتة.',
-    node:{name:'AI Agent', mean:'بيدّي الـ Workflow مخ بيفهم النص ويقرر ويستخدم أدوات. للتصنيف البسيط استخدم Basic LLM Chain.', ex:'Classify this message: complaint / question / request', exAr:'أمر تصنيف بسيط.'},
-    lang:{name:'Python 5: FastAPI + AI + Prompting', mean:'بتبني خدمة Python صغيرة بتكلمها n8n، وتتعلم تكتب تعليمات (Prompts) للنماذج.'},
-    days:{
-      sat:[
-        ['Python جوه n8n: الخيارات',[
-          'الخيارات: (1) Code node بلغة Python لو متاحة في إصدارك، (2) خدمة FastAPI صغيرة تناديها بـ HTTP Request، (3) Execute Command على self-hosted (بيكون متعطّل افتراضيًا في الإصدارات الأحدث)',
-          'اقرا توثيق Code node وشوف المتاح عندك فعلاً'
-        ]],
-        ['FastAPI',[
-          '`pip install fastapi uvicorn`',
-          'اعمل `app.py` فيه `@app.get("/ping")` وشغّله بـ `uvicorn app:app --reload` وافتح `/docs`'
-        ]]
-      ],
-      sun:[
-        ['n8n ينادي Python API',[
-          'HTTP Request POST على `http://localhost:8000/clean`',
-          'لو n8n جوه Docker استخدم `host.docker.internal` بدل `localhost`'
-        ]],
-        ['FastAPI: POST',[
-          '`class Item(BaseModel)` بـ `pydantic`',
-          '`@app.post("/clean")` بتاخد email وترجّعه منظّف'
-        ]]
-      ],
-      mon:[
-        ['Python ينادي n8n',[
-          'سكربت Python بيبعت POST لـ Webhook في n8n باستخدام `requests`',
-          'اعرض البيانات اللي وصلت في الـ Execution'
-        ]],
-        ['Python يكلم Claude API',[
-          '`pip install anthropic` والمفتاح من `os.environ`',
-          '`client.messages.create(model=..., max_tokens=..., messages=[...])` واسم الموديل خده من توثيق Anthropic'
-        ]]
-      ],
-      tue:[
-        ['Basic LLM Chain',[
-          'أضف Chat Model (Anthropic أو OpenAI) وBasic LLM Chain',
-          'كلّفه يصنّف رسالة: شكوى / استفسار / طلب',
-          'جرّب Structured Output Parser عشان الرد يبقى JSON منظم'
-        ]],
-        ['Prompting: الأساسيات',[
-          'عناصر الـ Prompt: الدور والمهمة والصيغة المطلوبة وأمثلة',
-          'اكتب Prompt تصنيف واختبره على 10 رسائل'
-        ]]
-      ],
-      wed:[
-        ['AI Agent وTools',[
-          'AI Agent مع Tool (زي HTTP Request Tool أو Calculator)',
-          'أضف Simple Memory (كان اسمها Window Buffer Memory) وشوف الفرق'
-        ]],
-        ['JSON من النموذج',[
-          'اطلب من النموذج JSON بس، وحلله بأمان بـ `try/except`',
-          'اتحقق من الحقول قبل ما تكمّل'
-        ]]
-      ],
-      thu:[
-        ['AI + Sheets',[
-          'Workflow: صف جديد في Sheet ← AI بيلخّص ويصنّف ← يكتب النتيجة في عمود جنبه',
-          'حط حد أقصى لعدد الطلبات عشان تتحكم في التكلفة'
-        ]],
-        ['مشروع: Python API صغيرة',[
-          'API فيها endpoint واحد ينضّف بيانات، وn8n Workflow بيناديه',
-          'ارفعهم على GitHub مع README'
-        ]]
-      ],
-      fri:[
-        ['مراجعة وتحدي',[
-          REVIEW,
-          'تحدي: بوت يستقبل رسالة Telegram ← AI يصنّفها ← يسجّلها في Sheet ← يرد على المرسل'
-        ]],
-        ['مراجعة اللغة',[
-          'راجع الفرق بين Code node وPython API وAI: امتى تستخدم أنهي؟',
-          'اكتبها في جدول قصير في README'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Week 12 ----------------
-  WEEKS.push({
-    n:12, n8:'المشروع الختامي', lg:'Markdown وGit وتجهيز الشغل',
-    title:'المشروع الختامي وتجهيزه للشغل',
-    goal:'هتبني المشروع كامل وتوثّقه بالإنجليزي وترفعه على GitHub، وتحوّله لعرض تقدمه لعميل أو شركة.',
-    node:{name:'Google Sheets Trigger', mean:'بيبدأ الـ Workflow لما صف جديد يتضاف في الشيت.', ex:'Event: Row Added · Poll: Every Minute', exAr:'أساس المشروع الختامي.'},
-    lang:{name:'Markdown + Git + الإنجليزي التقني', mean:'README كويس وcommit history نضيف هما اللي بيقنعوا صاحب الشغل إنك محترف.'},
-    days:{
-      sat:[
-        ['تخطيط',[
-          'ارسم الـ flow على ورقة: Form ← Sheet ← Sheets Trigger ← تنظيف ← سجل ← إشعار',
-          'Google Forms مالوش Trigger مباشر في n8n، فاستخدم Google Sheets Trigger على شيت الردود',
-          'حدد النود المستخدم في كل خطوة ومدخلاته ومخرجاته'
-        ]],
-        ['Markdown',[
-          'عناوين وقوايم وروابط وكتل كود وجداول',
-          'اكتب README تجريبي وشوفه على GitHub'
-        ]]
-      ],
-      sun:[
-        ['بناء (1)',[
-          'اعمل Google Form (الاسم، الإيميل، نوع الطلب، الرسالة) واربطه بشيت ردود',
-          'ابني Google Sheets Trigger (Row Added) وتأكد إن رد تجريبي بيوصل',
-          'ثبّت الـ Output (Pin Data) عشان تكمّل بناء براحتك'
-        ]],
-        ['README احترافي',[
-          'الهيكل: What it does / Why / How it works / Setup / Screenshots',
-          'اكتب المسودة الأولى بالإنجليزي'
-        ]]
-      ],
-      mon:[
-        ['بناء (2)',[
-          'Edit Fields أو Code: نضّف البيانات (الاسم بدون مسافات زيادة، الإيميل lowercase، وقت الاستلام)',
-          'Append Row في شيت Log أو جدول في قاعدة بيانات',
-          'إشعار Telegram أو Gmail فيه ملخص الطلب'
-        ]],
-        ['Git: تاريخ نضيف',[
-          'commit messages واضحة بالإنجليزي: `Add`, `Fix`, `Update`',
-          'اعمل tag: `git tag v1.0` وارفعه'
-        ]]
-      ],
-      tue:[
-        ['اختبار',[
-          'جرّب 5 مدخلات: عادية، حقل فاضي، إيميل غلط، نص طويل جدًا، نص عربي',
-          'ضيف تحقق (IF ← Stop and Error) وربط الـ Error Workflow',
-          'فعّل الـ Workflow وسيبه يوم كامل، وراجع Executions'
-        ]],
-        ['مراجعة Python',[
-          'حل 3 تمارين Python',
-          'اقرا سكربتاتك القديمة وحسّن أسماء المتغيرات'
-        ]]
-      ],
-      wed:[
-        ['توثيق',[
-          'سمّي كل نود باسم واضح (مثلاً Clean Email مش Edit Fields1) وضيف Sticky Notes',
-          'صدّر JSON وخد Screenshot للـ canvas',
-          'حدّث README بالصور'
-        ]],
-        ['مراجعة JS وSQL وRegex',[
-          'حل تمرين في كل واحدة',
-          'اكتب 3 نقاط: امتى استخدمت كل واحدة في مشاريعك'
-        ]]
-      ],
-      thu:[
-        ['حوّله لشغل',[
-          'سجّل فيديو 2–3 دقايق يشرح المشروع (Loom أو OBS)',
-          'ارفع JSON وREADME والصور على GitHub في repository `n8n-form-to-notification`',
-          'اكتب «القصة» في 3 جمل: المشكلة ← الحل ← النتيجة'
-        ]],
-        ['بروفايلك',[
-          'حدّث LinkedIn وGitHub بمشاريعك',
-          'اكتب عرض (proposal) بالإنجليزي لمشروع أتمتة حقيقي على Upwork أو مستقل'
-        ]]
-      ],
-      fri:[
-        ['جسر للذكاء الاصطناعي',[
-          'ضيف نود Basic LLM Chain يصنّف كل رد: شكوى / استفسار / طلب',
-          'خلّي الإشعار يوضّح التصنيف عشان الشكاوى تبان',
-          'راجع المشروع كله وعلّم اللي خلصته'
-        ]],
-        ['تقييم نفسك',[
-          'راجع مصفوفة المهارات في قسم اللغات وعلّم اللي بقى ثابت',
-          'اللي لسه ضعيف: حط له أسبوع مراجعة قبل ما تبدأ موضوع الشغل'
-        ]]
-      ]
-    }
-  });
-
-  // ---------------- Language tracks + skills matrix ----------------
-  var LVL = {must:'ضروري', imp:'مهم', nice:'مفيد'};
-  var TRACKS = [
-    {id:'js', name:'JavaScript', lvl:'must', weeks:'الأسابيع 5–6',
-     why:'اللغة اللي جوه نود Code والـ Expressions في n8n نفسها. بدونها هتفضل محدود بالنودات الجاهزة.',
-     skills:['بفرّق بين const وlet وبعرف الأنواع','بكتب دوال عادية وarrow functions','بستخدم map وfilter وreduce على المصفوفات','بستخدم destructuring وspread وoptional chaining','بتعامل مع JSON.parse وJSON.stringify','بكتب try/catch وthrow','بكتب Code node بيرجّع الشكل الصح [{ json }]']},
-    {id:'json', name:'JSON وHTTP وcURL', lvl:'must', weeks:'الأسبوع 2 (وبيتكرر)',
-     why:'كل API بيتكلم JSON فوق HTTP. لو فهمتهم مش هتتوه في أي خدمة جديدة.',
-     skills:['بكتب JSON صحيح وبعرف أكتشف الخطأ فيه','بقرا مسار قيمة داخل JSON متداخل','بفرّق بين GET وPOST وبعرف الـ status codes الأساسية','بقرا headers وبعرف أبعت Authorization','بستخدم curl.exe وبستورد cURL في n8n']},
-    {id:'python', name:'Python', lvl:'imp', weeks:'الأسابيع 3–4 و7 و9 و11',
-     why:'لغة الأتمتة الأولى: سكربتات وملفات وAPIs وخدمات صغيرة بتكلمها n8n.',
-     skills:['بشغّل سكربت من PowerShell','بستخدم f-strings ودوال النصوص','بتعامل مع القوائم والقواميس','بكتب دوال وبستخدمها','بقرا وبكتب ملفات نصية وJSON وCSV','بكتب try/except بشكل سليم','بستخدم requests وأعالج الأخطاء','بعمل venv وبستخدم pip وrequirements.txt','بعمل endpoint بسيط بـ FastAPI']},
-    {id:'git', name:'Git وGitHub', lvl:'imp', weeks:'الأسبوع 1 و12',
-     why:'بتحفظ شغلك وتشوف تاريخه وترجع لو غلطت، وGitHub هو البورتفوليو اللي هتعرضه.',
-     skills:['بعمل init وadd وcommit','بعمل branch وبدمجه','برفع repo على GitHub بـ push','بكتب .gitignore وبمنع الأسرار من الرفع','بكتب commit messages واضحة بالإنجليزي']},
-    {id:'sql', name:'SQL', lvl:'imp', weeks:'الأسبوع 8',
-     why:'لما البيانات تكبر عن Sheet، بتحتاج قاعدة بيانات ولغة تسأل بيها.',
-     skills:['SELECT وWHERE وORDER BY وLIMIT','GROUP BY وCOUNT وSUM','INNER JOIN وLEFT JOIN','INSERT وUPDATE وDELETE (ودايمًا WHERE)','CREATE TABLE ومفاتيح PRIMARY/FOREIGN','بستخدم Query Parameters في n8n بدل لصق القيم']},
-    {id:'shell', name:'الطرفية (PowerShell/Bash) وSSH', lvl:'imp', weeks:'الأسبوع 1 و10',
-     why:'بتشغّل بيها n8n وPython وGit، ولما تروح لسيرفر هتدخله بـ SSH.',
-     skills:['بتنقّل بين الفولدرات وبنشئ ملفات','بشغّل أوامر Python وpip وGit','بفهم أوامر Linux الأساسية','بدخل سيرفر بـ SSH','بفهم صيغة cron']},
-    {id:'docker', name:'Docker وYAML', lvl:'imp', weeks:'الأسبوع 10',
-     why:'أغلب استضافة n8n الجدية بتتم بـ Docker، وYAML هو شكل ملفات إعداده.',
-     skills:['بكتب YAML صح (مسافات، قوايم، تعليقات)','بشغّل n8n بـ docker run','بكتب docker-compose.yml وبشغّله','بفهم الـ volumes وليه هم مهمين','بعمل backup وبحفظ مفتاح التشفير']},
-    {id:'regex', name:'Regex', lvl:'nice', weeks:'الأسبوع 6',
-     why:'بتمسك أرقام التليفون والإيميلات والتواريخ من أي نص، وبتشتغل في n8n وJS وPython.',
-     skills:['بستخدم \\d و\\w و\\s والمُكمّمات + * ? {}','بستخدم groups والـ flags','بكتب نمط موبايل وإيميل ورابط','بجرّب أنماطي على regex101 قبل ما أستخدمها']},
-    {id:'html', name:'HTML وCSS selectors', lvl:'nice', weeks:'الأسبوع 7',
-     why:'عشان تسحب بيانات من صفحات ويب وتكتب إيميلات HTML.',
-     skills:['بقرا هيكل صفحة HTML','بكتب CSS selector وبجيبه من DevTools','بستخدم نود HTML لسحب بيانات','بكتب إيميل HTML بسيط']},
-    {id:'md', name:'Markdown وكتابة README', lvl:'nice', weeks:'الأسبوع 1 و12',
-     why:'التوثيق الكويس هو اللي بيبيّن إن مشروعك محترف.',
-     skills:['بكتب عناوين وقوايم وكتل كود وروابط','بكتب README بالإنجليزي بهيكل كامل']},
-    {id:'ai', name:'Prompting والذكاء الاصطناعي', lvl:'imp', weeks:'الأسبوع 11',
-     why:'بتخلّي الـ Workflow يفهم النص ويصنّف ويلخّص.',
-     skills:['بكتب Prompt فيه دور ومهمة وصيغة وأمثلة','بطلب رد JSON وبحلله بأمان','بستخدم Basic LLM Chain في n8n','بفهم الفرق بين Chain وAgent','بتحكم في التكلفة بحدود الطلبات']}
-  ];
-
-  // ---------------- Glossary ----------------
+  // ---------- glossary (category, term, meaning, example) ----------
   var TERMS = [
-    // n8n: أساسيات
-    {c:'n8n أساسيات', w:1, t:'workflow', m:'سير عمل — سلسلة نودات بتنفّذ مهمة كاملة'},
-    {c:'n8n أساسيات', w:1, t:'node', m:'نود — خطوة واحدة جوه الـ Workflow'},
-    {c:'n8n أساسيات', w:1, t:'trigger', m:'محفّز — النود اللي بيبدأ تشغيل الـ Workflow'},
-    {c:'n8n أساسيات', w:1, t:'connection', m:'وصلة بين نودين بتنقل البيانات'},
-    {c:'n8n أساسيات', w:1, t:'canvas', m:'لوحة الرسم اللي بتبني عليها الـ Workflow'},
-    {c:'n8n أساسيات', w:1, t:'execution', m:'تشغيلة — مرة تنفيذ واحدة، وليها سجل'},
-    {c:'n8n أساسيات', w:1, t:'activate / publish', m:'تفعيل — بيخلّي الـ Workflow يشتغل لوحده'},
-    {c:'n8n أساسيات', w:1, t:'test vs production', m:'وضع التجربة مقابل التشغيل الفعلي'},
-    {c:'n8n أساسيات', w:1, t:'export / import', m:'تصدير / استيراد Workflow كملف JSON'},
-    {c:'n8n أساسيات', w:3, t:'credentials', m:'بيانات الدخول المحفوظة مشفّرة'},
-    {c:'n8n أساسيات', w:4, t:'template', m:'قالب — Workflow جاهز من مكتبة n8n'},
-    {c:'n8n أساسيات', w:12, t:'sticky note', m:'ملاحظة لاصقة على الـ canvas للتوثيق'},
-    // Triggers
-    {c:'Triggers', w:1, t:'Manual Trigger', m:'بتضغط Execute بإيدك — للتجربة'},
-    {c:'Triggers', w:1, t:'Schedule Trigger', m:'تشغيل على جدول زمني'},
-    {c:'Triggers', w:1, t:'Webhook', m:'رابط بيستقبل طلبات ويشغّل الـ Workflow'},
-    {c:'Triggers', w:3, t:'Google Sheets Trigger', m:'بيشتغل لما يتضاف صف جديد'},
-    {c:'Triggers', w:3, t:'polling', m:'فحص دوري بيسأل «في جديد؟» — عكس الـ Webhook'},
-    {c:'Triggers', w:3, t:'Telegram Trigger', m:'بيشتغل لما البوت يستقبل رسالة'},
-    {c:'Triggers', w:9, t:'Error Trigger', m:'بيشتغل لما Workflow تاني يفشل'},
-    // بيانات
-    {c:'بيانات', w:1, t:'item', m:'عنصر — سجل واحد من البيانات'},
-    {c:'بيانات', w:1, t:'field', m:'حقل جوه الـ item (زي name)'},
-    {c:'بيانات', w:1, t:'expression', m:'تعبير بين {{ }} بيحسب قيمة ديناميكية'},
-    {c:'بيانات', w:2, t:'key / value', m:'مفتاح / قيمة'},
-    {c:'بيانات', w:2, t:'array / object', m:'مصفوفة (قايمة) / كائن (مجموعة حقول)'},
-    {c:'بيانات', w:2, t:'nested', m:'متداخل — حاجة جوه حاجة'},
-    {c:'بيانات', w:3, t:'mapping', m:'ربط أعمدة الشيت بحقول البيانات'},
-    {c:'بيانات', w:7, t:'binary data', m:'ملفات (صور/PDF) بتتنقل كملف مش كنص'},
-    {c:'بيانات', w:9, t:'pin data', m:'تثبيت بيانات تجريبية في نود'},
-    // Nodes
-    {c:'Nodes شائعة', w:1, t:'Edit Fields (Set)', m:'إضافة أو تعديل حقول'},
-    {c:'Nodes شائعة', w:1, t:'Respond to Webhook', m:'بيرد على اللي كلّم الـ Webhook'},
-    {c:'Nodes شائعة', w:2, t:'HTTP Request', m:'بيكلّم أي API'},
-    {c:'Nodes شائعة', w:2, t:'IF', m:'شرط بيقسم المسار لـ true وfalse'},
-    {c:'Nodes شائعة', w:2, t:'Filter', m:'بيكمّل بس بالـ items اللي بتحقق الشرط'},
-    {c:'Nodes شائعة', w:2, t:'Switch', m:'بيوزّع الـ items على أكتر من مسار'},
-    {c:'Nodes شائعة', w:2, t:'Merge', m:'دمج مسارين'},
-    {c:'Nodes شائعة', w:2, t:'Sort / Limit', m:'ترتيب / تحديد عدد الـ items'},
-    {c:'Nodes شائعة', w:2, t:'Remove Duplicates', m:'إزالة التكرار'},
-    {c:'Nodes شائعة', w:2, t:'Aggregate', m:'تجميع عدة items في item واحد'},
-    {c:'Nodes شائعة', w:3, t:'Append / Update Row', m:'إضافة صف / تعديل صف'},
-    {c:'Nodes شائعة', w:4, t:'Loop Over Items', m:'المرور على الـ items على دفعات'},
-    {c:'Nodes شائعة', w:4, t:'Wait', m:'إيقاف مؤقت في نص الـ Workflow'},
-    {c:'Nodes شائعة', w:4, t:'Execute Workflow', m:'بينادي على Workflow تاني'},
-    {c:'Nodes شائعة', w:5, t:'Code node', m:'نود بتكتب فيها JavaScript'},
-    {c:'Nodes شائعة', w:5, t:'Split Out', m:'بيفتح array لـ items منفصلة'},
-    {c:'Nodes شائعة', w:5, t:'Date & Time', m:'نود للتعامل مع التواريخ'},
-    {c:'Nodes شائعة', w:6, t:'Summarize', m:'مجموع وعدد ومتوسط مع Group By'},
-    {c:'Nodes شائعة', w:6, t:'Compare Datasets', m:'مقارنة مصدرين من البيانات'},
-    {c:'Nodes شائعة', w:7, t:'Extract From File', m:'قراءة CSV/XLSX/PDF'},
-    {c:'Nodes شائعة', w:7, t:'Convert to File', m:'تحويل items لملف'},
-    {c:'Nodes شائعة', w:7, t:'HTML node', m:'استخراج بيانات من HTML بـ selectors'},
-    {c:'Nodes شائعة', w:8, t:'Postgres node', m:'نود قاعدة بيانات PostgreSQL'},
-    // API
-    {c:'API وربط', w:2, t:'API', m:'واجهة بيتكلم بيها برنامج مع برنامج'},
-    {c:'API وربط', w:2, t:'endpoint', m:'عنوان محدد في الـ API'},
-    {c:'API وربط', w:2, t:'GET / POST', m:'طلب لجلب بيانات / لإرسال بيانات'},
-    {c:'API وربط', w:2, t:'query parameter', m:'قيمة في آخر الرابط بعد ؟'},
-    {c:'API وربط', w:2, t:'status code', m:'رمز حالة الرد (200، 404…)'},
-    {c:'API وربط', w:3, t:'OAuth2', m:'تسجيل دخول آمن بيربط n8n بحسابك'},
-    {c:'API وربط', w:3, t:'token', m:'رمز دخول'},
-    {c:'API وربط', w:3, t:'Chat ID', m:'رقم محادثة تيليجرام'},
-    {c:'API وربط', w:4, t:'API key', m:'مفتاح بيعرّفك للـ API'},
-    {c:'API وربط', w:4, t:'header', m:'معلومات إضافية بتتبعت مع الطلب'},
-    {c:'API وربط', w:4, t:'body', m:'محتوى الطلب (JSON) في POST'},
-    {c:'API وربط', w:4, t:'rate limit', m:'حد أقصى لعدد الطلبات'},
-    {c:'API وربط', w:4, t:'pagination', m:'تقسيم النتائج على صفحات'},
-    {c:'API وربط', w:4, t:'cURL', m:'أمر لإرسال طلب — n8n بيستورده'},
-    // أخطاء ونشر
-    {c:'أخطاء ونشر', w:9, t:'Retry On Fail', m:'إعادة المحاولة تلقائيًا'},
-    {c:'أخطاء ونشر', w:9, t:'On Error', m:'إعداد بيحدد إيه يحصل لو النود فشلت'},
-    {c:'أخطاء ونشر', w:9, t:'Error Workflow', m:'Workflow بيتنفذ لما تاني يفشل'},
-    {c:'أخطاء ونشر', w:9, t:'Stop and Error', m:'إيقاف متعمّد برسالة خطأ'},
-    {c:'أخطاء ونشر', w:9, t:'Executions log', m:'سجل التشغيلات ونتايجها'},
-    {c:'أخطاء ونشر', w:10, t:'self-hosted', m:'شغّال على جهازك أو سيرفرك'},
-    {c:'أخطاء ونشر', w:10, t:'n8n Cloud', m:'النسخة المستضافة (مدفوعة بعد التجربة)'},
-    {c:'أخطاء ونشر', w:10, t:'VPS', m:'سيرفر افتراضي مستأجر'},
-    // Python
-    {c:'Python', w:3, t:'variable', m:'متغيّر — اسم بيحمل قيمة'},
-    {c:'Python', w:3, t:'string / int / float / bool', m:'نص / صحيح / عشري / منطقي'},
-    {c:'Python', w:3, t:'f-string', m:'نص فيه متغيرات: f"Hi {name}"'},
-    {c:'Python', w:3, t:'condition', m:'شرط (if / elif / else)'},
-    {c:'Python', w:3, t:'loop', m:'حلقة تكرار (for / while)'},
-    {c:'Python', w:4, t:'list', m:'قائمة مرتبة'},
-    {c:'Python', w:4, t:'dictionary', m:'قاموس: مفتاح وقيمة'},
-    {c:'Python', w:4, t:'function', m:'دالة — كود بتستدعيه بالاسم'},
-    {c:'Python', w:4, t:'argument / parameter', m:'وسيط / مُعامل'},
-    {c:'Python', w:4, t:'return', m:'إرجاع قيمة من دالة'},
-    {c:'Python', w:4, t:'exception', m:'استثناء — خطأ وقت التشغيل'},
-    {c:'Python', w:4, t:'try / except', m:'حاول، ولو حصل خطأ نفّذ البديل'},
-    {c:'Python', w:7, t:'library / package', m:'مكتبة / حزمة جاهزة'},
-    {c:'Python', w:7, t:'pip', m:'أداة تثبيت حزم Python'},
-    {c:'Python', w:9, t:'virtual environment (venv)', m:'بيئة معزولة لحزم المشروع'},
-    {c:'Python', w:9, t:'module / import', m:'ملف Python بتستورده'},
-    {c:'Python', w:9, t:'logging', m:'تسجيل رسائل التشغيل'},
-    {c:'Python', w:9, t:'requirements.txt', m:'قايمة الحزم المطلوبة'},
-    {c:'Python', w:11, t:'FastAPI', m:'إطار لبناء APIs بـ Python'},
-    // JS
-    {c:'JavaScript', w:5, t:'const / let', m:'تعريف متغيّر ثابت / متغيّر'},
-    {c:'JavaScript', w:5, t:'arrow function', m:'دالة مختصرة: (a) => a * 2'},
-    {c:'JavaScript', w:5, t:'template literal', m:'نص بين backticks فيه ${var}'},
-    {c:'JavaScript', w:5, t:'array / object (JS)', m:'مصفوفة / كائن في JavaScript'},
-    {c:'JavaScript', w:5, t:'map / filter / reduce', m:'تحويل / تصفية / تجميع مصفوفة'},
-    {c:'JavaScript', w:5, t:'destructuring', m:'فك حقول من كائن: const { a } = obj'},
-    {c:'JavaScript', w:5, t:'spread', m:'نسخ ودمج بـ ...'},
-    {c:'JavaScript', w:5, t:'optional chaining', m:'قراءة آمنة: a?.b?.c'},
-    {c:'JavaScript', w:6, t:'throw', m:'رمي خطأ متعمّد'},
-    {c:'JavaScript', w:6, t:'async / await', m:'تعامل مع عمليات بتاخد وقت'},
-    // Regex
-    {c:'Regex', w:6, t:'regex', m:'التعبير النمطي — نمط للبحث في نص'},
-    {c:'Regex', w:6, t:'quantifier', m:'مُكمّم: + * ? {n}'},
-    {c:'Regex', w:6, t:'capture group', m:'جزء ملتقط بأقواس ()'},
-    {c:'Regex', w:6, t:'flag', m:'خيار (g = كل التطابقات، i = تجاهل الحالة)'},
-    // HTML
-    {c:'HTML وويب', w:7, t:'tag / element', m:'وسم / عنصر في HTML'},
-    {c:'HTML وويب', w:7, t:'attribute', m:'خاصية (id، class، href)'},
-    {c:'HTML وويب', w:7, t:'CSS selector', m:'صيغة لاختيار عناصر من الصفحة'},
-    {c:'HTML وويب', w:7, t:'scraping', m:'سحب بيانات من صفحات ويب'},
-    {c:'HTML وويب', w:7, t:'robots.txt', m:'ملف بيحدد إيه اللي مسموح تسحبه'},
-    // SQL
-    {c:'SQL', w:8, t:'table / row / column', m:'جدول / صف / عمود'},
-    {c:'SQL', w:8, t:'query', m:'استعلام'},
-    {c:'SQL', w:8, t:'SELECT / WHERE', m:'اختيار أعمدة / شرط'},
-    {c:'SQL', w:8, t:'JOIN', m:'ربط جدولين'},
-    {c:'SQL', w:8, t:'GROUP BY', m:'تجميع الصفوف'},
-    {c:'SQL', w:8, t:'primary key', m:'مفتاح أساسي فريد لكل صف'},
-    {c:'SQL', w:8, t:'foreign key', m:'مفتاح خارجي بيربط جدولين'},
-    {c:'SQL', w:8, t:'SQL injection', m:'ثغرة بتحصل لو لصقت مدخلات المستخدم في الاستعلام'},
-    // Git وطرفية
-    {c:'Git وطرفية', w:1, t:'terminal', m:'الطرفية — نافذة تنفيذ الأوامر'},
-    {c:'Git وطرفية', w:1, t:'repository', m:'مستودع الكود'},
-    {c:'Git وطرفية', w:1, t:'commit', m:'حفظ نسخة من التعديلات'},
-    {c:'Git وطرفية', w:1, t:'branch / merge', m:'فرع منفصل / دمج فرعين'},
-    {c:'Git وطرفية', w:1, t:'push / pull / clone', m:'رفع / سحب / نسخ مستودع'},
-    {c:'Git وطرفية', w:1, t:'.gitignore', m:'ملف بيحدد إيه اللي Git يتجاهله'},
-    {c:'Git وطرفية', w:10, t:'SSH', m:'دخول آمن لسيرفر من بعيد'},
-    {c:'Git وطرفية', w:10, t:'cron', m:'جدولة أوامر على Linux'},
-    // Docker
-    {c:'Docker', w:10, t:'image', m:'قالب جاهز للتطبيق'},
-    {c:'Docker', w:10, t:'container', m:'نسخة شغّالة من الـ image'},
-    {c:'Docker', w:10, t:'volume', m:'تخزين بيفضل بعد ما الـ container يتقفل'},
-    {c:'Docker', w:10, t:'docker compose', m:'تشغيل أكتر من container بملف واحد'},
-    {c:'Docker', w:10, t:'YAML', m:'صيغة ملفات إعداد'},
-    {c:'Docker', w:10, t:'environment variable', m:'متغيّر إعداد خارج الكود'},
-    // AI
-    {c:'ذكاء اصطناعي', w:11, t:'LLM', m:'نموذج لغوي كبير'},
-    {c:'ذكاء اصطناعي', w:11, t:'prompt', m:'التعليمات اللي بتكتبها للنموذج'},
-    {c:'ذكاء اصطناعي', w:11, t:'Chat Model', m:'نود بتحدد أنهي نموذج'},
-    {c:'ذكاء اصطناعي', w:11, t:'Basic LLM Chain', m:'نود بتبعت prompt وتاخد رد'},
-    {c:'ذكاء اصطناعي', w:11, t:'AI Agent', m:'بيقرر ويستخدم أدوات لوحده'},
-    {c:'ذكاء اصطناعي', w:11, t:'tool', m:'أداة بيقدر الـ Agent يستدعيها'},
-    {c:'ذكاء اصطناعي', w:11, t:'structured output', m:'رد بصيغة محددة (JSON)'}
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'workflow',
+      m: {ar: 'سير عمل — سلسلة نودات بتنفّذ مهمة كاملة', en: 'A chain of nodes that performs a complete task'},
+      ex: 'Webhook → Clean Data → Google Sheets → Telegram',
+      s: 1
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'node',
+      m: {ar: 'نود — خطوة واحدة جوه الـ Workflow', en: 'A single step inside a workflow'},
+      ex: 'HTTP Request, IF, Edit Fields…',
+      s: 1
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'trigger',
+      m: {ar: 'محفّز — النود اللي بيبدأ تشغيل الـ Workflow', en: 'The node that starts a workflow run'},
+      ex: 'Schedule Trigger: every day at 09:00',
+      s: 1
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'connection',
+      m: {ar: 'وصلة بين نودين بتنقل البيانات', en: 'A link between two nodes that carries data'},
+      ex: {ar: 'Get Rows ──▶ Filter (سهم بين نودين)', en: 'Get Rows ──▶ Filter (an arrow between two nodes)'}
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'canvas',
+      m: {ar: 'لوحة الرسم اللي بتبني عليها الـ Workflow', en: 'The board where you build the workflow'},
+      ex: {ar: 'المساحة اللي بتسحب فيها النودات وتوصلها', en: 'The area where you drag nodes and connect them'}
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'execution',
+      m: {ar: 'تشغيلة — مرة تنفيذ واحدة، وليها سجل', en: 'One run of a workflow, with its own log'},
+      ex: 'Execution #1532 · Succeeded · 1.2s',
+      s: 1
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'activate / publish',
+      m: {ar: 'تفعيل — بيخلّي الـ Workflow يشتغل لوحده', en: 'Makes the workflow run on its own'},
+      ex: {ar: 'Inactive → Active: الـ Schedule والـ Webhook بيشتغلوا لوحدهم', en: 'Inactive → Active: Schedule and Webhook triggers run by themselves'}
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'test vs production',
+      m: {ar: 'وضع التجربة مقابل التشغيل الفعلي', en: 'Test mode versus the live run'},
+      ex: '/webhook-test/lead  vs  /webhook/lead',
+      s: 1
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      t: 'export / import',
+      m: {ar: 'تصدير / استيراد Workflow كملف JSON', en: 'Export / import a workflow as a JSON file'},
+      ex: 'Download → workflow.json → Import from File',
+      s: 1
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 3,
+      t: 'credentials',
+      m: {ar: 'بيانات الدخول المحفوظة مشفّرة', en: 'Saved login details, stored encrypted'},
+      ex: {ar: 'Google Sheets OAuth2 account (مشفّرة)', en: 'Google Sheets OAuth2 account (encrypted)'},
+      s: 3
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 4,
+      t: 'template',
+      m: {ar: 'قالب — Workflow جاهز من مكتبة n8n', en: 'A ready-made workflow from the n8n library'},
+      ex: 'n8n.io/workflows → Use workflow'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 12,
+      t: 'sticky note',
+      m: {ar: 'ملاحظة لاصقة على الـ canvas للتوثيق', en: 'A sticky note on the canvas for documentation'},
+      ex: 'Shift+S → "This part cleans phone numbers"',
+      s: 7
+    },
+    {
+      c: 'Triggers',
+      w: 1,
+      t: 'Manual Trigger',
+      m: {ar: 'بتضغط Execute بإيدك — للتجربة', en: 'You click Execute yourself — for testing'},
+      ex: {ar: 'Execute workflow ▶ (للتجربة)', en: 'Execute workflow ▶ (for testing)'},
+      s: 1
+    },
+    {c: 'Triggers', w: 1, t: 'Schedule Trigger', m: {ar: 'تشغيل على جدول زمني', en: 'Runs on a time schedule'}, ex: 'Cron: 0 9 * * 0-4', s: 3},
+    {
+      c: 'Triggers',
+      w: 1,
+      t: 'Webhook',
+      m: {ar: 'رابط بيستقبل طلبات ويشغّل الـ Workflow', en: 'A URL that receives requests and starts the workflow'},
+      ex: 'POST https://n8n.me/webhook/lead',
+      s: 1
+    },
+    {c: 'Triggers', w: 3, t: 'Google Sheets Trigger', m: {ar: 'بيشتغل لما يتضاف صف جديد', en: 'Fires when a new row is added'}, ex: 'Trigger On: Row Added · Poll: every minute', s: 3},
+    {
+      c: 'Triggers',
+      w: 3,
+      t: 'polling',
+      m: {ar: 'فحص دوري بيسأل «في جديد؟» — عكس الـ Webhook', en: 'A periodic check asking “anything new?” — the opposite of a webhook'},
+      ex: {ar: 'كل دقيقة: «في صف جديد؟»', en: 'Every minute: “any new row?”'},
+      s: 3
+    },
+    {
+      c: 'Triggers',
+      w: 3,
+      t: 'Telegram Trigger',
+      m: {ar: 'بيشتغل لما البوت يستقبل رسالة', en: 'Fires when the bot receives a message'},
+      ex: 'Updates: message → {{ $json.message.text }}',
+      s: 3
+    },
+    {c: 'Triggers', w: 9, t: 'Error Trigger', m: {ar: 'بيشتغل لما Workflow تاني يفشل', en: 'Fires when another workflow fails'}, ex: '{{ $json.execution.error.message }}', s: 5},
+    {c: {ar: 'بيانات', en: 'Data'}, w: 1, t: 'item', m: {ar: 'عنصر — سجل واحد من البيانات', en: 'A single record of data'}, ex: '{ "json": { "name": "Ali" } }', s: 1},
+    {c: {ar: 'بيانات', en: 'Data'}, w: 1, t: 'field', m: {ar: 'حقل جوه الـ item (زي name)', en: 'A field inside the item (like name)'}, ex: 'name, email, phone', s: 1},
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 1,
+      t: 'expression',
+      m: {ar: 'تعبير بين {{ }} بيحسب قيمة ديناميكية', en: 'An expression between {{ }} that computes a dynamic value'},
+      ex: '{{ $json.price * 1.14 }}',
+      s: 1
+    },
+    {c: {ar: 'بيانات', en: 'Data'}, w: 2, t: 'key / value', m: {ar: 'مفتاح / قيمة', en: 'Key / value'}, ex: '"city": "Cairo"'},
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 2,
+      t: 'array / object',
+      m: {ar: 'مصفوفة (قايمة) / كائن (مجموعة حقول)', en: 'Array (a list) / object (a group of fields)'},
+      ex: '[1,2,3]  /  { "a": 1 }'
+    },
+    {c: {ar: 'بيانات', en: 'Data'}, w: 2, t: 'nested', m: {ar: 'متداخل — حاجة جوه حاجة', en: 'Nested — one thing inside another'}, ex: '$json.address.geo.lat', s: 1},
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 3,
+      t: 'mapping',
+      m: {ar: 'ربط أعمدة الشيت بحقول البيانات', en: 'Linking sheet columns to data fields'},
+      ex: 'Sheet column "Email" ← {{ $json.email }}',
+      s: 3
+    },
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 7,
+      t: 'binary data',
+      m: {ar: 'ملفات (صور/PDF) بتتنقل كملف مش كنص', en: 'Files (images/PDF) that travel as files, not text'},
+      ex: {ar: '$binary.data (PDF مرفق)', en: '$binary.data (an attached PDF)'}
+    },
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 9,
+      t: 'pin data',
+      m: {ar: 'تثبيت بيانات تجريبية في نود', en: 'Pinning test data on a node'},
+      ex: {ar: '📌 Output ثابت للتجربة', en: '📌 Fixed output for testing'},
+      s: 1
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 1,
+      t: 'Edit Fields (Set)',
+      m: {ar: 'إضافة أو تعديل حقول', en: 'Add or edit fields'},
+      ex: 'fullName = {{ $json.first }} {{ $json.last }}',
+      s: 1
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 1,
+      t: 'Respond to Webhook',
+      m: {ar: 'بيرد على اللي كلّم الـ Webhook', en: 'Replies to whoever called the webhook'},
+      ex: 'Respond With: JSON · Code: 200',
+      s: 1
+    },
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 2, t: 'HTTP Request', m: {ar: 'بيكلّم أي API', en: 'Calls any API'}, ex: 'GET https://api.github.com/users/n8n-io', s: 2},
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 2,
+      t: 'IF',
+      m: {ar: 'شرط بيقسم المسار لـ true وfalse', en: 'A condition that splits the path into true and false'},
+      ex: '{{ $json.total }} > 1000 → true / false',
+      s: 2
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 2,
+      t: 'Filter',
+      m: {ar: 'بيكمّل بس بالـ items اللي بتحقق الشرط', en: 'Continues only with the items that meet the condition'},
+      ex: 'Keep items where status = "paid"',
+      s: 2
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 2,
+      t: 'Switch',
+      m: {ar: 'بيوزّع الـ items على أكتر من مسار', en: 'Routes items to more than one path'},
+      ex: 'Rules: new | paid | refunded | fallback',
+      s: 2
+    },
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 2, t: 'Merge', m: {ar: 'دمج مسارين', en: 'Merges two paths'}, ex: 'Combine by Matching Fields: id = userId', s: 2},
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 2,
+      t: 'Sort / Limit',
+      m: {ar: 'ترتيب / تحديد عدد الـ items', en: 'Sort / limit the number of items'},
+      ex: 'Sort: amount desc → Limit: 5',
+      s: 2
+    },
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 2, t: 'Remove Duplicates', m: {ar: 'إزالة التكرار', en: 'Removes duplicates'}, ex: 'Compare: Selected Fields → email', s: 4},
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 2,
+      t: 'Aggregate',
+      m: {ar: 'تجميع عدة items في item واحد', en: 'Combines several items into one'},
+      ex: '10 items → 1 item { names: [...] }',
+      s: 4
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 3,
+      t: 'Append / Update Row',
+      m: {ar: 'إضافة صف / تعديل صف', en: 'Add a row / update a row'},
+      ex: 'Append or Update · match on: email',
+      s: 3
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 4,
+      t: 'Loop Over Items',
+      m: {ar: 'المرور على الـ items على دفعات', en: 'Goes through items in batches'},
+      ex: 'Batch Size: 10 → loop / done',
+      s: 5
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 4,
+      t: 'Wait',
+      m: {ar: 'إيقاف مؤقت في نص الـ Workflow', en: 'Pauses in the middle of a workflow'},
+      ex: 'Resume: After Time Interval · 2 seconds',
+      s: 5
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 4,
+      t: 'Execute Workflow',
+      m: {ar: 'بينادي على Workflow تاني', en: 'Calls another workflow'},
+      ex: 'Workflow: "Clean Phone" (sub-workflow)',
+      s: 5
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 5,
+      t: 'Code node',
+      m: {ar: 'نود بتكتب فيها JavaScript', en: 'A node where you write JavaScript'},
+      ex: 'return $input.all().filter(i => i.json.ok);',
+      s: 4
+    },
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 5, t: 'Split Out', m: {ar: 'بيفتح array لـ items منفصلة', en: 'Turns an array into separate items'}, ex: 'Field to Split Out: tags', s: 4},
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 5, t: 'Date & Time', m: {ar: 'نود للتعامل مع التواريخ', en: 'A node for working with dates'}, ex: 'Add to Date: 7 days', s: 4},
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 6,
+      t: 'Summarize',
+      m: {ar: 'مجموع وعدد ومتوسط مع Group By', en: 'Sum, count and average with Group By'},
+      ex: 'Sum amount · Group by city',
+      s: 4
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 6,
+      t: 'Compare Datasets',
+      m: {ar: 'مقارنة مصدرين من البيانات', en: 'Compares two data sources'},
+      ex: 'In A only / In B only / Same / Different'
+    },
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 7, t: 'Extract From File', m: {ar: 'قراءة CSV/XLSX/PDF', en: 'Reads CSV/XLSX/PDF'}, ex: 'Operation: Extract From PDF'},
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 7, t: 'Convert to File', m: {ar: 'تحويل items لملف', en: 'Turns items into a file'}, ex: 'Operation: Convert to CSV'},
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 7,
+      t: 'HTML node',
+      m: {ar: 'استخراج بيانات من HTML بـ selectors', en: 'Extracts data from HTML with selectors'},
+      ex: 'CSS Selector: div.quote span.text'
+    },
+    {c: {ar: 'Nodes شائعة', en: 'Common nodes'}, w: 8, t: 'Postgres node', m: {ar: 'نود قاعدة بيانات PostgreSQL', en: 'PostgreSQL database node'}, ex: 'Execute Query: SELECT * FROM leads'},
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      t: 'API',
+      m: {ar: 'واجهة بيتكلم بيها برنامج مع برنامج', en: 'An interface one program uses to talk to another'},
+      ex: 'api.open-meteo.com/v1/forecast',
+      s: 2
+    },
+    {c: {ar: 'API وربط', en: 'APIs and integrations'}, w: 2, t: 'endpoint', m: {ar: 'عنوان محدد في الـ API', en: 'A specific address in an API'}, ex: 'GET /v1/users/{id}', s: 2},
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      t: 'GET / POST',
+      m: {ar: 'طلب لجلب بيانات / لإرسال بيانات', en: 'A request to fetch data / to send data'},
+      ex: 'GET /users  ·  POST /users { … }',
+      s: 2
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      t: 'query parameter',
+      m: {ar: 'قيمة في آخر الرابط بعد ؟', en: 'A value at the end of the URL after ?'},
+      ex: '?page=2&limit=50',
+      s: 2
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      t: 'status code',
+      m: {ar: 'رمز حالة الرد (200، 404…)', en: 'The response status code (200, 404…)'},
+      ex: '200 OK · 404 Not Found',
+      s: 2
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 3,
+      t: 'OAuth2',
+      m: {ar: 'تسجيل دخول آمن بيربط n8n بحسابك', en: 'Secure sign-in that connects n8n to your account'},
+      ex: 'Sign in with Google → Allow',
+      s: 3
+    },
+    {c: {ar: 'API وربط', en: 'APIs and integrations'}, w: 3, t: 'token', m: {ar: 'رمز دخول', en: 'An access token'}, ex: 'Bearer eyJhbGciOi…', s: 3},
+    {c: {ar: 'API وربط', en: 'APIs and integrations'}, w: 3, t: 'Chat ID', m: {ar: 'رقم محادثة تيليجرام', en: 'A Telegram chat number'}, ex: 'message.chat.id = 123456789', s: 3},
+    {c: {ar: 'API وربط', en: 'APIs and integrations'}, w: 4, t: 'API key', m: {ar: 'مفتاح بيعرّفك للـ API', en: 'A key that identifies you to the API'}, ex: 'X-API-Key: sk_live_…', s: 2},
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 4,
+      t: 'header',
+      m: {ar: 'معلومات إضافية بتتبعت مع الطلب', en: 'Extra information sent with the request'},
+      ex: 'Content-Type: application/json',
+      s: 2
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 4,
+      t: 'body',
+      m: {ar: 'محتوى الطلب (JSON) في POST', en: 'The request content (JSON) in a POST'},
+      ex: '{ "title": "Hi", "userId": 1 }',
+      s: 2
+    },
+    {c: {ar: 'API وربط', en: 'APIs and integrations'}, w: 4, t: 'rate limit', m: {ar: 'حد أقصى لعدد الطلبات', en: 'A maximum number of requests'}, ex: '60 requests / minute', s: 5},
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 4,
+      t: 'pagination',
+      m: {ar: 'تقسيم النتائج على صفحات', en: 'Splitting results across pages'},
+      ex: '?page=1 → ?page=2 → … empty',
+      s: 5
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 4,
+      t: 'cURL',
+      m: {ar: 'أمر لإرسال طلب — n8n بيستورده', en: 'A command for sending a request — n8n can import it'},
+      ex: 'curl -H "Authorization: Bearer X" https://…',
+      s: 2
+    },
+    {c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'}, w: 9, t: 'Retry On Fail', m: {ar: 'إعادة المحاولة تلقائيًا', en: 'Retry automatically'}, ex: 'Max Tries: 3 · Wait: 2000ms', s: 5},
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      t: 'On Error',
+      m: {ar: 'إعداد بيحدد إيه يحصل لو النود فشلت', en: 'A setting that decides what happens if the node fails'},
+      ex: 'Continue (using error output)',
+      s: 5
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      t: 'Error Workflow',
+      m: {ar: 'Workflow بيتنفذ لما تاني يفشل', en: 'A workflow that runs when another one fails'},
+      ex: 'Settings → Error Workflow: "Error Alert"',
+      s: 5
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      t: 'Stop and Error',
+      m: {ar: 'إيقاف متعمّد برسالة خطأ', en: 'A deliberate stop with an error message'},
+      ex: 'Error Message: "Invalid email"',
+      s: 5
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      t: 'Executions log',
+      m: {ar: 'سجل التشغيلات ونتايجها', en: 'The log of runs and their results'},
+      ex: 'Executions → Filter: Error',
+      s: 5
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      t: 'self-hosted',
+      m: {ar: 'شغّال على جهازك أو سيرفرك', en: 'Running on your own machine or server'},
+      ex: {ar: 'docker compose up -d على VPS', en: 'docker compose up -d on a VPS'},
+      s: 7
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      t: 'n8n Cloud',
+      m: {ar: 'النسخة المستضافة (مدفوعة بعد التجربة)', en: 'The hosted version (paid after the trial)'},
+      ex: 'yourname.app.n8n.cloud',
+      s: 7
+    },
+    {c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'}, w: 10, t: 'VPS', m: {ar: 'سيرفر افتراضي مستأجر', en: 'A rented virtual server'}, ex: 'Hetzner / DigitalOcean · 2 vCPU · 4GB', s: 7},
+    {c: 'Python', w: 3, t: 'variable', m: {ar: 'متغيّر — اسم بيحمل قيمة', en: 'A name that holds a value'}, ex: 'name = "Ali"'},
+    {c: 'Python', w: 3, t: 'string / int / float / bool', m: {ar: 'نص / صحيح / عشري / منطقي', en: 'Text / whole number / decimal / true-false'}, ex: '"Ali" · 30 · 9.5 · True'},
+    {c: 'Python', w: 3, t: 'f-string', m: {ar: 'نص فيه متغيرات: f"Hi {name}"', en: 'Text with variables inside: f"Hi {name}"'}, ex: 'f"Total: {total:.2f}"'},
+    {c: 'Python', w: 3, t: 'condition', m: {ar: 'شرط (if / elif / else)', en: 'A condition (if / elif / else)'}, ex: 'if age >= 18: ... else: ...'},
+    {c: 'Python', w: 3, t: 'loop', m: {ar: 'حلقة تكرار (for / while)', en: 'A loop (for / while)'}, ex: 'for u in users: print(u["name"])'},
+    {c: 'Python', w: 4, t: 'list', m: {ar: 'قائمة مرتبة', en: 'An ordered list'}, ex: 'emails = ["a@x.com", "b@x.com"]'},
+    {c: 'Python', w: 4, t: 'dictionary', m: {ar: 'قاموس: مفتاح وقيمة', en: 'A dictionary: key and value'}, ex: 'user = {"name": "Ali", "age": 30}'},
+    {c: 'Python', w: 4, t: 'function', m: {ar: 'دالة — كود بتستدعيه بالاسم', en: 'Code you call by name'}, ex: 'def clean(e): return e.strip().lower()'},
+    {c: 'Python', w: 4, t: 'argument / parameter', m: {ar: 'وسيط / مُعامل', en: 'Argument / parameter'}, ex: 'def f(x) ← parameter · f(5) ← argument'},
+    {c: 'Python', w: 4, t: 'return', m: {ar: 'إرجاع قيمة من دالة', en: 'Returning a value from a function'}, ex: 'return total'},
+    {c: 'Python', w: 4, t: 'exception', m: {ar: 'استثناء — خطأ وقت التشغيل', en: 'An error at run time'}, ex: 'ValueError: invalid literal for int()'},
+    {c: 'Python', w: 4, t: 'try / except', m: {ar: 'حاول، ولو حصل خطأ نفّذ البديل', en: 'Try it, and if an error happens run the fallback'}, ex: 'try: int(x)\nexcept ValueError: 0'},
+    {c: 'Python', w: 7, t: 'library / package', m: {ar: 'مكتبة / حزمة جاهزة', en: 'A ready-made library / package'}, ex: 'requests, pandas, fastapi'},
+    {c: 'Python', w: 7, t: 'pip', m: {ar: 'أداة تثبيت حزم Python', en: 'The Python package installer'}, ex: 'pip install requests'},
+    {c: 'Python', w: 9, t: 'virtual environment (venv)', m: {ar: 'بيئة معزولة لحزم المشروع', en: 'An isolated environment for a project\'s packages'}, ex: 'python -m venv .venv'},
+    {c: 'Python', w: 9, t: 'module / import', m: {ar: 'ملف Python بتستورده', en: 'A Python file you import'}, ex: 'from utils import clean_email'},
+    {c: 'Python', w: 9, t: 'logging', m: {ar: 'تسجيل رسائل التشغيل', en: 'Recording run-time messages'}, ex: 'logging.info("Fetched %d rows", n)'},
+    {c: 'Python', w: 9, t: 'requirements.txt', m: {ar: 'قايمة الحزم المطلوبة', en: 'The list of required packages'}, ex: 'requests==2.32.3'},
+    {c: 'Python', w: 11, t: 'FastAPI', m: {ar: 'إطار لبناء APIs بـ Python', en: 'A framework for building APIs in Python'}, ex: '@app.post("/clean")'},
+    {c: 'JavaScript', w: 5, t: 'const / let', m: {ar: 'تعريف متغيّر ثابت / متغيّر', en: 'Declaring a constant / a variable'}, ex: 'const API = "…"; let count = 0;'},
+    {c: 'JavaScript', w: 5, t: 'arrow function', m: {ar: 'دالة مختصرة: (a) => a * 2', en: 'A short function: (a) => a * 2'}, ex: 'const double = x => x * 2;'},
+    {c: 'JavaScript', w: 5, t: 'template literal', m: {ar: 'نص بين backticks فيه ${var}', en: 'Text between backticks with ${var} inside'}, ex: '`Hello ${name}`'},
+    {c: 'JavaScript', w: 5, t: 'array / object (JS)', m: {ar: 'مصفوفة / كائن في JavaScript', en: 'An array / object in JavaScript'}, ex: '[1, 2] · { id: 1 }'},
+    {c: 'JavaScript', w: 5, t: 'map / filter / reduce', m: {ar: 'تحويل / تصفية / تجميع مصفوفة', en: 'Transform / filter / combine an array'}, ex: 'arr.map(x => x * 2)', s: 4},
+    {c: 'JavaScript', w: 5, t: 'destructuring', m: {ar: 'فك حقول من كائن: const { a } = obj', en: 'Unpacking fields from an object: const { a } = obj'}, ex: 'const { name, email } = $json;'},
+    {c: 'JavaScript', w: 5, t: 'spread', m: {ar: 'نسخ ودمج بـ ...', en: 'Copy and merge with ...'}, ex: '{ ...$json, status: "new" }', s: 4},
+    {c: 'JavaScript', w: 5, t: 'optional chaining', m: {ar: 'قراءة آمنة: a?.b?.c', en: 'Safe access: a?.b?.c'}, ex: '$json.user?.address?.city', s: 4},
+    {c: 'JavaScript', w: 6, t: 'throw', m: {ar: 'رمي خطأ متعمّد', en: 'Throwing an error on purpose'}, ex: 'throw new Error("email is required");'},
+    {c: 'JavaScript', w: 6, t: 'async / await', m: {ar: 'تعامل مع عمليات بتاخد وقت', en: 'Handling operations that take time'}, ex: 'const r = await this.helpers.httpRequest({...});'},
+    {c: 'Regex', w: 6, t: 'regex', m: {ar: 'التعبير النمطي — نمط للبحث في نص', en: 'A pattern for searching text'}, ex: '/01[0125]\\d{8}/', s: 4},
+    {c: 'Regex', w: 6, t: 'quantifier', m: {ar: 'مُكمّم: + * ? {n}', en: 'Quantifier: + * ? {n}'}, ex: '\\d{3,5} · a+ · b*'},
+    {c: 'Regex', w: 6, t: 'capture group', m: {ar: 'جزء ملتقط بأقواس ()', en: 'A part captured with parentheses ()'}, ex: '(\\d{4})-(\\d{2})'},
+    {c: 'Regex', w: 6, t: 'flag', m: {ar: 'خيار (g = كل التطابقات، i = تجاهل الحالة)', en: 'An option (g = all matches, i = ignore case)'}, ex: '/abc/gi'},
+    {c: {ar: 'HTML وويب', en: 'HTML and the web'}, w: 7, t: 'tag / element', m: {ar: 'وسم / عنصر في HTML', en: 'A tag / element in HTML'}, ex: '<a href="…">link</a>'},
+    {c: {ar: 'HTML وويب', en: 'HTML and the web'}, w: 7, t: 'attribute', m: {ar: 'خاصية (id، class، href)', en: 'An attribute (id, class, href)'}, ex: 'class="price"'},
+    {
+      c: {ar: 'HTML وويب', en: 'HTML and the web'},
+      w: 7,
+      t: 'CSS selector',
+      m: {ar: 'صيغة لاختيار عناصر من الصفحة', en: 'Syntax for selecting elements on a page'},
+      ex: 'div.product > span.price'
+    },
+    {c: {ar: 'HTML وويب', en: 'HTML and the web'}, w: 7, t: 'scraping', m: {ar: 'سحب بيانات من صفحات ويب', en: 'Pulling data from web pages'}, ex: 'HTTP Request → HTML → Extract'},
+    {
+      c: {ar: 'HTML وويب', en: 'HTML and the web'},
+      w: 7,
+      t: 'robots.txt',
+      m: {ar: 'ملف بيحدد إيه اللي مسموح تسحبه', en: 'A file that says what you\'re allowed to scrape'},
+      ex: 'Disallow: /admin'
+    },
+    {c: 'SQL', w: 8, t: 'table / row / column', m: {ar: 'جدول / صف / عمود', en: 'Table / row / column'}, ex: 'customers · row 5 · email'},
+    {c: 'SQL', w: 8, t: 'query', m: {ar: 'استعلام', en: 'A query'}, ex: 'SELECT * FROM leads;'},
+    {c: 'SQL', w: 8, t: 'SELECT / WHERE', m: {ar: 'اختيار أعمدة / شرط', en: 'Choose columns / a condition'}, ex: 'SELECT name FROM leads WHERE city = \'Cairo\';'},
+    {c: 'SQL', w: 8, t: 'JOIN', m: {ar: 'ربط جدولين', en: 'Joining two tables'}, ex: 'orders JOIN customers ON c.id = o.customer_id'},
+    {c: 'SQL', w: 8, t: 'GROUP BY', m: {ar: 'تجميع الصفوف', en: 'Grouping rows'}, ex: 'SELECT city, COUNT(*) … GROUP BY city'},
+    {c: 'SQL', w: 8, t: 'primary key', m: {ar: 'مفتاح أساسي فريد لكل صف', en: 'A unique key for every row'}, ex: 'id SERIAL PRIMARY KEY'},
+    {c: 'SQL', w: 8, t: 'foreign key', m: {ar: 'مفتاح خارجي بيربط جدولين', en: 'A key that links two tables'}, ex: 'customer_id REFERENCES customers(id)'},
+    {
+      c: 'SQL',
+      w: 8,
+      t: 'SQL injection',
+      m: {ar: 'ثغرة بتحصل لو لصقت مدخلات المستخدم في الاستعلام', en: 'A vulnerability that happens when you paste user input into a query'},
+      ex: '\'; DROP TABLE users; --'
+    },
+    {c: {ar: 'Git وطرفية', en: 'Git and the terminal'}, w: 1, t: 'terminal', m: {ar: 'الطرفية — نافذة تنفيذ الأوامر', en: 'The window where you run commands'}, ex: 'PS C:\\Users\\me> '},
+    {c: {ar: 'Git وطرفية', en: 'Git and the terminal'}, w: 1, t: 'repository', m: {ar: 'مستودع الكود', en: 'A code repository'}, ex: 'github.com/you/n8n-journey'},
+    {c: {ar: 'Git وطرفية', en: 'Git and the terminal'}, w: 1, t: 'commit', m: {ar: 'حفظ نسخة من التعديلات', en: 'Saving a snapshot of your changes'}, ex: 'git commit -m "Add lead workflow"'},
+    {
+      c: {ar: 'Git وطرفية', en: 'Git and the terminal'},
+      w: 1,
+      t: 'branch / merge',
+      m: {ar: 'فرع منفصل / دمج فرعين', en: 'A separate branch / merging two branches'},
+      ex: 'git switch -c fix → git merge fix'
+    },
+    {
+      c: {ar: 'Git وطرفية', en: 'Git and the terminal'},
+      w: 1,
+      t: 'push / pull / clone',
+      m: {ar: 'رفع / سحب / نسخ مستودع', en: 'Upload / download / copy a repository'},
+      ex: 'git push origin main'
+    },
+    {
+      c: {ar: 'Git وطرفية', en: 'Git and the terminal'},
+      w: 1,
+      t: '.gitignore',
+      m: {ar: 'ملف بيحدد إيه اللي Git يتجاهله', en: 'A file that tells Git what to ignore'},
+      ex: '.env\nnode_modules/'
+    },
+    {c: {ar: 'Git وطرفية', en: 'Git and the terminal'}, w: 10, t: 'SSH', m: {ar: 'دخول آمن لسيرفر من بعيد', en: 'Secure remote login to a server'}, ex: 'ssh root@203.0.113.10'},
+    {c: {ar: 'Git وطرفية', en: 'Git and the terminal'}, w: 10, t: 'cron', m: {ar: 'جدولة أوامر على Linux', en: 'Scheduling commands on Linux'}, ex: '0 8 * * *', s: 3},
+    {c: 'Docker', w: 10, t: 'image', m: {ar: 'قالب جاهز للتطبيق', en: 'A ready-made template of the app'}, ex: 'docker.n8n.io/n8nio/n8n', s: 7},
+    {c: 'Docker', w: 10, t: 'container', m: {ar: 'نسخة شغّالة من الـ image', en: 'A running copy of the image'}, ex: 'docker ps → n8n (Up 3 days)', s: 7},
+    {c: 'Docker', w: 10, t: 'volume', m: {ar: 'تخزين بيفضل بعد ما الـ container يتقفل', en: 'Storage that survives after the container stops'}, ex: 'n8n_data:/home/node/.n8n', s: 7},
+    {c: 'Docker', w: 10, t: 'docker compose', m: {ar: 'تشغيل أكتر من container بملف واحد', en: 'Running several containers from one file'}, ex: 'docker compose up -d', s: 7},
+    {c: 'Docker', w: 10, t: 'YAML', m: {ar: 'صيغة ملفات إعداد', en: 'A config file format'}, ex: 'ports:\n  - "5678:5678"'},
+    {c: 'Docker', w: 10, t: 'environment variable', m: {ar: 'متغيّر إعداد خارج الكود', en: 'A setting kept outside the code'}, ex: 'GENERIC_TIMEZONE=Africa/Cairo', s: 7},
+    {c: {ar: 'ذكاء اصطناعي', en: 'AI'}, w: 11, t: 'LLM', m: {ar: 'نموذج لغوي كبير', en: 'Large language model'}, ex: 'Claude, GPT, Gemini', s: 6},
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      t: 'prompt',
+      m: {ar: 'التعليمات اللي بتكتبها للنموذج', en: 'The instructions you write for the model'},
+      ex: 'Summarize in 3 bullet points: {{ $json.text }}',
+      s: 6
+    },
+    {c: {ar: 'ذكاء اصطناعي', en: 'AI'}, w: 11, t: 'Chat Model', m: {ar: 'نود بتحدد أنهي نموذج', en: 'A node that picks which model to use'}, ex: 'Anthropic Chat Model', s: 6},
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      t: 'Basic LLM Chain',
+      m: {ar: 'نود بتبعت prompt وتاخد رد', en: 'A node that sends a prompt and gets a reply'},
+      ex: 'Prompt → Model → {{ $json.text }}',
+      s: 6
+    },
+    {c: {ar: 'ذكاء اصطناعي', en: 'AI'}, w: 11, t: 'AI Agent', m: {ar: 'بيقرر ويستخدم أدوات لوحده', en: 'Decides and uses tools on its own'}, ex: 'Agent + Tools + Memory', s: 6},
+    {c: {ar: 'ذكاء اصطناعي', en: 'AI'}, w: 11, t: 'tool', m: {ar: 'أداة بيقدر الـ Agent يستدعيها', en: 'A tool the agent can call'}, ex: 'Calculator, HTTP Request Tool, Sheets Tool', s: 6},
+    {c: {ar: 'ذكاء اصطناعي', en: 'AI'}, w: 11, t: 'structured output', m: {ar: 'رد بصيغة محددة (JSON)', en: 'A reply in a fixed format (JSON)'}, ex: '{ "category": "complaint" }', s: 6},
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      s: 1,
+      t: 'paired item',
+      m: {ar: 'الربط بين الـ item الخارج والـ item اللي دخل وطلّعه', en: 'The link between an output item and the input item that produced it'},
+      ex: '{{ $("Webhook").item.json.email }}'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      s: 1,
+      t: '$json',
+      m: {ar: 'بيانات الـ item الحالي من النود اللي قبلها', en: 'The current item\'s data from the previous node'},
+      ex: '{{ $json.email }}'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      s: 1,
+      t: '$input',
+      m: {ar: 'كل الـ items الداخلة للنود الحالية', en: 'All the items coming into the current node'},
+      ex: '$input.all() · $input.first()'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      s: 1,
+      t: '$now / $today',
+      m: {ar: 'الوقت الحالي / بداية النهارده كـ DateTime', en: 'The current time / the start of today as a DateTime'},
+      ex: '{{ $today.toISODate() }}'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      s: 1,
+      t: 'parameter (node)',
+      m: {ar: 'إعداد جوه النود زي URL أو Operation', en: 'A setting inside the node, such as URL or Operation'},
+      ex: 'Operation: Append Row'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      s: 1,
+      t: 'Fixed vs Expression',
+      m: {ar: 'قيمة ثابتة مقابل قيمة محسوبة لكل item', en: 'A fixed value versus a value computed per item'},
+      ex: 'Fixed: Cairo · Expression: {{ $json.city }}'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 1,
+      s: 1,
+      t: 'Schema view',
+      m: {ar: 'عرض أسماء الحقول وأنواعها، ومنه بتسحب لأي Expression', en: 'Shows field names and types, and you can drag from it into any expression'},
+      ex: 'drag "email" → {{ $json.email }}'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      s: 2,
+      t: 'HTTP method',
+      m: {ar: 'نوع الطلب: GET وPOST وPUT وPATCH وDELETE', en: 'The request type: GET, POST, PUT, PATCH and DELETE'},
+      ex: 'PATCH /users/5 { "city": "Giza" }'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      s: 2,
+      t: 'Bearer token',
+      m: {ar: 'توكن بيتبعت في Authorization header', en: 'A token sent in the Authorization header'},
+      ex: 'Authorization: Bearer abc123'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      s: 2,
+      t: 'Header Auth',
+      m: {ar: 'Credential بتحط header ثابت في كل طلب', en: 'A credential that adds a fixed header to every request'},
+      ex: 'Name: X-API-Key · Value: sk_…'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      s: 2,
+      t: 'Content-Type',
+      m: {ar: 'بيعرّف السيرفر شكل الـ body', en: 'Tells the server the format of the body'},
+      ex: 'application/json · multipart/form-data'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      s: 2,
+      t: 'Import cURL',
+      m: {ar: 'لصق أمر curl من التوثيق فـ n8n يملا النود', en: 'Paste a curl command from the docs and n8n fills in the node'},
+      ex: 'HTTP Request → Import cURL'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      s: 2,
+      t: 'Fallback Output',
+      m: {ar: 'مسار Switch للـ items اللي مطابقتش أي قاعدة', en: 'A Switch path for items that matched no rule'},
+      ex: 'Switch → Options → Fallback Output: Extra Output'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 2,
+      s: 2,
+      t: 'Combine by Matching Fields',
+      m: {ar: 'وضع في Merge بيعمل join على حقل مشترك', en: 'A Merge mode that joins on a shared field'},
+      ex: 'Input1.id = Input2.userId'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 3,
+      s: 3,
+      t: 'Redirect URI',
+      m: {ar: 'العنوان اللي جوجل بترجّعك عليه بعد تسجيل الدخول', en: 'The address Google sends you back to after signing in'},
+      ex: 'http://localhost:5678/rest/oauth2-credential/callback'
+    },
+    {
+      c: {ar: 'API وربط', en: 'APIs and integrations'},
+      w: 3,
+      s: 3,
+      t: 'scope',
+      m: {ar: 'الصلاحيات اللي بتطلبها من الحساب', en: 'The permissions you request from the account'},
+      ex: 'https://www.googleapis.com/auth/spreadsheets'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 3,
+      s: 3,
+      t: 'Append or Update (upsert)',
+      m: {ar: 'يعدّل لو موجود ويضيف لو مش موجود', en: 'Updates if it exists, adds if it doesn\'t'},
+      ex: 'Column to match on: email'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 3,
+      s: 3,
+      t: 'Parse Mode',
+      m: {ar: 'تنسيق رسالة تيليجرام: HTML أو Markdown', en: 'Telegram message formatting: HTML or Markdown'},
+      ex: '<b>bold</b> · <i>italic</i>'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 3,
+      s: 3,
+      t: 'Timezone',
+      m: {ar: 'منطقة التوقيت للـ Workflow أو الـ instance', en: 'The time zone of the workflow or instance'},
+      ex: 'Settings → Timezone: Africa/Cairo'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 5,
+      s: 4,
+      t: 'Run Once for All Items',
+      m: {ar: 'وضع Code بيشتغل مرة على كل الـ items', en: 'A Code mode that runs once over all items'},
+      ex: 'const items = $input.all();'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 5,
+      s: 4,
+      t: 'Run Once for Each Item',
+      m: {ar: 'وضع Code بيشتغل لكل item لوحده', en: 'A Code mode that runs for each item separately'},
+      ex: 'return { json: { ...$json, ok: true } };'
+    },
+    {c: {ar: 'بيانات', en: 'Data'}, w: 5, s: 4, t: 'Luxon', m: {ar: 'مكتبة التواريخ جوه n8n', en: 'The date library inside n8n'}, ex: '$now.plus({ days: 1 }).toFormat("dd/MM")'},
+    {c: {ar: 'بيانات', en: 'Data'}, w: 5, s: 4, t: 'ISO 8601', m: {ar: 'الشكل القياسي للتاريخ والوقت', en: 'The standard date and time format'}, ex: '2026-09-23T14:30:00+03:00'},
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 5,
+      s: 4,
+      t: 'data transformation functions',
+      m: {ar: 'دوال n8n الجاهزة على النصوص والمصفوفات', en: 'n8n\'s built-in functions for strings and arrays'},
+      ex: '.toTitleCase() · .sum() · .isEmail()'
+    },
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 5,
+      s: 4,
+      t: 'normalize',
+      m: {ar: 'توحيد شكل البيانات قبل المقارنة أو الحفظ', en: 'Making data consistent before comparing or saving it'},
+      ex: '" Ali@X.com " → "ali@x.com"'
+    },
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 5,
+      s: 4,
+      t: 'type casting',
+      m: {ar: 'تحويل نوع لنوع (نص لرقم مثلاً)', en: 'Converting one type to another (text to number, for example)'},
+      ex: 'Number("150") · String(20)'
+    },
+    {
+      c: {ar: 'بيانات', en: 'Data'},
+      w: 5,
+      s: 4,
+      t: 'null / undefined',
+      m: {ar: 'مفيش قيمة / الحقل مش موجود أصلاً', en: 'No value / the field doesn\'t exist at all'},
+      ex: '$json.phone ?? "N/A"'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'batch',
+      m: {ar: 'دفعة: مجموعة items بتتعالج مع بعض', en: 'A group of items processed together'},
+      ex: 'Batch Size: 10'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'sub-workflow',
+      m: {ar: 'Workflow بيتنادى من Workflow تاني زي الدالة', en: 'A workflow called from another workflow, like a function'},
+      ex: {ar: 'Execute Workflow Trigger → … → رد', en: 'Execute Workflow Trigger → … → response'}
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'error output',
+      m: {ar: 'مسار منفصل للـ items اللي فشلت', en: 'A separate path for items that failed'},
+      ex: 'On Error: Continue (using error output)'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'validation',
+      m: {ar: 'التحقق من صحة البيانات قبل استخدامها', en: 'Checking data is valid before using it'},
+      ex: '{{ $json.email.isEmail() }}'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'idempotent',
+      m: {ar: 'تشغيله مرتين بيدي نفس النتيجة من غير تكرار', en: 'Running it twice gives the same result with no duplicates'},
+      ex: {ar: 'Upsert on email بدل Append', en: 'Upsert on email instead of Append'}
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'Debug in editor',
+      m: {ar: 'تحميل بيانات تشغيلة قديمة في الـ Editor', en: 'Loading an old run\'s data into the editor'},
+      ex: 'Executions → Debug in editor'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'Always Output Data',
+      m: {ar: 'النود تطلّع item فاضي بدل ما توقف المسار', en: 'The node outputs an empty item instead of stopping the path'},
+      ex: 'Settings → Always Output Data ✓'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 9,
+      s: 5,
+      t: 'Execute Once',
+      m: {ar: 'النود تشتغل على أول item بس', en: 'The node runs on the first item only'},
+      ex: 'Settings → Execute Once ✓'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'root node / sub-node',
+      m: {ar: 'نود AI رئيسية ونودات بتتوصل تحتها', en: 'A main AI node and the nodes connected under it'},
+      ex: 'AI Agent ← Chat Model + Memory + Tools'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'system message',
+      m: {ar: 'تعليمات ثابتة بتحدد دور وسلوك الموديل', en: 'Fixed instructions that set the model\'s role and behavior'},
+      ex: 'You are a polite support assistant…'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'temperature',
+      m: {ar: 'درجة العشوائية: قليلة = دقة، عالية = إبداع', en: 'Randomness: low = precise, high = creative'},
+      ex: {ar: '0.2 للتصنيف · 0.8 للكتابة', en: '0.2 for classification · 0.8 for writing'}
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'tokens',
+      m: {ar: 'وحدات النص اللي بيتحسب عليها السعر والحد', en: 'The units of text that price and limits are counted in'},
+      ex: {ar: '~4 حروف إنجليزي ≈ 1 token', en: '~4 English characters ≈ 1 token'}
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'context window',
+      m: {ar: 'أقصى نص الموديل يقدر يشوفه في طلب واحد', en: 'The most text the model can see in one request'},
+      ex: 'prompt + history + response'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'memory',
+      m: {ar: 'بتخلي الـ Agent يفتكر المحادثة', en: 'Lets the agent remember the conversation'},
+      ex: 'Simple Memory · Session Key = chat id'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: '$fromAI()',
+      m: {ar: 'الموديل بيملا قيمة باراميتر Tool بنفسه', en: 'The model fills in a tool parameter by itself'},
+      ex: '{{ $fromAI("email", "customer email") }}'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'Text Classifier',
+      m: {ar: 'نود بتصنّف النص لفئات وتطلّع مسار لكل فئة', en: 'A node that sorts text into categories and outputs one path per category'},
+      ex: 'complaint | question | order'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'Information Extractor',
+      m: {ar: 'نود بتطلّع حقول محددة من نص حر', en: 'A node that pulls specific fields out of free text'},
+      ex: '{ invoice_no, amount, due_date }'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'Output Parser',
+      m: {ar: 'بيجبر رد الموديل يطابق شكل محدد', en: 'Forces the model\'s reply to match a fixed shape'},
+      ex: 'Structured Output Parser + JSON Schema'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'embeddings',
+      m: {ar: 'تحويل النص لأرقام بتعبّر عن معناه', en: 'Turning text into numbers that represent its meaning'},
+      ex: '"refund policy" → [0.12, -0.4, …]'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'vector store',
+      m: {ar: 'قاعدة بتخزن embeddings للبحث بالمعنى', en: 'A database that stores embeddings for search by meaning'},
+      ex: 'Pinecone · Qdrant · Supabase'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'RAG',
+      m: {ar: 'الموديل يدوّر في مستنداتك قبل ما يجاوب', en: 'The model searches your documents before answering'},
+      ex: 'Question → Vector Store → Context → Answer'
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'hallucination',
+      m: {ar: 'الموديل يألّف معلومة شكلها صح وهي غلط', en: 'The model makes up information that looks right but is wrong'},
+      ex: {ar: 'الحل: Tools + «If unsure, say so»', en: 'The fix: tools + “If unsure, say so”'}
+    },
+    {
+      c: {ar: 'ذكاء اصطناعي', en: 'AI'},
+      w: 11,
+      s: 6,
+      t: 'human in the loop',
+      m: {ar: 'موافقة بشرية قبل خطوة مهمة', en: 'Human approval before an important step'},
+      ex: 'Gmail → Send and Wait for Response'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      s: 7,
+      t: 'N8N_ENCRYPTION_KEY',
+      m: {ar: 'المفتاح اللي بيشفّر الـ Credentials', en: 'The key that encrypts the credentials'},
+      ex: 'N8N_ENCRYPTION_KEY=long-random-string'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      s: 7,
+      t: 'WEBHOOK_URL',
+      m: {ar: 'الرابط العام اللي n8n بيطلّعه للـ Webhooks', en: 'The public URL n8n gives out for webhooks'},
+      ex: 'WEBHOOK_URL=https://n8n.me/'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      s: 7,
+      t: 'reverse proxy',
+      m: {ar: 'سيرفر قدام n8n بيدير الدومين وHTTPS', en: 'A server in front of n8n that handles the domain and HTTPS'},
+      ex: 'Caddy · Nginx · Traefik'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      s: 7,
+      t: 'SSL / HTTPS',
+      m: {ar: 'تشفير الاتصال، ومطلوب للـ Webhooks والـ OAuth', en: 'Encrypts the connection; required for webhooks and OAuth'},
+      ex: 'https:// + Let\'s Encrypt'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      s: 7,
+      t: 'queue mode',
+      m: {ar: 'تشغيل n8n بـ workers وRedis للحمل العالي', en: 'Running n8n with workers and Redis for heavy load'},
+      ex: 'EXECUTIONS_MODE=queue'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      s: 7,
+      t: 'execution pruning',
+      m: {ar: 'مسح سجلات التشغيل القديمة تلقائيًا', en: 'Deleting old execution logs automatically'},
+      ex: 'EXECUTIONS_DATA_MAX_AGE=168'
+    },
+    {
+      c: {ar: 'أخطاء ونشر', en: 'Errors and deployment'},
+      w: 10,
+      s: 7,
+      t: 'healthcheck',
+      m: {ar: 'رابط بيأكد إن الخدمة شغالة', en: 'A URL that confirms the service is up'},
+      ex: 'GET /healthz → {"status":"ok"}'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 12,
+      s: 7,
+      t: 'tags',
+      m: {ar: 'تصنيف الـ Workflows عشان تلاقيها', en: 'Labels for workflows so you can find them'},
+      ex: 'sales · finance · production'
+    },
+    {
+      c: {ar: 'n8n أساسيات', en: 'n8n basics'},
+      w: 12,
+      s: 7,
+      t: 'n8n API',
+      m: {ar: 'API لإدارة الـ Workflows والتشغيلات برمجيًا', en: 'An API for managing workflows and executions in code'},
+      ex: 'GET /api/v1/workflows · X-N8N-API-KEY'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 12,
+      s: 7,
+      t: 'n8n Form Trigger',
+      m: {ar: 'فورم جاهز من n8n بيشغّل الـ Workflow', en: 'A ready-made n8n form that starts the workflow'},
+      ex: 'Form Fields: Name, Email, Service'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 6,
+      s: null,
+      t: 'RSS Read',
+      m: {ar: 'قراءة أخبار أو مقالات من رابط RSS', en: 'Reads news or articles from an RSS feed'},
+      ex: 'URL: https://example.com/feed'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 6,
+      s: null,
+      t: 'Gmail Trigger',
+      m: {ar: 'بيشتغل مع كل إيميل جديد بيطابق فلتر', en: 'Fires on every new email that matches a filter'},
+      ex: 'Search: subject:invoice has:attachment'
+    },
+    {
+      c: {ar: 'Nodes شائعة', en: 'Common nodes'},
+      w: 4,
+      s: null,
+      t: 'Remove Items Processed in Previous Executions',
+      m: {ar: 'وضع في Remove Duplicates بيفتكر اللي اتعالج قبل كده', en: 'A Remove Duplicates mode that remembers what was processed before'},
+      ex: 'Value to Dedupe On: {{ $json.link }}'
+    }
   ];
 
-  // ---------------- Quick reference (cheat sheets) ----------------
-  // code:true → shown in a <pre> block
-  // ---------------- Errors ----------------
-  var ERRORS = [
-    // n8n
-    {c:'n8n', m:'Authorization failed - please check your credentials', a:'الخدمة رفضت بيانات الدخول (401).', cs:'المفتاح أو الـ Token غلط، أو منتهي، أو في الحقل الغلط.', f:'أعد إنشاء الـ Credential وجرّب Test.'},
-    {c:'n8n', m:'Forbidden - perhaps check your credentials', a:'الحساب معروف بس معندوش صلاحية (403).', cs:'الحساب مش مشارك عليه الـ Sheet، أو الـ API مش مفعّل.', f:'شارك الملف مع الحساب المربوط وراجع الـ APIs المفعّلة.'},
-    {c:'n8n', m:'The resource you are requesting could not be found', a:'اللي بتطلبه مش موجود (404).', cs:'الرابط أو الـ ID غلط، أو الملف اتمسح.', f:'انسخ الـ ID من جديد وراجع الـ URL.'},
-    {c:'n8n', m:'Bad request - please check your parameters', a:'الطلب نفسه فيه مشكلة (400).', cs:'حقل ناقص أو قيمة بشكل غلط أو JSON مش صحيح.', f:'افتح تفاصيل الخطأ، غالبًا بتقولك أنهي حقل.'},
-    {c:'n8n', m:'The service is receiving too many requests from you', a:'عدّيت حد الطلبات (429).', cs:'طلبات كتير ورا بعض من غير راحة.', f:'Loop Over Items بدفعات صغيرة + Wait، أو Retry On Fail.'},
-    {c:'n8n', m:'The service refused the connection - perhaps it is offline', a:'مفيش حد سامعك على العنوان ده (ECONNREFUSED).', cs:'السيرفر واقف، أو المنفذ غلط، أو n8n Cloud بيحاول يوصل لـ localhost على جهازك.', f:'اتأكد إن الخدمة شغالة ومتاحة من مكان n8n.'},
-    {c:'n8n', m:'Error 400: redirect_uri_mismatch', a:'جوجل بتقولك عنوان الرجوع مش مطابق.', cs:'الـ Redirect URL في Google Cloud مختلف عن اللي n8n بيستخدمه.', f:'انسخ الـ URL بالظبط من نافذة الـ Credential في n8n.'},
-    {c:'n8n', m:'Error 403: access_denied (app has not completed the Google verification process)', a:'التطبيق في وضع تجريبي ومحدّش مسموح له غيرك.', cs:'حسابك مش مضاف كـ Test user.', f:'OAuth consent screen ← Test users ← أضف إيميلك.'},
-    {c:'n8n', m:'The requested webhook "GET hello" is not registered.', a:'الـ Webhook مش مسجّل دلوقتي.', cs:'استخدمت Test URL من غير Execute، أو Production URL والـ Workflow مش متفعّل.', f:'اضغط Execute workflow وجرّب فورًا، أو فعّل الـ Workflow.'},
-    {c:'n8n', m:'Referenced node is unexecuted', a:'الـ Expression بيشاور على نود لسه معملتش تشغيل.', cs:'بتجرّب نود من نص الـ Workflow من غير ما تشغّل اللي قبلها.', f:'شغّل من البداية مرة، أو ثبّت (Pin) بيانات النود اللي قبلها.'},
-    {c:'n8n', m:"Referenced node doesn't exist", a:'الـ Expression بيشاور على نود اسمها مش موجود.', cs:'غيّرت اسم النود وسبت الاسم القديم في الـ Expression.', f:'صلّح الاسم ليطابق اسم النود بالظبط.'},
-    {c:'n8n', m:"Cannot read properties of undefined (reading 'name')", a:'بتقرا حقل من حاجة مش موجودة.', cs:'الحقل الأب فاضي في بعض الـ items، أو المسار غلط.', f:'استخدم `?.` زي `$json.user?.name` أو تحقق بـ IF قبلها.'},
-    {c:'n8n', m:"Code doesn't return items properly", a:'نود Code رجّعت شكل بيانات غلط.', cs:'رجّعت object أو نص بدل قايمة items.', f:'ارجع دايمًا `[{ json: {...} }]`.'},
-    {c:'n8n', m:'JSON parameter needs to be valid JSON', a:'الـ Body مكتوب بشكل JSON غلط.', cs:'فاصلة زيادة أو علامات تنصيص ناقصة أو Expression مش ملفوف صح.', f:'الصق الـ JSON في validator، وحط الـ Expression جوه علامات التنصيص للنصوص.'},
-    // Python
-    {c:'Python', m:'SyntaxError: invalid syntax', a:'صياغة الكود غلط.', cs:'ناقص `:` أو قوس أو علامة تنصيص.', f:'شوف السطر اللي فوق السطر المذكور كمان.'},
-    {c:'Python', m:'IndentationError: unexpected indent', a:'المسافة البادئة غلط.', cs:'خلط بين spaces وtab أو مسافة زيادة.', f:'استخدم 4 مسافات بشكل ثابت.'},
-    {c:'Python', m:"NameError: name 'x' is not defined", a:'بتستخدم اسم لسه معرّفتوش.', cs:'كتبت الاسم غلط أو استخدمته قبل تعريفه.', f:'راجع الإملاء وترتيب الكود.'},
-    {c:'Python', m:'TypeError: can only concatenate str (not "int") to str', a:'بتجمع نص مع رقم.', cs:'`"a" + 1`', f:'حوّل بـ `str()` أو استخدم f-string.'},
-    {c:'Python', m:"KeyError: 'city'", a:'المفتاح مش موجود في القاموس.', cs:'كتبت اسم المفتاح غلط أو مش موجود في كل العناصر.', f:'استخدم `d.get("city")`.'},
-    {c:'Python', m:'IndexError: list index out of range', a:'رقم فهرس أكبر من طول القايمة.', cs:'القايمة أقصر من المتوقع.', f:'اتأكد من `len()` قبل ما توصل للعنصر.'},
-    {c:'Python', m:"ModuleNotFoundError: No module named 'requests'", a:'الحزمة مش مثبتة.', cs:'نسيت `pip install`، أو بتشغّل خارج الـ venv.', f:'فعّل الـ venv وثبّت الحزمة.'},
-    {c:'Python', m:'json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)', a:'اللي بتقراه مش JSON صالح.', cs:'الرد فاضي أو HTML بدل JSON.', f:'اطبع `r.text` وشوف اللي رجع فعلاً.'},
-    // JavaScript
-    {c:'JavaScript', m:"TypeError: Cannot read properties of undefined (reading 'x')", a:'بتقرا حقل من undefined.', cs:'الكائن الأب مش موجود.', f:'استخدم `?.` أو تحقق قبلها.'},
-    {c:'JavaScript', m:'ReferenceError: x is not defined', a:'متغيّر مش معرّف.', cs:'إملاء غلط أو خارج النطاق.', f:'عرّفه بـ `const` قبل الاستخدام.'},
-    {c:'JavaScript', m:'SyntaxError: Unexpected token', a:'رمز مش متوقع في الصياغة.', cs:'قوس أو فاصلة ناقصة أو زيادة.', f:'راجع الأقواس والفواصل حوالين السطر.'},
-    {c:'JavaScript', m:'Unexpected token \'<\', "<!DOCTYPE "... is not valid JSON', a:'حاولت تحلل HTML كأنه JSON.', cs:'الـ API رجّع صفحة خطأ HTML.', f:'شوف الـ status والرد الخام قبل `JSON.parse`.'},
-    // Git
-    {c:'Git', m:'fatal: not a git repository (or any of the parent directories): .git', a:'الفولدر ده مش repo.', cs:'مشغّلتش `git init` أو في فولدر غلط.', f:'`git init` أو `cd` للفولدر الصح.'},
-    {c:'Git', m:'error: failed to push some refs', a:'الـ push اترفض.', cs:'في تعديلات على GitHub مش عندك.', f:'`git pull` الأول ثم `git push`.'},
-    {c:'Git', m:'remote: Permission denied / Authentication failed', a:'GitHub رفض الدخول.', cs:'بيانات الدخول أو الـ token غلط.', f:'استخدم GitHub Desktop أو `gh auth login` أو Personal Access Token.'},
-    // Docker
-    {c:'Docker', m:'port is already allocated', a:'المنفذ مستخدم.', cs:'n8n تاني شغّال على 5678.', f:'وقّف الأول (`docker ps` ثم `docker stop`) أو غيّر المنفذ.'},
-    {c:'Docker', m:'error during connect: ... dockerDesktopLinuxEngine ... cannot find the file specified', a:'Docker Desktop مش شغّال.', cs:'البرنامج مقفول أو لسه بيبدأ.', f:'افتح Docker Desktop واستنى يقول Running.'},
-    // SQL
-    {c:'SQL', m:'ERROR: syntax error at or near "..."', a:'صياغة الاستعلام غلط.', cs:'فاصلة زيادة أو كلمة مفتاحية غلط.', f:'راجع اللي قبل المكان المذكور.'},
-    {c:'SQL', m:'relation "customers" does not exist', a:'الجدول مش موجود.', cs:'اسم غلط أو schema غلط أو مش متعمل.', f:'راجع الاسم وشغّل `CREATE TABLE`.'},
-    {c:'SQL', m:'column "x" does not exist', a:'العمود مش موجود.', cs:'إملاء غلط أو حالة أحرف (كبير/صغير).', f:'راجع أسماء الأعمدة في الجدول.'}
-  ];
-
-  // ---------------- Projects ----------------
-  var PROJECTS = [
-    {w:1, t:'Hello Webhook', d:'Webhook ← Edit Fields ← Respond to Webhook، ومرفوع على GitHub.'},
-    {w:2, t:'API Explorer', d:'مستخدمين من API ← فلتر ← ترتيب ← شكل جديد للبيانات.'},
-    {w:3, t:'Sheet → Telegram', d:'كل صف جديد في Sheet يبعت إشعار مرتب على تيليجرام.'},
-    {w:4, t:'Weather Digest + سكربت Python', d:'ملخص طقس يومي، وسكربت Python بيحوّل CSV لـ JSON.'},
-    {w:5, t:'Code Toolkit', d:'3 نودات Code: group by، وفلترة، وحساب تواريخ.'},
-    {w:6, t:'Data Cleaner', d:'تنظيف بيانات وسخة بـ Regex وتجميعها في تقرير.'},
-    {w:7, t:'Quotes Scraper', d:'سحب بيانات صفحات بـ n8n ونسخة تانية بـ Python.'},
-    {w:8, t:'SQL Daily Report', d:'تقرير يومي من قاعدة بيانات على تيليجرام.'},
-    {w:9, t:'Error-proof Workflow', d:'Workflow فيه Validation وRetry وError Workflow.'},
-    {w:10, t:'n8n on Docker', d:'n8n شغّال بـ docker compose مع backup.'},
-    {w:11, t:'AI Classifier', d:'Python API صغيرة + n8n بيصنّف رسائل بالذكاء الاصطناعي.'},
-    {w:12, t:'المشروع الختامي', d:'Form → Sheet → n8n → AI → إشعار، مع README وفيديو.'}
-  ];
-  var CAPSTONE = [
-    'الـ Workflow بيشتغل لوحده من غير ما أضغط Execute',
-    'بيتعامل مع مدخلات ناقصة أو غلط (إيميل فاضي مثلاً) من غير ما يقع',
-    'بيبعتلي تنبيه لما يفشل (Error Workflow)',
-    'كل نود ليها اسم واضح، وفي Sticky Notes بتشرح الأجزاء',
-    'فيه جزء بكود (Code node أو Python API) في مكانه الصح',
-    'ملف JSON وREADME بالإنجليزي وفيديو قصير مرفوعين على GitHub',
-    'شرحته لحد بصوتي في 3 جمل: المشكلة ← الحل ← النتيجة'
-  ];
-
-  var RESOURCES = [
-    {title:'n8n', items:[
-      ['docs.n8n.io', 'التوثيق الرسمي — ابدأ بـ Key concepts وبعدين صفحة كل نود'],
-      ['n8n Courses', 'كورسات رسمية مجانية (Level 1 وLevel 2) على docs.n8n.io/courses'],
-      ['community.n8n.io', 'المنتدى — دور على رسالة الخطأ بالنص الإنجليزي كامل'],
-      ['n8n.io/workflows', 'مكتبة Templates جاهزة']
-    ]},
-    {title:'Python', items:[
-      ['CS50P', 'كورس هارفارد المجاني للبايثون'],
-      ['Automate the Boring Stuff', 'كتاب أونلاين لأتمتة المهام بـ Python'],
-      ['Exercism (Python)', 'تمارين صغيرة بتعليقات'],
-      ['FastAPI docs', 'fastapi.tiangolo.com — التوثيق الرسمي']
-    ]},
-    {title:'JavaScript وWeb', items:[
-      ['javascript.info', 'شرح JavaScript حديث ومنظم'],
-      ['MDN Web Docs', 'المرجع الأوضح للـ JS وHTML وCSS'],
-      ['CSS Diner', 'flukeout.github.io — لعبة CSS selectors']
-    ]},
-    {title:'SQL وRegex', items:[
-      ['SQLBolt', 'sqlbolt.com — دروس SQL تفاعلية'],
-      ['regex101', 'regex101.com — جرّب الأنماط وشوف الشرح'],
-      ['RegexOne', 'regexone.com — دروس Regex خطوة خطوة']
-    ]},
-    {title:'Git وDocker', items:[
-      ['Learn Git Branching', 'learngitbranching.js.org — تعلّم Git بالرسم'],
-      ['docs.docker.com', 'التوثيق الرسمي مع Get started'],
-      ['GitHub Docs', 'docs.github.com — بداية سريعة']
-    ]},
-    {title:'للتجربة من غير مفاتيح', items:[
-      ['JSONPlaceholder', 'API وهمي للـ GET وPOST'],
-      ['Open-Meteo', 'طقس مجاني من غير API key'],
-      ['webhook.site', 'رابط تجريبي يوريك أي طلب يوصله'],
-      ['quotes.toscrape.com', 'موقع مخصص لتدريب الـ scraping']
-    ]},
-    {title:'الإنجليزي التقني', items:[
-      ['قراءة التوثيق بالإنجليزي', 'كل صفحة docs تقراها بتمرّن مفرداتك'],
-      ['فيديوهات بترجمة CC إنجليزي', 'فعّل الترجمة الإنجليزية مش العربية'],
-      ['بنك المصطلحات في الصفحة دي', 'علّم الكلمات اللي بتحفظها']
-    ]}
-  ];
-
-  // ---------------- 7-day intensive sprint ----------------
-  // learn: [heading, explanation, example]; build: checklist; code: [{u, p}]; quiz: {q, o:[...], a:index, why}
-  var SPRINT = [
-    {d:1, title:'عقل n8n: الـ Items وJSON والـ Expressions', short:'Items وExpressions', hours:'~3 ساعات',
-     goal:'تفهم إزاي البيانات بتتحرك جوه n8n، وتكتب Expressions من غير تخمين، وتبني أول API صغيرة بـ Webhook.',
-     learn:[
-      ['كل حاجة عبارة عن items','البيانات بتتنقل بين النودات كـ array، وكل عنصر فيها item جواه مفتاح `json` (وممكن `binary` للملفات). مفيش «object واحد»؛ دايمًا قايمة.','[\n  { "json": { "name": "Ali",  "age": 30 } },\n  { "json": { "name": "Sara", "age": 17 } }\n]'],
-      ['النود بتشتغل على كل item لوحدها','لو دخل Edit Fields تلات items، هيخرج تلاتة، والـ Expression بيتحسب مرة لكل item. عشان كده مش محتاج Loop في 90% من الحالات.','3 items ← Edit Fields ← 3 items\n{{ $json.name }}  →  "Ali" ثم "Sara" ثم "Omar"'],
-      ['الـ Expression هو JavaScript بين {{ }}','أي حقل تقدر تحوله من Fixed لـ Expression. جواه JavaScript عادي، و`$json` هو الـ item الحالي من النود اللي قبلها مباشرة.','{{ $json.first + " " + $json.last }}\n{{ $json.age >= 18 ? "adult" : "minor" }}\n{{ $json.tags?.length ?? 0 }}'],
-      ['القراءة من نود معيّنة','لو محتاج بيانات من نود أبعد، استخدم اسمها. `.item` بيجيب الـ item المرتبط بالحالي (paired item)، و`.first()` بيجيب أول واحد.','{{ $("Webhook").item.json.body.email }}\n{{ $("Get Settings").first().json.currency }}'],
-      ['Test URL مقابل Production URL','الـ Webhook ليه رابطين: رابط التجربة (فيه `/webhook-test/`) بيستقبل طلب واحد بعد ما تضغط Execute، ورابط الإنتاج (فيه `/webhook/`) شغال طول ما الـ Workflow متفعّل.','http://localhost:5678/webhook-test/hello\nhttp://localhost:5678/webhook/hello'],
-      ['Pin Data: ثبّت وكمّل','بعد ما نود تطلّع بيانات، ثبّتها (Pin). النودات اللي بعدها هتشتغل على البيانات المثبتة من غير ما تنادي الـ API أو تستنى Webhook تاني.','Output ← أيقونة الدبوس 📌 ← Pinned']
-     ],
-     build:[
-      'شغّل n8n (`npx n8n` أو n8n Cloud) واعمل Workflow اسمه `D1 - Items Lab`',
-      'Manual Trigger ← Code بيطلّع 3 items (name, age, email بحروف كبيرة ومسافات)',
-      'Edit Fields: ضيف `fullName` و`emailClean` = `{{ $json.email.trim().toLowerCase() }}` و`isAdult` بـ ternary',
-      'بدّل عرض الـ Output بين Table وJSON وSchema، واسحب حقل من Schema لحقل Expression (drag & drop)',
-      'Workflow تاني: Webhook (GET، path = `hello`، Respond = Using Respond to Webhook Node)',
-      'Respond to Webhook ← Respond With: JSON ← `{ "message": "Hello {{ $json.query.name }}" }` وجرّبه من المتصفح بـ `?name=Ali`',
-      'ثبّت (Pin) Output الـ Webhook وعدّل الرد 3 مرات من غير ما تبعت طلب جديد',
-      'صدّر الـ Workflow كملف JSON (Download) وافتحه واقرا `nodes` و`connections`'
-     ],
-     code:[
-      {u:'Code node: إنشاء items تجريبية', p:'return [\n  { json: { name: "Ali",  age: 30, email: "  ALI@X.COM " } },\n  { json: { name: "Sara", age: 17, email: "sara@x.com" } },\n  { json: { name: "Omar", age: 25, email: "Omar@X.com  " } }\n];'},
-      {u:'Expressions أساسية في Edit Fields', p:'{{ $json.name.toUpperCase() }}\n{{ $json.email.trim().toLowerCase() }}\n{{ $json.age >= 18 ? "adult" : "minor" }}\n{{ $now.toFormat("yyyy-MM-dd HH:mm") }}'},
-      {u:'بيانات Webhook: فين بتلاقيها', p:'GET  ?name=Ali      →  {{ $json.query.name }}\nPOST JSON body      →  {{ $json.body.name }}\nHeaders             →  {{ $json.headers["user-agent"] }}'},
-      {u:'رد JSON من Respond to Webhook', p:'{\n  "ok": true,\n  "message": "Hello {{ $json.query.name }}",\n  "at": "{{ $now.toISO() }}"\n}'}
-     ],
-     challenge:'Webhook بـ POST بيستقبل `{ "name": "...", "age": 20 }` ويرد بـ JSON فيه `greeting` و`isAdult`. ولو `name` فاضي: IF ← Respond to Webhook بـ Response Code = 400 ورسالة `name is required`. جرّبه بـ `curl.exe`.',
-     quiz:[
-      {q:'البيانات اللي بتتنقل بين نودين في n8n شكلها إيه؟', o:['object واحد فيه كل البيانات','array من items وكل item فيه json','نص عادي','ملف CSV'], a:1, why:'دايمًا array من items، وكل item جواه json (وممكن binary).'},
-      {q:'دخل 5 items على نود Edit Fields. الـ Expression بيتحسب كام مرة؟', o:['مرة واحدة','5 مرات، مرة لكل item','مرتين','لازم Loop عشان يشتغل'], a:1, why:'النودات بتشتغل على كل item تلقائيًا، فالـ Expression بيتحسب لكل item.'},
-      {q:'`{{ $json.email }}` بيقرا القيمة منين؟', o:['من أول نود في الـ Workflow','من الـ item الحالي اللي جاي من النود اللي قبلها مباشرة','من الـ Credentials','من كل الـ items مع بعض'], a:1, why:'$json = بيانات الـ item الحالي من النود السابقة مباشرة.'},
-      {q:'رابط الـ Webhook اللي فيه /webhook-test/ بيشتغل إمتى؟', o:['طول الوقت','بعد ما تضغط Execute، ولطلب واحد','لما الـ Workflow يتفعّل بس','مبيشتغلش على localhost'], a:1, why:'Test URL للتجربة: بيستنى طلب واحد بعد Execute. الـ Production URL هو اللي بيشتغل مع التفعيل.'},
-      {q:'فايدة Pin Data إيه؟', o:['بتحذف البيانات','بتثبت Output نود عشان تكمّل بناء من غير ما تعيد تشغيلها','بتشفّر البيانات','بتسرّع الـ Production'], a:1, why:'بتثبت البيانات وقت البناء والتجربة بس، ومبتأثرش على التشغيل الفعلي.'}
-     ]},
-
-    {d:2, title:'APIs وHTTP والمنطق: IF وSwitch وMerge', short:'APIs والمنطق', hours:'~3 ساعات',
-     goal:'تكلّم أي API حتى لو مالوش نود جاهزة، وتفهم ردوده وأخطاءه، وتوجّه البيانات في مسارات حسب شروط.',
-     learn:[
-      ['تشريح أي طلب HTTP','أي طلب فيه: Method (GET للقراءة، POST للإرسال، PUT/PATCH للتعديل، DELETE للحذف) وURL وHeaders وBody. والرد فيه Status Code وBody.','POST https://api.example.com/v1/leads\nContent-Type: application/json\nAuthorization: Bearer sk_123\n\n{ "name": "Ali", "email": "ali@x.com" }'],
-      ['Status Codes اللي لازم تحفظها','2xx نجاح، 4xx غلط منك، 5xx غلط من السيرفر. أهمهم 200 و201 و400 و401 و403 و404 و429 و500.','401 = مين انت؟ (المفتاح غلط)\n403 = عارفك بس ممنوع\n429 = بالراحة، طلبات كتير'],
-      ['Query مقابل Body','الـ Query في آخر الرابط بعد `?` وبيستخدم غالبًا مع GET للفلترة. الـ Body بيتبعت مع POST وفيه البيانات نفسها كـ JSON.','GET /posts?userId=1&_limit=5\nPOST /posts   body: { "title": "Hi" }'],
-      ['طرق المصادقة (Authentication)','API Key في Header أو Query، أو Bearer Token، أو Basic (user/pass)، أو OAuth2. في n8n حطها دايمًا في Credential (Header Auth مثلاً) مش جوه الـ URL.','Header Auth →  Name: Authorization\n              Value: Bearer YOUR_TOKEN'],
-      ['IF وFilter وSwitch','IF بيقسم لمسارين true/false. Filter بيسيب اللي بيطابق بس ويرمي الباقي. Switch بيوزّع على أكتر من مسار بقواعد، وفيه Fallback للي مطابقش حاجة.','IF:     {{ $json.total }} > 1000  → VIP / عادي\nSwitch: status = new | paid | refunded'],
-      ['Merge: رجّع المسارات لبعض','Append بيحط الاتنين ورا بعض. Combine by Matching Fields بيعمل join على حقل مشترك (زي VLOOKUP). Combine by Position بيدمج الأول مع الأول.','users.id  ⟷  posts.userId\n→ كل post معاه اسم صاحبه']
-     ],
-     build:[
-      'HTTP Request: GET `https://jsonplaceholder.typicode.com/users` ← Filter (`id` > 5) ← Sort بالاسم ← Limit 3',
-      'افتح docs أي API، انسخ مثال cURL، وفي HTTP Request اضغط Import cURL وشوف n8n ملاه لوحده',
-      'طقس القاهرة من Open-Meteo (من غير مفتاح)، وEdit Fields يطلّع `temp` و`wind` بس',
-      'Switch على الحرارة: حر (> 30) / معتدل / برد، وكل مسار يضيف `advice` مختلف',
-      'POST على `https://jsonplaceholder.typicode.com/posts` بـ JSON Body جاي من Expressions',
-      'Merge (Combine by Matching Fields): اربط `/posts` بـ `/users` على `userId` = `id`',
-      'فعّل من Options: Include Response Headers and Status، وجرّب رابط غلط وشوف 404'
-     ],
-     code:[
-      {u:'رابط Open-Meteo للقاهرة', p:'https://api.open-meteo.com/v1/forecast?latitude=30.04&longitude=31.24&current=temperature_2m,wind_speed_10m\n\n// في Edit Fields:\n{{ $json.current.temperature_2m }}\n{{ $json.current.wind_speed_10m }}'},
-      {u:'JSON Body بـ Expressions (Specify Body: Using JSON)', p:'{\n  "title": "{{ $json.name }}",\n  "body": "Lead from {{ $json.address.city }}",\n  "userId": {{ $json.id }}\n}'},
-      {u:'شرط Switch/IF كـ Expression', p:'{{ $json.current.temperature_2m > 30 }}\n{{ ["paid", "shipped"].includes($json.status) }}\n{{ $json.email.endsWith("@gmail.com") }}'},
-      {u:'اختبار API من الطرفية قبل n8n', p:'curl.exe -s "https://jsonplaceholder.typicode.com/users/1"\ncurl.exe -X POST -H "Content-Type: application/json" -d "{\\"title\\":\\"hi\\"}" https://jsonplaceholder.typicode.com/posts'}
-     ],
-     challenge:'Code يطلّع 3 مدن (name, lat, lon) ← HTTP Request واحد بيستخدم `{{ $json.lat }}` و`{{ $json.lon }}` ← Sort حسب الحرارة ← Aggregate ← Edit Fields يعمل رسالة واحدة فيها المدن التلاتة مرتبة.',
-     quiz:[
-      {q:'الـ API رجّع 401. غالبًا المشكلة إيه؟', o:['السيرفر واقع','المفتاح أو الـ Token غلط أو ناقص','الرابط مش موجود','بعت طلبات كتير'], a:1, why:'401 Unauthorized = السيرفر مش عارف انت مين. راجع الـ Credential.'},
-      {q:'عايز تقسم الطلبات على 4 مسارات حسب الحالة. هتستخدم إيه؟', o:['IF','Filter','Switch','Merge'], a:2, why:'Switch بيوزّع على أكتر من مسار. IF مساريْن بس.'},
-      {q:'الفرق بين Filter وIF؟', o:['مفيش فرق','Filter بيسيب اللي بيطابق بس، وIF بيطلّع مسارين','IF أسرع','Filter بيشتغل على item واحد بس'], a:1, why:'Filter بيرمي اللي مبيطابقش، وIF بيوديه على مسار false.'},
-      {q:'فين المكان الصح للـ API Key؟', o:['جوه الـ URL','في Credential (زي Header Auth)','في Sticky Note','في اسم النود'], a:1, why:'الـ Credentials بتتخزن مشفّرة ومبتطلعش لما تصدّر الـ Workflow.'},
-      {q:'429 Too Many Requests معناها إيه؟', o:['الطلب غلط','عدّيت حد الطلبات المسموح','البيانات كبيرة','لازم تسجّل دخول'], a:1, why:'Rate limit. الحل: دفعات صغيرة + Wait، أو Retry On Fail.'}
-     ]},
-
-    {d:3, title:'الربط بالخدمات: Sheets وTelegram وGmail والجدولة', short:'Sheets وTelegram', hours:'~3 ساعات',
-     goal:'تربط n8n بالأدوات اللي الناس بتدفع عشان يتعمل فيها أتمتة، وتشغّل الـ Workflow لوحده على جدول أو مع أي حدث.',
-     learn:[
-      ['Credentials وOAuth2','Credential = بيانات دخول محفوظة مشفّرة. OAuth2 (جوجل مثلاً) بيفتحلك صفحة تسجيل دخول وترجع لـ n8n من غير ما تكتب باسوورد. لو n8n على جهازك محتاج Client ID وSecret من Google Cloud.','Google Cloud → APIs & Services → Credentials\n→ OAuth client ID → Web application\n→ Redirect URI (انسخه من n8n)'],
-      ['أنواع الـ Triggers','Webhook = الخدمة بتكلمك أول ما يحصل حدث. Polling = n8n بيسأل كل فترة «في جديد؟» (زي Google Sheets Trigger). Schedule = على وقت ثابت.','Webhook: فوري\nPolling: كل دقيقة مثلاً\nSchedule: 0 9 * * *'],
-      ['عمليات Google Sheets','Get Row(s) بيقرا، Append Row بيضيف، Update Row بيعدّل بعمود مطابقة، وAppend or Update بيعدّل لو الصف موجود ويضيف لو مش موجود (upsert). الصف الأول لازم يكون أسماء الأعمدة.','Operation: Append or Update Row\nColumn to match on: email'],
-      ['Telegram Bot','من @BotFather بتاخد Token. عشان تبعت محتاج Chat ID: ابعت أي رسالة للبوت وشغّل Telegram Trigger وهتلاقيه في `message.chat.id`.','{{ $json.message.chat.id }}\n{{ $json.message.text }}'],
-      ['Cron في Schedule Trigger','5 خانات: دقيقة، ساعة، يوم في الشهر، شهر، يوم في الأسبوع (0 = الأحد). اضبط الـ Timezone في Workflow Settings.','0 9 * * 0-4    الساعة 9، من الأحد للخميس\n*/15 * * * *   كل ربع ساعة\n0 8 1 * *      أول كل شهر 8 الصبح'],
-      ['رسائل منسّقة','في Telegram اختار Parse Mode = HTML عشان تستخدم <b> و<i>. وفي Gmail اختار Email Type = HTML. خلي الـ Expressions جوه النص.','<b>عميل جديد</b>\nالاسم: {{ $json.name }}\nالمصدر: {{ $json.source }}']
-     ],
-     build:[
-      'اعمل Sheet اسمه `Leads` بأعمدة: `name, email, phone, source, status, notified_at` و5 صفوف تجريبية',
-      'اعمل Google Sheets Credential (أو سجّل دخول مباشرة لو n8n Cloud)',
-      'Get Row(s) بفلتر `status = new`',
-      'اعمل بوت من @BotFather، وTelegram Trigger ياخد منه Chat ID، وبعدين Send Message لنفسك',
-      'Append or Update Row بـ `email` كعمود مطابقة، وجرّب تبعت نفس الإيميل مرتين',
-      'Gmail ← Send بـ Email Type = HTML فيه جدول صغير لبيانات العميل',
-      'Schedule Trigger بـ Cron `0 9 * * 0-4` واضبط Timezone على Africa/Cairo من Settings'
-     ],
-     code:[
-      {u:'رسالة Telegram (Parse Mode: HTML)', p:'<b>🔔 Lead جديد</b>\nالاسم: {{ $json.name }}\nالإيميل: {{ $json.email }}\nالمصدر: {{ $json.source }}\nالوقت: {{ $now.setZone("Africa/Cairo").toFormat("dd/MM HH:mm") }}'},
-      {u:'إيميل HTML بسيط', p:'<h2>Hello {{ $json.name }}</h2>\n<p>Thanks for contacting us. Here is your request:</p>\n<table border="1" cellpadding="6">\n  <tr><td>Service</td><td>{{ $json.service }}</td></tr>\n  <tr><td>Date</td><td>{{ $now.toFormat("dd LLL yyyy") }}</td></tr>\n</table>'},
-      {u:'تعليم الصف بعد الإرسال (Update Row)', p:'Column to match on: email\nemail:       {{ $json.email }}\nstatus:      notified\nnotified_at: {{ $now.toISO() }}'},
-      {u:'Cron جاهز', p:'0 9 * * 0-4      كل يوم عمل 9 الصبح (أحد → خميس)\n0 */2 * * *      كل ساعتين\n30 17 * * 4      الخميس 5:30 العصر\n0 0 1 * *        أول كل شهر نص الليل'}
-     ],
-     challenge:'ملخص Leads يومي: Schedule الساعة 9 ← Get Rows (`status = new`) ← Aggregate ← رسالة Telegram واحدة فيها العدد وقايمة الأسماء ← Update Row لكل واحد: `status = notified`. ولو مفيش جديد، متبعتش رسالة (IF على العدد).',
-     quiz:[
-      {q:'Google Sheets Trigger بيشتغل إزاي؟', o:['جوجل بتبعت Webhook فوري','Polling: n8n بيسأل كل فترة','لازم تضغط Execute','بيشتغل مرة في اليوم بس'], a:1, why:'Polling. عشان كده ممكن ياخد دقيقة لحد ما يلاحظ الصف الجديد.'},
-      {q:'Append or Update Row محتاج إيه عشان يعرف الصف موجود ولا لأ؟', o:['رقم الصف','Column to match on زي email','اسم الشيت بس','مفيش حاجة'], a:1, why:'عمود مطابقة بقيمة فريدة (email أو id) بيحدد هل يعدّل ولا يضيف.'},
-      {q:'Cron `*/15 * * * *` معناه؟', o:['الساعة 3 العصر','كل 15 دقيقة','يوم 15 في الشهر','15 مرة في اليوم'], a:1, why:'الخانة الأولى هي الدقائق، و*/15 يعني كل 15 دقيقة.'},
-      {q:'منين بتجيب Chat ID بتاع تيليجرام؟', o:['من @BotFather','من `message.chat.id` لما تبعت رسالة للبوت وتقراها بالـ Trigger','من إعدادات الموبايل','من الـ Token'], a:1, why:'الـ Token بيعرّف البوت، والـ Chat ID بيعرّف المحادثة، وبتلاقيه في الرسالة الجاية.'},
-      {q:'الوقت في الرسائل بيطلع متأخر ساعتين أو 3. الحل؟', o:['تغيّر الساعة في الجهاز','تضبط Timezone في Workflow Settings أو تستخدم setZone','تستخدم Wait','متعملش حاجة'], a:1, why:'n8n ممكن يكون شغال بـ UTC. اضبط Timezone أو استخدم `$now.setZone("Africa/Cairo")`.'}
-     ]},
-
-    {d:4, title:'تحويل البيانات: Code node والتواريخ والدوال الجاهزة', short:'Code والتحويل', hours:'~3 ساعات',
-     goal:'تحوّل أي بيانات لأي شكل: بالنودات الجاهزة لما تكفي، وبـ JavaScript لما متكفيش، وتتعامل مع التواريخ صح.',
-     learn:[
-      ['وضعين لنود Code','Run Once for All Items: الكود بيشتغل مرة ويشوف كل الـ items بـ `$input.all()`، وبيرجّع array. Run Once for Each Item: بيشتغل لكل item لوحده بـ `$json`، وبيرجّع item واحد.','// All Items\nreturn $input.all().map(i => ({ json: { n: i.json.name } }));\n\n// Each Item\nreturn { json: { ...$json, n: $json.name } };'],
-      ['map وfilter وreduce','map بتحوّل كل عنصر، filter بتختار، reduce بتجمّع لقيمة واحدة. دي 80% من شغل Code node.','const items = $input.all();\nconst paid  = items.filter(i => i.json.status === "paid");\nconst total = paid.reduce((s, i) => s + i.json.amount, 0);'],
-      ['Aggregate وSplit Out وSummarize','Aggregate بيجمّع items كتير في item واحد فيه array. Split Out العكس: array جوه item بتتحول items. Summarize زي Pivot Table: Sum وCount وAverage مع Group By.','5 items ← Aggregate ← 1 item { names: [...] }\n1 item { tags: [a,b,c] } ← Split Out ← 3 items'],
-      ['التواريخ بـ Luxon','`$now` و`$today` كائنات DateTime. تقدر تضيف وتطرح وتنسّق وتحسب الفرق. النص بتحوّله لتاريخ بـ `.toDateTime()`.','{{ $now.plus({ days: 3 }).toFormat("yyyy-MM-dd") }}\n{{ $today.startOf("month").toISODate() }}\n{{ $json.due.toDateTime().diff($now, "days").days.round(0) }}'],
-      ['دوال n8n الجاهزة','n8n بيضيف دوال مختصرة على النصوص والأرقام والمصفوفات جوه الـ Expressions، فبتوفر عليك كود كتير.','{{ $json.name.toTitleCase() }}\n{{ $json.text.extractEmail() }}\n{{ $json.prices.sum() }}\n{{ $json.list.removeDuplicates() }}'],
-      ['Regex للتنضيف','بتستخدمه لما البيانات مكتوبة بأشكال مختلفة. `replace(/\\D/g, "")` بيشيل أي حاجة مش رقم.','{{ $json.phone.replace(/\\D/g, "").replace(/^20/, "0") }}\n"+20 100-123-4567"  →  "01001234567"']
-     ],
-     build:[
-      'هات `/users` من JSONPlaceholder، وCode (All Items) يجمّعهم حسب `address.city` ويرجّع item لكل مدينة فيه العدد',
-      'نفس النتيجة بنود Summarize (Count, Group By) وقارن بين الطريقتين',
-      'Code يرجّع item فيه `tags: ["a","b","c"]` ← Split Out ← Aggregate تاني',
-      'Edit Fields فيه 5 تواريخ: النهارده، بعد أسبوع، أول الشهر، آخر الشهر، وعدد الأيام لحد تاريخ معيّن',
-      'نضّف 6 أرقام تليفون مكتوبة بأشكال مختلفة (`+20`، شرط، مسافات) لشكل موحد `01xxxxxxxxx`',
-      'Code بيرمي Error واضح لو في item من غير email: `throw new Error("...")`'
-     ],
-     code:[
-      {u:'Group by + ترتيب (Run Once for All Items)', p:'const counts = {};\nfor (const item of $input.all()) {\n  const city = item.json.address?.city ?? "unknown";\n  counts[city] = (counts[city] || 0) + 1;\n}\nreturn Object.entries(counts)\n  .sort((a, b) => b[1] - a[1])\n  .map(([city, count]) => ({ json: { city, count } }));'},
-      {u:'تنضيف Leads كاملة', p:'return $input.all().map(({ json }) => ({\n  json: {\n    name:  (json.name || "").trim().replace(/\\s+/g, " "),\n    email: (json.email || "").trim().toLowerCase(),\n    phone: String(json.phone || "").replace(/\\D/g, "").replace(/^20/, "0"),\n    valid: /^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(json.email || "")\n  }\n}));'},
-      {u:'إجمالي وتقرير في item واحد', p:'const items = $input.all();\nconst total = items.reduce((s, i) => s + Number(i.json.amount || 0), 0);\nconst top = [...items].sort((a, b) => b.json.amount - a.json.amount)[0];\nreturn [{ json: { count: items.length, total, topCustomer: top?.json.name } }];'},
-      {u:'تواريخ Luxon مفيدة', p:'{{ $now.minus({ hours: 24 }).toISO() }}\n{{ $today.endOf("month").toFormat("dd/MM/yyyy") }}\n{{ $now.setZone("Africa/Cairo").toFormat("cccc HH:mm") }}\n{{ $json.created_at.toDateTime() < $now.minus({ days: 7 }) }}'}
-     ],
-     challenge:'شيت فيه 20 طلب بيانات وسخة (أسماء بمسافات، إيميلات بحروف كبيرة، تليفونات بأشكال مختلفة، مبالغ نصية). ابني: Get Rows ← Code للتنضيف ← IF (valid) ← Summarize (Sum حسب المدينة) ← رسالة تقرير. والصفوف الغلط تروح شيت `Rejected`.',
-     quiz:[
-      {q:'في وضع Run Once for All Items، الكود لازم يرجّع إيه؟', o:['نص','object واحد','array من { json: {...} }','ولا حاجة'], a:2, why:'n8n مستني قايمة items، وكل item جواه json.'},
-      {q:'عايز تحوّل 10 items لـ item واحد فيه قايمة الأسماء. أنهي نود؟', o:['Split Out','Aggregate','Merge','Filter'], a:1, why:'Aggregate بيجمّع، وSplit Out بيعمل العكس.'},
-      {q:'`[1,2,3].reduce((s, x) => s + x, 0)` بترجع كام؟', o:['[1,2,3]','6','0','123'], a:1, why:'reduce بتجمّع العناصر لقيمة واحدة، والقيمة الابتدائية هنا 0.'},
-      {q:'إزاي تجيب تاريخ بعد 3 أيام؟', o:['{{ $now + 3 }}','{{ $now.plus({ days: 3 }) }}','{{ $now.days(3) }}','{{ Date(3) }}'], a:1, why:'$now كائن Luxon DateTime، وplus بتاخد object فيه الوحدة.'},
-      {q:'`"+20 100-123".replace(/\\D/g, "")` بترجع؟', o:['"+20 100-123"','"20100123"','"100123"','خطأ'], a:1, why:'\\D = أي حاجة مش رقم، وg = كل التطابقات، فبتتشال كلها.'}
-     ]},
-
-    {d:5, title:'التحكم والموثوقية: Loops وSub-workflows والأخطاء', short:'الموثوقية', hours:'~3 ساعات',
-     goal:'تبني Workflow مبيقعش: بيحترم حدود الـ APIs، وبيتقسم لأجزاء بتتعاد، وبيبلّغك لما حاجة تفشل.',
-     learn:[
-      ['إمتى تحتاج Loop Over Items؟','n8n بيلف لوحده على الـ items، فالـ Loop الصريح محتاجه بس للدفعات (Batch) عشان حدود الطلبات، أو لما نود مبتدعمش items كتير، أو لما تحتاج Wait بين كل دفعة.','Loop Over Items (Batch Size: 10)\n  └─ loop → HTTP Request → Wait 1s → (يرجع للـ Loop)\n  └─ done → تقرير نهائي'],
-      ['Sub-workflows','Workflow صغير بيبدأ بـ Execute Workflow Trigger (When Executed by Another Workflow)، وبتناديه من أي Workflow بنود Execute Workflow. زي الدالة: اكتبها مرة واستخدمها كتير.','Main: … → Execute Workflow ("Clean Phone")\nSub:  Execute Workflow Trigger → Code → (آخر نود = الرد)'],
-      ['إعدادات النود اللي بتنقذك','Retry On Fail (عدد المحاولات والانتظار)، وOn Error (Stop / Continue / Continue using error output)، وAlways Output Data، وExecute Once.','HTTP Request → Settings\n  Retry On Fail: ✓  Max Tries: 3  Wait: 2000ms\n  On Error: Continue (using error output)'],
-      ['Error Workflow','Workflow بيبدأ بـ Error Trigger، وبتختاره من Settings بتاع أي Workflow تاني. لما أي تشغيلة تفشل بيتنفذ ويبعتلك التفاصيل.','{{ $json.workflow.name }}\n{{ $json.execution.error.message }}\n{{ $json.execution.url }}'],
-      ['Validation قبل ما تكمّل','اتأكد من البيانات قبل ما تكتب في شيت أو تبعت لعميل. لو غلط: Stop and Error برسالة واضحة، أو مسار «مرفوض».','IF: {{ $json.email.isEmail() && $json.name.trim() !== "" }}\n  false → Stop and Error: "Invalid lead: missing email"'],
-      ['سجل التشغيلات (Executions)','كل تشغيلة ليها سجل فيه بيانات كل نود. من تشغيلة فاشلة اضغط Debug in editor (أو Copy to editor) عشان البيانات بتاعتها تتحمّل في الـ Editor وتصلّح عليها.','Executions → فاشلة → Debug in editor → صلّح → شغّل تاني']
-     ],
-     build:[
-      'Code يطلّع 25 item ← Loop Over Items (Batch 5) ← HTTP Request ← Wait ثانية ← وشوف مسار done',
-      'اعمل Sub-workflow `Clean Phone` بيستقبل `phone` ويرجّعه منضّف، وناديه من Workflow تاني',
-      'على HTTP Request برابط غلط: فعّل Retry On Fail (3 محاولات) وشوف الـ Execution',
-      'غيّر On Error لـ Continue (using error output) ووجّه مسار الخطأ لشيت `Failures`',
-      'اعمل Workflow `Error Alert` بـ Error Trigger ← Telegram، واربطه من Settings بـ Workflow بيفشل عمدًا',
-      'IF للتحقق من الإيميل ← Stop and Error برسالة إنجليزي واضحة',
-      'افتح تشغيلة فاشلة واستخدم Debug in editor'
-     ],
-     code:[
-      {u:'رسالة Error Alert على Telegram', p:'<b>⚠️ Workflow failed</b>\nName: {{ $json.workflow.name }}\nNode: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nLink: {{ $json.execution.url }}'},
-      {u:'Validation في Code node', p:'for (const item of $input.all()) {\n  const { email, name } = item.json;\n  if (!name?.trim()) throw new Error(`Missing name in row ${item.json.row_number}`);\n  if (!/^[^@\\s]+@[^@\\s]+\\.\\w+$/.test(email || "")) {\n    throw new Error(`Invalid email: ${email}`);\n  }\n}\nreturn $input.all();'},
-      {u:'Retry يدوي بسيط في Code (لـ fetch خارجي)', p:'// غالبًا Retry On Fail في إعدادات النود كفاية\nconst res = await this.helpers.httpRequest({\n  method: "GET",\n  url: "https://jsonplaceholder.typicode.com/users/1",\n  json: true\n});\nreturn [{ json: res }];'},
-      {u:'Sub-workflow: آخر نود هو الرد', p:'// في الـ Sub-workflow (Execute Workflow Trigger → Code):\nreturn $input.all().map(i => ({\n  json: { phone: String(i.json.phone).replace(/\\D/g, "") }\n}));\n\n// في الـ Main: {{ $json.phone }} بعد نود Execute Workflow'}
-     ],
-     challenge:'خد تحدي اليوم 4 وخليه جاهز للإنتاج: Retry على كل نود خارجية، ومسار خطأ للصفوف الغلط، وError Workflow على Telegram، وتنضيف التليفون في Sub-workflow. وبعدين افصل النت دقيقة وشوف التنبيه بيوصل ولا لأ.',
-     quiz:[
-      {q:'إمتى فعلاً محتاج Loop Over Items؟', o:['دايمًا مع أي items','لما تحتاج دفعات أو Wait بين الطلبات عشان حدود الـ API','عمره ما بيتحتاج','مع IF بس'], a:1, why:'n8n بيلف لوحده. الـ Loop الصريح للدفعات والتحكم في السرعة.'},
-      {q:'Error Trigger بيشتغل إمتى؟', o:['كل ساعة','لما Workflow تاني مربوط بيه كـ Error Workflow يفشل','لما تضغط Execute','لما الـ API يرد 200'], a:1, why:'بتربطه من Settings بتاع الـ Workflow الأصلي ← Error Workflow.'},
-      {q:'عايز الـ Workflow يكمّل حتى لو نود فشلت ويسجّل الخطأ. تعمل إيه؟', o:['تمسح النود','On Error: Continue (using error output) ووجّه مسار الخطأ','تستخدم Wait','تعطّل الـ Workflow'], a:1, why:'Continue using error output بيديلك مسار منفصل للـ items اللي فشلت.'},
-      {q:'الـ Sub-workflow بيرجّع إيه للـ Workflow الرئيسي؟', o:['ولا حاجة','Output آخر نود اتنفذت فيه','أول نود بس','رسالة Telegram'], a:1, why:'Output آخر نود في الـ Sub-workflow بيبقى Output نود Execute Workflow.'},
-      {q:'Debug in editor بيعمل إيه؟', o:['بيمسح التشغيلة','بيحمّل بيانات تشغيلة قديمة في الـ Editor عشان تصلّح عليها','بيفعّل الـ Workflow','بيبعت تقرير'], a:1, why:'بيجيب بيانات التشغيلة الفاشلة (كأنها Pinned) عشان تجرّب الحل على نفس البيانات.'}
-     ]},
-
-    {d:6, title:'الذكاء الاصطناعي في n8n: Chains وAgents والاستخراج', short:'AI وAgents', hours:'~3 ساعات',
-     goal:'تضيف AI يصنّف ويلخّص ويستخرج بيانات منظمة، وتبني Agent بيستخدم أدوات، وتتحكم في الجودة والتكلفة.',
-     learn:[
-      ['Root node وSub-node','نودات الـ AI بتتبني من نود رئيسية (Basic LLM Chain أو AI Agent أو Text Classifier) ونودات فرعية بتتوصل تحتها: Chat Model، وMemory، وTools، وOutput Parser.','AI Agent\n ├─ Chat Model: Anthropic / OpenAI\n ├─ Memory: Simple Memory\n └─ Tools: HTTP Request Tool, Google Sheets Tool'],
-      ['Basic LLM Chain','أبسط شكل: Prompt يدخل ورد يطلع. استخدمه للتلخيص والترجمة والتصنيف البسيط. ركّب عليه Structured Output Parser عشان الرد يبقى JSON ثابت.','Prompt: Classify this message into complaint, question, or order.\nReturn JSON only.\nMessage: {{ $json.text }}'],
-      ['نودات جاهزة للمهام الشائعة','Text Classifier بيصنّف لفئات بتحددها وبيطلّع مسار لكل فئة. Information Extractor بيطلّع حقول محددة من نص حر. Sentiment Analysis بيحدد إيجابي أو سلبي.','Text Classifier → complaint | question | order\nInformation Extractor → { invoice_no, amount, due_date }'],
-      ['AI Agent والأدوات','الـ Agent بيقرر لوحده يستخدم أنهي أداة. كل Tool ليها وصف واضح، و`$fromAI()` بيخلي الموديل يملا قيمة الباراميتر بنفسه.','Tool: Google Sheets (Get Rows)\nFilter value: {{ $fromAI("customer_email", "email of the customer") }}'],
-      ['System Message والـ Prompt الكويس','حدد الدور، والمهمة، والقيود، وشكل الرد، وحط أمثلة. قلّل الـ Temperature للمهام اللي محتاجة دقة.','You are a support triage assistant for an online store.\nRules: answer in the customer\'s language, max 3 sentences.\nIf unsure, say you will escalate to a human.'],
-      ['التكلفة والأمان','كل طلب بيتحسب بالـ tokens. حط حد لطول النص، واستخدم موديل أرخص للمهام البسيطة، ومتبعتش بيانات حساسة من غير داعي، وراجع الردود قبل ما تبعتها لعملاء في الأول.','{{ $json.text.slice(0, 2000) }}\nSimple task → موديل صغير\nمهمة معقدة → موديل أقوى']
-     ],
-     build:[
-      'اعمل Credential لموديل (Anthropic أو OpenAI أو Gemini) وحط فيها الـ API Key',
-      'Basic LLM Chain يلخّص نص طويل في 3 نقاط بالعربي',
-      'ركّب Structured Output Parser بـ JSON Schema (`category` و`urgency` و`summary`) وتأكد إن الرد ثابت',
-      'Text Classifier على 10 رسائل عملاء: شكوى / سؤال / طلب شراء، وكل مسار يعمل حاجة مختلفة',
-      'Information Extractor يطلّع `name` و`phone` و`product` من رسالة واتساب مكتوبة بشكل حر',
-      'AI Agent بـ Simple Memory وTool واحدة (Google Sheets فيها أسعار المنتجات) ويجاوب على أسئلة الأسعار',
-      'Telegram Trigger ← AI Agent ← Telegram Send: بوت دعم فني بسيط'
-     ],
-     code:[
-      {u:'Prompt تصنيف ثابت', p:'Classify the customer message.\nCategories: complaint, question, order, other.\nUrgency: low, medium, high.\nReturn ONLY valid JSON: {"category": "...", "urgency": "...", "summary": "..."}\n\nMessage:\n{{ $json.text }}'},
-      {u:'JSON Schema لـ Structured Output Parser', p:'{\n  "type": "object",\n  "properties": {\n    "category": { "type": "string", "enum": ["complaint", "question", "order", "other"] },\n    "urgency":  { "type": "string", "enum": ["low", "medium", "high"] },\n    "summary":  { "type": "string" }\n  },\n  "required": ["category", "urgency", "summary"]\n}'},
-      {u:'System Message لـ Agent دعم', p:'You are the support assistant for "Nile Store".\n- Always check prices with the "Products" tool before answering.\n- Reply in the same language as the customer (Arabic or English).\n- Max 3 short sentences. No made-up prices.\n- If the customer is angry or asks for a refund, reply: "I will forward this to our team."'},
-      {u:'قراءة رد الـ Chain والـ Agent', p:'Basic LLM Chain  → {{ $json.text }}\nمع Output Parser → {{ $json.output.category }}\nAI Agent         → {{ $json.output }}'}
-     ],
-     challenge:'بوت Telegram للدعم: يستقبل الرسالة ← Text Classifier ← (سؤال: Agent يجاوب من شيت FAQ) / (شكوى: يسجّل في شيت Tickets ويبعتلك تنبيه) / (طلب: Information Extractor ← شيت Orders) ← يرد على العميل في كل الحالات.',
-     quiz:[
-      {q:'عايز الرد يرجع JSON بنفس الشكل كل مرة. تضيف إيه؟', o:['Memory','Structured Output Parser','Wait','Merge'], a:1, why:'الـ Output Parser بيجبر الرد يطابق Schema محددة.'},
-      {q:'إيه الفرق الأساسي بين Basic LLM Chain وAI Agent؟', o:['مفيش','الـ Agent بيقرر يستخدم أدوات ويعمل أكتر من خطوة، والـ Chain Prompt ورد بس','الـ Chain أغلى','الـ Agent مبيحتاجش موديل'], a:1, why:'Chain = طلب واحد. Agent = تفكير وأدوات وخطوات.'},
-      {q:'`$fromAI()` بتستخدمه فين؟', o:['في Code node','في باراميتر Tool عشان الموديل يملاه بنفسه','في Cron','في اسم الـ Workflow'], a:1, why:'بيسيب للـ Agent إنه يحدد قيمة الباراميتر وقت التشغيل.'},
-      {q:'عايز تطلّع رقم الفاتورة والمبلغ من إيميل. أنسب نود؟', o:['Text Classifier','Information Extractor','Sentiment Analysis','Summarize'], a:1, why:'Information Extractor مخصوص لاستخراج حقول محددة من نص حر.'},
-      {q:'أحسن طريقة تقلل تكلفة الـ AI؟', o:['تبعت النص كله دايمًا','تقصّ النص الطويل وتستخدم موديل أصغر للمهام البسيطة','تشيل الـ System Message','تزود الـ Temperature'], a:1, why:'التكلفة بالـ tokens: نص أقصر وموديل مناسب للمهمة.'}
-     ]},
-
-    {d:7, title:'الإنتاج والمشروع الختامي', short:'الإنتاج والمشروع', hours:'~3–4 ساعات',
-     goal:'تشغّل n8n بشكل احترافي، وتأمّنه، وتنظم شغلك، وتسلّم مشروع كامل تقدر تعرضه على عميل.',
-     learn:[
-      ['n8n بـ Docker Compose','الطريقة الأشهر للاستضافة. الـ volume بيحفظ البيانات، وN8N_ENCRYPTION_KEY لازم يفضل ثابت، ولو ضاع كل الـ Credentials هتبوظ.','services:\n  n8n:\n    image: docker.n8n.io/n8nio/n8n\n    ports: ["5678:5678"]\n    environment:\n      - N8N_ENCRYPTION_KEY=change-me-long-random\n      - GENERIC_TIMEZONE=Africa/Cairo\n    volumes: [n8n_data:/home/node/.n8n]\nvolumes:\n  n8n_data:'],
-      ['متغيرات البيئة المهمة','WEBHOOK_URL بيحدد الرابط العام للـ Webhooks، وN8N_HOST وN8N_PROTOCOL للدومين، وGENERIC_TIMEZONE للتوقيت، وEXECUTIONS_DATA_PRUNE بيمسح التشغيلات القديمة عشان القاعدة متكبرش.','WEBHOOK_URL=https://n8n.mydomain.com/\nEXECUTIONS_DATA_PRUNE=true\nEXECUTIONS_DATA_MAX_AGE=168   # ساعات = 7 أيام'],
-      ['تأمين الـ Webhooks','أي Webhook في الإنتاج لازم يتحمى: Header Auth أو Basic Auth في إعدادات الـ Webhook، أو secret تتحقق منه بـ IF.','Webhook → Authentication: Header Auth\nName: X-API-Key   Value: (قيمة طويلة عشوائية)'],
-      ['تنظيم احترافي','سمّي كل نود باسم بيقول بيعمل إيه، واستخدم Sticky Notes، واعمل Tags للـ Workflows، وخلي كل Workflow يعمل حاجة واحدة، وصدّر نسخ على GitHub.','❌ HTTP Request1, Edit Fields3\n✅ Get New Leads, Clean Phone, Notify Sales'],
-      ['Queue mode (للمعرفة)','لما الحمل يكبر، n8n بيشتغل بـ main بيستقبل وworkers بتنفذ، وRedis بينظم الطابور. مش محتاجه في البداية، بس لازم تعرف إنه موجود.','EXECUTIONS_MODE=queue\n+ Redis + n8n worker × N'],
-      ['إزاي تسلّم لعميل','المشكلة ← الحل ← النتيجة بالأرقام، وفيديو قصير، وREADME، وملف JSON من غير أسرار، وتدريب بسيط للعميل على شاشة Executions.','"كان بياخد ساعتين يوميًا في نقل الطلبات ← بقى أوتوماتيك ← وفّر 40 ساعة في الشهر"']
-     ],
-     build:[
-      'شغّل n8n بـ `docker compose up -d` بالملف اللي فوق، واتأكد إن البيانات بتفضل بعد `down` و`up`',
-      'انقل الـ Workflows بتاعتك: Export من القديم ← Import في الجديد، وأعد ربط الـ Credentials',
-      'أمّن Webhook بـ Header Auth وجرّبه بـ `curl.exe` مرة بالـ header ومرة من غيره',
-      'المشروع الختامي: n8n Form Trigger (أو Google Form) ← تنضيف ← AI تصنيف ← Sheet ← إشعار Telegram ← رد إيميل للعميل',
-      'ضيف: Validation، وRetry، وError Workflow، وأسماء نودات واضحة، وSticky Notes',
-      'اختبر 6 مدخلات: عادي، فاضي، إيميل غلط، نص طويل جدًا، عربي، إنجليزي',
-      'صدّر JSON، واكتب README بالإنجليزي، وسجّل فيديو دقيقتين، وارفع كله على GitHub'
-     ],
-     code:[
-      {u:'تشغيل وإدارة n8n بـ Docker', p:'docker compose up -d\ndocker compose logs -f n8n\ndocker compose pull && docker compose up -d   # تحديث\ndocker compose down'},
-      {u:'تجربة Webhook محمي', p:'# اعمل body.json فيه: {"name":"Ali","email":"ali@x.com"}\ncurl.exe -X POST "http://localhost:5678/webhook/lead" -H "X-API-Key: my-long-secret" -H "Content-Type: application/json" -d "@body.json"\n\n# من غير الـ header المفروض يرجع 403'},
-      {u:'هيكل README للمشروع', p:'# Lead Intake Automation (n8n)\n## Problem\nLeads arrived in 3 places and took 2h/day to copy.\n## Solution\nForm → n8n → AI triage → Google Sheet → Telegram alert → auto-reply.\n## Setup\n1. Import `workflow.json`  2. Add credentials  3. Activate\n## Results\n~40 hours saved per month, response time < 1 min.'},
-      {u:'فحص صحة n8n', p:'curl.exe http://localhost:5678/healthz\n# الرد المتوقع: {"status":"ok"}'}
-     ],
-     challenge:'سلّم المشروع الختامي كأنه لعميل: شغال على Docker، والـ Webhook محمي، وفيه Error Workflow، وREADME وفيديو. وبعدين اشرحه بصوتك في دقيقة واحدة: المشكلة ← الحل ← النتيجة.',
-     quiz:[
-      {q:'لو ضاع N8N_ENCRYPTION_KEY إيه اللي بيحصل؟', o:['مفيش حاجة','الـ Credentials المحفوظة مش هتتفك وهتحتاج تدخلها من جديد','الـ Workflows بتتمسح','n8n بيعمل مفتاح جديد ويكمّل عادي'], a:1, why:'الـ Credentials متشفّرة بالمفتاح ده. اعمله نسخة احتياطية دايمًا.'},
-      {q:'فايدة الـ volume في Docker هنا؟', o:['بيسرّع n8n','بيحفظ البيانات حتى لو الـ container اتمسح','بيفتح المنفذ','بيحدث n8n'], a:1, why:'من غير volume كل حاجة بتضيع مع إعادة إنشاء الـ container.'},
-      {q:'WEBHOOK_URL بيتضبط ليه؟', o:['عشان الألوان','عشان n8n يعرف الرابط العام اللي يطلّعه للـ Webhooks ورا Proxy أو دومين','عشان الـ AI','مش مهم'], a:1, why:'من غيره ممكن n8n يطلّع رابط localhost غلط للخدمات الخارجية.'},
-      {q:'أحسن طريقة تحمي Webhook في الإنتاج؟', o:['رابط طويل وخلاص','Header Auth أو Basic Auth في إعدادات الـ Webhook','تقفل الـ Workflow','تغيّر المنفذ'], a:1, why:'الرابط الطويل مش أمان. لازم مصادقة حقيقية.'},
-      {q:'EXECUTIONS_DATA_PRUNE=true بيعمل إيه؟', o:['بيمسح الـ Workflows','بيمسح بيانات التشغيلات القديمة تلقائيًا','بيقفل الـ Webhooks','بيعيد التشغيل'], a:1, why:'بيمنع قاعدة البيانات إنها تكبر بلا حدود من سجلات التشغيل.'}
-     ]}
-  ];
-
-  // ---------------- Worked examples ----------------
+  // ---------- worked examples ----------
   var EXAMPLES = [
-    {t:'فورم بيسجّل العميل ويبعت تنبيه فوري', lvl:1, cat:'مبيعات', use:'أي بيزنس بيجيله عملاء من فورم: عيادة، كورسات، عقارات.',
-     flow:['n8n Form Trigger','Edit Fields','Google Sheets','Telegram'],
-     steps:['n8n Form Trigger بحقول: الاسم، الموبايل، الخدمة، ملاحظات','Edit Fields: نضّف الموبايل وضيف `received_at = {{ $now.toISO() }}` و`status = new`','Google Sheets ← Append Row في شيت Leads','Telegram ← رسالة HTML للمبيعات فيها كل البيانات'],
-     code:'<b>عميل جديد 🔔</b>\n{{ $json.name }} — {{ $json.phone }}\nالخدمة: {{ $json.service }}', tip:'ضيف رد على الفورم (Form Ending) برسالة شكر، عشان العميل يتأكد إن طلبه وصل.'},
-    {t:'تقرير طقس/أخبار يومي', lvl:1, cat:'تقارير', use:'أول Workflow مجدول: API مجاني ← رسالة كل صباح.',
-     flow:['Schedule Trigger','HTTP Request','Edit Fields','Telegram'],
-     steps:['Schedule: `0 8 * * *` وTimezone = Africa/Cairo','HTTP Request على Open-Meteo بـ `current=temperature_2m`','Edit Fields يبني جملة: الحرارة والنصيحة (ternary)','Telegram يبعت الرسالة'],
-     code:'{{ $json.current.temperature_2m > 30\n   ? "حر النهارده 🔥 " + $json.current.temperature_2m + "°"\n   : "الجو لطيف 🌤 " + $json.current.temperature_2m + "°" }}', tip:'بدّل الـ API بأي حاجة: أسعار عملات، أو RSS أخبار، أو بيانات مبيعات من شيت.'},
-    {t:'API صغيرة بـ Webhook وValidation', lvl:2, cat:'Backend', use:'موقع أو تطبيق عايز يبعت بيانات لـ n8n ويستنى رد.',
-     flow:['Webhook (POST, Header Auth)','IF (valid?)','Postgres / Sheets','Respond to Webhook 200','Respond to Webhook 400'],
-     steps:['Webhook: POST، Authentication = Header Auth، Respond = Using Respond to Webhook Node','IF: `{{ $json.body.email?.isEmail() && $json.body.name }}`','true: خزّن البيانات ← Respond 201 بـ `{ "ok": true }`','false: Respond بـ Response Code 400 ورسالة الخطأ'],
-     code:'{\n  "ok": false,\n  "error": "email and name are required",\n  "received": {{ JSON.stringify($json.body) }}\n}', tip:'كل مسار لازم ينتهي بـ Respond to Webhook، وإلا اللي بعت الطلب هيفضل مستني لحد الـ timeout.'},
-    {t:'تذكير فواتير متأخرة', lvl:2, cat:'مالية', use:'مكتب أو شركة صغيرة عندها فواتير في شيت ومحتاجة تتابع التحصيل.',
-     flow:['Schedule (9 AM)','Google Sheets (Get Rows)','Filter (overdue)','Gmail','Google Sheets (Update)'],
-     steps:['Get Rows من شيت Invoices (`status = unpaid`)','Filter: `{{ $json.due_date.toDateTime() < $today }}`','Gmail: إيميل مهذب بالمبلغ وعدد أيام التأخير','Update Row: `last_reminder = {{ $today.toISODate() }}` عشان ميتبعتش مرتين في نفس اليوم'],
-     code:'Days late: {{ Math.floor($now.diff($json.due_date.toDateTime(), "days").days) }}\nAmount: {{ Number($json.amount).toLocaleString("en-US") }} EGP', tip:'ضيف شرط إن آخر تذكير كان من أكتر من 3 أيام، عشان متزعجش العميل.'},
-    {t:'دمج جهات اتصال من مصدرين بدون تكرار', lvl:2, cat:'بيانات', use:'CRM وشيت قديم فيهم نفس العملاء بأشكال مختلفة.',
-     flow:['Sheets A','Sheets B','Code (normalize)','Compare Datasets','Sheets (Append new only)'],
-     steps:['اقرا المصدرين، ووحّد الإيميل (trim + lowercase) في كل واحد','Compare Datasets على `email`','«In B only» ← Append للمصدر A','«Different» ← راجعها يدوي أو Update'],
-     code:'return $input.all().map(i => ({ json: {\n  ...i.json,\n  email: String(i.json.email || "").trim().toLowerCase()\n}}));', tip:'التوحيد قبل المقارنة هو السر، وإلا `Ali@x.com` و`ali@x.com ` هيتحسبوا شخصين.'},
-    {t:'ملخص أخبار يومي بالـ AI على Telegram', lvl:2, cat:'محتوى', use:'صفحة أو قناة محتاجة محتوى يومي ملخّص من مصادر ثابتة.',
-     flow:['Schedule','RSS Read','Remove Duplicates','Limit 5','Basic LLM Chain','Telegram'],
-     steps:['RSS Read من موقع أخبار تقنية','Remove Duplicates (Remove Items Processed in Previous Executions) على `link`، عشان ميبعتش نفس الخبر تاني','Limit 5 ← LLM يلخّص كل خبر في سطرين بالعربي','Telegram يبعت الملخص مع الرابط'],
-     code:'Summarize this article in 2 short Arabic sentences for a tech audience.\nTitle: {{ $json.title }}\nContent: {{ ($json.contentSnippet || "").slice(0, 1500) }}', tip:'«Remove Items Processed in Previous Executions» بيفتكر اللي اتبعت قبل كده بين التشغيلات، وده أهم إعداد هنا.'},
-    {t:'بوت دعم فني بالذكاء الاصطناعي', lvl:3, cat:'AI', use:'متجر أو خدمة بترد على نفس الأسئلة كل يوم.',
-     flow:['Telegram Trigger','Text Classifier','AI Agent + Sheets Tool','Google Sheets (Tickets)','Telegram Send'],
-     steps:['Text Classifier: question / complaint / order','question ← AI Agent بـ Tool قراءة شيت FAQ والأسعار، وSimple Memory بـ Session Key = chat id','complaint ← Append في Tickets + تنبيه ليك','كل المسارات ← Telegram Send للعميل على `{{ $("Telegram Trigger").item.json.message.chat.id }}`'],
-     code:'Session Key: {{ $("Telegram Trigger").item.json.message.chat.id }}', tip:'الـ Session Key لازم يكون مختلف لكل عميل، وإلا الـ Memory هتخلط محادثات الناس ببعض.'},
-    {t:'استخراج بيانات الفواتير من الإيميل', lvl:3, cat:'AI', use:'محاسب أو شركة بيوصلها فواتير كتير بالإيميل.',
-     flow:['Gmail Trigger','Filter (has attachment)','Extract From File (PDF)','Information Extractor','Google Sheets'],
-     steps:['Gmail Trigger بفلتر `subject:invoice has:attachment` وفعّل Download Attachments','Extract From File ← PDF ← text','Information Extractor: `vendor`, `invoice_no`, `amount`, `currency`, `due_date`','Append في شيت Invoices ولينك الإيميل'],
-     code:'Attributes:\nvendor      (string)  company that issued the invoice\ninvoice_no  (string)  invoice number\namount      (number)  total amount due\ndue_date    (date)    YYYY-MM-DD', tip:'الـ PDF المتصوّر (صورة) مفيهوش نص، ومحتاج OCR أو موديل بيقرا صور.'},
-    {t:'Error Workflow مركزي', lvl:2, cat:'تشغيل', use:'أي حد عنده أكتر من 3 Workflows شغالة.',
-     flow:['Error Trigger','Edit Fields','Telegram','Google Sheets (Error Log)'],
-     steps:['Error Trigger ← Edit Fields يجمع: اسم الـ Workflow، وآخر نود، والرسالة، والرابط','Telegram ليك فورًا','Append في شيت Error Log عشان تشوف الأنماط','اربطه من Settings بتاع كل Workflow'],
-     code:'{{ $json.workflow.name }} failed at "{{ $json.execution.lastNodeExecuted }}"\n{{ $json.execution.error.message }}\n{{ $json.execution.url }}', tip:'الـ Error Trigger مبيشتغلش لما تجرّب يدوي، لازم الـ Workflow الأصلي يكون متفعّل ويفشل في تشغيلة حقيقية.'},
-    {t:'مزامنة API بصفحات لقاعدة بيانات', lvl:3, cat:'بيانات', use:'نقل بيانات من نظام (متجر، CRM) لقاعدة بيانات للتقارير.',
-     flow:['Schedule','HTTP Request (Pagination)','Code (map)','Postgres (Upsert)','Telegram (summary)'],
-     steps:['HTTP Request بـ Pagination: Update a Parameter in Each Request ← `page = {{ $pageCount + 1 }}`','Complete When: Response Is Empty','Code يوحّد الحقول لأعمدة الجدول','Postgres ← Insert or Update على `id`','رسالة فيها عدد الصفوف'],
-     code:'Pagination → Parameters\n  Type: Query   Name: page   Value: {{ $pageCount + 1 }}\nPagination Complete When: Response Is Empty\nLimit Pages Fetched: ✓  Max Pages: 50', tip:'دايمًا حط Max Pages كحماية، عشان API فيه bug ميدخلكش في Loop مالوش آخر.'},
-    {t:'موافقة بشرية قبل التنفيذ', lvl:3, cat:'تشغيل', use:'طلبات خصم أو صرف محتاجة موافقة مدير قبل ما تكمّل.',
-     flow:['Webhook / Form','Gmail (Send and Wait for Response)','IF (approved)','تنفيذ / رفض'],
-     steps:['استقبل الطلب','Gmail ← Operation: Send and Wait for Response ← Approval (موافقة/رفض)','الـ Workflow بيقف لحد ما المدير يضغط','IF على `{{ $json.data.approved }}` ← نفّذ أو ابعت رفض'],
-     code:'Subject: Approve discount for {{ $json.customer }}?\nAmount: {{ $json.discount }}%\nReason: {{ $json.reason }}', tip:'نفس الفكرة موجودة في Telegram وSlack (Send and Wait). جرّب اللي فريقك بيستخدمه.'},
-    {t:'نسخة احتياطية للـ Workflows على GitHub', lvl:3, cat:'تشغيل', use:'أي n8n في الإنتاج. لو السيرفر وقع، شغلك محفوظ.',
-     flow:['Schedule (weekly)','n8n node (Get Many Workflows)','Code','GitHub (Create/Edit File)'],
-     steps:['اعمل API Key من Settings ← n8n API واستخدمه في Credential نود n8n','Get Many Workflows','Code: لكل Workflow اسم ملف `{{ name }}.json` والمحتوى JSON.stringify','GitHub ← Edit File (أو Create) في repo خاص'],
-     code:'return $input.all().map(i => ({ json: {\n  path: `workflows/${i.json.name.replace(/[^\\w-]+/g, "_")}.json`,\n  content: JSON.stringify(i.json, null, 2)\n}}));', tip:'خلي الـ repo خاص (Private). الـ Workflows ممكن يكون فيها روابط Webhooks وتفاصيل داخلية.'}
+    {
+      t: {ar: 'فورم بيسجّل العميل ويبعت تنبيه فوري', en: 'A form that records the customer and sends an instant alert'},
+      lvl: 1,
+      cat: {ar: 'مبيعات', en: 'Sales'},
+      use: {ar: 'أي بيزنس بيجيله عملاء من فورم: عيادة، كورسات، عقارات.', en: 'Any business that gets customers through a form: a clinic, courses, real estate.'},
+      flow: ['n8n Form Trigger', 'Edit Fields', 'Google Sheets', 'Telegram'],
+      steps: [
+        {ar: 'n8n Form Trigger بحقول: الاسم، الموبايل، الخدمة، ملاحظات', en: 'n8n Form Trigger with the fields: name, mobile, service, notes'},
+        {ar: 'Edit Fields: نضّف الموبايل وضيف `received_at = {{ $now.toISO() }}` و`status = new`', en: 'Edit Fields: clean the mobile number and add `received_at = {{ $now.toISO() }}` and `status = new`'},
+        {ar: 'Google Sheets ← Append Row في شيت Leads', en: 'Google Sheets → Append Row to the Leads sheet'},
+        {ar: 'Telegram ← رسالة HTML للمبيعات فيها كل البيانات', en: 'Telegram → an HTML message to sales with all the details'}
+      ],
+      code: {ar: '<b>عميل جديد 🔔</b>\n{{ $json.name }} — {{ $json.phone }}\nالخدمة: {{ $json.service }}', en: '<b>New customer 🔔</b>\n{{ $json.name }} — {{ $json.phone }}\nService: {{ $json.service }}'},
+      tip: {ar: 'ضيف رد على الفورم (Form Ending) برسالة شكر، عشان العميل يتأكد إن طلبه وصل.', en: 'Add a form reply (Form Ending) with a thank-you message so the customer knows the request arrived.'}
+    },
+    {
+      t: {ar: 'تقرير طقس/أخبار يومي', en: 'A daily weather/news report'},
+      lvl: 1,
+      cat: {ar: 'تقارير', en: 'Reports'},
+      use: {ar: 'أول Workflow مجدول: API مجاني ← رسالة كل صباح.', en: 'Your first scheduled workflow: a free API → a message every morning.'},
+      flow: ['Schedule Trigger', 'HTTP Request', 'Edit Fields', 'Telegram'],
+      steps: [
+        {ar: 'Schedule: `0 8 * * *` وTimezone = Africa/Cairo', en: 'Schedule: `0 8 * * *` and Timezone = Africa/Cairo'},
+        {ar: 'HTTP Request على Open-Meteo بـ `current=temperature_2m`', en: 'HTTP Request to Open-Meteo with `current=temperature_2m`'},
+        {ar: 'Edit Fields يبني جملة: الحرارة والنصيحة (ternary)', en: 'Edit Fields builds a sentence: the temperature and some advice (ternary)'},
+        {ar: 'Telegram يبعت الرسالة', en: 'Telegram sends the message'}
+      ],
+      code: {ar: '{{ $json.current.temperature_2m > 30\n   ? "حر النهارده 🔥 " + $json.current.temperature_2m + "°"\n   : "الجو لطيف 🌤 " + $json.current.temperature_2m + "°" }}', en: '{{ $json.current.temperature_2m > 30\n   ? "Hot today 🔥 " + $json.current.temperature_2m + "°"\n   : "Nice weather 🌤 " + $json.current.temperature_2m + "°" }}'},
+      tip: {ar: 'بدّل الـ API بأي حاجة: أسعار عملات، أو RSS أخبار، أو بيانات مبيعات من شيت.', en: 'Swap the API for anything: exchange rates, a news RSS feed, or sales data from a sheet.'}
+    },
+    {
+      t: {ar: 'API صغيرة بـ Webhook وValidation', en: 'A small API with a webhook and validation'},
+      lvl: 2,
+      cat: 'Backend',
+      use: {ar: 'موقع أو تطبيق عايز يبعت بيانات لـ n8n ويستنى رد.', en: 'A website or app that wants to send data to n8n and wait for a reply.'},
+      flow: ['Webhook (POST, Header Auth)', 'IF (valid?)', 'Postgres / Sheets', 'Respond to Webhook 200', 'Respond to Webhook 400'],
+      steps: [
+        {ar: 'Webhook: POST، Authentication = Header Auth، Respond = Using Respond to Webhook Node', en: 'Webhook: POST, Authentication = Header Auth, Respond = Using Respond to Webhook Node'},
+        'IF: `{{ $json.body.email?.isEmail() && $json.body.name }}`',
+        {ar: 'true: خزّن البيانات ← Respond 201 بـ `{ "ok": true }`', en: 'true: store the data → Respond 201 with `{ "ok": true }`'},
+        {ar: 'false: Respond بـ Response Code 400 ورسالة الخطأ', en: 'false: Respond with Response Code 400 and the error message'}
+      ],
+      code: '{\n  "ok": false,\n  "error": "email and name are required",\n  "received": {{ JSON.stringify($json.body) }}\n}',
+      tip: {ar: 'كل مسار لازم ينتهي بـ Respond to Webhook، وإلا اللي بعت الطلب هيفضل مستني لحد الـ timeout.', en: 'Every path must end with Respond to Webhook, or the caller keeps waiting until it times out.'}
+    },
+    {
+      t: {ar: 'تذكير فواتير متأخرة', en: 'Overdue invoice reminders'},
+      lvl: 2,
+      cat: {ar: 'مالية', en: 'Finance'},
+      use: {ar: 'مكتب أو شركة صغيرة عندها فواتير في شيت ومحتاجة تتابع التحصيل.', en: 'An office or small company with invoices in a sheet that needs to chase payments.'},
+      flow: ['Schedule (9 AM)', 'Google Sheets (Get Rows)', 'Filter (overdue)', 'Gmail', 'Google Sheets (Update)'],
+      steps: [
+        {ar: 'Get Rows من شيت Invoices (`status = unpaid`)', en: 'Get Rows from the Invoices sheet (`status = unpaid`)'},
+        'Filter: `{{ $json.due_date.toDateTime() < $today }}`',
+        {ar: 'Gmail: إيميل مهذب بالمبلغ وعدد أيام التأخير', en: 'Gmail: a polite email with the amount and the number of days overdue'},
+        {ar: 'Update Row: `last_reminder = {{ $today.toISODate() }}` عشان ميتبعتش مرتين في نفس اليوم', en: 'Update Row: `last_reminder = {{ $today.toISODate() }}` so it isn\'t sent twice on the same day'}
+      ],
+      code: 'Days late: {{ Math.floor($now.diff($json.due_date.toDateTime(), "days").days) }}\nAmount: {{ Number($json.amount).toLocaleString("en-US") }} EGP',
+      tip: {ar: 'ضيف شرط إن آخر تذكير كان من أكتر من 3 أيام، عشان متزعجش العميل.', en: 'Add a condition that the last reminder was more than 3 days ago, so you don\'t annoy the customer.'}
+    },
+    {
+      t: {ar: 'دمج جهات اتصال من مصدرين بدون تكرار', en: 'Merging contacts from two sources without duplicates'},
+      lvl: 2,
+      cat: {ar: 'بيانات', en: 'Data'},
+      use: {ar: 'CRM وشيت قديم فيهم نفس العملاء بأشكال مختلفة.', en: 'A CRM and an old sheet holding the same customers in different formats.'},
+      flow: ['Sheets A', 'Sheets B', 'Code (normalize)', 'Compare Datasets', 'Sheets (Append new only)'],
+      steps: [
+        {ar: 'اقرا المصدرين، ووحّد الإيميل (trim + lowercase) في كل واحد', en: 'Read both sources and normalize the email (trim + lowercase) in each'},
+        {ar: 'Compare Datasets على `email`', en: 'Compare Datasets on `email`'},
+        {ar: '«In B only» ← Append للمصدر A', en: '“In B only” → Append to source A'},
+        {ar: '«Different» ← راجعها يدوي أو Update', en: '“Different” → review by hand or Update'}
+      ],
+      code: 'return $input.all().map(i => ({ json: {\n  ...i.json,\n  email: String(i.json.email || "").trim().toLowerCase()\n}}));',
+      tip: {ar: 'التوحيد قبل المقارنة هو السر، وإلا `Ali@x.com` و`ali@x.com ` هيتحسبوا شخصين.', en: 'Normalizing before comparing is the secret, or `Ali@x.com` and `ali@x.com ` count as two people.'}
+    },
+    {
+      t: {ar: 'ملخص أخبار يومي بالـ AI على Telegram', en: 'A daily AI news digest on Telegram'},
+      lvl: 2,
+      cat: {ar: 'محتوى', en: 'Content'},
+      use: {ar: 'صفحة أو قناة محتاجة محتوى يومي ملخّص من مصادر ثابتة.', en: 'A page or channel that needs a daily summary from fixed sources.'},
+      flow: ['Schedule', 'RSS Read', 'Remove Duplicates', 'Limit 5', 'Basic LLM Chain', 'Telegram'],
+      steps: [
+        {ar: 'RSS Read من موقع أخبار تقنية', en: 'RSS Read from a tech news site'},
+        {ar: 'Remove Duplicates (Remove Items Processed in Previous Executions) على `link`، عشان ميبعتش نفس الخبر تاني', en: 'Remove Duplicates (Remove Items Processed in Previous Executions) on `link`, so the same story isn\'t sent twice'},
+        {ar: 'Limit 5 ← LLM يلخّص كل خبر في سطرين بالعربي', en: 'Limit 5 → an LLM summarizes each story in two lines in Arabic'},
+        {ar: 'Telegram يبعت الملخص مع الرابط', en: 'Telegram sends the summary with the link'}
+      ],
+      code: 'Summarize this article in 2 short Arabic sentences for a tech audience.\nTitle: {{ $json.title }}\nContent: {{ ($json.contentSnippet || "").slice(0, 1500) }}',
+      tip: {ar: '«Remove Items Processed in Previous Executions» بيفتكر اللي اتبعت قبل كده بين التشغيلات، وده أهم إعداد هنا.', en: '“Remove Items Processed in Previous Executions” remembers what was already sent across runs — the most important setting here.'}
+    },
+    {
+      t: {ar: 'بوت دعم فني بالذكاء الاصطناعي', en: 'An AI customer-support bot'},
+      lvl: 3,
+      cat: 'AI',
+      use: {ar: 'متجر أو خدمة بترد على نفس الأسئلة كل يوم.', en: 'A shop or service that answers the same questions every day.'},
+      flow: ['Telegram Trigger', 'Text Classifier', 'AI Agent + Sheets Tool', 'Google Sheets (Tickets)', 'Telegram Send'],
+      steps: [
+        'Text Classifier: question / complaint / order',
+        {ar: 'question ← AI Agent بـ Tool قراءة شيت FAQ والأسعار، وSimple Memory بـ Session Key = chat id', en: 'question → AI Agent with a tool that reads the FAQ and price sheet, and Simple Memory with Session Key = chat id'},
+        {ar: 'complaint ← Append في Tickets + تنبيه ليك', en: 'complaint → Append to Tickets + an alert to you'},
+        {ar: 'كل المسارات ← Telegram Send للعميل على `{{ $("Telegram Trigger").item.json.message.chat.id }}`', en: 'Every path → Telegram Send to the customer at `{{ $("Telegram Trigger").item.json.message.chat.id }}`'}
+      ],
+      code: 'Session Key: {{ $("Telegram Trigger").item.json.message.chat.id }}',
+      tip: {ar: 'الـ Session Key لازم يكون مختلف لكل عميل، وإلا الـ Memory هتخلط محادثات الناس ببعض.', en: 'The session key must be different for each customer, or the memory will mix people\'s conversations.'}
+    },
+    {
+      t: {ar: 'استخراج بيانات الفواتير من الإيميل', en: 'Extracting invoice data from email'},
+      lvl: 3,
+      cat: 'AI',
+      use: {ar: 'محاسب أو شركة بيوصلها فواتير كتير بالإيميل.', en: 'An accountant or company that receives lots of invoices by email.'},
+      flow: ['Gmail Trigger', 'Filter (has attachment)', 'Extract From File (PDF)', 'Information Extractor', 'Google Sheets'],
+      steps: [
+        {ar: 'Gmail Trigger بفلتر `subject:invoice has:attachment` وفعّل Download Attachments', en: 'Gmail Trigger with the filter `subject:invoice has:attachment`, and enable Download Attachments'},
+        'Extract From File ← PDF ← text',
+        'Information Extractor: `vendor`, `invoice_no`, `amount`, `currency`, `due_date`',
+        {ar: 'Append في شيت Invoices ولينك الإيميل', en: 'Append to the Invoices sheet with the email link'}
+      ],
+      code: 'Attributes:\nvendor      (string)  company that issued the invoice\ninvoice_no  (string)  invoice number\namount      (number)  total amount due\ndue_date    (date)    YYYY-MM-DD',
+      tip: {ar: 'الـ PDF المتصوّر (صورة) مفيهوش نص، ومحتاج OCR أو موديل بيقرا صور.', en: 'A scanned PDF (an image) has no text; it needs OCR or a model that reads images.'}
+    },
+    {
+      t: {ar: 'Error Workflow مركزي', en: 'A central Error Workflow'},
+      lvl: 2,
+      cat: {ar: 'تشغيل', en: 'Operations'},
+      use: {ar: 'أي حد عنده أكتر من 3 Workflows شغالة.', en: 'Anyone running more than 3 workflows.'},
+      flow: ['Error Trigger', 'Edit Fields', 'Telegram', 'Google Sheets (Error Log)'],
+      steps: [
+        {ar: 'Error Trigger ← Edit Fields يجمع: اسم الـ Workflow، وآخر نود، والرسالة، والرابط', en: 'Error Trigger → Edit Fields collects: the workflow name, the last node, the message and the link'},
+        {ar: 'Telegram ليك فورًا', en: 'Telegram to you, instantly'},
+        {ar: 'Append في شيت Error Log عشان تشوف الأنماط', en: 'Append to an Error Log sheet so you can spot patterns'},
+        {ar: 'اربطه من Settings بتاع كل Workflow', en: 'Link it from every workflow\'s Settings'}
+      ],
+      code: '{{ $json.workflow.name }} failed at "{{ $json.execution.lastNodeExecuted }}"\n{{ $json.execution.error.message }}\n{{ $json.execution.url }}',
+      tip: {ar: 'الـ Error Trigger مبيشتغلش لما تجرّب يدوي، لازم الـ Workflow الأصلي يكون متفعّل ويفشل في تشغيلة حقيقية.', en: 'The Error Trigger doesn\'t fire when you test by hand — the original workflow must be active and fail in a real run.'}
+    },
+    {
+      t: {ar: 'مزامنة API بصفحات لقاعدة بيانات', en: 'Syncing a paginated API to a database'},
+      lvl: 3,
+      cat: {ar: 'بيانات', en: 'Data'},
+      use: {ar: 'نقل بيانات من نظام (متجر، CRM) لقاعدة بيانات للتقارير.', en: 'Moving data from a system (a shop, a CRM) to a database for reporting.'},
+      flow: ['Schedule', 'HTTP Request (Pagination)', 'Code (map)', 'Postgres (Upsert)', 'Telegram (summary)'],
+      steps: [
+        {ar: 'HTTP Request بـ Pagination: Update a Parameter in Each Request ← `page = {{ $pageCount + 1 }}`', en: 'HTTP Request with Pagination: Update a Parameter in Each Request → `page = {{ $pageCount + 1 }}`'},
+        'Complete When: Response Is Empty',
+        {ar: 'Code يوحّد الحقول لأعمدة الجدول', en: 'Code maps the fields to the table\'s columns'},
+        {ar: 'Postgres ← Insert or Update على `id`', en: 'Postgres → Insert or Update on `id`'},
+        {ar: 'رسالة فيها عدد الصفوف', en: 'A message with the number of rows'}
+      ],
+      code: 'Pagination → Parameters\n  Type: Query   Name: page   Value: {{ $pageCount + 1 }}\nPagination Complete When: Response Is Empty\nLimit Pages Fetched: ✓  Max Pages: 50',
+      tip: {ar: 'دايمًا حط Max Pages كحماية، عشان API فيه bug ميدخلكش في Loop مالوش آخر.', en: 'Always set Max Pages as a safety net, so a buggy API can\'t trap you in an endless loop.'}
+    },
+    {
+      t: {ar: 'موافقة بشرية قبل التنفيذ', en: 'Human approval before execution'},
+      lvl: 3,
+      cat: {ar: 'تشغيل', en: 'Operations'},
+      use: {ar: 'طلبات خصم أو صرف محتاجة موافقة مدير قبل ما تكمّل.', en: 'Discount or payment requests that need a manager\'s approval before continuing.'},
+      flow: ['Webhook / Form', 'Gmail (Send and Wait for Response)', 'IF (approved)', {ar: 'تنفيذ / رفض', en: 'Execute / reject'}],
+      steps: [
+        {ar: 'استقبل الطلب', en: 'Receive the request'},
+        {ar: 'Gmail ← Operation: Send and Wait for Response ← Approval (موافقة/رفض)', en: 'Gmail → Operation: Send and Wait for Response → Approval (approve/reject)'},
+        {ar: 'الـ Workflow بيقف لحد ما المدير يضغط', en: 'The workflow pauses until the manager clicks'},
+        {ar: 'IF على `{{ $json.data.approved }}` ← نفّذ أو ابعت رفض', en: 'IF on `{{ $json.data.approved }}` → execute, or send a rejection'}
+      ],
+      code: 'Subject: Approve discount for {{ $json.customer }}?\nAmount: {{ $json.discount }}%\nReason: {{ $json.reason }}',
+      tip: {ar: 'نفس الفكرة موجودة في Telegram وSlack (Send and Wait). جرّب اللي فريقك بيستخدمه.', en: 'The same idea exists in Telegram and Slack (Send and Wait). Use whatever your team uses.'}
+    },
+    {
+      t: {ar: 'نسخة احتياطية للـ Workflows على GitHub', en: 'Backing up your workflows to GitHub'},
+      lvl: 3,
+      cat: {ar: 'تشغيل', en: 'Operations'},
+      use: {ar: 'أي n8n في الإنتاج. لو السيرفر وقع، شغلك محفوظ.', en: 'Any n8n in production. If the server dies, your work is safe.'},
+      flow: ['Schedule (weekly)', 'n8n node (Get Many Workflows)', 'Code', 'GitHub (Create/Edit File)'],
+      steps: [
+        {ar: 'اعمل API Key من Settings ← n8n API واستخدمه في Credential نود n8n', en: 'Create an API key under Settings → n8n API and use it in the n8n node\'s credential'},
+        'Get Many Workflows',
+        {ar: 'Code: لكل Workflow اسم ملف `{{ name }}.json` والمحتوى JSON.stringify', en: 'Code: for each workflow, a file name `{{ name }}.json` with JSON.stringify as the content'},
+        {ar: 'GitHub ← Edit File (أو Create) في repo خاص', en: 'GitHub → Edit File (or Create) in a private repo'}
+      ],
+      code: 'return $input.all().map(i => ({ json: {\n  path: `workflows/${i.json.name.replace(/[^\\w-]+/g, "_")}.json`,\n  content: JSON.stringify(i.json, null, 2)\n}}));',
+      tip: {ar: 'خلي الـ repo خاص (Private). الـ Workflows ممكن يكون فيها روابط Webhooks وتفاصيل داخلية.', en: 'Keep the repo private. Workflows may contain webhook URLs and internal details.'}
+    }
   ];
 
-  // examples for every existing glossary term (keyed by term text)
-  var TERM_EX = {
-    'workflow':'Webhook → Clean Data → Google Sheets → Telegram',
-    'node':'HTTP Request, IF, Edit Fields…',
-    'trigger':'Schedule Trigger: every day at 09:00',
-    'connection':'Get Rows ──▶ Filter (سهم بين نودين)',
-    'canvas':'المساحة اللي بتسحب فيها النودات وتوصلها',
-    'execution':'Execution #1532 · Succeeded · 1.2s',
-    'activate / publish':'Inactive → Active: الـ Schedule والـ Webhook بيشتغلوا لوحدهم',
-    'test vs production':'/webhook-test/lead  vs  /webhook/lead',
-    'export / import':'Download → workflow.json → Import from File',
-    'credentials':'Google Sheets OAuth2 account (مشفّرة)',
-    'template':'n8n.io/workflows → Use workflow',
-    'sticky note':'Shift+S → "This part cleans phone numbers"',
-    'Manual Trigger':'Execute workflow ▶ (للتجربة)',
-    'Schedule Trigger':'Cron: 0 9 * * 0-4',
-    'Webhook':'POST https://n8n.me/webhook/lead',
-    'Google Sheets Trigger':'Trigger On: Row Added · Poll: every minute',
-    'polling':'كل دقيقة: «في صف جديد؟»',
-    'Telegram Trigger':'Updates: message → {{ $json.message.text }}',
-    'Error Trigger':'{{ $json.execution.error.message }}',
-    'item':'{ "json": { "name": "Ali" } }',
-    'field':'name, email, phone',
-    'expression':'{{ $json.price * 1.14 }}',
-    'key / value':'"city": "Cairo"',
-    'array / object':'[1,2,3]  /  { "a": 1 }',
-    'nested':'$json.address.geo.lat',
-    'mapping':'Sheet column "Email" ← {{ $json.email }}',
-    'binary data':'$binary.data (PDF مرفق)',
-    'pin data':'📌 Output ثابت للتجربة',
-    'Edit Fields (Set)':'fullName = {{ $json.first }} {{ $json.last }}',
-    'Respond to Webhook':'Respond With: JSON · Code: 200',
-    'HTTP Request':'GET https://api.github.com/users/n8n-io',
-    'IF':'{{ $json.total }} > 1000 → true / false',
-    'Filter':'Keep items where status = "paid"',
-    'Switch':'Rules: new | paid | refunded | fallback',
-    'Merge':'Combine by Matching Fields: id = userId',
-    'Sort / Limit':'Sort: amount desc → Limit: 5',
-    'Remove Duplicates':'Compare: Selected Fields → email',
-    'Aggregate':'10 items → 1 item { names: [...] }',
-    'Append / Update Row':'Append or Update · match on: email',
-    'Loop Over Items':'Batch Size: 10 → loop / done',
-    'Wait':'Resume: After Time Interval · 2 seconds',
-    'Execute Workflow':'Workflow: "Clean Phone" (sub-workflow)',
-    'Code node':'return $input.all().filter(i => i.json.ok);',
-    'Split Out':'Field to Split Out: tags',
-    'Date & Time':'Add to Date: 7 days',
-    'Summarize':'Sum amount · Group by city',
-    'Compare Datasets':'In A only / In B only / Same / Different',
-    'Extract From File':'Operation: Extract From PDF',
-    'Convert to File':'Operation: Convert to CSV',
-    'HTML node':'CSS Selector: div.quote span.text',
-    'Postgres node':'Execute Query: SELECT * FROM leads',
-    'API':'api.open-meteo.com/v1/forecast',
-    'endpoint':'GET /v1/users/{id}',
-    'GET / POST':'GET /users  ·  POST /users { … }',
-    'query parameter':'?page=2&limit=50',
-    'status code':'200 OK · 404 Not Found',
-    'OAuth2':'Sign in with Google → Allow',
-    'token':'Bearer eyJhbGciOi…',
-    'Chat ID':'message.chat.id = 123456789',
-    'API key':'X-API-Key: sk_live_…',
-    'header':'Content-Type: application/json',
-    'body':'{ "title": "Hi", "userId": 1 }',
-    'rate limit':'60 requests / minute',
-    'pagination':'?page=1 → ?page=2 → … empty',
-    'cURL':'curl -H "Authorization: Bearer X" https://…',
-    'Retry On Fail':'Max Tries: 3 · Wait: 2000ms',
-    'On Error':'Continue (using error output)',
-    'Error Workflow':'Settings → Error Workflow: "Error Alert"',
-    'Stop and Error':'Error Message: "Invalid email"',
-    'Executions log':'Executions → Filter: Error',
-    'self-hosted':'docker compose up -d على VPS',
-    'n8n Cloud':'yourname.app.n8n.cloud',
-    'VPS':'Hetzner / DigitalOcean · 2 vCPU · 4GB',
-    'variable':'name = "Ali"',
-    'string / int / float / bool':'"Ali" · 30 · 9.5 · True',
-    'f-string':'f"Total: {total:.2f}"',
-    'condition':'if age >= 18: ... else: ...',
-    'loop':'for u in users: print(u["name"])',
-    'list':'emails = ["a@x.com", "b@x.com"]',
-    'dictionary':'user = {"name": "Ali", "age": 30}',
-    'function':'def clean(e): return e.strip().lower()',
-    'argument / parameter':'def f(x) ← parameter · f(5) ← argument',
-    'return':'return total',
-    'exception':'ValueError: invalid literal for int()',
-    'try / except':'try: int(x)\nexcept ValueError: 0',
-    'library / package':'requests, pandas, fastapi',
-    'pip':'pip install requests',
-    'virtual environment (venv)':'python -m venv .venv',
-    'module / import':'from utils import clean_email',
-    'logging':'logging.info("Fetched %d rows", n)',
-    'requirements.txt':'requests==2.32.3',
-    'FastAPI':'@app.post("/clean")',
-    'const / let':'const API = "…"; let count = 0;',
-    'arrow function':'const double = x => x * 2;',
-    'template literal':'`Hello ${name}`',
-    'array / object (JS)':'[1, 2] · { id: 1 }',
-    'map / filter / reduce':'arr.map(x => x * 2)',
-    'destructuring':'const { name, email } = $json;',
-    'spread':'{ ...$json, status: "new" }',
-    'optional chaining':'$json.user?.address?.city',
-    'throw':'throw new Error("email is required");',
-    'async / await':'const r = await this.helpers.httpRequest({...});',
-    'regex':'/01[0125]\\d{8}/',
-    'quantifier':'\\d{3,5} · a+ · b*',
-    'capture group':'(\\d{4})-(\\d{2})',
-    'flag':'/abc/gi',
-    'tag / element':'<a href="…">link</a>',
-    'attribute':'class="price"',
-    'CSS selector':'div.product > span.price',
-    'scraping':'HTTP Request → HTML → Extract',
-    'robots.txt':'Disallow: /admin',
-    'table / row / column':'customers · row 5 · email',
-    'query':'SELECT * FROM leads;',
-    'SELECT / WHERE':"SELECT name FROM leads WHERE city = 'Cairo';",
-    'JOIN':'orders JOIN customers ON c.id = o.customer_id',
-    'GROUP BY':'SELECT city, COUNT(*) … GROUP BY city',
-    'primary key':'id SERIAL PRIMARY KEY',
-    'foreign key':'customer_id REFERENCES customers(id)',
-    'SQL injection':"'; DROP TABLE users; --",
-    'terminal':'PS C:\\Users\\me> ',
-    'repository':'github.com/you/n8n-journey',
-    'commit':'git commit -m "Add lead workflow"',
-    'branch / merge':'git switch -c fix → git merge fix',
-    'push / pull / clone':'git push origin main',
-    '.gitignore':'.env\nnode_modules/',
-    'SSH':'ssh root@203.0.113.10',
-    'cron':'0 8 * * *',
-    'image':'docker.n8n.io/n8nio/n8n',
-    'container':'docker ps → n8n (Up 3 days)',
-    'volume':'n8n_data:/home/node/.n8n',
-    'docker compose':'docker compose up -d',
-    'YAML':'ports:\n  - "5678:5678"',
-    'environment variable':'GENERIC_TIMEZONE=Africa/Cairo',
-    'LLM':'Claude, GPT, Gemini',
-    'prompt':'Summarize in 3 bullet points: {{ $json.text }}',
-    'Chat Model':'Anthropic Chat Model',
-    'Basic LLM Chain':'Prompt → Model → {{ $json.text }}',
-    'AI Agent':'Agent + Tools + Memory',
-    'tool':'Calculator, HTTP Request Tool, Sheets Tool',
-    'structured output':'{ "category": "complaint" }'
-  };
-  TERMS.forEach(function(v){ if(TERM_EX[v.t]) v.ex = TERM_EX[v.t]; });
+  // ---------- error messages (shown on errors.html) ----------
+  var ERRORS = [
+    {
+      c: 'n8n',
+      m: 'Authorization failed - please check your credentials',
+      a: {ar: 'الخدمة رفضت بيانات الدخول (401).', en: 'The service rejected the login details (401).'},
+      cs: {ar: 'المفتاح أو الـ Token غلط، أو منتهي، أو في الحقل الغلط.', en: 'The key or token is wrong, expired, or in the wrong field.'},
+      f: {ar: 'أعد إنشاء الـ Credential وجرّب Test.', en: 'Recreate the credential and click Test.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Forbidden - perhaps check your credentials',
+      a: {ar: 'الحساب معروف بس معندوش صلاحية (403).', en: 'The account is known but has no permission (403).'},
+      cs: {ar: 'الحساب مش مشارك عليه الـ Sheet، أو الـ API مش مفعّل.', en: 'The sheet isn\'t shared with the account, or the API isn\'t enabled.'},
+      f: {ar: 'شارك الملف مع الحساب المربوط وراجع الـ APIs المفعّلة.', en: 'Share the file with the connected account and check the enabled APIs.'}
+    },
+    {
+      c: 'n8n',
+      m: 'The resource you are requesting could not be found',
+      a: {ar: 'اللي بتطلبه مش موجود (404).', en: 'What you asked for doesn\'t exist (404).'},
+      cs: {ar: 'الرابط أو الـ ID غلط، أو الملف اتمسح.', en: 'The URL or ID is wrong, or the file was deleted.'},
+      f: {ar: 'انسخ الـ ID من جديد وراجع الـ URL.', en: 'Copy the ID again and check the URL.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Bad request - please check your parameters',
+      a: {ar: 'الطلب نفسه فيه مشكلة (400).', en: 'The request itself has a problem (400).'},
+      cs: {ar: 'حقل ناقص أو قيمة بشكل غلط أو JSON مش صحيح.', en: 'A missing field, a badly formatted value, or invalid JSON.'},
+      f: {ar: 'افتح تفاصيل الخطأ، غالبًا بتقولك أنهي حقل.', en: 'Open the error details — they usually tell you which field.'}
+    },
+    {
+      c: 'n8n',
+      m: 'The service is receiving too many requests from you',
+      a: {ar: 'عدّيت حد الطلبات (429).', en: 'You hit the rate limit (429).'},
+      cs: {ar: 'طلبات كتير ورا بعض من غير راحة.', en: 'Too many requests in a row without a pause.'},
+      f: {ar: 'Loop Over Items بدفعات صغيرة + Wait، أو Retry On Fail.', en: 'Loop Over Items in small batches + Wait, or Retry On Fail.'}
+    },
+    {
+      c: 'n8n',
+      m: 'The service refused the connection - perhaps it is offline',
+      a: {ar: 'مفيش حد سامعك على العنوان ده (ECONNREFUSED).', en: 'Nothing is listening at that address (ECONNREFUSED).'},
+      cs: {ar: 'السيرفر واقف، أو المنفذ غلط، أو n8n Cloud بيحاول يوصل لـ localhost على جهازك.', en: 'The server is down, the port is wrong, or n8n Cloud is trying to reach localhost on your machine.'},
+      f: {ar: 'اتأكد إن الخدمة شغالة ومتاحة من مكان n8n.', en: 'Make sure the service is running and reachable from where n8n runs.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Error 400: redirect_uri_mismatch',
+      a: {ar: 'جوجل بتقولك عنوان الرجوع مش مطابق.', en: 'Google is telling you the redirect address doesn\'t match.'},
+      cs: {ar: 'الـ Redirect URL في Google Cloud مختلف عن اللي n8n بيستخدمه.', en: 'The redirect URL in Google Cloud differs from the one n8n uses.'},
+      f: {ar: 'انسخ الـ URL بالظبط من نافذة الـ Credential في n8n.', en: 'Copy the URL exactly from the credential window in n8n.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Error 403: access_denied (app has not completed the Google verification process)',
+      a: {ar: 'التطبيق في وضع تجريبي ومحدّش مسموح له غيرك.', en: 'The app is in testing mode and no one else is allowed.'},
+      cs: {ar: 'حسابك مش مضاف كـ Test user.', en: 'Your account isn\'t added as a Test user.'},
+      f: {ar: 'OAuth consent screen ← Test users ← أضف إيميلك.', en: 'OAuth consent screen → Test users → add your email.'}
+    },
+    {
+      c: 'n8n',
+      m: 'The requested webhook "GET hello" is not registered.',
+      a: {ar: 'الـ Webhook مش مسجّل دلوقتي.', en: 'The webhook isn\'t registered right now.'},
+      cs: {ar: 'استخدمت Test URL من غير Execute، أو Production URL والـ Workflow مش متفعّل.', en: 'You used the Test URL without Execute, or the Production URL while the workflow is inactive.'},
+      f: {ar: 'اضغط Execute workflow وجرّب فورًا، أو فعّل الـ Workflow.', en: 'Click Execute workflow and try right away, or activate the workflow.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Referenced node is unexecuted',
+      a: {ar: 'الـ Expression بيشاور على نود لسه معملتش تشغيل.', en: 'The expression points to a node that hasn\'t run yet.'},
+      cs: {ar: 'بتجرّب نود من نص الـ Workflow من غير ما تشغّل اللي قبلها.', en: 'You\'re testing a node in the middle of the workflow without running the ones before it.'},
+      f: {ar: 'شغّل من البداية مرة، أو ثبّت (Pin) بيانات النود اللي قبلها.', en: 'Run it from the start once, or pin the previous node\'s data.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Referenced node doesn\'t exist',
+      a: {ar: 'الـ Expression بيشاور على نود اسمها مش موجود.', en: 'The expression points to a node name that doesn\'t exist.'},
+      cs: {ar: 'غيّرت اسم النود وسبت الاسم القديم في الـ Expression.', en: 'You renamed the node and left the old name in the expression.'},
+      f: {ar: 'صلّح الاسم ليطابق اسم النود بالظبط.', en: 'Fix the name so it matches the node name exactly.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Cannot read properties of undefined (reading \'name\')',
+      a: {ar: 'بتقرا حقل من حاجة مش موجودة.', en: 'You\'re reading a field from something that doesn\'t exist.'},
+      cs: {ar: 'الحقل الأب فاضي في بعض الـ items، أو المسار غلط.', en: 'The parent field is empty in some items, or the path is wrong.'},
+      f: {ar: 'استخدم `?.` زي `$json.user?.name` أو تحقق بـ IF قبلها.', en: 'Use `?.` like `$json.user?.name`, or check with an IF first.'}
+    },
+    {
+      c: 'n8n',
+      m: 'Code doesn\'t return items properly',
+      a: {ar: 'نود Code رجّعت شكل بيانات غلط.', en: 'The Code node returned the wrong data shape.'},
+      cs: {ar: 'رجّعت object أو نص بدل قايمة items.', en: 'It returned an object or a string instead of a list of items.'},
+      f: {ar: 'ارجع دايمًا `[{ json: {...} }]`.', en: 'Always return `[{ json: {...} }]`.'}
+    },
+    {
+      c: 'n8n',
+      m: 'JSON parameter needs to be valid JSON',
+      a: {ar: 'الـ Body مكتوب بشكل JSON غلط.', en: 'The body is written as invalid JSON.'},
+      cs: {ar: 'فاصلة زيادة أو علامات تنصيص ناقصة أو Expression مش ملفوف صح.', en: 'An extra comma, missing quotes, or an expression that isn\'t wrapped correctly.'},
+      f: {ar: 'الصق الـ JSON في validator، وحط الـ Expression جوه علامات التنصيص للنصوص.', en: 'Paste the JSON into a validator, and put expressions for text values inside quotes.'}
+    },
+    {
+      c: 'Python',
+      m: 'SyntaxError: invalid syntax',
+      a: {ar: 'صياغة الكود غلط.', en: 'The code\'s syntax is wrong.'},
+      cs: {ar: 'ناقص `:` أو قوس أو علامة تنصيص.', en: 'A missing `:`, bracket or quote.'},
+      f: {ar: 'شوف السطر اللي فوق السطر المذكور كمان.', en: 'Look at the line above the one mentioned too.'}
+    },
+    {
+      c: 'Python',
+      m: 'IndentationError: unexpected indent',
+      a: {ar: 'المسافة البادئة غلط.', en: 'The indentation is wrong.'},
+      cs: {ar: 'خلط بين spaces وtab أو مسافة زيادة.', en: 'Mixing spaces and tabs, or an extra space.'},
+      f: {ar: 'استخدم 4 مسافات بشكل ثابت.', en: 'Use 4 spaces consistently.'}
+    },
+    {
+      c: 'Python',
+      m: 'NameError: name \'x\' is not defined',
+      a: {ar: 'بتستخدم اسم لسه معرّفتوش.', en: 'You\'re using a name you haven\'t defined yet.'},
+      cs: {ar: 'كتبت الاسم غلط أو استخدمته قبل تعريفه.', en: 'You misspelled the name or used it before defining it.'},
+      f: {ar: 'راجع الإملاء وترتيب الكود.', en: 'Check the spelling and the order of the code.'}
+    },
+    {
+      c: 'Python',
+      m: 'TypeError: can only concatenate str (not "int") to str',
+      a: {ar: 'بتجمع نص مع رقم.', en: 'You\'re adding text to a number.'},
+      cs: '`"a" + 1`',
+      f: {ar: 'حوّل بـ `str()` أو استخدم f-string.', en: 'Convert with `str()` or use an f-string.'}
+    },
+    {
+      c: 'Python',
+      m: 'KeyError: \'city\'',
+      a: {ar: 'المفتاح مش موجود في القاموس.', en: 'The key isn\'t in the dictionary.'},
+      cs: {ar: 'كتبت اسم المفتاح غلط أو مش موجود في كل العناصر.', en: 'You misspelled the key, or it isn\'t in every element.'},
+      f: {ar: 'استخدم `d.get("city")`.', en: 'Use `d.get("city")`.'}
+    },
+    {
+      c: 'Python',
+      m: 'IndexError: list index out of range',
+      a: {ar: 'رقم فهرس أكبر من طول القايمة.', en: 'The index is larger than the list length.'},
+      cs: {ar: 'القايمة أقصر من المتوقع.', en: 'The list is shorter than expected.'},
+      f: {ar: 'اتأكد من `len()` قبل ما توصل للعنصر.', en: 'Check `len()` before reaching for the element.'}
+    },
+    {
+      c: 'Python',
+      m: 'ModuleNotFoundError: No module named \'requests\'',
+      a: {ar: 'الحزمة مش مثبتة.', en: 'The package isn\'t installed.'},
+      cs: {ar: 'نسيت `pip install`، أو بتشغّل خارج الـ venv.', en: 'You forgot `pip install`, or you\'re running outside the venv.'},
+      f: {ar: 'فعّل الـ venv وثبّت الحزمة.', en: 'Activate the venv and install the package.'}
+    },
+    {
+      c: 'Python',
+      m: 'json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)',
+      a: {ar: 'اللي بتقراه مش JSON صالح.', en: 'What you\'re reading isn\'t valid JSON.'},
+      cs: {ar: 'الرد فاضي أو HTML بدل JSON.', en: 'The response is empty, or HTML instead of JSON.'},
+      f: {ar: 'اطبع `r.text` وشوف اللي رجع فعلاً.', en: 'Print `r.text` and see what actually came back.'}
+    },
+    {
+      c: 'JavaScript',
+      m: 'TypeError: Cannot read properties of undefined (reading \'x\')',
+      a: {ar: 'بتقرا حقل من undefined.', en: 'You\'re reading a field from undefined.'},
+      cs: {ar: 'الكائن الأب مش موجود.', en: 'The parent object doesn\'t exist.'},
+      f: {ar: 'استخدم `?.` أو تحقق قبلها.', en: 'Use `?.` or check it first.'}
+    },
+    {
+      c: 'JavaScript',
+      m: 'ReferenceError: x is not defined',
+      a: {ar: 'متغيّر مش معرّف.', en: 'An undefined variable.'},
+      cs: {ar: 'إملاء غلط أو خارج النطاق.', en: 'A typo, or it\'s out of scope.'},
+      f: {ar: 'عرّفه بـ `const` قبل الاستخدام.', en: 'Declare it with `const` before using it.'}
+    },
+    {
+      c: 'JavaScript',
+      m: 'SyntaxError: Unexpected token',
+      a: {ar: 'رمز مش متوقع في الصياغة.', en: 'An unexpected symbol in the syntax.'},
+      cs: {ar: 'قوس أو فاصلة ناقصة أو زيادة.', en: 'A missing or extra bracket or comma.'},
+      f: {ar: 'راجع الأقواس والفواصل حوالين السطر.', en: 'Check the brackets and commas around the line.'}
+    },
+    {
+      c: 'JavaScript',
+      m: 'Unexpected token \'<\', "<!DOCTYPE "... is not valid JSON',
+      a: {ar: 'حاولت تحلل HTML كأنه JSON.', en: 'You tried to parse HTML as if it were JSON.'},
+      cs: {ar: 'الـ API رجّع صفحة خطأ HTML.', en: 'The API returned an HTML error page.'},
+      f: {ar: 'شوف الـ status والرد الخام قبل `JSON.parse`.', en: 'Check the status and the raw response before `JSON.parse`.'}
+    },
+    {
+      c: 'Git',
+      m: 'fatal: not a git repository (or any of the parent directories): .git',
+      a: {ar: 'الفولدر ده مش repo.', en: 'This folder isn\'t a repo.'},
+      cs: {ar: 'مشغّلتش `git init` أو في فولدر غلط.', en: 'You didn\'t run `git init`, or you\'re in the wrong folder.'},
+      f: {ar: '`git init` أو `cd` للفولدر الصح.', en: '`git init`, or `cd` into the right folder.'}
+    },
+    {
+      c: 'Git',
+      m: 'error: failed to push some refs',
+      a: {ar: 'الـ push اترفض.', en: 'The push was rejected.'},
+      cs: {ar: 'في تعديلات على GitHub مش عندك.', en: 'There are changes on GitHub that you don\'t have.'},
+      f: {ar: '`git pull` الأول ثم `git push`.', en: '`git pull` first, then `git push`.'}
+    },
+    {
+      c: 'Git',
+      m: 'remote: Permission denied / Authentication failed',
+      a: {ar: 'GitHub رفض الدخول.', en: 'GitHub refused the login.'},
+      cs: {ar: 'بيانات الدخول أو الـ token غلط.', en: 'The login details or token are wrong.'},
+      f: {ar: 'استخدم GitHub Desktop أو `gh auth login` أو Personal Access Token.', en: 'Use GitHub Desktop, `gh auth login`, or a Personal Access Token.'}
+    },
+    {
+      c: 'Docker',
+      m: 'port is already allocated',
+      a: {ar: 'المنفذ مستخدم.', en: 'The port is in use.'},
+      cs: {ar: 'n8n تاني شغّال على 5678.', en: 'Another n8n is running on 5678.'},
+      f: {ar: 'وقّف الأول (`docker ps` ثم `docker stop`) أو غيّر المنفذ.', en: 'Stop it first (`docker ps` then `docker stop`) or change the port.'}
+    },
+    {
+      c: 'Docker',
+      m: 'error during connect: ... dockerDesktopLinuxEngine ... cannot find the file specified',
+      a: {ar: 'Docker Desktop مش شغّال.', en: 'Docker Desktop isn\'t running.'},
+      cs: {ar: 'البرنامج مقفول أو لسه بيبدأ.', en: 'The app is closed or still starting.'},
+      f: {ar: 'افتح Docker Desktop واستنى يقول Running.', en: 'Open Docker Desktop and wait until it says Running.'}
+    },
+    {
+      c: 'SQL',
+      m: 'ERROR: syntax error at or near "..."',
+      a: {ar: 'صياغة الاستعلام غلط.', en: 'The query syntax is wrong.'},
+      cs: {ar: 'فاصلة زيادة أو كلمة مفتاحية غلط.', en: 'An extra comma or a wrong keyword.'},
+      f: {ar: 'راجع اللي قبل المكان المذكور.', en: 'Check what comes just before the reported position.'}
+    },
+    {
+      c: 'SQL',
+      m: 'relation "customers" does not exist',
+      a: {ar: 'الجدول مش موجود.', en: 'The table doesn\'t exist.'},
+      cs: {ar: 'اسم غلط أو schema غلط أو مش متعمل.', en: 'Wrong name, wrong schema, or it was never created.'},
+      f: {ar: 'راجع الاسم وشغّل `CREATE TABLE`.', en: 'Check the name and run `CREATE TABLE`.'}
+    },
+    {
+      c: 'SQL',
+      m: 'column "x" does not exist',
+      a: {ar: 'العمود مش موجود.', en: 'The column doesn\'t exist.'},
+      cs: {ar: 'إملاء غلط أو حالة أحرف (كبير/صغير).', en: 'A typo or letter case (upper/lower).'},
+      f: {ar: 'راجع أسماء الأعمدة في الجدول.', en: 'Check the column names in the table.'}
+    }
+  ];
 
-  // new terms, tagged with the sprint day (s) they belong to
-  [
-    {c:'n8n أساسيات', w:1, s:1, t:'paired item', m:'الربط بين الـ item الخارج والـ item اللي دخل وطلّعه', ex:'{{ $("Webhook").item.json.email }}'},
-    {c:'n8n أساسيات', w:1, s:1, t:'$json', m:'بيانات الـ item الحالي من النود اللي قبلها', ex:'{{ $json.email }}'},
-    {c:'n8n أساسيات', w:1, s:1, t:'$input', m:'كل الـ items الداخلة للنود الحالية', ex:'$input.all() · $input.first()'},
-    {c:'n8n أساسيات', w:1, s:1, t:'$now / $today', m:'الوقت الحالي / بداية النهارده كـ DateTime', ex:'{{ $today.toISODate() }}'},
-    {c:'n8n أساسيات', w:1, s:1, t:'parameter (node)', m:'إعداد جوه النود زي URL أو Operation', ex:'Operation: Append Row'},
-    {c:'n8n أساسيات', w:1, s:1, t:'Fixed vs Expression', m:'قيمة ثابتة مقابل قيمة محسوبة لكل item', ex:'Fixed: Cairo · Expression: {{ $json.city }}'},
-    {c:'n8n أساسيات', w:1, s:1, t:'Schema view', m:'عرض أسماء الحقول وأنواعها، ومنه بتسحب لأي Expression', ex:'drag "email" → {{ $json.email }}'},
-    {c:'API وربط', w:2, s:2, t:'HTTP method', m:'نوع الطلب: GET وPOST وPUT وPATCH وDELETE', ex:'PATCH /users/5 { "city": "Giza" }'},
-    {c:'API وربط', w:2, s:2, t:'Bearer token', m:'توكن بيتبعت في Authorization header', ex:'Authorization: Bearer abc123'},
-    {c:'API وربط', w:2, s:2, t:'Header Auth', m:'Credential بتحط header ثابت في كل طلب', ex:'Name: X-API-Key · Value: sk_…'},
-    {c:'API وربط', w:2, s:2, t:'Content-Type', m:'بيعرّف السيرفر شكل الـ body', ex:'application/json · multipart/form-data'},
-    {c:'API وربط', w:2, s:2, t:'Import cURL', m:'لصق أمر curl من التوثيق فـ n8n يملا النود', ex:'HTTP Request → Import cURL'},
-    {c:'API وربط', w:2, s:2, t:'Fallback Output', m:'مسار Switch للـ items اللي مطابقتش أي قاعدة', ex:'Switch → Options → Fallback Output: Extra Output'},
-    {c:'API وربط', w:2, s:2, t:'Combine by Matching Fields', m:'وضع في Merge بيعمل join على حقل مشترك', ex:'Input1.id = Input2.userId'},
-    {c:'API وربط', w:3, s:3, t:'Redirect URI', m:'العنوان اللي جوجل بترجّعك عليه بعد تسجيل الدخول', ex:'http://localhost:5678/rest/oauth2-credential/callback'},
-    {c:'API وربط', w:3, s:3, t:'scope', m:'الصلاحيات اللي بتطلبها من الحساب', ex:'https://www.googleapis.com/auth/spreadsheets'},
-    {c:'Nodes شائعة', w:3, s:3, t:'Append or Update (upsert)', m:'يعدّل لو موجود ويضيف لو مش موجود', ex:'Column to match on: email'},
-    {c:'Nodes شائعة', w:3, s:3, t:'Parse Mode', m:'تنسيق رسالة تيليجرام: HTML أو Markdown', ex:'<b>bold</b> · <i>italic</i>'},
-    {c:'n8n أساسيات', w:3, s:3, t:'Timezone', m:'منطقة التوقيت للـ Workflow أو الـ instance', ex:'Settings → Timezone: Africa/Cairo'},
-    {c:'Nodes شائعة', w:5, s:4, t:'Run Once for All Items', m:'وضع Code بيشتغل مرة على كل الـ items', ex:'const items = $input.all();'},
-    {c:'Nodes شائعة', w:5, s:4, t:'Run Once for Each Item', m:'وضع Code بيشتغل لكل item لوحده', ex:'return { json: { ...$json, ok: true } };'},
-    {c:'بيانات', w:5, s:4, t:'Luxon', m:'مكتبة التواريخ جوه n8n', ex:'$now.plus({ days: 1 }).toFormat("dd/MM")'},
-    {c:'بيانات', w:5, s:4, t:'ISO 8601', m:'الشكل القياسي للتاريخ والوقت', ex:'2026-09-23T14:30:00+03:00'},
-    {c:'بيانات', w:5, s:4, t:'data transformation functions', m:'دوال n8n الجاهزة على النصوص والمصفوفات', ex:'.toTitleCase() · .sum() · .isEmail()'},
-    {c:'بيانات', w:5, s:4, t:'normalize', m:'توحيد شكل البيانات قبل المقارنة أو الحفظ', ex:'" Ali@X.com " → "ali@x.com"'},
-    {c:'بيانات', w:5, s:4, t:'type casting', m:'تحويل نوع لنوع (نص لرقم مثلاً)', ex:'Number("150") · String(20)'},
-    {c:'بيانات', w:5, s:4, t:'null / undefined', m:'مفيش قيمة / الحقل مش موجود أصلاً', ex:'$json.phone ?? "N/A"'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'batch', m:'دفعة: مجموعة items بتتعالج مع بعض', ex:'Batch Size: 10'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'sub-workflow', m:'Workflow بيتنادى من Workflow تاني زي الدالة', ex:'Execute Workflow Trigger → … → رد'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'error output', m:'مسار منفصل للـ items اللي فشلت', ex:'On Error: Continue (using error output)'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'validation', m:'التحقق من صحة البيانات قبل استخدامها', ex:'{{ $json.email.isEmail() }}'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'idempotent', m:'تشغيله مرتين بيدي نفس النتيجة من غير تكرار', ex:'Upsert on email بدل Append'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'Debug in editor', m:'تحميل بيانات تشغيلة قديمة في الـ Editor', ex:'Executions → Debug in editor'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'Always Output Data', m:'النود تطلّع item فاضي بدل ما توقف المسار', ex:'Settings → Always Output Data ✓'},
-    {c:'أخطاء ونشر', w:9, s:5, t:'Execute Once', m:'النود تشتغل على أول item بس', ex:'Settings → Execute Once ✓'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'root node / sub-node', m:'نود AI رئيسية ونودات بتتوصل تحتها', ex:'AI Agent ← Chat Model + Memory + Tools'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'system message', m:'تعليمات ثابتة بتحدد دور وسلوك الموديل', ex:'You are a polite support assistant…'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'temperature', m:'درجة العشوائية: قليلة = دقة، عالية = إبداع', ex:'0.2 للتصنيف · 0.8 للكتابة'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'tokens', m:'وحدات النص اللي بيتحسب عليها السعر والحد', ex:'~4 حروف إنجليزي ≈ 1 token'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'context window', m:'أقصى نص الموديل يقدر يشوفه في طلب واحد', ex:'prompt + history + response'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'memory', m:'بتخلي الـ Agent يفتكر المحادثة', ex:'Simple Memory · Session Key = chat id'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'$fromAI()', m:'الموديل بيملا قيمة باراميتر Tool بنفسه', ex:'{{ $fromAI("email", "customer email") }}'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'Text Classifier', m:'نود بتصنّف النص لفئات وتطلّع مسار لكل فئة', ex:'complaint | question | order'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'Information Extractor', m:'نود بتطلّع حقول محددة من نص حر', ex:'{ invoice_no, amount, due_date }'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'Output Parser', m:'بيجبر رد الموديل يطابق شكل محدد', ex:'Structured Output Parser + JSON Schema'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'embeddings', m:'تحويل النص لأرقام بتعبّر عن معناه', ex:'"refund policy" → [0.12, -0.4, …]'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'vector store', m:'قاعدة بتخزن embeddings للبحث بالمعنى', ex:'Pinecone · Qdrant · Supabase'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'RAG', m:'الموديل يدوّر في مستنداتك قبل ما يجاوب', ex:'Question → Vector Store → Context → Answer'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'hallucination', m:'الموديل يألّف معلومة شكلها صح وهي غلط', ex:'الحل: Tools + «If unsure, say so»'},
-    {c:'ذكاء اصطناعي', w:11, s:6, t:'human in the loop', m:'موافقة بشرية قبل خطوة مهمة', ex:'Gmail → Send and Wait for Response'},
-    {c:'أخطاء ونشر', w:10, s:7, t:'N8N_ENCRYPTION_KEY', m:'المفتاح اللي بيشفّر الـ Credentials', ex:'N8N_ENCRYPTION_KEY=long-random-string'},
-    {c:'أخطاء ونشر', w:10, s:7, t:'WEBHOOK_URL', m:'الرابط العام اللي n8n بيطلّعه للـ Webhooks', ex:'WEBHOOK_URL=https://n8n.me/'},
-    {c:'أخطاء ونشر', w:10, s:7, t:'reverse proxy', m:'سيرفر قدام n8n بيدير الدومين وHTTPS', ex:'Caddy · Nginx · Traefik'},
-    {c:'أخطاء ونشر', w:10, s:7, t:'SSL / HTTPS', m:'تشفير الاتصال، ومطلوب للـ Webhooks والـ OAuth', ex:"https:// + Let's Encrypt"},
-    {c:'أخطاء ونشر', w:10, s:7, t:'queue mode', m:'تشغيل n8n بـ workers وRedis للحمل العالي', ex:'EXECUTIONS_MODE=queue'},
-    {c:'أخطاء ونشر', w:10, s:7, t:'execution pruning', m:'مسح سجلات التشغيل القديمة تلقائيًا', ex:'EXECUTIONS_DATA_MAX_AGE=168'},
-    {c:'أخطاء ونشر', w:10, s:7, t:'healthcheck', m:'رابط بيأكد إن الخدمة شغالة', ex:'GET /healthz → {"status":"ok"}'},
-    {c:'n8n أساسيات', w:12, s:7, t:'tags', m:'تصنيف الـ Workflows عشان تلاقيها', ex:'sales · finance · production'},
-    {c:'n8n أساسيات', w:12, s:7, t:'n8n API', m:'API لإدارة الـ Workflows والتشغيلات برمجيًا', ex:'GET /api/v1/workflows · X-N8N-API-KEY'},
-    {c:'Nodes شائعة', w:12, s:7, t:'n8n Form Trigger', m:'فورم جاهز من n8n بيشغّل الـ Workflow', ex:'Form Fields: Name, Email, Service'},
-    {c:'Nodes شائعة', w:6, s:null, t:'RSS Read', m:'قراءة أخبار أو مقالات من رابط RSS', ex:'URL: https://example.com/feed'},
-    {c:'Nodes شائعة', w:6, s:null, t:'Gmail Trigger', m:'بيشتغل مع كل إيميل جديد بيطابق فلتر', ex:'Search: subject:invoice has:attachment'},
-    {c:'Nodes شائعة', w:4, s:null, t:'Remove Items Processed in Previous Executions', m:'وضع في Remove Duplicates بيفتكر اللي اتعالج قبل كده', ex:'Value to Dedupe On: {{ $json.link }}'}
-  ].forEach(function(v){ TERMS.push(v); });
-
-  // sprint day tags for existing terms
-  var SPRINT_TAG = {
-    'Respond to Webhook':1,'workflow':1,'node':1,'trigger':1,'execution':1,'item':1,'field':1,'expression':1,'pin data':1,'Edit Fields (Set)':1,'Webhook':1,'test vs production':1,'Manual Trigger':1,'export / import':1,'nested':1,
-    'HTTP Request':2,'IF':2,'Filter':2,'Switch':2,'Merge':2,'API':2,'endpoint':2,'GET / POST':2,'query parameter':2,'status code':2,'header':2,'body':2,'API key':2,'cURL':2,'Sort / Limit':2,
-    'credentials':3,'OAuth2':3,'token':3,'Chat ID':3,'Google Sheets Trigger':3,'polling':3,'Schedule Trigger':3,'Telegram Trigger':3,'Append / Update Row':3,'mapping':3,'cron':3,
-    'Code node':4,'Aggregate':4,'Split Out':4,'Summarize':4,'Date & Time':4,'map / filter / reduce':4,'optional chaining':4,'spread':4,'regex':4,'Remove Duplicates':4,
-    'Loop Over Items':5,'Wait':5,'Execute Workflow':5,'Error Trigger':5,'Retry On Fail':5,'On Error':5,'Error Workflow':5,'Stop and Error':5,'Executions log':5,'rate limit':5,'pagination':5,
-    'LLM':6,'prompt':6,'Chat Model':6,'Basic LLM Chain':6,'AI Agent':6,'tool':6,'structured output':6,
-    'self-hosted':7,'n8n Cloud':7,'VPS':7,'image':7,'container':7,'volume':7,'docker compose':7,'environment variable':7,'sticky note':7
-  };
-  TERMS.forEach(function(v){ if(v.s === undefined && SPRINT_TAG[v.t]) v.s = SPRINT_TAG[v.t]; });
-
-  // ---------------- library (free books + official docs) ----------------
-  // days = sprint days where the "read" part fits
+  // ---------- library (more entries: content/library/n8n.js) ----------
   var LIBRARY = [
-    // n8n
-    {c:'n8n', t:'n8n Docs: Data structure', url:'https://docs.n8n.io/data/data-structure/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[1],
-     why:'الصفحة اللي بتشرح شكل الـ items والـ json والـ binary. أهم صفحة في التوثيق كله.', read:'الصفحة كلها (10 دقايق). قارن الأمثلة باللي بتشوفه في Output بتاعك.'},
-    {c:'n8n', t:'n8n Docs: Expressions', url:'https://docs.n8n.io/code/expressions/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[1,4],
-     why:'إزاي تكتب Expressions، والمتغيرات الجاهزة زي $json و$now و$input.', read:'Expressions ← وبعدين صفحة Built-in methods and variables.'},
-    {c:'n8n', t:'n8n Course: Level 1', url:'https://docs.n8n.io/courses/level-one/', type:'كورس رسمي مجاني', lang:'EN', lvl:'مبتدئ', days:[1,2,3],
-     why:'كورس n8n الرسمي بالنص والصور، وفيه مشروع كامل وشهادة (Badge) لو خلّصته.', read:'الفصول 1–4 في اليوم 1 و2، والباقي في اليوم 3.'},
-    {c:'n8n', t:'n8n Course: Level 2', url:'https://docs.n8n.io/courses/level-two/', type:'كورس رسمي مجاني', lang:'EN', lvl:'متوسط', days:[4,5],
-     why:'البيانات المعقدة، والدمج، ومعالجة الأخطاء، وAutomating a business workflow.', read:'Understanding data structures و Processing different data types في اليوم 4، وError handling في اليوم 5.'},
-    {c:'n8n', t:'n8n Docs: HTTP Request node', url:'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[2],
-     why:'كل إعدادات نود HTTP Request: Authentication، وPagination، وImport cURL.', read:'Node parameters و Pagination.'},
-    {c:'n8n', t:'n8n Docs: Google credentials', url:'https://docs.n8n.io/integrations/builtin/credentials/google/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[3],
-     why:'خطوات إعداد OAuth لجوجل خطوة بخطوة، ولو اتزنقت في redirect_uri أو Test users.', read:'OAuth2 single service ← افتحها جنبك وانت بتعمل الإعداد.'},
-    {c:'n8n', t:'n8n Docs: Schedule Trigger', url:'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[3],
-     why:'أنواع الجدولة وCron والـ Timezone.', read:'Custom (Cron) و Common issues.'},
-    {c:'n8n', t:'n8n Docs: Code node', url:'https://docs.n8n.io/build/code-in-n8n/using-the-code-node', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[4],
-     why:'الوضعين، والمكتبات المتاحة، وإزاي ترجّع البيانات صح.', read:'الصفحة كلها + Code node cookbook.'},
-    {c:'n8n', t:'n8n Docs: Data transformation functions', url:'https://docs.n8n.io/code/builtin/data-transformation-functions/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[4],
-     why:'قايمة كاملة بالدوال الجاهزة على النصوص والأرقام والمصفوفات والتواريخ.', read:'Strings و Arrays الأول، والباقي مرجع.'},
-    {c:'n8n', t:'n8n Docs: Luxon (التواريخ)', url:'https://docs.n8n.io/code/cookbook/luxon/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[4],
-     why:'أمثلة جاهزة للتواريخ جوه n8n.', read:'الصفحة كلها، وجرّب كل مثال في Edit Fields.'},
-    {c:'n8n', t:'n8n Docs: Looping', url:'https://docs.n8n.io/flow-logic/looping/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[5],
-     why:'إمتى n8n بيلف لوحده وإمتى محتاج Loop Over Items.', read:'الصفحة كلها، وخصوصًا Node exceptions.'},
-    {c:'n8n', t:'n8n Docs: Error handling', url:'https://docs.n8n.io/flow-logic/error-handling/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[5],
-     why:'Error Workflow وError Trigger وإيه البيانات اللي بتوصلك.', read:'الصفحة كلها.'},
-    {c:'n8n', t:'n8n Docs: Sub-workflows', url:'https://docs.n8n.io/flow-logic/subworkflows/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[5],
-     why:'إزاي تقسم الـ Workflows وتبعت وتستقبل بيانات بينهم.', read:'Create a sub-workflow و Call a sub-workflow.'},
-    {c:'n8n', t:'n8n Docs: Advanced AI', url:'https://docs.n8n.io/advanced-ai/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[6],
-     why:'Chains وAgents وMemory وTools وRAG في n8n، مع Tutorial كامل.', read:'Tutorial: Build an AI workflow ← وبعدين What is an agent و RAG.'},
-    {c:'n8n', t:'n8n Docs: Docker installation', url:'https://docs.n8n.io/hosting/installation/docker/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[7],
-     why:'التشغيل الرسمي بـ Docker وDocker Compose.', read:'Starting n8n و Using with PostgreSQL و Updating.'},
-    {c:'n8n', t:'n8n Docs: Environment variables', url:'https://docs.n8n.io/hosting/configuration/environment-variables/', type:'توثيق رسمي', lang:'EN', lvl:'متقدم', days:[7],
-     why:'كل إعدادات n8n في الإنتاج.', read:'Deployment و Executions و Timezone. الباقي مرجع وقت الحاجة.'},
-    {c:'n8n', t:'n8n Docs: Webhook node', url:'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[1],
-     why:'الفرق بين Test URL وProduction URL، وطرق الرد، والمصادقة على الـ Webhook.', read:'Node parameters و Webhook URLs و Respond.'},
-    {c:'n8n', t:'n8n Docs: Built-in methods and variables', url:'https://docs.n8n.io/build/code-in-n8n/use-built-in-shortcuts', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ → متوسط', days:[1,4],
-     why:'كل المتغيرات الجاهزة زي $json و$input و$node و$execution و$vars في مكان واحد.', read:'Current node input و Output of other nodes و Date and time.'},
-    {c:'n8n', t:'n8n Docs: Splitting with conditionals', url:'https://docs.n8n.io/flow-logic/splitting/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[2],
-     why:'إمتى تستخدم IF وإمتى Switch، وإزاي الـ items بتتوزع على المسارات.', read:'الصفحة كلها (10 دقايق).'},
-    {c:'n8n', t:'n8n Docs: Merging data', url:'https://docs.n8n.io/flow-logic/merging/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[2],
-     why:'أوضاع Merge كلها: Append وCombine by fields وBy position وSQL Query.', read:'الصفحة كلها، وجرّب كل وضع على بيانات صغيرة.'},
-    {c:'n8n', t:'n8n Docs: Credentials', url:'https://docs.n8n.io/credentials/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[3],
-     why:'إزاي تضيف وتشارك وتحمي الـ Credentials، ومصادقة HTTP العامة.', read:'Add and edit credentials و Credential sharing.'},
-    {c:'n8n', t:'n8n Docs: Google Sheets node', url:'https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[3],
-     why:'كل عمليات الشيت: Get وAppend وUpdate وAppend or Update وDelete.', read:'Operations و Common issues.'},
-    {c:'n8n', t:'n8n Docs: Telegram node', url:'https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[3],
-     why:'إرسال الرسايل والصور والأزرار، والمشاكل الشائعة مع الـ Trigger.', read:'Message operations و Common issues.'},
-    {c:'n8n', t:'n8n Docs: Gmail node', url:'https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[3],
-     why:'إرسال وقراءة الإيميلات والـ Labels والـ Drafts.', read:'Message operations.'},
-    {c:'n8n', t:'n8n Docs: AI Agent node', url:'https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[6],
-     why:'إعدادات الـ Agent: System Message والأدوات والـ Memory والـ Output Parser.', read:'Node parameters و Common issues.'},
-    {c:'n8n', t:'n8n Docs: Securing n8n', url:'https://docs.n8n.io/hosting/securing/overview/', type:'توثيق رسمي', lang:'EN', lvl:'متقدم', days:[7],
-     why:'SSL والمصادقة وقفل الحاجات اللي مش محتاجها قبل ما تفتح n8n على الإنترنت.', read:'Set up SSL و Disable the API و Security audit.'},
-    {c:'n8n', t:'n8n Public API', url:'https://docs.n8n.io/api/', type:'توثيق رسمي', lang:'EN', lvl:'متقدم', days:[7],
-     why:'تتحكم في n8n نفسه بالكود: تجيب الـ Workflows وتشغلها وتعمل Backup.', read:'Authentication و API reference.'},
-    {c:'n8n', t:'n8n Docs: Keyboard shortcuts', url:'https://docs.n8n.io/keyboard-shortcuts/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[1],
-     why:'اختصارات الكيبورد اللي بتسرّع شغلك في المحرر.', read:'اطبعها أو احفظ أول 10.'},
-    {c:'n8n', t:'n8n Release notes', url:'https://docs.n8n.io/release-notes/', type:'توثيق رسمي', lang:'EN', lvl:'كل المستويات', days:[],
-     why:'n8n بيتحدّث كل أسبوع تقريبًا. هنا تعرف إيه اللي اتغير قبل ما تحدّث.', read:'اقرا ملخص آخر إصدار قبل أي تحديث للسيرفر.'},
-    {c:'n8n', t:'n8n Blog', url:'https://blog.n8n.io/', type:'مقالات', lang:'EN', lvl:'كل المستويات', days:[],
-     why:'دروس وحالات استخدام حقيقية من فريق n8n.', read:'مقال في الأسبوع في موضوع بتتعلمه.'},
-    {c:'n8n', t:'n8n YouTube', url:'https://www.youtube.com/@n8n-io', type:'فيديوهات', lang:'EN', lvl:'كل المستويات', days:[],
-     why:'القناة الرسمية: كورسات مبتدئين ومتقدمين وشرح المميزات الجديدة.', read:'قايمة Beginner Course الأول.'},
-    {c:'n8n', t:'n8n on GitHub', url:'https://github.com/n8n-io/n8n', type:'كود مفتوح', lang:'EN', lvl:'متقدم', days:[],
-     why:'كود n8n نفسه، والـ Issues اللي فيها حلول لمشاكل كتير.', read:'دوّر في Issues على رسالة الخطأ لو المنتدى مفيهوش حل.'},
-    {c:'n8n', t:'Self-hosted AI Starter Kit', url:'https://github.com/n8n-io/self-hosted-ai-starter-kit', type:'قالب جاهز', lang:'EN', lvl:'متقدم', days:[],
-     why:'Docker Compose رسمي فيه n8n وموديل AI محلي وقاعدة Vector، كله على جهازك.', read:'README وجرّبه بعد ما تخلص أسبوع Docker.'},
-    {c:'n8n', t:'n8n Workflow Templates', url:'https://n8n.io/workflows/', type:'مكتبة أمثلة', lang:'EN', lvl:'كل المستويات', days:[2,6,7],
-     why:'آلاف الـ Workflows الجاهزة. أحسن طريقة تتعلم بيها إزاي المحترفين بيبنوا.', read:'كل يوم: افتح Template واحد في نفس موضوع اليوم، واستورده، واقرا كل نود فيه.'},
-    {c:'n8n', t:'n8n Community Forum', url:'https://community.n8n.io/', type:'منتدى', lang:'EN', lvl:'كل المستويات', days:[],
-     why:'أي خطأ هتقابله غالبًا حد سأل عنه قبلك.', read:'الصق رسالة الخطأ بالإنجليزي كاملة في البحث.'},
-    // JavaScript
-    {c:'JavaScript', t:'Eloquent JavaScript', url:'https://eloquentjavascript.net/', type:'كتاب مجاني', lang:'EN', lvl:'مبتدئ → متوسط', days:[4],
-     why:'من أشهر كتب JavaScript، ومتاح كامل أونلاين مجانًا من المؤلف.', read:'الفصول 1–5: القيم، والدوال، وData Structures، وHigher-order functions (map/filter/reduce).'},
-    {c:'JavaScript', t:'The Modern JavaScript Tutorial', url:'https://javascript.info/', type:'كتاب تفاعلي مجاني', lang:'EN', lvl:'مبتدئ → متقدم', days:[4],
-     why:'شرح منظم جدًا بأمثلة وتمارين بعد كل درس.', read:'Part 1: الفصول 2 و4 و5 (Fundamentals، Objects، Data types). وابدأ بصفحة Array methods.'},
-    {c:'JavaScript', t:'javascript.info: Array methods', url:'https://javascript.info/array-methods', type:'درس', lang:'EN', lvl:'مبتدئ', days:[4],
-     why:'map وfilter وreduce وsort وfind بالتفصيل، وهي 80% من شغل Code node.', read:'الصفحة كلها + التمارين في الآخر.'},
-    {c:'JavaScript', t:'MDN JavaScript Guide', url:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide', type:'توثيق رسمي', lang:'EN', lvl:'كل المستويات', days:[],
-     why:'المرجع الأدق لأي دالة أو مفهوم في JavaScript.', read:'مرجع: دوّر فيه على أي دالة مش فاهمها.'},
-    {c:'JavaScript', t:"You Don't Know JS Yet", url:'https://github.com/getify/You-Dont-Know-JS', type:'سلسلة كتب مجانية', lang:'EN', lvl:'متقدم', days:[],
-     why:'لما تحب تفهم JavaScript من جوه: scope وclosures والـ objects.', read:'بعد الـ 12 أسبوع: Get Started ← Scope & Closures.'},
-    {c:'JavaScript', t:'MDN JavaScript Reference', url:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference', type:'مرجع رسمي', lang:'EN', lvl:'كل المستويات', days:[4],
-     why:'صفحة لكل دالة: Array وString وObject وDate وJSON، بأمثلة تجربها.', read:'Standard built-in objects ← Array و String.'},
-    {c:'JavaScript', t:'Luxon Docs', url:'https://moment.github.io/luxon/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[4],
-     why:'مكتبة التواريخ اللي n8n بيستخدمها في $now و$today.', read:'A quick tour و Formatting.'},
-    {c:'JavaScript', t:'freeCodeCamp Curriculum', url:'https://www.freecodecamp.org/learn/', type:'كورس تفاعلي مجاني', lang:'EN', lvl:'مبتدئ → متوسط', days:[],
-     why:'آلاف التمارين الصغيرة في JavaScript وPython، وشهادات مجانية.', read:'JavaScript Algorithms and Data Structures: جزء Basic JavaScript.'},
-    {c:'JavaScript', t:'Exercism: JavaScript', url:'https://exercism.org/tracks/javascript', type:'تمارين مجانية', lang:'EN', lvl:'مبتدئ → متوسط', days:[],
-     why:'تمارين بتتصحح لوحدها، وممكن تطلب مراجعة من مرشد متطوع.', read:'تمرين أو اتنين في اليوم بعد الأسبوع المكثّف.'},
-    // Python
-    {c:'Python', t:'Automate the Boring Stuff with Python', url:'https://automatetheboringstuff.com/', type:'كتاب مجاني', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'كتاب أتمتة بـ Python، يعني نفس عقلية n8n بس بالكود. متاح كامل أونلاين.', read:'الفصول 1–6 (الأساسيات) في الأسبوع 3–4 من خطة الـ 12، و«Web Scraping» و«JSON/CSV» في الأسبوع 7.'},
-    {c:'Python', t:'Python for Everybody', url:'https://www.py4e.com/book', type:'كتاب + كورس مجاني', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'كتاب وفيديوهات Dr. Chuck، ومناسب جدًا لو أول لغة ليك.', read:'الفصول 1–10، وبعدين 12 (Networked programs) و13 (Web services / JSON).'},
-    {c:'Python', t:'Think Python (3rd edition)', url:'https://greenteapress.com/wp/think-python-3rd-edition/', type:'كتاب مجاني', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'بيعلّمك تفكر زي المبرمج مش بس تحفظ Syntax.', read:'الفصول 1–11 على مدار أسابيع Python في الخطة.'},
-    {c:'Python', t:'The Python Tutorial (الرسمي)', url:'https://docs.python.org/3/tutorial/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ → متوسط', days:[],
-     why:'التوثيق الرسمي، ومختصر ودقيق.', read:'الأقسام 3–8 و10 (Standard Library).'},
-    {c:'Python', t:'CS50P: Introduction to Programming with Python', url:'https://cs50.harvard.edu/python/', type:'كورس مجاني', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'كورس هارفارد المجاني لـ Python بفيديوهات ومسائل وشهادة مجانية.', read:'محاضرة في الأسبوع مع أسابيع Python في الخطة.'},
-    {c:'Python', t:'A Byte of Python', url:'https://python.swaroopch.com/', type:'كتاب مجاني', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'كتاب قصير وبسيط جدًا، مناسب لو عايز تخلص الأساسيات بسرعة.', read:'من Basics لحد Data Structures.'},
-    {c:'Python', t:'Beyond the Basic Stuff with Python', url:'https://inventwithpython.com/beyond/', type:'كتاب مجاني', lang:'EN', lvl:'متوسط', days:[],
-     why:'الخطوة بعد Automate the Boring Stuff: كود نضيف، وأخطاء شائعة، وأدوات.', read:'بعد الـ 12 أسبوع: Code formatting و Common Python gotchas.'},
-    {c:'Python', t:'Python Standard Library', url:'https://docs.python.org/3/library/', type:'مرجع رسمي', lang:'EN', lvl:'متوسط', days:[],
-     why:'مرجع كل المكتبات اللي جاية مع Python: json وcsv وdatetime وre وpathlib.', read:'json و csv و datetime وقت الحاجة.'},
-    {c:'Python', t:'Requests Docs', url:'https://requests.readthedocs.io/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'أشهر مكتبة Python لنداء الـ APIs، نفس اللي بتعمله HTTP Request في n8n.', read:'Quickstart (20 دقيقة).'},
-    {c:'Python', t:'Real Python', url:'https://realpython.com/', type:'مقالات', lang:'EN', lvl:'مبتدئ → متقدم', days:[],
-     why:'مقالات ودروس Python مفصلة لكل موضوع تقريبًا.', read:'دوّر على الموضوع اللي بتتعلمه (مثلاً: python requests).'},
-    {c:'Python', t:'Exercism: Python', url:'https://exercism.org/tracks/python', type:'تمارين مجانية', lang:'EN', lvl:'مبتدئ → متوسط', days:[],
-     why:'تمارين Python بتتصحح لوحدها مع مراجعة من مرشدين.', read:'تمرين في اليوم في أسابيع Python.'},
-    // Web / HTTP / JSON
-    {c:'HTTP وJSON', t:'MDN: An overview of HTTP', url:'https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview', type:'توثيق', lang:'EN', lvl:'مبتدئ', days:[2],
-     why:'أوضح شرح لإزاي الطلب والرد بيشتغلوا.', read:'الصفحة كلها (15 دقيقة).'},
-    {c:'HTTP وJSON', t:'MDN: HTTP status codes', url:'https://developer.mozilla.org/en-US/docs/Web/HTTP/Status', type:'مرجع', lang:'EN', lvl:'مبتدئ', days:[2],
-     why:'معنى كل status code.', read:'اقرا 2xx و4xx كويس، والباقي مرجع.'},
-    {c:'HTTP وJSON', t:'JSON.org', url:'https://www.json.org/json-en.html', type:'مواصفة رسمية', lang:'EN', lvl:'مبتدئ', days:[1],
-     why:'الصفحة الرسمية لصيغة JSON بالرسومات.', read:'الرسومات بس (5 دقايق)، وهتفهم ليه JSON بيرفض فاصلة زيادة.'},
-    {c:'HTTP وJSON', t:'crontab.guru', url:'https://crontab.guru/', type:'أداة', lang:'EN', lvl:'مبتدئ', days:[3],
-     why:'بتكتب Cron وبيشرحهولك بالإنجليزي على طول.', read:'جرّب فيه كل الـ Cron اللي في اليوم 3.'},
-    {c:'HTTP وJSON', t:'MDN: Structuring content with HTML', url:'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content', type:'كورس مجاني', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'أساس HTML عشان الـ Scraping وإيميلات HTML.', read:'الوحدات الأولى لحد Lists وLinks.'},
-    {c:'HTTP وJSON', t:'CSS Diner', url:'https://flukeout.github.io/', type:'لعبة تعليمية', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'بتتعلم CSS selectors وانت بتلعب، ومفيدة لنود HTML.', read:'المراحل 1–20.'},
-    {c:'HTTP وJSON', t:'MDN: HTTP request methods', url:'https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods', type:'مرجع', lang:'EN', lvl:'مبتدئ', days:[2],
-     why:'GET وPOST وPUT وPATCH وDELETE: كل واحد بيعمل إيه.', read:'الصفحة الرئيسية + GET و POST.'},
-    {c:'HTTP وJSON', t:'Postman Learning Center', url:'https://learning.postman.com/', type:'توثيق ودروس', lang:'EN', lvl:'مبتدئ → متوسط', days:[2],
-     why:'تجرّب أي API قبل ما تبنيه في n8n، وتفهم المصادقة والـ Headers.', read:'Getting started ← Sending your first request.'},
-    {c:'HTTP وJSON', t:'Everything curl', url:'https://everything.curl.dev/', type:'كتاب مجاني', lang:'EN', lvl:'متوسط', days:[2],
-     why:'الكتاب الرسمي لـ curl من صاحبه. مفيد لأن n8n بيستورد أوامر cURL.', read:'HTTP with curl ← Method و Post و Headers.'},
-    {c:'HTTP وJSON', t:'JSONPlaceholder', url:'https://jsonplaceholder.typicode.com/', type:'API تجريبي', lang:'EN', lvl:'مبتدئ', days:[2],
-     why:'API مجاني ببيانات وهمية تتدرب عليه من غير تسجيل.', read:'Resources و Routes: جرّب كل واحد في HTTP Request.'},
-    {c:'HTTP وJSON', t:'httpbin', url:'https://httpbin.org/', type:'API تجريبي', lang:'EN', lvl:'مبتدئ', days:[2,5],
-     why:'بيرجعلك الطلب اللي بعته زي ما هو، وبيطلّع أي status code تطلبه عشان تجرّب الأخطاء.', read:'/anything و /status/500 و /delay/5.'},
-    {c:'HTTP وJSON', t:'Webhook.site', url:'https://webhook.site/', type:'أداة', lang:'EN', lvl:'مبتدئ', days:[1],
-     why:'رابط مؤقت يستقبل أي طلب ويوريك محتواه. ممتاز تختبر بيه اللي n8n بيبعته.', read:'افتحه وابعتله من HTTP Request وشوف الـ Body والـ Headers.'},
-    {c:'HTTP وJSON', t:'Public APIs', url:'https://github.com/public-apis/public-apis', type:'قايمة مجانية', lang:'EN', lvl:'كل المستويات', days:[2],
-     why:'مئات الـ APIs المجانية مقسمة حسب الموضوع، عشان تلاقي بيانات لمشاريعك.', read:'اختار API من غير Auth وابني عليه Workflow.'},
-    {c:'HTTP وJSON', t:'JSONLint', url:'https://jsonlint.com/', type:'أداة', lang:'EN', lvl:'مبتدئ', days:[1],
-     why:'بيقولك فين الغلط بالظبط في JSON.', read:'الصق أي JSON مش شغال وشوف السطر اللي فيه المشكلة.'},
-    // SQL
-    {c:'SQL', t:'SQLBolt', url:'https://sqlbolt.com/', type:'دروس تفاعلية', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'بتكتب SQL في المتصفح وتشوف النتيجة على طول.', read:'الدروس 1–12 في الأسبوع 8 من الخطة.'},
-    {c:'SQL', t:'Select Star SQL', url:'https://selectstarsql.com/', type:'كتاب تفاعلي مجاني', lang:'EN', lvl:'مبتدئ → متوسط', days:[],
-     why:'كتاب SQL كامل على بيانات حقيقية، وبتحل جوه الصفحة.', read:'بعد SQLBolt، الكتاب كله.'},
-    {c:'SQL', t:'PostgreSQL Tutorial (الرسمي)', url:'https://www.postgresql.org/docs/current/tutorial.html', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[],
-     why:'Postgres هي القاعدة اللي n8n بيستخدمها في الإنتاج، وبتشتغل معاها كتير.', read:'Part I: The SQL Language (الفصول 2 و3).'},
-    {c:'SQL', t:'SQLZoo', url:'https://sqlzoo.net/', type:'دروس تفاعلية', lang:'EN', lvl:'مبتدئ → متوسط', days:[],
-     why:'تمارين SQL متدرجة على بيانات حقيقية، وفيه JOIN كتير.', read:'SELECT basics لحد JOIN.'},
-    {c:'SQL', t:'PostgreSQL Exercises', url:'https://pgexercises.com/', type:'تمارين مجانية', lang:'EN', lvl:'متوسط', days:[],
-     why:'تمارين على Postgres بالظبط، من البسيط للـ Aggregates والـ Window functions.', read:'Simple SQL Queries ← Joins ← Aggregation.'},
-    // Git / Linux
-    {c:'Git وLinux', t:'Pro Git', url:'https://git-scm.com/book/en/v2', type:'كتاب مجاني', lang:'EN', lvl:'مبتدئ → متقدم', days:[],
-     why:'الكتاب الرسمي لـ Git، ومتاح مجانًا على موقع Git.', read:'الفصول 1–3 (Getting Started، Basics، Branching) في الأسبوع 1 من الخطة.'},
-    {c:'Git وLinux', t:'Learn Git Branching', url:'https://learngitbranching.js.org/', type:'تفاعلي', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'بتتعلم Git بالرسم وانت بتكتب الأوامر.', read:'Main: Introduction Sequence كلها.'},
-    {c:'Git وLinux', t:'The Linux Command Line', url:'https://linuxcommand.org/tlcl.php', type:'كتاب مجاني (PDF)', lang:'EN', lvl:'مبتدئ', days:[7],
-     why:'مرجع أوامر لينكس، وهتحتاجه لما تستضيف n8n على VPS.', read:'Part 1 (الفصول 1–10) قبل ما تدخل أي سيرفر.'},
-    {c:'Git وLinux', t:'GitHub Skills', url:'https://skills.github.com/', type:'كورسات تفاعلية مجانية', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'كورسات GitHub الرسمية جوه repo حقيقي: أول repo وPull Request وMarkdown وGitHub Pages.', read:'Introduction to GitHub ← Communicate using Markdown.'},
-    {c:'Git وLinux', t:'GitHub Docs: Get started', url:'https://docs.github.com/en/get-started', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'التوثيق الرسمي لـ GitHub: الحساب والـ repos والمصادقة.', read:'Quickstart ← Hello World.'},
-    {c:'Git وLinux', t:'Oh Shit, Git!?!', url:'https://ohshitgit.com/', type:'دليل', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'حلول سريعة لأشهر الغلطات في Git (commit غلط، branch غلط، وهكذا).', read:'اقراها مرة، وارجعلها وقت المشكلة.'},
-    {c:'Git وLinux', t:'PowerShell 101 (Microsoft Learn)', url:'https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction', type:'كتاب رسمي مجاني', lang:'EN', lvl:'مبتدئ', days:[],
-     why:'كتاب Microsoft الرسمي لـ PowerShell، الطرفية اللي على ويندوز.', read:'الفصول 1–3.'},
-    {c:'Git وLinux', t:'Linux Journey', url:'https://linuxjourney.com/', type:'دروس مجانية', lang:'EN', lvl:'مبتدئ', days:[7],
-     why:'دروس لينكس قصيرة ومرتبة بتمارين.', read:'Grasshopper: Command Line و Text-Fu.'},
-    {c:'Git وLinux', t:'explainshell', url:'https://explainshell.com/', type:'أداة', lang:'EN', lvl:'مبتدئ', days:[7],
-     why:'تلصق أي أمر لينكس وبيشرحلك كل جزء فيه.', read:'جرّب فيه أي أمر Docker أو لينكس قبل ما تشغله على السيرفر.'},
-    // Docker
-    {c:'Docker', t:'Docker for Beginners (Docker Curriculum)', url:'https://docker-curriculum.com/', type:'دليل مجاني', lang:'EN', lvl:'مبتدئ', days:[7],
-     why:'شرح Docker من الصفر بمثال عملي.', read:'Introduction و Getting Started و Docker Compose.'},
-    {c:'Docker', t:'Docker Docs: Get started', url:'https://docs.docker.com/get-started/', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ', days:[7],
-     why:'التوثيق الرسمي: images وcontainers وvolumes.', read:'Docker concepts: The basics.'},
-    {c:'Docker', t:'Docker Compose Docs', url:'https://docs.docker.com/compose/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[7],
-     why:'ملف docker-compose.yml بالتفصيل: services وvolumes وnetworks وenv.', read:'How Compose works و Quickstart.'},
-    {c:'Docker', t:'Play with Docker', url:'https://labs.play-with-docker.com/', type:'معمل أونلاين', lang:'EN', lvl:'مبتدئ', days:[7],
-     why:'سيرفر Docker مجاني في المتصفح لمدة 4 ساعات، تجرّب من غير ما تثبّت حاجة.', read:'اعمل Instance وشغّل n8n بأمر docker run.'},
-    {c:'Docker', t:'Caddy Docs', url:'https://caddyserver.com/docs/', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[7],
-     why:'أسهل Reverse Proxy بيعمل HTTPS لوحده قدّام n8n على الـ VPS.', read:'Getting Started ← Reverse proxy quick-start.'},
-    // Regex
-    {c:'Regex', t:'RegexOne', url:'https://regexone.com/', type:'دروس تفاعلية', lang:'EN', lvl:'مبتدئ', days:[4],
-     why:'Regex خطوة بخطوة بتمارين.', read:'الدروس 1–10 (ساعة واحدة).'},
-    {c:'Regex', t:'regex101', url:'https://regex101.com/', type:'أداة', lang:'EN', lvl:'كل المستويات', days:[4],
-     why:'بتجرّب أي نمط وبيشرحلك كل جزء فيه.', read:'اختار Flavor = ECMAScript (JavaScript) عشان يطابق n8n.'},
-    {c:'Regex', t:'Regular-Expressions.info', url:'https://www.regular-expressions.info/', type:'مرجع', lang:'EN', lvl:'متوسط', days:[],
-     why:'أشمل مرجع Regex مجاني.', read:'Quick Start ← وبعدين مرجع.'},
-    {c:'Regex', t:'MDN: Regular expressions', url:'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions', type:'توثيق', lang:'EN', lvl:'مبتدئ → متوسط', days:[4],
-     why:'Regex في JavaScript بالظبط، نفس اللي بتكتبه في Code node والـ Expressions.', read:'Writing a regular expression pattern و Using regular expressions.'},
-    {c:'Regex', t:'Python Regex HOWTO', url:'https://docs.python.org/3/howto/regex.html', type:'توثيق رسمي', lang:'EN', lvl:'متوسط', days:[],
-     why:'Regex في Python بمكتبة re.', read:'Simple Patterns و Using Regular Expressions.'},
-    // AI
-    {c:'AI', t:'Anthropic: Prompt engineering', url:'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ → متوسط', days:[6],
-     why:'قواعد كتابة Prompt واضح: الدور، والأمثلة، وشكل الرد.', read:'Be clear and direct و Use examples و Prefill / structured output.'},
-    {c:'AI', t:'Prompt Engineering Interactive Tutorial', url:'https://github.com/anthropics/prompt-eng-interactive-tutorial', type:'كورس مجاني', lang:'EN', lvl:'مبتدئ', days:[6],
-     why:'كورس Prompting عملي من Anthropic بتمارين.', read:'الفصول 1–6 في اليوم 6، والباقي بعد الأسبوع.'},
-    {c:'AI', t:'Anthropic Courses', url:'https://github.com/anthropics/courses', type:'كورسات مجانية', lang:'EN', lvl:'مبتدئ → متوسط', days:[6],
-     why:'كورسات Anthropic الرسمية: أساسيات الـ API، والـ Prompting، والـ Tool use.', read:'Anthropic API fundamentals ← Tool use.'},
-    {c:'AI', t:'OpenAI: Prompt engineering guide', url:'https://platform.openai.com/docs/guides/prompt-engineering', type:'توثيق رسمي', lang:'EN', lvl:'مبتدئ → متوسط', days:[6],
-     why:'نصايح Prompting من OpenAI، ومفيدة لو بتستخدم موديلات OpenAI في n8n.', read:'الصفحة كلها.'},
-    {c:'AI', t:'Prompt Engineering Guide', url:'https://www.promptingguide.ai/', type:'دليل مجاني', lang:'EN', lvl:'مبتدئ → متقدم', days:[6],
-     why:'دليل مجتمعي شامل لكل تقنيات الـ Prompting والـ Agents والـ RAG.', read:'Introduction و Prompting Techniques.'},
-    {c:'AI', t:'Hugging Face LLM Course', url:'https://huggingface.co/learn/llm-course', type:'كورس مجاني', lang:'EN', lvl:'متوسط → متقدم', days:[],
-     why:'لو حابب تفهم الموديلات من جوه: Transformers وTokenizers والـ Fine-tuning.', read:'بعد الـ 12 أسبوع: الفصل 1.'},
-    {c:'AI', t:'Google Machine Learning Crash Course', url:'https://developers.google.com/machine-learning/crash-course', type:'كورس مجاني', lang:'EN', lvl:'متوسط', days:[],
-     why:'أساسيات تعلم الآلة من Google بفيديوهات وتمارين تفاعلية.', read:'بعد الـ 12 أسبوع، لو حابب تتعمق.'},
-    // Arabic
-    {c:'عربي', t:'موسوعة حسوب', url:'https://wiki.hsoub.com/', type:'توثيق مترجم', lang:'عربي', lvl:'كل المستويات', days:[],
-     why:'توثيق مترجم للعربي لـ JavaScript وPython وSQL وHTML وCSS وغيرهم.', read:'افتحها جنب المرجع الإنجليزي لما تحتاج توضيح بالعربي.'},
-    {c:'عربي', t:'موسوعة حسوب: JavaScript', url:'https://wiki.hsoub.com/JavaScript', type:'توثيق مترجم', lang:'عربي', lvl:'مبتدئ → متوسط', days:[4],
-     why:'دوال المصفوفات والنصوص بالعربي.', read:'Array و String ← map وfilter وreduce.'},
-    {c:'عربي', t:'موسوعة حسوب: Python', url:'https://wiki.hsoub.com/Python', type:'توثيق مترجم', lang:'عربي', lvl:'مبتدئ', days:[],
-     why:'مرجع Python بالعربي.', read:'الأنواع الأساسية، والقوائم، والقواميس.'},
-    {c:'عربي', t:'موسوعة حسوب: SQL', url:'https://wiki.hsoub.com/SQL', type:'توثيق مترجم', lang:'عربي', lvl:'مبتدئ', days:[],
-     why:'أوامر SQL بالعربي.', read:'SELECT و WHERE و JOIN و GROUP BY.'},
-    {c:'عربي', t:'كتب أكاديمية حسوب المجانية', url:'https://academy.hsoub.com/files/', type:'كتب مجانية', lang:'عربي', lvl:'كل المستويات', days:[],
-     why:'كتب برمجة مجانية بالعربي (PDF) في Python وJavaScript ولينكس وقواعد البيانات وغيرها.', read:'دوّر على كتاب Python أو JavaScript أو لينكس، ونزّله كمرجع عربي جنب الإنجليزي.'},
-    {c:'عربي', t:'أكاديمية حسوب: مقالات البرمجة', url:'https://academy.hsoub.com/programming/', type:'مقالات', lang:'عربي', lvl:'كل المستويات', days:[],
-     why:'آلاف المقالات والدروس المترجمة والمكتوبة بالعربي في كل لغات البرمجة.', read:'دوّر على موضوع اليوم بالعربي بعد ما تقراه بالإنجليزي.'},
-    {c:'عربي', t:'Elzero Web School', url:'https://www.youtube.com/@ElzeroWebSchool', type:'فيديوهات', lang:'عربي', lvl:'مبتدئ → متوسط', days:[],
-     why:'من أشهر القنوات العربية: كورسات كاملة في JavaScript وPython وGit وHTML/CSS.', read:'قايمة JavaScript أو Python: فيديو أو اتنين في اليوم مع أسبوع اللغة.'},
-    {c:'عربي', t:'محارة تك (ITI)', url:'https://maharatech.gov.eg/', type:'كورسات مجانية', lang:'عربي', lvl:'مبتدئ → متوسط', days:[],
-     why:'منصة معهد تكنولوجيا المعلومات المصري: كورسات برمجة مجانية بالعربي وشهادات.', read:'دوّر على Python أو JavaScript أو Linux.'},
-    {c:'عربي', t:'إدراك', url:'https://www.edraak.org/', type:'كورسات مجانية', lang:'عربي', lvl:'مبتدئ', days:[],
-     why:'منصة كورسات عربية مجانية، وفيها مسارات برمجة ومهارات رقمية.', read:'قسم التكنولوجيا والبرمجة.'},
-    {c:'عربي', t:'سطر', url:'https://satr.codes/', type:'كورسات مجانية', lang:'عربي', lvl:'مبتدئ', days:[],
-     why:'منصة عربية مجانية لتعلم البرمجة بمسارات في Python وJavaScript والويب.', read:'مسار Python أو JavaScript للمبتدئين.'}
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Data structure',
+      url: 'https://docs.n8n.io/data/data-structure/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1],
+      why: {ar: 'الصفحة اللي بتشرح شكل الـ items والـ json والـ binary. أهم صفحة في التوثيق كله.', en: 'The page that explains the shape of items, json and binary. The most important page in the whole documentation.'},
+      read: {ar: 'الصفحة كلها (10 دقايق). قارن الأمثلة باللي بتشوفه في Output بتاعك.', en: 'The whole page (10 minutes). Compare the examples with what you see in your own output.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Expressions',
+      url: 'https://docs.n8n.io/code/expressions/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1, 4],
+      why: {ar: 'إزاي تكتب Expressions، والمتغيرات الجاهزة زي $json و$now و$input.', en: 'How to write expressions, and built-in variables like $json, $now and $input.'},
+      read: {ar: 'Expressions ← وبعدين صفحة Built-in methods and variables.', en: 'Expressions → then the Built-in methods and variables page.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Course: Level 1',
+      url: 'https://docs.n8n.io/courses/level-one/',
+      type: {ar: 'كورس رسمي مجاني', en: 'Free official course'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1, 2, 3],
+      why: {ar: 'كورس n8n الرسمي بالنص والصور، وفيه مشروع كامل وشهادة (Badge) لو خلّصته.', en: 'n8n\'s official course in text and screenshots, with a complete project and a badge when you finish.'},
+      read: {ar: 'الفصول 1–4 في اليوم 1 و2، والباقي في اليوم 3.', en: 'Chapters 1–4 on days 1 and 2, and the rest on day 3.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Course: Level 2',
+      url: 'https://docs.n8n.io/courses/level-two/',
+      type: {ar: 'كورس رسمي مجاني', en: 'Free official course'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [4, 5],
+      why: {ar: 'البيانات المعقدة، والدمج، ومعالجة الأخطاء، وAutomating a business workflow.', en: 'Complex data, merging, error handling, and automating a business workflow.'},
+      read: {ar: 'Understanding data structures و Processing different data types في اليوم 4، وError handling في اليوم 5.', en: 'Understanding data structures and Processing different data types on day 4, and Error handling on day 5.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: HTTP Request node',
+      url: 'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [2],
+      why: {ar: 'كل إعدادات نود HTTP Request: Authentication، وPagination، وImport cURL.', en: 'Every HTTP Request node setting: Authentication, Pagination and Import cURL.'},
+      read: {ar: 'Node parameters و Pagination.', en: 'Node parameters and Pagination.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Google credentials',
+      url: 'https://docs.n8n.io/integrations/builtin/credentials/google/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [3],
+      why: {ar: 'خطوات إعداد OAuth لجوجل خطوة بخطوة، ولو اتزنقت في redirect_uri أو Test users.', en: 'Step-by-step Google OAuth setup, and help if you get stuck on redirect_uri or Test users.'},
+      read: {ar: 'OAuth2 single service ← افتحها جنبك وانت بتعمل الإعداد.', en: 'OAuth2 single service → keep it open beside you while you set up.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Schedule Trigger',
+      url: 'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [3],
+      why: {ar: 'أنواع الجدولة وCron والـ Timezone.', en: 'Schedule types, cron and the time zone.'},
+      read: {ar: 'Custom (Cron) و Common issues.', en: 'Custom (Cron) and Common issues.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Code node',
+      url: 'https://docs.n8n.io/build/code-in-n8n/using-the-code-node',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [4],
+      why: {ar: 'الوضعين، والمكتبات المتاحة، وإزاي ترجّع البيانات صح.', en: 'The two modes, the available libraries, and how to return data correctly.'},
+      read: {ar: 'الصفحة كلها + Code node cookbook.', en: 'The whole page + the Code node cookbook.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Data transformation functions',
+      url: 'https://docs.n8n.io/code/builtin/data-transformation-functions/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [4],
+      why: {ar: 'قايمة كاملة بالدوال الجاهزة على النصوص والأرقام والمصفوفات والتواريخ.', en: 'A full list of built-in functions for strings, numbers, arrays and dates.'},
+      read: {ar: 'Strings و Arrays الأول، والباقي مرجع.', en: 'Strings and Arrays first; the rest is reference.'}
+    },
+    {
+      c: 'n8n',
+      t: {ar: 'n8n Docs: Luxon (التواريخ)', en: 'n8n Docs: Luxon (dates)'},
+      url: 'https://docs.n8n.io/code/cookbook/luxon/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [4],
+      why: {ar: 'أمثلة جاهزة للتواريخ جوه n8n.', en: 'Ready-made date examples inside n8n.'},
+      read: {ar: 'الصفحة كلها، وجرّب كل مثال في Edit Fields.', en: 'The whole page, and try every example in Edit Fields.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Looping',
+      url: 'https://docs.n8n.io/flow-logic/looping/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [5],
+      why: {ar: 'إمتى n8n بيلف لوحده وإمتى محتاج Loop Over Items.', en: 'When n8n loops on its own and when you need Loop Over Items.'},
+      read: {ar: 'الصفحة كلها، وخصوصًا Node exceptions.', en: 'The whole page, especially Node exceptions.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Error handling',
+      url: 'https://docs.n8n.io/flow-logic/error-handling/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [5],
+      why: {ar: 'Error Workflow وError Trigger وإيه البيانات اللي بتوصلك.', en: 'Error Workflow, Error Trigger and the data you receive.'},
+      read: {ar: 'الصفحة كلها.', en: 'The whole page.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Sub-workflows',
+      url: 'https://docs.n8n.io/flow-logic/subworkflows/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [5],
+      why: {ar: 'إزاي تقسم الـ Workflows وتبعت وتستقبل بيانات بينهم.', en: 'How to split workflows and pass data between them.'},
+      read: {ar: 'Create a sub-workflow و Call a sub-workflow.', en: 'Create a sub-workflow and Call a sub-workflow.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Advanced AI',
+      url: 'https://docs.n8n.io/advanced-ai/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [6],
+      why: {ar: 'Chains وAgents وMemory وTools وRAG في n8n، مع Tutorial كامل.', en: 'Chains, agents, memory, tools and RAG in n8n, with a complete tutorial.'},
+      read: {ar: 'Tutorial: Build an AI workflow ← وبعدين What is an agent و RAG.', en: 'Tutorial: Build an AI workflow → then What is an agent and RAG.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Docker installation',
+      url: 'https://docs.n8n.io/hosting/installation/docker/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [7],
+      why: {ar: 'التشغيل الرسمي بـ Docker وDocker Compose.', en: 'The official way to run it with Docker and Docker Compose.'},
+      read: {ar: 'Starting n8n و Using with PostgreSQL و Updating.', en: 'Starting n8n, Using with PostgreSQL, and Updating.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Environment variables',
+      url: 'https://docs.n8n.io/hosting/configuration/environment-variables/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متقدم', en: 'Advanced'},
+      days: [7],
+      why: {ar: 'كل إعدادات n8n في الإنتاج.', en: 'Every n8n setting for production.'},
+      read: {ar: 'Deployment و Executions و Timezone. الباقي مرجع وقت الحاجة.', en: 'Deployment, Executions and Timezone. The rest is reference for when you need it.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Webhook node',
+      url: 'https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1],
+      why: {ar: 'الفرق بين Test URL وProduction URL، وطرق الرد، والمصادقة على الـ Webhook.', en: 'The difference between the Test URL and Production URL, how to respond, and webhook authentication.'},
+      read: {ar: 'Node parameters و Webhook URLs و Respond.', en: 'Node parameters, Webhook URLs and Respond.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Built-in methods and variables',
+      url: 'https://docs.n8n.io/build/code-in-n8n/use-built-in-shortcuts',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [1, 4],
+      why: {ar: 'كل المتغيرات الجاهزة زي $json و$input و$node و$execution و$vars في مكان واحد.', en: 'Every built-in variable, like $json, $input, $node, $execution and $vars, in one place.'},
+      read: {ar: 'Current node input و Output of other nodes و Date and time.', en: 'Current node input, Output of other nodes, and Date and time.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Splitting with conditionals',
+      url: 'https://docs.n8n.io/flow-logic/splitting/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [2],
+      why: {ar: 'إمتى تستخدم IF وإمتى Switch، وإزاي الـ items بتتوزع على المسارات.', en: 'When to use IF and when to use Switch, and how items are routed to branches.'},
+      read: {ar: 'الصفحة كلها (10 دقايق).', en: 'The whole page (10 minutes).'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Merging data',
+      url: 'https://docs.n8n.io/flow-logic/merging/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [2],
+      why: {ar: 'أوضاع Merge كلها: Append وCombine by fields وBy position وSQL Query.', en: 'Every Merge mode: Append, Combine by fields, By position and SQL Query.'},
+      read: {ar: 'الصفحة كلها، وجرّب كل وضع على بيانات صغيرة.', en: 'The whole page, and try each mode on a small dataset.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Credentials',
+      url: 'https://docs.n8n.io/credentials/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [3],
+      why: {ar: 'إزاي تضيف وتشارك وتحمي الـ Credentials، ومصادقة HTTP العامة.', en: 'How to add, share and protect credentials, plus generic HTTP authentication.'},
+      read: {ar: 'Add and edit credentials و Credential sharing.', en: 'Add and edit credentials, and Credential sharing.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Google Sheets node',
+      url: 'https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.googlesheets/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [3],
+      why: {ar: 'كل عمليات الشيت: Get وAppend وUpdate وAppend or Update وDelete.', en: 'Every sheet operation: Get, Append, Update, Append or Update, and Delete.'},
+      read: {ar: 'Operations و Common issues.', en: 'Operations and Common issues.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Telegram node',
+      url: 'https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.telegram/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [3],
+      why: {ar: 'إرسال الرسايل والصور والأزرار، والمشاكل الشائعة مع الـ Trigger.', en: 'Sending messages, photos and buttons, plus common Trigger issues.'},
+      read: {ar: 'Message operations و Common issues.', en: 'Message operations and Common issues.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Gmail node',
+      url: 'https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [3],
+      why: {ar: 'إرسال وقراءة الإيميلات والـ Labels والـ Drafts.', en: 'Sending and reading emails, labels and drafts.'},
+      read: 'Message operations.'
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: AI Agent node',
+      url: 'https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.agent/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [6],
+      why: {ar: 'إعدادات الـ Agent: System Message والأدوات والـ Memory والـ Output Parser.', en: 'Agent settings: System Message, tools, memory and the Output Parser.'},
+      read: {ar: 'Node parameters و Common issues.', en: 'Node parameters and Common issues.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Securing n8n',
+      url: 'https://docs.n8n.io/hosting/securing/overview/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متقدم', en: 'Advanced'},
+      days: [7],
+      why: {ar: 'SSL والمصادقة وقفل الحاجات اللي مش محتاجها قبل ما تفتح n8n على الإنترنت.', en: 'SSL, authentication, and locking down what you don\'t need before exposing n8n to the internet.'},
+      read: {ar: 'Set up SSL و Disable the API و Security audit.', en: 'Set up SSL, Disable the API, and Security audit.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Public API',
+      url: 'https://docs.n8n.io/api/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متقدم', en: 'Advanced'},
+      days: [7],
+      why: {ar: 'تتحكم في n8n نفسه بالكود: تجيب الـ Workflows وتشغلها وتعمل Backup.', en: 'Control n8n itself with code: fetch workflows, run them and make backups.'},
+      read: {ar: 'Authentication و API reference.', en: 'Authentication and API reference.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Docs: Keyboard shortcuts',
+      url: 'https://docs.n8n.io/keyboard-shortcuts/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1],
+      why: {ar: 'اختصارات الكيبورد اللي بتسرّع شغلك في المحرر.', en: 'Keyboard shortcuts that speed up your work in the editor.'},
+      read: {ar: 'اطبعها أو احفظ أول 10.', en: 'Print them, or memorise the first 10.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Release notes',
+      url: 'https://docs.n8n.io/release-notes/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'n8n بيتحدّث كل أسبوع تقريبًا. هنا تعرف إيه اللي اتغير قبل ما تحدّث.', en: 'n8n ships updates almost every week. This is where you see what changed before you upgrade.'},
+      read: {ar: 'اقرا ملخص آخر إصدار قبل أي تحديث للسيرفر.', en: 'Read the summary of the latest release before any server upgrade.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Blog',
+      url: 'https://blog.n8n.io/',
+      type: {ar: 'مقالات', en: 'Articles'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'دروس وحالات استخدام حقيقية من فريق n8n.', en: 'Tutorials and real use cases from the n8n team.'},
+      read: {ar: 'مقال في الأسبوع في موضوع بتتعلمه.', en: 'One article a week on the topic you\'re learning.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n YouTube',
+      url: 'https://www.youtube.com/@n8n-io',
+      type: {ar: 'فيديوهات', en: 'Videos'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'القناة الرسمية: كورسات مبتدئين ومتقدمين وشرح المميزات الجديدة.', en: 'The official channel: beginner and advanced courses, and walkthroughs of new features.'},
+      read: {ar: 'قايمة Beginner Course الأول.', en: 'The Beginner Course playlist first.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n on GitHub',
+      url: 'https://github.com/n8n-io/n8n',
+      type: {ar: 'كود مفتوح', en: 'Open source'},
+      lang: 'EN',
+      lvl: {ar: 'متقدم', en: 'Advanced'},
+      days: [],
+      why: {ar: 'كود n8n نفسه، والـ Issues اللي فيها حلول لمشاكل كتير.', en: 'The n8n source code itself, and Issues with fixes for many problems.'},
+      read: {ar: 'دوّر في Issues على رسالة الخطأ لو المنتدى مفيهوش حل.', en: 'Search Issues for your error message if the forum has no answer.'}
+    },
+    {
+      c: 'n8n',
+      t: 'Self-hosted AI Starter Kit',
+      url: 'https://github.com/n8n-io/self-hosted-ai-starter-kit',
+      type: {ar: 'قالب جاهز', en: 'Ready-made template'},
+      lang: 'EN',
+      lvl: {ar: 'متقدم', en: 'Advanced'},
+      days: [],
+      why: {ar: 'Docker Compose رسمي فيه n8n وموديل AI محلي وقاعدة Vector، كله على جهازك.', en: 'An official Docker Compose setup with n8n, a local AI model and a vector database, all on your machine.'},
+      read: {ar: 'README وجرّبه بعد ما تخلص أسبوع Docker.', en: 'The README; try it after you finish the Docker week.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Workflow Templates',
+      url: 'https://n8n.io/workflows/',
+      type: {ar: 'مكتبة أمثلة', en: 'Example library'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [2, 6, 7],
+      why: {ar: 'آلاف الـ Workflows الجاهزة. أحسن طريقة تتعلم بيها إزاي المحترفين بيبنوا.', en: 'Thousands of ready-made workflows. The best way to learn how professionals build.'},
+      read: {ar: 'كل يوم: افتح Template واحد في نفس موضوع اليوم، واستورده، واقرا كل نود فيه.', en: 'Every day: open one template on the day\'s topic, import it, and read every node in it.'}
+    },
+    {
+      c: 'n8n',
+      t: 'n8n Community Forum',
+      url: 'https://community.n8n.io/',
+      type: {ar: 'منتدى', en: 'Forum'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'أي خطأ هتقابله غالبًا حد سأل عنه قبلك.', en: 'Whatever error you hit, someone has probably asked about it before.'},
+      read: {ar: 'الصق رسالة الخطأ بالإنجليزي كاملة في البحث.', en: 'Paste the full English error message into the search.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'Eloquent JavaScript',
+      url: 'https://eloquentjavascript.net/',
+      type: {ar: 'كتاب مجاني', en: 'Free book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [4],
+      why: {ar: 'من أشهر كتب JavaScript، ومتاح كامل أونلاين مجانًا من المؤلف.', en: 'One of the best-known JavaScript books, available in full online for free from the author.'},
+      read: {ar: 'الفصول 1–5: القيم، والدوال، وData Structures، وHigher-order functions (map/filter/reduce).', en: 'Chapters 1–5: values, functions, data structures and higher-order functions (map/filter/reduce).'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'The Modern JavaScript Tutorial',
+      url: 'https://javascript.info/',
+      type: {ar: 'كتاب تفاعلي مجاني', en: 'Free interactive book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متقدم', en: 'Beginner → advanced'},
+      days: [4],
+      why: {ar: 'شرح منظم جدًا بأمثلة وتمارين بعد كل درس.', en: 'Very well-organized explanations with examples and exercises after every lesson.'},
+      read: {ar: 'Part 1: الفصول 2 و4 و5 (Fundamentals، Objects، Data types). وابدأ بصفحة Array methods.', en: 'Part 1: chapters 2, 4 and 5 (Fundamentals, Objects, Data types). Start with the Array methods page.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'javascript.info: Array methods',
+      url: 'https://javascript.info/array-methods',
+      type: {ar: 'درس', en: 'Lesson'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [4],
+      why: {ar: 'map وfilter وreduce وsort وfind بالتفصيل، وهي 80% من شغل Code node.', en: 'map, filter, reduce, sort and find in detail — 80% of Code node work.'},
+      read: {ar: 'الصفحة كلها + التمارين في الآخر.', en: 'The whole page + the exercises at the end.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'MDN JavaScript Guide',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'المرجع الأدق لأي دالة أو مفهوم في JavaScript.', en: 'The most accurate reference for any JavaScript function or concept.'},
+      read: {ar: 'مرجع: دوّر فيه على أي دالة مش فاهمها.', en: 'Reference: look up any function you don\'t understand.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'You Don\'t Know JS Yet',
+      url: 'https://github.com/getify/You-Dont-Know-JS',
+      type: {ar: 'سلسلة كتب مجانية', en: 'Free book series'},
+      lang: 'EN',
+      lvl: {ar: 'متقدم', en: 'Advanced'},
+      days: [],
+      why: {ar: 'لما تحب تفهم JavaScript من جوه: scope وclosures والـ objects.', en: 'For when you want to understand JavaScript from the inside: scope, closures and objects.'},
+      read: {ar: 'بعد الـ 12 أسبوع: Get Started ← Scope & Closures.', en: 'After the 12 weeks: Get Started → Scope & Closures.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'MDN JavaScript Reference',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference',
+      type: {ar: 'مرجع رسمي', en: 'Official reference'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [4],
+      why: {ar: 'صفحة لكل دالة: Array وString وObject وDate وJSON، بأمثلة تجربها.', en: 'A page for every function: Array, String, Object, Date and JSON, with examples to try.'},
+      read: {ar: 'Standard built-in objects ← Array و String.', en: 'Standard built-in objects → Array and String.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'Luxon Docs',
+      url: 'https://moment.github.io/luxon/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [4],
+      why: {ar: 'مكتبة التواريخ اللي n8n بيستخدمها في $now و$today.', en: 'The date library n8n uses for $now and $today.'},
+      read: {ar: 'A quick tour و Formatting.', en: 'A quick tour and Formatting.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'freeCodeCamp Curriculum',
+      url: 'https://www.freecodecamp.org/learn/',
+      type: {ar: 'كورس تفاعلي مجاني', en: 'Free interactive course'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'آلاف التمارين الصغيرة في JavaScript وPython، وشهادات مجانية.', en: 'Thousands of small exercises in JavaScript and Python, with free certifications.'},
+      read: {ar: 'JavaScript Algorithms and Data Structures: جزء Basic JavaScript.', en: 'JavaScript Algorithms and Data Structures: the Basic JavaScript part.'}
+    },
+    {
+      c: 'JavaScript',
+      t: 'Exercism: JavaScript',
+      url: 'https://exercism.org/tracks/javascript',
+      type: {ar: 'تمارين مجانية', en: 'Free exercises'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'تمارين بتتصحح لوحدها، وممكن تطلب مراجعة من مرشد متطوع.', en: 'Auto-graded exercises, and you can ask a volunteer mentor for a review.'},
+      read: {ar: 'تمرين أو اتنين في اليوم بعد الأسبوع المكثّف.', en: 'One or two exercises a day after the intensive week.'}
+    },
+    {
+      c: 'Python',
+      t: 'Automate the Boring Stuff with Python',
+      url: 'https://automatetheboringstuff.com/',
+      type: {ar: 'كتاب مجاني', en: 'Free book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'كتاب أتمتة بـ Python، يعني نفس عقلية n8n بس بالكود. متاح كامل أونلاين.', en: 'A book about automation with Python — the same mindset as n8n, but in code. Available in full online.'},
+      read: {ar: 'الفصول 1–6 (الأساسيات) في الأسبوع 3–4 من خطة الـ 12، و«Web Scraping» و«JSON/CSV» في الأسبوع 7.', en: 'Chapters 1–6 (the basics) in weeks 3–4 of the 12-week plan, and “Web Scraping” and “JSON/CSV” in week 7.'}
+    },
+    {
+      c: 'Python',
+      t: 'Python for Everybody',
+      url: 'https://www.py4e.com/book',
+      type: {ar: 'كتاب + كورس مجاني', en: 'Free book + course'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'كتاب وفيديوهات Dr. Chuck، ومناسب جدًا لو أول لغة ليك.', en: 'Dr. Chuck\'s book and videos — a great fit if this is your first language.'},
+      read: {ar: 'الفصول 1–10، وبعدين 12 (Networked programs) و13 (Web services / JSON).', en: 'Chapters 1–10, then 12 (Networked programs) and 13 (Web services / JSON).'}
+    },
+    {
+      c: 'Python',
+      t: 'Think Python (3rd edition)',
+      url: 'https://greenteapress.com/wp/think-python-3rd-edition/',
+      type: {ar: 'كتاب مجاني', en: 'Free book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'بيعلّمك تفكر زي المبرمج مش بس تحفظ Syntax.', en: 'Teaches you to think like a programmer, not just memorize syntax.'},
+      read: {ar: 'الفصول 1–11 على مدار أسابيع Python في الخطة.', en: 'Chapters 1–11 across the Python weeks of the plan.'}
+    },
+    {
+      c: 'Python',
+      t: {ar: 'The Python Tutorial (الرسمي)', en: 'The Python Tutorial (official)'},
+      url: 'https://docs.python.org/3/tutorial/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'التوثيق الرسمي، ومختصر ودقيق.', en: 'The official docs — concise and precise.'},
+      read: {ar: 'الأقسام 3–8 و10 (Standard Library).', en: 'Sections 3–8 and 10 (Standard Library).'}
+    },
+    {
+      c: 'Python',
+      t: 'CS50P: Introduction to Programming with Python',
+      url: 'https://cs50.harvard.edu/python/',
+      type: {ar: 'كورس مجاني', en: 'Free course'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'كورس هارفارد المجاني لـ Python بفيديوهات ومسائل وشهادة مجانية.', en: 'Harvard\'s free Python course, with videos, problem sets and a free certificate.'},
+      read: {ar: 'محاضرة في الأسبوع مع أسابيع Python في الخطة.', en: 'One lecture a week alongside the Python weeks of the plan.'}
+    },
+    {
+      c: 'Python',
+      t: 'A Byte of Python',
+      url: 'https://python.swaroopch.com/',
+      type: {ar: 'كتاب مجاني', en: 'Free book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'كتاب قصير وبسيط جدًا، مناسب لو عايز تخلص الأساسيات بسرعة.', en: 'A short, very simple book — good if you want to get through the basics fast.'},
+      read: {ar: 'من Basics لحد Data Structures.', en: 'From Basics to Data Structures.'}
+    },
+    {
+      c: 'Python',
+      t: 'Beyond the Basic Stuff with Python',
+      url: 'https://inventwithpython.com/beyond/',
+      type: {ar: 'كتاب مجاني', en: 'Free book'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [],
+      why: {ar: 'الخطوة بعد Automate the Boring Stuff: كود نضيف، وأخطاء شائعة، وأدوات.', en: 'The step after Automate the Boring Stuff: clean code, common mistakes and tools.'},
+      read: {ar: 'بعد الـ 12 أسبوع: Code formatting و Common Python gotchas.', en: 'After the 12 weeks: Code formatting and Common Python gotchas.'}
+    },
+    {
+      c: 'Python',
+      t: 'Python Standard Library',
+      url: 'https://docs.python.org/3/library/',
+      type: {ar: 'مرجع رسمي', en: 'Official reference'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [],
+      why: {ar: 'مرجع كل المكتبات اللي جاية مع Python: json وcsv وdatetime وre وpathlib.', en: 'Reference for every library that ships with Python: json, csv, datetime, re and pathlib.'},
+      read: {ar: 'json و csv و datetime وقت الحاجة.', en: 'json, csv and datetime when you need them.'}
+    },
+    {
+      c: 'Python',
+      t: 'Requests Docs',
+      url: 'https://requests.readthedocs.io/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'أشهر مكتبة Python لنداء الـ APIs، نفس اللي بتعمله HTTP Request في n8n.', en: 'The most popular Python library for calling APIs — the same thing HTTP Request does in n8n.'},
+      read: {ar: 'Quickstart (20 دقيقة).', en: 'Quickstart (20 minutes).'}
+    },
+    {
+      c: 'Python',
+      t: 'Real Python',
+      url: 'https://realpython.com/',
+      type: {ar: 'مقالات', en: 'Articles'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متقدم', en: 'Beginner → advanced'},
+      days: [],
+      why: {ar: 'مقالات ودروس Python مفصلة لكل موضوع تقريبًا.', en: 'Detailed Python articles and tutorials on almost every topic.'},
+      read: {ar: 'دوّر على الموضوع اللي بتتعلمه (مثلاً: python requests).', en: 'Search for the topic you\'re learning (e.g. python requests).'}
+    },
+    {
+      c: 'Python',
+      t: 'Exercism: Python',
+      url: 'https://exercism.org/tracks/python',
+      type: {ar: 'تمارين مجانية', en: 'Free exercises'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'تمارين Python بتتصحح لوحدها مع مراجعة من مرشدين.', en: 'Auto-graded Python exercises with mentor reviews.'},
+      read: {ar: 'تمرين في اليوم في أسابيع Python.', en: 'One exercise a day during the Python weeks.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'MDN: An overview of HTTP',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview',
+      type: {ar: 'توثيق', en: 'Documentation'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [2],
+      why: {ar: 'أوضح شرح لإزاي الطلب والرد بيشتغلوا.', en: 'The clearest explanation of how requests and responses work.'},
+      read: {ar: 'الصفحة كلها (15 دقيقة).', en: 'The whole page (15 minutes).'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'MDN: HTTP status codes',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Status',
+      type: {ar: 'مرجع', en: 'Reference'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [2],
+      why: {ar: 'معنى كل status code.', en: 'What every status code means.'},
+      read: {ar: 'اقرا 2xx و4xx كويس، والباقي مرجع.', en: 'Read 2xx and 4xx carefully; the rest is reference.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'JSON.org',
+      url: 'https://www.json.org/json-en.html',
+      type: {ar: 'مواصفة رسمية', en: 'Official specification'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1],
+      why: {ar: 'الصفحة الرسمية لصيغة JSON بالرسومات.', en: 'The official JSON page, with diagrams.'},
+      read: {ar: 'الرسومات بس (5 دقايق)، وهتفهم ليه JSON بيرفض فاصلة زيادة.', en: 'Just the diagrams (5 minutes) — you\'ll see why JSON rejects a trailing comma.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'crontab.guru',
+      url: 'https://crontab.guru/',
+      type: {ar: 'أداة', en: 'Tool'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [3],
+      why: {ar: 'بتكتب Cron وبيشرحهولك بالإنجليزي على طول.', en: 'Type a cron expression and it explains it in plain English right away.'},
+      read: {ar: 'جرّب فيه كل الـ Cron اللي في اليوم 3.', en: 'Try every cron from day 3 in it.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'MDN: Structuring content with HTML',
+      url: 'https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content',
+      type: {ar: 'كورس مجاني', en: 'Free course'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'أساس HTML عشان الـ Scraping وإيميلات HTML.', en: 'HTML basics for scraping and HTML emails.'},
+      read: {ar: 'الوحدات الأولى لحد Lists وLinks.', en: 'The first modules, up to Lists and Links.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'CSS Diner',
+      url: 'https://flukeout.github.io/',
+      type: {ar: 'لعبة تعليمية', en: 'Learning game'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'بتتعلم CSS selectors وانت بتلعب، ومفيدة لنود HTML.', en: 'Learn CSS selectors while you play — handy for the HTML node.'},
+      read: {ar: 'المراحل 1–20.', en: 'Levels 1–20.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'MDN: HTTP request methods',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods',
+      type: {ar: 'مرجع', en: 'Reference'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [2],
+      why: {ar: 'GET وPOST وPUT وPATCH وDELETE: كل واحد بيعمل إيه.', en: 'GET, POST, PUT, PATCH and DELETE: what each one does.'},
+      read: {ar: 'الصفحة الرئيسية + GET و POST.', en: 'The main page + GET and POST.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'Postman Learning Center',
+      url: 'https://learning.postman.com/',
+      type: {ar: 'توثيق ودروس', en: 'Docs and tutorials'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [2],
+      why: {ar: 'تجرّب أي API قبل ما تبنيه في n8n، وتفهم المصادقة والـ Headers.', en: 'Try any API before you build it in n8n, and understand auth and headers.'},
+      read: 'Getting started ← Sending your first request.'
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'Everything curl',
+      url: 'https://everything.curl.dev/',
+      type: {ar: 'كتاب مجاني', en: 'Free book'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [2],
+      why: {ar: 'الكتاب الرسمي لـ curl من صاحبه. مفيد لأن n8n بيستورد أوامر cURL.', en: 'The official curl book by its author. Useful because n8n imports cURL commands.'},
+      read: {ar: 'HTTP with curl ← Method و Post و Headers.', en: 'HTTP with curl → Method, Post and Headers.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'JSONPlaceholder',
+      url: 'https://jsonplaceholder.typicode.com/',
+      type: {ar: 'API تجريبي', en: 'Test API'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [2],
+      why: {ar: 'API مجاني ببيانات وهمية تتدرب عليه من غير تسجيل.', en: 'A free API with fake data to practise on, no sign-up needed.'},
+      read: {ar: 'Resources و Routes: جرّب كل واحد في HTTP Request.', en: 'Resources and Routes: try each one in HTTP Request.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'httpbin',
+      url: 'https://httpbin.org/',
+      type: {ar: 'API تجريبي', en: 'Test API'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [2, 5],
+      why: {ar: 'بيرجعلك الطلب اللي بعته زي ما هو، وبيطلّع أي status code تطلبه عشان تجرّب الأخطاء.', en: 'Echoes back the request you sent, and returns any status code you ask for so you can test errors.'},
+      read: {ar: '/anything و /status/500 و /delay/5.', en: '/anything, /status/500 and /delay/5.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'Webhook.site',
+      url: 'https://webhook.site/',
+      type: {ar: 'أداة', en: 'Tool'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1],
+      why: {ar: 'رابط مؤقت يستقبل أي طلب ويوريك محتواه. ممتاز تختبر بيه اللي n8n بيبعته.', en: 'A temporary URL that captures any request and shows its contents. Great for testing what n8n sends.'},
+      read: {ar: 'افتحه وابعتله من HTTP Request وشوف الـ Body والـ Headers.', en: 'Open it, send to it from HTTP Request, and look at the body and headers.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'Public APIs',
+      url: 'https://github.com/public-apis/public-apis',
+      type: {ar: 'قايمة مجانية', en: 'Free list'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [2],
+      why: {ar: 'مئات الـ APIs المجانية مقسمة حسب الموضوع، عشان تلاقي بيانات لمشاريعك.', en: 'Hundreds of free APIs grouped by topic, so you can find data for your projects.'},
+      read: {ar: 'اختار API من غير Auth وابني عليه Workflow.', en: 'Pick an API with no auth and build a workflow on it.'}
+    },
+    {
+      c: {ar: 'HTTP وJSON', en: 'HTTP & JSON'},
+      t: 'JSONLint',
+      url: 'https://jsonlint.com/',
+      type: {ar: 'أداة', en: 'Tool'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [1],
+      why: {ar: 'بيقولك فين الغلط بالظبط في JSON.', en: 'Tells you exactly where the mistake in your JSON is.'},
+      read: {ar: 'الصق أي JSON مش شغال وشوف السطر اللي فيه المشكلة.', en: 'Paste any broken JSON and see the line with the problem.'}
+    },
+    {
+      c: 'SQL',
+      t: 'SQLBolt',
+      url: 'https://sqlbolt.com/',
+      type: {ar: 'دروس تفاعلية', en: 'Interactive lessons'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'بتكتب SQL في المتصفح وتشوف النتيجة على طول.', en: 'Write SQL in the browser and see the result instantly.'},
+      read: {ar: 'الدروس 1–12 في الأسبوع 8 من الخطة.', en: 'Lessons 1–12 in week 8 of the plan.'}
+    },
+    {
+      c: 'SQL',
+      t: 'Select Star SQL',
+      url: 'https://selectstarsql.com/',
+      type: {ar: 'كتاب تفاعلي مجاني', en: 'Free interactive book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'كتاب SQL كامل على بيانات حقيقية، وبتحل جوه الصفحة.', en: 'A full SQL book on real data, where you solve exercises right in the page.'},
+      read: {ar: 'بعد SQLBolt، الكتاب كله.', en: 'After SQLBolt, the whole book.'}
+    },
+    {
+      c: 'SQL',
+      t: {ar: 'PostgreSQL Tutorial (الرسمي)', en: 'PostgreSQL Tutorial (official)'},
+      url: 'https://www.postgresql.org/docs/current/tutorial.html',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [],
+      why: {ar: 'Postgres هي القاعدة اللي n8n بيستخدمها في الإنتاج، وبتشتغل معاها كتير.', en: 'Postgres is the database n8n uses in production, and you\'ll work with it a lot.'},
+      read: {ar: 'Part I: The SQL Language (الفصول 2 و3).', en: 'Part I: The SQL Language (chapters 2 and 3).'}
+    },
+    {
+      c: 'SQL',
+      t: 'SQLZoo',
+      url: 'https://sqlzoo.net/',
+      type: {ar: 'دروس تفاعلية', en: 'Interactive lessons'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'تمارين SQL متدرجة على بيانات حقيقية، وفيه JOIN كتير.', en: 'Graded SQL exercises on real data, with lots of JOINs.'},
+      read: {ar: 'SELECT basics لحد JOIN.', en: 'SELECT basics through JOIN.'}
+    },
+    {
+      c: 'SQL',
+      t: 'PostgreSQL Exercises',
+      url: 'https://pgexercises.com/',
+      type: {ar: 'تمارين مجانية', en: 'Free exercises'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [],
+      why: {ar: 'تمارين على Postgres بالظبط، من البسيط للـ Aggregates والـ Window functions.', en: 'Exercises on Postgres specifically, from simple queries to aggregates and window functions.'},
+      read: 'Simple SQL Queries ← Joins ← Aggregation.'
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'Pro Git',
+      url: 'https://git-scm.com/book/en/v2',
+      type: {ar: 'كتاب مجاني', en: 'Free book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متقدم', en: 'Beginner → advanced'},
+      days: [],
+      why: {ar: 'الكتاب الرسمي لـ Git، ومتاح مجانًا على موقع Git.', en: 'The official Git book, free on the Git website.'},
+      read: {ar: 'الفصول 1–3 (Getting Started، Basics، Branching) في الأسبوع 1 من الخطة.', en: 'Chapters 1–3 (Getting Started, Basics, Branching) in week 1 of the plan.'}
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'Learn Git Branching',
+      url: 'https://learngitbranching.js.org/',
+      type: {ar: 'تفاعلي', en: 'Interactive'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'بتتعلم Git بالرسم وانت بتكتب الأوامر.', en: 'Learn Git visually while you type the commands.'},
+      read: {ar: 'Main: Introduction Sequence كلها.', en: 'Main: the whole Introduction Sequence.'}
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'The Linux Command Line',
+      url: 'https://linuxcommand.org/tlcl.php',
+      type: {ar: 'كتاب مجاني (PDF)', en: 'Free book (PDF)'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [7],
+      why: {ar: 'مرجع أوامر لينكس، وهتحتاجه لما تستضيف n8n على VPS.', en: 'A reference for Linux commands — you\'ll need it when you host n8n on a VPS.'},
+      read: {ar: 'Part 1 (الفصول 1–10) قبل ما تدخل أي سيرفر.', en: 'Part 1 (chapters 1–10) before you log in to any server.'}
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'GitHub Skills',
+      url: 'https://skills.github.com/',
+      type: {ar: 'كورسات تفاعلية مجانية', en: 'Free interactive courses'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'كورسات GitHub الرسمية جوه repo حقيقي: أول repo وPull Request وMarkdown وGitHub Pages.', en: 'GitHub\'s official courses inside a real repo: your first repo, pull requests, Markdown and GitHub Pages.'},
+      read: 'Introduction to GitHub ← Communicate using Markdown.'
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'GitHub Docs: Get started',
+      url: 'https://docs.github.com/en/get-started',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'التوثيق الرسمي لـ GitHub: الحساب والـ repos والمصادقة.', en: 'GitHub\'s official docs: your account, repos and authentication.'},
+      read: 'Quickstart ← Hello World.'
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'Oh Shit, Git!?!',
+      url: 'https://ohshitgit.com/',
+      type: {ar: 'دليل', en: 'Guide'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'حلول سريعة لأشهر الغلطات في Git (commit غلط، branch غلط، وهكذا).', en: 'Quick fixes for the most common Git mistakes (wrong commit, wrong branch, and so on).'},
+      read: {ar: 'اقراها مرة، وارجعلها وقت المشكلة.', en: 'Read it once, and come back when something goes wrong.'}
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'PowerShell 101 (Microsoft Learn)',
+      url: 'https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction',
+      type: {ar: 'كتاب رسمي مجاني', en: 'Free official book'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'كتاب Microsoft الرسمي لـ PowerShell، الطرفية اللي على ويندوز.', en: 'Microsoft\'s official PowerShell book — the terminal on Windows.'},
+      read: {ar: 'الفصول 1–3.', en: 'Chapters 1–3.'}
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'Linux Journey',
+      url: 'https://linuxjourney.com/',
+      type: {ar: 'دروس مجانية', en: 'Free lessons'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [7],
+      why: {ar: 'دروس لينكس قصيرة ومرتبة بتمارين.', en: 'Short, well-ordered Linux lessons with exercises.'},
+      read: {ar: 'Grasshopper: Command Line و Text-Fu.', en: 'Grasshopper: Command Line and Text-Fu.'}
+    },
+    {
+      c: {ar: 'Git وLinux', en: 'Git & Linux'},
+      t: 'explainshell',
+      url: 'https://explainshell.com/',
+      type: {ar: 'أداة', en: 'Tool'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [7],
+      why: {ar: 'تلصق أي أمر لينكس وبيشرحلك كل جزء فيه.', en: 'Paste any Linux command and it explains every part of it.'},
+      read: {ar: 'جرّب فيه أي أمر Docker أو لينكس قبل ما تشغله على السيرفر.', en: 'Try any Docker or Linux command in it before you run it on the server.'}
+    },
+    {
+      c: 'Docker',
+      t: 'Docker for Beginners (Docker Curriculum)',
+      url: 'https://docker-curriculum.com/',
+      type: {ar: 'دليل مجاني', en: 'Free guide'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [7],
+      why: {ar: 'شرح Docker من الصفر بمثال عملي.', en: 'Docker from zero with a hands-on example.'},
+      read: {ar: 'Introduction و Getting Started و Docker Compose.', en: 'Introduction, Getting Started and Docker Compose.'}
+    },
+    {
+      c: 'Docker',
+      t: 'Docker Docs: Get started',
+      url: 'https://docs.docker.com/get-started/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [7],
+      why: {ar: 'التوثيق الرسمي: images وcontainers وvolumes.', en: 'The official docs: images, containers and volumes.'},
+      read: 'Docker concepts: The basics.'
+    },
+    {
+      c: 'Docker',
+      t: 'Docker Compose Docs',
+      url: 'https://docs.docker.com/compose/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [7],
+      why: {ar: 'ملف docker-compose.yml بالتفصيل: services وvolumes وnetworks وenv.', en: 'The docker-compose.yml file in detail: services, volumes, networks and env.'},
+      read: {ar: 'How Compose works و Quickstart.', en: 'How Compose works and Quickstart.'}
+    },
+    {
+      c: 'Docker',
+      t: 'Play with Docker',
+      url: 'https://labs.play-with-docker.com/',
+      type: {ar: 'معمل أونلاين', en: 'Online lab'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [7],
+      why: {ar: 'سيرفر Docker مجاني في المتصفح لمدة 4 ساعات، تجرّب من غير ما تثبّت حاجة.', en: 'A free Docker server in your browser for 4 hours — try things without installing anything.'},
+      read: {ar: 'اعمل Instance وشغّل n8n بأمر docker run.', en: 'Create an instance and start n8n with docker run.'}
+    },
+    {
+      c: 'Docker',
+      t: 'Caddy Docs',
+      url: 'https://caddyserver.com/docs/',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [7],
+      why: {ar: 'أسهل Reverse Proxy بيعمل HTTPS لوحده قدّام n8n على الـ VPS.', en: 'The easiest reverse proxy; it sets up HTTPS for n8n on your VPS automatically.'},
+      read: 'Getting Started ← Reverse proxy quick-start.'
+    },
+    {
+      c: 'Regex',
+      t: 'RegexOne',
+      url: 'https://regexone.com/',
+      type: {ar: 'دروس تفاعلية', en: 'Interactive lessons'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [4],
+      why: {ar: 'Regex خطوة بخطوة بتمارين.', en: 'Regex step by step, with exercises.'},
+      read: {ar: 'الدروس 1–10 (ساعة واحدة).', en: 'Lessons 1–10 (one hour).'}
+    },
+    {
+      c: 'Regex',
+      t: 'regex101',
+      url: 'https://regex101.com/',
+      type: {ar: 'أداة', en: 'Tool'},
+      lang: 'EN',
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [4],
+      why: {ar: 'بتجرّب أي نمط وبيشرحلك كل جزء فيه.', en: 'Try any pattern and it explains every part of it.'},
+      read: {ar: 'اختار Flavor = ECMAScript (JavaScript) عشان يطابق n8n.', en: 'Choose Flavor = ECMAScript (JavaScript) so it matches n8n.'}
+    },
+    {
+      c: 'Regex',
+      t: 'Regular-Expressions.info',
+      url: 'https://www.regular-expressions.info/',
+      type: {ar: 'مرجع', en: 'Reference'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [],
+      why: {ar: 'أشمل مرجع Regex مجاني.', en: 'The most complete free Regex reference.'},
+      read: {ar: 'Quick Start ← وبعدين مرجع.', en: 'Quick Start → then use it as a reference.'}
+    },
+    {
+      c: 'Regex',
+      t: 'MDN: Regular expressions',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions',
+      type: {ar: 'توثيق', en: 'Documentation'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [4],
+      why: {ar: 'Regex في JavaScript بالظبط، نفس اللي بتكتبه في Code node والـ Expressions.', en: 'Regex in JavaScript specifically — the same thing you write in the Code node and expressions.'},
+      read: {ar: 'Writing a regular expression pattern و Using regular expressions.', en: 'Writing a regular expression pattern and Using regular expressions.'}
+    },
+    {
+      c: 'Regex',
+      t: 'Python Regex HOWTO',
+      url: 'https://docs.python.org/3/howto/regex.html',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [],
+      why: {ar: 'Regex في Python بمكتبة re.', en: 'Regex in Python with the re module.'},
+      read: {ar: 'Simple Patterns و Using Regular Expressions.', en: 'Simple Patterns and Using Regular Expressions.'}
+    },
+    {
+      c: 'AI',
+      t: 'Anthropic: Prompt engineering',
+      url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [6],
+      why: {ar: 'قواعد كتابة Prompt واضح: الدور، والأمثلة، وشكل الرد.', en: 'The rules for writing a clear prompt: role, examples and reply format.'},
+      read: {ar: 'Be clear and direct و Use examples و Prefill / structured output.', en: 'Be clear and direct, Use examples, and Prefill / structured output.'}
+    },
+    {
+      c: 'AI',
+      t: 'Prompt Engineering Interactive Tutorial',
+      url: 'https://github.com/anthropics/prompt-eng-interactive-tutorial',
+      type: {ar: 'كورس مجاني', en: 'Free course'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [6],
+      why: {ar: 'كورس Prompting عملي من Anthropic بتمارين.', en: 'A hands-on prompting course from Anthropic, with exercises.'},
+      read: {ar: 'الفصول 1–6 في اليوم 6، والباقي بعد الأسبوع.', en: 'Chapters 1–6 on day 6, and the rest after the week.'}
+    },
+    {
+      c: 'AI',
+      t: 'Anthropic Courses',
+      url: 'https://github.com/anthropics/courses',
+      type: {ar: 'كورسات مجانية', en: 'Free courses'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [6],
+      why: {ar: 'كورسات Anthropic الرسمية: أساسيات الـ API، والـ Prompting، والـ Tool use.', en: 'Anthropic\'s official courses: API fundamentals, prompting and tool use.'},
+      read: 'Anthropic API fundamentals ← Tool use.'
+    },
+    {
+      c: 'AI',
+      t: 'OpenAI: Prompt engineering guide',
+      url: 'https://platform.openai.com/docs/guides/prompt-engineering',
+      type: {ar: 'توثيق رسمي', en: 'Official docs'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [6],
+      why: {ar: 'نصايح Prompting من OpenAI، ومفيدة لو بتستخدم موديلات OpenAI في n8n.', en: 'Prompting tips from OpenAI, useful if you use OpenAI models in n8n.'},
+      read: {ar: 'الصفحة كلها.', en: 'The whole page.'}
+    },
+    {
+      c: 'AI',
+      t: 'Prompt Engineering Guide',
+      url: 'https://www.promptingguide.ai/',
+      type: {ar: 'دليل مجاني', en: 'Free guide'},
+      lang: 'EN',
+      lvl: {ar: 'مبتدئ → متقدم', en: 'Beginner → advanced'},
+      days: [6],
+      why: {ar: 'دليل مجتمعي شامل لكل تقنيات الـ Prompting والـ Agents والـ RAG.', en: 'A comprehensive community guide to prompting techniques, agents and RAG.'},
+      read: {ar: 'Introduction و Prompting Techniques.', en: 'Introduction and Prompting Techniques.'}
+    },
+    {
+      c: 'AI',
+      t: 'Hugging Face LLM Course',
+      url: 'https://huggingface.co/learn/llm-course',
+      type: {ar: 'كورس مجاني', en: 'Free course'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط → متقدم', en: 'Intermediate → Advanced'},
+      days: [],
+      why: {ar: 'لو حابب تفهم الموديلات من جوه: Transformers وTokenizers والـ Fine-tuning.', en: 'If you want to understand models from the inside: Transformers, tokenizers and fine-tuning.'},
+      read: {ar: 'بعد الـ 12 أسبوع: الفصل 1.', en: 'After the 12 weeks: chapter 1.'}
+    },
+    {
+      c: 'AI',
+      t: 'Google Machine Learning Crash Course',
+      url: 'https://developers.google.com/machine-learning/crash-course',
+      type: {ar: 'كورس مجاني', en: 'Free course'},
+      lang: 'EN',
+      lvl: {ar: 'متوسط', en: 'Intermediate'},
+      days: [],
+      why: {ar: 'أساسيات تعلم الآلة من Google بفيديوهات وتمارين تفاعلية.', en: 'Machine learning fundamentals from Google, with videos and interactive exercises.'},
+      read: {ar: 'بعد الـ 12 أسبوع، لو حابب تتعمق.', en: 'After the 12 weeks, if you want to go deeper.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'موسوعة حسوب', en: 'Hsoub Wiki'},
+      url: 'https://wiki.hsoub.com/',
+      type: {ar: 'توثيق مترجم', en: 'Translated docs'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'توثيق مترجم للعربي لـ JavaScript وPython وSQL وHTML وCSS وغيرهم.', en: 'Documentation translated into Arabic for JavaScript, Python, SQL, HTML, CSS and more.'},
+      read: {ar: 'افتحها جنب المرجع الإنجليزي لما تحتاج توضيح بالعربي.', en: 'Keep it open next to the English reference when you need an explanation in Arabic.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'موسوعة حسوب: JavaScript', en: 'Hsoub Wiki: JavaScript'},
+      url: 'https://wiki.hsoub.com/JavaScript',
+      type: {ar: 'توثيق مترجم', en: 'Translated docs'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [4],
+      why: {ar: 'دوال المصفوفات والنصوص بالعربي.', en: 'Array and string methods in Arabic.'},
+      read: {ar: 'Array و String ← map وfilter وreduce.', en: 'Array and String → map, filter and reduce.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'موسوعة حسوب: Python', en: 'Hsoub Wiki: Python'},
+      url: 'https://wiki.hsoub.com/Python',
+      type: {ar: 'توثيق مترجم', en: 'Translated docs'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'مرجع Python بالعربي.', en: 'A Python reference in Arabic.'},
+      read: {ar: 'الأنواع الأساسية، والقوائم، والقواميس.', en: 'Basic types, lists and dictionaries.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'موسوعة حسوب: SQL', en: 'Hsoub Wiki: SQL'},
+      url: 'https://wiki.hsoub.com/SQL',
+      type: {ar: 'توثيق مترجم', en: 'Translated docs'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'أوامر SQL بالعربي.', en: 'SQL commands in Arabic.'},
+      read: {ar: 'SELECT و WHERE و JOIN و GROUP BY.', en: 'SELECT, WHERE, JOIN and GROUP BY.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'كتب أكاديمية حسوب المجانية', en: 'Hsoub Academy free books'},
+      url: 'https://academy.hsoub.com/files/',
+      type: {ar: 'كتب مجانية', en: 'Free books'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'كتب برمجة مجانية بالعربي (PDF) في Python وJavaScript ولينكس وقواعد البيانات وغيرها.', en: 'Free programming books in Arabic (PDF) on Python, JavaScript, Linux, databases and more.'},
+      read: {ar: 'دوّر على كتاب Python أو JavaScript أو لينكس، ونزّله كمرجع عربي جنب الإنجليزي.', en: 'Look for the Python, JavaScript or Linux book and download it as an Arabic companion to the English sources.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'أكاديمية حسوب: مقالات البرمجة', en: 'Hsoub Academy: programming articles'},
+      url: 'https://academy.hsoub.com/programming/',
+      type: {ar: 'مقالات', en: 'Articles'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'كل المستويات', en: 'All levels'},
+      days: [],
+      why: {ar: 'آلاف المقالات والدروس المترجمة والمكتوبة بالعربي في كل لغات البرمجة.', en: 'Thousands of articles and tutorials written or translated into Arabic, covering every programming language.'},
+      read: {ar: 'دوّر على موضوع اليوم بالعربي بعد ما تقراه بالإنجليزي.', en: 'Look up the day\'s topic in Arabic after reading it in English.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: 'Elzero Web School',
+      url: 'https://www.youtube.com/@ElzeroWebSchool',
+      type: {ar: 'فيديوهات', en: 'Videos'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'من أشهر القنوات العربية: كورسات كاملة في JavaScript وPython وGit وHTML/CSS.', en: 'One of the best-known Arabic channels: full courses in JavaScript, Python, Git and HTML/CSS.'},
+      read: {ar: 'قايمة JavaScript أو Python: فيديو أو اتنين في اليوم مع أسبوع اللغة.', en: 'The JavaScript or Python playlist: one or two videos a day during that language\'s week.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'محارة تك (ITI)', en: 'Maharatech (ITI)'},
+      url: 'https://maharatech.gov.eg/',
+      type: {ar: 'كورسات مجانية', en: 'Free courses'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'مبتدئ → متوسط', en: 'Beginner → intermediate'},
+      days: [],
+      why: {ar: 'منصة معهد تكنولوجيا المعلومات المصري: كورسات برمجة مجانية بالعربي وشهادات.', en: 'The Egyptian Information Technology Institute\'s platform: free programming courses in Arabic, with certificates.'},
+      read: {ar: 'دوّر على Python أو JavaScript أو Linux.', en: 'Search for Python, JavaScript or Linux.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'إدراك', en: 'Edraak'},
+      url: 'https://www.edraak.org/',
+      type: {ar: 'كورسات مجانية', en: 'Free courses'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'منصة كورسات عربية مجانية، وفيها مسارات برمجة ومهارات رقمية.', en: 'A free Arabic course platform, with programming and digital skills tracks.'},
+      read: {ar: 'قسم التكنولوجيا والبرمجة.', en: 'The Technology and Programming section.'}
+    },
+    {
+      c: {ar: 'عربي', en: 'Arabic'},
+      t: {ar: 'سطر', en: 'Satr'},
+      url: 'https://satr.codes/',
+      type: {ar: 'كورسات مجانية', en: 'Free courses'},
+      lang: {ar: 'عربي', en: 'Arabic'},
+      lvl: {ar: 'مبتدئ', en: 'Beginner'},
+      days: [],
+      why: {ar: 'منصة عربية مجانية لتعلم البرمجة بمسارات في Python وJavaScript والويب.', en: 'A free Arabic platform for learning to code, with Python, JavaScript and web tracks.'},
+      read: {ar: 'مسار Python أو JavaScript للمبتدئين.', en: 'The beginner Python or JavaScript track.'}
+    }
   ];
 
-  return {REVIEW:REVIEW, WEEKS:WEEKS, LVL:LVL, TRACKS:TRACKS, TERMS:TERMS, ERRORS:ERRORS, PROJECTS:PROJECTS, CAPSTONE:CAPSTONE, SPRINT:SPRINT, EXAMPLES:EXAMPLES, LIBRARY:LIBRARY};
+  return {TERMS: TERMS, EXAMPLES: EXAMPLES, ERRORS: ERRORS, LIBRARY: LIBRARY};
 })();

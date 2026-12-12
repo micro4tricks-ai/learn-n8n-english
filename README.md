@@ -260,7 +260,7 @@ content/
 assets/
   css/site.css          Shared styles (RTL/LTR via html[dir], responsive breakpoints)
   js/i18n.js            Language switch + T()/TF()/TDEEP() helpers
-  js/site.js            Shell: menu, site search, deep links, stores, backup, speech, comments, offline
+  js/site.js … shell.js  Shell: site.js (helpers), store, backup, speech, search, tools, shell (menu, offline)
   js/sections.js        Builds a page from sections (cards, lessons, sheets, or a page's own types)
   js/review.js lab.js lab-expr.js speak.js prompts.js      The tool pages' own section types
   data/                 Generated: search index and review deck
@@ -268,9 +268,9 @@ assets/
   js/account.js         Optional email-code account and cloud sync (Supabase)
   js/config.js          Supabase URL + public anon key (empty = no accounts)
   js/ui.js              Shared UI: font size, collapsible sections
-  js/*-data.js          Reference content (Arabic source text)
+  js/*-data.js          Reference content ({ar, en} pairs)
   js/*-app.js           Page logic for the reference sections
-  js/*-en.js            English dictionaries (generated — see below)
+  js/common-en.js       English dictionary of the shared scripts (generated — see below)
   js/vendor/supabase.js Supabase JS client (MIT)
 supabase/schema.sql     Tables and row-level security for accounts
 docs/                   Content format, Supabase setup, design and plans, screenshots
@@ -284,20 +284,20 @@ tools/                  Translation, content validation and test scripts (Node.j
 
 ## How translation works
 
-Arabic is the source language. Every string in the data, the page HTML and the app code is Arabic, and `assets/js/<page>-en.js` maps each Arabic string to English.
+Arabic is the source language. Content and page data are written as `{ar, en}` pairs. The shared scripts (`journey.js`, `account.js`) and `index.html` keep Arabic text only, and `assets/js/common-en.js` maps each Arabic string to English.
 
 - In code, UI text goes through `T('…')`, templates through `TF('… {n} …', {n: 3})`, and data through `TDEEP(data)`.
 - Static HTML is translated on load; an element with `data-t` is translated as one unit (for text mixed with `<b>`, `<code>`, …).
 
-After you add or change Arabic text:
+After you add or change Arabic text in the shared scripts or `index.html`:
 
 ```bash
 npm install                 # once: jsdom + acorn for the tools
-npm run i18n:missing        # lists untranslated strings → tools/missing-<page>.json
-npm run i18n:build          # appends them to tools/i18n/<page>-keys.json and rebuilds the dictionaries
+npm run i18n:missing        # lists untranslated strings → tools/missing-common.json
+npm run i18n:build          # appends them to tools/i18n/common-keys.json and rebuilds the dictionary
 ```
 
-Add the English text for the new indexes in a new `tools/i18n/<page>-NN.json` file, run `npm run i18n:build` again, then:
+Add the English text for the new indexes in a new `tools/i18n/common-NN.json` file, run `npm run i18n:build` again, then:
 
 ```bash
 npm test                    # journey rules, week-file validation, and every page rendered in both languages
@@ -307,7 +307,7 @@ Week files don't use the dictionaries: every content string in `content/` is wri
 
 Local CSS and JS are loaded with a `?v=YYYYMMDDn` query for cache-busting. `npm run release` bumps it, rebuilds the generated files and runs the tests.
 
-The tool pages don't use the dictionaries at all: their texts are `{ar, en}` in `content/sections/` and `SITE.B('…', '…')` in code.
+The section pages (tool pages and the four journeys) need no dictionary: their texts are `{ar, en}` in `content/sections/` and `SITE.B('…', '…')` in code.
 
 ## Common commands
 

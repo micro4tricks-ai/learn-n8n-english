@@ -9,7 +9,8 @@ except the optional services listed under [Outside services](#outside-services).
 | Page | What it is | Built from |
 |---|---|---|
 | `index.html` | Home | static HTML + the tool cards from `content/pages.js` |
-| `n8n.html`, `english.html` | Two of the four 48-week journeys and their reference sections | static HTML + `assets/js/*-data.js` + `assets/js/journey.js` + the week files |
+| `n8n.html` | The n8n journey and its reference sections | sections (`content/sections/n8n.js`) + `assets/js/n8n-data.js`, `n8n-app.js` (types `journey`, `examples`, `terms`) + `journey.js` + the week files |
+| `english.html` | The English journey and its reference sections | sections (`content/sections/english.js`) + `assets/js/english-data.js`, `english-app.js` (its own types) + `journey.js` + the week files |
 | `python.html` | The Python journey, built like a tool page | sections (`content/sections/python.js`, `python-ref.js`) + `assets/js/code-app.js` + `journey.js` + the week files |
 | `js.html` | The JavaScript journey, built the same way | sections (`content/sections/js.js`, `js-ref.js`) + `assets/js/code-app.js` + `journey.js` + the week files |
 | `review.html` | Spaced review (FSRS), mistakes notebook, stats, backup | sections (`content/sections/review.js`) + `assets/js/review.js` |
@@ -27,10 +28,10 @@ except the optional services listed under [Outside services](#outside-services).
 Runnable examples: `journey.js` adds a Run/Edit bar to any example with `run`, and calls the page's `runCode`; Node.js examples (`node: 1`) show a note on running them locally instead. On `python.html` that is `assets/js/pyrun.js` (Pyodide in a module worker: loads the libraries the code imports, 15 s limit, returns printed output and saved images) for Python, and a `sandbox="allow-scripts"` iframe for HTML/JavaScript. The lab's Python playground uses the same `pyrun.js`.
 
 Every page loads, in this order: `i18n.js` → `<script>I18N.en('common-en', …)</script>` → `content/pages.js` → `config.js` →
-`site.js` → (page data and app) → `plan.js` → `ui.js` → `account.js`.
+`site.js` → `store.js` → `backup.js` → `speech.js` → `search.js` → `tools.js` → `shell.js` → (page data and app) → `plan.js` → `ui.js` → `account.js`.
 
 Kept light on a phone:
-- **English dictionaries** load on English pages only: `I18N.en(names…)` writes their `<script>` tags in place when the language is English (an Arabic page never downloads them). The jsdom tools swap the call for plain tags first (`tools/dicts.js`). A text kept from an Arabic page as `{ar: x, en: x}` is looked up again when shown in English.
+- **English dictionaries** load on English pages only: `I18N.en(names…)` writes their `<script>` tags in place when the language is English (an Arabic page never downloads them). The jsdom tools swap the call for plain tags first (`tools/dicts.js`). A text kept from an Arabic page as `{ar: x, en: x}` is looked up again when shown in English. There is one dictionary, `common-en.js`, for the shared scripts and the static text of `index.html`; page data and section pages carry `{ar, en}`.
 - **Supabase** (~200 KB) loads only for a saved session, an email link being opened, or the account window (`account.js: ready()`).
 - **Folded sections are drawn when first opened**: `SITE.whenOpen(id, draw)` draws now if the section starts open, otherwise on its first opening (`ui.js` calls `SITE.opened(id)`; printing draws them all). The sections engine does this for every section (a section marked `eager: true` is drawn at once, for one that listens to another section, like «my prompts»); the journey apps for their terms, library, grammar, phrases and readings. The Python and JavaScript terms files load when their section opens.
 - **Card lists** (the `cards` type) show 24 cards and «show more»; long card grids use `content-visibility:auto`.
@@ -43,7 +44,13 @@ Kept light on a phone:
 |---|---|
 | `assets/js/i18n.js` | Arabic/English switch. `T()`, `TF()`, `TDEEP()` translate Arabic source text through the dictionaries; `{ar, en}` values pick the language directly. `I18N.bi(s)` gives `{ar, en}` for a dictionary string. |
 | `content/pages.js` | **The list of pages.** The top menu, the «More» menu, the footer, the home page cards and the search all read it. |
-| `assets/js/site.js` | The shell: menu and footer, site search (Ctrl+K or `/`), deep links (`#section?q=…`, `?m=<id>` opens a module or lesson, `sheets.html#sheets?f=<track>` filters the sheets), `SITE.addCard` (put a card in the review), stores + sync hooks, mistakes notebook, activity/streak, backup, speech, giscus comments, GoatCounter, service worker registration, `SITE.dialog()`, the learner's own n8n (`SITE.n8n`: `base/setBase/ping/open/call`), «open in VS Code» (`SITE.openInEditor(code, ext, name)`: downloads the file, then `vscode://file/<downloads folder>/<name>`; or vscode.dev by paste) and the session data meter (`SITE.netPage/netSession/netAdd`: resource timing, plus what the code-runner's workers report through `sandbox.js`). Everything is on `window.SITE`. |
+| `assets/js/site.js` | The base of the shell: frame guard, bilingual text and escaping helpers, small markdown, copy, script loading, deep link parameters (`#section?q=…`), events, file download, the page list. Everything of the shell is on `window.SITE`; the files below add to it and load right after it, in this order. |
+| `assets/js/store.js` | Safe writes to the browser, the synced stores, mistakes notebook, `SITE.addCard` (put a card in the review), activity, streak and heatmap. |
+| `assets/js/backup.js` | Backup export and import, and the reminder. |
+| `assets/js/speech.js` | English speech through the browser’s voices. |
+| `assets/js/search.js` | Site search (Ctrl+K or `/`) over `assets/data/search-<part>.js`. |
+| `assets/js/tools.js` | `SITE.dialog()`, the learner’s own n8n (`SITE.n8n`: `base/setBase/ping/open/call`), «open in VS Code» (`SITE.openInEditor(code, ext, name)`: downloads the file, then `vscode://file/<downloads folder>/<name>`; or vscode.dev by paste) and the session data meter (`SITE.netPage/netSession/netAdd`: resource timing, plus what the code-runner’s workers report through `sandbox.js`). |
+| `assets/js/shell.js` | Menu and footer from `content/pages.js`, sections drawn when first opened (`SITE.whenOpen`), links to the shared views, giscus comments, GoatCounter, service worker registration. Deep links are followed by `ui.js` (`?m=<id>` opens a module or lesson, `sheets.html#sheets?f=<track>` filters the sheets). |
 | `assets/js/sections.js` | Builds a page from data (see below). |
 | `assets/js/ui.js` | The settings menu (text size, light/dark, data used), collapsible sections, following deep links (fills a section's search box or finds the card), the back-to-top button, and the keyboard shortcuts (`?` lists them; `G` + letter opens a page, `[` `]` move between days, `T`, `U`, `L`, `+`/`−`). |
 | `assets/js/journey.js` | The 48-week engine (12 months; months 1–3 intensive with 180-minute days and the «intensive hour»): unlock rules, day view, tests, exams, certificate. Emits `journey:change` / `journey:attempt`, records wrong answers with `SITE.mistake()`, opens `#journey?w=5&d=2`. |
@@ -75,7 +82,7 @@ SECTIONS.add({
   page: 'prompts',            // the page id (content/pages.js)
   id: 'library',              // the section id = its link: prompts.html#library
   order: 1,
-  kind: 'pr',                 // optional: put the items in the site search (see KINDS in site.js)
+  kind: 'pr',                 // optional: put the items in the site search (see KINDS in search.js)
   title: { ar: '…', en: '…' },
   nav: { ar: '…', en: '…' },  // optional short name for the section bar
   desc: { ar: '…', en: '…' }, // small markdown: `code`, **bold**, [link](https://…), lists
@@ -133,7 +140,7 @@ After changing `tools/page.template.html`, rewrite every tool page with `node to
 | `npm run e2e` | Opens every tool page in a real Chrome (Playwright): Python, SQL, workers, the offline app, the template search, phone layout; screenshots in `tools/e2e-shots/` |
 | `npm run test:n8n` | Imports every «n8n on your computer» exercise (solution and starter) into a throw-away real n8n (`N8N_BIN=<n8n command>`, own folder and port), publishes them, and POSTs every case with the site's Origin: answers, CORS headers, and that no starter already passes. `N8N_TEST_PORT=5678 N8N_KEEP=1` keeps it running to try the lab page against it. Not in `npm test` (needs n8n) |
 | `npm run new:page` | See above |
-| `npm run i18n:missing` / `i18n:apply` / `i18n:build` | Dictionary work for Arabic strings in the old pages (see README) |
+| `npm run i18n:missing` / `i18n:apply` / `i18n:build` | Dictionary work for Arabic strings in the shared scripts and `index.html` (see README) |
 
 GitHub Actions: `.github/workflows/test.yml` runs the build (it fails if the generated files are not committed)
 and the tests on every push; `links.yml` checks the links weekly.

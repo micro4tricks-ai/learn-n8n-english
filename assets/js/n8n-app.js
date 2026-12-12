@@ -1,7 +1,38 @@
+/* n8n.html: what goes inside its sections (their titles and texts: content/sections/n8n.js; the data:
+ * assets/js/n8n-data.js) and the code behind them, run once all the sections are in place. */
 (function(){
-  // translate static page text first, then wire the AR/EN switch
-  I18N.translateDOM(document.body);
-  I18N.bindToggle();
+  var S = window.SITE, X = window.SECTIONS, B = S.B, L = S.L, esc = S.esc;
+  X.type('journey', function(el, sec){
+    el.innerHTML = '<div class="sprint-intro">' + S.md(sec.intro) + '<div class="rhythm" aria-label="' + esc(B('تقسيم اليوم', 'Daily breakdown')) + '">' +
+      sec.rhythm.map(function(r){ return '<span>' + esc(L(r)) + '</span>'; }).join('') + '</div><p class="honest">' + esc(L(sec.note)) + '</p></div><div id="journeyApp"></div>';
+  });
+  X.type('examples', function(el){
+    el.innerHTML = '<div class="cat-tabs" id="exTabs"></div><div class="ex-grid" id="exGrid"></div>';
+  });
+  X.type('terms', function(el){
+    el.innerHTML = '<p class="section-desc" id="termsDesc"></p><div class="mode-row" id="modeRow"></div>' +
+      '<div id="flashBox" class="flash-wrap" hidden><button type="button" class="flash" id="flashCard" aria-live="polite"></button><div class="flash-ctl">' +
+      '<button type="button" class="cat-tab" id="flashPrev">' + B('السابق', 'Previous') + '</button><button type="button" class="cat-tab know" id="flashKnow"></button>' +
+      '<button type="button" class="cat-tab" id="flashNext"></button><button type="button" class="cat-tab" id="flashShuffle">' + B('لخبط الترتيب', 'Shuffle') + '</button></div>' +
+      '<div class="flash-meta" id="flashMeta"></div></div>' +
+      '<div id="listBox"><h3 class="sub-h">' + B('🎯 مصطلحات اليوم أو الأسبوع اللي فاتحه', '🎯 Terms for the day or week you have open') + '</h3><p class="sub-note" id="focusLabel"></p>' +
+      '<div class="vocab-grid" id="focusGrid" style="margin-bottom:22px;"></div></div>' +
+      '<div class="progress-bar"><div class="progress-fill" id="vocabFill"></div></div><div class="progress-txt" id="vocabTxt"></div>' +
+      '<div class="lib-tools" style="margin-top:12px;"><label class="lib-search" for="termSearch"><span>' + B('ابحث في المصطلحات:', 'Search terms:') + '</span>' +
+      '<input type="search" id="termSearch" placeholder="' + esc(B('webhook، loop، JOIN…', 'webhook, loop, JOIN…')) + '" autocomplete="off"></label></div>' +
+      '<div class="cat-tabs" id="catTabs"></div><div class="vocab-grid" id="vocabGrid"></div>';
+  });
+
+  // everything below needs the sections in the page
+  X.ready(function(){
+  var card = function(cls, id, label){ return '<div class="streak-card"><div class="num' + cls + '" id="' + id + '"></div><div class="lbl">' + label + '</div></div>'; };
+  document.getElementById('pageStats').innerHTML = card('', 'streakNum', B('يوم متتالي 🔥', 'day streak 🔥')) + card(' alt', 'journeyPct', B('الرحلة', 'Journey')) + card('', 'weeksNum', B('أسابيع عدّيتها', 'Weeks passed'));
+  document.querySelector('#snav a[href="#tracks"]').setAttribute('data-journeys-link', '');
+  var tip = document.createElement('section');
+  tip.innerHTML = '<div class="tip">' + B('<b>نصيحة:</b> متتعلمش اللغة لوحدها في الفراغ. كل ما تتعلم حاجة جديدة، استخدمها في Workflow حقيقي في نفس اليوم — Regex تنضّف بيه رقم تليفون، وPython تنادي بيها API. اللي بتستخدمه بيثبت، واللي بتقراه بس بيتنسى.',
+    '<b>Tip:</b> Don\'t learn a language in a vacuum. Every time you learn something new, use it in a real workflow the same day — Regex to clean a phone number, Python to call an API. What you use sticks; what you only read gets forgotten.') + '</div>';
+  var page = document.getElementById('page');
+  page.insertBefore(tip, page.querySelector('.page-talk'));
 
   var STORE_KEY = 'n8n_plan_v2';
   function freshState(){ return {tasks:{}, terms:{}, proj:{}, cap:{}, skills:{}, sprint:{}, quiz:{}, lib:{}, lastDate:null, streak:0}; }
@@ -34,7 +65,7 @@
   var LVL = D.LVL, TERMS = D.TERMS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
   // words introduced in the journey join the glossary
   ((window.JOURNEY_TERMS || {}).n8n || []).forEach(function(v){
-    TERMS.push({c:T('من الرحلة'), t:v.t, m:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
+    TERMS.push({c:SITE.B('من الرحلة', 'From the journey'), t:v.t, m:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
   });
 
   // ---------------- helpers ----------------
@@ -65,7 +96,7 @@
 
   // ---------------- quick reference ----------------
   function copyText(txt, btn){
-    function done(){ btn.textContent = T('تم ✓'); setTimeout(function(){ btn.textContent = T('نسخ'); }, 1400); }
+    function done(){ btn.textContent = SITE.B('تم ✓', 'Done ✓'); setTimeout(function(){ btn.textContent = SITE.B('نسخ', 'Copy'); }, 1400); }
     function fallback(){
       try{
         var ta = document.createElement('textarea');
@@ -85,11 +116,11 @@
       '<div><div class="term">' + esc(v.t) + '</div><div class="mean">' + esc(v.m) + '</div>' +
         (v.ex ? '<div class="tex">' + esc(v.ex) + '</div>' : '') + '</div>' +
       '<input type="checkbox" id="' + prefix + '_' + key + '" data-term="' + key + '"' + (state.terms[key] ? ' checked' : '') +
-      ' aria-label="' + esc(TF('حفظت {t}', {t:v.t})) + '">';
+      ' aria-label="' + esc(TF(SITE.B('حفظت {t}', 'I know {t}'), {t:v.t})) + '">';
     return card;
   }
-  var cats = [T('الكل')].concat(Array.from(new Set(TERMS.map(function(v){ return v.c; }))));
-  var activeCat = T('الكل');
+  var cats = [SITE.B('الكل', 'All')].concat(Array.from(new Set(TERMS.map(function(v){ return v.c; }))));
+  var activeCat = SITE.B('الكل', 'All');
   function renderCatTabs(){
     var el = $('catTabs');
     el.innerHTML = '';
@@ -107,7 +138,7 @@
     g.innerHTML = '';
     var q = ($('termSearch').value || '').trim().toLowerCase();
     TERMS.filter(function(v){
-      if(activeCat !== T('الكل') && v.c !== activeCat) return false;
+      if(activeCat !== SITE.B('الكل', 'All') && v.c !== activeCat) return false;
       return !q || (v.t + ' ' + v.m + ' ' + (v.ex || '')).toLowerCase().indexOf(q) !== -1;
     }).forEach(function(v){ g.appendChild(termCard(v, 'main')); });
     updateTermProgress();
@@ -127,8 +158,8 @@
     var list = focusList();
     list.forEach(function(v){ g.appendChild(termCard(v, 'focus')); });
     $('focusLabel').textContent = focusDay
-      ? TF('الأسبوع {w} · اليوم {d}: {n} مصطلح. بيتغيّروا مع اليوم اللي فاتحه في الرحلة.', {w:focusWeek, d:focusDay.d, n:list.length})
-      : T('افتح يوم في الرحلة وهتلاقي مصطلحاته هنا.');
+      ? TF(SITE.B('الأسبوع {w} · اليوم {d}: {n} مصطلح. بيتغيّروا مع اليوم اللي فاتحه في الرحلة.', 'Week {w} · Day {d}: {n} terms. They change with the day you have open in the journey.'), {w:focusWeek, d:focusDay.d, n:list.length})
+      : SITE.B('افتح يوم في الرحلة وهتلاقي مصطلحاته هنا.', 'Open a day in the journey and its terms will appear here.');
     if(flashOn) buildDeck();
   }
 
@@ -136,26 +167,26 @@
   var flashOn = false, deck = [], deckPos = 0, flipped = false, flashScope = 'focus';
   function buildDeck(){
     var src = flashScope === 'focus' ? focusList()
-      : TERMS.filter(function(v){ return activeCat === T('الكل') || v.c === activeCat; });
+      : TERMS.filter(function(v){ return activeCat === SITE.B('الكل', 'All') || v.c === activeCat; });
     deck = src.slice();
     deckPos = 0; flipped = false;
     renderFlash();
   }
   function renderFlash(){
     var card = $('flashCard');
-    if(!deck.length){ card.innerHTML = '<div class="f-mean">' + T('مفيش مصطلحات هنا') + '</div>'; $('flashMeta').textContent = ''; return; }
+    if(!deck.length){ card.innerHTML = '<div class="f-mean">' + SITE.B('مفيش مصطلحات هنا', 'No terms here') + '</div>'; $('flashMeta').textContent = ''; return; }
     var v = deck[deckPos % deck.length];
     card.innerHTML = '<div class="f-cat">' + esc(v.c) + '</div><div class="f-term">' + esc(v.t) + '</div>' +
       (flipped
         ? '<div class="f-mean">' + esc(v.m) + '</div>' + (v.ex ? '<div class="f-ex">' + esc(v.ex) + '</div>' : '')
-        : '<div class="f-hint">' + T('افتكر المعنى، وبعدين اضغط تقلب البطاقة') + '</div>');
+        : '<div class="f-hint">' + SITE.B('افتكر المعنى، وبعدين اضغط تقلب البطاقة', 'Recall the meaning, then click to flip the card') + '</div>');
     var i = (deckPos % deck.length) + 1;
     $('flashMeta').textContent = SITE.B('بطاقة ' + i + ' من ' + deck.length, 'Card ' + i + ' of ' + deck.length);
   }
   function renderModeRow(){
     var row = $('modeRow');
     row.innerHTML = '';
-    [['list',T('عرض القايمة')],['focus',T('بطاقات: مصطلحات اليوم')],['all',T('بطاقات: التصنيف المختار')]].forEach(function(m){
+    [['list',SITE.B('عرض القايمة', 'List view')],['focus',SITE.B('بطاقات: مصطلحات اليوم', 'Flashcards: today\'s terms')],['all',SITE.B('بطاقات: التصنيف المختار', 'Flashcards: selected category')]].forEach(function(m){
       var on = (m[0] === 'list' && !flashOn) || (flashOn && flashScope === m[0]);
       var b = document.createElement('button');
       b.type = 'button';
@@ -191,7 +222,7 @@
     var total = TERMS.length;
     var known = TERMS.filter(function(v){ return !!state.terms[termKey(v.t)]; }).length;
     $('vocabFill').style.width = pct(known, total) + '%';
-    $('vocabTxt').textContent = TF('{k} من {n} مصطلح محفوظ', {k:known, n:total});
+    $('vocabTxt').textContent = TF(SITE.B('{k} من {n} مصطلح محفوظ', '{k} of {n} terms memorized'), {k:known, n:total});
   }
   function onTermChange(e){
     if(!e.target.matches('input[type=checkbox]')) return;
@@ -208,13 +239,10 @@
   $('termsDesc').textContent = SITE.B('مصطلحات n8n واللغات، ومع كل مصطلح مثال عملي. في البطاقات: انظر إلى المصطلح وتذكّر معناه ثم اقلب البطاقة، وزر «أضفها إلى المراجعة» يضعها في صفحة «مراجعتي» لتعود إليك في موعدها.',
     'n8n and language terms, each with a practical example. In the flashcards: look at the term, recall the meaning, then flip; «Add to review» puts it in «My review» so it comes back on schedule.');
 
-  // ---------------- errors: all four journeys share errors.html ----------------
-  SITE.viewLink($('errLink'), 'errors', 'n8n');
-
   // ---------------- worked examples ----------------
-  var LVLX = {1:[T('مبتدئ'),'l1'], 2:[T('متوسط'),'l2'], 3:[T('متقدم'),'l3']};
-  var exCats = [T('الكل')].concat(Array.from(new Set(EXAMPLES.map(function(x){ return x.cat; }))));
-  var activeEx = T('الكل');
+  var LVLX = {1:[SITE.B('مبتدئ', 'Beginner'),'l1'], 2:[SITE.B('متوسط', 'Intermediate'),'l2'], 3:[SITE.B('متقدم', 'Advanced'),'l3']};
+  var exCats = [SITE.B('الكل', 'All')].concat(Array.from(new Set(EXAMPLES.map(function(x){ return x.cat; }))));
+  var activeEx = SITE.B('الكل', 'All');
   function renderExamples(){
     var tabs = $('exTabs');
     tabs.innerHTML = '';
@@ -228,24 +256,21 @@
     });
     var g = $('exGrid');
     g.innerHTML = '';
-    EXAMPLES.filter(function(x){ return activeEx === T('الكل') || x.cat === activeEx; }).forEach(function(x){
+    EXAMPLES.filter(function(x){ return activeEx === SITE.B('الكل', 'All') || x.cat === activeEx; }).forEach(function(x){
       var d = document.createElement('details');
       d.className = 'ex-card';
       var flow = x.flow.map(function(f){ return '<span class="flow-step">' + esc(f) + '</span>'; }).join('<span class="flow-arrow">' + T('←') + '</span>');
       d.innerHTML =
         '<summary><div class="ex-top"><span class="ex-t">' + esc(x.t) + '</span><span class="ex-lvl ' + LVLX[x.lvl][1] + '">' + LVLX[x.lvl][0] + '</span></div>' +
-        '<div class="ex-use">' + esc(x.use) + '</div><div class="ex-more">' + T('افتح الحل') + ' ⌄</div></summary>' +
+        '<div class="ex-use">' + esc(x.use) + '</div><div class="ex-more">' + SITE.B('افتح الحل', 'Show the solution') + ' ⌄</div></summary>' +
         '<div class="ex-body"><div class="flow">' + flow + '</div>' +
         '<ol>' + x.steps.map(function(s){ return '<li>' + fmt(s) + '</li>'; }).join('') + '</ol>' +
-        '<div class="phrase-card"><div class="row"><div class="u">' + T('الكود / الـ Expression المهم') + '</div><button type="button" class="copy-btn">' + T('نسخ') + '</button></div><pre class="code" tabindex="0">' + esc(x.code) + '</pre></div>' +
+        '<div class="phrase-card"><div class="row"><div class="u">' + SITE.B('الكود / الـ Expression المهم', 'The key code / expression') + '</div><button type="button" class="copy-btn">' + SITE.B('نسخ', 'Copy') + '</button></div><pre class="code" tabindex="0">' + esc(x.code) + '</pre></div>' +
         '<div class="ex-tip">💡 ' + fmt(x.tip) + '</div></div>';
       d.querySelector('.copy-btn').addEventListener('click', function(e){ copyText(x.code, e.currentTarget); });
       g.appendChild(d);
     });
   }
-
-  // ---------------- library: all four journeys share library.html ----------------
-  SITE.viewLink($('libLink'), 'library', 'n8n');
 
   // ---------------- nav scroll-spy ----------------
   try{
@@ -272,7 +297,7 @@
     onDay: function(w, day){ focusDay = day; focusWeek = w.n; renderFocus(); }
   });
   renderExamples();
-  // the long lists are drawn when their section first opens (assets/js/site.js: whenOpen)
+  // the long lists are drawn when their section first opens (assets/js/shell.js: whenOpen)
   renderModeRow();
   renderCatTabs();
   SITE.whenOpen('terms', renderTerms);
@@ -282,4 +307,5 @@
 
   // jump to #section links now that the page content exists
   try{ if(location.hash){ var target = document.getElementById(location.hash.slice(1)); if(target) target.scrollIntoView(); } }catch(e){}
+  });
 })();

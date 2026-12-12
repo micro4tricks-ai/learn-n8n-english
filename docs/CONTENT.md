@@ -140,7 +140,7 @@ Bump the `?v=` number on the script tags in the pages when you release, so brows
 
 ## 6. The library
 
-The original entries live in `assets/js/<track>-data.js` (Arabic, translated through the page dictionary). New entries go in `content/library/<track>.js` as rows with both languages:
+The original entries live in `assets/js/<track>-data.js` (`{ar, en}` pairs). New entries go in `content/library/<track>.js` as rows with both languages:
 
 ```js
 // [category, title, url, type, level, whyAr, whyEn, readAr, readEn, lang?]
