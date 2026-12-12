@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const DIR = path.join(__dirname, 'i18n');
 const OUT = path.join(__dirname, '..', 'assets', 'js');
-const pages = ['common', 'n8n', 'english'];
+const pages = ['common', 'english'];
 if (process.argv.includes('--freeze')) {
   pages.forEach(p => {
     const keysFile = path.join(DIR, `${p}-keys.json`);

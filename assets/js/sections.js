@@ -10,7 +10,7 @@
  * Texts are {ar, en}; a plain string is used as is (code, English examples). See docs/ARCHITECTURE.md. */
 (function(){
   var S = window.SITE;
-  var list = [], types = {}, pending = [];
+  var list = [], types = {}, pending = [], ready = [];
   // more items or categories for a section defined in another file (any load order): SECTIONS.extend(page, id, { cats, items })
   function applyPending(){
     pending = pending.filter(function(e){
@@ -25,6 +25,8 @@
     add: function(sec){ list.push(sec); return sec; },
     extend: function(page, id, more){ pending.push({ page: page, id: id, more: more || {} }); },
     type: function(name, fn){ types[name] = fn; },
+    // runs when the page's sections are in place (a page script that fills them: n8n-app.js, english-app.js)
+    ready: function(fn){ ready.push(fn); },
     all: function(page){ applyPending(); return list.filter(function(s){ return !page || s.page === page; }).sort(function(a, b){ return (a.order || 0) - (b.order || 0); }); }
   };
   var B = S.B, L = S.L, esc = S.esc;
@@ -35,9 +37,10 @@
     var page = main.getAttribute('data-page'), secs = X.all(page), nav = document.getElementById('snav');
     var info = (S.pages || []).filter(function(p){ return p.id === page; })[0], head = document.getElementById('pageHead');
     if(info){
-      document.title = L(info.title) + ' · ' + B('رحلة المبرمج', 'Developer Journey');
+      // a page may name itself in full (`name`) and have a longer line under the heading (`sub`)
+      document.title = info.name ? L(info.name) : L(info.title) + ' · ' + B('رحلة المبرمج', 'Developer Journey');
       if(head) head.innerHTML = '<div><span class="brand-tag mono">learn/' + esc(page) + (info.tag ? ' ' + esc(info.tag) : '') + '</span>' +
-        '<h1>' + esc(info.icon || '') + ' ' + esc(L(info.h1 || info.title)) + '</h1>' + (info.desc ? '<p class="sub">' + esc(L(info.desc)) + '</p>' : '') + '</div>' +
+        '<h1>' + esc(info.icon || '') + ' ' + esc(L(info.h1 || info.title)) + '</h1>' + (info.sub || info.desc ? '<p class="sub">' + esc(L(info.sub || info.desc)) + '</p>' : '') + '</div>' +
         '<div class="stat-cards" id="pageStats"></div>';
     }
     if(nav) nav.innerHTML = secs.map(function(s){ return '<a href="#' + s.id + '">' + esc(L(s.nav || s.title)) + '</a>'; }).join('');
@@ -53,8 +56,9 @@
       // drawn on its first opening, unless marked eager (it listens to another section)
       if(fn){ if(s.eager) fn(body, s); else S.whenOpen(s.id, function(){ fn(body, s); }); } else body.innerHTML = '<p class="lock-note">Unknown section type: ' + esc(s.type) + '</p>';
     });
-    // one discussion per tool page
-    if(S.commentsHtml && info){ var talk = document.createElement('div'); talk.className = 'page-talk'; talk.innerHTML = S.commentsHtml('page-' + page, L(info.title)); main.appendChild(talk); }
+    // one discussion per tool page (`talk: false`: the page has its own, one per journey week)
+    if(S.commentsHtml && info && info.talk !== false){ var talk = document.createElement('div'); talk.className = 'page-talk'; talk.innerHTML = S.commentsHtml('page-' + page, L(info.title)); main.appendChild(talk); }
+    ready.forEach(function(fn){ fn(); });
   };
 
   // ---------- helpers shared by the types ----------
@@ -216,6 +220,15 @@
   X.type('sheetlink', function(el, sec){
     el.innerHTML = '<p><a class="link-btn" href="sheets.html#sheets?f=' + sec.track + '">📄 ' + esc(B('افتح الملخصات في صفحة واحدة للطباعة', 'Open the printable cheat sheets')) + '</a></p>';
   });
+  // on n8n.html and english.html, plan.js writes these two sections itself: the links to the other journeys
+  // and to the cheat sheets. Both are marked `eager`, so their marks are there when plan.js runs.
+  function mark(el, attr, track){
+    var s = el.parentNode;
+    s.setAttribute(attr, track);
+    s.setAttribute('data-num', s.querySelector('h2 .n').textContent);
+  }
+  X.type('journeys', function(el, sec){ mark(el, 'data-journeys', sec.track); });
+  X.type('sheetsref', function(el, sec){ mark(el, 'data-sheets', sec.track); });
   // … and one that points at a view shared by the four journeys (section: view 'errors' or 'library', track)
   X.type('viewlink', function(el, sec){
     el.innerHTML = '<p><a class="link-btn" data-view="' + esc(sec.view) + '"></a></p>';

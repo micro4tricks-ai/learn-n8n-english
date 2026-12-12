@@ -316,7 +316,9 @@ function searchIndex(){
       if(checks[p.id]) await checks[p.id](ctx, where);
       await wait(30);
       if(errors.length){ failed = true; console.log('  ERRORS:', errors.slice(0, 5)); }
-      if(lang === 'en'){ const left = arabicLeft(doc, w, '.mine-user'); if(left.length){ failed = true; console.log('  Arabic left in EN:', left.slice(0, 12)); } }
+      if(lang === 'en'){
+        // .tex and .passage hold sample text that is Arabic on purpose (as in smoke_test.js, journey pages only)
+        const left = arabicLeft(doc, w, p.id === 'n8n' || p.id === 'english' ? '.mine-user,.tex,.passage' : '.mine-user'); if(left.length){ failed = true; console.log('  Arabic left in EN:', left.slice(0, 12)); } }
       w.close();
     }
   }

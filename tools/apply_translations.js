@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path'), cp = require('child_process');
 const ROOT = process.cwd(), DIR = path.join(ROOT, 'tools/i18n');
 const tr = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
-const pages = ['common', 'n8n', 'english'];
+const pages = ['common', 'english'];
 const before = {};
 for (const p of pages) before[p] = JSON.parse(fs.readFileSync(path.join(DIR, p + '-keys.json'), 'utf8')).length;
 try { cp.execSync('node tools/make_dicts.js --freeze', { stdio: 'pipe' }); } catch (e) {}

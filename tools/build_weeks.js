@@ -20,6 +20,7 @@
 //
 // usage: node tools/build_weeks.js english|n8n|python|js [--check]
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const arabic = require('./data');
 const ROOT = path.resolve(__dirname, '..');
 const track = process.argv[2];
 const CODE = track === 'python' || track === 'js';   // tracks whose words and library live in content/
@@ -33,7 +34,9 @@ if (!CODE) vm.runInNewContext(js(track === 'english' ? 'english-data.js' : 'n8n-
 const dict = {};
 const ctx = { I18N_ADD: d => Object.assign(dict, d) };
 ctx.window = { I18N_ADD: ctx.I18N_ADD };
-['common-en.js'].concat(CODE ? [] : [track + '-en.js']).forEach(f => vm.runInNewContext(js(f), ctx));
+['common-en.js'].concat(track === 'english' ? ['english-en.js'] : []).forEach(f => vm.runInNewContext(js(f), ctx));
+// n8n-data.js keeps {ar, en} pairs: ids and word lookups use the Arabic, the pairs give the English
+if (!CODE) { const k = track === 'english' ? 'EN_DATA' : 'N8N_DATA'; win[k] = arabic(win[k], dict); }
 
 const problems = [];
 function en(ar, where) {

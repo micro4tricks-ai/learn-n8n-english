@@ -5,6 +5,7 @@
 // Texts are {ar, en}: Arabic from the page data, English from the page dictionaries (assets/js/*-en.js).
 // Run it after changing any content: node tools/build_index.js  (npm run build does it with the rest)
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const arabic = require('./data');
 const ROOT = path.resolve(__dirname, '..');
 const AR = /[؀-ۿ]/;
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -13,16 +14,17 @@ function load(track){
   const win = {}; win.window = win;
   vm.runInNewContext(read('assets/js/' + (track === 'english' ? 'english-data.js' : 'n8n-data.js')), win);
   vm.runInNewContext(read('content/library/' + track + '.js'), win);
-  const D = track === 'english' ? win.EN_DATA : win.N8N_DATA;
   const dict = {};
   const ctx = { I18N_ADD: d => Object.assign(dict, d) }; ctx.window = ctx;
-  ['common-en.js', track + '-en.js'].forEach(f => vm.runInNewContext(read('assets/js/' + f), ctx));
+  ['common-en.js'].concat(track === 'english' ? ['english-en.js'] : []).forEach(f => vm.runInNewContext(read('assets/js/' + f), ctx));
   const terms = {}; const tw = { JOURNEY_TERMS: terms }; tw.window = tw;
   vm.runInNewContext(read('content/' + track + '/terms.js'), tw);
   const weeks = [];
   const wdir = path.join(ROOT, 'content', track, 'weeks');
   fs.readdirSync(wdir).filter(f => /^w\d\d\.js$/.test(f)).sort().forEach(f =>
     vm.runInNewContext(fs.readFileSync(path.join(wdir, f), 'utf8'), { JOURNEY: { week: w => weeks.push(w) } }));
+  // n8n-data.js keeps {ar, en} pairs: ids and links use the Arabic, the pairs give the English
+  const D = arabic(track === 'english' ? win.EN_DATA : win.N8N_DATA, dict);
   return { D, dict, extra: terms[track] || [], weeks };
 }
 // {ar, en} for a string from the data: English from the dictionary (or the text itself when it has no Arabic)

@@ -22,12 +22,16 @@ const vm = require('vm'), ctx = {}; ctx.window = ctx; vm.runInNewContext(pages, 
 const entry = ctx.SITE_PAGES.find(p => p.id === id);
 if(!entry && (!ar || !en)){ console.error('a new page needs its Arabic and English titles'); process.exit(2); }
 const V = (fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/\?v=(\w+)/) || [])[1];
-const title = entry ? entry.title.ar : ar;
-const desc = entry && entry.desc ? entry.desc.ar : ar;
+// a page with its own full title or meta description (n8n, english) says so in `name` and `meta`
+const title = entry ? (entry.name ? entry.name.ar : entry.title.ar + ' · رحلة المبرمج') : ar + ' · رحلة المبرمج';
+const desc = entry && entry.desc ? (entry.meta || entry.desc).ar : ar;
+const note = entry && entry.footNote ? '\n    <span class="foot-license">' + entry.footNote.ar + '</span>' : '';
+// a journey page links to its week-by-week pages (w/<id>/, written by tools/build_pages.js)
+const plan = entry && entry.plan ? '\n  <p class="foot-plan"><a href="w/' + id + '/index.html">خطة الأسابيع الثمانية والأربعين</a> · <a href="w/en/' + id + '/index.html" hreflang="en" lang="en">The 48-week plan</a></p>' : '';
 const scripts = ['content/sections/' + id + '.js'].concat((extra.length ? extra : (entry && entry.scripts) || []).map(f => /^content\//.test(f) ? f : 'assets/js/' + f))
   .map(s => '<script src="' + s + '?v=' + V + '"></script>\n').join('');
 const html = fs.readFileSync(path.join(__dirname, 'page.template.html'), 'utf8')
-  .replace(/__V__/g, V).replace(/__ID__/g, id).replace('__TITLE__', title).replace('__DESC__', desc.replace(/"/g, '&quot;')).replace('__SCRIPTS__', scripts).replace('__DICTS__', ['common-en'].concat(entry && entry.dicts || []).map(n => "'" + n + "'").join(', '));
+  .replace(/__V__/g, V).replace(/__ID__/g, id).replace('__TITLE__', title).replace('__FOOTNOTE__', note + plan).replace('__DESC__', desc.replace(/"/g, '&quot;')).replace('__SCRIPTS__', scripts).replace('__DICTS__', ['common-en'].concat(entry && entry.dicts || []).map(n => "'" + n + "'").join(', '));
 fs.writeFileSync(path.join(ROOT, id + '.html'), html);
 const content = path.join(ROOT, 'content/sections', id + '.js');
 if(!fs.existsSync(content)){
