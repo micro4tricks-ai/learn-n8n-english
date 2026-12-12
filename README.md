@@ -102,7 +102,7 @@ Content is written from the topics of a large reference shelf of programming boo
 | 11 | 41–44 | Advanced | Enterprise, security and scale: privacy, HA/DR, Kubernetes |
 | 12 | 45–48 | Advanced | The expert: selling, agency operations, leading, capstone |
 
-Also on the page: **worked workflows** from real work, a glossary with flashcards, quick-reference cheat sheets, common errors explained, language tracks and a library of free resources.
+Also on the page: **worked workflows** from real work, a glossary with flashcards, common errors explained, links to the cheat sheets and the other journeys, and a library of free resources.
 
 ## The Python Journey
 
@@ -199,7 +199,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
 - 👤 **Optional account** — sign in with a one-time link sent to your email (no password) to keep progress and test results online and continue on another device. Without an account everything still works in the browser.
 - 🌐 **Arabic ⇄ English on every page** — the UI, lessons, tasks, quizzes and vocabulary all switch language and direction (RTL ↔ LTR).
 - 📱 **Fits any screen** — from a 320 px phone (one column, no sideways scrolling) to a tablet (two columns), a desktop (a sidebar with the weeks next to the lesson) and wide screens (more columns).
-- 🃏 **Flashcards** with a "Got it" pile, search, and audio pronunciation with a stop button.
+- 🃏 **Flashcards** with an «add to review» button (spaced repetition), search, and audio pronunciation with a stop button.
 - 🔠 **Adjustable text size** (A− / A+) in the ⚙️ settings menu in the header, next to light/dark.
 - 📚 **Library** of 831 free resources (official docs, books, courses, practice APIs, podcasts, tools), each with what to read — filter by section, level, language and done/not done. Every link was checked.
 - 🔍 **Search the whole site** — `Ctrl K` / `/` from any page; results open the exact card, week or day (links like `n8n.html#journey?w=5&d=2`).
