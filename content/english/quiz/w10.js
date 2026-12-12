@@ -12,8 +12,8 @@ module.exports = {
     d3q0: ['square brackets', 'parentheses', 'angle brackets'],
     d3q1: [B('صفحة شرح كاملة قبل أي كود', 'write a full page of explanation before any code'), B('الكود كله من غير أي شرح ولا نتيجة', 'paste all the code with no explanation or output'), B('من غير أمثلة خالص', 'give no examples at all')],
     d3q2: ['slash', 'forward slash', 'vertical bar'],
-    d3q3: [B('الكود المصدري للأداة كلها', 'the source code of the whole tool'), B('تاريخ آخر مرة شغلته', 'the date you last ran it'), B('رقم تليفونك', 'your phone number')],
-    d4q0: [B('In order to be able to run the tool, you will need to install Node.', 'In order to be able to run the tool, you will need to install Node.'), 'It is necessary that Node is installed for running.', 'For run the tool, you should to install the Node.'],
+    d3q3: [B('الكود المصدري للأداة كلها', 'the source code of the whole tool'), B('تاريخ آخر مرة شغلته', 'the date you last ran it'), B('شرح كل حرف في الأمر', 'each letter of it explained')],
+    d4q0: ['In order to be able to run the tool, you will need to install Node.', 'It is necessary that Node is installed for running.', 'For run the tool, you should to install the Node.'],
     d4q1: [B('دول مجرد مثالين من قواعد بيانات كتير', 'these are just two examples of many'), B('دول لسه مش مدعومين', 'these are not supported yet'), B('دول المفضلين، بس أي قاعدة بيانات تنفع', 'these are preferred, but any database works')],
     d4q2: [B('تثبت إن الكود شغال', 'prove that the code works'), B('تعيد كتابة النص كله من الأول', 'rewrite the whole text from the beginning'), B('تقرا النص بصوت عالي للفريق', 'read the text aloud to your team in a meeting')],
     d4q3: ['owing to the fact that', 'although', 'so that'],
@@ -31,7 +31,7 @@ module.exports = {
     t6: [B('نتيجة ← كود ← جملة', 'output → code → sentence'), B('كود ← شرح طويل ← نتيجة', 'code → long explanation → output'), B('كود بس من غير كلام', 'code only, with no words')],
     t7: ['It should be noted that the file is required.', 'Please note that it is required that the file is present.', 'The file, it is required.'],
     t8: [B('AWS هو الاختيار الوحيد المسموح', 'AWS is the only choice allowed'), B('أي مزوّد ماعدا AWS', 'any provider except AWS'), B('لازم يبقى AWS', 'it has to be AWS')],
-    t9: ['Enter', 'Check', 'Type in'],
+    t9: ['Enter', 'Tick', 'Type in'],
     t10: [B('ميزة جديدة لسه مضافة', 'a new feature that was added'), B('فيه خطأ لازم يتصلّح', 'an error that needs a fix'), B('القيمة صفر', 'the value is zero')],
     t11: [B('تمويل المشروع برأس مال', 'funding a project with money'), B('كتابة العنوان الرئيسي للصفحة', 'writing the main heading of a page'), B('الكتابة بخط تقيل', 'writing in bold')]
   },
@@ -50,7 +50,7 @@ module.exports = {
     { q: B('جملة: `I fixed the bug and ran the tests and they passed and I deployed it.` تعمل فيها إيه؟', 'Sentence: `I fixed the bug and ran the tests and they passed and I deployed it.` What should you do?'), o: [B('تضيف and كمان عشان توضّح الترتيب', 'add one more "and" to show the order'), B('تشيل كل النقط والفواصل منها', 'remove all the punctuation from it'), B('تقسمها لجملتين أو أكتر', 'split it into two or more sentences'), B('تضيف basically و really', 'add "basically" and "really"')], a: 2, why: B('فكرة واحدة في كل جملة.', 'Keep one idea per sentence.') },
     { q: B('عميل مش مبرمج عايز يعرف عملت إيه. أنسب جملة:', 'A client who is not a developer asks what you did. The most suitable sentence:'), o: ['We refactored the ORM layer to fix N+1 queries.', 'We added eager loading to the invoice model.', 'We rewrote several SQL joins in the backend.', 'The reports page now loads three times faster.'], a: 3, why: B('اكتب على قد القارئ: العميل يهمه النتيجة.', 'Write for your reader: a client cares about the result.') },
     { q: B('أنهي عبارة فيها كلمة زيادة (redundant)؟', 'Which phrase is redundant?'), o: ['recent changes', 'past history', 'error message', 'code block'], a: 1, why: B('history أصلاً ماضي، فـ past زيادة.', 'History is already in the past, so "past" is extra.') },
-    { q: B('اختار الفعل: `___ your API key in the Key field.`', 'Choose the verb: `___ your API key in the Key field.`'), o: ['Enter', 'Click', 'Select', 'Check'], a: 0, why: B('بنقول enter a value in a field.', 'We say "enter a value in a field".') },
+    { q: B('اختار الفعل: `___ your API key in the Key field.`', 'Choose the verb: `___ your API key in the Key field.`'), o: ['Enter', 'Click', 'Press', 'Push'], a: 0, why: B('بنقول enter a value in a field.', 'We say "enter a value in a field".') },
     { q: B('تحت screenshot للـ dashboard، أنسب caption:', 'Under a screenshot of a dashboard, the best caption is:'), o: ['Picture number 3', 'screenshot_final_v2.png', 'The dashboard after the first sync.', 'Here you can see a very nice screen.'], a: 2, why: B('الـ caption جملة قصيرة بتقول القارئ شايف إيه.', 'A caption is a short sentence saying what the reader sees.') }
   ]
 };

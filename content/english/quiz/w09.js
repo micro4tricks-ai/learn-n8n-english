@@ -42,7 +42,7 @@ module.exports = {
       o: [B('ابعت الـ commit تاني', 'push the commit again'), B('الغي تأثيره بـ commit عكسي', 'undo it with an opposite commit'), B('ادمجه مع اللي قبله', 'combine it with the one before'), B('غير رسالته بس', 'change only its message')], a: 1,
       why: B('revert بيلغي التغيير بـ commit جديد.', 'revert undoes a change with a new commit.') },
     { q: B('أنهي عنوان commit ماشي على القواعد؟', 'Which commit subject follows the rules?'),
-      o: ['fix login redirect', 'Fix login redirect.', 'Fix login redirect', 'Fixed login redirect'], a: 2,
+      o: ['fix login redirect.', 'Fix login redirect.', 'Fix login redirect', 'Fixed login redirect'], a: 2,
       why: B('صيغة أمر، أول حرف كابيتال، من غير نقطة في الآخر.', 'Imperative, a capital first letter and no full stop.') },
     { q: B('تغييرك هيكسر الكود اللي بيستخدم الـ API القديم. في Conventional Commits تكتب إيه؟', 'Your change will break code that uses the old API. What do you add in a Conventional Commit?'),
       o: ['PTAL', 'WIP', 'nit:', 'BREAKING CHANGE'], a: 3,

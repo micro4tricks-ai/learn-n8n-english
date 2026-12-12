@@ -44,7 +44,7 @@ module.exports = { days: [
       B('مثّل مكالمة قصيرة تطلب فيها مساعدة وتطلب إعادة الكلام.', 'Act out a short call where you ask for help and ask to hear something again.')],
     words: [W('polite request', 'طلب بصيغة مهذبة', 'a kind way to ask for something', 'Could you help me, please? is a polite request.'),
       W('repeat', 'تعيد الكلام', 'to say something again', 'Can you repeat the last word, please?')],
-    quiz: [Q(B('عايز الكلام يتعاد:', 'You want to hear it again:'), ['Could you repeat that, please?', 'Repeat. Now you repeat.', 'Say me again this one.', 'You can to repeat it?'], 0, B('Could you + الفعل + please.', 'Could you + verb + please.'))] },
+    quiz: [Q(B('عايز الكلام يتعاد:', 'You want to hear it again:'), ['Could you repeat that, please?', 'Please, you repeat again.', 'Say me again this one.', 'You can to repeat it?'], 0, B('Could you + الفعل + please.', 'Could you + verb + please.'))] },
   { review: [B('⚡ نطق كلمات الأخطاء، وskimming وscanning، وأسماء الرموز.', '⚡ Saying error words, skimming and scanning, and the names of symbols.'),
       B('⚡ صوت الـ s، ونبرة الطلب المهذب: سجّل نفسك وانت بتشرح مشكلة وتطلب مساعدة.', '⚡ The final s and the polite tone: record yourself explaining a problem and asking for help.')] }
 ] };

@@ -15,7 +15,7 @@ module.exports = {
     d4q2: [B('تسيب الأوضة وتمشي', 'leave the room and go'), B('تحجز أوضة أونلاين', 'book a room online'), B('تدفع الفاتورة', 'pay the bill')],
     d5q0: [B('جوه المحطة', 'inside the station'), B('ورا المحطة', 'behind the station'), B('بعيد عن المحطة', 'far from the station')],
     d5q1: ['Could you tell me where is the office?', 'Could you tell me the office where is?', 'Could you tell me where does the office?'],
-    d5q2: [B('خد يمين', 'turn to the right'), B('ارجع لورا', 'go back'), B('لف حوالين المبنى', 'go around it')],
+    d5q2: [B('خد يمين', 'turn to the right'), B('ارجع لورا', 'go back'), B('لف حواليه', 'go around it')],
     t0: [B('أجازة طويلة', 'a long holiday'), B('المدة قبل ما تسيب الشغل', 'the warning time before you leave'), B('خصم من المرتب عقوبة على الغلط', 'money taken from your pay as a punishment')],
     t1: ['OK, I will think and maybe I will answer you one day.', 'This is too low for me, so change it before we talk again.', 'Thank you, but give me the double salary or I am not coming.'],
     t2: [B('تستقيل من شغلك', 'resign from your job'), B('تترقى لمنصب أعلى', 'get promoted'), B('تشتغل من البيت', 'work from home')],
@@ -24,7 +24,7 @@ module.exports = {
     t5: ['I am not coming today, I will not be there, so bye for now to you all.', "I'm sick from yesterday and I don't know when I come, please manage it.", 'Today no work for me, because my body is tired and I want to sleep much.'],
     t6: [B('كل الشكاوى من المدير والزمايل', 'all your complaints about your boss and team'), B('طلب زيادة مرتب قبل ما تمشي', 'a request for a raise before you go'), B('القرار بس من غير تاريخ', 'only the decision, with no date')],
     t7: ['I have two luggages.', 'I have two luggage.', 'I have two bag.'],
-    t8: [B('كارت بتدفع بيه في السفر', 'a card for paying when you travel'), B('تذكرة الطيارة', 'the plane ticket'), B('حجز الفندق', 'the hotel booking')],
+    t8: [B('ورقة بتثبت شخصيتك', 'a paper that proves who you are'), B('تذكرة الطيارة', 'the plane ticket'), B('حجز الفندق', 'the hotel booking')],
     t9: [B('ارجع مرتين لورا', 'go back two times'), B('خد الشارع اللي على الشمال بعد إشارتين', 'take the street on the left after two sets of lights'), B('خد تاني تاكسي', 'take the second taxi')],
     t10: ["I am late because there is traffics, I don't know when.", 'Traffic is very bad, start without me or not, as you want.', 'Sorry, I will delay, the road has a crowded very much.'],
     t11: ['Could you tell me how do I get to the station?', 'Could you tell me how get I to the station?', 'Could you tell me how can I to get to the station?']

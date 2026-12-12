@@ -107,7 +107,7 @@ module.exports = {
       quiz: [
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['This role allows to edit posts.', 'This role allows users to edit posts.', 'This role lets users to edit posts.'], a: 1, why: B('allow + شخص + to.', 'allow + someone + to.') },
         { q: B('اختار الصح:', 'Choose the correct one:'), o: ['Let me check the logs.', 'Let me to check the logs.', 'Let me checking the logs.'], a: 0, why: B('let + شخص + الفعل من غير to.', 'let + someone + the verb without to.') },
-        { q: B('لو مفتاح API اتسرّب، أول حاجة:', 'If an API key leaks, the first thing to do is:'), o: [B('rotate the key', 'rotate the key'), B('تكتب إيميل', 'write an email'), B('تستنى', 'wait')], a: 0, why: B('غيّر المفتاح فورًا.', 'Change the key immediately.') }
+        { q: B('لو مفتاح API اتسرّب، أول حاجة:', 'If an API key leaks, the first thing to do is:'), o: [B('تعمل rotate للمفتاح', 'rotate the key'), B('تكتب إيميل', 'write an email'), B('تستنى', 'wait')], a: 0, why: B('غيّر المفتاح فورًا.', 'Change the key immediately.') }
       ] },
 
     { title: B('وصف السيستم كامل', 'Describing a whole system'),

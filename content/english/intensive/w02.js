@@ -22,7 +22,7 @@ module.exports = { days: [
       B('اعمل dictation: اسمع 3 جمل واكتبها، وبعدين قارن بالـ subtitles.', 'Do a dictation: listen to 3 sentences, write them, then compare with the subtitles.')],
     words: [W('weak form', 'نطق خفيف ومختصر لكلمة ربط', 'a light, short way to say a function word', 'The weak form of to sounds like tə.'),
       W('linking sound', 'وصل آخر كلمة بأول اللي بعدها في الكلام', 'joining the end of one word to the next in speech', 'In "check it" there is a linking sound: che-kit.')],
-    quiz: [Q(B('ليه بتفهم المكتوب أكتر من المسموع؟', 'Why do you understand written English better than spoken?'), ['weak forms and linking', 'spelling', 'grammar'], 0, B('الكلمات الصغيرة بتتقال مختصرة.', 'Small words are said in short forms.'))] },
+    quiz: [Q(B('ليه بتفهم المكتوب أكتر من المسموع؟', 'Why do you understand written English better than spoken?'), [B('الأشكال الضعيفة وربط الكلمات', 'weak forms and linking'), 'spelling', 'grammar'], 0, B('الكلمات الصغيرة بتتقال مختصرة.', 'Small words are said in short forms.'))] },
   { learn: [L(B('أسماء بتتعد وأسماء مبتتعدش', 'Countable and uncountable nouns'),
       B('في التقنية كلمات كتير **مبتتعدش**: `data`، `information`، `software`، `feedback`، `advice`، `code`، `equipment`. يعني من غير a ومن غير s: `some feedback` مش `a feedback` ولا `feedbacks`. ولو عايز تعدّها: `a piece of feedback`، `two lines of code`، `a software tool`.',
         'Many tech words are **uncountable**: `data`, `information`, `software`, `feedback`, `advice`, `code`, `equipment`. So no a and no s: `some feedback`, not `a feedback` or `feedbacks`. To count them: `a piece of feedback`, `two lines of code`, `a software tool`.'),
@@ -40,7 +40,7 @@ module.exports = { days: [
       B('في فيديو مقابلة أو اجتماع، علّم النغمة في 5 أسئلة سمعتها.', 'In an interview or meeting video, mark the tone of 5 questions you hear.')],
     words: [W('intonation', 'طلوع ونزول الصوت في الكلام', 'the rise and fall of the voice in speech', 'Your intonation shows it is a question.'),
       W('rising tone', 'الصوت بيطلع لفوق في الآخر', 'the voice going up at the end', 'Yes/no questions usually have a rising tone.')],
-    quiz: [Q(B('«Where is the config file?» الصوت في الآخر:', '«Where is the config file?» — at the end the voice:'), ['falls', 'rises', 'stays flat'], 0, B('أسئلة wh- بتنزل.', 'Wh- questions fall.'))] },
+    quiz: [Q(B('«Where is the config file?» الصوت في الآخر:', '«Where is the config file?» — at the end the voice:'), [B('بينزل لتحت', 'falls'), 'rises', 'stays flat'], 0, B('أسئلة wh- بتنزل.', 'Wh- questions fall.'))] },
   { learn: [L(B('ممنوع ومش لازم: must not وdon\'t have to', 'Forbidden vs not needed: must not and don\'t have to'),
       B('فرق خطير في التوثيق: `You must not commit the .env file` = **ممنوع**. `You don\'t have to restart the server` = **مش لازم** (براحتك). وكمان `should not` = يُفضّل لأ، و`cannot` = مش ممكن تقنيًا. لو خلطتهم، ممكن تفهم التحذير على إنه اختيار.',
         'A critical difference in docs: `You must not commit the .env file` = **forbidden**. `You don\'t have to restart the server` = **not necessary** (your choice). Also `should not` = better not, and `cannot` = technically impossible. Mix them up and a warning may look like an option.'),
@@ -49,7 +49,7 @@ module.exports = { days: [
       B('اكتب 6 قواعد لمشروعك (2 ممنوع، 2 نصيحة، 2 اختياري).', 'Write 6 rules for your project (2 forbidden, 2 advice, 2 optional).')],
     words: [W('prohibition', 'منع صريح لحاجة', 'a clear rule that something is not allowed', 'Must not expresses a prohibition.'),
       W('falling tone', 'الصوت بينزل في الآخر', 'the voice going down at the end', 'Statements end with a falling tone.')],
-    quiz: [Q(B('«You don\'t have to log in» معناها:', '«You don\'t have to log in» means:'), ['logging in is optional', 'logging in is forbidden', 'logging in is impossible'], 0, B('مش لازم، بس مسموح.', 'Not needed, but allowed.'))] },
+    quiz: [Q(B('«You don\'t have to log in» معناها:', '«You don\'t have to log in» means:'), [B('الـ log in اختياري', 'logging in is optional'), 'logging in is forbidden', 'logging in is impossible'], 0, B('مش لازم، بس مسموح.', 'Not needed, but allowed.'))] },
   { review: [B('⚡ نبر الجملة، والأشكال الضعيفة، والـ shadowing.', '⚡ Sentence stress, weak forms and shadowing.'),
       B('⚡ الأسماء اللي مبتتعدش، ونغمة الأسئلة، وmust not مقابل don\'t have to: سجّل دقيقة بتشرح فيها قواعد مشروعك.', '⚡ Uncountable nouns, question tones, and must not vs don\'t have to: record one minute explaining your project rules.')] }
 ] };

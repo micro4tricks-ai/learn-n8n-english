@@ -1,7 +1,7 @@
 const B = (ar, en) => ({ ar, en });
 module.exports = {
   options: {
-    d1q0: ['weather()', 'weather_data_thing()', 'weather_fetching()'],
+    d1q0: ['weather()', 'api_weather_data()', 'weather_fetching()'],
     d1q1: ['active', 'check_active_status', 'activation_data'],
     d1q2: ["Let's discuss about the plan.", "Let's discuss on the plan.", "Let's discuss regarding the plan."],
     d1q3: ['expire', 'flag2', 'expiredDate'],
@@ -22,7 +22,7 @@ module.exports = {
     d5q2: ['Github and Javascript', 'github and javaScript', 'GitHub and Java Script'],
     d5q3: ['one line in the whole file', 'one column', 'one file per item'],
     t0: ['users_count_number_var', 'get_users', 'count'],
-    t1: ['load_user()', 'user()', 'create_user()'],
+    t1: ['user_exists()', 'user()', 'create_user()'],
     t2: ['Please do a decision today.', 'Please make decision today.', 'Please make a deciding today.'],
     t3: [B('تقسم النص لأسماء عند كل فاصلة', 'splits text into names at commas'), B('تمسح الفواصل من الأسماء', 'removes commas from the names'), B('ترتب الأسماء أبجديا', 'sorts the names alphabetically')],
     t4: ['with', 'at', 'for'],
@@ -54,7 +54,7 @@ module.exports = {
       o: ['interesting in', 'interested in', 'interested on', 'interest with'], a: 1,
       why: B('إحساسك بـ ed، وحرف الجر الثابت in.', 'Your feeling takes -ed, and the fixed preposition is in.') },
     { q: B('اختار الصح: `She is very good ___ SQL.`', 'Choose the preposition: `She is very good ___ SQL.`'),
-      o: ['in', 'on', 'at', 'with the'], a: 2,
+      o: ['of', 'on', 'at', 'to'], a: 2,
       why: B('التعبير الثابت good at.', 'The fixed phrase is good at.') },
     { q: B('في docstring، قسم `Args` فيه إيه؟', 'In a docstring, what goes in the `Args` section?'),
       o: [B('القيمة اللي الدالة بترجعها', 'the value the function returns'), B('الأخطاء اللي ممكن تحصل', 'the errors that may happen'), B('خطوات الدالة من جوه', 'the steps inside the function'), B('المدخلات ومعنى كل واحد', 'the inputs and what each one means')], a: 3,

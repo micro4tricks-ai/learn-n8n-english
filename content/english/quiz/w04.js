@@ -16,7 +16,7 @@ module.exports = {
     d4q0: [B('القالب اللي بنعمل منه الكائنات', 'the template that objects are made from'), B('دالة متعرفة جوه الكلاس', 'a function defined inside a class'), B('معلومة متخزنة جوه الكلاس', 'a piece of data stored in a class')],
     d4q1: ['Each user have a role.', 'Each users has a role.', 'Each users have a role.'],
     d4q2: ['A function who validates emails.', 'A function what validates emails.', 'A function that it validates emails.'],
-    d4q3: ['make an error exception', 'do an exception', 'throw up an exception'],
+    d4q3: ['make an error exception', 'do an exception', 'rise an exception'],
     d5q0: [B('الملف اللي اسمه data مش موجود على الجهاز', 'the file called data is missing from the computer'), B('نوع البيانات مش مناسب للعملية', 'the data type does not fit the operation'), B('المكتبة المطلوبة مش متثبتة', 'the needed library is not installed')],
     d5q1: ['The test fails since two days.', 'The test is failing from two days.', 'The test has been failing since two days.'],
     d5q2: [B('خطأ بيوقف البرنامج ويقفله لوحده', 'an error that stops the program and closes it'), B('سطر فاضي بيفصل بين أجزاء الكود', 'an empty line between parts of the code'), B('أمر بيخرج من التكرار', 'a command that leaves a loop')],
@@ -36,7 +36,7 @@ module.exports = {
   },
   test: [
     { q: B('`total += 5` بتتقري إزاي؟', 'How is `total += 5` read?'),
-      o: ['add five to total', 'total equals five', 'total is greater than five', 'add total to five times'], a: 0,
+      o: ['add five to total', 'total equals five', 'total is greater than five', 'total times five'], a: 0,
       why: B('`+=` يعني زود القيمة دي على المتغير.', '`+=` means add that value to the variable.') },
     { q: B('`status != "done"` معناها إيه؟', 'What does `status != "done"` mean?'),
       o: ['status is equal to done', 'status is not equal to done', 'status is set to done', 'status is less than done'], a: 1,

@@ -153,7 +153,7 @@ module.exports = {
       challenge: B('اشرح ملف كود صغير في 6 جمل قصيرة وسجّل صوتك.', 'Explain a small code file in 6 short sentences and record yourself.'),
       quiz: [
         Q(B('أنهي اسم مناسب لدالة بتبعت إيميل؟', 'Which is a good name for a function that sends an email?'),
-          ['email_variable', 'send_email', 'emails_list', 'sending_of'], 1,
+          ['email_variable', 'send_email', 'emails_list', 'sent_email'], 1,
           B('الدالة اسمها بيبدأ بفعل: send.', 'A function name starts with a verb: send.')),
         Q(B('اختار الصح:', 'Choose the correct sentence:'),
           ['This is a error.', 'This is an error.', 'This is error.', 'This are an error.'], 1,
@@ -261,7 +261,7 @@ module.exports = {
           ['Can you to help me?', 'Can you help me?', 'Can you helping me?', 'Do you can help me?'], 1,
           B('بعد can الفعل من غير to.', 'After can, use the verb without to.')),
         Q(B('مفهمتش الكلام وعايزه يتعاد:', 'You did not understand and want to hear it again:'),
-          ['Repeat you the talk.', 'Can you say that again, please?', 'Can you tell again me that?', 'I am not understand, say.'], 1,
+          ['Say again me, please.', 'Can you say that again, please?', 'Can you tell again me that?', 'I am not understand, say.'], 1,
           B('دي الجملة المهذبة المعتادة.', 'This is the usual polite sentence.'))
       ] },
 
@@ -301,7 +301,7 @@ module.exports = {
           ['Do she test the app?', 'Does she test the app?', 'Does she tests the app?', 'Is she test the app?'], 1,
           B('مع she: Does، والفعل من غير s.', 'With she: Does, and the verb has no s.')),
         Q(B('رسالة طلب مساعدة كويسة:', 'A good message to ask for help:'),
-          [B('«الحقوني!!! دلوقتي حالًا!!! الموضوع ضروري جدًا»', '"Help!!! Now!!! It is very, very urgent, please!!!"'), 'I see "Invalid email". Could you help me, please?', 'It is not working again. You must fix it for me today.', 'Hello. I have a question. Hello? Are you there? Hello?'], 1,
+          ['Help!!! Now!!! It is very, very urgent, please!!!', 'I see "Invalid email". Could you help me, please?', 'It is not working again. You must fix it for me today.', 'Hello. I have a question. Hello? Are you there? Hello?'], 1,
           B('فيها الخطأ بالظبط وطلب مهذب.', 'It gives the exact error and asks politely.')),
         Q(B('«The deadline is Thursday» معناها:', '"The deadline is Thursday" means:'),
           [B('الشغل لازم يخلص بحلول الخميس', 'The work must be finished by Thursday'), B('الشغل هيبدأ من أول يوم الخميس', 'The work will start on Thursday morning'), B('الخميس أجازة من الشغل للفريق كله', 'Thursday is a day off for the whole team'), B('اجتماع الفريق اتلغى يوم الخميس', 'The team meeting on Thursday is cancelled')], 0,
