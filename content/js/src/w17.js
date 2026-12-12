@@ -201,7 +201,7 @@ module.exports = {
         Q(B('--tag مكرر:', 'A repeated --tag:'), ['multiple: true', 'type: "array"', B('مينفعش', 'impossible')], 0, B('مصفوفة.', 'An array.')),
         Q(B('0 7 * * 1-5:', '0 7 * * 1-5:'), [['7 الصبح أيام الشغل', '7 a.m. on weekdays'], ['كل 7 دقايق', 'every 7 minutes'], ['يوم 7', 'on the 7th']], 0, B('دقيقة ساعة يوم شهر أسبوع.', 'Minute hour day month weekday.')),
         Q(B('التشغيل التاني بدأ والأول لسه شغال:', 'A second run starts while the first runs:'), [['الـ lock يخليه يتخطّى', 'the lock makes it skip'], ['الاتنين يكملوا', 'both continue'], ['الجهاز يقفل', 'the machine shuts down']], 0, B('مفيش تداخل.', 'No overlap.')),
-        Q(B('lock عمره يومين:', 'A two-day-old lock:'), [['قديم؛ اتجاهله بحذر', 'stale; take over carefully'], ['استنى', 'wait'], ['امسح المشروع', 'delete the project']], 0, B('النسخة وقعت.', 'The copy crashed.')),
+        Q(B('lock عمره يومين:', 'A two-day-old lock:'), [['قديم؛ خد مكانه بحذر', 'stale; take over carefully'], ['استنى', 'wait'], ['امسح المشروع', 'delete the project']], 0, B('النسخة وقعت.', 'The copy crashed.')),
         Q(B('سطر اللوج الكويس فيه:', 'A good log line has:'), [['وقت ومستوى ورسالة وrun id', 'time, level, message and run id'], ['رسالة بس', 'only a message'], ['التوكن', 'the token']], 0, B('structured.', 'Structured.')),
         Q(B('اللوج بيملا الـ disk:', 'Logs fill the disk:'), ['log rotation', B('مسح المشروع', 'delete the project'), B('لوج أقل تفاصيل', 'less detailed logs')], 0, B('ملف يومي ومسح القديم.', 'Daily files, delete old ones.')),
         Q(B('ملف في inbox فشل:', 'A file in inbox failed:'), [['failed/ + السبب', 'failed/ + reason'], ['يتمسح', 'deleted'], ['يتعاد كل مرة', 'retried every run']], 0, B('quarantine.', 'Quarantine.')),

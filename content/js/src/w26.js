@@ -180,7 +180,7 @@ module.exports = {
       quiz: [
         Q(B('z.infer بيضمن:', 'z.infer guarantees:'), [['النوع والتحقق متطابقين', 'type and validation match'], ['سرعة', 'speed'], ['مفيش أخطاء خالص', 'no errors at all']], 0, B('مصدر واحد.', 'One source.')),
         Q(B('Result بدل throw ميزته:', 'Result instead of throw:'), [['اللي بينادي مجبر يتعامل مع الفشل', 'the caller must handle failure'], ['أسرع', 'faster'], ['أقصر دايمًا', 'always shorter']], 0, B('صريح.', 'Explicit.')),
-        Q(B('API غيّر شكل الرد:', 'The API changed its reply shape:'), [['Zod يرمي برسالة واضحة', 'Zod throws a clear message'], ['tsc يعرف لوحده', 'tsc knows by itself'], ['محدش يعرف', 'nobody notices']], 0, B('وقت التشغيل.', 'At run time.'))
+        Q(B('API غيّر نوع حقل، وانت بتتحقق بـ schema.parse:', 'The API changed a field’s type, and you check replies with schema.parse:'), [['Zod يرمي برسالة واضحة', 'Zod throws a clear message'], ['tsc يعرف لوحده', 'tsc knows by itself'], ['محدش يعرف', 'nobody notices']], 0, B('وقت التشغيل.', 'At run time.'))
       ] },
 
     { title: B('مراجعة الأسبوع ومشروعه', 'Week review and project'),

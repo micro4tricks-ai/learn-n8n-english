@@ -71,7 +71,7 @@ module.exports = {
       learn: [
         { h: B('ليه compose', 'Why compose'),
           p: B('بدل أوامر docker run طويلة، ملف YAML واحد بيوصف كل الخدمات (n8n، Postgres، Caddy) وإعداداتها. `docker compose up -d` يشغّل الكل.', 'Instead of long docker run commands, one YAML file describes every service (n8n, Postgres, Caddy) and its settings. `docker compose up -d` starts them all.'),
-          ex: 'services:\n  n8n:\n    image: docker.n8n.io/n8nio/n8n\n    restart: unless-stopped\n    ports: ["5678:5678"]\n    env_file: .env\n    volumes: ["n8n_data:/home/node/.n8n"]' },
+          ex: 'services:\n  n8n:\n    image: docker.n8n.io/n8nio/n8n\n    restart: unless-stopped\n    ports: ["127.0.0.1:5678:5678"]\n    env_file: .env\n    volumes: ["n8n_data:/home/node/.n8n"]' },
         { h: B('YAML', 'YAML'),
           p: B('YAML بيعتمد على المسافات (مش tabs)، و`key: value`، والقوايم بـ `-`. غلطة مسافة واحدة بتبوّظ الملف.', 'YAML depends on spaces (not tabs), `key: value`, and lists with `-`. One wrong space breaks the file.'),
           ex: 'environment:\n  - GENERIC_TIMEZONE=Africa/Cairo\n  - DB_TYPE=postgresdb' },
@@ -104,7 +104,7 @@ module.exports = {
           p: B('اعمل مفتاح على جهازك (`ssh-keygen`)، وحط الـ public key على السيرفر، واقفل الدخول بالباسورد. أأمن بكتير.', 'Create a key on your machine (`ssh-keygen`), put the public key on the server, and disable password login. Much safer.'),
           ex: 'ssh-keygen -t ed25519\nssh-copy-id deploy@your-server\n# then: PasswordAuthentication no' },
         { h: B('مستخدم وfirewall', 'User and firewall'),
-          p: B('اشتغل بمستخدم عادي بـ sudo مش root. وfirewall (ufw) يفتح بس 22 (SSH) و80 و443، ويقفل الباقي (حتى 5678؛ n8n هيتعرض من الـ reverse proxy).', 'Work as a normal user with sudo, not root. A firewall (ufw) opens only 22 (SSH), 80 and 443 and closes the rest (even 5678; n8n will be exposed through the reverse proxy).'),
+          p: B('اشتغل بمستخدم عادي بـ sudo مش root. وfirewall (ufw) يفتح بس 22 (SSH) و80 و443، ويقفل الباقي (حتى 5678؛ n8n هيتعرض من الـ reverse proxy). وخلي بالك: Docker بيتخطّى ufw، فالبورت المنشور بـ `ports` بيفضل مكشوف حتى لو ufw قافله. متنشرش 5678، أو انشره على `127.0.0.1:5678:5678` بس.', 'Work as a normal user with sudo, not root. A firewall (ufw) opens only 22 (SSH), 80 and 443 and closes the rest (even 5678; n8n will be exposed through the reverse proxy). Careful: Docker bypasses ufw, so a port published with `ports` stays reachable even if ufw blocks it. Do not publish 5678, or publish it as `127.0.0.1:5678:5678` only.'),
           ex: 'ufw allow OpenSSH\nufw allow 80\nufw allow 443\nufw enable' },
         { h: B('الدومين', 'The domain'),
           p: B('في لوحة الدومين اعمل A record لـ subdomain (n8n.example.com) بيشاور على IP السيرفر. التغيير بياخد دقايق لساعات.', 'In the domain panel create an A record for a subdomain (n8n.example.com) pointing to the server\'s IP. It takes minutes to hours to spread.'),

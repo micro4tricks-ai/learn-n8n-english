@@ -67,7 +67,7 @@ module.exports = {
           p: B('everyday (صفة: عادي) / every day (كل يوم). maybe (يمكن) / may be (ممكن يكون). setup, login, backup (اسم) / set up, log in, back up (فعل).', 'everyday (an adjective: ordinary) / every day (each day). maybe (perhaps) / may be (might be). setup, login, backup (nouns) / set up, log in, back up (verbs).'),
           ex: 'I use it every day. It\'s an everyday tool.\nMaybe it\'s the cache. It may be the cache.' },
         { h: B('to / too / two', 'to / too / two'),
-          p: B('to = لـ / إلى، too = كمان أو أكتر من اللازم، two = اتنين. وstationary = واقف مش بيتحرك، stationery = أدوات مكتبية. further = أكتر (مجازي)، farther = أبعد (مسافة).', 'to = toward / infinitive, too = also or excessively, two = 2. stationary = not moving; stationery = paper and pens. further = more (figurative); farther = more distant.'),
+          p: B('to = لـ / إلى، too = كمان أو أكتر من اللازم، two = اتنين. وstationary = واقف مش بيتحرك، stationery = أدوات مكتبية. further = أكتر (مجازي)، farther = أبعد (مسافة)، وfurther بتتقال للمسافة كمان.', 'to = toward / infinitive, too = also or excessively, two = 2. stationary = not moving; stationery = paper and pens. further = more (figurative); farther = more distant (further is also used for distance).'),
           ex: 'Send the two files to me too.\nThe queue is too long.' },
         'g:a lot مش alot'
       ],

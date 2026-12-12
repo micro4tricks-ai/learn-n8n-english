@@ -38,7 +38,7 @@ module.exports = { days: [
       B('اعمل جدول تكرار لحروف كلمة.', 'Make a frequency table of the letters in a word.')],
     words: [W('comprehension', 'طريقة مختصرة تبني بيها قايمة أو dict', 'a short way to build a list or dict', 'A list comprehension replaced the loop.'),
       W('frequency table', 'جدول بعدد مرات ظهور كل قيمة', 'a table of how often each value appears', 'Build a frequency table of cities.')],
-    quiz: [Q(B('الصح:', 'Correct:'), ['[x if x > 0 else 0 for x in xs]', '[x for x in xs if x > 0 else 0]', '[if x > 0: x for x in xs]'], 0, B('if/else قبل for.', 'if/else goes before for.'))] },
+    quiz: [Q(B('الـ comprehension الصح لإبدال السالب بـ 0:', 'The correct comprehension replacing negatives with 0:'), ['[x if x > 0 else 0 for x in xs]', '[x for x in xs if x > 0 else 0]', '[if x > 0: x for x in xs]'], 0, B('if/else قبل for.', 'if/else goes before for.'))] },
   { learn: [L(B('النسخة العميقة وفك القوايم بـ *', 'Deep copies and unpacking with *'),
       B('`copy.deepcopy(data)` بينسخ كل المستويات — لازم لما عندك قوايم جوه قوايم. و`*` في الفك: `first, *rest = items` و`*middle, last = items`. وفي الاستدعاء: `print(*items)` بيبعت كل عنصر كقيمة منفصلة.',
         '`copy.deepcopy(data)` copies every level — needed when you have lists inside lists. And `*` in unpacking: `first, *rest = items` and `*middle, last = items`. In a call: `print(*items)` passes each item as a separate value.'),
