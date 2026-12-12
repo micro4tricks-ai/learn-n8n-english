@@ -8,7 +8,8 @@ starter: `import json
 def to_items(records):
     return str(records)
 `,
-check: { test: `_r = to_items([{"name": "Mona", "active": True, "note": None}])
+check: { test: `import json
+_r = to_items([{"name": "Mona", "active": True, "note": None}])
 assert json.loads(_r) == [{"json": {"name": "Mona", "active": True, "note": None}}], "valid JSON items: " + _r
 assert json.loads(to_items([])) == [], "empty list"` },
 hints: [B('ابنِ القائمة أولاً: `[{"json": r} for r in records]`.', 'Build the list first: `[{"json": r} for r in records]`.'), B('الدالة `json.dumps` تحوّل `True` إلى `true` و`None` إلى `null`، أما `str` فلا.', '`json.dumps` turns `True` into `true` and `None` into `null`; `str` does not.')],

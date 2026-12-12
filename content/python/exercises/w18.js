@@ -8,7 +8,8 @@ starter: `import sqlite3
 def top_customers(db, minimum):
     return db.execute("SELECT customer, amount FROM orders").fetchall()
 `,
-check: { test: `_db = sqlite3.connect(":memory:")
+check: { test: `import sqlite3
+_db = sqlite3.connect(":memory:")
 _db.execute("CREATE TABLE orders(customer TEXT, amount REAL)")
 _db.executemany("INSERT INTO orders VALUES (?, ?)", [("Ali", 50), ("Mona", 200), ("Ali", 100), ("Omar", 20)])
 assert top_customers(_db, 100) == [("Mona", 200), ("Ali", 150)], str(top_customers(_db, 100))

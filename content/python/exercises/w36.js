@@ -8,7 +8,8 @@ starter: `import hashlib, hmac
 def is_from_slack(secret, timestamp, body, signature, now):
     return True
 `,
-check: { test: `_sig = "v0=" + hmac.new(b"example-secret", b"v0:1000:text=hi", hashlib.sha256).hexdigest()
+check: { test: `import hmac, hashlib
+_sig = "v0=" + hmac.new(b"example-secret", b"v0:1000:text=hi", hashlib.sha256).hexdigest()
 assert is_from_slack("example-secret", 1000, "text=hi", _sig, 1100) is True, "valid"
 assert is_from_slack("example-secret", 1000, "text=bye", _sig, 1100) is False, "changed body"
 assert is_from_slack("example-secret", 1000, "text=hi", _sig, 2000) is False, "too old"` },

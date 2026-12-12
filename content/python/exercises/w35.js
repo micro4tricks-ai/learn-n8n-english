@@ -11,7 +11,8 @@ def sign(user, secret):
 def verify(token, secret):
     return token
 `,
-check: { test: `_t = sign("mona", "example-secret")
+check: { test: `import hmac, hashlib
+_t = sign("mona", "example-secret")
 assert _t == "mona." + hmac.new(b"example-secret", b"mona", hashlib.sha256).hexdigest(), "token shape"
 assert verify(_t, "example-secret") == "mona", "valid"
 assert verify(_t, "other") is None, "wrong secret"

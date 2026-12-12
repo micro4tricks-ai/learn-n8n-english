@@ -9,7 +9,8 @@ def sort_files(folder):
     folder = Path(folder)
     return 0
 `,
-check: { test: `import tempfile
+check: { test: `from pathlib import Path
+import tempfile
 _d = Path(tempfile.mkdtemp())
 for _n in ("a.txt", "b.TXT", "c.jpg", "README"):
     (_d / _n).write_text("x")

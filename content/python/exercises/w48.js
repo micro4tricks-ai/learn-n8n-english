@@ -9,7 +9,8 @@ def invoice_report(csv_text, db):
     db.execute("CREATE TABLE IF NOT EXISTS invoices(invoice TEXT PRIMARY KEY, customer TEXT, amount REAL)")
     return {}
 `,
-check: { test: `_db = sqlite3.connect(":memory:")
+check: { test: `import sqlite3
+_db = sqlite3.connect(":memory:")
 _t = "invoice,customer,amount\\nF1,Mona,100\\nF2,Ali,abc\\nF3,Ali,40\\nF1,Mona,100\\nF4,Mona,-5\\nF5,Mona,20\\n"
 _want = {"Ali": 40.0, "Mona": 120.0}
 assert invoice_report(_t, _db) == _want, str(invoice_report(_t, _db))

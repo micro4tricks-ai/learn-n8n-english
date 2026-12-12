@@ -10,7 +10,8 @@ def add_stock(db, rows):
         db.execute("INSERT INTO stock VALUES (?, ?)", (sku, qty))
     db.commit()
 `,
-check: { test: `_db = sqlite3.connect(":memory:")
+check: { test: `import sqlite3
+_db = sqlite3.connect(":memory:")
 _db.execute("CREATE TABLE stock(sku TEXT PRIMARY KEY, qty INTEGER)")
 add_stock(_db, [("a", 5), ("b", 2)])
 add_stock(_db, [("a", 3)])

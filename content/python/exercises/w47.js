@@ -8,7 +8,8 @@ starter: `import json, math
 def summarize(lines):
     return {"count": len(lines), "error_rate": 0, "p95": 0}
 `,
-check: { test: `_l = [json.dumps({"status": 500 if i in (3, 7) else 200, "ms": i * 10}) for i in range(20, 0, -1)] + ["started up", ""]
+check: { test: `import json
+_l = [json.dumps({"status": 500 if i in (3, 7) else 200, "ms": i * 10}) for i in range(20, 0, -1)] + ["started up", ""]
 assert summarize(_l) == {"count": 20, "error_rate": 0.1, "p95": 190}, str(summarize(_l))
 assert summarize([]) == {"count": 0, "error_rate": 0, "p95": 0}, "no requests"` },
 hints: [B('اجمع السجلات الصالحة أولاً داخل `try` مع `ValueError`.', 'Collect the valid records first, with `try` and `ValueError`.'), B('`sorted(times)[math.ceil(0.95 * n) - 1]`، وانتبه لحالة القائمة الفارغة.', '`sorted(times)[math.ceil(0.95 * n) - 1]`; mind the empty case.')],

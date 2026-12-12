@@ -8,7 +8,8 @@ starter: `import os
 def safe_path(base, name):
     return os.path.join(base, name)
 `,
-check: { test: `import tempfile
+check: { test: `import os
+import tempfile
 _b = os.path.realpath(tempfile.mkdtemp())
 assert safe_path(_b, "a.txt") == os.path.join(_b, "a.txt"), "normal file"
 assert safe_path(_b, "sub/../a.txt") == os.path.join(_b, "a.txt"), "stays inside"
