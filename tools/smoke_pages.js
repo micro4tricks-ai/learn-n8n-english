@@ -288,6 +288,7 @@ const checks = {
     check(th, 'the light/dark button');
     if(th){ th.click(); check(['dark', 'light'].includes(doc.documentElement.getAttribute('data-theme')) && w.localStorage.getItem('site_theme'), 'the colour scheme choice is kept'); th.click(); check(!doc.documentElement.hasAttribute('data-theme') && !w.localStorage.getItem('site_theme'), 'back to following the system'); }
     check(doc.querySelectorAll('.tracks-home [data-track] .chips span').length === 12, 'four journey cards with three chips each');
+    check([...doc.querySelectorAll('#homePath .path-steps a')].map(a => a.getAttribute('href')).join() === 'n8n.html,python.html,js.html' && doc.querySelector('#homePath .path-along a[href="english.html"]'), 'home: the suggested path, with English alongside');
     // home: a new visitor gets the journey quiz; its answers pick a journey and a pace
     w.SITE.closeDialog(doc.querySelector('.search-dlg'));
     const qb = doc.querySelector('#homeNow [data-quiz]');

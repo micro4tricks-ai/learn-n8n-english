@@ -214,9 +214,32 @@
       esc(B('🔥 ' + S.streak() + ' يوم متتالي · ' + hm.studied + ' يوم في آخر 12 أسبوع', '🔥 ' + S.streak() + '-day streak · ' + hm.studied + ' days in the last 12 weeks')) + '</span>' +
       '<a href="review.html#stats">' + esc(B('كل الإحصائيات', 'All stats')) + '</a></div><div class="home-heat-map">' + hm.html + '</div></div>';
   }
+  // the suggested order of the four journeys, and why
+  function pathBlock(){
+    var tools = document.querySelector('.tools-h');
+    if(!tools) return;
+    var steps = [
+      ['n8n.html', 'n8n', 'تبدأ بنتيجة عملية سريعة، وتفهم فكرة الأتمتة بأقل قدر من الكود.', 'A quick practical result: you learn what automation is with very little code.'],
+      ['python.html', B('بايثون', 'Python'), 'تكتب بها ما لا يستطيعه n8n وحده: الملفات والبيانات والأدوات الخاصة.', 'What n8n cannot do on its own: files, data and your own tools.'],
+      ['js.html', B('جافاسكريبت', 'JavaScript'), 'لغة n8n نفسها ولغة صفحات الويب، فتعمّق بها ما بنيته.', 'The language of n8n and of web pages: you go deeper into what you built.']
+    ];
+    var box = document.createElement('div');
+    box.id = 'homePath';
+    box.className = 'path-box';
+    box.innerHTML = '<h2 class="sub-h">' + esc(B('المسار المقترح', 'The suggested path')) + '</h2><ol class="path-steps">' + steps.map(function(s){
+      return '<li><a href="' + s[0] + '">' + esc(s[1]) + '</a><span>' + esc(B(s[2], s[3])) + '</span></li>';
+    }).join('') + '</ol><p class="path-along"><a href="english.html">' + esc(B('الإنجليزية التقنية', 'Technical English')) + '</a> ' +
+      esc(B('بالتوازي مع كل خطوة، لأن رسائل الأخطاء والتوثيق بالإنجليزية. إن كانت ضعيفة جداً فابدأ بها وحدها شهراً.',
+        'alongside every step, because errors and documentation are in English. If yours is very weak, do it on its own for a month first.')) + '</p>' +
+      '<p class="sub-note">' + esc(B('لا يلزمك إتمام الأربع: ابدأ برحلة واحدة، ولو كان هدفك مختلفاً فاختر الرحلة التي تخدمه.',
+        'You do not need all four: start with one journey, and if your goal is different pick the one that serves it.')) + '</p>';
+    tools.parentNode.insertBefore(box, tools);
+  }
+
   function homePage(){
     var el = document.getElementById('homeNow');
     if(!el) return;
+    pathBlock();
     var list = P.all().filter(function(s){ return s.started; }).sort(function(a, b){ return b.updatedAt - a.updatedAt; });
     var h = '';
     if(list.length){
