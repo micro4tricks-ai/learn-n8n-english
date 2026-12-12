@@ -130,7 +130,7 @@
       '<span class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + g + '" aria-valuenow="' + Math.min(m, g) + '" aria-label="' + esc(B('دقايق المذاكرة النهارده', 'Study minutes today')) + '"><span style="width:' + pct + '%"></span></span>' +
       '<span class="goal-n"><bdi dir="ltr">' + m + ' / ' + g + '</bdi> ' + esc(B('دقيقة', 'min')) + '</span>' + (m >= g ? '<span class="goal-ok">✓ ' + esc(B('خلّصت هدفك', 'Goal reached')) + '</span>' : '') + '</div>' +
       '<div class="goal-tools"><label class="pace-pick"><span>' + esc(B('سرعتك:', 'Your pace:')) + '</span><select data-pace>' + Object.keys(P.PACES).map(function(k){
-        return '<option value="' + k + '"' + (k === pace ? ' selected' : '') + '>' + esc(B(P.PACES[k].t[0] + ' · ' + P.PACES[k].d[0], P.PACES[k].t[1] + ' · ' + P.PACES[k].d[1])) + '</option>';
+        return '<option value="' + k + '"' + (k === pace ? ' selected' : '') + '>' + esc(B(P.PACES[k].t[0] + ' · ' + P.PACES[k].d[0] + ' · حوالي ' + P.months(k) + ' شهراً', P.PACES[k].t[1] + ' · ' + P.PACES[k].d[1] + ' · about ' + P.months(k) + ' months')) + '</option>';
       }).join('') + '</select></label>' +
       '<span class="sub-note goal-eta">' + esc(B('بالسرعة دي الرحلة بتخلص في حوالي ' + P.months() + ' شهر' + (P.sessions() > 1 ? '، واليوم الواحد من الرحلة بياخد حوالي ' + P.sessions() + ' جلسة' : ''),
         'At this pace a journey takes about ' + P.months() + ' months' + (P.sessions() > 1 ? ', and one journey day takes about ' + P.sessions() + ' sessions' : ''))) + '</span>' +
@@ -170,8 +170,10 @@
           '<div class="pace-cards" role="radiogroup" aria-label="' + esc(B('السرعة', 'Pace')) + '">' + Object.keys(P.PACES).map(function(k){
             var on = k === P.pace();
             return '<button type="button" class="pace-card' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-pacecard="' + k + '"><b>' + esc(B(P.PACES[k].t[0], P.PACES[k].t[1])) + '</b><span>' + esc(B(P.PACES[k].d[0], P.PACES[k].d[1])) + '</span>' +
-              '<small>' + esc(B('حوالي ' + P.months(k) + ' شهر', 'about ' + P.months(k) + ' months')) + '</small></button>';
+              '<small>' + esc(B('حوالي ' + P.months(k) + ' شهراً', 'about ' + P.months(k) + ' months')) + '</small></button>';
           }).join('') + '</div>' +
+          '<p class="sub-note pace-advice">' + esc(B('المدة المكتوبة تحت كل سرعة هي مدة الرحلة كاملة (12 شهراً من المحتوى). إن كنت مبتدئاً، فابدأ بـ 45 إلى 60 دقيقة يومياً حتى تتكوّن العادة، ثم زِد الوقت.',
+            'The time under each pace is how long the whole journey takes (12 months of content). If you are a beginner, start with 45 to 60 minutes a day until the habit forms, then add time.')) + '</p>' +
           '<div class="acct-row"><button type="button" class="link-btn" data-firstday>▶ ' + esc(B('ابدأ اليوم الأول', 'Start day one')) + '</button>' +
           '<button type="button" class="ghost-btn" data-remindme>📅 ' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button></div></div>';
       }else box.innerHTML = '<div class="goal-box">' + goalHtml() + '</div>';
@@ -231,7 +233,7 @@
     { k: 'en', q: ['الإنجليزي بتاعك؟', 'Your English?'], o: [
       ['0', 'ضعيف، بقف عند رسايل الأخطاء', 'Weak: error messages stop me'], ['1', 'بقرا وأفهم مع الترجمة', 'I read with a translator'], ['2', 'بقرا التوثيق عادي', 'I read documentation fine']] },
     { k: 'time', q: ['وقتك في اليوم؟', 'Time you have a day?'], o: [
-      ['light', 'حوالي 45 دقيقة', 'About 45 minutes'], ['normal', 'حوالي ساعتين', 'About 2 hours'], ['intense', '3 ساعات أو أكتر', '3 hours or more']] }
+      ['light', '45 إلى 60 دقيقة (مناسبة للبداية)', '45 to 60 minutes (good to start with)'], ['normal', 'حوالي ساعتين', 'About 2 hours'], ['intense', '3 ساعات أو أكتر', '3 hours or more']] }
   ];
   function quiz(){
     var ans = {}, step = 0;
@@ -241,9 +243,11 @@
         var q = QUIZ[step];
         d = S.dialog('quizDlg', B('أنهي رحلة تناسبك؟', 'Which journey fits you?'),
           '<p class="sub-note">' + esc(B('سؤال ' + (step + 1) + ' من ' + QUIZ.length, 'Question ' + (step + 1) + ' of ' + QUIZ.length)) + '</p><h4 class="quiz-q">' + esc(B(q.q[0], q.q[1])) + '</h4>' +
+          (q.k === 'time' ? '<p class="sub-note">' + esc(B('مدة الرحلة كاملة: ' + P.months('light') + ' شهراً بـ 45 دقيقة، و' + P.months('normal') + ' شهراً بساعتين، و' + P.months('intense') + ' أشهر بثلاث ساعات.', 'A whole journey takes ' + P.months('light') + ' months at 45 minutes a day, ' + P.months('normal') + ' at 2 hours, and ' + P.months('intense') + ' at 3 hours.')) + '</p>' : '') +
           '<div class="quiz-opts">' + q.o.map(function(o){ return '<button type="button" class="ghost-btn" data-qa="' + esc(o[0]) + '">' + esc(B(o[1], o[2])) + '</button>'; }).join('') + '</div>');
       }else{
         var t = P.track(ans.goal), pace = ans.time, tips = [];
+        if(ans.code === '0' && pace !== 'light') tips.push(B('ننصح المبتدئ بأن يبدأ بـ 45 إلى 60 دقيقة يومياً (حوالي ' + P.months('light') + ' شهراً بهذه السرعة)، ثم يزيد الوقت بعد أن تتكوّن العادة.', 'As a beginner, start with 45 to 60 minutes a day (about ' + P.months('light') + ' months at that pace), and add time once the habit is there.'));
         if(ans.code === '2' && ans.goal !== 'english') tips.push(B('عندك خبرة: الأسابيع الأولى هتعدّيها بسرعة. خلّص مهام اليوم واختباره، ومتقعدش عليه أكتر من اللازم.', 'You have experience: the first weeks will go fast. Do the day\'s tasks and quiz, and move on.'));
         if(ans.code === '0' && ans.goal !== 'english') tips.push(B('بادئ من الصفر؟ تمام. ابدأ من الأسبوع 1 ومتستعجلش، كل يوم بيبني على اللي قبله.', 'Starting from zero? Fine. Begin at week 1 and take your time: every day builds on the one before.'));
         if(ans.en === '0' && ans.goal !== 'english') tips.push(B('الإنجليزي هيسهّل عليك كل حاجة: خصّص 20–30 دقيقة في اليوم لرحلة «إنجليزي المبرمج» جنب رحلتك.', 'English will make everything easier: give 20–30 minutes a day to «English for developers» next to your journey.'));

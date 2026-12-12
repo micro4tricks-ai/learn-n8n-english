@@ -268,6 +268,7 @@ const checks = {
       const go = doc.querySelector('#quizDlg [data-qgo]');
       check(go && go.getAttribute('href') === 'python.html#journey', 'quiz suggests the Python journey');
       check(w.SITE.plan.pace() === 'light', 'quiz sets the pace');
+      check(/37/.test(doc.querySelector('#quizDlg .quiz-res').textContent), 'quiz says how many months the plan takes at that pace');
       check(doc.querySelectorAll('#quizDlg .quiz-tips li').length >= 3, 'quiz tips for a beginner with weak English');
     }
     w.close();
@@ -278,6 +279,7 @@ const checks = {
     const r = doc.querySelector('#homeNow .resume-card.main');
     check(r && r.getAttribute('href') === 'js.html#journey?w=3&d=2', 'home: continue links to week 3 day 2 (' + (r && r.getAttribute('href')) + ')');
     check(doc.querySelector('#homeNow .goal-box [data-pace]'), 'home: the daily goal with the pace');
+    check([...doc.querySelectorAll('#homeNow [data-pace] option')].every(o => /[0-9]+ شهر/.test(o.textContent)), 'home: every pace says its months');
     if(errors.length){ failed = true; console.log('  ERRORS (index):', errors.slice(0, 5)); }
     w.close();
   }
