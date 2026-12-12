@@ -6,11 +6,11 @@ Accounts are optional. The site works fully without them; with `assets/js/config
 
 | Table | Row | Who can read it |
 |---|---|---|
-| `progress` | one per user and track (`english`, `n8n`): the same JSON the browser keeps (`done`, `answers`, `tests`) | only that user |
-| `test_attempts` | one per test attempt: `test_id`, `score`, `total`, `answers`, `taken_at` | only that user |
-| `user_store` | one per user and store key (`srs`, `mistakes`, `lab`, `prompts`, `fav`, `speak`, `done`): a map `{id: {…, at}}` | only that user |
+| `progress` | one per user and track (`english`, `n8n`, `python`, `js`): the same JSON the browser keeps (`done`, `answers`, `tests`) | only that user |
+| `test_attempts` | one per test attempt: `test_id` (`wNN-test`, `wNN-skip` for a skip test under 85%, `mN-exam`, `final-exam`), `score`, `total`, `answers`, `taken_at` | only that user |
+| `user_store` | one per user and store key (`srs`, `mistakes`, `lab`, `prompts`, `fav`, `speak`, `done`, `links`): a map `{id: {…, at}}` | only that user |
 
-Row-level security is in [`supabase/schema.sql`](../supabase/schema.sql). The anon key in `config.js` is public by design; it can't read anyone's rows.
+Signed-in users can delete their account and all its rows from «My account» (the `delete_my_account` function). Row-level security is in [`supabase/schema.sql`](../supabase/schema.sql). The anon key in `config.js` is public by design; it can't read anyone's rows.
 
 ## How sync works (`assets/js/account.js`)
 
@@ -23,7 +23,7 @@ Row-level security is in [`supabase/schema.sql`](../supabase/schema.sql). The an
 ## The live project
 
 - Organization `developer-journey`, project ref `ndlqwuzqkwbddtsfzyak` (region eu-west-1, free plan). It is separate from the Muslim To-Do List project.
-- `schema.sql` is applied; Site URL and redirect URLs are set as below.
+- `schema.sql` was applied before the `delete_my_account` function was added: **run `supabase/schema.sql` again in the SQL editor**, or the delete button reports an error. Site URL and redirect URLs are set as below.
 - The key in `config.js` is the **publishable** key (`sb_publishable_…`), which is safe in the browser.
 - Email templates can't be edited on the built-in sender, so the sign-in email has a **link** (no code). The dialog accepts a code too, for when custom SMTP with a `{{ .Token }}` template is added.
 
