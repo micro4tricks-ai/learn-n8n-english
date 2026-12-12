@@ -324,5 +324,23 @@ const checks = {
     if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
     w.close();
   }
+  // the card button on the track pages adds the card to the spaced review, and the review shows it
+  for(const [page, mode, prefix] of [['n8n', 2, 'n:'], ['english', 2, 'e:']]){
+    const { doc, w, errors } = await open(page + '.html', 'ar');
+    doc.querySelectorAll('#modeRow button')[mode].click();
+    const term = doc.querySelector('#flashCard .f-term').textContent.toLowerCase();
+    doc.getElementById('flashKnow').click();
+    const got = w.SITE.get('srs')[prefix + term];
+    check(got && got.add === 1 && new Date(got.c.due).getTime() <= Date.now(), page + ': the card button adds «' + term + '» to the review, due now');
+    check(w.SITE.addCard(prefix + term) === false, page + ': adding it again says it is there already');
+    const stored = JSON.stringify(w.SITE.get('srs'));
+    if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
+    w.close();
+    const r = await open('review.html', 'ar', w2 => w2.localStorage.setItem('site_srs', stored));
+    await wait(600);
+    const front = r.doc.querySelector('#today .srs-front');
+    check(front && front.textContent.toLowerCase().includes(term), page + ': the added card comes up in the review (' + (front && front.textContent) + ')');
+    r.w.close();
+  }
   process.exit(failed ? 1 : 0);
 })();

@@ -357,8 +357,7 @@
   function buildDeck(){
     var src = flashScope === 'focus' ? focusList()
       : VOCAB.filter(function(v){ return activeCat === T('الكل') || v.cat === activeCat; });
-    var unknown = src.filter(function(v){ return !state.vocab[vocabKey(v.term)]; });
-    deck = unknown.length ? unknown : src.slice();
+    deck = src.slice();
     deckPos = 0; flipped = false;
     renderFlash();
   }
@@ -370,8 +369,8 @@
       (flipped
         ? '<div class="f-mean">' + esc(v.mean) + '</div>' + (v.ex ? '<div class="f-ex">' + esc(v.ex) + '</div>' : '')
         : '<div class="f-hint">' + T('افتكر المعنى، وبعدين اضغط تقلب البطاقة') + '</div>');
-    var left = deck.filter(function(x){ return !state.vocab[vocabKey(x.term)]; }).length;
-    $('flashMeta').textContent = TF('بطاقة {i} من {n} · لسه {l} مش محفوظين', {i:(deckPos % deck.length) + 1, n:deck.length, l:left});
+    var i = (deckPos % deck.length) + 1;
+    $('flashMeta').textContent = SITE.B('بطاقة ' + i + ' من ' + deck.length, 'Card ' + i + ' of ' + deck.length);
   }
   function renderModeRow(){
     var row = $('modeRow');
@@ -402,16 +401,16 @@
   });
   $('flashSpeak').hidden = !canSpeak;
   $('flashSpeak').addEventListener('click', function(){ var v = curCard(); if(v) speak(flipped && v.ex ? v.ex : v.term); });
+  $('flashKnow').textContent = SITE.B('أضفها إلى المراجعة 🔁', 'Add to review 🔁');
   $('flashKnow').addEventListener('click', function(){
     var v = curCard();
     if(!v) return;
-    var key = vocabKey(v.term);
-    state.vocab[key] = true;
-    markToday(); saveState();
-    document.querySelectorAll('input[data-vocab="' + key + '"]').forEach(function(cb){ cb.checked = true; });
-    updateVocabProgress(); updateTotals();
+    var added = SITE.addCard('e:' + v.term.toLowerCase());
+    SITE.toast(added ? SITE.B('أُضيفت إلى صفحة «مراجعتي».', 'Added to «My review».') : SITE.B('هي في مراجعتك من قبل.', 'It is already in your review.'));
     deckPos++; flipped = false; renderFlash();
   });
+  $('termsDesc').textContent = SITE.B('كل كلمة معها معناها بالعربية، وجملة إنجليزية توضّح استعمالها، وزر 🔊 يُسمعك نطقها. في البطاقات: انظر إلى الكلمة وتذكّر معناها ثم اقلب البطاقة، وزر «أضفها إلى المراجعة» يضعها في صفحة «مراجعتي» لتعود إليك في موعدها.',
+    'Every word comes with its meaning, an example sentence and a 🔊 button. In the flashcards: look at the word, recall the meaning, then flip; «Add to review» puts it in «My review» so it comes back on schedule.');
 
   // ================= phrases =================
   var phCats = [T('الكل')].concat(Array.from(new Set(PHRASES.map(function(p){ return p.c; }))));

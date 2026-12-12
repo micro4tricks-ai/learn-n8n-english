@@ -56,8 +56,8 @@
       var st = state(), now = Date.now(), on = prefs.decks;
       var due = [], fresh = [];
       deck.forEach(function(d){
-        if(!on[d.tr]) return;
         var s = st[d.id];
+        if(!on[d.tr] && !(s && !s.del && s.add)) return;   // a card added by hand shows even when its deck is off
         if(s && !s.del){ if(!s.sus && new Date(s.c.due).getTime() <= now) due.push({ d: d, due: new Date(s.c.due).getTime() }); }
         else if(eligible(d)) fresh.push(d);
       });
@@ -91,7 +91,7 @@
       var st = state(), on = prefs.decks, now = Date.now(), dueN = 0, learned = 0, tomorrow = 0, t = new Date(); t.setHours(24 + 23, 59, 59, 0);
       deck.forEach(function(d){
         var s = st[d.id];
-        if(!on[d.tr] || !s || s.del || s.sus) return;
+        if(!s || s.del || s.sus || !(on[d.tr] || s.add)) return;
         learned++;
         var due = new Date(s.c.due).getTime();
         if(due <= now) dueN++; else if(due <= t.getTime()) tomorrow++;
@@ -124,7 +124,7 @@
           esc(B('بكرة مستنيك ' + c.tomorrow + ' بطاقة. تقدر تزوّد عدد البطاقات الجديدة من فوق لو عايز تكمّل.', c.tomorrow + ' cards are waiting tomorrow. Raise the new cards a day above to keep going.')) + '</p></div>';
         el.innerHTML = h; return;
       }
-      var s = state()[cur.id], fresh = !s || s.del, isWord = cur.tr !== 'grammar';
+      var s = state()[cur.id], fresh = !s || s.del || !s.c.reps, isWord = cur.tr !== 'grammar';
       h += '<div class="srs-card" data-card><div class="srs-meta"><span class="tag">' + esc(B(DECKS.filter(function(d){ return d.id === cur.tr; })[0].t[0], DECKS.filter(function(d){ return d.id === cur.tr; })[0].t[1])) + '</span>' +
         (cur.c ? '<span class="tag">' + esc(L(cur.c)) + '</span>' : '') + (fresh ? '<span class="tag new">' + esc(B('جديدة', 'New')) + '</span>' : '') +
         '<span class="srs-left">' + esc(B('فاضل ' + (queue.length + again.length + 1), (queue.length + again.length + 1) + ' left')) + '</span></div>' +
@@ -150,7 +150,7 @@
     function rate(g){
       var st = state(), s = st[cur.id], fresh = !s || s.del;
       var r = sched.next(fresh ? F.createEmptyCard(new Date()) : card(s.c), new Date(), g);
-      S.setItem('srs', cur.id, { c: r.card });
+      S.setItem('srs', cur.id, s && !s.del && s.add ? { c: r.card, add: 1 } : { c: r.card });
       bump(g, fresh);
       undo = null;
       var due = new Date(r.card.due).getTime();
@@ -161,7 +161,7 @@
     function suspend(kind){
       var s = state()[cur.id];
       undo = { d: cur, old: s && !s.del ? s : null };
-      S.setItem('srs', cur.id, { c: s && !s.del ? s.c : F.createEmptyCard(new Date()), sus: kind });
+      S.setItem('srs', cur.id, { c: s && !s.del ? s.c : F.createEmptyCard(new Date()), sus: kind, add: s && !s.del && s.add ? 1 : 0 });
       next();
     }
     el.addEventListener('click', function(e){
@@ -170,7 +170,7 @@
       el._focus = true;
       if(b.dataset.sus){ suspend(b.dataset.sus); return; }
       if(b.hasAttribute('data-undo') && undo){
-        if(undo.old) S.setItem('srs', undo.d.id, { c: undo.old.c }); else S.removeItem('srs', undo.d.id);
+        if(undo.old) S.setItem('srs', undo.d.id, { c: undo.old.c, add: undo.old.add || 0 }); else S.removeItem('srs', undo.d.id);
         if(cur) queue.unshift(cur);
         cur = undo.d; undo = null; shown = false; paint(); return;
       }

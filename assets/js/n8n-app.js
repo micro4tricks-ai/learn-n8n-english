@@ -153,8 +153,7 @@
   function buildDeck(){
     var src = flashScope === 'focus' ? focusList()
       : TERMS.filter(function(v){ return activeCat === T('الكل') || v.c === activeCat; });
-    var unknown = src.filter(function(v){ return !state.terms[termKey(v.t)]; });
-    deck = unknown.length ? unknown : src.slice();
+    deck = src.slice();
     deckPos = 0; flipped = false;
     renderFlash();
   }
@@ -166,8 +165,8 @@
       (flipped
         ? '<div class="f-mean">' + esc(v.m) + '</div>' + (v.ex ? '<div class="f-ex">' + esc(v.ex) + '</div>' : '')
         : '<div class="f-hint">' + T('افتكر المعنى، وبعدين اضغط تقلب البطاقة') + '</div>');
-    var left = deck.filter(function(x){ return !state.terms[termKey(x.t)]; }).length;
-    $('flashMeta').textContent = TF('بطاقة {i} من {n} · لسه {l} مش محفوظين', {i:(deckPos % deck.length) + 1, n:deck.length, l:left});
+    var i = (deckPos % deck.length) + 1;
+    $('flashMeta').textContent = SITE.B('بطاقة ' + i + ' من ' + deck.length, 'Card ' + i + ' of ' + deck.length);
   }
   function renderModeRow(){
     var row = $('modeRow');
@@ -196,13 +195,11 @@
     for(var i = deck.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
     deckPos = 0; flipped = false; renderFlash();
   });
+  $('flashKnow').textContent = SITE.B('أضفها إلى المراجعة 🔁', 'Add to review 🔁');
   $('flashKnow').addEventListener('click', function(){
     if(!deck.length) return;
-    var v = deck[deckPos % deck.length];
-    state.terms[termKey(v.t)] = true;
-    markToday(); saveState();
-    document.querySelectorAll('input[data-term="' + termKey(v.t) + '"]').forEach(function(cb){ cb.checked = true; });
-    updateTermProgress();
+    var added = SITE.addCard('n:' + deck[deckPos % deck.length].t.toLowerCase());
+    SITE.toast(added ? SITE.B('أُضيفت إلى صفحة «مراجعتي».', 'Added to «My review».') : SITE.B('هي في مراجعتك من قبل.', 'It is already in your review.'));
     deckPos++; flipped = false; renderFlash();
   });
   function updateTermProgress(){
