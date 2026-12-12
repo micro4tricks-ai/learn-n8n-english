@@ -26,6 +26,7 @@ module.exports = {
         B('شغّل n8n audit واكتب 3 حاجات هتصلحها.', 'Run n8n audit and write 3 things you\'ll fix.')
       ],
       words: [
+        { t: 'encrypt', m: B('تحوّل بيانات لشكل محدش يقراه من غير مفتاح', 'to turn data into a form nobody can read without a key'), ex: 'n8n encrypts stored credentials.' },
         { t: 'user management', m: B('إدارة المستخدمين وصلاحياتهم في n8n', 'managing users and their permissions in n8n'), ex: 'owner, admin, member' },
         { t: '2FA (MFA)', m: B('دخول بخطوتين: باسورد + كود', 'two-step login: password + code'), ex: 'Enable it for every account.' },
         { t: 'NODES_EXCLUDE', m: B('متغيّر بيقفل nodes معينة', 'a variable that disables specific nodes'), ex: 'executeCommand' },

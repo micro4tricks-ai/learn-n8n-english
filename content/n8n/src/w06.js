@@ -124,6 +124,7 @@ module.exports = {
         B('حط Timeout 10 ثواني وجرّب httpbin /delay/15.', 'Set a 10-second timeout and try httpbin /delay/15.')
       ],
       words: [
+        { t: 'client error', m: B('خطأ من ناحية الطلب نفسه (أكواد 4xx)', 'an error caused by the request itself (4xx codes)'), ex: 'A 404 is a client error: fix the URL.' },
         { t: 'Retry-After', m: B('header بيقول تستنى قد إيه قبل ما تحاول تاني', 'a header saying how long to wait before trying again'), ex: 'Retry-After: 30' },
         { t: 'exponential backoff', m: B('الانتظار بيتضاعف بين كل محاولة', 'the wait doubles between attempts'), ex: '2s, 4s, 8s' },
         { t: 'Batching (HTTP Request)', m: B('إرسال الـ items على دفعات بفاصل زمني', 'sending items in groups with a delay between them'), ex: '10 items per batch, 1 s apart' },

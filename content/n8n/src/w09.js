@@ -59,6 +59,7 @@ module.exports = {
         B('استخدم every تتأكد إن كل الإيميلات صحيحة.', 'Use every to check that all emails are valid.')
       ],
       words: [
+        { t: 'running total', m: B('مجموع بيزيد مع كل عنصر', 'a sum that grows with each item'), ex: 'reduce keeps a running total.' },
         { t: 'reduce()', m: B('يجمّع القايمة في قيمة واحدة', 'combines a list into one value'), ex: 'items.reduce((sum, i) => sum + i.json.total, 0)' },
         { t: 'sort comparator', m: B('دالة بتقول sort يرتّب إزاي', 'a function telling sort how to order'), ex: '(a, b) => b.total - a.total' },
         { t: 'find()', m: B('يرجّع أول عنصر مطابق للشرط', 'returns the first element matching a condition'), ex: 'orders.find(o => o.total > 1000)' },

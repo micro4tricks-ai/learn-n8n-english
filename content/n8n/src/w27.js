@@ -29,6 +29,7 @@ module.exports = {
         B('جرّب `https://httpbin.org/delay/20` بمهلة 5 ثواني وشوف الخطأ.', 'Try `https://httpbin.org/delay/20` with a 5-second timeout and read the error.')
       ],
       words: [
+        { t: 'flaky', m: B('بيفشل أحيانًا وينجح أحيانًا من غير سبب واضح', 'failing sometimes and working other times for no clear reason'), ex: 'A flaky API needs Retry On Fail.' },
         W('failure mode', 'طريقة معيّنة ممكن النظام يفشل بيها', 'a particular way a system can fail', 'List the failure modes of each workflow.'),
         W('request timeout', 'أقصى وقت تستنى فيه رد الطلب', 'the longest you wait for a request’s reply', 'Set a 15-second request timeout.'),
         W('silent failure', 'فشل محدش بياخد باله منه لأن مفيش خطأ ظاهر', 'a failure nobody notices because no error shows', 'An empty report was a silent failure.'),
