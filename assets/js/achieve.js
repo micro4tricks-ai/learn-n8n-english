@@ -11,6 +11,22 @@
   // workplace English (work.html): module counts per level, checked against content/sections/work-*.js by smoke_pages
   var WORK = [{ id: 'a2', n: 27, t: ['مستوى A2', 'Level A2'] }, { id: 'b1', n: 24, t: ['مستوى B1', 'Level B1'] }];
   S.workTotals = WORK;
+  // respectable exit points: whoever stops after month 3 or 6 has something whole, with one project to show for it
+  var EXITS = {
+    n8n: { 3: { ar: 'سير عمل كامل يستقبل طلباً من نموذج، ويحفظه في جدول، ويرسل تنبيهاً، ويتعامل مع الأخطاء.', en: 'A complete workflow that takes a request from a form, saves it to a sheet, sends a notice and handles errors.' },
+           6: { ar: 'أتمتة تخدم عملاً حقيقياً (متجر أو عيادة مثلاً) بقاعدة بيانات وتقرير يومي ودليل تشغيل قصير.', en: 'An automation that serves a real small business, with a database, a daily report and a short run guide.' } },
+    python: { 3: { ar: 'سكربت يقرأ ملفات من مجلد، وينظّف بياناتها، ويُخرج تقرير Excel، مع ملف README.', en: 'A script that reads the files in a folder, cleans their data and writes an Excel report, with a README.' },
+           6: { ar: 'أداة تسحب بيانات من API، وتحفظها في قاعدة بيانات، وتعمل في موعد ثابت، ولها اختبارات.', en: 'A tool that pulls data from an API, stores it in a database, runs on a schedule and has tests.' } },
+    js: { 3: { ar: 'صفحة منشورة على الإنترنت فيها نموذج يتحقق من المدخلات ويعرض النتائج دون إعادة تحميل.', en: 'A published web page with a form that checks its input and shows results without reloading.' },
+           6: { ar: 'خدمة Node.js صغيرة لها صفحة أمامية، وتتصل بواجهة خارجية، ومنشورة برابط يمكن تجربته.', en: 'A small Node.js service with a front page that calls an outside API, deployed at a link people can try.' } },
+    english: { 3: { ar: 'ملف README كامل بالإنجليزية لأحد مشاريعك، وثلاثة تقارير أخطاء مكتوبة بوضوح.', en: 'A complete README in English for one of your projects, and three clearly written bug reports.' },
+           6: { ar: 'عرض مسجَّل مدته ثلاث دقائق بالإنجليزية لمشروعك، وصفحة تعريف مهنية، وإجابات مقابلة مكتوبة.', en: 'A recorded three-minute demo of your project in English, a professional profile and written interview answers.' } }
+  };
+  function exitPoint(track, m){
+    var p = EXITS[track] && EXITS[track][m];
+    return p ? '<p class="cert-exit"><b>' + esc(B('محطة خروج: أتممت ' + m + ' أشهر كاملة.', 'Exit point: ' + m + ' whole months done.')) + '</b> ' +
+      esc(B('مشروع مقترح يُظهر ما تعلّمته: ', 'A suggested project that shows what you learned: ') + L(p)) + '</p>' : '';
+  }
   function workDone(lv){
     var d = S.get('done');
     return Object.keys(d).filter(function(k){ return k.indexOf(lv + ':') === 0 && d[k] && !d[k].del && d[k].n; }).length;
@@ -115,7 +131,7 @@
             '<p class="cert-who">' + esc(who || B('متعلّم في رحلة المبرمج', 'A Developer Journey learner')) + '</p>' +
             '<p>' + esc(x.e.final ? B('أتمّ رحلة «' + nm + '» (48 أسبوعاً) واجتاز الامتحان النهائي بدرجة ' + x.e.best + '%.', 'completed the 48-week «' + nm + '» journey and passed the final exam with ' + x.e.best + '%.')
               : B('خلّص الشهر ' + x.e.m + ' من رحلة «' + nm + '»' + (mt ? ': ' + mt : '') + '، بمشاريعه واختباراته الأسبوعية، ونجح في امتحان الشهر بدرجة ' + x.e.best + '%.', 'completed month ' + x.e.m + ' of the «' + nm + '» journey' + (mt ? ': ' + mt : '') + ', with its weekly projects and tests, and passed the monthly exam with ' + x.e.best + '%.')) + '</p>' +
-            '<p class="cert-date">' + esc(date(x.e.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' + disclaimer() + '</div>' +
+            exitPoint(x.s.id, x.e.m) + '<p class="cert-date">' + esc(date(x.e.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' + disclaimer() + '</div>' +
             '<button type="button" class="ghost-btn no-print" data-certprint="' + i + '">🖨 ' + esc(B('اطبع', 'Print')) + '</button></article>';
         }).join('') + '</div>';
     }

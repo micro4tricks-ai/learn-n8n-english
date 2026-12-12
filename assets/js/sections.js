@@ -212,36 +212,70 @@
   });
 
   // ---------- sheets ----------
+  // the track pages keep a section that points at their sheets
+  X.type('sheetlink', function(el, sec){
+    el.innerHTML = '<p><a class="link-btn" href="sheets.html#sheets?f=' + sec.track + '">📄 ' + esc(B('افتح الملخصات في صفحة واحدة للطباعة', 'Open the printable cheat sheets')) + '</a></p>';
+  });
+  var SHEET_TRACKS = [['all', 'الكل', 'All'], ['n8n', 'n8n', 'n8n'], ['python', 'بايثون', 'Python'], ['js', 'جافاسكريبت', 'JavaScript'], ['english', 'الإنجليزية', 'English'], ['tools', 'أدوات عامة', 'General tools']];
   X.type('sheets', function(el, sec){
+    var tracked = sec.items.some(function(s){ return s.track; }), f = 'all';
     var tab = sec.items[0] && sec.items[0].id;
+    function shown(){ return sec.items.filter(function(s){ return f === 'all' || s.track === f; }); }
+    function has(s, q){
+      return [L(s.t)].concat(s.groups.reduce(function(a, g){ return a.concat(g.rows.map(function(r){ return L(r[0]) + ' ' + L(r[1]); })); }, [])).join('\n').toLowerCase().indexOf(q) !== -1;
+    }
+    // #sheets?f=python picks a track, ?s=<id> opens one sheet, ?q=text opens the sheet that has the text
+    function pick(p){
+      if(p.f && SHEET_TRACKS.some(function(t){ return t[0] === p.f; })) f = p.f;
+      if(p.s){
+        var one = sec.items.filter(function(s){ return s.id === p.s; })[0];
+        if(one){ if(f !== 'all' && one.track !== f) f = 'all'; tab = one.id; }
+      }
+      if(p.q){
+        var q = String(p.q).toLowerCase(), hit = shown().filter(function(s){ return has(s, q); })[0] || sec.items.filter(function(s){ return has(s, q); })[0];
+        if(hit){ if(f !== 'all' && hit.track !== f) f = 'all'; tab = hit.id; }
+      }
+      if(!shown().some(function(s){ return s.id === tab; })) tab = shown()[0] && shown()[0].id;
+    }
     function paint(){
-      var sh = sec.items.filter(function(s){ return s.id === tab; })[0];
-      el.innerHTML = '<div class="cat-tabs no-print">' + sec.items.map(function(s){
+      el.innerHTML = (tracked ? '<div class="filter-row sheet-filter no-print" role="group" aria-label="' + esc(B('اختر الرحلة', 'Choose a track')) + '">' + SHEET_TRACKS.map(function(t){
+        return '<button type="button" class="cat-tab' + (t[0] === f ? ' active' : '') + '" data-track-filter="' + t[0] + '" aria-pressed="' + (t[0] === f) + '">' + esc(B(t[1], t[2])) + '</button>';
+      }).join('') + '</div>' : '') +
+        '<div class="cat-tabs no-print">' + shown().map(function(s){
         return '<button type="button" class="cat-tab' + (s.id === tab ? ' active' : '') + '" data-sheet="' + s.id + '">' + esc(L(s.t)) + '</button>';
       }).join('') + '</div>' +
         '<div class="jr-actions no-print"><button type="button" class="link-btn" data-print>🖨 ' + B('اطبع الملخص ده', 'Print this sheet') + '</button>' +
         '<button type="button" class="ghost-btn" data-printall>🖨 ' + B('اطبع كل الملخصات', 'Print every sheet') + '</button></div>' +
-        sec.items.map(function(s){ return sheet(s, s.id === tab); }).join('');
+        shown().map(function(s){ return sheet(s, s.id === tab); }).join('');
     }
     function sheet(s, on){
       return '<article class="sheet' + (on ? ' on' : '') + '" data-sheet-id="' + s.id + '"><header><h3>' + esc(L(s.t)) + '</h3>' +
         (s.sub ? '<p>' + S.inline(s.sub) + '</p>' : '') + '</header><div class="sheet-cols">' +
         s.groups.map(function(g){
           return '<div class="sheet-g"><h4>' + esc(L(g.t)) + '</h4><table>' + g.rows.map(function(r){
-            return '<tr><td class="c" dir="ltr">' + esc(L(r[0])) + '</td><td>' + S.inline(r[1]) + '</td></tr>';
+            return '<tr><td class="c" dir="ltr">' + esc(L(r[0])) + '</td><td>' + S.inline(r[1]) + '<button type="button" class="copy-mini no-print" data-copyrow aria-label="' + esc(B('انسخ', 'Copy')) + '" title="' + esc(B('انسخ', 'Copy')) + '">⧉</button></td></tr>';
           }).join('') + '</table></div>';
         }).join('') + '</div><footer>learn-n8n-english · ' + esc(L(s.t)) + '</footer></article>';
     }
     el.addEventListener('click', function(e){
       var b = e.target.closest('button');
       if(!b) return;
+      if(b.dataset.trackFilter){ f = b.dataset.trackFilter; pick({}); paint(); return; }
       if(b.dataset.sheet){ tab = b.dataset.sheet; paint(); return; }
+      if(b.hasAttribute('data-copyrow')){
+        var code = b.closest('tr').querySelector('td.c').textContent;
+        if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ S.toast(B('تم النسخ.', 'Copied.')); });
+        return;
+      }
       if(b.hasAttribute('data-print') || b.hasAttribute('data-printall')){
         document.body.classList.add(b.hasAttribute('data-print') ? 'print-sheet' : 'print-sheets');
         window.print();
         document.body.classList.remove('print-sheet', 'print-sheets');
       }
     });
+    var start = S.hashParams();
+    pick(start.id === sec.id ? start.p : {});
     paint();
+    document.addEventListener('site:deeplink', function(e){ if(e.detail && e.detail.id === sec.id){ pick(e.detail.p || {}); paint(); } });
   });
 })();

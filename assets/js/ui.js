@@ -1,4 +1,4 @@
-/* Shared page UI: font size buttons, and collapsible sections on the plan pages.
+/* Shared page UI: the settings menu (text size, light/dark, data used), and collapsible sections on the plan pages.
  * Loaded after the page app, on every page. */
 (function(){
   function get(k, d){ try{ var v = localStorage.getItem(k); return v == null ? d : v; }catch(e){ return d; } }
@@ -14,15 +14,30 @@
       b.disabled = (b.dataset.font === '-' && step === 0) || (b.dataset.font === '+' && step === STEPS.length - 1);
     });
   }
+  // one «settings» menu in the top bar holds the secondary controls: text size, light/dark and (below) the data used
   document.querySelectorAll('.links .lang-btn').forEach(function(lb){
-    var box = document.createElement('span');
-    box.className = 'font-ctl';
-    box.dir = 'ltr';
-    box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', T('حجم الخط'));
-    box.innerHTML = '<button type="button" data-font="-" aria-label="' + T('صغّر الخط') + '">A−</button>' +
-                    '<button type="button" data-font="+" aria-label="' + T('كبّر الخط') + '">A+</button>';
-    lb.parentNode.insertBefore(box, lb);
+    var d = document.createElement('details');
+    d.className = 'set-menu';
+    d.innerHTML = '<summary><span aria-hidden="true">⚙️</span> ' + SITE.B('الإعدادات', 'Settings') + '</summary><div class="set-list">' +
+      '<div class="set-row"><span aria-hidden="true">' + T('حجم الخط') + '</span><span class="font-ctl" dir="ltr" role="group" aria-label="' + T('حجم الخط') + '">' +
+      '<button type="button" data-font="-" aria-label="' + T('صغّر الخط') + '">A−</button>' +
+      '<button type="button" data-font="+" aria-label="' + T('كبّر الخط') + '">A+</button></span></div>' +
+      '<button type="button" class="set-item" data-theme-toggle></button></div>';
+    lb.parentNode.insertBefore(d, lb);
+    document.addEventListener('click', function(e){ if(d.open && !d.contains(e.target)) d.open = false; });
+    d.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && d.open){ d.open = false; d.querySelector('summary').focus(); }
+    });
+    // keep the open menu inside the screen
+    d.addEventListener('toggle', function(){
+      var list = d.querySelector('.set-list');
+      list.style.transform = '';
+      if(!d.open) return;
+      var r = list.getBoundingClientRect(), w = document.documentElement.clientWidth, dx = 0;
+      if(r.right > w - 8) dx = w - 8 - r.right;
+      if(r.left + dx < 8) dx = 8 - r.left;
+      if(dx) list.style.transform = 'translateX(' + Math.round(dx) + 'px)';
+    });
   });
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-font]') : null;
@@ -38,20 +53,11 @@
   function isDark(){ var t = root.getAttribute('data-theme'); return t ? t === 'dark' : !!(sysDark && sysDark.matches); }
   function paintTheme(){
     document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
-      b.textContent = isDark() ? '☀️' : '🌙';
       var toLight = T('الوضع الفاتح');
       var toDark = T('الوضع الغامق');
-      b.setAttribute('aria-label', isDark() ? toLight : toDark);
-      b.title = b.getAttribute('aria-label');
+      b.innerHTML = '<span aria-hidden="true">' + (isDark() ? '☀️' : '🌙') + '</span> ' + (isDark() ? toLight : toDark);
     });
   }
-  document.querySelectorAll('.links .font-ctl').forEach(function(box){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'theme-btn';
-    b.setAttribute('data-theme-toggle', '');
-    box.parentNode.insertBefore(b, box);
-  });
   document.addEventListener('click', function(e){
     if(!(e.target.closest && e.target.closest('[data-theme-toggle]'))) return;
     var next = isDark() ? 'light' : 'dark';
@@ -136,6 +142,11 @@
     openSection(d.id);
     var t = document.getElementById(d.id);
     if(!t) return;
+    // ?m=<id> opens one module or lesson of the section (work.html#a2?m=workday, speak.html#situations?m=help)
+    if(d.p.m){
+      var dets = t.querySelectorAll('details[data-id]');
+      for(var i = 0; i < dets.length; i++) if(dets[i].dataset.id === d.p.m){ dets[i].open = true; dets[i].scrollIntoView(); return; }
+    }
     if(d.p.q != null){
       var box = t.querySelector('input[type="search"]');
       if(box){ box.value = d.p.q; box.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -178,16 +189,16 @@
     requestAnimationFrame(function(){ ticking = false; top.hidden = window.scrollY < window.innerHeight * 1.5; });
   }, { passive: true });
 
-  // ---------- data used by this session (the footer, and its details) ----------
-  var foot = document.querySelector('.site-foot');
+  // ---------- data used by this session (in the settings menu, with its details) ----------
+  var setList = document.querySelector('.set-list');
   var chip = null;
-  if(foot){
+  if(setList){
     chip = document.createElement('button');
     chip.type = 'button';
-    chip.className = 'net-chip';
-    chip.title = B('النت اللي الجلسة دي استهلكته (تقريبي)', 'Data this session used (approximate)');
-    foot.appendChild(chip);
-    chip.addEventListener('click', showNet);
+    chip.className = 'set-item net-chip';
+    chip.title = B('البيانات التي استهلكتها هذه الجلسة (تقريباً)', 'Data this session used (approximate)');
+    setList.appendChild(chip);
+    chip.addEventListener('click', function(){ chip.closest('details').open = false; showNet(); });
   }
   function paintChip(){
     if(!chip) return;
@@ -287,11 +298,11 @@
       if(stepDay(k === "]" ? 1 : -1)) e.preventDefault();
     }
   });
-  // the shortcuts and the data meter are also in the «More» menu
+  // the keyboard shortcuts are also in the «More» menu
   var list = document.querySelector('.more-list');
   if(list){
     var install = list.querySelector('.more-install');
-    [['⌨️', B('اختصارات الكيبورد', 'Keyboard shortcuts'), showKeys, 'keys'], ['📶', B('استهلاك النت', 'Data used'), showNet, 'net']].forEach(function(x){
+    [['⌨️', B('اختصارات الكيبورد', 'Keyboard shortcuts'), showKeys, 'keys']].forEach(function(x){
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'more-tool'; b.setAttribute('data-tool', x[3]);
       b.innerHTML = '<span aria-hidden="true">' + x[0] + '</span> ' + esc(x[1]);

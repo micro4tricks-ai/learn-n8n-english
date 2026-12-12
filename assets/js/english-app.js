@@ -357,8 +357,7 @@
   function buildDeck(){
     var src = flashScope === 'focus' ? focusList()
       : VOCAB.filter(function(v){ return activeCat === T('الكل') || v.cat === activeCat; });
-    var unknown = src.filter(function(v){ return !state.vocab[vocabKey(v.term)]; });
-    deck = unknown.length ? unknown : src.slice();
+    deck = src.slice();
     deckPos = 0; flipped = false;
     renderFlash();
   }
@@ -370,8 +369,8 @@
       (flipped
         ? '<div class="f-mean">' + esc(v.mean) + '</div>' + (v.ex ? '<div class="f-ex">' + esc(v.ex) + '</div>' : '')
         : '<div class="f-hint">' + T('افتكر المعنى، وبعدين اضغط تقلب البطاقة') + '</div>');
-    var left = deck.filter(function(x){ return !state.vocab[vocabKey(x.term)]; }).length;
-    $('flashMeta').textContent = TF('بطاقة {i} من {n} · لسه {l} مش محفوظين', {i:(deckPos % deck.length) + 1, n:deck.length, l:left});
+    var i = (deckPos % deck.length) + 1;
+    $('flashMeta').textContent = SITE.B('بطاقة ' + i + ' من ' + deck.length, 'Card ' + i + ' of ' + deck.length);
   }
   function renderModeRow(){
     var row = $('modeRow');
@@ -402,16 +401,16 @@
   });
   $('flashSpeak').hidden = !canSpeak;
   $('flashSpeak').addEventListener('click', function(){ var v = curCard(); if(v) speak(flipped && v.ex ? v.ex : v.term); });
+  $('flashKnow').textContent = SITE.B('أضفها إلى المراجعة 🔁', 'Add to review 🔁');
   $('flashKnow').addEventListener('click', function(){
     var v = curCard();
     if(!v) return;
-    var key = vocabKey(v.term);
-    state.vocab[key] = true;
-    markToday(); saveState();
-    document.querySelectorAll('input[data-vocab="' + key + '"]').forEach(function(cb){ cb.checked = true; });
-    updateVocabProgress(); updateTotals();
+    var added = SITE.addCard('e:' + v.term.toLowerCase());
+    SITE.toast(added ? SITE.B('أُضيفت إلى صفحة «مراجعتي».', 'Added to «My review».') : SITE.B('هي في مراجعتك من قبل.', 'It is already in your review.'));
     deckPos++; flipped = false; renderFlash();
   });
+  $('termsDesc').textContent = SITE.B('كل كلمة معها معناها بالعربية، وجملة إنجليزية توضّح استعمالها، وزر 🔊 يُسمعك نطقها. في البطاقات: انظر إلى الكلمة وتذكّر معناها ثم اقلب البطاقة، وزر «أضفها إلى المراجعة» يضعها في صفحة «مراجعتي» لتعود إليك في موعدها.',
+    'Every word comes with its meaning, an example sentence and a 🔊 button. In the flashcards: look at the word, recall the meaning, then flip; «Add to review» puts it in «My review» so it comes back on schedule.');
 
   // ================= phrases =================
   var phCats = [T('الكل')].concat(Array.from(new Set(PHRASES.map(function(p){ return p.c; }))));
@@ -594,32 +593,56 @@
     links.forEach(function(a){ a.addEventListener('click', function(){ links.forEach(function(x){ x.classList.toggle('on', x === a); }); }); });
   }catch(e){}
 
-  function renderTracks(){
-    var grid = $('trackGrid');
-    grid.innerHTML = '';
-    TRACKS.forEach(function(tr){
-      var done = tr.skills.filter(function(_, i){ return state.skills['s_' + tr.id + '_' + i]; }).length;
-      var card = document.createElement('div');
-      card.className = 'track-card';
-      card.innerHTML =
-        '<div class="track-top"><span class="track-name">' + esc(tr.name) + '</span><span class="lvl ' + tr.lvl + '">' + LVL[tr.lvl] + '</span></div>' +
-        '<div class="mini-bar"><div class="mini-fill" style="width:' + pct(done, tr.skills.length) + '%"></div></div>' +
-        '<div class="skill-list">' + tr.skills.map(function(s, i){
-          var key = 's_' + tr.id + '_' + i;
-          return '<div class="task"><input type="checkbox" id="sk_' + key + '" data-skill="' + key + '"' + (state.skills[key] ? ' checked' : '') + '><label for="sk_' + key + '">' + esc(s) + '</label></div>';
-        }).join('') + '</div>';
-      grid.appendChild(card);
-    });
+  // ---------- days with a matching dialogue (work.html) or speaking situation (speak.html) ----------
+  // Links only: progress stays where it already is (the «done» store of those pages).
+  var PRACTICE_T = {
+    'a2:workday': ['توصف يوم شغلك ومهامك', 'Talking about a typical workday'], 'a2:clarify': ['توضّح المعلومة', 'Clarifying information'],
+    'a2:ask-code': ['تطلب توضيح عشان تفهم كود', 'Asking for clarification on code'], 'a2:project': ['توصف المشروع اللي شغال عليه', 'Describing your current project'],
+    'a2:read-docs': ['تقرا التوثيق وتفهمه', 'Reading documentation'], 'a2:analyze-docs': ['تحلّل توثيق API', 'Analyzing API documentation'],
+    'a2:doc-code': ['توثّق الكود في مشروع', 'Documenting code'], 'a2:accomplish': ['تشارك تقدّمك وإنجازاتك', 'Sharing progress and accomplishments'],
+    'a2:github-help': ['تساعد زميل على GitHub', 'Helping a coworker on GitHub'], 'a2:support': ['تقدّم دعم فني وإرشاد', 'Offering technical support'],
+    'a2:standup': ['تشارك تقدّمك في الـ stand-up', 'Sharing progress in the stand-up'], 'a2:intro-online': ['تعرّف نفسك في اجتماع أونلاين', 'Introductions in an online meeting'],
+    'a2:background': ['تحكي عن دراستك وخبرتك', 'Educational and professional background'], 'a2:break-room': ['تفتح كلام في الاستراحة', 'Conversation starters in the break room'],
+    'a2:hobbies': ['الهوايات والاهتمامات', 'Hobbies and interests'],
+    'b1:past-act': ['تحكي أنشطة عملتها', 'Talking about past activities'], 'b1:future-plan': ['تخطط لأحداث جاية', 'Planning future events'],
+    'b1:present-perfect': ['المضارع التام في الشغل', 'The present perfect at work'], 'b1:agree-b1': ['تعبّر عن الموافقة', 'Expressing agreement'],
+    'b1:disagree': ['تعبّر عن الاعتراض', 'Expressing disagreement'], 'b1:feedback': ['تدّي وتاخد feedback', 'Sharing feedback'],
+    'b1:concerns': ['تعبّر عن مخاوفك', 'Expressing concerns'], 'b1:past-exp': ['تحكي تجارب حصلت قبل كده', 'Talking about past experiences'],
+    'b1:manage-conv': ['تدير محادثة أو اجتماع', 'Managing a conversation'], 'b1:compare': ['تقرر بناءً على مقارنات', 'Decisions based on comparisons'],
+    'b1:phrasal': ['Phrasal verbs في الشغل', 'Phrasal verbs at work'], 'b1:speculate': ['التخمين والطلبات', 'Speculation and requests'],
+    's:help': ['تطلب مساعدة صح', 'Asking for help the right way'], 's:bug': ['تكتب bug report', 'Writing a bug report'],
+    's:email': ['إيميل تحديث للعميل', 'A status email to a client'], 's:standup': ['الـ Daily standup', 'The daily standup'],
+    's:review': ['تعليقات مراجعة الكود', 'Code review comments'], 's:estimate': ['تقدير الوقت والتأخير', 'Estimates and delays'],
+    's:demo': ['تعرض شغلك (Demo)', 'Presenting your work (a demo)'], 's:interview': ['مقابلة شغل: عرّف نفسك', 'A job interview: tell me about yourself'],
+    's:disagree': ['تختلف بأدب', 'Disagreeing politely'], 's:client': ['مكالمة مع عميل', 'A call with a client']
+  };
+  // 'week:day' → the matching exercises
+  var PRACTICE = {
+    '1:4': 'a2:workday', '1:5': 'a2:clarify s:help', '2:4': 'a2:ask-code', '3:3': 'b1:past-act', '3:4': 'b1:future-plan', '3:5': 'a2:project',
+    '5:1': 'a2:read-docs', '5:2': 'a2:analyze-docs', '6:4': 'a2:doc-code', '7:2': 'b1:present-perfect', '7:5': 'a2:accomplish', '9:3': 'a2:github-help',
+    '11:1': 's:bug', '12:4': 's:email', '13:4': 's:help a2:support', '14:2': 'a2:standup s:standup', '14:3': 'a2:intro-online', '14:4': 'b1:agree-b1 b1:disagree',
+    '15:2': 's:review b1:feedback', '16:4': 's:estimate b1:concerns', '20:1': 's:demo', '20:4': 's:demo', '21:1': 'a2:background',
+    '21:3': 's:interview b1:past-exp', '23:3': 'a2:break-room a2:hobbies', '33:2': 'b1:manage-conv', '33:4': 'b1:compare', '34:3': 's:disagree',
+    '37:2': 's:client', '41:1': 'b1:phrasal', '42:1': 'b1:speculate'
+  };
+  function practiceLinks(week, d){
+    var refs = PRACTICE[week + ':' + d];
+    if(!refs) return '';
+    var done = SITE.get('done');
+    return '<div class="read-list">' + refs.split(' ').map(function(ref){
+      var x = ref.split(':'), talk = x[0] !== 's', id = x[1], t = PRACTICE_T[ref];
+      var key = (talk ? x[0] : 'situations') + ':' + id, ok = done[key] && !done[key].del;
+      var href = talk ? 'work.html#' + x[0] + '?m=' + id : 'speak.html#situations?m=' + id;
+      return '<div class="read-row practice-row"><a href="' + href + '">' + (talk ? '💬 ' : '🗣️ ') + esc(SITE.B(t[0], t[1])) + (ok ? ' ✓' : '') + ' ' + SITE.B('←', '→') + '</a><span>' +
+        esc(talk ? SITE.B('حوار من صفحة «إنجليزي الشغل» مع اختبار قصير', 'A dialogue on the Work English page, with a short quiz')
+          : SITE.B('موقف من صفحة «تدريب الكلام»: جمل ونموذج وتمرين', 'A situation on the Speaking page: phrases, a sample and an exercise')) + '</span></div>';
+    }).join('') + '</div>';
   }
-  $('trackGrid').addEventListener('change', function(e){
-    if(!e.target.matches('input[data-skill]')) return;
-    state.skills[e.target.dataset.skill] = e.target.checked;
-    saveState(); renderTracks();
-  });
+  SITE.dayPractice = { table: PRACTICE, html: practiceLinks };
 
   // ================= boot =================
   JOURNEY.mount({
-    track:'english', el:$('journeyApp'), storeKey:'journey_english_v1', legacyKey:STORE_KEY,
+    track:'english', dayPractice: practiceLinks, el:$('journeyApp'), storeKey:'journey_english_v1', legacyKey:STORE_KEY,
     copy: copyText,
     wordActions: function(w){ return speakBtn(w.t); },
     onActivity: function(){ markToday(); saveState(); },
@@ -639,7 +662,6 @@
   SITE.whenOpen('grammar', renderGrammar);
   renderLibTabs();
   SITE.whenOpen('library', renderLibrary);
-  renderTracks();
   updateTotals();
 
   // jump to #section links now that the page content exists

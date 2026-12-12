@@ -280,6 +280,15 @@
     S.put('mistakes', m);
   };
 
+  // ---------- add a card to the spaced review ----------
+  // A fresh FSRS card that is due now; review.js schedules it from there. `add` shows it even when its deck is switched off.
+  // false = it was already in the review.
+  S.addCard = function(id){
+    var s = S.get('srs')[id], live = s && !s.del;
+    S.setItem('srs', id, { c: live ? s.c : { due: new Date().toISOString(), stability: 0, difficulty: 0, elapsed_days: 0, scheduled_days: 0, learning_steps: 0, reps: 0, lapses: 0, state: 0 }, add: 1 });
+    return !live || !!s.sus;
+  };
+
   // ---------- activity (one count per day with any study action) ----------
   function activity(){
     var a = {}; try{ a = JSON.parse(localStorage.getItem(PREFIX + 'activity')) || {}; }catch(e){}

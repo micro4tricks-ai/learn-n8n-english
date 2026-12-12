@@ -39,8 +39,9 @@
     if(st.i >= list.length) st.i = 0;
     return { list: list, cur: list[st.i] };
   }
-  function lvTabs(st){
-    return '<div class="cat-tabs">' + LV.map(function(l){ return '<button type="button" class="cat-tab' + (st.lv === l[0] ? ' active' : '') + '" data-lv="' + l[0] + '">' + esc(B(l[1], l[2])) + '</button>'; }).join('') + '</div>';
+  // the tabs filter on a sentence's lvl; a section may bring its own (the sound pairs do)
+  function lvTabs(st, tabs){
+    return '<div class="cat-tabs">' + (tabs || LV).map(function(l){ return '<button type="button" class="cat-tab' + (st.lv === l[0] ? ' active' : '') + '" data-lv="' + l[0] + '">' + esc(B(l[1], l[2])) + '</button>'; }).join('') + '</div>';
   }
   function nav(p, st){
     return '<div class="jr-actions sp-nav"><button type="button" class="ghost-btn" data-prev aria-label="' + esc(B('الجملة اللي قبلها', 'Previous sentence')) + '">' + (window.LANG === 'en' ? '←' : '→') + '</button>' +
@@ -62,7 +63,7 @@
     var st = { lv: 'all', i: 0, res: null, listening: false }, rec = null;
     function paint(){
       var p = picker(sec.sentences, st), s = p.cur, b = best(s.id);
-      var h = lvTabs(st) + '<div class="md-card sp-card"><div class="sp-sent" dir="ltr" lang="en">';
+      var h = lvTabs(st, sec.tabs) + '<div class="md-card sp-card"><div class="sp-sent" dir="ltr" lang="en">';
       if(st.res){ var m = match(s.en, st.res.text); h += m.shown.map(function(w, i){ return '<span class="' + (m.marks[i] ? 'w-ok' : 'w-miss') + '">' + esc(w) + '</span>'; }).join(' '); }
       else h += esc(s.en);
       h += '</div>' + ar(s) +
@@ -78,8 +79,22 @@
       h += (b && b.say ? '<p class="sub-note">' + esc(B('أحسن نتيجة ليك في الجملة دي: ', 'Your best on this sentence: ')) + b.say + '%</p>' : '') + '</div>' + nav(p, st);
       el.innerHTML = h;
     }
+    // the voice goes to the browser vendor's speech service: say so before the microphone is used the first time
+    function micOk(){ try{ return !!localStorage.getItem('site_mic_ok'); }catch(e){ return false; } }
+    function askMic(){
+      var d = S.dialog('micDlg', B('قبل استخدام الميكروفون', 'Before you use the microphone'),
+        '<p>' + esc(B('ليحوّل المتصفح كلامك إلى نص يُرسل صوتك إلى خدمة التعرف على الكلام التابعة لشركة المتصفح (في Chrome تذهب إلى Google، وفي Edge إلى Microsoft، وفي Safari إلى Apple). الموقع نفسه لا يستلم الصوت ولا يحفظه. لا تقل أسماء أو معلومات خاصة.',
+          'To turn your speech into text, the browser sends your voice to its maker’s speech recognition service (Google in Chrome, Microsoft in Edge, Apple in Safari). This site never receives or stores the audio. Do not say names or private information.')) + '</p>' +
+        '<div class="acct-row"><button type="button" class="link-btn" data-micok>' + esc(B('موافق، ابدأ', 'I agree, start')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-dx>' + esc(B('إلغاء', 'Cancel')) + '</button></div>');
+      d.querySelector('[data-micok]').onclick = function(){ S.write('site_mic_ok', '1'); S.closeDialog(d); start(); };
+    }
     function listen(){
       if(st.listening && rec){ rec.stop(); return; }
+      if(!micOk()){ askMic(); return; }
+      start();
+    }
+    function start(){
       var s = picker(sec.sentences, st).cur;
       S.stopSpeak();
       rec = new Rec();

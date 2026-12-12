@@ -72,6 +72,7 @@ function journeyChecks(doc, w, where) {
   doc.querySelector('#jrDay [data-jsubmit]').click();
   check(doc.querySelector('.jr-result.pass'), where + ': full score passes');
   check(doc.querySelector('.jr-actions [data-jshare]'), where + ': a passed week can be shared');
+  check(!doc.querySelector('.jr-rest'), where + ': no rest advice after week 1');
   check(!doc.querySelector('.jr-week[data-week="2"]').classList.contains('locked'), where + ': week 2 opens after passing');
   check(J.getProgress().tests['w01-test'].length === 2, where + ': both attempts recorded');
   doc.querySelector('.jr-week[data-week="2"]').click();
@@ -150,6 +151,16 @@ function allWeeksChecks(doc, w, where) {
     const walker = doc.createTreeWalker(doc.getElementById('journeyApp'), w.NodeFilter.SHOW_TEXT);
     let t;
     while ((t = walker.nextNode())) if (AR.test(t.nodeValue) && !t.parentElement.closest('pre,code,.tex')) left.add('exam: ' + t.nodeValue.trim().slice(0, 60));
+  }
+  // every sixth week suggests a rest week when its test is passed
+  if (J.weeks[track][6]) {
+    doc.querySelector('.jr-week[data-week="6"]').click();
+    doc.querySelector('#jrTabs .day-tab[data-day="6"]').click();
+    const bank = J.weeks[track][6].days[5].test;
+    [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt)))].forEach(i => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + bank[i].a + '"]').click());
+    const send = doc.querySelector('#jrDay [data-jsubmit]');
+    if (send) { send.click(); check(doc.querySelector('.jr-rest'), where + ': rest week advised after week 6'); check(!AR.test(doc.querySelector('.jr-rest').textContent), where + ': rest advice is in English'); }
+    else check(false, where + ': week 6 test can be taken');
   }
   if (left.size) { failed = true; console.log('  Arabic left in journey (EN):', [...left].slice(0, 10)); }
 }

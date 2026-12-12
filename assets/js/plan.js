@@ -130,7 +130,7 @@
       '<span class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + g + '" aria-valuenow="' + Math.min(m, g) + '" aria-label="' + esc(B('دقايق المذاكرة النهارده', 'Study minutes today')) + '"><span style="width:' + pct + '%"></span></span>' +
       '<span class="goal-n"><bdi dir="ltr">' + m + ' / ' + g + '</bdi> ' + esc(B('دقيقة', 'min')) + '</span>' + (m >= g ? '<span class="goal-ok">✓ ' + esc(B('خلّصت هدفك', 'Goal reached')) + '</span>' : '') + '</div>' +
       '<div class="goal-tools"><label class="pace-pick"><span>' + esc(B('سرعتك:', 'Your pace:')) + '</span><select data-pace>' + Object.keys(P.PACES).map(function(k){
-        return '<option value="' + k + '"' + (k === pace ? ' selected' : '') + '>' + esc(B(P.PACES[k].t[0] + ' · ' + P.PACES[k].d[0], P.PACES[k].t[1] + ' · ' + P.PACES[k].d[1])) + '</option>';
+        return '<option value="' + k + '"' + (k === pace ? ' selected' : '') + '>' + esc(B(P.PACES[k].t[0] + ' · ' + P.PACES[k].d[0] + ' · حوالي ' + P.months(k) + ' شهراً', P.PACES[k].t[1] + ' · ' + P.PACES[k].d[1] + ' · about ' + P.months(k) + ' months')) + '</option>';
       }).join('') + '</select></label>' +
       '<span class="sub-note goal-eta">' + esc(B('بالسرعة دي الرحلة بتخلص في حوالي ' + P.months() + ' شهر' + (P.sessions() > 1 ? '، واليوم الواحد من الرحلة بياخد حوالي ' + P.sessions() + ' جلسة' : ''),
         'At this pace a journey takes about ' + P.months() + ' months' + (P.sessions() > 1 ? ', and one journey day takes about ' + P.sessions() + ' sessions' : ''))) + '</span>' +
@@ -150,6 +150,17 @@
     if(e.target.closest && e.target.closest('[data-remindme]')) P.reminder();
   });
 
+  // the English journey: what it needs to start, and how to measure real progress
+  function englishStart(){
+    var p = document.createElement('p');
+    p.className = 'sub-note eng-start';
+    p.innerHTML = '<b>' + esc(B('شرط البدء: مستوى A2.', 'Starting requirement: level A2.')) + '</b> ' +
+      esc(B('أي أنك تقرأ جملاً قصيرة وتفهمها وتكتب عن يومك بجمل بسيطة. وكل 3 أشهر قِس مستواك الفعلي باختبار خارجي مجاني وفق الإطار الأوروبي CEFR، مثل ',
+        'That means you read and understand short sentences and can write about your day in simple ones. Every 3 months, measure your real level with a free external CEFR test, such as ')) +
+      '<a href="https://www.efset.org/" target="_blank" rel="noopener">EF SET ↗</a>.';
+    return p;
+  }
+
   // ---------- journey pages: a first-day card or today's goal ----------
   function journeyPage(){
     var J = window.JOURNEY, sec = document.getElementById('journey');
@@ -160,6 +171,7 @@
     var box = document.createElement('div');
     box.className = 'plan-box';
     app.parentNode.insertBefore(box, app);
+    if(id === 'english') app.parentNode.insertBefore(englishStart(), box);
     function paint(){
       var st = J.stats ? J.stats() : { days: 0 }, fresh = !P.summary(id).started && !st.days;
       document.body.classList.toggle('fresh-start', fresh);
@@ -170,8 +182,12 @@
           '<div class="pace-cards" role="radiogroup" aria-label="' + esc(B('السرعة', 'Pace')) + '">' + Object.keys(P.PACES).map(function(k){
             var on = k === P.pace();
             return '<button type="button" class="pace-card' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-pacecard="' + k + '"><b>' + esc(B(P.PACES[k].t[0], P.PACES[k].t[1])) + '</b><span>' + esc(B(P.PACES[k].d[0], P.PACES[k].d[1])) + '</span>' +
-              '<small>' + esc(B('حوالي ' + P.months(k) + ' شهر', 'about ' + P.months(k) + ' months')) + '</small></button>';
+              '<small>' + esc(B('حوالي ' + P.months(k) + ' شهراً', 'about ' + P.months(k) + ' months')) + '</small></button>';
           }).join('') + '</div>' +
+          '<p class="sub-note pace-advice">' + esc(B('المدة المكتوبة تحت كل سرعة هي مدة الرحلة كاملة (12 شهراً من المحتوى). إن كنت مبتدئاً، فابدأ بـ 45 إلى 60 دقيقة يومياً حتى تتكوّن العادة، ثم زِد الوقت.',
+            'The time under each pace is how long the whole journey takes (12 months of content). If you are a beginner, start with 45 to 60 minutes a day until the habit forms, then add time.')) + '</p>' +
+          '<p class="sub-note">' + esc(B('خطّط لأسبوع راحة ومراجعة بعد كل 6 أسابيع. وعند نهاية الشهر 3 والشهر 6 محطتا خروج، لكل منهما شارة ومشروع مقترح.',
+            'Plan a rest and review week after every 6 weeks. The ends of month 3 and month 6 are exit points, each with a badge and a suggested project.')) + '</p>' +
           '<div class="acct-row"><button type="button" class="link-btn" data-firstday>▶ ' + esc(B('ابدأ اليوم الأول', 'Start day one')) + '</button>' +
           '<button type="button" class="ghost-btn" data-remindme>📅 ' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button></div></div>';
       }else box.innerHTML = '<div class="goal-box">' + goalHtml() + '</div>';
@@ -198,9 +214,65 @@
       esc(B('🔥 ' + S.streak() + ' يوم متتالي · ' + hm.studied + ' يوم في آخر 12 أسبوع', '🔥 ' + S.streak() + '-day streak · ' + hm.studied + ' days in the last 12 weeks')) + '</span>' +
       '<a href="review.html#stats">' + esc(B('كل الإحصائيات', 'All stats')) + '</a></div><div class="home-heat-map">' + hm.html + '</div></div>';
   }
+  // where n8n.html and english.html had their «languages and skills» section: links to the other journeys
+  function journeyLinks(){
+    var sec = document.querySelector('section[data-journeys]');
+    if(!sec) return;
+    var why = {
+      n8n: ['تبني أتمتة تعمل فعلاً، وتطبّق فيها ما تتعلمه.', 'Build automations that really run, and use what you learn in them.'],
+      python: ['للملفات والبيانات والأدوات التي لا يكفي فيها n8n وحده.', 'For files, data and tools where n8n alone is not enough.'],
+      js: ['لغة n8n نفسها ولغة صفحات الويب والفورمز.', 'The language of n8n itself, and of web pages and forms.'],
+      english: ['لقراءة الأخطاء والتوثيق، والكتابة والكلام في العمل.', 'To read errors and documentation, and to write and speak at work.']
+    };
+    var title = B('رحلات أخرى', 'Other journeys');
+    sec.innerHTML = '<h2><span class="n">' + esc(sec.getAttribute('data-num')) + '</span> ' + esc(title) + '</h2>' +
+      '<p class="section-desc">' + esc(B('كل لغة ومهارة لها رحلة كاملة يوماً بيوم. ابدأ ما تحتاج إليه حين تحتاج إليه.', 'Each language and skill has a full day-by-day journey. Start the one you need when you need it.')) + '</p>' +
+      '<div class="track-grid">' + P.TRACKS.filter(function(t){ return t.id !== sec.getAttribute('data-journeys'); }).map(function(t){
+        return '<a class="track-card journey-link" href="' + t.href + '"><span class="track-name"><span aria-hidden="true">' + t.icon + '</span> ' + esc(B(t.t[0], t.t[1])) + '</span><p class="track-why">' + esc(B(why[t.id][0], why[t.id][1])) + '</p></a>';
+      }).join('') + '</div>' + (sec.getAttribute('data-journeys') === 'english' ?
+        '<p><a class="link-btn" href="' + sheetsHref('english') + '">📄 ' + esc(B('ملخصات الإنجليزية للطباعة', 'Printable English cheat sheets')) + '</a></p>' : '');
+    var link = document.querySelector('a[data-journeys-link]');
+    if(link) link.textContent = title;
+  }
+  journeyLinks();
+
+  // the cheat sheets of a journey live on sheets.html: n8n.html keeps its section as a link
+  function sheetsHref(track){ return 'sheets.html#sheets?f=' + track; }
+  function sheetLinks(){
+    var sec = document.querySelector('section[data-sheets]');
+    if(!sec) return;
+    sec.innerHTML = '<h2><span class="n">' + esc(sec.getAttribute('data-num')) + '</span> ' + esc(B('مرجع سريع', 'Quick reference')) + '</h2>' +
+      '<p class="section-desc">' + esc(B('أكواد وأوامر جاهزة للنسخ لكل لغة، ودوال n8n ومتغيراته والتواريخ، مع باقي الملخصات في صفحة واحدة.', 'Ready snippets to copy for every language, n8n functions, variables and dates, with the other cheat sheets on one page.')) + '</p>' +
+      '<p><a class="link-btn" href="' + sheetsHref(sec.getAttribute('data-sheets')) + '">📄 ' + esc(B('افتح ملخصات n8n', 'Open the n8n cheat sheets')) + '</a></p>';
+  }
+  sheetLinks();
+
+  // the suggested order of the four journeys, and why
+  function pathBlock(){
+    var tools = document.querySelector('.tools-h');
+    if(!tools) return;
+    var steps = [
+      ['n8n.html', 'n8n', 'تبدأ بنتيجة عملية سريعة، وتفهم فكرة الأتمتة بأقل قدر من الكود.', 'A quick practical result: you learn what automation is with very little code.'],
+      ['python.html', B('بايثون', 'Python'), 'تكتب بها ما لا يستطيعه n8n وحده: الملفات والبيانات والأدوات الخاصة.', 'What n8n cannot do on its own: files, data and your own tools.'],
+      ['js.html', B('جافاسكريبت', 'JavaScript'), 'لغة n8n نفسها ولغة صفحات الويب، فتعمّق بها ما بنيته.', 'The language of n8n and of web pages: you go deeper into what you built.']
+    ];
+    var box = document.createElement('div');
+    box.id = 'homePath';
+    box.className = 'path-box';
+    box.innerHTML = '<h2 class="sub-h">' + esc(B('المسار المقترح', 'The suggested path')) + '</h2><ol class="path-steps">' + steps.map(function(s){
+      return '<li><a href="' + s[0] + '">' + esc(s[1]) + '</a><span>' + esc(B(s[2], s[3])) + '</span></li>';
+    }).join('') + '</ol><p class="path-along"><a href="english.html">' + esc(B('الإنجليزية التقنية', 'Technical English')) + '</a> ' +
+      esc(B('بالتوازي مع كل خطوة، لأن رسائل الأخطاء والتوثيق بالإنجليزية. إن كانت ضعيفة جداً فابدأ بها وحدها شهراً.',
+        'alongside every step, because errors and documentation are in English. If yours is very weak, do it on its own for a month first.')) + '</p>' +
+      '<p class="sub-note">' + esc(B('لا يلزمك إتمام الأربع: ابدأ برحلة واحدة، ولو كان هدفك مختلفاً فاختر الرحلة التي تخدمه.',
+        'You do not need all four: start with one journey, and if your goal is different pick the one that serves it.')) + '</p>';
+    tools.parentNode.insertBefore(box, tools);
+  }
+
   function homePage(){
     var el = document.getElementById('homeNow');
     if(!el) return;
+    pathBlock();
     var list = P.all().filter(function(s){ return s.started; }).sort(function(a, b){ return b.updatedAt - a.updatedAt; });
     var h = '';
     if(list.length){
@@ -231,7 +303,7 @@
     { k: 'en', q: ['الإنجليزي بتاعك؟', 'Your English?'], o: [
       ['0', 'ضعيف، بقف عند رسايل الأخطاء', 'Weak: error messages stop me'], ['1', 'بقرا وأفهم مع الترجمة', 'I read with a translator'], ['2', 'بقرا التوثيق عادي', 'I read documentation fine']] },
     { k: 'time', q: ['وقتك في اليوم؟', 'Time you have a day?'], o: [
-      ['light', 'حوالي 45 دقيقة', 'About 45 minutes'], ['normal', 'حوالي ساعتين', 'About 2 hours'], ['intense', '3 ساعات أو أكتر', '3 hours or more']] }
+      ['light', '45 إلى 60 دقيقة (مناسبة للبداية)', '45 to 60 minutes (good to start with)'], ['normal', 'حوالي ساعتين', 'About 2 hours'], ['intense', '3 ساعات أو أكتر', '3 hours or more']] }
   ];
   function quiz(){
     var ans = {}, step = 0;
@@ -241,9 +313,11 @@
         var q = QUIZ[step];
         d = S.dialog('quizDlg', B('أنهي رحلة تناسبك؟', 'Which journey fits you?'),
           '<p class="sub-note">' + esc(B('سؤال ' + (step + 1) + ' من ' + QUIZ.length, 'Question ' + (step + 1) + ' of ' + QUIZ.length)) + '</p><h4 class="quiz-q">' + esc(B(q.q[0], q.q[1])) + '</h4>' +
+          (q.k === 'time' ? '<p class="sub-note">' + esc(B('مدة الرحلة كاملة: ' + P.months('light') + ' شهراً بـ 45 دقيقة، و' + P.months('normal') + ' شهراً بساعتين، و' + P.months('intense') + ' أشهر بثلاث ساعات.', 'A whole journey takes ' + P.months('light') + ' months at 45 minutes a day, ' + P.months('normal') + ' at 2 hours, and ' + P.months('intense') + ' at 3 hours.')) + '</p>' : '') +
           '<div class="quiz-opts">' + q.o.map(function(o){ return '<button type="button" class="ghost-btn" data-qa="' + esc(o[0]) + '">' + esc(B(o[1], o[2])) + '</button>'; }).join('') + '</div>');
       }else{
         var t = P.track(ans.goal), pace = ans.time, tips = [];
+        if(ans.code === '0' && pace !== 'light') tips.push(B('ننصح المبتدئ بأن يبدأ بـ 45 إلى 60 دقيقة يومياً (حوالي ' + P.months('light') + ' شهراً بهذه السرعة)، ثم يزيد الوقت بعد أن تتكوّن العادة.', 'As a beginner, start with 45 to 60 minutes a day (about ' + P.months('light') + ' months at that pace), and add time once the habit is there.'));
         if(ans.code === '2' && ans.goal !== 'english') tips.push(B('عندك خبرة: الأسابيع الأولى هتعدّيها بسرعة. خلّص مهام اليوم واختباره، ومتقعدش عليه أكتر من اللازم.', 'You have experience: the first weeks will go fast. Do the day\'s tasks and quiz, and move on.'));
         if(ans.code === '0' && ans.goal !== 'english') tips.push(B('بادئ من الصفر؟ تمام. ابدأ من الأسبوع 1 ومتستعجلش، كل يوم بيبني على اللي قبله.', 'Starting from zero? Fine. Begin at week 1 and take your time: every day builds on the one before.'));
         if(ans.en === '0' && ans.goal !== 'english') tips.push(B('الإنجليزي هيسهّل عليك كل حاجة: خصّص 20–30 دقيقة في اليوم لرحلة «إنجليزي المبرمج» جنب رحلتك.', 'English will make everything easier: give 20–30 minutes a day to «English for developers» next to your journey.'));

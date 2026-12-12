@@ -81,7 +81,7 @@
     <a href="#phrases">جمل جاهزة</a>
     <a href="#grammar">قواعد المبرمج</a>
     <a href="#library">المكتبة</a>
-    <a href="#tracks">المهارات</a>
+    <a href="#tracks" data-journeys-link></a>
     <a href="#errors">رسائل الأخطاء</a>
     <a href="#refs">المراجع</a>
     <a href="work.html">💼 حوارات الشغل A2 وB1</a>
@@ -118,14 +118,14 @@
 
   <section id="terms">
     <h2 data-t=""><span class="n">04</span> بنك المفردات</h2>
-    <p class="section-desc">كل كلمة معاها معناها بالعربي، وجملة إنجليزي بتوريك بتتقال إزاي، وزرار 🔊 تسمع منه النطق. استخدم البطاقات: شوف الكلمة، افتكر معناها، واقلب البطاقة. الكلمة اللي تعلّم عليها «عرفتها» مبترجعلكش في المراجعة.</p>
+    <p class="section-desc" id="termsDesc"></p>
     <div class="mode-row" id="modeRow"></div>
     <div id="flashBox" class="flash-wrap" hidden="">
       <button type="button" class="flash" id="flashCard" aria-live="polite"></button>
       <div class="flash-ctl">
         <button type="button" class="cat-tab" id="flashPrev">السابق</button>
         <button type="button" class="cat-tab" id="flashSpeak">🔊 انطق</button>
-        <button type="button" class="cat-tab know" id="flashKnow">عرفتها ✓</button>
+        <button type="button" class="cat-tab know" id="flashKnow"></button>
         <button type="button" class="cat-tab" id="flashNext">لسه، التالي</button>
         <button type="button" class="cat-tab" id="flashShuffle">لخبط الترتيب</button>
       </div>
@@ -172,11 +172,7 @@
     <div class="lib-grid" id="libGrid"></div>
   </section>
 
-  <section id="tracks">
-    <h2 data-t=""><span class="n">08</span> المهارات</h2>
-    <p class="section-desc">علّم على المهارة لما تبقى بتعملها فعلاً من غير ما تفتح قالب أو مترجم. دي أدق مقياس لمستواك.</p>
-    <div class="track-grid" id="trackGrid"></div>
-  </section>
+  <section id="tracks" data-journeys="english" data-num="08"></section>
 
   <section id="errors">
     <h2 data-t=""><span class="n">09</span> رسائل الأخطاء وأكواد HTTP</h2>

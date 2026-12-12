@@ -102,7 +102,7 @@ Content is written from the topics of a large reference shelf of programming boo
 | 11 | 41–44 | Advanced | Enterprise, security and scale: privacy, HA/DR, Kubernetes |
 | 12 | 45–48 | Advanced | The expert: selling, agency operations, leading, capstone |
 
-Also on the page: **worked workflows** from real work, a glossary with flashcards, quick-reference cheat sheets, common errors explained, language tracks and a library of free resources.
+Also on the page: **worked workflows** from real work, a glossary with flashcards, common errors explained, links to the cheat sheets and the other journeys, and a library of free resources.
 
 ## The Python Journey
 
@@ -170,11 +170,11 @@ Five pages that work with all four journeys (menu **More**):
 | 🔁 **My review** — `review.html` | 10–15 minutes a day of spaced review with **FSRS** (the Anki algorithm, via [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)) over ~6,600 cards: English words, workplace English phrases, n8n, Python and JavaScript terms, grammar rules. A **mistakes notebook** collects every question you got wrong in the journey, exams and quizzes and asks it again, mixed, until you answer it right twice. **Stats**: a study-day heatmap, your best weekly-test scores in all four journeys, weak spots. **Backup** to a file and restore on any device, and download all 192 weeks for offline use. |
 | 🧪 **Lab** — `lab.html` | Paste any n8n workflow JSON (or open a sample) to see it as a zoomable **diagram**, a **step-by-step explanation**, and a **checker** (secrets typed into nodes, open webhooks, unconnected nodes, no error handling, pinned data…). Search the **official n8n template library** and open any template the same way. ****Test yourself on your own n8n**: 12 exercises checked live against the n8n on your computer. **Playgrounds** with 45 checked challenges: n8n expressions (with `$json`, `$input`, Luxon `$now` and n8n's extra methods), JavaScript for the Code node, **Python** (real CPython via Pyodide) and **SQL** (SQLite via sql.js on a shop database). |
 | 💼 **Workplace English** — `work.html` | **51 dialogue modules** from a developer's day at work on two levels (**A2** 27, **B1** 24), following the topics of freeCodeCamp's English for Developers certifications with original dialogues: hear each line, keep the key phrases, pass the module quiz (80%), then a **20-question exam per level**. |
-| 🎙️ **Speaking practice** — `speak.html` | **Scored pronunciation** (your speech is turned into text and compared word by word), **shadowing** with your own recording next to the model voice, **dictation** with a word diff, and **10 real work situations** (stand-up, asking for help, bug report, code review, estimates, client call, status email, interview, disagreeing, demo). |
+| 🎙️ **Speaking practice** — `speak.html` | **clarity practice** (your speech is turned into text and compared word by word), practice for **sounds that are hard for Arabic speakers** (p/b, v/f, short and long vowels, consonant clusters), **shadowing** with your own recording next to the model voice, **dictation** with a word diff, and **10 real work situations** (stand-up, asking for help, bug report, code review, estimates, client call, status email, interview, disagreeing, demo). |
 | 🤖 **Prompts** — `prompts.html` | A library of **187 prompts** in 15 areas (coding, n8n and automation, AI agents, data, English, client and business work, studying…): fill the boxes and copy. A **20-lesson prompt-writing course**. **My prompts**: save your own with variables, tags, version history, export/import; synced with your account. |
 | 💡 **Computer tips** — `tips.html` | 375 long-term computer and phone tips in 16 areas (Windows, files, backups, troubleshooting, security and scams, passwords, privacy, Wi-Fi, browsers, email, Office, phones, media, hardware, free software, AI), 10 checklists (new PC, monthly check-up, scammed, lost phone, selling a device…), 8 printable shortcut sheets and a 192-term glossary. Written for the site in Egyptian Arabic and English. |
 | 🏆 **My achievements** — `progress.html` | What you finished in the four journeys (read from the browser), a printable summary for a CV, and a certificate for every monthly exam you pass. The home page also has «continue where you stopped», a 4-question quiz that picks a journey and a pace, and a daily goal in minutes with a calendar reminder. |
-| 📄 **Cheat sheets** — `sheets.html` | 11 print-ready A4 sheets: n8n expressions, main nodes, JavaScript for the Code node, Python, SQL, Git, Docker for n8n, HTTP and status codes, Regex, English tenses for work, ready phrases. |
+| 📄 **Cheat sheets** — `sheets.html` | print-ready sheets for every track (filter by journey): n8n expressions, main nodes, JavaScript for the Code node, Python, SQL, Git, Docker for n8n, HTTP and status codes, Regex, English tenses for work, ready phrases. |
 
 On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in Arabic and English, with links straight to the word, rule, resource, week or day.
 
@@ -199,8 +199,8 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
 - 👤 **Optional account** — sign in with a one-time link sent to your email (no password) to keep progress and test results online and continue on another device. Without an account everything still works in the browser.
 - 🌐 **Arabic ⇄ English on every page** — the UI, lessons, tasks, quizzes and vocabulary all switch language and direction (RTL ↔ LTR).
 - 📱 **Fits any screen** — from a 320 px phone (one column, no sideways scrolling) to a tablet (two columns), a desktop (a sidebar with the weeks next to the lesson) and wide screens (more columns).
-- 🃏 **Flashcards** with a "Got it" pile, search, and audio pronunciation with a stop button.
-- 🔠 **Adjustable text size** (A− / A+) in the header.
+- 🃏 **Flashcards** with an «add to review» button (spaced repetition), search, and audio pronunciation with a stop button.
+- 🔠 **Adjustable text size** (A− / A+) in the ⚙️ settings menu in the header, next to light/dark.
 - 📚 **Library** of 831 free resources (official docs, books, courses, practice APIs, podcasts, tools), each with what to read — filter by section, level, language and done/not done. Every link was checked.
 - 🔍 **Search the whole site** — `Ctrl K` / `/` from any page; results open the exact card, week or day (links like `n8n.html#journey?w=5&d=2`).
 - 🔁 **Spaced review and a mistakes notebook** — see [The tools](#the-tools).
@@ -209,7 +209,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
 - ⚙️ **Your own n8n** — the lab's «Test yourself on your own n8n»: 12 exercises whose starter workflow opens in the n8n on your computer with one click; the site sends real data to your webhook and checks the reply (checked against a real n8n with `npm run test:n8n`).
 - 💻 **Open in VS Code** — every code example in the journeys and the lab opens in VS Code on your computer, in vscode.dev, or as a downloaded file.
 - ⌨️ **Keyboard shortcuts** — `?` lists them: search, back to the top, `G` + letter to jump to a page, `[` `]` between days, text size.
-- 📶 **Data meter** — the footer shows how much data this session used (what came from the cache, and Python's download, included).
+- 📶 **Data meter** — the ⚙️ settings menu shows how much data this session used (what came from the cache, and Python's download, included).
 - ↑ **Back to the top** — a button appears once you scroll down.
 - 🪶 **Lightweight** — plain HTML, CSS and JavaScript; week content loads only when you open that week, and the big tools (Python, SQL) only when you use them.
 

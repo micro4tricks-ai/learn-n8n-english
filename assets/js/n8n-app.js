@@ -21,7 +21,7 @@
   function fmt(s){ return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
   var D = TDEEP(window.N8N_DATA);
-  var LVL = D.LVL, TRACKS = D.TRACKS, TERMS = D.TERMS, CHEATS = D.CHEATS, ERRORS = D.ERRORS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
+  var LVL = D.LVL, TERMS = D.TERMS, ERRORS = D.ERRORS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
   // words introduced in the journey join the glossary
   ((window.JOURNEY_TERMS || {}).n8n || []).forEach(function(v){
     TERMS.push({c:T('من الرحلة'), t:v.t, m:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
@@ -53,43 +53,6 @@
     $('weeksNum').textContent = st.weeks + '/' + (st.totalWeeks || 48);
   }
 
-  // ---------------- language tracks ----------------
-  function trackProgress(tr){
-    var d = 0;
-    tr.skills.forEach(function(_, i){ if(state.skills['s_' + tr.id + '_' + i]) d++; });
-    return d;
-  }
-  function renderTracks(){
-    var grid = $('trackGrid');
-    grid.innerHTML = '';
-    TRACKS.forEach(function(tr){
-      var card = document.createElement('div');
-      card.className = 'track-card';
-      card.dataset.track = tr.id;
-      var html =
-        '<div class="track-top"><span class="track-name">' + esc(tr.name) + '</span><span class="lvl ' + tr.lvl + '">' + LVL[tr.lvl] + '</span></div>' +
-        '<p class="track-why">' + esc(tr.why) + '</p>' +
-        '<div class="mini-bar"><div class="mini-fill" style="width:' + pct(trackProgress(tr), tr.skills.length) + '%"></div></div>' +
-        '<div class="skill-list">';
-      tr.skills.forEach(function(s, i){
-        var key = 's_' + tr.id + '_' + i;
-        html += '<div class="task"><input type="checkbox" id="sk_' + key + '" data-skill="' + key + '"' + (state.skills[key] ? ' checked' : '') + '>' +
-          '<label for="sk_' + key + '">' + esc(s) + '</label></div>';
-      });
-      html += '</div>';
-      card.innerHTML = html;
-      grid.appendChild(card);
-    });
-  }
-  $('trackGrid').addEventListener('change', function(e){
-    if(!e.target.matches('input[type=checkbox]')) return;
-    state.skills[e.target.dataset.skill] = e.target.checked;
-    saveState();
-    var card = e.target.closest('.track-card');
-    var tr = TRACKS.filter(function(x){ return x.id === card.dataset.track; })[0];
-    card.querySelector('.mini-fill').style.width = pct(trackProgress(tr), tr.skills.length) + '%';
-  });
-
   // ---------------- quick reference ----------------
   function copyText(txt, btn){
     function done(){ btn.textContent = T('تم ✓'); setTimeout(function(){ btn.textContent = T('نسخ'); }, 1400); }
@@ -103,32 +66,6 @@
     }
     try{ navigator.clipboard.writeText(txt).then(done, fallback); }catch(e){ fallback(); }
   }
-  var activeRef = CHEATS[0].id;
-  function renderRef(){
-    var tabs = $('refTabs');
-    tabs.innerHTML = '';
-    CHEATS.forEach(function(c){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-tab' + (c.id === activeRef ? ' active' : '');
-      b.textContent = c.name;
-      b.addEventListener('click', function(){ activeRef = c.id; renderRef(); });
-      tabs.appendChild(b);
-    });
-    var cur = CHEATS.filter(function(c){ return c.id === activeRef; })[0];
-    var grid = $('refGrid');
-    grid.innerHTML = '';
-    cur.items.forEach(function(item){
-      var card = document.createElement('div');
-      card.className = 'phrase-card';
-      card.innerHTML =
-        '<div class="row"><div class="u">' + esc(item.u) + '</div><button type="button" class="copy-btn">' + T('نسخ') + '</button></div>' +
-        '<pre class="code" tabindex="0">' + esc(item.p) + '</pre>';
-      card.querySelector('.copy-btn').addEventListener('click', function(e){ copyText(item.p, e.currentTarget); });
-      grid.appendChild(card);
-    });
-  }
-
   // ---------------- glossary ----------------
   function termCard(v, prefix){
     var key = termKey(v.t);
@@ -190,8 +127,7 @@
   function buildDeck(){
     var src = flashScope === 'focus' ? focusList()
       : TERMS.filter(function(v){ return activeCat === T('الكل') || v.c === activeCat; });
-    var unknown = src.filter(function(v){ return !state.terms[termKey(v.t)]; });
-    deck = unknown.length ? unknown : src.slice();
+    deck = src.slice();
     deckPos = 0; flipped = false;
     renderFlash();
   }
@@ -203,8 +139,8 @@
       (flipped
         ? '<div class="f-mean">' + esc(v.m) + '</div>' + (v.ex ? '<div class="f-ex">' + esc(v.ex) + '</div>' : '')
         : '<div class="f-hint">' + T('افتكر المعنى، وبعدين اضغط تقلب البطاقة') + '</div>');
-    var left = deck.filter(function(x){ return !state.terms[termKey(x.t)]; }).length;
-    $('flashMeta').textContent = TF('بطاقة {i} من {n} · لسه {l} مش محفوظين', {i:(deckPos % deck.length) + 1, n:deck.length, l:left});
+    var i = (deckPos % deck.length) + 1;
+    $('flashMeta').textContent = SITE.B('بطاقة ' + i + ' من ' + deck.length, 'Card ' + i + ' of ' + deck.length);
   }
   function renderModeRow(){
     var row = $('modeRow');
@@ -233,13 +169,11 @@
     for(var i = deck.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
     deckPos = 0; flipped = false; renderFlash();
   });
+  $('flashKnow').textContent = SITE.B('أضفها إلى المراجعة 🔁', 'Add to review 🔁');
   $('flashKnow').addEventListener('click', function(){
     if(!deck.length) return;
-    var v = deck[deckPos % deck.length];
-    state.terms[termKey(v.t)] = true;
-    markToday(); saveState();
-    document.querySelectorAll('input[data-term="' + termKey(v.t) + '"]').forEach(function(cb){ cb.checked = true; });
-    updateTermProgress();
+    var added = SITE.addCard('n:' + deck[deckPos % deck.length].t.toLowerCase());
+    SITE.toast(added ? SITE.B('أُضيفت إلى صفحة «مراجعتي».', 'Added to «My review».') : SITE.B('هي في مراجعتك من قبل.', 'It is already in your review.'));
     deckPos++; flipped = false; renderFlash();
   });
   function updateTermProgress(){
@@ -415,8 +349,6 @@
   // the long lists are drawn when their section first opens (assets/js/site.js: whenOpen)
   SITE.whenOpen('library', renderLibrary);
   renderModeRow();
-  renderTracks();
-  renderRef();
   renderCatTabs();
   SITE.whenOpen('terms', renderTerms);
   updateTermProgress();

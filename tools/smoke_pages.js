@@ -21,7 +21,7 @@ function open(file, lang, before){
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', e => errors.push(e.message));
-  const dom = new JSDOM(require('./dicts')(fs.readFileSync(path.join(ROOT, file), 'utf8'), lang), {
+  const dom = new JSDOM(require('./dicts')(fs.readFileSync(path.join(ROOT, file.split('#')[0]), 'utf8'), lang), {
     url: BASE + file, runScripts: 'dangerously', resources: { interceptors: [local] }, pretendToBeVisual: true, virtualConsole: vc,
     beforeParse(w){
       w.localStorage.setItem('site_lang', lang);
@@ -109,7 +109,18 @@ const checks = {
     check(doc.querySelector('#js [data-run]'), where + ': JavaScript playground');
   },
   async speak({ doc }, where){
-    check(doc.querySelectorAll('main#page > section').length >= 4, where + ': speak sections');
+    check(doc.querySelectorAll('main#page > section').length >= 5, where + ': speak sections');
+    check(doc.querySelectorAll('#sounds .cat-tab').length === 5 && doc.querySelector('#sounds .sp-sent'), where + ': the hard-sounds practice');
+    // the microphone: a privacy notice first, only once
+    { let started = 0;
+      const mic = await open('speak.html', where.endsWith('ar') ? 'ar' : 'en', w => { w.SpeechRecognition = function(){ this.start = () => { started++; }; this.stop = () => {}; }; });
+      mic.doc.querySelector('#pronounce [data-rec]').click();
+      check(started === 0 && mic.doc.querySelector('#micDlg [data-micok]'), where + ': privacy notice before the first microphone use');
+      mic.doc.querySelector('#micDlg [data-micok]').click();
+      check(started === 1 && mic.w.localStorage.getItem('site_mic_ok') === '1', where + ': agreeing starts listening');
+      mic.doc.querySelector('#sounds [data-rec]').click();
+      check(started === 2, where + ': the notice is shown once');
+      mic.w.close(); }
     check(doc.querySelector('#dictation [data-check]'), where + ': dictation check button');
     const inp = doc.querySelector('#dictation textarea');
     if(inp){ inp.value = 'hello'; doc.querySelector('#dictation [data-check]').click(); check(doc.querySelector('#dictation .diff'), where + ': dictation shows a diff'); }
@@ -215,6 +226,14 @@ const checks = {
     check(/80%/.test(doc.querySelector('#certs .cert').textContent), where + ': the best passing score');
     check(/1/.test(doc.querySelector('#summary .ach-track').textContent), where + ': weeks passed counted');
     doc.querySelector('#certs [data-certprint]').click();
+    // months 3 and 6 are exit points with a suggested project; the other months are not
+    check(!doc.querySelector('#certs .cert-exit'), where + ': no exit point after month 1');
+    { const keep = w.localStorage.getItem('journey_n8n_v1'), p = JSON.parse(keep);
+      p.tests['m3-exam'] = [{ score: 18, total: 20, at: t + 2 }]; p.tests['m6-exam'] = [{ score: 18, total: 20, at: t + 3 }];
+      w.localStorage.setItem('journey_n8n_v1', JSON.stringify(p)); w.SITE.emit('site:store', {});
+      check(doc.querySelectorAll('#certs .cert-exit').length === 2, where + ': exit points after month 3 and month 6');
+      check([...doc.querySelectorAll('#certs .cert')].every(c => c.querySelector('.cert-disclaimer') && !/\b[ABC][12]\b/.test(c.textContent)), where + ': the exit badges keep the disclaimer');
+      w.localStorage.setItem('journey_n8n_v1', keep); w.SITE.emit('site:store', {}); }
     // workplace English: two A2 modules and the A2 exam → counted, and a certificate of its own
     w.SITE.setItem('done', 'a2:greet', { s: 5, n: 5 }); w.SITE.setItem('done', 'a2:standup', { s: 4, n: 5 });
     w.SITE.setItem('done', 'work-exam:a2', { s: 18, n: 20, day: '2026-10-26' });
@@ -239,6 +258,13 @@ const checks = {
       w.close();
     }
   }
+  // the English journey states its starting level and asks for an outside test
+  for(const lang of ['ar', 'en']){
+    const { doc, w } = await open('english.html', lang);
+    const p = doc.querySelector('#journey .eng-start');
+    check(p && /A2/.test(p.textContent) && p.querySelector('a[href="https://www.efset.org/"]'), 'english.html ' + lang + ': A2 start and an external test');
+    w.close();
+  }
   // site search: index loads, Arabic and English queries find things, results link somewhere
   {
     const { doc, w, errors } = await open('index.html', 'ar');
@@ -253,11 +279,16 @@ const checks = {
     }
     check(doc.querySelectorAll('.topbar .more-menu a').length >= 5, 'the More menu lists the tool pages');
     check(doc.querySelector('.topbar .nav-toggle') && doc.querySelector('.topbar .search-mini'), 'phone menu button and search button');
+    const sm = doc.querySelector('.topbar .set-menu');
+    check(sm && sm.querySelector('[data-font="+"]') && sm.querySelector('[data-font="-"]') && sm.querySelector('[data-theme-toggle]') && sm.querySelector('.net-chip'), 'one settings menu with text size, light/dark and data used');
+    check(!doc.querySelector('.site-foot .net-chip') && !doc.querySelector('.more-list [data-tool="net"]'), 'the data meter is only in the settings menu');
+    if(sm){ sm.open = true; sm.querySelector('[data-font="+"]').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); check(!sm.open && doc.activeElement === sm.querySelector('summary'), 'Esc closes the settings menu and returns focus to it'); }
     // the ☀️/🌙 button: a choice that differs from the system is stored, choosing the system again forgets it
     const th = doc.querySelector('[data-theme-toggle]');
     check(th, 'the light/dark button');
     if(th){ th.click(); check(['dark', 'light'].includes(doc.documentElement.getAttribute('data-theme')) && w.localStorage.getItem('site_theme'), 'the colour scheme choice is kept'); th.click(); check(!doc.documentElement.hasAttribute('data-theme') && !w.localStorage.getItem('site_theme'), 'back to following the system'); }
     check(doc.querySelectorAll('.tracks-home [data-track] .chips span').length === 12, 'four journey cards with three chips each');
+    check([...doc.querySelectorAll('#homePath .path-steps a')].map(a => a.getAttribute('href')).join() === 'n8n.html,python.html,js.html' && doc.querySelector('#homePath .path-along a[href="english.html"]'), 'home: the suggested path, with English alongside');
     // home: a new visitor gets the journey quiz; its answers pick a journey and a pace
     w.SITE.closeDialog(doc.querySelector('.search-dlg'));
     const qb = doc.querySelector('#homeNow [data-quiz]');
@@ -268,6 +299,7 @@ const checks = {
       const go = doc.querySelector('#quizDlg [data-qgo]');
       check(go && go.getAttribute('href') === 'python.html#journey', 'quiz suggests the Python journey');
       check(w.SITE.plan.pace() === 'light', 'quiz sets the pace');
+      check(/37/.test(doc.querySelector('#quizDlg .quiz-res').textContent), 'quiz says how many months the plan takes at that pace');
       check(doc.querySelectorAll('#quizDlg .quiz-tips li').length >= 3, 'quiz tips for a beginner with weak English');
     }
     w.close();
@@ -278,8 +310,98 @@ const checks = {
     const r = doc.querySelector('#homeNow .resume-card.main');
     check(r && r.getAttribute('href') === 'js.html#journey?w=3&d=2', 'home: continue links to week 3 day 2 (' + (r && r.getAttribute('href')) + ')');
     check(doc.querySelector('#homeNow .goal-box [data-pace]'), 'home: the daily goal with the pace');
+    check([...doc.querySelectorAll('#homeNow [data-pace] option')].every(o => /[0-9]+ شهر/.test(o.textContent)), 'home: every pace says its months');
     if(errors.length){ failed = true; console.log('  ERRORS (index):', errors.slice(0, 5)); }
     w.close();
+  }
+  // the old «languages and skills» sections are gone: links to the other journeys, and the stored ticks stay
+  for(const [page, key, others] of [['n8n', 'n8n_plan_v2', ['python', 'js', 'english']], ['english', 'eng_plan_v1', ['n8n', 'python', 'js']]]){
+    const { doc, w, errors } = await open(page + '.html', 'ar', w => w.localStorage.setItem(key, JSON.stringify({ skills: { s_x_0: true } })));
+    const links = [...doc.querySelectorAll('#tracks a.journey-link')].map(a => a.getAttribute('href'));
+    check(links.join() === others.map(x => x + '.html').join() && !doc.querySelector('#tracks [data-skill]'), page + ': links to the other journeys instead of the skills list (' + links + ')');
+    check(doc.querySelector('a[data-journeys-link]') && doc.querySelector('a[data-journeys-link]').textContent.trim(), page + ': the section link has a label');
+    check(JSON.parse(w.localStorage.getItem(key)).skills.s_x_0 === true, page + ': stored skill ticks are kept');
+    if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
+    w.close();
+  }
+  // the card button on the track pages adds the card to the spaced review, and the review shows it
+  for(const [page, mode, prefix] of [['n8n', 2, 'n:'], ['english', 2, 'e:']]){
+    const { doc, w, errors } = await open(page + '.html', 'ar');
+    doc.querySelectorAll('#modeRow button')[mode].click();
+    const term = doc.querySelector('#flashCard .f-term').textContent.toLowerCase();
+    doc.getElementById('flashKnow').click();
+    const got = w.SITE.get('srs')[prefix + term];
+    check(got && got.add === 1 && new Date(got.c.due).getTime() <= Date.now(), page + ': the card button adds «' + term + '» to the review, due now');
+    check(w.SITE.addCard(prefix + term) === false, page + ': adding it again says it is there already');
+    const stored = JSON.stringify(w.SITE.get('srs'));
+    if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
+    w.close();
+    const r = await open('review.html', 'ar', w2 => w2.localStorage.setItem('site_srs', stored));
+    await wait(600);
+    const front = r.doc.querySelector('#today .srs-front');
+    check(front && front.textContent.toLowerCase().includes(term), page + ': the added card comes up in the review (' + (front && front.textContent) + ')');
+    r.w.close();
+  }
+  // every journey day that points at a dialogue or a situation points at one that exists, and the link opens it
+  {
+    const e = await open('english.html', 'ar');
+    const table = e.w.SITE.dayPractice.table, weeks = new Set();
+    const links = [];
+    for(const k of Object.keys(table)){
+      const [wk, d] = k.split(':').map(Number);
+      const box = e.doc.createElement('div'); box.innerHTML = e.w.SITE.dayPractice.html(wk, d);
+      box.querySelectorAll('a').forEach(a => links.push(a.getAttribute('href')));
+    }
+    e.w.close();
+    check(links.length > 30, 'days link to dialogues and situations (' + links.length + ')');
+    for(const page of ['work.html', 'speak.html']){
+      const { doc, w } = await open(page, 'ar');
+      const missing = links.filter(h => h.startsWith(page + '#')).filter(h => { const m = h.match(/#(\w+)\?m=([\w-]+)$/); return !m || !doc.querySelector('#' + m[1] + ' details[data-id="' + m[2] + '"]'); });
+      check(!missing.length, page + ': every day link has its target (' + missing.join(' ') + ')');
+      w.close();
+    }
+    const t = await open('work.html#a2?m=workday', 'ar');
+    await wait(100);
+    check(t.doc.querySelector('#a2 details[data-id="workday"]').open, 'work.html#a2?m=workday opens that module');
+    t.w.close();
+    // week 1 days 1–3 done, so day 4 is the open one
+    const seed = { done: {}, answers: {}, tests: {} };
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'content/english/weeks/w01.js'), 'utf8'), { JOURNEY: { week: wk => wk.days.slice(0, 3).forEach(day => {
+      day.practice.forEach((_, i) => seed.done['pw01d' + day.d + '_' + i] = true);
+      day.quiz.forEach((q, i) => seed.answers['qw01d' + day.d + '_' + i] = q.a);
+    }) } });
+    const j = await open('english.html#journey?w=1&d=4', 'ar', w => w.localStorage.setItem('journey_english_v1', JSON.stringify(seed)));
+    await wait(300);
+    const shown = j.doc.querySelector('#jrDay .practice-row a');
+    check(shown && shown.getAttribute('href') === 'work.html#a2?m=workday', 'the journey day shows its practice link (' + (shown && shown.getAttribute('href')) + ')');
+    j.w.close();
+  }
+  // all cheat sheets are on sheets.html, filtered by track; the track pages link there
+  {
+    const a = await open('sheets.html#sheets?f=python', 'ar');
+    const ids = [...a.doc.querySelectorAll('#sheets .sheet')].map(x => x.getAttribute('data-sheet-id'));
+    check(ids.length >= 9 && ids.every(x => x === 'python' || x.startsWith('py-')), 'sheets?f=python shows only the Python sheets (' + ids.length + ')');
+    a.doc.querySelector('#sheets [data-track-filter="all"]').click();
+    const all = [...a.doc.querySelectorAll('#sheets .sheet')].map(x => x.getAttribute('data-sheet-id'));
+    check(all.length >= 30 && new Set(all).size === all.length && all.some(x => x.startsWith('js-')) && all.some(x => x.startsWith('n8n-')), 'every sheet of every track, ids unique (' + all.length + ')');
+    check(a.doc.querySelectorAll('#sheets .sheet.on').length === 1 && a.doc.querySelector('#sheets [data-copyrow]'), 'one sheet shown, rows can be copied');
+    a.w.close();
+    const b = await open('sheets.html#sheets?q=toLowerCase', 'ar');
+    await wait(100);
+    check(/toLowerCase/.test(b.doc.querySelector('#sheets .sheet.on').textContent), 'a search link opens the sheet that has the text');
+    b.w.close();
+    const win = {}; win.window = win;
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-index.js'), 'utf8'), win);
+    check(win.SITE_INDEX.some(r => r.indexOf('sheets.html#sheets?s=py-regex') !== -1), 'search links a Python sheet by its id');
+    const c = await open('sheets.html#sheets?s=py-regex', 'ar');
+    await wait(100);
+    check(c.doc.querySelector('#sheets .sheet.on').getAttribute('data-sheet-id') === 'py-regex', 'that link opens that sheet');
+    c.w.close();
+    for(const [page, sel, track] of [['python.html', '#sheets', 'python'], ['js.html', '#sheets', 'js'], ['n8n.html', '#ref', 'n8n'], ['english.html', '#tracks', 'english']]){
+      const p = await open(page, 'ar');
+      check(p.doc.querySelector(sel + ' a[href="sheets.html#sheets?f=' + track + '"]') && !p.doc.querySelector(sel + ' .sheet'), page + ': a link to its sheets');
+      p.w.close();
+    }
   }
   process.exit(failed ? 1 : 0);
 })();

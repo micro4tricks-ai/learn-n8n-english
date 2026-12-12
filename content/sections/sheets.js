@@ -10,7 +10,7 @@ SECTIONS.add({
     en: 'Each sheet is one A4 page to print and keep by your screen. Pick a sheet and press «Print», or print them all at once (one sheet per page). In the print window you can choose «Save as PDF».'
   },
   items: [
-    { id: 'expr', t: { ar: 'Expressions في n8n', en: 'n8n expressions' }, sub: { ar: 'أي حقل يبدأ بـ `=` والكود جوه `{{ }}`.', en: 'Any field starting with `=` with the code inside `{{ }}`.' }, groups: [
+    { id: 'expr', track: 'n8n', t: { ar: 'Expressions في n8n', en: 'n8n expressions' }, sub: { ar: 'أي حقل يبدأ بـ `=` والكود جوه `{{ }}`.', en: 'Any field starting with `=` with the code inside `{{ }}`.' }, groups: [
       { t: { ar: 'الوصول للبيانات', en: 'Getting data' }, rows: [
         R('{{ $json.email }}', 'حقل من الـ item الحالي', 'A field of the current item'),
         R('{{ $json.body.name }}', 'بيانات Webhook جوه body', 'Webhook data inside body'),
@@ -50,7 +50,7 @@ SECTIONS.add({
         R("{{ $vars.API_BASE }}", 'متغير من Variables', 'A variable from Variables')
       ] }
     ] },
-    { id: 'nodes', t: { ar: 'أهم نودات n8n', en: 'The main n8n nodes' }, sub: { ar: 'تعرف تعمل بيهم 80% من أي شغل.', en: 'Enough for 80% of any job.' }, groups: [
+    { id: 'nodes', track: 'n8n', t: { ar: 'أهم نودات n8n', en: 'The main n8n nodes' }, sub: { ar: 'تعرف تعمل بيهم 80% من أي شغل.', en: 'Enough for 80% of any job.' }, groups: [
       { t: { ar: 'البداية (Triggers)', en: 'Starting (triggers)' }, rows: [
         R('Webhook', 'طلب HTTP من برّه يبدأ التشغيل', 'An HTTP request from outside starts a run'),
         R('Schedule Trigger', 'مواعيد ثابتة (كل ساعة، كل يوم 9)', 'A fixed schedule (hourly, daily at 9)'),
@@ -93,7 +93,7 @@ SECTIONS.add({
         R('Execute Once', 'اشتغل مرة لأول item بس', 'Run once, for the first item only')
       ] }
     ] },
-    { id: 'js', t: { ar: 'JavaScript لنود Code', en: 'JavaScript for the Code node' }, sub: { ar: 'الأساسيات اللي هتكتبها كل يوم.', en: 'The basics you will write every day.' }, groups: [
+    { id: 'js', track: 'js', t: { ar: 'JavaScript لنود Code', en: 'JavaScript for the Code node' }, sub: { ar: 'الأساسيات اللي هتكتبها كل يوم.', en: 'The basics you will write every day.' }, groups: [
       { t: { ar: 'نود Code', en: 'The Code node' }, rows: [
         R('return $input.all().map(i => ({ json: { ...i.json, ok: true } }));', 'All Items: عدّل كل الـ items', 'All items: change every item'),
         R('return { json: { ...$json, total: $json.a + $json.b } };', 'Each Item: item واحد في المرة', 'Each item: one item at a time'),
@@ -127,7 +127,7 @@ SECTIONS.add({
         R('Number(x) / parseFloat(x) / String(x)', 'تحويل أنواع', 'Convert types')
       ] }
     ] },
-    { id: 'python', t: { ar: 'Python بسرعة', en: 'Python quickly' }, sub: { ar: 'للسكربتات ونود Code بـ Python.', en: 'For scripts and the Python Code node.' }, groups: [
+    { id: 'python', track: 'python', t: { ar: 'Python بسرعة', en: 'Python quickly' }, sub: { ar: 'للسكربتات ونود Code بـ Python.', en: 'For scripts and the Python Code node.' }, groups: [
       { t: { ar: 'الأساسيات', en: 'Basics' }, rows: [
         R("name = 'Sara'  # str", 'متغير نص', 'A text variable'),
         R("f'Hello {name}'", 'f-string', 'An f-string'),
@@ -154,7 +154,7 @@ SECTIONS.add({
         R('pip install requests', 'تثبيت مكتبة', 'Install a package')
       ] }
     ] },
-    { id: 'sql', t: { ar: 'SQL', en: 'SQL' }, sub: { ar: 'اللي بتحتاجه مع Postgres أو MySQL في n8n.', en: 'What you need with Postgres or MySQL in n8n.' }, groups: [
+    { id: 'sql', track: 'tools', t: { ar: 'SQL', en: 'SQL' }, sub: { ar: 'اللي بتحتاجه مع Postgres أو MySQL في n8n.', en: 'What you need with Postgres or MySQL in n8n.' }, groups: [
       { t: { ar: 'قراية', en: 'Reading' }, rows: [
         R('SELECT name, city FROM customers;', 'أعمدة من جدول', 'Columns from a table'),
         R("WHERE city = 'Cairo' AND joined >= '2026-01-01'", 'شروط', 'Conditions'),
@@ -184,7 +184,7 @@ SECTIONS.add({
         R('SELECT * FROM t WHERE id = $1', 'Query parameters (ضد SQL injection)', 'Query parameters (against SQL injection)')
       ] }
     ] },
-    { id: 'git', t: { ar: 'Git وGitHub', en: 'Git and GitHub' }, sub: { ar: 'احفظ شغلك واعرضه كبورتفوليو.', en: 'Save your work and show it as a portfolio.' }, groups: [
+    { id: 'git', track: 'tools', t: { ar: 'Git وGitHub', en: 'Git and GitHub' }, sub: { ar: 'احفظ شغلك واعرضه كبورتفوليو.', en: 'Save your work and show it as a portfolio.' }, groups: [
       { t: { ar: 'كل يوم', en: 'Every day' }, rows: [
         R('git status', 'إيه اللي اتغيّر', 'What changed'),
         R('git add file.js  /  git add .', 'جهّز للحفظ', 'Stage for commit'),
@@ -212,7 +212,7 @@ SECTIONS.add({
         R('git push --force', 'بيمسح شغل غيرك على الفرع', "Erases other people's work on the branch")
       ] }
     ] },
-    { id: 'docker', t: { ar: 'Docker لـ n8n', en: 'Docker for n8n' }, sub: { ar: 'تشغيل n8n على سيرفر وصيانته.', en: 'Running and maintaining n8n on a server.' }, groups: [
+    { id: 'docker', track: 'n8n', t: { ar: 'Docker لـ n8n', en: 'Docker for n8n' }, sub: { ar: 'تشغيل n8n على سيرفر وصيانته.', en: 'Running and maintaining n8n on a server.' }, groups: [
       { t: { ar: 'تشغيل', en: 'Running' }, rows: [
         R('docker run -it --rm -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n', 'n8n بسرعة للتجربة', 'n8n quickly for testing'),
         R('docker compose up -d', 'شغّل من compose.yaml في الخلفية', 'Start from compose.yaml in the background'),
@@ -235,7 +235,7 @@ SECTIONS.add({
         R('EXECUTIONS_DATA_PRUNE=true', 'امسح التشغيلات القديمة', 'Delete old executions')
       ] }
     ] },
-    { id: 'http', t: { ar: 'HTTP وAPIs', en: 'HTTP and APIs' }, sub: { ar: 'تفهم أي رد من أي API.', en: 'Understand any reply from any API.' }, groups: [
+    { id: 'http', track: 'tools', t: { ar: 'HTTP وAPIs', en: 'HTTP and APIs' }, sub: { ar: 'تفهم أي رد من أي API.', en: 'Understand any reply from any API.' }, groups: [
       { t: { ar: 'Methods', en: 'Methods' }, rows: [
         R('GET', 'هات بيانات', 'Get data'),
         R('POST', 'ابعت / اعمل جديد', 'Send / create'),
@@ -262,7 +262,7 @@ SECTIONS.add({
         R('curl -X POST url -H "Content-Type: application/json" -d \'{"a":1}\'', 'جرّب من الطرفية (وImport cURL في n8n)', 'Try from the terminal (and Import cURL in n8n)')
       ] }
     ] },
-    { id: 'regex', t: { ar: 'Regex', en: 'Regex' }, sub: { ar: 'تنضيف وتطليع بيانات من النصوص.', en: 'Cleaning and extracting data from text.' }, groups: [
+    { id: 'regex', track: 'tools', t: { ar: 'Regex', en: 'Regex' }, sub: { ar: 'تنضيف وتطليع بيانات من النصوص.', en: 'Cleaning and extracting data from text.' }, groups: [
       { t: { ar: 'الرموز', en: 'Symbols' }, rows: [
         R('.', 'أي حرف', 'Any character'),
         R('\\d  \\w  \\s', 'رقم، حرف أو رقم أو _، مسافة', 'A digit, a word character, a space'),
@@ -287,7 +287,7 @@ SECTIONS.add({
         R('regex101.com', 'جرّب واشرح أي Regex', 'Try and explain any regex')
       ] }
     ] },
-    { id: 'tenses', t: { ar: 'أزمنة الإنجليزي للشغل', en: 'English tenses for work' }, sub: { ar: 'كل زمن ومتى تستخدمه في الشغل، بمثال.', en: 'Each tense and when to use it at work, with an example.' }, groups: [
+    { id: 'tenses', track: 'english', t: { ar: 'أزمنة الإنجليزي للشغل', en: 'English tenses for work' }, sub: { ar: 'كل زمن ومتى تستخدمه في الشغل، بمثال.', en: 'Each tense and when to use it at work, with an example.' }, groups: [
       { t: { ar: 'الحاضر', en: 'Present' }, rows: [
         R('The script runs every night.', 'Present simple: حقيقة أو عادة', 'Present simple: a fact or habit'),
         R('I am fixing the login bug.', 'Present continuous: شغال فيه دلوقتي', 'Present continuous: happening now'),
@@ -313,7 +313,7 @@ SECTIONS.add({
         R('The bug was reported by a client.', 'Passive في الماضي', 'Passive in the past')
       ] }
     ] },
-    { id: 'phrases', t: { ar: 'جمل جاهزة للشغل', en: 'Ready phrases for work' }, sub: { ar: 'انسخ واستخدم في الإيميلات والاجتماعات والـ PRs.', en: 'Copy and use in emails, meetings and PRs.' }, groups: [
+    { id: 'phrases', track: 'english', t: { ar: 'جمل جاهزة للشغل', en: 'Ready phrases for work' }, sub: { ar: 'انسخ واستخدم في الإيميلات والاجتماعات والـ PRs.', en: 'Copy and use in emails, meetings and PRs.' }, groups: [
       { t: { ar: 'إيميلات ورسايل', en: 'Emails and messages' }, rows: [
         R('Just a quick update on…', 'تحديث سريع عن…', 'A quick update on…'),
         R('Could you please…?', 'ممكن لو سمحت…؟', 'A polite request'),

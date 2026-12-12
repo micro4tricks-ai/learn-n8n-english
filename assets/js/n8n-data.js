@@ -1228,103 +1228,6 @@ window.N8N_DATA = (function(){
 
   // ---------------- Quick reference (cheat sheets) ----------------
   // code:true → shown in a <pre> block
-  var CHEATS = [
-    {id:'expr', name:'n8n Expressions', items:[
-      {p:'{{ $json.email }}', u:'قيمة حقل من النود اللي قبل'},
-      {p:"{{ $('Google Sheets').item.json.name }}", u:'قيمة من نود معيّنة بالاسم (لازم يطابق اسم النود)'},
-      {p:'{{ $json.body.name }}', u:'بيانات Webhook بتيجي جوه body'},
-      {p:"{{ $now.toFormat('yyyy-MM-dd') }}", u:'تاريخ النهارده'},
-      {p:"{{ $now.plus({ days: 7 }).toFormat('yyyy-MM-dd') }}", u:'تاريخ بعد 7 أيام'},
-      {p:"{{ $json.fullName.split(' ')[0] }}", u:'أول كلمة من الاسم'},
-      {p:'{{ $json.email.toLowerCase().trim() }}', u:'تنضيف الإيميل'},
-      {p:"{{ $json.phone || 'no phone' }}", u:'قيمة بديلة لو الحقل فاضي'},
-      {p:'{{ $json.price * $json.qty }}', u:'عملية حسابية'},
-      {p:'{{ $input.all().length }}', u:'عدد الـ items الداخلة للنود'},
-      {p:"{{ $json.tags.join(', ') }}", u:'دمج مصفوفة في نص واحد'},
-      {p:'{{ JSON.stringify($json) }}', u:'الـ item كله كنص — مفيد للتشخيص'},
-      {p:'{{ $json.execution.error.message }}', u:'رسالة الخطأ داخل Error Workflow'}
-    ]},
-    {id:'js', name:'JavaScript (Code node)', code:true, items:[
-      {p:"const items = $input.all();\nconst total = items.reduce((sum, i) => sum + i.json.price, 0);\nreturn [{ json: { total } }];", u:'مجموع حقل من كل الـ items'},
-      {p:'return $input.all().filter(i => i.json.age >= 18);', u:'فلترة items'},
-      {p:"const counts = {};\nfor (const item of $input.all()) {\n  const city = item.json.address.city;\n  counts[city] = (counts[city] || 0) + 1;\n}\nreturn Object.entries(counts).map(([city, count]) => ({ json: { city, count } }));", u:'عدّ حسب مدينة (group by)'},
-      {p:'return { json: { ...$json, email: $json.email.toLowerCase() } };', u:'وضع Run Once for Each Item: تعديل حقل'},
-      {p:"const city = $json.user?.address?.city ?? 'unknown';", u:'قراءة آمنة مع قيمة بديلة'},
-      {p:'if (!$json.email) throw new Error("email is required");', u:'إيقاف الـ Workflow برسالة واضحة'},
-      {p:"const d = new Date();\nd.setDate(d.getDate() + 7);\nreturn [{ json: { due: d.toISOString().slice(0, 10) } }];", u:'تاريخ بعد 7 أيام'},
-      {p:"const rows = $('Google Sheets').all();\nreturn rows.map(r => ({ json: { name: r.json.name } }));", u:'قراءة بيانات نود تانية'},
-      {p:"return [\n  { json: { name: 'Ali' } },\n  { json: { name: 'Sara' } },\n  { json: { name: 'Omar' } }\n];", u:'إنشاء 3 items تجريبية'},
-      {p:'const obj = JSON.parse(\'{"a":1}\');\nconst text = JSON.stringify(obj, null, 2);', u:'JSON ↔ نص'}
-    ]},
-    {id:'python', name:'Python', code:true, items:[
-      {p:'name = "Ali"\nprint(f"Hello {name}")', u:'f-string'},
-      {p:'emails = [" A@x.com ", "b@x.com"]\nclean = [e.strip().lower() for e in emails]', u:'list comprehension'},
-      {p:'user = {"name": "Ali", "age": 30}\nprint(user.get("city", "unknown"))', u:'قاموس مع قيمة افتراضية'},
-      {p:'def clean_email(email):\n    return email.strip().lower()', u:'دالة'},
-      {p:'import json\nwith open("data.json", encoding="utf-8") as f:\n    data = json.load(f)', u:'قراءة JSON من ملف'},
-      {p:'with open("out.json", "w", encoding="utf-8") as f:\n    json.dump(data, f, indent=2, ensure_ascii=False)', u:'كتابة JSON في ملف'},
-      {p:'try:\n    n = int(text)\nexcept ValueError:\n    n = 0', u:'try / except'},
-      {p:'import requests\nr = requests.get("https://jsonplaceholder.typicode.com/users", timeout=10)\nr.raise_for_status()\nusers = r.json()', u:'استدعاء API'},
-      {p:'import os\nkey = os.environ.get("API_KEY")', u:'قراءة سر من متغيّر بيئة'},
-      {p:'from collections import Counter\nprint(Counter(u["address"]["city"] for u in users))', u:'عدّ التكرارات'},
-      {p:'from fastapi import FastAPI\napp = FastAPI()\n\n@app.get("/ping")\ndef ping():\n    return {"ok": True}', u:'FastAPI: أبسط endpoint'},
-      {p:'import re\nre.findall(r"\\d+", "order 123 and 456")', u:'Regex في Python'}
-    ]},
-    {id:'json', name:'JSON وHTTP وcURL', code:true, items:[
-      {p:'{\n  "name": "Ali",\n  "skills": ["python", "n8n"],\n  "address": { "city": "Cairo" }\n}', u:'JSON: object فيه array وobject متداخل'},
-      {p:'curl.exe https://jsonplaceholder.typicode.com/users/1', u:'GET بسيط (في PowerShell استخدم curl.exe)'},
-      {p:'curl.exe -X POST -H "Content-Type: application/json" -d "@body.json" https://jsonplaceholder.typicode.com/posts', u:'POST بجسم JSON من ملف'},
-      {p:'curl.exe -H "Authorization: Bearer YOUR_TOKEN" https://api.example.com/me', u:'طلب بـ Bearer token'},
-      {p:'https://api.example.com/v1/users?limit=10&page=2#top', u:'أجزاء الرابط: دومين، مسار، query، fragment'},
-      {p:'200 OK · 201 Created · 400 Bad Request · 401 Unauthorized\n403 Forbidden · 404 Not Found · 429 Too Many Requests · 500 Server Error', u:'أهم status codes'}
-    ]},
-    {id:'sql', name:'SQL', code:true, items:[
-      {p:"SELECT name, city FROM customers WHERE city = 'Cairo' ORDER BY name LIMIT 10;", u:'اختيار وفلترة وترتيب'},
-      {p:'SELECT city, COUNT(*) AS total FROM customers GROUP BY city HAVING COUNT(*) > 1;', u:'تجميع'},
-      {p:'SELECT o.id, c.name FROM orders o JOIN customers c ON c.id = o.customer_id;', u:'JOIN'},
-      {p:"INSERT INTO customers (name, email) VALUES ('Ali', 'ali@x.com');", u:'إضافة'},
-      {p:"UPDATE customers SET city = 'Giza' WHERE id = 3;", u:'تعديل (WHERE ضروري)'},
-      {p:'DELETE FROM customers WHERE id = 3;', u:'حذف (WHERE ضروري)'},
-      {p:'CREATE TABLE customers (\n  id SERIAL PRIMARY KEY,\n  name TEXT NOT NULL,\n  email TEXT UNIQUE\n);', u:'إنشاء جدول (Postgres)'},
-      {p:"SELECT * FROM orders WHERE created_at >= NOW() - INTERVAL '7 days';", u:'آخر 7 أيام (Postgres)'},
-      {p:'SELECT * FROM customers WHERE email = $1;', u:'استعلام بـ Query Parameter في n8n'}
-    ]},
-    {id:'regex', name:'Regex', items:[
-      {p:'\\d+', u:'رقم أو أكتر'},
-      {p:'01[0125]\\d{8}', u:'موبايل مصري'},
-      {p:'[\\w.+-]+@[\\w-]+\\.[\\w.]+', u:'إيميل بسيط'},
-      {p:'^\\s+|\\s+$', u:'مسافات في أول أو آخر النص'},
-      {p:'(\\d{4})-(\\d{2})-(\\d{2})', u:'تاريخ بـ groups'},
-      {p:'https?://\\S+', u:'رابط'},
-      {p:'"tel 01012345678".match(/01[0125]\\d{8}/)?.[0]', u:'JavaScript: استخراج الموبايل'},
-      {p:'{{ $json.text.match(/\\d+/g) }}', u:'n8n Expression: كل الأرقام في نص'}
-    ]},
-    {id:'git', name:'Git', code:true, items:[
-      {p:'git init\ngit add .\ngit commit -m "first commit"', u:'أول commit'},
-      {p:'git status\ngit log --oneline', u:'الحالة والتاريخ'},
-      {p:'git switch -c feature/x\ngit switch main\ngit merge feature/x', u:'فرع جديد ودمجه'},
-      {p:'git remote add origin https://github.com/USER/REPO.git\ngit branch -M main\ngit push -u origin main', u:'ربط GitHub ورفع'},
-      {p:'git pull\ngit clone https://github.com/USER/REPO.git', u:'سحب / نسخ'},
-      {p:'.env\n.venv/\n__pycache__/\nnode_modules/\n*.log', u:'محتوى .gitignore مقترح'}
-    ]},
-    {id:'shell', name:'PowerShell وBash', code:true, items:[
-      {p:'cd n8n-journey\ndir\nmkdir new-folder', u:'التنقل (PowerShell)'},
-      {p:'Get-Content notes.txt', u:'قراءة ملف (PowerShell)'},
-      {p:'python -m venv .venv\n.\\.venv\\Scripts\\Activate.ps1', u:'بيئة Python افتراضية'},
-      {p:'Set-ExecutionPolicy -Scope CurrentUser RemoteSigned', u:'لو PowerShell منع تفعيل venv'},
-      {p:'pip install -r requirements.txt', u:'تثبيت الحزم من ملف'},
-      {p:'ls\ncd /path\npwd\nmkdir dir\ncp a b\nmv a b\nrm file\ncat file', u:'أوامر Linux/Bash الأساسية'},
-      {p:'ssh user@server_ip', u:'دخول سيرفر'},
-      {p:'0 8 * * * /home/user/backup.sh', u:'cron: كل يوم الساعة 8 صباحًا'}
-    ]},
-    {id:'docker', name:'Docker وYAML', code:true, items:[
-      {p:'docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n', u:'تشغيل n8n بـ Docker'},
-      {p:'services:\n  n8n:\n    image: docker.n8n.io/n8nio/n8n\n    ports:\n      - "5678:5678"\n    environment:\n      - GENERIC_TIMEZONE=Africa/Cairo\n      - TZ=Africa/Cairo\n    volumes:\n      - n8n_data:/home/node/.n8n\nvolumes:\n  n8n_data:', u:'docker-compose.yml لـ n8n'},
-      {p:'docker compose up -d\ndocker compose logs -f n8n\ndocker compose down', u:'تشغيل ومراقبة وإيقاف'},
-      {p:'docker ps\ndocker images\ndocker logs n8n\ndocker stop n8n', u:'أوامر أساسية'}
-    ]}
-  ];
-
   // ---------------- Errors ----------------
   var ERRORS = [
     // n8n
@@ -1953,64 +1856,6 @@ window.N8N_DATA = (function(){
   };
   TERMS.forEach(function(v){ if(v.s === undefined && SPRINT_TAG[v.t]) v.s = SPRINT_TAG[v.t]; });
 
-  // extra quick-reference tabs
-  CHEATS.splice(1, 0,
-    {id:'helpers', name:'دوال n8n الجاهزة', items:[
-      {p:'{{ $json.name.toTitleCase() }}', u:'"ali hassan" ← "Ali Hassan"'},
-      {p:'{{ $json.text.extractEmail() }}', u:'يطلّع أول إيميل من نص حر'},
-      {p:'{{ $json.url.extractDomain() }}', u:'يطلّع الدومين من رابط'},
-      {p:'{{ $json.email.isEmail() }}', u:'true لو الإيميل شكله صحيح'},
-      {p:'{{ $json.note.isEmpty() }}', u:'true لو النص فاضي'},
-      {p:'{{ $json.prices.sum() }}', u:'مجموع مصفوفة أرقام'},
-      {p:'{{ $json.prices.average() }}', u:'متوسط مصفوفة أرقام'},
-      {p:'{{ $json.prices.max() }}', u:'أكبر قيمة في مصفوفة'},
-      {p:'{{ $json.tags.removeDuplicates() }}', u:'شيل التكرار من مصفوفة'},
-      {p:"{{ $json.users.pluck('email') }}", u:'قايمة بحقل واحد من مصفوفة objects'},
-      {p:'{{ $json.price.round(2) }}', u:'تقريب لرقمين عشريين'},
-      {p:"{{ $ifEmpty($json.phone, 'N/A') }}", u:'قيمة بديلة لو فاضي'},
-      {p:"{{ $if($json.total > 1000, 'VIP', 'Regular') }}", u:'شرط مختصر'},
-      {p:"{{ $json.created.toDateTime().toFormat('dd/MM/yyyy') }}", u:'نص تاريخ ← تاريخ منسّق'}
-    ]},
-    {id:'vars', name:'متغيرات n8n', items:[
-      {p:'{{ $execution.id }}', u:'رقم التشغيلة الحالية (مفيد في السجلات)'},
-      {p:'{{ $execution.mode }}', u:'test أو production'},
-      {p:'{{ $workflow.name }}', u:'اسم الـ Workflow'},
-      {p:'{{ $workflow.id }}', u:'رقم الـ Workflow'},
-      {p:'{{ $itemIndex }}', u:'ترتيب الـ item الحالي (يبدأ من 0)'},
-      {p:'{{ $runIndex }}', u:'رقم مرة تشغيل النود (مفيد جوه Loop)'},
-      {p:'{{ $prevNode.name }}', u:'اسم النود اللي قبلها'},
-      {p:'{{ $input.first().json }}', u:'أول item داخل'},
-      {p:'{{ $input.last().json }}', u:'آخر item داخل'},
-      {p:'{{ $("Node Name").all().length }}', u:'عدد items نود معيّنة'},
-      {p:'{{ $binary.data.fileName }}', u:'اسم الملف المرفق'},
-      {p:'{{ $pageCount }}', u:'رقم الصفحة في Pagination بتاع HTTP Request'}
-    ]},
-    {id:'dates', name:'التواريخ (Luxon)', items:[
-      {p:"{{ $now.toFormat('yyyy-MM-dd HH:mm') }}", u:'الوقت الحالي منسّق'},
-      {p:"{{ $now.setZone('Africa/Cairo').toFormat('HH:mm') }}", u:'بتوقيت القاهرة'},
-      {p:'{{ $today.toISODate() }}', u:'تاريخ النهارده 2026-09-23'},
-      {p:'{{ $now.minus({ hours: 24 }).toISO() }}', u:'من 24 ساعة (للفلترة)'},
-      {p:"{{ $today.startOf('month').toISODate() }}", u:'أول الشهر'},
-      {p:"{{ $today.endOf('month').toISODate() }}", u:'آخر الشهر'},
-      {p:"{{ $today.startOf('week').toISODate() }}", u:'أول الأسبوع (الاثنين في Luxon)'},
-      {p:"{{ $json.due.toDateTime().diff($today, 'days').days }}", u:'عدد الأيام لحد تاريخ'},
-      {p:'{{ $json.due.toDateTime() < $today }}', u:'هل التاريخ فات؟'},
-      {p:"{{ $now.toFormat('cccc d LLLL', { locale: 'ar' }) }}", u:'تاريخ بالعربي'},
-      {p:'{{ $now.weekday }}', u:'رقم اليوم: 1 = الاثنين … 7 = الأحد'},
-      {p:'{{ $now.toMillis() }}', u:'Timestamp بالمللي ثانية'}
-    ]}
-  );
-  CHEATS.forEach(function(c){
-    if(c.id === 'expr') c.items.push(
-      {p:'{{ $json.items.map(i => i.name).join(", ") }}', u:'أسماء من مصفوفة في سطر واحد'},
-      {p:'{{ $json.items.filter(i => i.qty > 0).length }}', u:'عدد العناصر اللي بتحقق شرط'},
-      {p:'{{ Object.keys($json).join(", ") }}', u:'أسماء كل الحقول (للتشخيص)'},
-      {p:'{{ $json.amount.toLocaleString("en-US") }}', u:'رقم بفواصل 1,250,000'},
-      {p:'{{ encodeURIComponent($json.query) }}', u:'نص آمن جوه URL'},
-      {p:'{{ $json.body?.email ?? $json.query?.email }}', u:'خد القيمة من أول مكان موجود'}
-    );
-  });
-
   // ---------------- library (free books + official docs) ----------------
   // days = sprint days where the "read" part fits
   var LIBRARY = [
@@ -2246,5 +2091,5 @@ window.N8N_DATA = (function(){
      why:'منصة عربية مجانية لتعلم البرمجة بمسارات في Python وJavaScript والويب.', read:'مسار Python أو JavaScript للمبتدئين.'}
   ];
 
-  return {REVIEW:REVIEW, WEEKS:WEEKS, LVL:LVL, TRACKS:TRACKS, TERMS:TERMS, CHEATS:CHEATS, ERRORS:ERRORS, PROJECTS:PROJECTS, CAPSTONE:CAPSTONE, SPRINT:SPRINT, EXAMPLES:EXAMPLES, LIBRARY:LIBRARY};
+  return {REVIEW:REVIEW, WEEKS:WEEKS, LVL:LVL, TRACKS:TRACKS, TERMS:TERMS, ERRORS:ERRORS, PROJECTS:PROJECTS, CAPSTONE:CAPSTONE, SPRINT:SPRINT, EXAMPLES:EXAMPLES, LIBRARY:LIBRARY};
 })();
