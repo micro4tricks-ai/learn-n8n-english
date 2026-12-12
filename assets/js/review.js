@@ -6,7 +6,7 @@
   var F = window.FSRS;
   function fmt(x){ return S.inline(x); }
   function lsGet(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } }
-  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function lsSet(k, v){ SITE.write(k, JSON.stringify(v)); }
   var DECKS = [
     { id: 'english', t: ['كلمات الإنجليزي', 'English words'] },
     { id: 'n8n', t: ['مصطلحات n8n', 'n8n terms'] },
@@ -326,7 +326,7 @@
     function paint(){
       var sw = 'serviceWorker' in navigator, ctl = sw && navigator.serviceWorker.controller;
       el.innerHTML = '<div class="learn-grid bk-grid">' +
-        '<div class="md-card"><h3>💾 ' + esc(B('نسخة احتياطية', 'Backup')) + '</h3><p>' + esc(B('ملف JSON فيه تقدّمك في كل الرحلات والاختبارات والمراجعة ودفتر الأخطاء والمعمل وبرومبتاتك.', 'A JSON file with your progress in every journey, tests, review, mistakes, lab and your prompts.')) + '</p>' +
+        '<div class="md-card"><p class="sub-note" data-storage></p><h3>💾 ' + esc(B('نسخة احتياطية', 'Backup')) + '</h3><p>' + esc(B('ملف JSON فيه تقدّمك في كل الرحلات والاختبارات والمراجعة ودفتر الأخطاء والمعمل وبرومبتاتك.', 'A JSON file with your progress in every journey, tests, review, mistakes, lab and your prompts.')) + '</p>' +
         '<div class="jr-actions"><button type="button" class="link-btn" data-export>' + esc(B('نزّل النسخة', 'Download backup')) + '</button>' +
         '<label class="ghost-btn file-btn">' + esc(B('رجّع نسخة…', 'Restore a backup…')) + '<input type="file" accept="application/json,.json" data-import hidden></label></div>' +
         (pending ? '<p class="lock-note">' + esc(B('الملف ده هيستبدل التقدّم اللي على المتصفح ده (' + pending.n + ' عنصر، اتعمل ' + pending.at + ').', 'This file will replace the progress in this browser (' + pending.n + ' items, made ' + pending.at + ').')) +
@@ -338,7 +338,22 @@
         (ctl ? '<div class="jr-actions"><button type="button" class="link-btn" data-offline>' + esc(B('حمّل الموقع كله للمذاكرة من غير نت', 'Download the whole site for offline study')) + '</button><span class="sub-note" data-offmsg aria-live="polite"></span></div>' : '') +
         '<p class="sub-note">' + esc(B('وتقدر تثبّت الموقع على الموبايل أو الكمبيوتر من قايمة «المزيد» أو من قايمة المتصفح ← «إضافة للشاشة الرئيسية».', 'You can also install the site on your phone or computer from the «More» menu or the browser menu → «Add to home screen».')) + '</p></div>' +
         '<div class="md-card"><h3>☁️ ' + esc(B('الحساب', 'Account')) + '</h3><p>' + esc(B('لو سجّلت دخول (زرار «سجّل دخول» فوق)، المراجعة ودفتر الأخطاء والمعمل وبرومبتاتك بيتزامنوا أونلاين مع الرحلات، وتكمّل من أي جهاز.', 'When you sign in (the «Sign in» button above), your review, mistakes, lab and prompts sync online along with the journeys, so you can continue on any device.')) + '</p></div></div>';
+      storageInfo();
     }
+    // how full the browser's storage is, and whether it promised to keep it
+    function storageInfo(){
+      var p = el.querySelector('[data-storage]');
+      if(!p) return;
+      var kb = Math.round(S.ownBytes() / 1024);
+      var line = B('الموقع يستخدم ' + kb + ' كيلوبايت من التخزين المحلي (الحد نحو 5 ميغابايت).', 'This site uses ' + kb + ' KB of local storage (the limit is about 5 MB).');
+      p.textContent = line;
+      var st = navigator.storage;
+      if(st && st.persisted) st.persisted().then(function(ok){
+        p.textContent = line + ' ' + (ok ? B('المتصفح تعهّد بعدم مسحه تلقائياً.', 'The browser has agreed not to clear it automatically.') : B('المتصفح قد يمسحه عند امتلاء القرص أو طول الغياب.', 'The browser may clear it when the disk is full or after a long absence.'));
+      }, function(){});
+    }
+    document.addEventListener('site:persisted', storageInfo);
+
     el.addEventListener('click', function(e){
       var b = e.target.closest('button');
       if(!b) return;

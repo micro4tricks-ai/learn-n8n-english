@@ -153,10 +153,75 @@
   // A store is a map {id: item}; every item carries `at` (ms). Merging keeps the newer item per id,
   // and a removed item stays as {del: 1, at} so the removal syncs too.
   var PREFIX = 'site_';
+  // Every write of learner data goes through here: a full or blocked storage must never fail silently.
+  var warned = false;
+  S.write = function(key, value){
+    try{ localStorage.setItem(key, value); return true; }
+    catch(e){ storageFailed(); return false; }
+  };
+  function storageFailed(){
+    emit('site:storage-error');
+    if(warned) return;
+    warned = true;
+    var bar = document.createElement('div');
+    bar.className = 'site-banner danger'; bar.id = 'storageWarn'; bar.setAttribute('role', 'alert');
+    bar.innerHTML = '<span>⚠️ ' + S.esc(S.B('تعذّر حفظ تقدمك على هذا الجهاز (المساحة ممتلئة أو التخزين محظور). نزّل نسخة احتياطية الآن.',
+      'Saving your progress on this device failed (storage is full or blocked). Download a backup now.')) + '</span>' +
+      '<button type="button" class="link-btn" data-bk>' + S.esc(S.B('نزّل نسخة احتياطية', 'Download a backup')) + '</button>' +
+      '<button type="button" class="ghost-btn" data-x aria-label="' + S.esc(S.B('إغلاق', 'Close')) + '">✕</button>';
+    bar.addEventListener('click', function(e){
+      if(e.target.closest('[data-bk]')) S.exportBackup();
+      if(e.target.closest('[data-x]')) bar.remove();
+    });
+    document.body.appendChild(bar);
+  }
+  // ask the browser not to clear this site's storage (once, on the first interaction)
+  S.persisted = null;
+  function askPersist(){
+    var st = navigator.storage;
+    if(!st || !st.persist) return;
+    st.persisted().then(function(p){ return p || st.persist(); }).then(function(p){ S.persisted = p; emit('site:persisted'); }, function(){});
+  }
+  document.addEventListener('pointerdown', askPersist, { once: true });
+  S.ownBytes = function(){
+    var n = 0;
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(/^(site_|journey|eng_|n8n_)/.test(k)) n += (k.length + localStorage.getItem(k).length) * 2;
+      }
+    }catch(e){}
+    return n;
+  };
+  // learners without an account: remind them to back up if the last export (or the first study day) is 14 days old
+  S.backupDue = function(){
+    try{
+      if(localStorage.getItem('journey-auth')) return false;
+      var last = Number(localStorage.getItem(PREFIX + 'last_export')) || 0;
+      var first = Object.keys(S.activity()).sort()[0];
+      if(!first) return false;
+      var from = last || new Date(first + 'T00:00:00').getTime();
+      return Date.now() - from > 14 * 864e5 && Number(localStorage.getItem(PREFIX + 'backup_later') || 0) < Date.now();
+    }catch(e){ return false; }
+  };
+  S.backupReminder = function(){
+    if(!/(^|\/)(index\.html|review\.html)?$/.test(location.pathname) || !S.backupDue()) return;
+    var bar = document.createElement('div');
+    bar.className = 'site-banner'; bar.id = 'backupDue'; bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span>💾 ' + S.esc(S.B('تقدمك محفوظ في هذا المتصفح فقط، وقد يمسحه المتصفح. خذ نسخة احتياطية.', 'Your progress lives only in this browser, which may clear it. Take a backup.')) + '</span>' +
+      '<button type="button" class="link-btn" data-bk>' + S.esc(S.B('نزّل نسخة احتياطية', 'Download a backup')) + '</button>' +
+      '<button type="button" class="ghost-btn" data-x>' + S.esc(S.B('ذكّرني لاحقاً', 'Remind me later')) + '</button>';
+    bar.addEventListener('click', function(e){
+      if(e.target.closest('[data-bk]')){ S.exportBackup(); bar.remove(); }
+      if(e.target.closest('[data-x]')){ S.write(PREFIX + 'backup_later', String(Date.now() + 7 * 864e5)); bar.remove(); }
+    });
+    document.body.appendChild(bar);
+  };
+  document.addEventListener('DOMContentLoaded', function(){ S.backupReminder(); });
   S.SYNC_KEYS = ['srs', 'mistakes', 'lab', 'prompts', 'fav', 'speak', 'done'];
   S.get = function(key){ try{ return JSON.parse(localStorage.getItem(PREFIX + key)) || {}; }catch(e){ return {}; } };
   S.put = function(key, map, quiet){
-    try{ localStorage.setItem(PREFIX + key, JSON.stringify(map)); }catch(e){}
+    S.write(PREFIX + key, JSON.stringify(map));
     if(!quiet){ activity(); emit('site:store', { key: key }); }
   };
   S.setItem = function(key, id, item){
@@ -203,7 +268,7 @@
     a[d] = (a[d] || 0) + 1;
     var keys = Object.keys(a).sort();
     while(keys.length > 400) delete a[keys.shift()];
-    try{ localStorage.setItem(PREFIX + 'activity', JSON.stringify(a)); }catch(e){}
+    S.write(PREFIX + 'activity', JSON.stringify(a));
   }
   S.touch = activity;   // for the reference sections of the journey pages (flashcards, quizzes…)
   // ---------- study-day map (review stats, home): a cell per day, darker = more study actions ----------
@@ -246,6 +311,7 @@
       var k = localStorage.key(i);
       if(BACKUP.test(k) && k.indexOf('journey_logged_') !== 0) data[k] = localStorage.getItem(k);
     }
+    S.write(PREFIX + 'last_export', String(Date.now()));
     S.download('my-progress-' + S.today() + '.json', JSON.stringify({ app: 'learn-n8n-english', v: 1, at: new Date().toISOString(), data: data }, null, 1), 'application/json');
   };
   // returns the number of keys restored; throws on a file that is not a backup of this site
@@ -582,7 +648,7 @@
   };
   S.closeDialog = function(d){ if(d){ if(d.close) d.close(); else d.removeAttribute('open'); } };
   function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v == null ? d : v; }catch(e){ return d; } }
-  function lsSet(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function lsSet(k, v){ S.write(k, v); }
   // The claude.ai copy (SITE_EMBED) cannot download through a link: it asks the viewer through the artifact's
   // «downloads» capability, which takes a few file types only (others are saved as .txt).
   function embedSave(name, text){

@@ -165,7 +165,7 @@
     p = p || {};
     return { done: p.done || {}, answers: p.answers || {}, tests: p.tests || {}, updatedAt: p.updatedAt || 0, imported: !!p.imported };
   }
-  function storeLocal(){ try{ localStorage.setItem(M.key, JSON.stringify(M.progress)); }catch(e){} }
+  function storeLocal(){ var v = JSON.stringify(M.progress); if(window.SITE && SITE.write) SITE.write(M.key, v); else try{ localStorage.setItem(M.key, v); }catch(e){} }
   function save(){
     M.progress.updatedAt = Date.now();
     storeLocal();

@@ -7,7 +7,7 @@
   var CDN = { luxon: 'https://cdn.jsdelivr.net/npm/luxon@3.7.2/build/global/luxon.min.js' };
   var SQLJS = 'assets/js/vendor/sqljs/';   // sql.js 1.14.2 (from npm, unchanged)
   function lsGet(k, d){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d; } }
-  function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function lsSet(k, v){ SITE.write(k, JSON.stringify(v)); }
 
   // ======================= workflow viewer =======================
   // what each common node does, for the step-by-step explanation

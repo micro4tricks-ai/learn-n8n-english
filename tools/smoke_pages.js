@@ -51,6 +51,16 @@ const pages = JSON.parse(JSON.stringify((() => { const c = {}; c.window = c; req
 const checks = {
   async review({ doc, w }, where){
     await wait(100);
+    // a full storage must warn once, offer a backup, and tell listeners
+    let events = 0;
+    doc.addEventListener('site:storage-error', () => events++);
+    const real = w.Storage.prototype.setItem;
+    w.Storage.prototype.setItem = function(){ throw new w.DOMException('full', 'QuotaExceededError'); };
+    check(w.SITE.write('site_probe', 'x') === false, where + ': a failed write returns false');
+    w.SITE.write('site_probe', 'y');
+    w.Storage.prototype.setItem = real;
+    check(events === 2 && doc.querySelectorAll('#storageWarn').length === 1 && doc.querySelector('#storageWarn [data-bk]'), where + ': one warning with a backup button');
+    if(doc.getElementById('storageWarn')) doc.getElementById('storageWarn').remove();
     check(doc.querySelectorAll('main#page > section').length === 4, where + ': 4 sections');
     const show = doc.querySelector('#today [data-show]');
     check(show, where + ': a review card with «show answer»');

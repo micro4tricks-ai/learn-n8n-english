@@ -18,7 +18,7 @@
   function workExam(lv){ var x = S.get('done')['work-exam:' + lv]; return x && !x.del ? x : null; }
   function disclaimer(){ return '<p class="cert-disclaimer">' + esc(B('هذه إفادة ذاتية من موقع تعليمي مجاني. ليست شهادة معتمدة من جهة تعليمية أو مهنية، ولا تُعد مؤهلاً رسمياً.', 'This is a self-study record from a free learning site. It is not an accredited certificate and is not a formal qualification.')) + '</p>'; }
   function name(){ try{ return localStorage.getItem('site_name') || ''; }catch(e){ return ''; } }
-  function setName(v){ try{ localStorage.setItem('site_name', v); }catch(e){} }
+  function setName(v){ S.write('site_name', v); }
   function date(ms){ return new Date(ms).toLocaleDateString(window.LANG === 'en' ? 'en-GB' : 'ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }); }
   function month(track, m){ var o = J.outlines[track], x = o && (o.months || [])[m - 1]; return x ? L(x.title) : ''; }
   // a print of one part of the page: body.print-only + .print-on on that part

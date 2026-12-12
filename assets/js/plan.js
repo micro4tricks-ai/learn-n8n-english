@@ -10,7 +10,7 @@
   if(!S || S.plan) return;   // a page may load it early (progress.html)
   var B = S.B, esc = S.esc;
   function get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
-  function put(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function put(k, v){ SITE.write(k, JSON.stringify(v)); }
   function pad(n){ return (n < 10 ? '0' : '') + n; }
 
   var P = S.plan = {};
