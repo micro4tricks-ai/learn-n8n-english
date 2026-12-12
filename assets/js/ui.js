@@ -142,6 +142,11 @@
     openSection(d.id);
     var t = document.getElementById(d.id);
     if(!t) return;
+    // ?m=<id> opens one module or lesson of the section (work.html#a2?m=workday, speak.html#situations?m=help)
+    if(d.p.m){
+      var dets = t.querySelectorAll('details[data-id]');
+      for(var i = 0; i < dets.length; i++) if(dets[i].dataset.id === d.p.m){ dets[i].open = true; dets[i].scrollIntoView(); return; }
+    }
     if(d.p.q != null){
       var box = t.querySelector('input[type="search"]');
       if(box){ box.value = d.p.q; box.dispatchEvent(new Event('input', { bubbles: true })); }

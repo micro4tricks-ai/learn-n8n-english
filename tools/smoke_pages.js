@@ -21,7 +21,7 @@ function open(file, lang, before){
   const errors = [];
   const vc = new VirtualConsole();
   vc.on('jsdomError', e => errors.push(e.message));
-  const dom = new JSDOM(require('./dicts')(fs.readFileSync(path.join(ROOT, file), 'utf8'), lang), {
+  const dom = new JSDOM(require('./dicts')(fs.readFileSync(path.join(ROOT, file.split('#')[0]), 'utf8'), lang), {
     url: BASE + file, runScripts: 'dangerously', resources: { interceptors: [local] }, pretendToBeVisual: true, virtualConsole: vc,
     beforeParse(w){
       w.localStorage.setItem('site_lang', lang);
@@ -341,6 +341,40 @@ const checks = {
     const front = r.doc.querySelector('#today .srs-front');
     check(front && front.textContent.toLowerCase().includes(term), page + ': the added card comes up in the review (' + (front && front.textContent) + ')');
     r.w.close();
+  }
+  // every journey day that points at a dialogue or a situation points at one that exists, and the link opens it
+  {
+    const e = await open('english.html', 'ar');
+    const table = e.w.SITE.dayPractice.table, weeks = new Set();
+    const links = [];
+    for(const k of Object.keys(table)){
+      const [wk, d] = k.split(':').map(Number);
+      const box = e.doc.createElement('div'); box.innerHTML = e.w.SITE.dayPractice.html(wk, d);
+      box.querySelectorAll('a').forEach(a => links.push(a.getAttribute('href')));
+    }
+    e.w.close();
+    check(links.length > 30, 'days link to dialogues and situations (' + links.length + ')');
+    for(const page of ['work.html', 'speak.html']){
+      const { doc, w } = await open(page, 'ar');
+      const missing = links.filter(h => h.startsWith(page + '#')).filter(h => { const m = h.match(/#(\w+)\?m=([\w-]+)$/); return !m || !doc.querySelector('#' + m[1] + ' details[data-id="' + m[2] + '"]'); });
+      check(!missing.length, page + ': every day link has its target (' + missing.join(' ') + ')');
+      w.close();
+    }
+    const t = await open('work.html#a2?m=workday', 'ar');
+    await wait(100);
+    check(t.doc.querySelector('#a2 details[data-id="workday"]').open, 'work.html#a2?m=workday opens that module');
+    t.w.close();
+    // week 1 days 1–3 done, so day 4 is the open one
+    const seed = { done: {}, answers: {}, tests: {} };
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'content/english/weeks/w01.js'), 'utf8'), { JOURNEY: { week: wk => wk.days.slice(0, 3).forEach(day => {
+      day.practice.forEach((_, i) => seed.done['pw01d' + day.d + '_' + i] = true);
+      day.quiz.forEach((q, i) => seed.answers['qw01d' + day.d + '_' + i] = q.a);
+    }) } });
+    const j = await open('english.html#journey?w=1&d=4', 'ar', w => w.localStorage.setItem('journey_english_v1', JSON.stringify(seed)));
+    await wait(300);
+    const shown = j.doc.querySelector('#jrDay .practice-row a');
+    check(shown && shown.getAttribute('href') === 'work.html#a2?m=workday', 'the journey day shows its practice link (' + (shown && shown.getAttribute('href')) + ')');
+    j.w.close();
   }
   process.exit(failed ? 1 : 0);
 })();

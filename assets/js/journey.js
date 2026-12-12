@@ -470,6 +470,8 @@
       var ext = /^https?:/.test(r.url);   // a page of this site opens in the same tab
       return '<div class="read-row"><a href="' + esc(r.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(L(r.t)) + (ext ? ' ↗' : ' ←') + '</a><span>' + fmt(L(r.what)) + '</span></div>';
     }).join('') + '</div>');
+    var practise = M.opts.dayPractice && M.opts.dayPractice(w.n, day.d);
+    if(practise) h += block(++step, SITE.B('تدرّب على الموقف نفسه', 'Practise this situation'), practise);
     if(day.challenge){
       h += block(++step, T('تحدي اليوم'), '<div class="challenge"><b>' + T('التحدي:') + ' </b>' + fmt(L(day.challenge)) +
         '<div style="margin-top:10px">' + checkbox('ch' + day.key, T('خلّصت التحدي بنفسي')) + '</div></div>');
