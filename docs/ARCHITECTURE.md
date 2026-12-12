@@ -9,7 +9,8 @@ except the optional services listed under [Outside services](#outside-services).
 | Page | What it is | Built from |
 |---|---|---|
 | `index.html` | Home | static HTML + the tool cards from `content/pages.js` |
-| `n8n.html`, `english.html` | Two of the four 48-week journeys and their reference sections | static HTML + `assets/js/*-data.js` + `assets/js/journey.js` + the week files |
+| `n8n.html` | The n8n journey and its reference sections | sections (`content/sections/n8n.js`) + `assets/js/n8n-data.js`, `n8n-app.js` (types `journey`, `examples`, `terms`) + `journey.js` + the week files |
+| `english.html` | The English journey and its reference sections | sections (`content/sections/english.js`) + `assets/js/english-data.js`, `english-app.js` (its own types) + `journey.js` + the week files |
 | `python.html` | The Python journey, built like a tool page | sections (`content/sections/python.js`, `python-ref.js`) + `assets/js/code-app.js` + `journey.js` + the week files |
 | `js.html` | The JavaScript journey, built the same way | sections (`content/sections/js.js`, `js-ref.js`) + `assets/js/code-app.js` + `journey.js` + the week files |
 | `review.html` | Spaced review (FSRS), mistakes notebook, stats, backup | sections (`content/sections/review.js`) + `assets/js/review.js` |
@@ -30,7 +31,7 @@ Every page loads, in this order: `i18n.js` → `<script>I18N.en('common-en', …
 `site.js` → `store.js` → `backup.js` → `speech.js` → `search.js` → `tools.js` → `shell.js` → (page data and app) → `plan.js` → `ui.js` → `account.js`.
 
 Kept light on a phone:
-- **English dictionaries** load on English pages only: `I18N.en(names…)` writes their `<script>` tags in place when the language is English (an Arabic page never downloads them). The jsdom tools swap the call for plain tags first (`tools/dicts.js`). A text kept from an Arabic page as `{ar: x, en: x}` is looked up again when shown in English.
+- **English dictionaries** load on English pages only: `I18N.en(names…)` writes their `<script>` tags in place when the language is English (an Arabic page never downloads them). The jsdom tools swap the call for plain tags first (`tools/dicts.js`). A text kept from an Arabic page as `{ar: x, en: x}` is looked up again when shown in English. There is one dictionary, `common-en.js`, for the shared scripts and the static text of `index.html`; page data and section pages carry `{ar, en}`.
 - **Supabase** (~200 KB) loads only for a saved session, an email link being opened, or the account window (`account.js: ready()`).
 - **Folded sections are drawn when first opened**: `SITE.whenOpen(id, draw)` draws now if the section starts open, otherwise on its first opening (`ui.js` calls `SITE.opened(id)`; printing draws them all). The sections engine does this for every section (a section marked `eager: true` is drawn at once, for one that listens to another section, like «my prompts»); the journey apps for their terms, library, grammar, phrases and readings. The Python and JavaScript terms files load when their section opens.
 - **Card lists** (the `cards` type) show 24 cards and «show more»; long card grids use `content-visibility:auto`.
@@ -139,7 +140,7 @@ After changing `tools/page.template.html`, rewrite every tool page with `node to
 | `npm run e2e` | Opens every tool page in a real Chrome (Playwright): Python, SQL, workers, the offline app, the template search, phone layout; screenshots in `tools/e2e-shots/` |
 | `npm run test:n8n` | Imports every «n8n on your computer» exercise (solution and starter) into a throw-away real n8n (`N8N_BIN=<n8n command>`, own folder and port), publishes them, and POSTs every case with the site's Origin: answers, CORS headers, and that no starter already passes. `N8N_TEST_PORT=5678 N8N_KEEP=1` keeps it running to try the lab page against it. Not in `npm test` (needs n8n) |
 | `npm run new:page` | See above |
-| `npm run i18n:missing` / `i18n:apply` / `i18n:build` | Dictionary work for Arabic strings in the old pages (see README) |
+| `npm run i18n:missing` / `i18n:apply` / `i18n:build` | Dictionary work for Arabic strings in the shared scripts and `index.html` (see README) |
 
 GitHub Actions: `.github/workflows/test.yml` runs the build (it fails if the generated files are not committed)
 and the tests on every push; `links.yml` checks the links weekly.

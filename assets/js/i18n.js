@@ -1,6 +1,6 @@
 /* Tiny i18n layer shared by every page.
  * Arabic is the source language: every UI string, data string and static text is written in Arabic,
- * and English comes from a dictionary keyed by the exact Arabic text (see assets/js/*-en.js).
+ * and English comes from a dictionary keyed by the exact Arabic text (see assets/js/common-en.js).
  * The chosen language is remembered per browser; switching reloads the page. */
 (function(){
   var KEY = 'site_lang';
@@ -105,7 +105,7 @@
     return { ar: s, en: v == null ? s : v };
   }
 
-  // The English dictionaries load only on English pages: <script>I18N.en('common-en', 'n8n-en')</script> stands where
+  // The English dictionaries load only on English pages: <script>I18N.en('common-en')</script> stands where
   // their <script> tags were. They are written in place (parser-blocking, same site) so the scripts after them
   // find the words, and an Arabic page does not download them at all.
   function EN(){
