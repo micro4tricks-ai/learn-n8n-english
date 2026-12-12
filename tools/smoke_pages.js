@@ -390,6 +390,13 @@ const checks = {
     await wait(100);
     check(/toLowerCase/.test(b.doc.querySelector('#sheets .sheet.on').textContent), 'a search link opens the sheet that has the text');
     b.w.close();
+    const win = {}; win.window = win;
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-index.js'), 'utf8'), win);
+    check(win.SITE_INDEX.some(r => r.indexOf('sheets.html#sheets?s=py-regex') !== -1), 'search links a Python sheet by its id');
+    const c = await open('sheets.html#sheets?s=py-regex', 'ar');
+    await wait(100);
+    check(c.doc.querySelector('#sheets .sheet.on').getAttribute('data-sheet-id') === 'py-regex', 'that link opens that sheet');
+    c.w.close();
     for(const [page, sel, track] of [['python.html', '#sheets', 'python'], ['js.html', '#sheets', 'js'], ['n8n.html', '#ref', 'n8n'], ['english.html', '#tracks', 'english']]){
       const p = await open(page, 'ar');
       check(p.doc.querySelector(sel + ' a[href="sheets.html#sheets?f=' + track + '"]') && !p.doc.querySelector(sel + ' .sheet'), page + ': a link to its sheets');

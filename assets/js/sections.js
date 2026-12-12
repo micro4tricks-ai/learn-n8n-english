@@ -224,9 +224,13 @@
     function has(s, q){
       return [L(s.t)].concat(s.groups.reduce(function(a, g){ return a.concat(g.rows.map(function(r){ return L(r[0]) + ' ' + L(r[1]); })); }, [])).join('\n').toLowerCase().indexOf(q) !== -1;
     }
-    // #sheets?f=python picks a track, #sheets?q=text opens the sheet that has the text
+    // #sheets?f=python picks a track, ?s=<id> opens one sheet, ?q=text opens the sheet that has the text
     function pick(p){
       if(p.f && SHEET_TRACKS.some(function(t){ return t[0] === p.f; })) f = p.f;
+      if(p.s){
+        var one = sec.items.filter(function(s){ return s.id === p.s; })[0];
+        if(one){ if(f !== 'all' && one.track !== f) f = 'all'; tab = one.id; }
+      }
       if(p.q){
         var q = String(p.q).toLowerCase(), hit = shown().filter(function(s){ return has(s, q); })[0] || sec.items.filter(function(s){ return has(s, q); })[0];
         if(hit){ if(f !== 'all' && hit.track !== f) f = 'all'; tab = hit.id; }

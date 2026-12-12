@@ -143,7 +143,8 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
     s.items.forEach(it => {
       const t = it.t;
       const snip = it.body || it.task || it.sub || (it.code ? String(typeof it.code === 'object' ? it.code.en : it.code) : '');
-      push(s.kind, t, snip, link(s.page + '.html#' + s.id, t));
+      // many sheets share a title («Regex», «SQL»), so a sheet is linked by its id
+      push(s.kind, t, snip, s.type === 'sheets' && s.page === 'sheets' ? 'sheets.html#sheets?s=' + it.id : link(s.page + '.html#' + s.id, t));
     });
   });
 }
