@@ -174,6 +174,8 @@
           }).join('') + '</div>' +
           '<p class="sub-note pace-advice">' + esc(B('المدة المكتوبة تحت كل سرعة هي مدة الرحلة كاملة (12 شهراً من المحتوى). إن كنت مبتدئاً، فابدأ بـ 45 إلى 60 دقيقة يومياً حتى تتكوّن العادة، ثم زِد الوقت.',
             'The time under each pace is how long the whole journey takes (12 months of content). If you are a beginner, start with 45 to 60 minutes a day until the habit forms, then add time.')) + '</p>' +
+          '<p class="sub-note">' + esc(B('خطّط لأسبوع راحة ومراجعة بعد كل 6 أسابيع. وعند نهاية الشهر 3 والشهر 6 محطتا خروج، لكل منهما شارة ومشروع مقترح.',
+            'Plan a rest and review week after every 6 weeks. The ends of month 3 and month 6 are exit points, each with a badge and a suggested project.')) + '</p>' +
           '<div class="acct-row"><button type="button" class="link-btn" data-firstday>▶ ' + esc(B('ابدأ اليوم الأول', 'Start day one')) + '</button>' +
           '<button type="button" class="ghost-btn" data-remindme>📅 ' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button></div></div>';
       }else box.innerHTML = '<div class="goal-box">' + goalHtml() + '</div>';

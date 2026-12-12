@@ -345,6 +345,8 @@
       h += '<div class="jr-result ' + (ok ? 'pass' : 'fail') + '" role="status"><b>' + TF('درجتك: {s} من {t} ({p}%)', { s: res.score, t: res.total, p: Math.round(res.score / res.total * 100) }) + '</b> ' +
         (ok ? (m === LAST() ? T('نجحت في الامتحان النهائي 🎓 خلّصت الرحلة كلها.') : T('نجحت في امتحان الشهر 🎉')) : T('لسه أقل من 70%. راجع الأسابيع اللي الأسئلة الغلط جاية منها، وبعدين جرّب تاني بأسئلة جديدة.')) + '</div>' +
         '<div class="jr-actions"><button type="button" class="ghost-btn" data-jeretake>' + T('امتحان جديد بأسئلة تانية') + '</button></div>';
+      if(ok && (m === 3 || m === 6)) h += '<p class="sub-note jr-exit">🏁 ' + esc(B('هذه محطة خروج محترمة: من يتوقف هنا أتمّ جزءاً كاملاً. ', 'This is a respectable exit point: stopping here still leaves you with something whole. ')) +
+        '<a href="progress.html#certs">' + esc(B('اطّلع على شارتك والمشروع المقترح', 'See your badge and the suggested project')) + '</a></p>';
     }else{
       var picked = qs.filter(function(_, i){ return E.sel[i] != null; }).length;
       h += '<div class="jr-actions"><button type="button" class="link-btn" data-jesubmit' + (picked === qs.length ? '' : ' disabled') + '>' + T('سلّم الاختبار') + '</button>' +
@@ -570,6 +572,9 @@
           (ok ? (w.n < N() ? TF('نجحت 🎉 الأسبوع {n} اتفتح.', { n: w.n + 1 }) : T('نجحت 🎉 الامتحان النهائي اتفتح.'))
             : skip ? esc(B('أقل من 85%. ادرس أيام الأسبوع، ثم ادخل الاختبار العادي.', 'Under 85%. Study the week’s days, then take the normal test.'))
             : esc(B('أقل من 70% حتى الآن. راجع الأسئلة التي أخطأت فيها ثم أعد الاختبار.', 'Under 70% so far. Go over what you missed, then retake the test.'))) + '</div>' +
+          // advice only: a rest week every 6 weeks, the week numbers stay as they are
+          (ok && w.n % 6 === 0 && w.n < N() ? '<p class="sub-note jr-rest">🌿 ' + esc(B('أتممت ستة أسابيع جديدة. ننصحك بأسبوع راحة ومراجعة قبل المتابعة: راجع بطاقاتك ودفتر أخطائك، وأكمل مشروعاً ناقصاً. تقدّمك محفوظ ولن يضيع.',
+            'Six more weeks done. Take a rest and review week before you go on: go over your cards and mistakes notebook, and finish a project you left open. Your progress stays.')) + '</p>' : '') +
           '<div class="jr-actions">' + (ok && skip ? '' : '<button type="button" class="ghost-btn" data-jretake>' + T('أعد الاختبار') + '</button>') +
           (ok ? shareBtn(B('أنهيت الأسبوع ' + w.n + ' في رحلة المبرمج 🎉', 'I passed week ' + w.n + ' of Developer Journey 🎉')) : '') +
           (ok && w.n % 4 === 0 && examOpen(w.n / 4) ? '<button type="button" class="ghost-btn" data-exam="' + (w.n / 4) + '">' +

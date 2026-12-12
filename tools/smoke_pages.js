@@ -215,6 +215,14 @@ const checks = {
     check(/80%/.test(doc.querySelector('#certs .cert').textContent), where + ': the best passing score');
     check(/1/.test(doc.querySelector('#summary .ach-track').textContent), where + ': weeks passed counted');
     doc.querySelector('#certs [data-certprint]').click();
+    // months 3 and 6 are exit points with a suggested project; the other months are not
+    check(!doc.querySelector('#certs .cert-exit'), where + ': no exit point after month 1');
+    { const keep = w.localStorage.getItem('journey_n8n_v1'), p = JSON.parse(keep);
+      p.tests['m3-exam'] = [{ score: 18, total: 20, at: t + 2 }]; p.tests['m6-exam'] = [{ score: 18, total: 20, at: t + 3 }];
+      w.localStorage.setItem('journey_n8n_v1', JSON.stringify(p)); w.SITE.emit('site:store', {});
+      check(doc.querySelectorAll('#certs .cert-exit').length === 2, where + ': exit points after month 3 and month 6');
+      check([...doc.querySelectorAll('#certs .cert')].every(c => c.querySelector('.cert-disclaimer') && !/\b[ABC][12]\b/.test(c.textContent)), where + ': the exit badges keep the disclaimer');
+      w.localStorage.setItem('journey_n8n_v1', keep); w.SITE.emit('site:store', {}); }
     // workplace English: two A2 modules and the A2 exam → counted, and a certificate of its own
     w.SITE.setItem('done', 'a2:greet', { s: 5, n: 5 }); w.SITE.setItem('done', 'a2:standup', { s: 4, n: 5 });
     w.SITE.setItem('done', 'work-exam:a2', { s: 18, n: 20, day: '2026-10-26' });
