@@ -21,7 +21,7 @@
   function fmt(s){ return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
   var D = TDEEP(window.N8N_DATA);
-  var LVL = D.LVL, TRACKS = D.TRACKS, TERMS = D.TERMS, CHEATS = D.CHEATS, ERRORS = D.ERRORS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
+  var LVL = D.LVL, TERMS = D.TERMS, CHEATS = D.CHEATS, ERRORS = D.ERRORS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
   // words introduced in the journey join the glossary
   ((window.JOURNEY_TERMS || {}).n8n || []).forEach(function(v){
     TERMS.push({c:T('من الرحلة'), t:v.t, m:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
@@ -52,43 +52,6 @@
     $('journeyPct').textContent = st.pct + '%';
     $('weeksNum').textContent = st.weeks + '/' + (st.totalWeeks || 48);
   }
-
-  // ---------------- language tracks ----------------
-  function trackProgress(tr){
-    var d = 0;
-    tr.skills.forEach(function(_, i){ if(state.skills['s_' + tr.id + '_' + i]) d++; });
-    return d;
-  }
-  function renderTracks(){
-    var grid = $('trackGrid');
-    grid.innerHTML = '';
-    TRACKS.forEach(function(tr){
-      var card = document.createElement('div');
-      card.className = 'track-card';
-      card.dataset.track = tr.id;
-      var html =
-        '<div class="track-top"><span class="track-name">' + esc(tr.name) + '</span><span class="lvl ' + tr.lvl + '">' + LVL[tr.lvl] + '</span></div>' +
-        '<p class="track-why">' + esc(tr.why) + '</p>' +
-        '<div class="mini-bar"><div class="mini-fill" style="width:' + pct(trackProgress(tr), tr.skills.length) + '%"></div></div>' +
-        '<div class="skill-list">';
-      tr.skills.forEach(function(s, i){
-        var key = 's_' + tr.id + '_' + i;
-        html += '<div class="task"><input type="checkbox" id="sk_' + key + '" data-skill="' + key + '"' + (state.skills[key] ? ' checked' : '') + '>' +
-          '<label for="sk_' + key + '">' + esc(s) + '</label></div>';
-      });
-      html += '</div>';
-      card.innerHTML = html;
-      grid.appendChild(card);
-    });
-  }
-  $('trackGrid').addEventListener('change', function(e){
-    if(!e.target.matches('input[type=checkbox]')) return;
-    state.skills[e.target.dataset.skill] = e.target.checked;
-    saveState();
-    var card = e.target.closest('.track-card');
-    var tr = TRACKS.filter(function(x){ return x.id === card.dataset.track; })[0];
-    card.querySelector('.mini-fill').style.width = pct(trackProgress(tr), tr.skills.length) + '%';
-  });
 
   // ---------------- quick reference ----------------
   function copyText(txt, btn){
@@ -415,7 +378,6 @@
   // the long lists are drawn when their section first opens (assets/js/site.js: whenOpen)
   SITE.whenOpen('library', renderLibrary);
   renderModeRow();
-  renderTracks();
   renderRef();
   renderCatTabs();
   SITE.whenOpen('terms', renderTerms);

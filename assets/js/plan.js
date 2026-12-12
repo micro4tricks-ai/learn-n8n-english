@@ -214,6 +214,27 @@
       esc(B('🔥 ' + S.streak() + ' يوم متتالي · ' + hm.studied + ' يوم في آخر 12 أسبوع', '🔥 ' + S.streak() + '-day streak · ' + hm.studied + ' days in the last 12 weeks')) + '</span>' +
       '<a href="review.html#stats">' + esc(B('كل الإحصائيات', 'All stats')) + '</a></div><div class="home-heat-map">' + hm.html + '</div></div>';
   }
+  // where n8n.html and english.html had their «languages and skills» section: links to the other journeys
+  function journeyLinks(){
+    var sec = document.querySelector('section[data-journeys]');
+    if(!sec) return;
+    var why = {
+      n8n: ['تبني أتمتة تعمل فعلاً، وتطبّق فيها ما تتعلمه.', 'Build automations that really run, and use what you learn in them.'],
+      python: ['للملفات والبيانات والأدوات التي لا يكفي فيها n8n وحده.', 'For files, data and tools where n8n alone is not enough.'],
+      js: ['لغة n8n نفسها ولغة صفحات الويب والفورمز.', 'The language of n8n itself, and of web pages and forms.'],
+      english: ['لقراءة الأخطاء والتوثيق، والكتابة والكلام في العمل.', 'To read errors and documentation, and to write and speak at work.']
+    };
+    var title = B('رحلات أخرى', 'Other journeys');
+    sec.innerHTML = '<h2><span class="n">' + esc(sec.getAttribute('data-num')) + '</span> ' + esc(title) + '</h2>' +
+      '<p class="section-desc">' + esc(B('كل لغة ومهارة لها رحلة كاملة يوماً بيوم. ابدأ ما تحتاج إليه حين تحتاج إليه.', 'Each language and skill has a full day-by-day journey. Start the one you need when you need it.')) + '</p>' +
+      '<div class="track-grid">' + P.TRACKS.filter(function(t){ return t.id !== sec.getAttribute('data-journeys'); }).map(function(t){
+        return '<a class="track-card journey-link" href="' + t.href + '"><span class="track-name"><span aria-hidden="true">' + t.icon + '</span> ' + esc(B(t.t[0], t.t[1])) + '</span><p class="track-why">' + esc(B(why[t.id][0], why[t.id][1])) + '</p></a>';
+      }).join('') + '</div>';
+    var link = document.querySelector('a[data-journeys-link]');
+    if(link) link.textContent = title;
+  }
+  journeyLinks();
+
   // the suggested order of the four journeys, and why
   function pathBlock(){
     var tools = document.querySelector('.tools-h');

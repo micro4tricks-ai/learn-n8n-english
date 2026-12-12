@@ -314,5 +314,15 @@ const checks = {
     if(errors.length){ failed = true; console.log('  ERRORS (index):', errors.slice(0, 5)); }
     w.close();
   }
+  // the old «languages and skills» sections are gone: links to the other journeys, and the stored ticks stay
+  for(const [page, key, others] of [['n8n', 'n8n_plan_v2', ['python', 'js', 'english']], ['english', 'eng_plan_v1', ['n8n', 'python', 'js']]]){
+    const { doc, w, errors } = await open(page + '.html', 'ar', w => w.localStorage.setItem(key, JSON.stringify({ skills: { s_x_0: true } })));
+    const links = [...doc.querySelectorAll('#tracks a.journey-link')].map(a => a.getAttribute('href'));
+    check(links.join() === others.map(x => x + '.html').join() && !doc.querySelector('#tracks [data-skill]'), page + ': links to the other journeys instead of the skills list (' + links + ')');
+    check(doc.querySelector('a[data-journeys-link]') && doc.querySelector('a[data-journeys-link]').textContent.trim(), page + ': the section link has a label');
+    check(JSON.parse(w.localStorage.getItem(key)).skills.s_x_0 === true, page + ': stored skill ticks are kept');
+    if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
+    w.close();
+  }
   process.exit(failed ? 1 : 0);
 })();

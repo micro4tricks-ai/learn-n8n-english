@@ -594,29 +594,6 @@
     links.forEach(function(a){ a.addEventListener('click', function(){ links.forEach(function(x){ x.classList.toggle('on', x === a); }); }); });
   }catch(e){}
 
-  function renderTracks(){
-    var grid = $('trackGrid');
-    grid.innerHTML = '';
-    TRACKS.forEach(function(tr){
-      var done = tr.skills.filter(function(_, i){ return state.skills['s_' + tr.id + '_' + i]; }).length;
-      var card = document.createElement('div');
-      card.className = 'track-card';
-      card.innerHTML =
-        '<div class="track-top"><span class="track-name">' + esc(tr.name) + '</span><span class="lvl ' + tr.lvl + '">' + LVL[tr.lvl] + '</span></div>' +
-        '<div class="mini-bar"><div class="mini-fill" style="width:' + pct(done, tr.skills.length) + '%"></div></div>' +
-        '<div class="skill-list">' + tr.skills.map(function(s, i){
-          var key = 's_' + tr.id + '_' + i;
-          return '<div class="task"><input type="checkbox" id="sk_' + key + '" data-skill="' + key + '"' + (state.skills[key] ? ' checked' : '') + '><label for="sk_' + key + '">' + esc(s) + '</label></div>';
-        }).join('') + '</div>';
-      grid.appendChild(card);
-    });
-  }
-  $('trackGrid').addEventListener('change', function(e){
-    if(!e.target.matches('input[data-skill]')) return;
-    state.skills[e.target.dataset.skill] = e.target.checked;
-    saveState(); renderTracks();
-  });
-
   // ================= boot =================
   JOURNEY.mount({
     track:'english', el:$('journeyApp'), storeKey:'journey_english_v1', legacyKey:STORE_KEY,
@@ -639,7 +616,6 @@
   SITE.whenOpen('grammar', renderGrammar);
   renderLibTabs();
   SITE.whenOpen('library', renderLibrary);
-  renderTracks();
   updateTotals();
 
   // jump to #section links now that the page content exists

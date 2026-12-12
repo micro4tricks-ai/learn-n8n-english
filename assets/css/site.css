@@ -1277,3 +1277,5 @@ pre.code.editing{outline:2px solid var(--accent);outline-offset:1px;background:v
 .path-along{margin:0 0 6px;border:1px dashed var(--border);border-radius:14px;padding:10px 14px;font-size:14px;}
 .path-along a{font-weight:700;color:var(--accent-ink);}
 @media (max-width:720px){ .path-steps{grid-template-columns:1fr;gap:22px;} .path-steps li:not(:last-child)::after,[dir="rtl"] .path-steps li:not(:last-child)::after{content:"↓";inset-inline-end:auto;inset-inline-start:50%;top:auto;bottom:-21px;transform:none;} }
+.journey-link{display:block;text-decoration:none;color:inherit;}
+.journey-link:hover{border-color:var(--accent);}
