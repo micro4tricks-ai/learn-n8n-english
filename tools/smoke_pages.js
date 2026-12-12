@@ -289,6 +289,13 @@ const checks = {
   }
 };
 
+// every part of the search index, as the page merges them
+function searchIndex(){
+  const win = {}; win.window = win;
+  ['n8n', 'english', 'python', 'js', 'tools'].forEach(p => require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-' + p + '.js'), 'utf8'), win));
+  return { SITE_INDEX: Object.values(win.SITE_INDEX_PARTS).flat() };
+}
+
 (async () => {
   for(const p of pages.filter(p => fs.existsSync(path.join(ROOT, 'content/sections', p.id + '.js')))){
     for(const lang of ['ar', 'en']){
@@ -314,7 +321,8 @@ const checks = {
   {
     const { doc, w, errors } = await open('index.html', 'ar');
     w.SITE.openSearch();
-    await wait(300);
+    await w.SITE.loadSearch();
+    check(!doc.querySelector('#siteRes .search-more'), 'search: every part loaded');
     const inp = doc.getElementById('siteQ');
     for(const [q, want] of [['webhook', 'n8n.html'], ['متغير', ''], ['past simple', 'english.html'], ['docker', ''], ['برومبت', '']]){
       inp.value = q; inp.dispatchEvent(new w.Event('input'));
@@ -432,8 +440,7 @@ const checks = {
     await wait(100);
     check(old.doc.querySelector('#errors a[href="errors.html#errors?f=n8n&q=Authorization"]'), 'an old n8n.html#errors?q= link passes its words on');
     old.w.close();
-    const win = {}; win.window = win;
-    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-index.js'), 'utf8'), win);
+    const win = searchIndex();
     const hits = win.SITE_INDEX.filter(r => r[0] === 'e').map(r => typeof r[3] === 'object' ? r[3].en : r[3]);
     check(hits.length > 80 && hits.every(u => u.startsWith('errors.html#errors?f=')), 'every error search result opens the errors view (' + hits.length + ')');
     for(const t of ['n8n', 'python', 'js', 'english']){
@@ -512,8 +519,7 @@ const checks = {
     w.close();
   }
   {
-    const win = {}; win.window = win;
-    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-index.js'), 'utf8'), win);
+    const win = searchIndex();
     const hits = win.SITE_INDEX.filter(r => r[0] === 'l').map(r => typeof r[3] === 'object' ? r[3].en : r[3]);
     check(hits.length > 500 && hits.every(u => u.startsWith('library.html#library?f=')), 'every library search result opens the library view (' + hits.length + ')');
     for(const t of ['n8n', 'python', 'js', 'english']){
@@ -548,6 +554,19 @@ const checks = {
       w.close();
     }
   }
+  // the search loads the current journey's part first, then all the others
+  for(const [page, first] of [['python.html', 'python'], ['english.html', 'english'], ['library.html#library?f=js', 'js']]){
+    const { doc, w, errors } = await open(page, 'ar');
+    const asked = () => [...doc.querySelectorAll('script[src*="assets/data/search-"]')].map(x => x.getAttribute('src').match(/search-(\w+)/)[1]);
+    w.SITE.openSearch();
+    check(asked().join() === first, page + ': its own part is asked for first (' + asked() + ')');
+    await w.SITE.loadSearch();
+    check(asked().sort().join() === 'english,js,n8n,python,tools', page + ': then every other part');
+    const kinds = new Set(w.SITE.search('python', 500).map(r => String(typeof r.u === 'object' ? r.u.ar : r.u).split(/[.]html/)[0]));
+    check(kinds.size > 2, page + ': all journeys stay searchable (' + [...kinds] + ')');
+    if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
+    w.close();
+  }
   // all cheat sheets are on sheets.html, filtered by track; the track pages link there
   {
     const a = await open('sheets.html#sheets?f=python', 'ar');
@@ -562,8 +581,7 @@ const checks = {
     await wait(100);
     check(/toLowerCase/.test(b.doc.querySelector('#sheets .sheet.on').textContent), 'a search link opens the sheet that has the text');
     b.w.close();
-    const win = {}; win.window = win;
-    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-index.js'), 'utf8'), win);
+    const win = searchIndex();
     check(win.SITE_INDEX.some(r => r.indexOf('sheets.html#sheets?s=py-regex') !== -1), 'search links a Python sheet by its id');
     const c = await open('sheets.html#sheets?s=py-regex', 'ar');
     await wait(100);

@@ -1,7 +1,8 @@
 /* The site shell shared by every page, loaded right after the page data and before the page app:
  * - helpers every page uses (bilingual text, escaping, a small markdown, copy, speech, script loading)
  * - the top menu and footer links, built from content/pages.js
- * - search across the whole site (Ctrl+K or /), from assets/data/search-index.js, loaded on first use
+ * - search across the whole site (Ctrl+K or /), from assets/data/search-<part>.js, loaded on first use
+ *   (the journey you are on first, then the rest)
  * - small stores kept in the browser and synced with the account (review cards, mistakes, lab, prompts…)
  * - activity per day (for the streak and the heatmap), backup export/import
  * - the offline app (service worker), optional analytics and comments (assets/js/config.js) */
@@ -462,22 +463,50 @@
       .replace(/[^\w؀-ۿ$.#+-]+/g, ' ').trim();
   }
   S.norm = norm;
-  var INDEX = null, dlg = null, results = [], sel = 0;
-  function loadIndex(){
-    if(INDEX) return Promise.resolve(INDEX);
-    return (window.SITE_INDEX ? Promise.resolve() : S.loadScript('assets/data/search-index.js' + (S.version ? '?v=' + S.version : ''))).then(function(){
-      var extra = PAGES.filter(function(p){ return p.desc; }).map(function(p){ return ['pg', p.title, p.desc, p.href]; });
-      INDEX = (window.SITE_INDEX || []).concat(extra).map(function(r){
-        var title = r[1], snip = r[2];
-        var both = function(x){ return typeof x === 'object' && x ? (x.ar || '') + ' ' + (x.en || '') : (x || ''); };
-        return { k: r[0], t: title, s: snip, u: r[3], nt: ' ' + norm(both(title)), ns: ' ' + norm(both(snip)) };
-      });
-      return INDEX;
+  var dlg = null, results = [], sel = 0;
+  // The index comes in one file per journey plus «tools» (the other pages). A search on a journey page (or a view
+  // filtered to one, ?f=python) shows that part first; the other parts follow, so every journey stays searchable.
+  var PARTS = ['n8n', 'english', 'python', 'js', 'tools'], got = {}, INDEX = [], pending = null, failed = false;
+  function rows(list){
+    var both = function(x){ return typeof x === 'object' && x ? (x.ar || '') + ' ' + (x.en || '') : (x || ''); };
+    return list.map(function(r){ return { k: r[0], t: r[1], s: r[2], u: r[3], nt: ' ' + norm(both(r[1])), ns: ' ' + norm(both(r[2])) }; });
+  }
+  var pageRows = null;
+  function rebuild(){
+    if(!pageRows) pageRows = rows(PAGES.filter(function(p){ return p.desc; }).map(function(p){ return ['pg', p.title, p.desc, p.href]; }));
+    INDEX = [].concat.apply([], PARTS.map(function(p){ return got[p] || []; })).concat(pageRows);
+  }
+  function loadPart(p){
+    if(got[p]) return Promise.resolve();
+    return S.loadScript('assets/data/search-' + p + '.js' + (S.version ? '?v=' + S.version : '')).then(function(){
+      got[p] = rows((window.SITE_INDEX_PARTS || {})[p] || []);
+      rebuild();
+      runSearch();
     });
   }
+  function firstPart(){
+    var f = S.hashParams().p.f, id = S.page && S.page.id;
+    return PARTS.indexOf(id) !== -1 ? id : PARTS.indexOf(f) !== -1 ? f : null;
+  }
+  // → a promise that settles when every part has arrived; rejects when some could not be loaded (the next call retries)
+  function loadIndex(){
+    if(pending) return pending;
+    failed = false;
+    var one = function(p){ return loadPart(p).catch(function(){ failed = true; }); };
+    var first = firstPart();
+    pending = (first ? one(first) : Promise.resolve()).then(function(){ return Promise.all(PARTS.filter(function(p){ return p !== first; }).map(one)); })
+      .then(function(){
+        if(!failed) return INDEX;
+        pending = null;
+        throw new Error('search index');
+      });
+    return pending;
+  }
+  S.loadSearch = loadIndex;
+  function complete(){ return PARTS.every(function(p){ return got[p]; }); }
   S.search = function(q, limit){
     var words = norm(q).split(' ').filter(Boolean);
-    if(!words.length || !INDEX) return [];
+    if(!words.length || !INDEX.length) return [];
     var out = [];
     INDEX.forEach(function(r){
       var score = 0;
@@ -524,10 +553,8 @@
     if(dlg.showModal && !dlg.open) dlg.showModal(); else dlg.setAttribute('open', '');
     var input2 = dlg.querySelector('#siteQ');
     input2.focus(); input2.select();
-    dlg.querySelector('#siteRes').innerHTML = '<li class="search-empty">' + S.esc(S.B('بيحمّل الفهرس…', 'Loading the index…')) + '</li>';
-    loadIndex().then(runSearch, function(){
-      dlg.querySelector('#siteRes').innerHTML = '<li class="search-empty">' + S.esc(S.B('مش قادرين نحمّل فهرس البحث. جرّب تاني.', 'Could not load the search index. Try again.')) + '</li>';
-    });
+    loadIndex().then(runSearch, runSearch);
+    runSearch();
   }
   S.openSearch = openSearch;
   function closeSearch(){ if(dlg){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); } }
@@ -540,22 +567,29 @@
     }else location.href = u;
   }
   function runSearch(){
-    if(!dlg || !INDEX) return;
+    if(!dlg) return;
     var q = dlg.querySelector('#siteQ').value;
+    // a result the viewer moved to with the arrows stays selected when more parts arrive
+    var kept = sel > 0 && results[sel];
     results = q.trim() ? S.search(q, 40) : [];
+    var at = kept ? results.indexOf(kept) : -1;
+    sel = at === -1 ? 0 : at;
     paint();
   }
   function paint(){
     var ul = dlg.querySelector('#siteRes'), q = dlg.querySelector('#siteQ').value.trim();
     if(!q){ ul.innerHTML = '<li class="search-empty">' + S.esc(S.B('اكتب أي حاجة: webhook، past simple، Docker، مراجعة كود…', 'Type anything: webhook, past simple, Docker, code review…')) + '</li>'; return; }
-    if(!results.length){ ul.innerHTML = '<li class="search-empty">' + S.esc(S.B('مفيش نتايج. جرّب كلمة تانية أو بالإنجليزي.', 'No results. Try another word, or Arabic.')) + '</li>'; return; }
+    var note = complete() ? '' : failed && !pending ? S.B('تعذّر تحميل جزء من فهرس البحث. أغلق البحث وافتحه لتعيد المحاولة.', 'Part of the search index could not be loaded. Close the search and open it to try again.')
+      : S.B('جارٍ تحميل بقية فهرس البحث…', 'Loading the rest of the search index…');
+    var more = note ? '<li class="search-empty search-more" role="presentation">' + S.esc(note) + '</li>' : '';
+    if(!results.length){ ul.innerHTML = more || '<li class="search-empty">' + S.esc(S.B('مفيش نتايج. جرّب كلمة تانية أو بالإنجليزي.', 'No results. Try another word, or Arabic.')) + '</li>'; return; }
     ul.innerHTML = results.map(function(r, i){
       var k = KINDS[r.k] || ['', ''];
       var t = S.L(r.t), s = S.L(r.s);
       return '<li role="option" id="sr' + i + '" data-u="' + S.esc(S.L(r.u)) + '"' + (i === sel ? ' aria-selected="true" class="on"' : '') + '>' +
         '<span class="sk">' + S.esc(S.B(k[0], k[1])) + '</span><span class="st"' + (AR.test(t) ? '' : ' dir="auto"') + '>' + S.esc(t) + '</span>' +
         (s ? '<span class="ss">' + S.esc(s.length > 140 ? s.slice(0, 140) + '…' : s) + '</span>' : '') + '</li>';
-    }).join('');
+    }).join('') + more;
     dlg.querySelector('#siteQ').setAttribute('aria-activedescendant', 'sr' + sel);
     var on = ul.querySelector('.on'); if(on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
   }

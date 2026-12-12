@@ -124,7 +124,7 @@ After changing `tools/page.template.html`, rewrite every tool page with `node to
 
 | Command | Does |
 |---|---|
-| `npm run build` | Builds the week files from `content/<track>/src`, the search index and review deck (`assets/data/`), the sharing tags of every page + `sitemap.xml` (`tools/build_meta.js`), and `sw.js` |
+| `npm run build` | Builds the week files from `content/<track>/src`, the search index (one file per journey, plus one for the other pages: `assets/data/search-*.js`) and the review deck (`assets/data/deck.js`), the sharing tags of every page + `sitemap.xml` (`tools/build_meta.js`), and `sw.js` |
 | `npm test` | Old pages in both languages (jsdom), journey rules, content validation, every lab challenge against its solution (Python through the local `python`), every runnable example of the Python and JavaScript journeys (`tools/test_python_examples.js`; `tools/test_web_examples.js` runs browser examples in jsdom, Node.js/TypeScript examples with your Node, and parses the shown snippets), the tool pages and the search |
 | `npm run release` | Bumps `?v=` on every page (`tools/bump_version.js`), builds, tests |
 | `npm run links` | Checks every external link → `tools/links-report.md` (also runs every Monday on GitHub) |

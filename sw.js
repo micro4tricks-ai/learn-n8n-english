@@ -53,7 +53,11 @@ var FILES = [
 ];   // the shared shell, kept on install
 var LAZY = [
  "assets/data/deck.js?v=202611052",
- "assets/data/search-index.js?v=202611052",
+ "assets/data/search-english.js?v=202611052",
+ "assets/data/search-js.js?v=202611052",
+ "assets/data/search-n8n.js?v=202611052",
+ "assets/data/search-python.js?v=202611052",
+ "assets/data/search-tools.js?v=202611052",
  "assets/js/achieve.js?v=202611052",
  "assets/js/code-app.js?v=202611052",
  "assets/js/common-en.js?v=202611052",
