@@ -6,3 +6,4 @@ Thumbs.db
 tools/links-report.md
 tools/e2e-shots/
 dist/
+.lighthouseci/
