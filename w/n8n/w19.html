@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 19: الـ RAG وقواعد الـ vectors · أتمتة n8n</title>
-<meta name="description" content="تبني مساعد بيجاوب من مستندات عميلك بس (مش من خياله): تقسّم المستندات وتحوّلها embeddings وتخزّنها في vector store، وتسترجع الأجزاء المناسبة، وترد بمصادر، وتحدّث البيانات وتقيس الجودة.">
+<meta name="description" content="تبني مساعداً يجيب من مستندات عميلك فقط (وليس من خياله): تقسّم المستندات وتحوّلها إلى embeddings وتخزّنها في vector store، وتسترجع الأجزاء المناسبة، وترد بمصادر، وتحدّث البيانات وتقيس الجودة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w19.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w19.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w19.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w19.html">
 <meta property="og:title" content="الأسبوع 19: الـ RAG وقواعد الـ vectors · أتمتة n8n">
-<meta property="og:description" content="تبني مساعد بيجاوب من مستندات عميلك بس (مش من خياله): تقسّم المستندات وتحوّلها embeddings وتخزّنها في vector store، وتسترجع الأجزاء المناسبة، وترد بمصادر، وتحدّث البيانات وتقيس الجودة.">
+<meta property="og:description" content="تبني مساعداً يجيب من مستندات عميلك فقط (وليس من خياله): تقسّم المستندات وتحوّلها إلى embeddings وتخزّنها في vector store، وتسترجع الأجزاء المناسبة، وترد بمصادر، وتحدّث البيانات وتقيس الجودة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w19.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w19.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 19: الـ RAG وقواعد الـ vectors</h1>
-<p>تبني مساعد بيجاوب من مستندات عميلك بس (مش من خياله): تقسّم المستندات وتحوّلها embeddings وتخزّنها في vector store، وتسترجع الأجزاء المناسبة، وترد بمصادر، وتحدّث البيانات وتقيس الجودة.</p>
+<p>تبني مساعداً يجيب من مستندات عميلك فقط (وليس من خياله): تقسّم المستندات وتحوّلها إلى embeddings وتخزّنها في vector store، وتسترجع الأجزاء المناسبة، وترد بمصادر، وتحدّث البيانات وتقيس الجودة.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=19">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: فكرة الـ RAG</h2><p>تفهم إزاي الـ RAG بيخلّي الموديل يجاوب من بياناتك.</p><ul><li>ليه RAG</li><li>الـ embeddings</li><li>semantic search</li></ul></section>
-<section><h2>اليوم 2: إدخال المستندات</h2><p>تقسّم المستندات لأجزاء بمعلومات وصفية وتخزّنها.</p><ul><li>التقسيم</li><li>الـ metadata</li><li>مسار الإدخال</li></ul></section>
-<section><h2>اليوم 3: الـ vector stores</h2><p>تختار vector store مناسب للتجربة وللإنتاج.</p><ul><li>للتجربة</li><li>للإنتاج</li><li>نفس الـ embeddings</li></ul></section>
-<section><h2>اليوم 4: الاسترجاع والإجابة</h2><p>تسترجع أنسب الأجزاء وترد إجابة مبنية عليها بمصادر.</p><ul><li>الـ agent بأداة بحث</li><li>إجابة مبنية على المصادر</li><li>الجودة</li></ul></section>
-<section><h2>اليوم 5: التحديث والتقييم</h2><p>تحدّث البيانات لما المستندات تتغيّر، وتقيس جودة البحث والإجابات.</p><ul><li>البيانات القديمة</li><li>إعادة البناء</li><li>التقييم</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الخمس أيام، وسلّم مشروع الأسبوع، وخد الاختبار الأسبوعي. الأسبوع 20 بيفتح لما تجيب 70% أو أكتر.</p></section>
+<section><h2>اليوم 1: فكرة الـ RAG</h2><p>تفهم كيف يجعل الـ RAG الموديل يجيب من بياناتك.</p><ul><li>لماذا RAG</li><li>الـ embeddings</li><li>semantic search</li></ul></section>
+<section><h2>اليوم 2: إدخال المستندات</h2><p>تقسّم المستندات إلى أجزاء مع معلومات وصفية وتخزّنها.</p><ul><li>التقسيم</li><li>الـ metadata</li><li>مسار الإدخال</li></ul></section>
+<section><h2>اليوم 3: الـ vector stores</h2><p>تختار vector store مناسباً للتجربة وللإنتاج.</p><ul><li>للتجربة</li><li>للإنتاج</li><li>نفس الـ embeddings</li></ul></section>
+<section><h2>اليوم 4: الاسترجاع والإجابة</h2><p>تسترجع أنسب الأجزاء وترد بإجابة مبنية عليها مع المصادر.</p><ul><li>الـ agent بأداة بحث</li><li>إجابة مبنية على المصادر</li><li>الجودة</li></ul></section>
+<section><h2>اليوم 5: التحديث والتقييم</h2><p>تحدّث البيانات عندما تتغيّر المستندات، وتقيس جودة البحث والإجابات.</p><ul><li>البيانات القديمة</li><li>إعادة البناء</li><li>التقييم</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. يُفتح الأسبوع 20 عندما تحصل على 70% أو أكثر.</p></section>
 <nav><a href="w18.html">الأسبوع السابق</a> <a href="w20.html">الأسبوع التالي</a></nav>
 </main>
 </body>

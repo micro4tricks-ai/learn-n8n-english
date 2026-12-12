@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 43: أمان الويب بعمق · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تحمي تطبيقات JavaScript من الثغرات اللي بتعدّي من الأساسيات: XSS بكل سياقاته وCSP بـ nonces، ثغرات خاصة بـ JavaScript (prototype pollution، mass assignment، حقن NoSQL)، SSRF والتحويلات المفتوحة، سلسلة توريد npm، واختبار الأمان في CI ومراجعته.">
+<meta name="description" content="تحمي تطبيقات JavaScript من الثغرات التي تتجاوز الأساسيات: XSS بكل سياقاته وCSP بـ nonces، ثغرات خاصة بـ JavaScript (prototype pollution، mass assignment، حقن NoSQL)، SSRF والتحويلات المفتوحة، سلسلة توريد npm، واختبار الأمان في CI ومراجعته.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w43.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w43.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w43.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w43.html">
 <meta property="og:title" content="الأسبوع 43: أمان الويب بعمق · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تحمي تطبيقات JavaScript من الثغرات اللي بتعدّي من الأساسيات: XSS بكل سياقاته وCSP بـ nonces، ثغرات خاصة بـ JavaScript (prototype pollution، mass assignment، حقن NoSQL)، SSRF والتحويلات المفتوحة، سلسلة توريد npm، واختبار الأمان في CI ومراجعته.">
+<meta property="og:description" content="تحمي تطبيقات JavaScript من الثغرات التي تتجاوز الأساسيات: XSS بكل سياقاته وCSP بـ nonces، ثغرات خاصة بـ JavaScript (prototype pollution، mass assignment، حقن NoSQL)، SSRF والتحويلات المفتوحة، سلسلة توريد npm، واختبار الأمان في CI ومراجعته.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w43.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w43.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 43: أمان الويب بعمق</h1>
-<p>تحمي تطبيقات JavaScript من الثغرات اللي بتعدّي من الأساسيات: XSS بكل سياقاته وCSP بـ nonces، ثغرات خاصة بـ JavaScript (prototype pollution، mass assignment، حقن NoSQL)، SSRF والتحويلات المفتوحة، سلسلة توريد npm، واختبار الأمان في CI ومراجعته.</p>
+<p>تحمي تطبيقات JavaScript من الثغرات التي تتجاوز الأساسيات: XSS بكل سياقاته وCSP بـ nonces، ثغرات خاصة بـ JavaScript (prototype pollution، mass assignment، حقن NoSQL)، SSRF والتحويلات المفتوحة، سلسلة توريد npm، واختبار الأمان في CI ومراجعته.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=43">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: XSS بكل سياقاته</h2><p>الهروب الصح للمكان الصح.</p><ul><li>الأنواع والسياقات</li><li>HTML غني بأمان</li><li>CSP بـ nonces</li></ul></section>
-<section><h2>اليوم 2: ثغرات خاصة بـ JavaScript</h2><p>الثغرات اللي بتطلع من طبيعة اللغة.</p><ul><li>Prototype pollution</li><li>Mass assignment</li><li>حقن NoSQL والكود</li></ul></section>
-<section><h2>اليوم 3: SSRF والتحويلات</h2><p>سيرفرك ميتحولش لأداة في إيد حد.</p><ul><li>SSRF بـ BlockList</li><li>التحويلات المفتوحة</li><li>webhooks واردة</li></ul></section>
-<section><h2>اليوم 4: سلسلة توريد npm</h2><p>الحزم متبقاش باب خلفي.</p><ul><li>مخاطر الحزم</li><li>Subresource Integrity</li><li>السياسة في CI</li></ul></section>
+<section><h2>اليوم 1: XSS بكل سياقاته</h2><p>الهروب الصحيح للمكان الصحيح.</p><ul><li>الأنواع والسياقات</li><li>HTML غني بأمان</li><li>CSP بـ nonces</li></ul></section>
+<section><h2>اليوم 2: ثغرات خاصة بـ JavaScript</h2><p>الثغرات التي تنشأ من طبيعة اللغة.</p><ul><li>Prototype pollution</li><li>Mass assignment</li><li>حقن NoSQL والكود</li></ul></section>
+<section><h2>اليوم 3: SSRF والتحويلات</h2><p>لا يتحول خادمك إلى أداة في يد أحد.</p><ul><li>SSRF بـ BlockList</li><li>التحويلات المفتوحة</li><li>webhooks واردة</li></ul></section>
+<section><h2>اليوم 4: سلسلة توريد npm</h2><p>حتى لا تصبح الحزم باباً خلفياً.</p><ul><li>مخاطر الحزم</li><li>Subresource Integrity</li><li>السياسة في CI</li></ul></section>
 <section><h2>اليوم 5: اختبار الأمان ومراجعته</h2><p>الأمان جزء من كل PR.</p><ul><li>مسح الأسرار</li><li>اختبار ديناميكي</li><li>نموذج تهديد ومراجعة</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>تطبيقات JavaScript صعب اختراقها.</p></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>تطبيقات JavaScript يصعب اختراقها.</p></section>
 <nav><a href="w42.html">الأسبوع السابق</a> <a href="w44.html">الأسبوع التالي</a></nav>
 </main>
 </body>

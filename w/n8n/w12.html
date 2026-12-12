@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 12: الأخطاء والـ Sub-workflows · أتمتة n8n</title>
-<meta name="description" content="تبني workflows بتستحمل الأخطاء: تختار سلوك كل node عند الخطأ، وتعمل Error Workflow مركزي، وتقسّم الشغل لـ sub-workflows قابلة لإعادة الاستخدام، وتعمل debug للتنفيذات، وتحفظ الـ items اللي فشلت عشان تعيدها.">
+<meta name="description" content="تبني workflows تتحمل الأخطاء: تختار سلوك كل node عند الخطأ، وتنشئ Error Workflow مركزياً، وتقسّم العمل إلى sub-workflows قابلة لإعادة الاستخدام، وتنفّذ debug للتنفيذات، وتحفظ الـ items التي فشلت لكي تعيدها.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w12.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w12.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w12.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w12.html">
 <meta property="og:title" content="الأسبوع 12: الأخطاء والـ Sub-workflows · أتمتة n8n">
-<meta property="og:description" content="تبني workflows بتستحمل الأخطاء: تختار سلوك كل node عند الخطأ، وتعمل Error Workflow مركزي، وتقسّم الشغل لـ sub-workflows قابلة لإعادة الاستخدام، وتعمل debug للتنفيذات، وتحفظ الـ items اللي فشلت عشان تعيدها.">
+<meta property="og:description" content="تبني workflows تتحمل الأخطاء: تختار سلوك كل node عند الخطأ، وتنشئ Error Workflow مركزياً، وتقسّم العمل إلى sub-workflows قابلة لإعادة الاستخدام، وتنفّذ debug للتنفيذات، وتحفظ الـ items التي فشلت لكي تعيدها.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w12.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w12.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 12: الأخطاء والـ Sub-workflows</h1>
-<p>تبني workflows بتستحمل الأخطاء: تختار سلوك كل node عند الخطأ، وتعمل Error Workflow مركزي، وتقسّم الشغل لـ sub-workflows قابلة لإعادة الاستخدام، وتعمل debug للتنفيذات، وتحفظ الـ items اللي فشلت عشان تعيدها.</p>
+<p>تبني workflows تتحمل الأخطاء: تختار سلوك كل node عند الخطأ، وتنشئ Error Workflow مركزياً، وتقسّم العمل إلى sub-workflows قابلة لإعادة الاستخدام، وتنفّذ debug للتنفيذات، وتحفظ الـ items التي فشلت لكي تعيدها.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=12">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: سلوك الـ node عند الخطأ</h2><p>تختار بين Stop وContinue وerror output لكل node.</p><ul><li>3 اختيارات</li><li>فشل جزئي</li><li>إمتى Stop أحسن</li><li>أخطاء متوقعة ولا مفاجئة؟</li></ul></section>
-<section><h2>اليوم 2: Error Workflow مركزي</h2><p>تعمل workflow واحد بيستقبل أخطاء كل workflows وبيبعت تنبيه مفيد.</p><ul><li>الفكرة</li><li>التنبيه المفيد</li><li>alert fatigue</li><li>تنبيه مفيد من الـ Error Trigger</li></ul></section>
-<section><h2>اليوم 3: تصميم sub-workflows</h2><p>تقسّم workflow كبير لقطع صغيرة قابلة لإعادة الاستخدام بمدخلات ومخرجات واضحة.</p><ul><li>ليه sub-workflows</li><li>المدخلات والمخرجات</li><li>تستنى ولا لأ</li><li>عقد الـ sub-workflow</li></ul></section>
-<section><h2>اليوم 4: الـ debug في التنفيذات</h2><p>تلاقي سبب أي فشل من Executions، وتعيد التنفيذ، وتستخدم إعدادات الحفظ صح.</p><ul><li>اقرا التنفيذ</li><li>Retry وDebug in editor</li><li>إعدادات الحفظ</li><li>Custom Execution Data للبحث</li></ul></section>
-<section><h2>اليوم 5: الاعتمادية والإعادة</h2><p>تبني workflow تقدر تعيد تشغيل الفاشل فيه من غير تكرار، وتختبره ببيانات تجربة.</p><ul><li>dead letter</li><li>الإعادة من غير تكرار</li><li>بيانات تجربة</li><li>إعادة التشغيل الآمنة</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر التالت والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وخد الاختبار. الأسبوع 13 بيفتح لما تجيب 70% أو أكتر.</p></section>
+<section><h2>اليوم 1: سلوك الـ node عند الخطأ</h2><p>تختار بين Stop وContinue وerror output لكل node.</p><ul><li>3 اختيارات</li><li>فشل جزئي</li><li>متى يكون Stop أفضل</li><li>أخطاء متوقعة أم مفاجئة؟</li></ul></section>
+<section><h2>اليوم 2: Error Workflow مركزي</h2><p>تنشئ workflow واحداً يستقبل أخطاء كل الـ workflows ويرسل تنبيهاً مفيداً.</p><ul><li>الفكرة</li><li>التنبيه المفيد</li><li>alert fatigue</li><li>تنبيه مفيد من الـ Error Trigger</li></ul></section>
+<section><h2>اليوم 3: تصميم sub-workflows</h2><p>تقسّم workflow كبيراً إلى قطع صغيرة قابلة لإعادة الاستخدام بمدخلات ومخرجات واضحة.</p><ul><li>لماذا sub-workflows</li><li>المدخلات والمخرجات</li><li>تنتظر أم لا</li><li>عقد الـ sub-workflow</li></ul></section>
+<section><h2>اليوم 4: الـ debug في التنفيذات</h2><p>تجد سبب أي فشل من Executions، وتعيد التنفيذ، وتستخدم إعدادات الحفظ بشكل صحيح.</p><ul><li>اقرأ التنفيذ</li><li>Retry وDebug in editor</li><li>إعدادات الحفظ</li><li>Custom Execution Data للبحث</li></ul></section>
+<section><h2>اليوم 5: الاعتمادية والإعادة</h2><p>تبني workflow تقدر أن تعيد تشغيل الفاشل فيه من غير تكرار، وتختبره ببيانات تجريبية.</p><ul><li>dead letter</li><li>الإعادة من غير تكرار</li><li>بيانات تجريبية</li><li>إعادة التشغيل الآمنة</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الثالث والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وأدِّ الاختبار. الأسبوع 13 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
 <nav><a href="w11.html">الأسبوع السابق</a> <a href="w13.html">الأسبوع التالي</a></nav>
 </main>
 </body>

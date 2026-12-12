@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 14: الملفات: CSV وExcel وPDF · أتمتة n8n</title>
-<meta name="description" content="تتعامل مع أي ملف يوصلك: تقرا وتكتب CSV وExcel من غير مشاكل encoding أو تواريخ، وتطلّع نص من PDF (حتى المصوّر)، وتعمل PDF من HTML، وتخزّن الملفات في Drive أو S3 أو FTP.">
+<meta name="description" content="تتعامل مع أي ملف يصلك: تقرأ وتكتب CSV وExcel من غير مشاكل encoding أو تواريخ، وتستخرج النص من PDF (حتى المصوّر)، وتنشئ PDF من HTML، وتخزّن الملفات في Drive أو S3 أو FTP.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w14.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w14.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w14.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w14.html">
 <meta property="og:title" content="الأسبوع 14: الملفات: CSV وExcel وPDF · أتمتة n8n">
-<meta property="og:description" content="تتعامل مع أي ملف يوصلك: تقرا وتكتب CSV وExcel من غير مشاكل encoding أو تواريخ، وتطلّع نص من PDF (حتى المصوّر)، وتعمل PDF من HTML، وتخزّن الملفات في Drive أو S3 أو FTP.">
+<meta property="og:description" content="تتعامل مع أي ملف يصلك: تقرأ وتكتب CSV وExcel من غير مشاكل encoding أو تواريخ، وتستخرج النص من PDF (حتى المصوّر)، وتنشئ PDF من HTML، وتخزّن الملفات في Drive أو S3 أو FTP.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w14.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w14.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 14: الملفات: CSV وExcel وPDF</h1>
-<p>تتعامل مع أي ملف يوصلك: تقرا وتكتب CSV وExcel من غير مشاكل encoding أو تواريخ، وتطلّع نص من PDF (حتى المصوّر)، وتعمل PDF من HTML، وتخزّن الملفات في Drive أو S3 أو FTP.</p>
+<p>تتعامل مع أي ملف يصلك: تقرأ وتكتب CSV وExcel من غير مشاكل encoding أو تواريخ، وتستخرج النص من PDF (حتى المصوّر)، وتنشئ PDF من HTML، وتخزّن الملفات في Drive أو S3 أو FTP.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=14">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الملفات في n8n</h2><p>تفهم إزاي n8n بيمسك الملفات، وتقرا وتكتب من الديسك.</p><ul><li>binary = ملف</li><li>الديسك</li><li>الذاكرة</li></ul></section>
-<section><h2>اليوم 2: CSV من غير مشاكل</h2><p>تقرا وتكتب CSV صح: الفاصل، والـ encoding، والعلامات، والأمان.</p><ul><li>الفاصل والـ encoding</li><li>العلامات والفواصل جوه القيم</li><li>CSV injection</li></ul></section>
-<section><h2>اليوم 3: Excel</h2><p>تقرا وتكتب XLSX: الـ sheets، والتواريخ، والأعمدة.</p><ul><li>قراءة XLSX</li><li>التواريخ في Excel</li><li>كتابة XLSX</li></ul></section>
-<section><h2>اليوم 4: PDF</h2><p>تطلّع نص من PDF، وتعرف تتعامل مع المصوّر، وتعمل PDF من HTML.</p><ul><li>النص من PDF</li><li>PDF مصوّر</li><li>عمل PDF</li></ul></section>
+<section><h2>اليوم 1: الملفات في n8n</h2><p>تفهم كيف يتعامل n8n مع الملفات، وتقرأ وتكتب من القرص.</p><ul><li>binary = ملف</li><li>القرص</li><li>الذاكرة</li></ul></section>
+<section><h2>اليوم 2: CSV من غير مشاكل</h2><p>تقرأ وتكتب CSV بشكل صحيح: الفاصل، والـ encoding، والعلامات، والأمان.</p><ul><li>الفاصل والـ encoding</li><li>العلامات والفواصل داخل القيم</li><li>CSV injection</li></ul></section>
+<section><h2>اليوم 3: Excel</h2><p>تقرأ وتكتب XLSX: الـ sheets، والتواريخ، والأعمدة.</p><ul><li>قراءة XLSX</li><li>التواريخ في Excel</li><li>كتابة XLSX</li></ul></section>
+<section><h2>اليوم 4: PDF</h2><p>تستخرج النص من PDF، وتعرف كيف تتعامل مع المصوّر، وتنشئ PDF من HTML.</p><ul><li>النص من PDF</li><li>PDF مصوّر</li><li>إنشاء PDF</li></ul></section>
 <section><h2>اليوم 5: التخزين السحابي</h2><p>ترفع وتنزّل وتنظّم ملفات في Google Drive وS3 وFTP.</p><ul><li>Google Drive</li><li>S3 وobject storage</li><li>FTP وSFTP</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الخمس أيام، وسلّم مشروع الأسبوع، وخد الاختبار الأسبوعي. الأسبوع 15 بيفتح لما تجيب 70% أو أكتر.</p></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 15 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
 <nav><a href="w13.html">الأسبوع السابق</a> <a href="w15.html">الأسبوع التالي</a></nav>
 </main>
 </body>

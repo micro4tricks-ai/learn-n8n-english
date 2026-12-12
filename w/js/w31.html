@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 31: مكوّنات واجهة من غير Framework · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تبني واجهات من قطع صغيرة قابلة لإعادة الاستخدام بالمتصفح نفسه: نمط state ← render، الـ store والاشتراك، Web Components بـ custom elements وshadow DOM وslots، أحداث مخصصة، وstate machines — وتفهم الأفكار اللي React وغيره مبنيين عليها.">
+<title>الأسبوع 31: مكوّنات واجهة دون Framework · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تبني واجهات من قطع صغيرة قابلة لإعادة الاستخدام بالمتصفح نفسه: نمط state ← render، الـ store والاشتراك، Web Components بـ custom elements وshadow DOM وslots، أحداث مخصصة، وstate machines — وتفهم الأفكار التي بُني عليها React وغيره.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w31.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w31.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w31.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w31.html">
-<meta property="og:title" content="الأسبوع 31: مكوّنات واجهة من غير Framework · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تبني واجهات من قطع صغيرة قابلة لإعادة الاستخدام بالمتصفح نفسه: نمط state ← render، الـ store والاشتراك، Web Components بـ custom elements وshadow DOM وslots، أحداث مخصصة، وstate machines — وتفهم الأفكار اللي React وغيره مبنيين عليها.">
+<meta property="og:title" content="الأسبوع 31: مكوّنات واجهة دون Framework · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تبني واجهات من قطع صغيرة قابلة لإعادة الاستخدام بالمتصفح نفسه: نمط state ← render، الـ store والاشتراك، Web Components بـ custom elements وshadow DOM وslots، أحداث مخصصة، وstate machines — وتفهم الأفكار التي بُني عليها React وغيره.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w31.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w31.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 31: مكوّنات واجهة من غير Framework</h1>
-<p>تبني واجهات من قطع صغيرة قابلة لإعادة الاستخدام بالمتصفح نفسه: نمط state ← render، الـ store والاشتراك، Web Components بـ custom elements وshadow DOM وslots، أحداث مخصصة، وstate machines — وتفهم الأفكار اللي React وغيره مبنيين عليها.</p>
+<h1>الأسبوع 31: مكوّنات واجهة دون Framework</h1>
+<p>تبني واجهات من قطع صغيرة قابلة لإعادة الاستخدام بالمتصفح نفسه: نمط state ← render، الـ store والاشتراك، Web Components بـ custom elements وshadow DOM وslots، أحداث مخصصة، وstate machines — وتفهم الأفكار التي بُني عليها React وغيره.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=31">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: state ← render</h2><p>الواجهة دايمًا انعكاس للبيانات.</p><ul><li>الفكرة الأساسية</li><li>derived state</li><li>أمان في الـ render</li></ul></section>
-<section><h2>اليوم 2: store بسيط</h2><p>أجزاء كتير من الواجهة تشارك نفس البيانات.</p><ul><li>subscribe</li><li>تحديثات immutable</li><li>حفظ الـ store</li></ul></section>
-<section><h2>اليوم 3: Web Components</h2><p>تعمل عنصر HTML بتاعك يشتغل في أي صفحة أو framework.</p><ul><li>custom element</li><li>attributes بتتراقب</li><li>shadow DOM وslots</li></ul></section>
-<section><h2>اليوم 4: الأحداث بين المكوّنات</h2><p>المكوّنات تتكلم مع بعض من غير ما تعتمد على بعض.</p><ul><li>CustomEvent</li><li>event bus</li><li>state machine</li></ul></section>
-<section><h2>اليوم 5: مكوّنات حقيقية بجودة</h2><p>مكوّن متاح للكل وقابل للاختبار وسهل الاستخدام.</p><ul><li>واجهة المكوّن</li><li>إمكانية الوصول في المكوّنات</li><li>اختبار المكوّنات</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>تطبيق صغير كامل من مكوّنات بتاعتك.</p></section>
+<section><h2>اليوم 1: state ← render</h2><p>الواجهة دائماً انعكاس للبيانات.</p><ul><li>الفكرة الأساسية</li><li>derived state</li><li>الأمان في الـ render</li></ul></section>
+<section><h2>اليوم 2: store بسيط</h2><p>أجزاء كثيرة من الواجهة تشترك في البيانات نفسها.</p><ul><li>subscribe</li><li>تحديثات immutable</li><li>حفظ الـ store</li></ul></section>
+<section><h2>اليوم 3: Web Components</h2><p>تنشئ عنصر HTML خاصاً بك يعمل في أي صفحة أو framework.</p><ul><li>custom element</li><li>attributes تحت المراقبة</li><li>shadow DOM وslots</li></ul></section>
+<section><h2>اليوم 4: الأحداث بين المكوّنات</h2><p>المكوّنات تتواصل دون أن يعتمد بعضها على بعض.</p><ul><li>CustomEvent</li><li>event bus</li><li>state machine</li></ul></section>
+<section><h2>اليوم 5: مكوّنات حقيقية بجودة</h2><p>مكوّن متاح للجميع وقابل للاختبار وسهل الاستخدام.</p><ul><li>واجهة المكوّن</li><li>إمكانية الوصول في المكوّنات</li><li>اختبار المكوّنات</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>تطبيق صغير كامل من مكوّنات خاصة بك.</p></section>
 <nav><a href="w30.html">الأسبوع السابق</a> <a href="w32.html">الأسبوع التالي</a></nav>
 </main>
 </body>

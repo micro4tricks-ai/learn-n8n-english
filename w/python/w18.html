@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 18: SQL وsqlite3 · بايثون للأتمتة والويب</title>
-<meta name="description" content="تخزّن بياناتك في قاعدة بيانات حقيقية بدل ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل بيانات من CSV للقاعدة والعكس — نفس المهارة اللي هتستخدمها مع Postgres في n8n.">
+<meta name="description" content="تخزّن بياناتك في قاعدة بيانات حقيقية بدلاً من ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل البيانات من CSV إلى القاعدة والعكس — المهارة نفسها التي ستستخدمها مع Postgres في n8n.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w18.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
 <meta property="og:title" content="الأسبوع 18: SQL وsqlite3 · بايثون للأتمتة والويب">
-<meta property="og:description" content="تخزّن بياناتك في قاعدة بيانات حقيقية بدل ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل بيانات من CSV للقاعدة والعكس — نفس المهارة اللي هتستخدمها مع Postgres في n8n.">
+<meta property="og:description" content="تخزّن بياناتك في قاعدة بيانات حقيقية بدلاً من ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل البيانات من CSV إلى القاعدة والعكس — المهارة نفسها التي ستستخدمها مع Postgres في n8n.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w18.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 18: SQL وsqlite3</h1>
-<p>تخزّن بياناتك في قاعدة بيانات حقيقية بدل ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل بيانات من CSV للقاعدة والعكس — نفس المهارة اللي هتستخدمها مع Postgres في n8n.</p>
+<p>تخزّن بياناتك في قاعدة بيانات حقيقية بدلاً من ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل البيانات من CSV إلى القاعدة والعكس — المهارة نفسها التي ستستخدمها مع Postgres في n8n.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=18">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أول قاعدة بيانات وأول SELECT</h2><p>تفهم الجداول والصفوف والأعمدة، وتعمل قاعدة SQLite بـ Python، وتكتب CREATE وINSERT وSELECT بـ WHERE وORDER BY وLIMIT.</p><ul><li>ليه قاعدة بيانات؟</li><li>SELECT بشروط وترتيب</li><li>fetchone وfetchall وUPDATE وDELETE</li></ul></section>
-<section><h2>اليوم 2: Python وSQL بأمان</h2><p>تبعت قيم للـ SQL بالـ parameters (مش f-string) عشان تمنع SQL injection، وتستخدم executemany والـ transactions وcommit وrollback، وترجّع الصفوف كـ dicts.</p><ul><li>الـ parameters وSQL injection</li><li>executemany والـ transactions</li><li>صفوف كـ dicts</li></ul></section>
-<section><h2>اليوم 3: التجميع والـ JOIN</h2><p>تلخّص بـ COUNT وSUM وAVG وGROUP BY وHAVING، وتربط جداول بـ JOIN وLEFT JOIN، وتكتب استعلامات بخطوات بـ WITH (CTE)، وتتعامل مع التواريخ في SQLite.</p><ul><li>GROUP BY وHAVING</li><li>JOIN وLEFT JOIN</li><li>WITH والتواريخ</li></ul></section>
-<section><h2>اليوم 4: تصميم الجداول</h2><p>تصمم جداول صح: مفتاح أساسي، ومفاتيح أجنبية، وقيود (NOT NULL وUNIQUE وCHECK)، وindexes للسرعة، وتفصل البيانات المكررة (normalization)، وتعمل upsert وترقية للقاعدة.</p><ul><li>المفاتيح والقيود</li><li>normalization وindexes</li><li>upsert وترقية القاعدة</li></ul></section>
-<section><h2>اليوم 5: من الملفات للقاعدة والعكس، وما بعد SQLite</h2><p>تنقل CSV وExcel لـ SQLite وتطلّع تقارير منها، وتعرف pandas مع SQL، وSQLAlchemy، وامتى تنقل لـ Postgres (اللي n8n بيستخدمه).</p><ul><li>CSV → SQLite → تقرير</li><li>pandas مع SQL (لمحة)</li><li>SQLAlchemy وPostgres</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تنقل مشروع حقيقي من ملفات لقاعدة بيانات مصممة صح، وتعدّي الاختبار.</p></section>
+<section><h2>اليوم 1: أول قاعدة بيانات وأول SELECT</h2><p>تفهم الجداول والصفوف والأعمدة، وتنشئ قاعدة SQLite بـ Python، وتكتب CREATE وINSERT وSELECT بـ WHERE وORDER BY وLIMIT.</p><ul><li>لماذا قاعدة البيانات؟</li><li>SELECT بشروط وترتيب</li><li>fetchone وfetchall وUPDATE وDELETE</li></ul></section>
+<section><h2>اليوم 2: Python وSQL بأمان</h2><p>ترسل القيم إلى الـ SQL بالـ parameters (لا f-string) لتمنع SQL injection، وتستخدم executemany والـ transactions وcommit وrollback، وتُرجع الصفوف على شكل dicts.</p><ul><li>الـ parameters وSQL injection</li><li>executemany والـ transactions</li><li>صفوف على شكل dicts</li></ul></section>
+<section><h2>اليوم 3: التجميع والـ JOIN</h2><p>تلخّص بـ COUNT وSUM وAVG وGROUP BY وHAVING، وتربط الجداول بـ JOIN وLEFT JOIN، وتكتب استعلامات على خطوات بـ WITH (CTE)، وتتعامل مع التواريخ في SQLite.</p><ul><li>GROUP BY وHAVING</li><li>JOIN وLEFT JOIN</li><li>WITH والتواريخ</li></ul></section>
+<section><h2>اليوم 4: تصميم الجداول</h2><p>تصمم الجداول بشكل صحيح: مفتاح أساسي، ومفاتيح أجنبية، وقيود (NOT NULL وUNIQUE وCHECK)، وindexes للسرعة، وتفصل البيانات المكررة (normalization)، وتنفّذ upsert وترقية القاعدة.</p><ul><li>المفاتيح والقيود</li><li>normalization وindexes</li><li>upsert وترقية القاعدة</li></ul></section>
+<section><h2>اليوم 5: من الملفات إلى القاعدة والعكس، وما بعد SQLite</h2><p>تنقل CSV وExcel إلى SQLite وتُخرج تقارير منها، وتعرف pandas مع SQL، وSQLAlchemy، ومتى تنتقل إلى Postgres (الذي يستخدمه n8n).</p><ul><li>CSV → SQLite → تقرير</li><li>pandas مع SQL (لمحة)</li><li>SQLAlchemy وPostgres</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تنقل مشروعاً حقيقياً من الملفات إلى قاعدة بيانات مصممة بشكل صحيح، وتجتاز الاختبار.</p></section>
 <nav><a href="w17.html">الأسبوع السابق</a> <a href="w19.html">الأسبوع التالي</a></nav>
 </main>
 </body>

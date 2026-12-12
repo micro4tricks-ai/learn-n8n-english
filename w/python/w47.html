@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 47: المراقبة والصيانة · بايثون للأتمتة والويب</title>
-<meta name="description" content="تعرف اللي بيحصل جوه أنظمتك قبل ما العميل يقولك: لوج منظم بمعرّف لكل طلب، مقاييس بالشكل اللي Prometheus بيفهمه، تتبع موزّع بـ OpenTelemetry، SLOs وميزانية أخطاء وتنبيهات على الأعراض، وصيانة مستمرة (نسخ Python، الديون التقنية، الحوادث والـ postmortems).">
+<meta name="description" content="تعرف ما يحدث داخل أنظمتك قبل أن يخبرك العميل: لوج منظم بمعرّف لكل طلب، ومقاييس بالشكل الذي يفهمه Prometheus، وتتبع موزّع بـ OpenTelemetry، وSLOs وميزانية أخطاء وتنبيهات على الأعراض، وصيانة مستمرة (نسخ Python، الديون التقنية، الحوادث والـ postmortems).">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w47.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w47.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w47.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w47.html">
 <meta property="og:title" content="الأسبوع 47: المراقبة والصيانة · بايثون للأتمتة والويب">
-<meta property="og:description" content="تعرف اللي بيحصل جوه أنظمتك قبل ما العميل يقولك: لوج منظم بمعرّف لكل طلب، مقاييس بالشكل اللي Prometheus بيفهمه، تتبع موزّع بـ OpenTelemetry، SLOs وميزانية أخطاء وتنبيهات على الأعراض، وصيانة مستمرة (نسخ Python، الديون التقنية، الحوادث والـ postmortems).">
+<meta property="og:description" content="تعرف ما يحدث داخل أنظمتك قبل أن يخبرك العميل: لوج منظم بمعرّف لكل طلب، ومقاييس بالشكل الذي يفهمه Prometheus، وتتبع موزّع بـ OpenTelemetry، وSLOs وميزانية أخطاء وتنبيهات على الأعراض، وصيانة مستمرة (نسخ Python، الديون التقنية، الحوادث والـ postmortems).">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w47.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w47.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 47: المراقبة والصيانة</h1>
-<p>تعرف اللي بيحصل جوه أنظمتك قبل ما العميل يقولك: لوج منظم بمعرّف لكل طلب، مقاييس بالشكل اللي Prometheus بيفهمه، تتبع موزّع بـ OpenTelemetry، SLOs وميزانية أخطاء وتنبيهات على الأعراض، وصيانة مستمرة (نسخ Python، الديون التقنية، الحوادث والـ postmortems).</p>
+<p>تعرف ما يحدث داخل أنظمتك قبل أن يخبرك العميل: لوج منظم بمعرّف لكل طلب، ومقاييس بالشكل الذي يفهمه Prometheus، وتتبع موزّع بـ OpenTelemetry، وSLOs وميزانية أخطاء وتنبيهات على الأعراض، وصيانة مستمرة (نسخ Python، الديون التقنية، الحوادث والـ postmortems).</p>
 <p><a class="link-btn" href="../../python.html#journey?w=47">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: لوج منظم</h2><p>لوج تقدر تدوّر فيه وتربطه بطلب.</p><ul><li>JSON مش نص حر</li><li>معرّف لكل طلب</li><li>مستويات وإحتفاظ</li></ul></section>
-<section><h2>اليوم 2: المقاييس</h2><p>أرقام بتوريك صحة النظام في نظرة.</p><ul><li>أنواع المقاييس</li><li>RED والإشارات الذهبية</li><li>في التطبيق</li></ul></section>
-<section><h2>اليوم 3: التتبع الموزّع</h2><p>تشوف طلب واحد عبر كل الخدمات.</p><ul><li>Spans</li><li>OpenTelemetry</li><li>trace context</li></ul></section>
-<section><h2>اليوم 4: SLOs والتنبيهات</h2><p>تنبيهات قليلة ومهمة.</p><ul><li>SLI وSLO</li><li>التنبيه على الأعراض</li><li>فحوصات من برّه</li></ul></section>
-<section><h2>اليوم 5: الحوادث والصيانة</h2><p>نظام بيفضل صحي سنين.</p><ul><li>الحادثة والـ postmortem</li><li>نسخ Python والمكتبات</li><li>الديون التقنية</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>أنظمة بتتراقب وبتتصان باحتراف.</p></section>
+<section><h2>اليوم 1: لوج منظم</h2><p>لوج تستطيع البحث فيه وربطه بطلب.</p><ul><li>JSON لا نص حر</li><li>معرّف لكل طلب</li><li>المستويات والاحتفاظ</li></ul></section>
+<section><h2>اليوم 2: المقاييس</h2><p>أرقام تريك صحة النظام بنظرة.</p><ul><li>أنواع المقاييس</li><li>RED والإشارات الذهبية</li><li>في التطبيق</li></ul></section>
+<section><h2>اليوم 3: التتبع الموزّع</h2><p>ترى طلباً واحداً عبر كل الخدمات.</p><ul><li>Spans</li><li>OpenTelemetry</li><li>trace context</li></ul></section>
+<section><h2>اليوم 4: SLOs والتنبيهات</h2><p>تنبيهات قليلة ومهمة.</p><ul><li>SLI وSLO</li><li>التنبيه على الأعراض</li><li>فحوصات من الخارج</li></ul></section>
+<section><h2>اليوم 5: الحوادث والصيانة</h2><p>نظام يبقى سليماً سنين.</p><ul><li>الحادثة والـ postmortem</li><li>نسخ Python والمكتبات</li><li>الديون التقنية</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>أنظمة تُراقَب وتُصان باحتراف.</p></section>
 <nav><a href="w46.html">الأسبوع السابق</a> <a href="w48.html">الأسبوع التالي</a></nav>
 </main>
 </body>

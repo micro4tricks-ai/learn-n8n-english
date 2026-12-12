@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 30: PostgreSQL وSQLAlchemy والـ migrations · بايثون للأتمتة والويب</title>
-<meta name="description" content="تشتغل مع PostgreSQL من بايثون بطريقة إنتاج: اتصالات آمنة ومجمّعة، تصميم جداول بقيود وأنواع صح، SQLAlchemy 2.0، تغييرات الجداول بـ Alembic من غير توقف، وأداء بالفهارس وEXPLAIN.">
+<meta name="description" content="تعمل مع PostgreSQL من بايثون بطريقة إنتاجية: اتصالات آمنة ومجمّعة، وتصميم جداول بقيود وأنواع صحيحة، وSQLAlchemy 2.0، وتغييرات الجداول بـ Alembic دون توقف، وأداء بالفهارس وEXPLAIN.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w30.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w30.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w30.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w30.html">
 <meta property="og:title" content="الأسبوع 30: PostgreSQL وSQLAlchemy والـ migrations · بايثون للأتمتة والويب">
-<meta property="og:description" content="تشتغل مع PostgreSQL من بايثون بطريقة إنتاج: اتصالات آمنة ومجمّعة، تصميم جداول بقيود وأنواع صح، SQLAlchemy 2.0، تغييرات الجداول بـ Alembic من غير توقف، وأداء بالفهارس وEXPLAIN.">
+<meta property="og:description" content="تعمل مع PostgreSQL من بايثون بطريقة إنتاجية: اتصالات آمنة ومجمّعة، وتصميم جداول بقيود وأنواع صحيحة، وSQLAlchemy 2.0، وتغييرات الجداول بـ Alembic دون توقف، وأداء بالفهارس وEXPLAIN.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w30.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w30.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 30: PostgreSQL وSQLAlchemy والـ migrations</h1>
-<p>تشتغل مع PostgreSQL من بايثون بطريقة إنتاج: اتصالات آمنة ومجمّعة، تصميم جداول بقيود وأنواع صح، SQLAlchemy 2.0، تغييرات الجداول بـ Alembic من غير توقف، وأداء بالفهارس وEXPLAIN.</p>
+<p>تعمل مع PostgreSQL من بايثون بطريقة إنتاجية: اتصالات آمنة ومجمّعة، وتصميم جداول بقيود وأنواع صحيحة، وSQLAlchemy 2.0، وتغييرات الجداول بـ Alembic دون توقف، وأداء بالفهارس وEXPLAIN.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=30">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: PostgreSQL من بايثون</h2><p>تتصل وتستعلم بأمان وبكفاءة.</p><ul><li>psycopg 3</li><li>الاستعلام المعامَل</li><li>connection pool</li></ul></section>
-<section><h2>اليوم 2: تصميم الجداول</h2><p>تخلّي قاعدة البيانات نفسها تمنع البيانات الغلط.</p><ul><li>الأنواع الصح</li><li>القيود</li><li>jsonb بحكمة</li></ul></section>
-<section><h2>اليوم 3: SQLAlchemy 2.0</h2><p>تكتب نماذج وقراءات بالأسلوب الحديث المكتوب بأنواع.</p><ul><li>نماذج بـ Mapped</li><li>Session وselect</li><li>العلاقات من غير N+1</li></ul></section>
-<section><h2>اليوم 4: الـ migrations بـ Alembic</h2><p>تغيّر شكل الجداول في الإنتاج بأمان ومن غير توقف.</p><ul><li>ليه migrations</li><li>autogenerate بحذر</li><li>تغيير من غير توقف</li></ul></section>
-<section><h2>اليوم 5: الأداء في قاعدة البيانات</h2><p>تعرف ليه الاستعلام بطيء وتصلّحه.</p><ul><li>EXPLAIN ANALYZE</li><li>index ليه تمن</li><li>إدخال بالجملة</li></ul></section>
+<section><h2>اليوم 1: PostgreSQL من بايثون</h2><p>تتصل وتستعلم بأمان وكفاءة.</p><ul><li>psycopg 3</li><li>الاستعلام المعامَل</li><li>connection pool</li></ul></section>
+<section><h2>اليوم 2: تصميم الجداول</h2><p>تجعل قاعدة البيانات نفسها تمنع البيانات الخاطئة.</p><ul><li>الأنواع الصحيحة</li><li>القيود</li><li>jsonb بحكمة</li></ul></section>
+<section><h2>اليوم 3: SQLAlchemy 2.0</h2><p>تكتب النماذج والقراءات بالأسلوب الحديث المكتوب بالأنواع.</p><ul><li>نماذج بـ Mapped</li><li>Session وselect</li><li>العلاقات بدون N+1</li></ul></section>
+<section><h2>اليوم 4: الـ migrations بـ Alembic</h2><p>تغيّر شكل الجداول في الإنتاج بأمان ودون توقف.</p><ul><li>لماذا migrations</li><li>autogenerate بحذر</li><li>تغيير دون توقف</li></ul></section>
+<section><h2>اليوم 5: الأداء في قاعدة البيانات</h2><p>تعرف لماذا الاستعلام بطيء وتصلحه.</p><ul><li>EXPLAIN ANALYZE</li><li>index له ثمن</li><li>إدخال بالجملة</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>طبقة بيانات PostgreSQL جاهزة للإنتاج.</p></section>
 <nav><a href="w29.html">الأسبوع السابق</a> <a href="w31.html">الأسبوع التالي</a></nav>
 </main>

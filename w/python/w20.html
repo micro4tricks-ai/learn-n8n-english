@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 20: الرسوم والتقارير والجدولة ومشروع الشهر · بايثون للأتمتة والويب</title>
-<meta name="description" content="ترسم رسوم بيانية واضحة بـ matplotlib وpandas تحطها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات صح، وتحوّل سكربتك لأداة سطر أوامر بـ argparse، وتخليه يشتغل لوحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعهم في مشروع الشهر الخامس: التقرير الشهري الأوتوماتيك.">
+<meta name="description" content="ترسم رسوماً بيانية واضحة بـ matplotlib وpandas تضعها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات بشكل صحيح، وتحوّل سكربتك إلى أداة سطر أوامر بـ argparse، وتجعله يعمل وحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعها في مشروع الشهر الخامس: التقرير الشهري التلقائي.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w20.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <meta property="og:title" content="الأسبوع 20: الرسوم والتقارير والجدولة ومشروع الشهر · بايثون للأتمتة والويب">
-<meta property="og:description" content="ترسم رسوم بيانية واضحة بـ matplotlib وpandas تحطها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات صح، وتحوّل سكربتك لأداة سطر أوامر بـ argparse، وتخليه يشتغل لوحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعهم في مشروع الشهر الخامس: التقرير الشهري الأوتوماتيك.">
+<meta property="og:description" content="ترسم رسوماً بيانية واضحة بـ matplotlib وpandas تضعها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات بشكل صحيح، وتحوّل سكربتك إلى أداة سطر أوامر بـ argparse، وتجعله يعمل وحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعها في مشروع الشهر الخامس: التقرير الشهري التلقائي.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w20.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 20: الرسوم والتقارير والجدولة ومشروع الشهر</h1>
-<p>ترسم رسوم بيانية واضحة بـ matplotlib وpandas تحطها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات صح، وتحوّل سكربتك لأداة سطر أوامر بـ argparse، وتخليه يشتغل لوحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعهم في مشروع الشهر الخامس: التقرير الشهري الأوتوماتيك.</p>
+<p>ترسم رسوماً بيانية واضحة بـ matplotlib وpandas تضعها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات بشكل صحيح، وتحوّل سكربتك إلى أداة سطر أوامر بـ argparse، وتجعله يعمل وحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعها في مشروع الشهر الخامس: التقرير الشهري التلقائي.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=20">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: matplotlib: أول رسم بياني</h2><p>ترسم bar وline بعناوين وتسميات، وتحفظها PNG، وتعرف إزاي تتعامل مع العربي في الرسوم.</p><ul><li>figure وaxes وsavefig</li><li>خط بالتواريخ</li><li>العربي في الرسوم</li></ul></section>
-<section><h2>اليوم 2: رسوم pandas والتصميم الواضح</h2><p>ترسم من DataFrame مباشرة، وتختار نوع الرسم الصح، وتكتب القيم على الأعمدة، وتعمل لوحة من كذا رسم، وتحط الرسم في تقرير HTML وإيميل.</p><ul><li>df.plot</li><li>اختار الرسم الصح</li><li>لوحة رسوم، وفي HTML وإيميل</li></ul></section>
-<section><h2>اليوم 3: التواريخ والتوقيتات صح</h2><p>تتعامل مع datetime وtimedelta، وتوقيت القاهرة بـ zoneinfo، وتنسيق وتحليل التواريخ، وحسابات التقارير زي «الشهر اللي فات» وأيام الشغل.</p><ul><li>datetime وtimedelta</li><li>التوقيتات</li><li>حسابات التقارير</li></ul></section>
-<section><h2>اليوم 4: أدوات سطر الأوامر بـ argparse</h2><p>تحوّل سكربتك لأداة بخيارات ومساعدة تلقائية بـ argparse: معاملات إجبارية واختيارية وقيم افتراضية وأوامر فرعية و--dry-run، عشان الجدولة وغيرك يشغّلوها بسهولة.</p><ul><li>أول parser</li><li>التحقق والاختيارات</li><li>أوامر فرعية</li></ul></section>
-<section><h2>اليوم 5: الجدولة: يشتغل لوحده</h2><p>تخلي سكربتك يشتغل في مواعيد بـ cron على Linux وTask Scheduler على Windows وSchedule Trigger في n8n، صح: بالـ venv والمسار الكامل واللوج وقفل يمنع تشغيلين مع بعض.</p><ul><li>cron</li><li>Task Scheduler على Windows</li><li>قفل، ولوج، وn8n</li></ul></section>
-<section><h2>اليوم 6: مشروع الشهر الخامس واختبار الأسبوع</h2><p>تبني تقرير شهري أوتوماتيك كامل من البيانات للإيميل، بيشتغل لوحده أول كل شهر، وتعدّي الاختبار وامتحان الشهر يفتح.</p></section>
+<section><h2>اليوم 1: matplotlib: أول رسم بياني</h2><p>ترسم bar وline بعناوين وتسميات، وتحفظها PNG، وتعرف كيف تتعامل مع العربية في الرسوم.</p><ul><li>figure وaxes وsavefig</li><li>خط بالتواريخ</li><li>العربية في الرسوم</li></ul></section>
+<section><h2>اليوم 2: رسوم pandas والتصميم الواضح</h2><p>ترسم من DataFrame مباشرة، وتختار نوع الرسم الصحيح، وتكتب القيم على الأعمدة، وتنشئ لوحة من عدة رسوم، وتضع الرسم في تقرير HTML وإيميل.</p><ul><li>df.plot</li><li>اختر الرسم الصحيح</li><li>لوحة رسوم، وفي HTML وإيميل</li></ul></section>
+<section><h2>اليوم 3: التواريخ والتوقيتات بشكل صحيح</h2><p>تتعامل مع datetime وtimedelta، وتوقيت القاهرة بـ zoneinfo، وتنسيق التواريخ وتحليلها، وحسابات التقارير مثل «الشهر الماضي» وأيام العمل.</p><ul><li>datetime وtimedelta</li><li>التوقيتات</li><li>حسابات التقارير</li></ul></section>
+<section><h2>اليوم 4: أدوات سطر الأوامر بـ argparse</h2><p>تحوّل سكربتك إلى أداة بخيارات ومساعدة تلقائية بـ argparse: معاملات إجبارية واختيارية وقيم افتراضية وأوامر فرعية و--dry-run، ليسهل على الجدولة وعلى غيرك تشغيلها.</p><ul><li>أول parser</li><li>التحقق والاختيارات</li><li>أوامر فرعية</li></ul></section>
+<section><h2>اليوم 5: الجدولة: يعمل وحده</h2><p>تجعل سكربتك يعمل في مواعيد بـ cron على Linux وTask Scheduler على Windows وSchedule Trigger في n8n، بشكل صحيح: بالـ venv والمسار الكامل واللوج وقفل يمنع تشغيلين معاً.</p><ul><li>cron</li><li>Task Scheduler على Windows</li><li>قفل، ولوج، وn8n</li></ul></section>
+<section><h2>اليوم 6: مشروع الشهر الخامس واختبار الأسبوع</h2><p>تبني تقريراً شهرياً تلقائياً كاملاً من البيانات إلى الإيميل، يعمل وحده أول كل شهر، وتجتاز الاختبار ليُفتح امتحان الشهر.</p></section>
 <nav><a href="w19.html">الأسبوع السابق</a> <a href="w21.html">الأسبوع التالي</a></nav>
 </main>
 </body>

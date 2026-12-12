@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 32: مقدمة React ومشروع الشهر · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تفهم React من الأفكار اللي بنيتها بنفسك الأسبوع اللي فات: مكوّنات دوال وJSX وprops، الـ state والأحداث، الـ effects وجلب البيانات، الفورمز وuseReducer وcontext، وإمتى React يستاهل وإمتى لأ — وتسلّم مشروع الشهر التامن.">
+<meta name="description" content="تفهم React من الأفكار التي بنيتها بنفسك الأسبوع الماضي: مكوّنات دوال وJSX وprops، الـ state والأحداث، الـ effects وجلب البيانات، النماذج وuseReducer وcontext، ومتى يستحق React ومتى لا — وتسلّم مشروع الشهر الثامن.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w32.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w32.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w32.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w32.html">
 <meta property="og:title" content="الأسبوع 32: مقدمة React ومشروع الشهر · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تفهم React من الأفكار اللي بنيتها بنفسك الأسبوع اللي فات: مكوّنات دوال وJSX وprops، الـ state والأحداث، الـ effects وجلب البيانات، الفورمز وuseReducer وcontext، وإمتى React يستاهل وإمتى لأ — وتسلّم مشروع الشهر التامن.">
+<meta property="og:description" content="تفهم React من الأفكار التي بنيتها بنفسك الأسبوع الماضي: مكوّنات دوال وJSX وprops، الـ state والأحداث، الـ effects وجلب البيانات، النماذج وuseReducer وcontext، ومتى يستحق React ومتى لا — وتسلّم مشروع الشهر الثامن.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w32.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w32.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 32: مقدمة React ومشروع الشهر</h1>
-<p>تفهم React من الأفكار اللي بنيتها بنفسك الأسبوع اللي فات: مكوّنات دوال وJSX وprops، الـ state والأحداث، الـ effects وجلب البيانات، الفورمز وuseReducer وcontext، وإمتى React يستاهل وإمتى لأ — وتسلّم مشروع الشهر التامن.</p>
+<p>تفهم React من الأفكار التي بنيتها بنفسك الأسبوع الماضي: مكوّنات دوال وJSX وprops، الـ state والأحداث، الـ effects وجلب البيانات، النماذج وuseReducer وcontext، ومتى يستحق React ومتى لا — وتسلّم مشروع الشهر الثامن.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=32">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: مكوّنات وJSX</h2><p>تكتب أول مكوّنات React وتشغّلها.</p><ul><li>React = state ← render</li><li>جرّبه من غير أدوات</li><li>props</li></ul></section>
-<section><h2>اليوم 2: الـ state والأحداث</h2><p>واجهة بتتغير مع المستخدم.</p><ul><li>useState</li><li>controlled inputs</li><li>رفع الـ state لفوق</li></ul></section>
-<section><h2>اليوم 3: الـ effects وجلب البيانات</h2><p>تجيب بيانات من API بأمان من غير سباقات.</p><ul><li>useEffect</li><li>custom hook</li><li>متستخدمش effect لكل حاجة</li></ul></section>
-<section><h2>اليوم 4: الفورمز وuseReducer وcontext</h2><p>تدير state معقد ومشترك بنظام.</p><ul><li>useReducer</li><li>context</li><li>فورم كامل</li></ul></section>
-<section><h2>اليوم 5: React في الصورة الكبيرة</h2><p>تعرف إمتى تستخدم React وإزاي تختبره وتنشره.</p><ul><li>إمتى React؟</li><li>الاختبار</li><li>الأداء والنشر</li></ul></section>
+<section><h2>اليوم 1: مكوّنات وJSX</h2><p>تكتب أول مكوّنات React وتشغّلها.</p><ul><li>React = state ← render</li><li>جرّبه دون أدوات</li><li>props</li></ul></section>
+<section><h2>اليوم 2: الـ state والأحداث</h2><p>واجهة تتغير مع المستخدم.</p><ul><li>useState</li><li>controlled inputs</li><li>رفع الـ state إلى الأعلى</li></ul></section>
+<section><h2>اليوم 3: الـ effects وجلب البيانات</h2><p>تجلب البيانات من API بأمان دون سباقات.</p><ul><li>useEffect</li><li>custom hook</li><li>لا تستخدم effect لكل شيء</li></ul></section>
+<section><h2>اليوم 4: الفورمز وuseReducer وcontext</h2><p>تدير state معقدة ومشتركة بنظام.</p><ul><li>useReducer</li><li>context</li><li>نموذج كامل</li></ul></section>
+<section><h2>اليوم 5: React في الصورة الكبيرة</h2><p>تعرف متى تستخدم React وكيف تختبره وتنشره.</p><ul><li>متى React؟</li><li>الاختبار</li><li>الأداء والنشر</li></ul></section>
 <section><h2>اليوم 6: مراجعة الشهر التامن ومشروعه</h2><p>واجهة إنتاج حديثة وسريعة ومتاحة.</p></section>
 <nav><a href="w31.html">الأسبوع السابق</a> <a href="w33.html">الأسبوع التالي</a></nav>
 </main>

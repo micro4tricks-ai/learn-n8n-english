@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 34: الـ scraping على نطاق كبير وأخلاقياته · بايثون للأتمتة والويب</title>
-<meta name="description" content="تجمع بيانات من آلاف الصفحات بمسؤولية: تحترم القانون والقواعد والسيرفر، تزحف بأدب وبطابور منظم، تقرا بثبات وتكتشف لما الموقع يتغير، وتخزّن وتعيد الزحف بذكاء.">
+<meta name="description" content="تجمع البيانات من آلاف الصفحات بمسؤولية: تحترم القانون والقواعد والسيرفر، وتزحف بأدب وبطابور منظم، وتقرأ بثبات وتكتشف عندما يتغير الموقع، وتخزّن وتعيد الزحف بذكاء.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w34.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w34.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w34.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w34.html">
 <meta property="og:title" content="الأسبوع 34: الـ scraping على نطاق كبير وأخلاقياته · بايثون للأتمتة والويب">
-<meta property="og:description" content="تجمع بيانات من آلاف الصفحات بمسؤولية: تحترم القانون والقواعد والسيرفر، تزحف بأدب وبطابور منظم، تقرا بثبات وتكتشف لما الموقع يتغير، وتخزّن وتعيد الزحف بذكاء.">
+<meta property="og:description" content="تجمع البيانات من آلاف الصفحات بمسؤولية: تحترم القانون والقواعد والسيرفر، وتزحف بأدب وبطابور منظم، وتقرأ بثبات وتكتشف عندما يتغير الموقع، وتخزّن وتعيد الزحف بذكاء.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w34.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w34.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 34: الـ scraping على نطاق كبير وأخلاقياته</h1>
-<p>تجمع بيانات من آلاف الصفحات بمسؤولية: تحترم القانون والقواعد والسيرفر، تزحف بأدب وبطابور منظم، تقرا بثبات وتكتشف لما الموقع يتغير، وتخزّن وتعيد الزحف بذكاء.</p>
+<p>تجمع البيانات من آلاف الصفحات بمسؤولية: تحترم القانون والقواعد والسيرفر، وتزحف بأدب وبطابور منظم، وتقرأ بثبات وتكتشف عندما يتغير الموقع، وتخزّن وتعيد الزحف بذكاء.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=34">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: القانون والأخلاق أولًا</h2><p>تعرف إمتى الـ scraping مسموح وإزاي تعمله بمسؤولية.</p><ul><li>أسئلة قبل البداية</li><li>robots.txt في الكود</li><li>عرّف نفسك</li></ul></section>
-<section><h2>اليوم 2: الزحف المؤدب</h2><p>تجيب آلاف الصفحات من غير ما تضغط على السيرفر أو تتحظر.</p><ul><li>حد لكل دومين</li><li>الطلبات الشرطية</li><li>علامات إنك زوّدتها</li></ul></section>
-<section><h2>اليوم 3: معمارية الزاحف</h2><p>تنظّم زحف آلاف الروابط من غير تكرار ولا توهان.</p><ul><li>طابور الروابط</li><li>تنضيف الروابط</li><li>sitemaps وScrapy</li></ul></section>
-<section><h2>اليوم 4: قراءة ثابتة ومراقبة التغيير</h2><p>الـ parser ميطلّعش بيانات غلط بهدوء لما الموقع يتغيّر.</p><ul><li>تحقق من العناصر</li><li>نسبة النجاح</li><li>اكتشاف التغيير</li></ul></section>
-<section><h2>اليوم 5: التخزين وإعادة الزحف</h2><p>تخزّن صح وتعيد الزحف للي اتغيّر بس.</p><ul><li>خزّن الخام</li><li>جدولة إعادة الزحف</li><li>التصدير والتسليم</li></ul></section>
+<section><h2>اليوم 1: القانون والأخلاق أولاً</h2><p>تعرف متى يكون الـ scraping مسموحاً وكيف تنفّذه بمسؤولية.</p><ul><li>أسئلة قبل البداية</li><li>robots.txt في الكود</li><li>عرّف نفسك</li></ul></section>
+<section><h2>اليوم 2: الزحف المؤدب</h2><p>تحضر آلاف الصفحات دون أن تضغط على السيرفر أو تُحظر.</p><ul><li>حد لكل دومين</li><li>الطلبات الشرطية</li><li>علامات أنك بالغت</li></ul></section>
+<section><h2>اليوم 3: معمارية الزاحف</h2><p>تنظّم زحف آلاف الروابط دون تكرار ولا ضياع.</p><ul><li>طابور الروابط</li><li>تنظيف الروابط</li><li>sitemaps وScrapy</li></ul></section>
+<section><h2>اليوم 4: قراءة ثابتة ومراقبة التغيير</h2><p>لا يُنتج الـ parser بيانات خاطئة بصمت عندما يتغيّر الموقع.</p><ul><li>تحقق من العناصر</li><li>نسبة النجاح</li><li>اكتشاف التغيير</li></ul></section>
+<section><h2>اليوم 5: التخزين وإعادة الزحف</h2><p>تخزّن بشكل صحيح وتعيد زحف ما تغيّر فقط.</p><ul><li>خزّن الخام</li><li>جدولة إعادة الزحف</li><li>التصدير والتسليم</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>جمع بيانات كبير ومسؤول وموثوق.</p></section>
 <nav><a href="w33.html">الأسبوع السابق</a> <a href="w35.html">الأسبوع التالي</a></nav>
 </main>

@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 27: الاعتمادية: إعادة المحاولة والـ idempotency وطوابير الرسايل الفاشلة · أتمتة n8n</title>
-<meta name="description" content="تبني أنظمة بتكمّل شغلها لما الشبكة تقطع أو خدمة تقع: تعرف أنواع الفشل، وتعيد بذكاء، ومتكررش أفعال، وتحجز الرسايل اللي بتبوّظ، وتوقف الطلبات لخدمة واقعة لحد ما ترجع.">
+<meta name="description" content="تبني أنظمة تكمل عملها حين تنقطع الشبكة أو تتعطّل خدمة: تعرف أنواع الفشل، وتعيد المحاولة بذكاء، ولا تكرر الأفعال، وتعزل الرسائل المسبِّبة للأعطال، وتوقف الطلبات لخدمة متعطّلة حتى تعود.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w27.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w27.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w27.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w27.html">
 <meta property="og:title" content="الأسبوع 27: الاعتمادية: إعادة المحاولة والـ idempotency وطوابير الرسايل الفاشلة · أتمتة n8n">
-<meta property="og:description" content="تبني أنظمة بتكمّل شغلها لما الشبكة تقطع أو خدمة تقع: تعرف أنواع الفشل، وتعيد بذكاء، ومتكررش أفعال، وتحجز الرسايل اللي بتبوّظ، وتوقف الطلبات لخدمة واقعة لحد ما ترجع.">
+<meta property="og:description" content="تبني أنظمة تكمل عملها حين تنقطع الشبكة أو تتعطّل خدمة: تعرف أنواع الفشل، وتعيد المحاولة بذكاء، ولا تكرر الأفعال، وتعزل الرسائل المسبِّبة للأعطال، وتوقف الطلبات لخدمة متعطّلة حتى تعود.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w27.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w27.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 27: الاعتمادية: إعادة المحاولة والـ idempotency وطوابير الرسايل الفاشلة</h1>
-<p>تبني أنظمة بتكمّل شغلها لما الشبكة تقطع أو خدمة تقع: تعرف أنواع الفشل، وتعيد بذكاء، ومتكررش أفعال، وتحجز الرسايل اللي بتبوّظ، وتوقف الطلبات لخدمة واقعة لحد ما ترجع.</p>
+<p>تبني أنظمة تكمل عملها حين تنقطع الشبكة أو تتعطّل خدمة: تعرف أنواع الفشل، وتعيد المحاولة بذكاء، ولا تكرر الأفعال، وتعزل الرسائل المسبِّبة للأعطال، وتوقف الطلبات لخدمة متعطّلة حتى تعود.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=27">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أنواع الفشل والمهلات</h2><p>تصنّف أي فشل وتعرف التصرف المناسب ليه.</p><ul><li>أربع عائلات</li><li>كل طلب ليه مهلة</li><li>الفشل المتسلسل</li></ul></section>
-<section><h2>اليوم 2: إعادة المحاولة بذكاء</h2><p>تعيد بفواصل بتزيد وعشوائية، وتحترم طلب الخدمة إنك تستنى.</p><ul><li>backoff أُسّي</li><li>jitter: شوية عشوائية</li><li>Retry-After والـ loop المخصص</li></ul></section>
-<section><h2>اليوم 3: الـ idempotency في التطبيق</h2><p>أي خطوة ممكن تتكرر من غير ما تعمل أثر مرتين.</p><ul><li>مفتاح idempotency للـ APIs</li><li>جدول «اتعمل قبل كده»</li><li>مرة على الأقل، مش مرة بالظبط</li></ul></section>
-<section><h2>اليوم 4: الحجز والإعادة (DLQ)</h2><p>الرسايل اللي بتبوّظ تتعزل، وتتعاد بأمان بعد الإصلاح.</p><ul><li>الرسالة السامة</li><li>شكل جدول الـ DLQ</li><li>أداة الإعادة</li></ul></section>
-<section><h2>اليوم 5: قاطع الدائرة والتدهور المقبول</h2><p>توقف ضرب خدمة واقعة، وتقدّم أحسن خدمة ممكنة لحد ما ترجع.</p><ul><li>قاطع الدائرة</li><li>التدهور المقبول</li><li>فحص الصحة وصفحة الحالة</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>نظام بيصمد قدام الأعطال الحقيقية.</p></section>
+<section><h2>اليوم 1: أنواع الفشل والمهلات</h2><p>تصنّف أي فشل وتعرف التصرف المناسب له.</p><ul><li>أربع عائلات</li><li>لكل طلب مهلة</li><li>الفشل المتسلسل</li></ul></section>
+<section><h2>اليوم 2: إعادة المحاولة بذكاء</h2><p>تعيد المحاولة بفواصل متزايدة وعشوائية، وتحترم طلب الخدمة أن تنتظر.</p><ul><li>backoff أُسّي</li><li>jitter: قليل من العشوائية</li><li>Retry-After والـ loop المخصص</li></ul></section>
+<section><h2>اليوم 3: الـ idempotency في التطبيق</h2><p>أي خطوة يمكن أن تتكرر من دون أن تُحدث الأثر مرتين.</p><ul><li>مفتاح idempotency للـ APIs</li><li>جدول «نُفّذ من قبل»</li><li>مرة على الأقل، لا مرة بالضبط</li></ul></section>
+<section><h2>اليوم 4: الحجز والإعادة (DLQ)</h2><p>الرسائل المسبِّبة للأعطال تُعزل، وتُعاد بأمان بعد الإصلاح.</p><ul><li>الرسالة السامة</li><li>شكل جدول الـ DLQ</li><li>أداة الإعادة</li></ul></section>
+<section><h2>اليوم 5: قاطع الدائرة والتدهور المقبول</h2><p>توقف ضرب خدمة متعطّلة، وتقدّم أفضل خدمة ممكنة حتى تعود.</p><ul><li>قاطع الدائرة</li><li>التدهور المقبول</li><li>فحص الصحة وصفحة الحالة</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>نظام يصمد أمام الأعطال الحقيقية.</p></section>
 <nav><a href="w26.html">الأسبوع السابق</a> <a href="w28.html">الأسبوع التالي</a></nav>
 </main>
 </body>

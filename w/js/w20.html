@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 20: Regex ومعالجة النصوص ومشروع الشهر · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تستخرج وتنضّف وتطابق النصوص: regex من الأساسيات للـ named groups والـ lookarounds، والعربي (التشكيل والهمزات والأرقام الهندية والترتيب)، واستخراج تليفونات ومبالغ وتواريخ بأمان، والمطابقة التقريبية والـ templates — وتسلّم مشروع الشهر الخامس.">
+<meta name="description" content="تستخرج وتنظّف وتطابق النصوص: regex من الأساسيات حتى الـ named groups والـ lookarounds، والعربية (التشكيل والهمزات والأرقام الهندية والترتيب)، واستخراج الهواتف والمبالغ والتواريخ بأمان، والمطابقة التقريبية والـ templates — وتسلّم مشروع الشهر الخامس.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w20.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w20.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w20.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w20.html">
 <meta property="og:title" content="الأسبوع 20: Regex ومعالجة النصوص ومشروع الشهر · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تستخرج وتنضّف وتطابق النصوص: regex من الأساسيات للـ named groups والـ lookarounds، والعربي (التشكيل والهمزات والأرقام الهندية والترتيب)، واستخراج تليفونات ومبالغ وتواريخ بأمان، والمطابقة التقريبية والـ templates — وتسلّم مشروع الشهر الخامس.">
+<meta property="og:description" content="تستخرج وتنظّف وتطابق النصوص: regex من الأساسيات حتى الـ named groups والـ lookarounds، والعربية (التشكيل والهمزات والأرقام الهندية والترتيب)، واستخراج الهواتف والمبالغ والتواريخ بأمان، والمطابقة التقريبية والـ templates — وتسلّم مشروع الشهر الخامس.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w20.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w20.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 20: Regex ومعالجة النصوص ومشروع الشهر</h1>
-<p>تستخرج وتنضّف وتطابق النصوص: regex من الأساسيات للـ named groups والـ lookarounds، والعربي (التشكيل والهمزات والأرقام الهندية والترتيب)، واستخراج تليفونات ومبالغ وتواريخ بأمان، والمطابقة التقريبية والـ templates — وتسلّم مشروع الشهر الخامس.</p>
+<p>تستخرج وتنظّف وتطابق النصوص: regex من الأساسيات حتى الـ named groups والـ lookarounds، والعربية (التشكيل والهمزات والأرقام الهندية والترتيب)، واستخراج الهواتف والمبالغ والتواريخ بأمان، والمطابقة التقريبية والـ templates — وتسلّم مشروع الشهر الخامس.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=20">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أساسيات regex</h2><p>تقرا وتكتب أنماط بسيطة وتعرف الـ flags.</p><ul><li>النمط</li><li>الـ flags</li><li>test وmatch وreplace وsplit</li></ul></section>
+<section><h2>اليوم 1: أساسيات regex</h2><p>تقرأ وتكتب أنماطاً بسيطة وتعرف الـ flags.</p><ul><li>النمط</li><li>الـ flags</li><li>test وmatch وreplace وsplit</li></ul></section>
 <section><h2>اليوم 2: المجموعات والـ lookarounds</h2><p>تستخرج أجزاء محددة من النص بأسماء واضحة.</p><ul><li>capture وnamed groups</li><li>greedy وlazy</li><li>lookahead وlookbehind</li></ul></section>
-<section><h2>اليوم 3: النص العربي</h2><p>تنضّف وتبحث وترتّب العربي صح.</p><ul><li>التطبيع للبحث</li><li>الأرقام الهندية</li><li>الترتيب والكلمات</li></ul></section>
-<section><h2>اليوم 4: الاستخراج والتحقق بأمان</h2><p>تستخرج تليفونات ومبالغ وتواريخ من غير ما تقع في فخاخ regex.</p><ul><li>تليفونات وإيميلات</li><li>مبالغ وتواريخ</li><li>فخ الـ backtracking</li></ul></section>
-<section><h2>اليوم 5: مطابقة تقريبية وقوالب رسايل</h2><p>تطابق أسماء فيها أخطاء إملائية وتبني رسايل من قوالب.</p><ul><li>مسافة Levenshtein</li><li>قوالب الرسايل</li><li>خط معالجة النص</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر الخامس ومشروعه</h2><p>أداة أتمتة Node متكاملة للشغل اليومي.</p></section>
+<section><h2>اليوم 3: النص العربي</h2><p>تنظّف وتبحث وترتّب العربية بشكل صحيح.</p><ul><li>التطبيع للبحث</li><li>الأرقام الهندية</li><li>الترتيب والكلمات</li></ul></section>
+<section><h2>اليوم 4: الاستخراج والتحقق بأمان</h2><p>تستخرج الهواتف والمبالغ والتواريخ دون أن تقع في فخاخ regex.</p><ul><li>تليفونات وإيميلات</li><li>مبالغ وتواريخ</li><li>فخ الـ backtracking</li></ul></section>
+<section><h2>اليوم 5: مطابقة تقريبية وقوالب رسائل</h2><p>تطابق أسماء فيها أخطاء إملائية وتبني رسائل من قوالب.</p><ul><li>مسافة Levenshtein</li><li>قوالب الرسائل</li><li>خط معالجة النص</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الخامس ومشروعه</h2><p>أداة أتمتة Node متكاملة للعمل اليومي.</p></section>
 <nav><a href="w19.html">الأسبوع السابق</a> <a href="w21.html">الأسبوع التالي</a></nav>
 </main>
 </body>

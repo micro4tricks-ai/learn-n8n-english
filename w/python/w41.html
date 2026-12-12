@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 41: الأداء والـ profiling · بايثون للأتمتة والويب</title>
-<meta name="description" content="تسرّع كود Python بالأرقام مش بالإحساس: تقيس صح، تلاقي الجزء البطيء بالـ profiler، تختار الخوارزمية وهيكل البيانات الصح، تقلل الذاكرة، وتحل مشاكل النظام الحقيقية (استعلامات N+1، كاش، دفعات، عمليات متوازية).">
+<meta name="description" content="تسرّع كود Python بالأرقام لا بالإحساس: تقيس بشكل صحيح، وتجد الجزء البطيء بالـ profiler، وتختار الخوارزمية وهيكل البيانات الصحيح، وتقلل الذاكرة، وتحل مشكلات النظام الحقيقية (استعلامات N+1، كاش، دفعات، عمليات متوازية).">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w41.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w41.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w41.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w41.html">
 <meta property="og:title" content="الأسبوع 41: الأداء والـ profiling · بايثون للأتمتة والويب">
-<meta property="og:description" content="تسرّع كود Python بالأرقام مش بالإحساس: تقيس صح، تلاقي الجزء البطيء بالـ profiler، تختار الخوارزمية وهيكل البيانات الصح، تقلل الذاكرة، وتحل مشاكل النظام الحقيقية (استعلامات N+1، كاش، دفعات، عمليات متوازية).">
+<meta property="og:description" content="تسرّع كود Python بالأرقام لا بالإحساس: تقيس بشكل صحيح، وتجد الجزء البطيء بالـ profiler، وتختار الخوارزمية وهيكل البيانات الصحيح، وتقلل الذاكرة، وتحل مشكلات النظام الحقيقية (استعلامات N+1، كاش، دفعات، عمليات متوازية).">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w41.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w41.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 41: الأداء والـ profiling</h1>
-<p>تسرّع كود Python بالأرقام مش بالإحساس: تقيس صح، تلاقي الجزء البطيء بالـ profiler، تختار الخوارزمية وهيكل البيانات الصح، تقلل الذاكرة، وتحل مشاكل النظام الحقيقية (استعلامات N+1، كاش، دفعات، عمليات متوازية).</p>
+<p>تسرّع كود Python بالأرقام لا بالإحساس: تقيس بشكل صحيح، وتجد الجزء البطيء بالـ profiler، وتختار الخوارزمية وهيكل البيانات الصحيح، وتقلل الذاكرة، وتحل مشكلات النظام الحقيقية (استعلامات N+1، كاش، دفعات، عمليات متوازية).</p>
 <p><a class="link-btn" href="../../python.html#journey?w=41">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: قيس الأول</h2><p>أرقام موثوقة قبل أي تعديل.</p><ul><li>متحسّنش من غير قياس</li><li>perf_counter وtimeit</li><li>benchmark عادل</li></ul></section>
-<section><h2>اليوم 2: الـ profiler</h2><p>تعرف الوقت بيروح فين بالظبط.</p><ul><li>cProfile وpstats</li><li>اقرا النتيجة</li><li>profiler بالعيّنات</li></ul></section>
-<section><h2>اليوم 3: الخوارزميات وهياكل البيانات</h2><p>الاختيار الصح بيفرق آلاف المرات.</p><ul><li>Big O بالبلدي</li><li>الهيكل الصح</li><li>الكاش في الذاكرة</li></ul></section>
-<section><h2>اليوم 4: الذاكرة</h2><p>برامج بتعالج ملفات كبيرة من غير ما تقع.</p><ul><li>قيس الذاكرة</li><li>الـ streaming</li><li>__slots__ وتسرب الذاكرة</li></ul></section>
-<section><h2>اليوم 5: الأداء على مستوى النظام</h2><p>أكبر مكاسب: قاعدة البيانات والشبكة والتوازي.</p><ul><li>استعلامات N+1</li><li>دفعات وكاش بمدة</li><li>التوازي</li></ul></section>
+<section><h2>اليوم 1: قِس أولاً</h2><p>أرقام موثوقة قبل أي تعديل.</p><ul><li>لا تحسّن دون قياس</li><li>perf_counter وtimeit</li><li>benchmark عادل</li></ul></section>
+<section><h2>اليوم 2: الـ profiler</h2><p>تعرف أين يذهب الوقت بالضبط.</p><ul><li>cProfile وpstats</li><li>اقرأ النتيجة</li><li>profiler بالعيّنات</li></ul></section>
+<section><h2>اليوم 3: الخوارزميات وهياكل البيانات</h2><p>الاختيار الصحيح يُحدث فرق آلاف المرات.</p><ul><li>Big O ببساطة</li><li>الهيكل الصحيح</li><li>الكاش في الذاكرة</li></ul></section>
+<section><h2>اليوم 4: الذاكرة</h2><p>برامج تعالج ملفات كبيرة دون أن تتعطل.</p><ul><li>قياس الذاكرة</li><li>الـ streaming</li><li>__slots__ وتسرب الذاكرة</li></ul></section>
+<section><h2>اليوم 5: الأداء على مستوى النظام</h2><p>أكبر المكاسب: قاعدة البيانات والشبكة والتوازي.</p><ul><li>استعلامات N+1</li><li>دفعات وكاش بمدة</li><li>التوازي</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>كود أسرع بأرقام تثبت.</p></section>
 <nav><a href="w40.html">الأسبوع السابق</a> <a href="w42.html">الأسبوع التالي</a></nav>
 </main>

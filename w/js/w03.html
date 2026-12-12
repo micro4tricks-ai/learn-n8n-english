@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 3: الشروط والتكرار · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تخلي البرنامج ياخد قرارات (if/else وswitch والحماية بدري) ويكرّر شغل (for وfor...of وwhile وbreak/continue)، وتكتب منطق قواعد شغل حقيقية زي التسعير والخصومات وإعادة المحاولة.">
+<meta name="description" content="تجعل البرنامج يتخذ القرارات (if/else وswitch والحماية المبكرة) ويكرّر العمل (for وfor...of وwhile وbreak/continue)، وتكتب منطق قواعد عمل حقيقية مثل التسعير والخصومات وإعادة المحاولة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w03.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w03.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w03.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w03.html">
 <meta property="og:title" content="الأسبوع 3: الشروط والتكرار · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تخلي البرنامج ياخد قرارات (if/else وswitch والحماية بدري) ويكرّر شغل (for وfor...of وwhile وbreak/continue)، وتكتب منطق قواعد شغل حقيقية زي التسعير والخصومات وإعادة المحاولة.">
+<meta property="og:description" content="تجعل البرنامج يتخذ القرارات (if/else وswitch والحماية المبكرة) ويكرّر العمل (for وfor...of وwhile وbreak/continue)، وتكتب منطق قواعد عمل حقيقية مثل التسعير والخصومات وإعادة المحاولة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w03.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w03.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 3: الشروط والتكرار</h1>
-<p>تخلي البرنامج ياخد قرارات (if/else وswitch والحماية بدري) ويكرّر شغل (for وfor...of وwhile وbreak/continue)، وتكتب منطق قواعد شغل حقيقية زي التسعير والخصومات وإعادة المحاولة.</p>
+<p>تجعل البرنامج يتخذ القرارات (if/else وswitch والحماية المبكرة) ويكرّر العمل (for وfor...of وwhile وbreak/continue)، وتكتب منطق قواعد عمل حقيقية مثل التسعير والخصومات وإعادة المحاولة.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=3">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: if وelse if وelse</h2><p>تكتب قرارات بفروع، وترتّب الشروط صح، وتحط أقواس {} دايمًا.</p><ul><li>القرار الأبسط: if</li><li>else وelse if</li><li>شروط مركّبة بـ &amp;&amp; و||</li><li>الحماية بدري (guard clauses)</li><li>النطاق: المتغيرات جوه البلوك</li></ul></section>
-<section><h2>اليوم 2: switch والجداول بدل الشروط الطويلة</h2><p>تستخدم switch لاختيار من قيم كتير، وتعرف إمتى كائن lookup أحسن منه.</p><ul><li>switch للقيم الكتير</li><li>break والـ fall-through</li><li>كائن lookup بدل switch</li><li>switch (true) للنطاقات</li><li>رسايل حسب اللغة</li></ul></section>
-<section><h2>اليوم 3: حلقات for وfor...of</h2><p>تكرّر شغل على قوايم وأرقام، وتحسب إجماليات وعدّادات جوه اللوب.</p><ul><li>for...of: لكل عنصر</li><li>for الكلاسيكي بعدّاد</li><li>عدّادات وإجماليات وأكبر قيمة</li><li>اللوب على كائن</li><li>لوب جوه لوب</li></ul></section>
-<section><h2>اليوم 4: while وbreak وcontinue</h2><p>تكرّر لحد ما شرط يتحقق، وتوقف أو تعدّي لفة، وتتجنب اللوب اللي مبيخلصش.</p><ul><li>while: كرّر طول ما الشرط صح</li><li>break: اخرج دلوقتي</li><li>continue: عدّي اللفة دي</li><li>اللوب اللي مبيخلصش وحمايته</li><li>do...while وإعادة المحاولة</li></ul></section>
-<section><h2>اليوم 5: مشروع: محرك قواعد خصومات</h2><p>تبني محرك صغير بيطبّق قواعد خصم وشحن على سلة مشتريات بالشروط واللوبات، بترتيب ومع حد أقصى.</p><ul><li>السلة والقواعد كبيانات</li><li>قاعدة = دالة شرط + خصم</li><li>ترتيب وحد أقصى للخصم</li><li>الشحن والضريبة بعد الخصم</li><li>اختبر قواعدك بحالات</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع القرارات والتكرار وتسلّم أداة حقيقية، وتعدّي اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: if وelse if وelse</h2><p>تكتب قرارات بفروع، وترتّب الشروط بشكل صحيح، وتضع الأقواس {} دائماً.</p><ul><li>القرار الأبسط: if</li><li>else وelse if</li><li>شروط مركّبة بـ &amp;&amp; و||</li><li>الحماية المبكرة (guard clauses)</li><li>النطاق: المتغيرات داخل البلوك</li></ul></section>
+<section><h2>اليوم 2: switch والجداول بدل الشروط الطويلة</h2><p>تستخدم switch للاختيار من قيم كثيرة، وتعرف متى يكون كائن lookup أفضل منه.</p><ul><li>switch للقيم الكثيرة</li><li>break والـ fall-through</li><li>كائن lookup بدل switch</li><li>switch (true) للنطاقات</li><li>رسائل حسب اللغة</li></ul></section>
+<section><h2>اليوم 3: حلقات for وfor...of</h2><p>تكرّر العمل على القوائم والأرقام، وتحسب الإجماليات والعدّادات داخل اللوب.</p><ul><li>for...of: لكل عنصر</li><li>for الكلاسيكي بعدّاد</li><li>عدّادات وإجماليات وأكبر قيمة</li><li>اللوب على كائن</li><li>لوب داخل لوب</li></ul></section>
+<section><h2>اليوم 4: while وbreak وcontinue</h2><p>تكرّر حتى يتحقق شرط، وتوقف الدورة أو تتخطاها، وتتجنب اللوب الذي لا ينتهي.</p><ul><li>while: كرّر ما دام الشرط صحيحاً</li><li>break: اخرج الآن</li><li>continue: تخطَّ هذه الدورة</li><li>اللوب الذي لا ينتهي والحماية منه</li><li>do...while وإعادة المحاولة</li></ul></section>
+<section><h2>اليوم 5: مشروع: محرك قواعد خصومات</h2><p>تبني محركاً صغيراً يطبّق قواعد الخصم والشحن على سلة مشتريات بالشروط واللوبات، بترتيب ومع حد أقصى.</p><ul><li>السلة والقواعد كبيانات</li><li>قاعدة = دالة شرط + خصم</li><li>ترتيب وحد أقصى للخصم</li><li>الشحن والضريبة بعد الخصم</li><li>اختبر قواعدك بحالات</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع القرارات والتكرار وتسلّم أداة حقيقية، وتجتاز اختبار الأسبوع.</p></section>
 <nav><a href="w02.html">الأسبوع السابق</a> <a href="w04.html">الأسبوع التالي</a></nav>
 </main>
 </body>

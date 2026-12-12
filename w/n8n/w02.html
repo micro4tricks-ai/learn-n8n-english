@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 2: الطرفية وGit وJSON للي بيأتمت · أتمتة n8n</title>
-<meta name="description" content="تشتغل من الطرفية براحتك (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرا وتكتب JSON من غير أخطاء، وتختبر APIs بـ curl.">
+<title>الأسبوع 2: الطرفية وGit وJSON لمن يعمل في الأتمتة · أتمتة n8n</title>
+<meta name="description" content="تعمل من الطرفية بحرية (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرأ وتكتب JSON دون أخطاء، وتختبر APIs بـ curl.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w02.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
-<meta property="og:title" content="الأسبوع 2: الطرفية وGit وJSON للي بيأتمت · أتمتة n8n">
-<meta property="og:description" content="تشتغل من الطرفية براحتك (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرا وتكتب JSON من غير أخطاء، وتختبر APIs بـ curl.">
+<meta property="og:title" content="الأسبوع 2: الطرفية وGit وJSON لمن يعمل في الأتمتة · أتمتة n8n">
+<meta property="og:description" content="تعمل من الطرفية بحرية (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرأ وتكتب JSON دون أخطاء، وتختبر APIs بـ curl.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w02.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 2: الطرفية وGit وJSON للي بيأتمت</h1>
-<p>تشتغل من الطرفية براحتك (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرا وتكتب JSON من غير أخطاء، وتختبر APIs بـ curl.</p>
+<h1>الأسبوع 2: الطرفية وGit وJSON لمن يعمل في الأتمتة</h1>
+<p>تعمل من الطرفية بحرية (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرأ وتكتب JSON دون أخطاء، وتختبر APIs بـ curl.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=2">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الطرفية: تتحرك وتشغّل</h2><p>تتنقل بين الفولدرات، وتعمل وتمسح ملفات، وتشغّل n8n وأوامر بأمان.</p><ul><li>الأوامر الأساسية</li><li>تشغيل n8n من الطرفية</li><li>متغيّرات البيئة</li><li>n8n في Docker</li></ul></section>
-<section><h2>اليوم 2: JSON بإيدك</h2><p>تكتب JSON صحيح، وتلاقي الغلط فيه، وتفهم الفرق بين object وarray، وإزاي n8n بيشوفه.</p><ul><li>قواعد JSON</li><li>أشهر 4 أخطاء</li><li>JSON جوه n8n</li><li>أخطاء JSON الشائعة</li></ul></section>
-<section><h2>اليوم 3: Git للـ workflows</h2><p>تعمل repo للـ workflows بتاعتك، وتحفظ كل workflow كملف JSON، وتعمل commit وpush.</p><ul><li>ليه Git مع n8n</li><li>الدورة الأساسية</li><li>متحطش أسرار في Git</li><li>n8n CLI: تصدير واستيراد</li></ul></section>
-<section><h2>اليوم 4: curl واختبار الـ APIs</h2><p>تبعت طلبات HTTP من الطرفية بـ curl، وتستورد أمر curl في HTTP Request node.</p><ul><li>curl في سطر</li><li>Import cURL</li><li>اقرا الرد</li><li>قراءة رد curl بالتفصيل</li></ul></section>
-<section><h2>اليوم 5: تنظيم شغلك</h2><p>تنظّم الـ workflows بأسماء وtags وsticky notes، وتستخدم الـ templates والـ canvas صح.</p><ul><li>التسمية</li><li>tags وsticky notes</li><li>الـ templates</li><li>نظام تسمية للمشاريع</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الخمس أيام، وسلّم مشروع الأسبوع، وخد الاختبار الأسبوعي. الأسبوع 3 بيفتح لما تجيب 70% أو أكتر.</p></section>
+<section><h2>اليوم 1: الطرفية: تنقّل وشغّل</h2><p>تتنقل بين المجلدات، وتنشئ الملفات وتحذفها، وتشغّل n8n والأوامر بأمان.</p><ul><li>الأوامر الأساسية</li><li>تشغيل n8n من الطرفية</li><li>متغيّرات البيئة</li><li>n8n في Docker</li></ul></section>
+<section><h2>اليوم 2: JSON بيدك</h2><p>تكتب JSON صحيحاً، وتجد الخطأ فيه، وتفهم الفرق بين object وarray، وكيف يراه n8n.</p><ul><li>قواعد JSON</li><li>أشهر 4 أخطاء</li><li>JSON داخل n8n</li><li>أخطاء JSON الشائعة</li></ul></section>
+<section><h2>اليوم 3: Git للـ workflows</h2><p>تنشئ repo للـ workflows الخاصة بك، وتحفظ كل workflow كملف JSON، وتنفّذ commit وpush.</p><ul><li>لماذا Git مع n8n</li><li>الدورة الأساسية</li><li>لا تضع أسراراً في Git</li><li>n8n CLI: تصدير واستيراد</li></ul></section>
+<section><h2>اليوم 4: curl واختبار الـ APIs</h2><p>ترسل طلبات HTTP من الطرفية بـ curl، وتستورد أمر curl في HTTP Request node.</p><ul><li>curl في سطر</li><li>Import cURL</li><li>اقرأ الرد</li><li>قراءة رد curl بالتفصيل</li></ul></section>
+<section><h2>اليوم 5: تنظيم عملك</h2><p>تنظّم الـ workflows بأسماء وtags وsticky notes، وتستخدم الـ templates والـ canvas بشكل صحيح.</p><ul><li>التسمية</li><li>tags وsticky notes</li><li>الـ templates</li><li>نظام تسمية للمشاريع</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وخذ الاختبار الأسبوعي. الأسبوع 3 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
 <nav><a href="w01.html">الأسبوع السابق</a> <a href="w03.html">الأسبوع التالي</a></nav>
 </main>
 </body>

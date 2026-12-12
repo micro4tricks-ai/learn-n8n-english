@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 35: FastAPI المتقدم: المصادقة والمهام الخلفية والـ WebSockets · بايثون للأتمتة والويب</title>
-<meta name="description" content="تبني API بمستوى إنتاج: هيكل نضيف بـ Depends والإعدادات، مصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، مهام خلفية وطوابير، تحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.">
+<meta name="description" content="تبني API بمستوى إنتاجي: هيكل نظيف بـ Depends والإعدادات، ومصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، ومهام خلفية وطوابير، وتحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w35.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <meta property="og:title" content="الأسبوع 35: FastAPI المتقدم: المصادقة والمهام الخلفية والـ WebSockets · بايثون للأتمتة والويب">
-<meta property="og:description" content="تبني API بمستوى إنتاج: هيكل نضيف بـ Depends والإعدادات، مصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، مهام خلفية وطوابير، تحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.">
+<meta property="og:description" content="تبني API بمستوى إنتاجي: هيكل نظيف بـ Depends والإعدادات، ومصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، ومهام خلفية وطوابير، وتحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,12 +20,12 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w35.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 35: FastAPI المتقدم: المصادقة والمهام الخلفية والـ WebSockets</h1>
-<p>تبني API بمستوى إنتاج: هيكل نضيف بـ Depends والإعدادات، مصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، مهام خلفية وطوابير، تحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.</p>
+<p>تبني API بمستوى إنتاجي: هيكل نظيف بـ Depends والإعدادات، ومصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، ومهام خلفية وطوابير، وتحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=35">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الهيكل والإعدادات</h2><p>تنظّم API كبير بحيث يفضل سهل الفهم والاختبار.</p><ul><li>Depends للمشترك</li><li>الإعدادات بـ pydantic-settings</li><li>routers بالمجال</li></ul></section>
-<section><h2>اليوم 2: المصادقة الآمنة</h2><p>تحمي الـ API من غير ما تخترع تشفير بنفسك.</p><ul><li>تشفير كلمات السر</li><li>JWT من جوه</li><li>access وrefresh</li></ul></section>
-<section><h2>اليوم 3: المهام الخلفية والطوابير</h2><p>ترد بسرعة وتخلّي الشغل التقيل يكمّل بعدين بأمان.</p><ul><li>BackgroundTasks للصغير</li><li>طابور مهام</li><li>حالة المهمة</li></ul></section>
-<section><h2>اليوم 4: التحديثات اللحظية</h2><p>تبعت تحديثات فورية للمتصفح أو لوحة تحكم.</p><ul><li>WebSocket</li><li>مدير الاتصالات</li><li>SSE للاتجاه الواحد</li></ul></section>
+<section><h2>اليوم 1: الهيكل والإعدادات</h2><p>تنظّم API كبيراً بحيث يبقى سهل الفهم والاختبار.</p><ul><li>Depends للمشترك</li><li>الإعدادات بـ pydantic-settings</li><li>routers بالمجال</li></ul></section>
+<section><h2>اليوم 2: المصادقة الآمنة</h2><p>تحمي الـ API دون أن تخترع تشفيراً بنفسك.</p><ul><li>تشفير كلمات السر</li><li>JWT من الداخل</li><li>access وrefresh</li></ul></section>
+<section><h2>اليوم 3: المهام الخلفية والطوابير</h2><p>ترد بسرعة وتجعل العمل الثقيل يكتمل لاحقاً بأمان.</p><ul><li>BackgroundTasks للصغير</li><li>طابور مهام</li><li>حالة المهمة</li></ul></section>
+<section><h2>اليوم 4: التحديثات اللحظية</h2><p>ترسل تحديثات فورية إلى المتصفح أو لوحة تحكم.</p><ul><li>WebSocket</li><li>مدير الاتصالات</li><li>SSE للاتجاه الواحد</li></ul></section>
 <section><h2>اليوم 5: جاهز للإنتاج</h2><p>API آمن ومراقَب ومختبر.</p><ul><li>middleware</li><li>أخطاء موحّدة</li><li>اختبارات الـ API</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>API احترافي بمصادقة وطوابير وتحديثات لحظية.</p></section>
 <nav><a href="w34.html">الأسبوع السابق</a> <a href="w36.html">الأسبوع التالي</a></nav>

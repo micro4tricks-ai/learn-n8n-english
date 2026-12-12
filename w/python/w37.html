@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 37: الـ Embeddings والـ RAG · بايثون للأتمتة والويب</title>
-<meta name="description" content="تبني مساعد بيجاوب من مستنداتك انت مش من دماغه: تفهم الـ embeddings والتشابه، تقطّع المستندات صح، تدوّر بالمعنى والكلمات مع بعض، تبني برومبت بمصادر مرقّمة واستشهادات، وتقيس جودة الاسترجاع بأرقام — مع عناية خاصة بالعربي.">
+<meta name="description" content="تبني مساعداً يجيب من مستنداتك أنت لا من ذاكرته: تفهم الـ embeddings والتشابه، تقطّع المستندات بشكل صحيح، تبحث بالمعنى والكلمات معاً، تبني برومبت بمصادر مرقّمة واستشهادات، وتقيس جودة الاسترجاع بأرقام — مع عناية خاصة بالعربية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w37.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w37.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w37.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w37.html">
 <meta property="og:title" content="الأسبوع 37: الـ Embeddings والـ RAG · بايثون للأتمتة والويب">
-<meta property="og:description" content="تبني مساعد بيجاوب من مستنداتك انت مش من دماغه: تفهم الـ embeddings والتشابه، تقطّع المستندات صح، تدوّر بالمعنى والكلمات مع بعض، تبني برومبت بمصادر مرقّمة واستشهادات، وتقيس جودة الاسترجاع بأرقام — مع عناية خاصة بالعربي.">
+<meta property="og:description" content="تبني مساعداً يجيب من مستنداتك أنت لا من ذاكرته: تفهم الـ embeddings والتشابه، تقطّع المستندات بشكل صحيح، تبحث بالمعنى والكلمات معاً، تبني برومبت بمصادر مرقّمة واستشهادات، وتقيس جودة الاسترجاع بأرقام — مع عناية خاصة بالعربية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w37.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w37.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 37: الـ Embeddings والـ RAG</h1>
-<p>تبني مساعد بيجاوب من مستنداتك انت مش من دماغه: تفهم الـ embeddings والتشابه، تقطّع المستندات صح، تدوّر بالمعنى والكلمات مع بعض، تبني برومبت بمصادر مرقّمة واستشهادات، وتقيس جودة الاسترجاع بأرقام — مع عناية خاصة بالعربي.</p>
+<p>تبني مساعداً يجيب من مستنداتك أنت لا من ذاكرته: تفهم الـ embeddings والتشابه، تقطّع المستندات بشكل صحيح، تبحث بالمعنى والكلمات معاً، تبني برومبت بمصادر مرقّمة واستشهادات، وتقيس جودة الاسترجاع بأرقام — مع عناية خاصة بالعربية.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=37">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ embeddings والتشابه</h2><p>تحوّل النص لأرقام تقدر تقارنها.</p><ul><li>النص كمتجه</li><li>الـ dot product والتطبيع</li><li>موديل embeddings حقيقي</li></ul></section>
-<section><h2>اليوم 2: تقطيع المستندات</h2><p>قطع بحجم مناسب ومعاها مصدرها.</p><ul><li>ليه نقطّع</li><li>على حدود الفقرات</li><li>الـ metadata</li></ul></section>
-<section><h2>اليوم 3: الاسترجاع: معنى وكلمات</h2><p>تجيب أحسن القطع للسؤال.</p><ul><li>BM25: البحث بالكلمات</li><li>البحث الهجين</li><li>قواعد بيانات المتجهات</li></ul></section>
-<section><h2>اليوم 4: الإجابة بمصادر</h2><p>إجابة مبنية على القطع ومعاها استشهاد.</p><ul><li>برومبت الـ RAG</li><li>التحقق من الاستشهادات</li><li>الاستشهادات في Claude API</li></ul></section>
-<section><h2>اليوم 5: القياس والعربي والتشغيل</h2><p>تعرف الـ RAG كويس ولا لأ بأرقام.</p><ul><li>مجموعة ذهبية ومقاييس</li><li>تطبيع العربي</li><li>تشغيل الـ RAG</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مساعد بيجاوب من مستنداتك بثقة مقاسة.</p></section>
+<section><h2>اليوم 1: الـ embeddings والتشابه</h2><p>تحوّل النص إلى أرقام يمكنك مقارنتها.</p><ul><li>النص كمتجه</li><li>الـ dot product والتطبيع</li><li>موديل embeddings حقيقي</li></ul></section>
+<section><h2>اليوم 2: تقطيع المستندات</h2><p>قطع بحجم مناسب ومعها مصدرها.</p><ul><li>لماذا نقطّع</li><li>على حدود الفقرات</li><li>الـ metadata</li></ul></section>
+<section><h2>اليوم 3: الاسترجاع: معنى وكلمات</h2><p>تحضر أفضل القطع للسؤال.</p><ul><li>BM25: البحث بالكلمات</li><li>البحث الهجين</li><li>قواعد بيانات المتجهات</li></ul></section>
+<section><h2>اليوم 4: الإجابة بمصادر</h2><p>إجابة مبنية على القطع ومعها استشهاد.</p><ul><li>برومبت الـ RAG</li><li>التحقق من الاستشهادات</li><li>الاستشهادات في Claude API</li></ul></section>
+<section><h2>اليوم 5: القياس والعربي والتشغيل</h2><p>تعرف هل الـ RAG جيد أم لا بالأرقام.</p><ul><li>مجموعة ذهبية ومقاييس</li><li>تطبيع العربي</li><li>تشغيل الـ RAG</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مساعد يجيب من مستنداتك بثقة مقاسة.</p></section>
 <nav><a href="w36.html">الأسبوع السابق</a> <a href="w38.html">الأسبوع التالي</a></nav>
 </main>
 </body>

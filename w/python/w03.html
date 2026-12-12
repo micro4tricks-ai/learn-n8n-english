@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 3: الشروط والتكرار · بايثون للأتمتة والويب</title>
-<meta name="description" content="تخلّي برنامجك ياخد قرارات بـ if وelif وelse، ويكرّر الشغل بـ while وfor وrange، ويتحكم في التكرار بـ break وcontinue — ده قلب أي أتمتة.">
+<meta name="description" content="تجعل برنامجك يتخذ قرارات بـ if وelif وelse، ويكرّر العمل بـ while وfor وrange، وتتحكم في التكرار بـ break وcontinue — هذا قلب أي أتمتة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w03.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <meta property="og:title" content="الأسبوع 3: الشروط والتكرار · بايثون للأتمتة والويب">
-<meta property="og:description" content="تخلّي برنامجك ياخد قرارات بـ if وelif وelse، ويكرّر الشغل بـ while وfor وrange، ويتحكم في التكرار بـ break وcontinue — ده قلب أي أتمتة.">
+<meta property="og:description" content="تجعل برنامجك يتخذ قرارات بـ if وelif وelse، ويكرّر العمل بـ while وfor وrange، وتتحكم في التكرار بـ break وcontinue — هذا قلب أي أتمتة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w03.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 3: الشروط والتكرار</h1>
-<p>تخلّي برنامجك ياخد قرارات بـ if وelif وelse، ويكرّر الشغل بـ while وfor وrange، ويتحكم في التكرار بـ break وcontinue — ده قلب أي أتمتة.</p>
+<p>تجعل برنامجك يتخذ قرارات بـ if وelif وelse، ويكرّر العمل بـ while وfor وrange، وتتحكم في التكرار بـ break وcontinue — هذا قلب أي أتمتة.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=3">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: if وelif وelse</h2><p>تكتب شروط بفروع، وتفهم المسافة في أول السطر (indentation) وإنها جزء من اللغة.</p><ul><li>الشرط والـ block</li><li>elif لأكتر من فرعين</li><li>غلطات الـ indentation</li><li>الشرط في سطر وguard clauses</li></ul></section>
-<section><h2>اليوم 2: and وor وnot والصح والغلط</h2><p>تجمع الشروط بـ and وor وnot، وتفهم القيم «الصح» و«الغلط» من غير مقارنة، وتكتب شرط في سطر واحد.</p><ul><li>and وor وnot</li><li>Truthy وFalsy</li><li>شرط في سطر واحد</li><li>الـ walrus والخروج بدري</li></ul></section>
-<section><h2>اليوم 3: while: كرّر لحد ما</h2><p>تكرّر شغل لحد ما شرط يتحقق، وتتحقق من مدخلات المستخدم، وتخرج من اللوب بـ break وتتخطى بـ continue.</p><ul><li>اللوب بشرط</li><li>اسأل لحد ما الإجابة تبقى صح</li><li>break وcontinue</li><li>الـ sentinel والمجموع الجاري</li></ul></section>
-<section><h2>اليوم 4: for وrange</h2><p>تلف على أي مجموعة (نص أو قايمة أو أرقام) بـ for، وتستخدم range وenumerate، وتجمّع نتايج في لوب.</p><ul><li>for على مجموعة</li><li>range للأرقام</li><li>التجميع وenumerate</li><li>enumerate وzip</li></ul></section>
-<section><h2>اليوم 5: match وبرامج القوايم</h2><p>تستخدم <code>match</code> للاختيارات الكتير، وتبني برنامج بقايمة أوامر بيفضل شغال لحد ما المستخدم يخرج.</p><ul><li>match/case</li><li>برنامج بقايمة أوامر</li><li>else في اللوب</li><li>match بأنماط</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني برنامج كامل بقرارات وتكرار، وتعدّي اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: if وelif وelse</h2><p>تكتب شروطاً بفروع، وتفهم المسافة في أول السطر (indentation) وأنها جزء من اللغة.</p><ul><li>الشرط والـ block</li><li>elif لأكثر من فرعين</li><li>أخطاء الـ indentation</li><li>الشرط في سطر وguard clauses</li></ul></section>
+<section><h2>اليوم 2: and وor وnot والصحيح والخاطئ</h2><p>تجمع الشروط بـ and وor وnot، وتفهم القيم «الصحيحة» و«الخاطئة» من غير مقارنة، وتكتب شرطاً في سطر واحد.</p><ul><li>and وor وnot</li><li>Truthy وFalsy</li><li>شرط في سطر واحد</li><li>الـ walrus والخروج بدري</li></ul></section>
+<section><h2>اليوم 3: while: كرّر ما دام الشرط</h2><p>تكرّر العمل حتى يتحقق شرط، وتتحقق من مدخلات المستخدم، وتخرج من اللوب بـ break وتتخطى بـ continue.</p><ul><li>اللوب بشرط</li><li>اسأل حتى تصبح الإجابة صحيحة</li><li>break وcontinue</li><li>الـ sentinel والمجموع الجاري</li></ul></section>
+<section><h2>اليوم 4: for وrange</h2><p>تمر على أي مجموعة (نص أو قائمة أو أرقام) بـ for، وتستخدم range وenumerate، وتجمّع النتائج في لوب.</p><ul><li>for على مجموعة</li><li>range للأرقام</li><li>التجميع وenumerate</li><li>enumerate وzip</li></ul></section>
+<section><h2>اليوم 5: match وبرامج القوايم</h2><p>تستخدم <code>match</code> للاختيارات الكثيرة، وتبني برنامجاً بقائمة أوامر يظل يعمل حتى يخرج المستخدم.</p><ul><li>match/case</li><li>برنامج بقائمة أوامر</li><li>else في اللوب</li><li>match بأنماط</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني برنامجاً كاملاً بقرارات وتكرار، وتجتاز اختبار الأسبوع.</p></section>
 <nav><a href="w02.html">الأسبوع السابق</a> <a href="w04.html">الأسبوع التالي</a></nav>
 </main>
 </body>

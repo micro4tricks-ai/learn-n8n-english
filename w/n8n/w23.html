@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 23: التوسّع والمراقبة والـ nodes المخصّصة · أتمتة n8n</title>
-<meta name="description" content="تشغّل n8n تحت حِمل كبير: queue mode بـ workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، ولما مفيش node للخدمة، تبني node بنفسك.">
+<meta name="description" content="تشغّل n8n تحت حِمل كبير: queue mode مع workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، وحين لا يوجد node للخدمة، تبني node بنفسك.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w23.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <meta property="og:title" content="الأسبوع 23: التوسّع والمراقبة والـ nodes المخصّصة · أتمتة n8n">
-<meta property="og:description" content="تشغّل n8n تحت حِمل كبير: queue mode بـ workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، ولما مفيش node للخدمة، تبني node بنفسك.">
+<meta property="og:description" content="تشغّل n8n تحت حِمل كبير: queue mode مع workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، وحين لا يوجد node للخدمة، تبني node بنفسك.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w23.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 23: التوسّع والمراقبة والـ nodes المخصّصة</h1>
-<p>تشغّل n8n تحت حِمل كبير: queue mode بـ workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، ولما مفيش node للخدمة، تبني node بنفسك.</p>
+<p>تشغّل n8n تحت حِمل كبير: queue mode مع workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، وحين لا يوجد node للخدمة، تبني node بنفسك.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=23">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: queue mode والـ workers</h2><p>تفهم إمتى n8n الواحد مبيكفيش، وتشغّل main + Redis + workers.</p><ul><li>المشكلة</li><li>الحل: queue mode</li><li>التوسّع</li></ul></section>
-<section><h2>اليوم 2: المراقبة والتنبيهات</h2><p>تعرف السيرفر عامل إيه قبل ما العميل يقولك.</p><ul><li>healthcheck</li><li>المقاييس</li><li>الـ logs</li></ul></section>
-<section><h2>اليوم 3: n8n API والـ CLI</h2><p>تتحكم في n8n بالكود: تجيب وتعدّل workflows وتنفيذات من برّه.</p><ul><li>الـ public API</li><li>استخدامات حقيقية</li><li>الـ CLI</li></ul></section>
-<section><h2>اليوم 4: بناء node مخصّص</h2><p>تبني community node بـ TypeScript لخدمة مالهاش node.</p><ul><li>إمتى تبني node؟</li><li>الشكل</li><li>التجربة والنشر</li></ul></section>
-<section><h2>اليوم 5: الأداء والتكلفة</h2><p>تخلّي الـ workflows أسرع وأرخص: ذاكرة، وbatches، وطلبات أقل، وتكلفة AI.</p><ul><li>الذاكرة</li><li>الطلبات</li><li>تكلفة الـ AI</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الخمس أيام، وسلّم مشروع الأسبوع، وخد الاختبار الأسبوعي. الأسبوع 24 بيفتح لما تجيب 70% أو أكتر.</p></section>
+<section><h2>اليوم 1: queue mode والـ workers</h2><p>تفهم متى لا يكفي n8n واحد، وتشغّل main + Redis + workers.</p><ul><li>المشكلة</li><li>الحل: queue mode</li><li>التوسّع</li></ul></section>
+<section><h2>اليوم 2: المراقبة والتنبيهات</h2><p>تعرف حالة الخادم قبل أن يخبرك العميل.</p><ul><li>healthcheck</li><li>المقاييس</li><li>الـ logs</li></ul></section>
+<section><h2>اليوم 3: n8n API والـ CLI</h2><p>تتحكم في n8n بالكود: تجلب وتعدّل الـ workflows والتنفيذات من الخارج.</p><ul><li>الـ public API</li><li>استخدامات حقيقية</li><li>الـ CLI</li></ul></section>
+<section><h2>اليوم 4: بناء node مخصّص</h2><p>تبني community node بـ TypeScript لخدمة ليس لها node.</p><ul><li>متى تبني node؟</li><li>الشكل</li><li>التجربة والنشر</li></ul></section>
+<section><h2>اليوم 5: الأداء والتكلفة</h2><p>تجعل الـ workflows أسرع وأرخص: ذاكرة، وbatches، وطلبات أقل، وتكلفة AI.</p><ul><li>الذاكرة</li><li>الطلبات</li><li>تكلفة الـ AI</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. يُفتح الأسبوع 24 عندما تحصل على 70% أو أكثر.</p></section>
 <nav><a href="w22.html">الأسبوع السابق</a> <a href="w24.html">الأسبوع التالي</a></nav>
 </main>
 </body>

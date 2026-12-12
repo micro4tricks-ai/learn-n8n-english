@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 5: الكائنات وJSON · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تبني كائنات وتقرا وتغيّر خصايصها بالنقطة والأقواس، وتفك وتنسخ وتدمج بـ destructuring والـ spread، وتمشي في كائنات متداخلة بأمان، وتحوّل من وإلى JSON — نفس شكل كل بيانات APIs وn8n.">
+<meta name="description" content="تبني كائنات وتقرأ خصائصها وتغيّرها بالنقطة والأقواس، وتفك وتنسخ وتدمج بـ destructuring والـ spread، وتتنقل في كائنات متداخلة بأمان، وتحوّل من JSON وإليه — وهو شكل كل بيانات APIs وn8n.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w05.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w05.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w05.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w05.html">
 <meta property="og:title" content="الأسبوع 5: الكائنات وJSON · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تبني كائنات وتقرا وتغيّر خصايصها بالنقطة والأقواس، وتفك وتنسخ وتدمج بـ destructuring والـ spread، وتمشي في كائنات متداخلة بأمان، وتحوّل من وإلى JSON — نفس شكل كل بيانات APIs وn8n.">
+<meta property="og:description" content="تبني كائنات وتقرأ خصائصها وتغيّرها بالنقطة والأقواس، وتفك وتنسخ وتدمج بـ destructuring والـ spread، وتتنقل في كائنات متداخلة بأمان، وتحوّل من JSON وإليه — وهو شكل كل بيانات APIs وn8n.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w05.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w05.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 5: الكائنات وJSON</h1>
-<p>تبني كائنات وتقرا وتغيّر خصايصها بالنقطة والأقواس، وتفك وتنسخ وتدمج بـ destructuring والـ spread، وتمشي في كائنات متداخلة بأمان، وتحوّل من وإلى JSON — نفس شكل كل بيانات APIs وn8n.</p>
+<p>تبني كائنات وتقرأ خصائصها وتغيّرها بالنقطة والأقواس، وتفك وتنسخ وتدمج بـ destructuring والـ spread، وتتنقل في كائنات متداخلة بأمان، وتحوّل من JSON وإليه — وهو شكل كل بيانات APIs وn8n.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=5">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الكائن: خصايص بأسماء</h2><p>تعمل كائن وتقرا وتضيف وتغيّر وتمسح خصايصه، وتعرف إمتى تستخدم النقطة وإمتى الأقواس.</p><ul><li>كائن = مفتاح: قيمة</li><li>النقطة والأقواس</li><li>تضيف وتغيّر وتمسح</li><li>اختصارات الكتابة</li><li>مقارنة الكائنات</li></ul></section>
-<section><h2>اليوم 2: الكائنات المتداخلة والقراية الآمنة</h2><p>تمشي جوه كائنات ومصفوفات متداخلة زي ردود الـ APIs، وتقرا بأمان بـ ?. و??، وتطلّع قيم من عمق.</p><ul><li>رد API حقيقي متداخل</li><li>?. في كل خطوة ممكن تبقى ناقصة</li><li>دالة get بمسار نصي</li><li>تسطيح كائن متداخل</li><li>اللف على مصفوفة جوه كائن جوه مصفوفة</li></ul></section>
-<section><h2>اليوم 3: Object.keys وvalues وentries وfromEntries</h2><p>تلف على الكائنات وتحوّلها لمصفوفات وترجّعها كائنات، وتعمل فلترة وتحويل لكل الخصايص مرة واحدة.</p><ul><li>keys وvalues وentries</li><li>fromEntries: من أزواج لكائن</li><li>تحويل أسماء المفاتيح</li><li>عدّ وجمّع بكائن</li><li>دمج الإعدادات بالقيم الافتراضية</li></ul></section>
-<section><h2>اليوم 4: JSON: الشكل اللي كل الأنظمة بتتكلم بيه</h2><p>تحوّل من كائن لنص JSON والعكس، وتعرف قواعده وأخطاءه، وتتعامل مع التواريخ والأرقام الكبيرة والحقول الحساسة.</p><ul><li>JSON مش كائن: ده نص</li><li>JSON.stringify: من كائن لنص</li><li>JSON.parse والأخطاء</li><li>اختار الحقول وخبّي الحساس</li><li>التواريخ والأرقام في JSON</li></ul></section>
-<section><h2>اليوم 5: مشروع: بطاقة عميل من مصادر كتير</h2><p>تدمج بيانات عميل جاية من 3 مصادر بأشكال مختلفة في بطاقة واحدة نضيفة، بقواعد أولوية واضحة، وتصدّرها JSON.</p><ul><li>3 مصادر، 3 أشكال</li><li>محوّل لكل مصدر</li><li>قواعد الأولوية</li><li>سجّل المصدر لكل قيمة</li><li>تصدير واستيراد البطاقة</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع الكائنات وJSON وتسلّم أداة تكامل حقيقية، وتعدّي اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: الكائن: خصائص بأسماء</h2><p>تنشئ كائناً وتقرأ خصائصه وتضيفها وتغيّرها وتحذفها، وتعرف متى تستخدم النقطة ومتى الأقواس.</p><ul><li>كائن = مفتاح: قيمة</li><li>النقطة والأقواس</li><li>تضيف وتغيّر وتحذف</li><li>اختصارات الكتابة</li><li>مقارنة الكائنات</li></ul></section>
+<section><h2>اليوم 2: الكائنات المتداخلة والقراية الآمنة</h2><p>تتنقل داخل كائنات ومصفوفات متداخلة مثل ردود الـ APIs، وتقرأ بأمان بـ ?. و??، وتستخرج قيماً من العمق.</p><ul><li>رد API حقيقي متداخل</li><li>?. في كل خطوة قد تكون ناقصة</li><li>دالة get بمسار نصي</li><li>تسطيح كائن متداخل</li><li>المرور على مصفوفة داخل كائن داخل مصفوفة</li></ul></section>
+<section><h2>اليوم 3: Object.keys وvalues وentries وfromEntries</h2><p>تمر على الكائنات وتحوّلها إلى مصفوفات وتعيدها كائنات، وتنفّذ الفلترة والتحويل على كل الخصائص مرة واحدة.</p><ul><li>keys وvalues وentries</li><li>fromEntries: من أزواج إلى كائن</li><li>تحويل أسماء المفاتيح</li><li>العدّ والتجميع بكائن</li><li>دمج الإعدادات بالقيم الافتراضية</li></ul></section>
+<section><h2>اليوم 4: JSON: الشكل الذي تتحدث به كل الأنظمة</h2><p>تحوّل من كائن إلى نص JSON والعكس، وتعرف قواعده وأخطاءه، وتتعامل مع التواريخ والأرقام الكبيرة والحقول الحساسة.</p><ul><li>JSON ليس كائناً: إنه نص</li><li>JSON.stringify: من كائن إلى نص</li><li>JSON.parse والأخطاء</li><li>اختر الحقول وأخفِ الحساس</li><li>التواريخ والأرقام في JSON</li></ul></section>
+<section><h2>اليوم 5: مشروع: بطاقة عميل من مصادر كثيرة</h2><p>تدمج بيانات عميل قادمة من 3 مصادر بأشكال مختلفة في بطاقة واحدة نظيفة، بقواعد أولوية واضحة، وتصدّرها JSON.</p><ul><li>3 مصادر، 3 أشكال</li><li>محوّل لكل مصدر</li><li>قواعد الأولوية</li><li>سجّل مصدر كل قيمة</li><li>تصدير واستيراد البطاقة</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع الكائنات وJSON وتسلّم أداة تكامل حقيقية، وتجتاز اختبار الأسبوع.</p></section>
 <nav><a href="w04.html">الأسبوع السابق</a> <a href="w06.html">الأسبوع التالي</a></nav>
 </main>
 </body>

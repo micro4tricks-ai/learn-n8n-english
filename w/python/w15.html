@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 15: JavaScript في المتصفح · بايثون للأتمتة والويب</title>
-<meta name="description" content="تكتب JavaScript بثقة من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (نفس اللي بتكتبه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتجيب بيانات بـ fetch وتبعتها لـ n8n، وترسم رسوم بيانية.">
+<meta name="description" content="تكتب JavaScript بثقة انطلاقاً من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (ما تكتبه نفسه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتحضر البيانات بـ fetch وترسلها إلى n8n، وترسم رسوماً بيانية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w15.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <meta property="og:title" content="الأسبوع 15: JavaScript في المتصفح · بايثون للأتمتة والويب">
-<meta property="og:description" content="تكتب JavaScript بثقة من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (نفس اللي بتكتبه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتجيب بيانات بـ fetch وتبعتها لـ n8n، وترسم رسوم بيانية.">
+<meta property="og:description" content="تكتب JavaScript بثقة انطلاقاً من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (ما تكتبه نفسه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتحضر البيانات بـ fetch وترسلها إلى n8n، وترسم رسوماً بيانية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w15.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 15: JavaScript في المتصفح</h1>
-<p>تكتب JavaScript بثقة من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (نفس اللي بتكتبه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتجيب بيانات بـ fetch وتبعتها لـ n8n، وترسم رسوم بيانية.</p>
+<p>تكتب JavaScript بثقة انطلاقاً من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (ما تكتبه نفسه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتحضر البيانات بـ fetch وترسلها إلى n8n، وترسم رسوماً بيانية.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=15">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: JavaScript لمبرمج Python</h2><p>تترجم اللي تعرفه من Python لـ JavaScript: const وlet، والأنواع، والنصوص بـ backticks، و===، والدوال والـ arrow functions، وif وfor.</p><ul><li>المتغيرات والأنواع</li><li>=== والشروط والتكرار</li><li>الدوال</li></ul></section>
-<section><h2>اليوم 2: Arrays وObjects (شكل بيانات n8n)</h2><p>تشتغل بقوايم objects: map وfilter وreduce وfind وsort، والـ destructuring والـ spread، و?. و??، وJSON — نفس اللي هتكتبه في Code node.</p><ul><li>map وfilter وreduce</li><li>destructuring وspread</li><li>?. و?? وJSON</li></ul></section>
-<section><h2>اليوم 3: الـ DOM: تعدّل الصفحة</h2><p>تلاقي عناصر في الصفحة بـ querySelector، وتغيّر نصها وكلاسها وخصائصها، وتبني جدول من بيانات بأمان (textContent مش innerHTML).</p><ul><li>تلاقي وتغيّر</li><li>تبني عناصر</li><li>الـ data attributes والسكربت في الصفحة</li></ul></section>
-<section><h2>اليوم 4: الأحداث والفورمز</h2><p>ترد على ضغطات وكتابة المستخدم بـ addEventListener، وتمسك الفورم قبل الإرسال وتتحقق منه، وتعمل بحث فوري في جدول، وتحفظ تفضيلات في localStorage.</p><ul><li>addEventListener</li><li>الفورم قبل الإرسال</li><li>بحث فوري وlocalStorage</li></ul></section>
-<section><h2>اليوم 5: fetch وasync والرسوم</h2><p>تجيب بيانات من API بـ fetch وasync/await، وتبعت لـ n8n Webhook من الصفحة، وتفهم CORS، وترسم رسم بياني بـ Chart.js.</p><ul><li>fetch وasync/await</li><li>ابعت لـ n8n من الصفحة، وCORS</li><li>رسم بياني بـ Chart.js</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تحوّل لوحة الأسبوع اللي فات لصفحة تفاعلية بـ JavaScript وبيانات من Python، وتعدّي الاختبار.</p></section>
+<section><h2>اليوم 1: JavaScript لمبرمج Python</h2><p>تترجم ما تعرفه من Python إلى JavaScript: const وlet، والأنواع، والنصوص بـ backticks، و===، والدوال والـ arrow functions، وif وfor.</p><ul><li>المتغيرات والأنواع</li><li>=== والشروط والتكرار</li><li>الدوال</li></ul></section>
+<section><h2>اليوم 2: Arrays وObjects (شكل بيانات n8n)</h2><p>تعمل على قوائم objects: map وfilter وreduce وfind وsort، والـ destructuring والـ spread، و?. و??، وJSON — ما ستكتبه نفسه في Code node.</p><ul><li>map وfilter وreduce</li><li>destructuring وspread</li><li>?. و?? وJSON</li></ul></section>
+<section><h2>اليوم 3: الـ DOM: تعدّل الصفحة</h2><p>تجد عناصر في الصفحة بـ querySelector، وتغيّر نصها وكلاسها وخصائصها، وتبني جدولاً من البيانات بأمان (textContent لا innerHTML).</p><ul><li>تجد وتغيّر</li><li>تبني عناصر</li><li>الـ data attributes والسكربت في الصفحة</li></ul></section>
+<section><h2>اليوم 4: الأحداث والفورمز</h2><p>تستجيب لضغطات المستخدم وكتابته بـ addEventListener، وتلتقط الفورم قبل الإرسال وتتحقق منه، وتنشئ بحثاً فورياً في جدول، وتحفظ التفضيلات في localStorage.</p><ul><li>addEventListener</li><li>الفورم قبل الإرسال</li><li>بحث فوري وlocalStorage</li></ul></section>
+<section><h2>اليوم 5: fetch وasync والرسوم</h2><p>تحضر بيانات من API بـ fetch وasync/await، وترسل إلى n8n Webhook من الصفحة، وتفهم CORS، وترسم رسماً بيانياً بـ Chart.js.</p><ul><li>fetch وasync/await</li><li>أرسل إلى n8n من الصفحة، وCORS</li><li>رسم بياني بـ Chart.js</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تحوّل لوحة الأسبوع الماضي إلى صفحة تفاعلية بـ JavaScript وبيانات من Python، وتجتاز الاختبار.</p></section>
 <nav><a href="w14.html">الأسبوع السابق</a> <a href="w16.html">الأسبوع التالي</a></nav>
 </main>
 </body>

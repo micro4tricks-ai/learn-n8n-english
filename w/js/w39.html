@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 39: نودز n8n مخصصة بـ TypeScript · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تبني نودز n8n بتاعتك بـ TypeScript: تفهم تشريح النود والـ credentials، تكتب نود declarative لـ REST API في سطور قليلة، ونود programmatic بـ execute() للمنطق المعقد، تختبرها وتشغّلها محليًا، وتنشرها كـ community node على npm.">
+<meta name="description" content="تبني نودز n8n خاصة بك بـ TypeScript: تفهم تشريح النود والـ credentials، تكتب نود declarative لـ REST API في سطور قليلة، ونود programmatic بـ execute() للمنطق المعقد، تختبرها وتشغّلها محلياً، وتنشرها كـ community node على npm.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w39.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w39.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w39.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w39.html">
 <meta property="og:title" content="الأسبوع 39: نودز n8n مخصصة بـ TypeScript · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تبني نودز n8n بتاعتك بـ TypeScript: تفهم تشريح النود والـ credentials، تكتب نود declarative لـ REST API في سطور قليلة، ونود programmatic بـ execute() للمنطق المعقد، تختبرها وتشغّلها محليًا، وتنشرها كـ community node على npm.">
+<meta property="og:description" content="تبني نودز n8n خاصة بك بـ TypeScript: تفهم تشريح النود والـ credentials، تكتب نود declarative لـ REST API في سطور قليلة، ونود programmatic بـ execute() للمنطق المعقد، تختبرها وتشغّلها محلياً، وتنشرها كـ community node على npm.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w39.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w39.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 39: نودز n8n مخصصة بـ TypeScript</h1>
-<p>تبني نودز n8n بتاعتك بـ TypeScript: تفهم تشريح النود والـ credentials، تكتب نود declarative لـ REST API في سطور قليلة، ونود programmatic بـ execute() للمنطق المعقد، تختبرها وتشغّلها محليًا، وتنشرها كـ community node على npm.</p>
+<p>تبني نودز n8n خاصة بك بـ TypeScript: تفهم تشريح النود والـ credentials، تكتب نود declarative لـ REST API في سطور قليلة، ونود programmatic بـ execute() للمنطق المعقد، تختبرها وتشغّلها محلياً، وتنشرها كـ community node على npm.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=39">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: تشريح النود</h2><p>تعرف كل ملف وكل حقل.</p><ul><li>ليه نود مخصص</li><li>وصف النود</li><li>Resource وOperation</li></ul></section>
-<section><h2>اليوم 2: النود الـ declarative والـ credentials</h2><p>نود REST كامل من غير execute.</p><ul><li>declarative style</li><li>n8n بيبني الطلب إزاي</li><li>الـ credentials</li></ul></section>
-<section><h2>اليوم 3: النود الـ programmatic</h2><p>منطق كامل جوه execute().</p><ul><li>execute()</li><li>شغّلها بـ context وهمي</li><li>أخطاء وتعدد الـ outputs</li></ul></section>
-<section><h2>اليوم 4: دورة التطوير والاختبار</h2><p>تعدّل وتشوف النتيجة في ثواني.</p><ul><li>التشغيل المحلي</li><li>اختبار المنطق</li><li>n8n كبيئة اختبار</li></ul></section>
-<section><h2>اليوم 5: النشر كـ community node</h2><p>نودك متاح لأي حد يستخدم n8n.</p><ul><li>متطلبات الحزمة</li><li>النشر والتحقق</li><li>الإصدارات والدعم</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>نودز n8n احترافية بإيدك.</p></section>
+<section><h2>اليوم 1: تشريح النود</h2><p>تعرف كل ملف وكل حقل.</p><ul><li>لماذا نود مخصص</li><li>وصف النود</li><li>Resource وOperation</li></ul></section>
+<section><h2>اليوم 2: النود الـ declarative والـ credentials</h2><p>نود REST كامل دون execute.</p><ul><li>declarative style</li><li>كيف يبني n8n الطلب</li><li>الـ credentials</li></ul></section>
+<section><h2>اليوم 3: النود الـ programmatic</h2><p>منطق كامل داخل execute().</p><ul><li>execute()</li><li>شغّلها بـ context وهمي</li><li>أخطاء وتعدد الـ outputs</li></ul></section>
+<section><h2>اليوم 4: دورة التطوير والاختبار</h2><p>تعدّل وترى النتيجة في ثوانٍ.</p><ul><li>التشغيل المحلي</li><li>اختبار المنطق</li><li>n8n كبيئة اختبار</li></ul></section>
+<section><h2>اليوم 5: النشر كـ community node</h2><p>نودك متاح لأي شخص يستخدم n8n.</p><ul><li>متطلبات الحزمة</li><li>النشر والتحقق</li><li>الإصدارات والدعم</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>نودز n8n احترافية بيدك.</p></section>
 <nav><a href="w38.html">الأسبوع السابق</a> <a href="w40.html">الأسبوع التالي</a></nav>
 </main>
 </body>

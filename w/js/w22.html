@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 22: أتمتة Google بـ Apps Script · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب جافاسكريبت بيشتغل جوه Google نفسه: تقرا وتكتب Sheets بسرعة، وتعمل قوائم ومحفزات، وتكلّم n8n وتستقبل منه، وتتحكم في Gmail وDrive وDocs وCalendar — وتعرف إمتى Apps Script أحسن من n8n وإمتى العكس.">
+<meta name="description" content="تكتب جافاسكريبت يعمل داخل Google نفسه: تقرأ وتكتب Sheets بسرعة، وتنشئ قوائم ومحفزات، وتتواصل مع n8n وتستقبل منه، وتتحكم في Gmail و Drive و Docs و Calendar — وتعرف متى يكون Apps Script أفضل من n8n ومتى العكس.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w22.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <meta property="og:title" content="الأسبوع 22: أتمتة Google بـ Apps Script · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب جافاسكريبت بيشتغل جوه Google نفسه: تقرا وتكتب Sheets بسرعة، وتعمل قوائم ومحفزات، وتكلّم n8n وتستقبل منه، وتتحكم في Gmail وDrive وDocs وCalendar — وتعرف إمتى Apps Script أحسن من n8n وإمتى العكس.">
+<meta property="og:description" content="تكتب جافاسكريبت يعمل داخل Google نفسه: تقرأ وتكتب Sheets بسرعة، وتنشئ قوائم ومحفزات، وتتواصل مع n8n وتستقبل منه، وتتحكم في Gmail و Drive و Docs و Calendar — وتعرف متى يكون Apps Script أفضل من n8n ومتى العكس.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w22.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 22: أتمتة Google بـ Apps Script</h1>
-<p>تكتب جافاسكريبت بيشتغل جوه Google نفسه: تقرا وتكتب Sheets بسرعة، وتعمل قوائم ومحفزات، وتكلّم n8n وتستقبل منه، وتتحكم في Gmail وDrive وDocs وCalendar — وتعرف إمتى Apps Script أحسن من n8n وإمتى العكس.</p>
+<p>تكتب جافاسكريبت يعمل داخل Google نفسه: تقرأ وتكتب Sheets بسرعة، وتنشئ قوائم ومحفزات، وتتواصل مع n8n وتستقبل منه، وتتحكم في Gmail و Drive و Docs و Calendar — وتعرف متى يكون Apps Script أفضل من n8n ومتى العكس.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=22">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Sheets من جوه</h2><p>تقرا وتكتب الشيت بالطريقة السريعة.</p><ul><li>أول سكربت</li><li>من 2D لكائنات وراجع</li><li>الـ batch أهم قاعدة</li></ul></section>
-<section><h2>اليوم 2: القوائم والمحفزات</h2><p>تخلّي السكربت يشتغل لوحده أو بزرار.</p><ul><li>simple triggers وقايمة</li><li>installable triggers</li><li>الحدود والقفل</li></ul></section>
-<section><h2>اليوم 3: الكلام مع n8n والعالم</h2><p>Apps Script يبعت لـ n8n ويستقبل منه بأمان.</p><ul><li>UrlFetchApp</li><li>Web app يستقبل</li><li>n8n ولا Apps Script يكتب في الشيت؟</li></ul></section>
-<section><h2>اليوم 4: Gmail وDrive وDocs وCalendar</h2><p>تأتمت باقي خدمات Google من نفس السكربت.</p><ul><li>Gmail</li><li>Docs قالب ← PDF</li><li>Calendar ودوال الشيت</li></ul></section>
-<section><h2>اليوم 5: الشغل الاحترافي على Apps Script</h2><p>تطوّر محليًا بـ Git وتنشر بإصدارات وتختار الأداة الصح.</p><ul><li>clasp وGit</li><li>النشر والصلاحيات</li><li>Apps Script ولا n8n ولا Node؟</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>شيت شغّال كتطبيق متصل بـ n8n.</p></section>
+<section><h2>اليوم 1: Sheets من الداخل</h2><p>تقرأ وتكتب الشيت بالطريقة السريعة.</p><ul><li>أول سكربت</li><li>من 2D إلى كائنات والعكس</li><li>الـ batch أهم قاعدة</li></ul></section>
+<section><h2>اليوم 2: القوائم والمحفزات</h2><p>تجعل السكربت يعمل وحده أو بزر.</p><ul><li>simple triggers وقائمة</li><li>installable triggers</li><li>الحدود والقفل</li></ul></section>
+<section><h2>اليوم 3: التواصل مع n8n والعالم</h2><p>يرسل Apps Script إلى n8n ويستقبل منه بأمان.</p><ul><li>UrlFetchApp</li><li>Web app يستقبل</li><li>n8n أم Apps Script يكتب في الشيت؟</li></ul></section>
+<section><h2>اليوم 4: Gmail وDrive وDocs وCalendar</h2><p>تؤتمت باقي خدمات Google من السكربت نفسه.</p><ul><li>Gmail</li><li>Docs قالب ← PDF</li><li>Calendar ودوال الشيت</li></ul></section>
+<section><h2>اليوم 5: العمل الاحترافي على Apps Script</h2><p>تطوّر محلياً بـ Git وتنشر بإصدارات وتختار الأداة الصحيحة.</p><ul><li>clasp وGit</li><li>النشر والصلاحيات</li><li>Apps Script أم n8n أم Node؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>شيت يعمل كتطبيق متصل بـ n8n.</p></section>
 <nav><a href="w21.html">الأسبوع السابق</a> <a href="w23.html">الأسبوع التالي</a></nav>
 </main>
 </body>

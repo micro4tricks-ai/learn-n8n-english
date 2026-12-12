@@ -19,7 +19,7 @@ JOURNEY.outline({
  ],
  weeks: [
   { ar: 'عقل n8n: البيانات والـ APIs والربط', en: 'How n8n thinks: data, APIs and connections' },
-  { ar: 'الطرفية وGit وJSON للي بيأتمت', en: 'Terminal, Git and JSON for automators' },
+  { ar: 'الطرفية وGit وJSON لمن يعمل في الأتمتة', en: 'Terminal, Git and JSON for automators' },
   { ar: 'الـ Triggers والجدولة', en: 'Triggers and scheduling' },
   { ar: 'الـ Expressions بعمق ومشروع الشهر', en: 'Expressions in depth and the month project' },
   { ar: 'Google Sheets وGmail وTelegram بعمق', en: 'Google Sheets, Gmail and Telegram in depth' },
@@ -41,7 +41,7 @@ JOURNEY.outline({
   { ar: 'Docker والـ VPS', en: 'Docker and a VPS' },
   { ar: 'الأمان والنسخ الاحتياطي', en: 'Security and backups' },
   { ar: 'Queue mode والمراقبة والـ Custom nodes', en: 'Queue mode, monitoring and custom nodes' },
-  { ar: 'الشغل الحر ومشروع التخرج', en: 'Freelancing and the capstone project' },
+  { ar: 'العمل الحر ومشروع التخرج', en: 'Freelancing and the capstone project' },
   { ar: 'أنماط التصميم ومعمارية الـ Workflows', en: 'Design patterns and workflow architecture' },
   { ar: 'البيانات المتقدمة: Binary والدمج والتجميع', en: 'Advanced data: binary, merging and aggregation' },
   { ar: 'الاعتمادية: Retries وIdempotency وطوابير الفشل', en: 'Reliability: retries, idempotency and dead-letter queues' },

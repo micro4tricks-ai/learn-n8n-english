@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 38: MCP servers بـ TypeScript · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تبني MCP servers بـ TypeScript تشتغل مع Claude Code وClaude Desktop وn8n: أدوات بـ zod ومخرجات منظمة وعلامات أمان، resources وقوالب وprompts، تشغيل محلي بـ stdio وعن بعد بـ Streamable HTTP بمصادقة، واختبار ونشر على npm.">
+<meta name="description" content="تبني MCP servers بـ TypeScript تعمل مع Claude Code وClaude Desktop وn8n: أدوات بـ zod ومخرجات منظمة وعلامات أمان، resources وقوالب وprompts، تشغيل محلي بـ stdio وعن بعد بـ Streamable HTTP بمصادقة، واختبار ونشر على npm.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w38.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w38.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w38.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w38.html">
 <meta property="og:title" content="الأسبوع 38: MCP servers بـ TypeScript · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تبني MCP servers بـ TypeScript تشتغل مع Claude Code وClaude Desktop وn8n: أدوات بـ zod ومخرجات منظمة وعلامات أمان، resources وقوالب وprompts، تشغيل محلي بـ stdio وعن بعد بـ Streamable HTTP بمصادقة، واختبار ونشر على npm.">
+<meta property="og:description" content="تبني MCP servers بـ TypeScript تعمل مع Claude Code وClaude Desktop وn8n: أدوات بـ zod ومخرجات منظمة وعلامات أمان، resources وقوالب وprompts، تشغيل محلي بـ stdio وعن بعد بـ Streamable HTTP بمصادقة، واختبار ونشر على npm.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w38.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w38.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 38: MCP servers بـ TypeScript</h1>
-<p>تبني MCP servers بـ TypeScript تشتغل مع Claude Code وClaude Desktop وn8n: أدوات بـ zod ومخرجات منظمة وعلامات أمان، resources وقوالب وprompts، تشغيل محلي بـ stdio وعن بعد بـ Streamable HTTP بمصادقة، واختبار ونشر على npm.</p>
+<p>تبني MCP servers بـ TypeScript تعمل مع Claude Code وClaude Desktop وn8n: أدوات بـ zod ومخرجات منظمة وعلامات أمان، resources وقوالب وprompts، تشغيل محلي بـ stdio وعن بعد بـ Streamable HTTP بمصادقة، واختبار ونشر على npm.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=38">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أول server بـ TypeScript</h2><p>أداة بتشتغل في Claude Code في نص ساعة.</p><ul><li>الفكرة</li><li>server بالـ SDK</li><li>اللي بيحصل تحت</li></ul></section>
+<section><h2>اليوم 1: أول server بـ TypeScript</h2><p>أداة تعمل في Claude Code خلال نصف ساعة.</p><ul><li>الفكرة</li><li>server بالـ SDK</li><li>ما يحدث في الداخل</li></ul></section>
 <section><h2>اليوم 2: أدوات احترافية</h2><p>أدوات واضحة وآمنة ومخرجاتها منظمة.</p><ul><li>zod والأوصاف</li><li>مخرجات منظمة وأخطاء</li><li>علامات الأمان</li></ul></section>
-<section><h2>اليوم 3: Resources وPrompts</h2><p>بيانات للقراية وقوالب جاهزة.</p><ul><li>resources</li><li>مطابقة القوالب</li><li>Prompts</li></ul></section>
-<section><h2>اليوم 4: سيرفر عن بعد</h2><p>سيرفر واحد لفريقك وn8n على الشبكة.</p><ul><li>Streamable HTTP</li><li>المصادقة</li><li>n8n وCloudflare</li></ul></section>
-<section><h2>اليوم 5: الاختبار والنشر</h2><p>سيرفر بيتطوّر من غير ما يكسر حد.</p><ul><li>اختبار في الذاكرة</li><li>snapshot للعقد</li><li>النشر على npm</li></ul></section>
+<section><h2>اليوم 3: Resources وPrompts</h2><p>بيانات للقراءة وقوالب جاهزة.</p><ul><li>resources</li><li>مطابقة القوالب</li><li>Prompts</li></ul></section>
+<section><h2>اليوم 4: خادم عن بعد</h2><p>خادم واحد لفريقك وn8n على الشبكة.</p><ul><li>Streamable HTTP</li><li>المصادقة</li><li>n8n وCloudflare</li></ul></section>
+<section><h2>اليوم 5: الاختبار والنشر</h2><p>خادم يتطوّر دون أن يكسر أحداً.</p><ul><li>اختبار في الذاكرة</li><li>snapshot للعقد</li><li>النشر على npm</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>أدواتك متاحة لأي مساعد AI.</p></section>
 <nav><a href="w37.html">الأسبوع السابق</a> <a href="w39.html">الأسبوع التالي</a></nav>
 </main>

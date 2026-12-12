@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 28: جودة الكود: ESLint وPrettier وسير عمل Git ومشروع الشهر · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تشتغل زي فريق محترف حتى لو لوحدك: ESLint يمسك الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks بتمنع الكود الوحش، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.">
+<meta name="description" content="تعمل مثل فريق محترف حتى لو كنت وحدك: ESLint يكشف الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks تمنع الكود السيئ، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w28.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <meta property="og:title" content="الأسبوع 28: جودة الكود: ESLint وPrettier وسير عمل Git ومشروع الشهر · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تشتغل زي فريق محترف حتى لو لوحدك: ESLint يمسك الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks بتمنع الكود الوحش، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.">
+<meta property="og:description" content="تعمل مثل فريق محترف حتى لو كنت وحدك: ESLint يكشف الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks تمنع الكود السيئ، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w28.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 28: جودة الكود: ESLint وPrettier وسير عمل Git ومشروع الشهر</h1>
-<p>تشتغل زي فريق محترف حتى لو لوحدك: ESLint يمسك الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks بتمنع الكود الوحش، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.</p>
+<p>تعمل مثل فريق محترف حتى لو كنت وحدك: ESLint يكشف الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks تمنع الكود السيئ، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=28">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: ESLint</h2><p>أداة تمسك الأخطاء الشائعة قبل ما تشغّل.</p><ul><li>الـ linter</li><li>flat config</li><li>قواعد بتمسك bugs</li></ul></section>
-<section><h2>اليوم 2: Prettier والتنسيق</h2><p>توقف نقاشات الشكل للأبد.</p><ul><li>formatter مش linter</li><li>الإعداد</li><li>في CI</li></ul></section>
-<section><h2>اليوم 3: سير عمل Git</h2><p>تاريخ Git نضيف وتغييرات بتتراجع قبل ما تدخل.</p><ul><li>فروع وPRs</li><li>رسايل commits</li><li>rebase وmerge والتعارضات</li></ul></section>
-<section><h2>اليوم 4: الـ hooks والمراجعة والكود المقروء</h2><p>تمنع الكود الوحش من الدخول وتكتب كود حد تاني يفهمه.</p><ul><li>git hooks</li><li>code review</li><li>كود مقروء</li></ul></section>
-<section><h2>اليوم 5: هيكل المشروع والتوثيق</h2><p>مشروع حد جديد يفهمه ويشغّله في 10 دقايق.</p><ul><li>الهيكل</li><li>README وCHANGELOG</li><li>القرارات والإصدارات</li></ul></section>
+<section><h2>اليوم 1: ESLint</h2><p>أداة تكشف الأخطاء الشائعة قبل أن تشغّل.</p><ul><li>الـ linter</li><li>flat config</li><li>قواعد تكشف bugs</li></ul></section>
+<section><h2>اليوم 2: Prettier والتنسيق</h2><p>توقف نقاشات الشكل إلى الأبد.</p><ul><li>formatter لا linter</li><li>الإعداد</li><li>في CI</li></ul></section>
+<section><h2>اليوم 3: سير عمل Git</h2><p>تاريخ Git نظيف وتغييرات تُراجع قبل دخولها.</p><ul><li>فروع وPRs</li><li>رسائل commits</li><li>rebase وmerge والتعارضات</li></ul></section>
+<section><h2>اليوم 4: الـ hooks والمراجعة والكود المقروء</h2><p>تمنع دخول الكود السيئ وتكتب كوداً يفهمه غيرك.</p><ul><li>git hooks</li><li>code review</li><li>كود مقروء</li></ul></section>
+<section><h2>اليوم 5: هيكل المشروع والتوثيق</h2><p>مشروع يفهمه شخص جديد ويشغّله في 10 دقائق.</p><ul><li>الهيكل</li><li>README وCHANGELOG</li><li>القرارات والإصدارات</li></ul></section>
 <section><h2>اليوم 6: مراجعة الشهر السابع ومشروعه</h2><p>مشروع TypeScript بجودة فريق محترف.</p></section>
 <nav><a href="w27.html">الأسبوع السابق</a> <a href="w29.html">الأسبوع التالي</a></nav>
 </main>

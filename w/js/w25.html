@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 25: أساسيات TypeScript · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب TypeScript يمسك الأخطاء قبل ما تشتغل: الأنواع والاستنتاج، الكائنات والـ interfaces، الـ unions والتضييق، any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف إن Node بقى يشغّل .ts مباشرة.">
+<meta name="description" content="تكتب TypeScript يلتقط الأخطاء قبل أن تشغّل: الأنواع والاستنتاج، والكائنات والـ interfaces، والـ unions والتضييق، و any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف أن Node أصبح يشغّل .ts مباشرة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w25.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <meta property="og:title" content="الأسبوع 25: أساسيات TypeScript · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب TypeScript يمسك الأخطاء قبل ما تشتغل: الأنواع والاستنتاج، الكائنات والـ interfaces، الـ unions والتضييق، any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف إن Node بقى يشغّل .ts مباشرة.">
+<meta property="og:description" content="تكتب TypeScript يلتقط الأخطاء قبل أن تشغّل: الأنواع والاستنتاج، والكائنات والـ interfaces، والـ unions والتضييق، و any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف أن Node أصبح يشغّل .ts مباشرة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w25.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 25: أساسيات TypeScript</h1>
-<p>تكتب TypeScript يمسك الأخطاء قبل ما تشتغل: الأنواع والاستنتاج، الكائنات والـ interfaces، الـ unions والتضييق، any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف إن Node بقى يشغّل .ts مباشرة.</p>
+<p>تكتب TypeScript يلتقط الأخطاء قبل أن تشغّل: الأنواع والاستنتاج، والكائنات والـ interfaces، والـ unions والتضييق، و any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف أن Node أصبح يشغّل .ts مباشرة.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=25">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: ليه TypeScript؟</h2><p>تفهم الأنواع وإزاي تشغّل وتفحص الكود.</p><ul><li>الأنواع بتمسك الغلط بدري</li><li>الاستنتاج</li><li>Node بيشغّل .ts — بس مبيفحصش</li></ul></section>
-<section><h2>اليوم 2: أنواع الكائنات</h2><p>توصف شكل بياناتك بدقة.</p><ul><li>type وinterface</li><li>مصفوفات وtuples وRecord</li><li>أنواع الدوال</li></ul></section>
-<section><h2>اليوم 3: الـ unions والتضييق</h2><p>تكتب أنواع لكل الحالات وتخلّي tsc يتأكد إنك غطيتها.</p><ul><li>union وliteral</li><li>التضييق</li><li>discriminated unions</li></ul></section>
-<section><h2>اليوم 4: any وunknown وas const وsatisfies</h2><p>تتعامل مع البيانات الغريبة من غير ما تطفي الحماية.</p><ul><li>any مقابل unknown</li><li>as والـ assertions</li><li>as const وsatisfies</li></ul></section>
-<section><h2>اليوم 5: TypeScript في مشروع حقيقي</h2><p>تعدّ tsconfig وتنقل مشروع JS تدريجيًا.</p><ul><li>tsconfig لـ Node</li><li>أنواع المكتبات</li><li>من JS لـ TS تدريجيًا</li></ul></section>
+<section><h2>اليوم 1: لماذا TypeScript؟</h2><p>تفهم الأنواع وكيف تشغّل الكود وتفحصه.</p><ul><li>الأنواع تلتقط الخطأ مبكراً</li><li>الاستنتاج</li><li>Node يشغّل .ts — لكنه لا يفحص</li></ul></section>
+<section><h2>اليوم 2: أنواع الكائنات</h2><p>تصف شكل بياناتك بدقة.</p><ul><li>type وinterface</li><li>مصفوفات وtuples وRecord</li><li>أنواع الدوال</li></ul></section>
+<section><h2>اليوم 3: الـ unions والتضييق</h2><p>تكتب أنواعاً لكل الحالات وتجعل tsc يتأكد من أنك غطيتها.</p><ul><li>union وliteral</li><li>التضييق</li><li>discriminated unions</li></ul></section>
+<section><h2>اليوم 4: any وunknown وas const وsatisfies</h2><p>تتعامل مع البيانات الغريبة دون أن تعطّل الحماية.</p><ul><li>any مقابل unknown</li><li>as والـ assertions</li><li>as const وsatisfies</li></ul></section>
+<section><h2>اليوم 5: TypeScript في مشروع حقيقي</h2><p>تُعدّ tsconfig وتنقل مشروع JS تدريجياً.</p><ul><li>tsconfig لـ Node</li><li>أنواع المكتبات</li><li>من JS إلى TS تدريجياً</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مشروع Node بـ TypeScript صارم.</p></section>
 <nav><a href="w24.html">الأسبوع السابق</a> <a href="w26.html">الأسبوع التالي</a></nav>
 </main>

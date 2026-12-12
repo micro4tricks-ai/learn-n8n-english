@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 30: التجارة الإلكترونية والمدفوعات وتوقيع الـ webhooks · أتمتة n8n</title>
-<meta name="description" content="تأتمت متجر من أول الطلب لحد التسليم: أحداث الطلب، والدفع المؤكَّد من السيرفر، والتحقق من توقيع كل webhook، والمخزون والشحن، والمرتجعات والمطابقة اليومية.">
+<meta name="description" content="تؤتمت متجراً من أول الطلب حتى التسليم: أحداث الطلب، والدفع المؤكَّد من الخادم، والتحقق من توقيع كل webhook، والمخزون والشحن، والمرتجعات والمطابقة اليومية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w30.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w30.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w30.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w30.html">
 <meta property="og:title" content="الأسبوع 30: التجارة الإلكترونية والمدفوعات وتوقيع الـ webhooks · أتمتة n8n">
-<meta property="og:description" content="تأتمت متجر من أول الطلب لحد التسليم: أحداث الطلب، والدفع المؤكَّد من السيرفر، والتحقق من توقيع كل webhook، والمخزون والشحن، والمرتجعات والمطابقة اليومية.">
+<meta property="og:description" content="تؤتمت متجراً من أول الطلب حتى التسليم: أحداث الطلب، والدفع المؤكَّد من الخادم، والتحقق من توقيع كل webhook، والمخزون والشحن، والمرتجعات والمطابقة اليومية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w30.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,12 +20,12 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w30.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 30: التجارة الإلكترونية والمدفوعات وتوقيع الـ webhooks</h1>
-<p>تأتمت متجر من أول الطلب لحد التسليم: أحداث الطلب، والدفع المؤكَّد من السيرفر، والتحقق من توقيع كل webhook، والمخزون والشحن، والمرتجعات والمطابقة اليومية.</p>
+<p>تؤتمت متجراً من أول الطلب حتى التسليم: أحداث الطلب، والدفع المؤكَّد من الخادم، والتحقق من توقيع كل webhook، والمخزون والشحن، والمرتجعات والمطابقة اليومية.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=30">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: دورة حياة الطلب</h2><p>تعرف أحداث الطلب وتبني على كل حدث الأفعال المناسبة.</p><ul><li>الأحداث الأساسية</li><li>شكل بيانات الطلب</li><li>الحالة في مكانك انت</li></ul></section>
-<section><h2>اليوم 2: المدفوعات: التأكيد من السيرفر</h2><p>متعتمدش أبدًا على كلام المتصفح إن الدفع تم.</p><ul><li>صفحة «شكرًا» مش دليل دفع</li><li>الجلسة والنية</li><li>أصغر وحدة عملة</li></ul></section>
-<section><h2>اليوم 3: التحقق من توقيع الـ webhook</h2><p>ترفض أي webhook مش جاي فعلًا من الخدمة أو اتعدّل.</p><ul><li>إزاي التوقيع بيشتغل</li><li>في n8n: body خام وCrypto</li><li>نافذة الوقت ضد الإعادة</li></ul></section>
-<section><h2>اليوم 4: المخزون والشحن</h2><p>المخزون صح في كل مكان، والعميل عارف طلبه فين.</p><ul><li>مزامنة المخزون</li><li>تنبيه نقص المخزون</li><li>شركات الشحن ورقم التتبع</li></ul></section>
+<section><h2>اليوم 1: دورة حياة الطلب</h2><p>تعرف أحداث الطلب وتبني على كل حدث الأفعال المناسبة.</p><ul><li>الأحداث الأساسية</li><li>شكل بيانات الطلب</li><li>الحالة في نظامك أنت</li></ul></section>
+<section><h2>اليوم 2: المدفوعات: التأكيد من السيرفر</h2><p>لا تعتمد أبداً على كلام المتصفح بأن الدفع تم.</p><ul><li>صفحة «شكراً» ليست دليل دفع</li><li>الجلسة والنية</li><li>أصغر وحدة عملة</li></ul></section>
+<section><h2>اليوم 3: التحقق من توقيع الـ webhook</h2><p>ترفض أي webhook لم يأتِ فعلاً من الخدمة أو عُدّل.</p><ul><li>كيف يعمل التوقيع</li><li>في n8n: body خام وCrypto</li><li>نافذة الوقت ضد الإعادة</li></ul></section>
+<section><h2>اليوم 4: المخزون والشحن</h2><p>المخزون صحيح في كل مكان، والعميل يعرف أين طلبه.</p><ul><li>مزامنة المخزون</li><li>تنبيه نقص المخزون</li><li>شركات الشحن ورقم التتبع</li></ul></section>
 <section><h2>اليوم 5: المرتجعات والمطابقة</h2><p>كل جنيه داخل أو خارج متطابق مع طلب.</p><ul><li>مسار المرتجع</li><li>المطابقة اليومية</li><li>النزاعات والتسويات</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>متجر مؤتمت آمن من الطلب للمطابقة.</p></section>
 <nav><a href="w29.html">الأسبوع السابق</a> <a href="w31.html">الأسبوع التالي</a></nav>

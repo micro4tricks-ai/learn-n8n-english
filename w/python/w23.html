@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 23: Python والذكاء الاصطناعي: LLMs وMCP · بايثون للأتمتة والويب</title>
-<meta name="description" content="تنادي نموذج لغوي (Claude) من Python صح: رسايل وsystem وتوكنز وتكلفة، وتطلّع منه بيانات منظمة بـ Pydantic بدل نص حر، وتديله أدوات من كودك، وتبني MCP server بـ Python يخلي أي مساعد AI (أو n8n) يستخدم بياناتك وأدواتك — بأمان وتكلفة معقولة.">
+<meta name="description" content="تستدعي نموذجاً لغوياً (Claude) من Python بشكل صحيح: رسائل وsystem وتوكنز وتكلفة، وتستخرج منه بيانات منظمة بـ Pydantic بدلاً من نص حر، وتعطيه أدوات من كودك، وتبني MCP server بـ Python يتيح لأي مساعد AI (أو n8n) أن يستخدم بياناتك وأدواتك — بأمان وتكلفة معقولة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w23.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w23.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w23.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w23.html">
 <meta property="og:title" content="الأسبوع 23: Python والذكاء الاصطناعي: LLMs وMCP · بايثون للأتمتة والويب">
-<meta property="og:description" content="تنادي نموذج لغوي (Claude) من Python صح: رسايل وsystem وتوكنز وتكلفة، وتطلّع منه بيانات منظمة بـ Pydantic بدل نص حر، وتديله أدوات من كودك، وتبني MCP server بـ Python يخلي أي مساعد AI (أو n8n) يستخدم بياناتك وأدواتك — بأمان وتكلفة معقولة.">
+<meta property="og:description" content="تستدعي نموذجاً لغوياً (Claude) من Python بشكل صحيح: رسائل وsystem وتوكنز وتكلفة، وتستخرج منه بيانات منظمة بـ Pydantic بدلاً من نص حر، وتعطيه أدوات من كودك، وتبني MCP server بـ Python يتيح لأي مساعد AI (أو n8n) أن يستخدم بياناتك وأدواتك — بأمان وتكلفة معقولة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w23.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w23.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 23: Python والذكاء الاصطناعي: LLMs وMCP</h1>
-<p>تنادي نموذج لغوي (Claude) من Python صح: رسايل وsystem وتوكنز وتكلفة، وتطلّع منه بيانات منظمة بـ Pydantic بدل نص حر، وتديله أدوات من كودك، وتبني MCP server بـ Python يخلي أي مساعد AI (أو n8n) يستخدم بياناتك وأدواتك — بأمان وتكلفة معقولة.</p>
+<p>تستدعي نموذجاً لغوياً (Claude) من Python بشكل صحيح: رسائل وsystem وتوكنز وتكلفة، وتستخرج منه بيانات منظمة بـ Pydantic بدلاً من نص حر، وتعطيه أدوات من كودك، وتبني MCP server بـ Python يتيح لأي مساعد AI (أو n8n) أن يستخدم بياناتك وأدواتك — بأمان وتكلفة معقولة.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=23">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أول نداء لنموذج لغوي</h2><p>تثبّت SDK الرسمي، وتبعت رسالة بـ system prompt، وتقرا الرد والتوكنز، وتحسب التكلفة، وتتعامل مع الأخطاء والرفض.</p><ul><li>messages.create</li><li>التوكنز والتكلفة</li><li>الأخطاء والرفض</li></ul></section>
-<section><h2>اليوم 2: برومبتات في الكود وبيانات منظمة</h2><p>تكتب برومبتات كقوالب بأمثلة، وتدير محادثة متعددة الأدوار، وتطلّع بيانات منظمة متحقق منها بـ Pydantic بدل ما تحلّل نص حر — قلب أي أتمتة بالـ AI.</p><ul><li>البرومبت كقالب</li><li>المحادثة متعددة الأدوار</li><li>بيانات منظمة بـ Pydantic</li></ul></section>
-<section><h2>اليوم 3: أدوات للنموذج (tool use)</h2><p>تدي النموذج دوال من كودك يناديها (يدوّر في قاعدتك، يحسب، يجيب طقس)، بالـ tool runner، وتعرف الفرق بين أداة بتقرا وأداة بتعمل فعل (ومحتاجة موافقة).</p><ul><li>النموذج بيطلب، وكودك بينفّذ</li><li>@beta_tool والـ tool runner</li><li>أدوات بتعمل حاجة: بحذر</li></ul></section>
-<section><h2>اليوم 4: MCP: أدواتك لأي مساعد AI</h2><p>تفهم MCP (البروتوكول اللي بيوصّل المساعدين بالأدوات والبيانات)، وتبني MCP server بـ Python فيه tools وresources، وتوصّله بـ Claude Desktop أو Claude Code، وتعرف علاقته بـ n8n.</p><ul><li>MCP بالكلام</li><li>أول MCP server بـ MCPServer</li><li>توصيله، وn8n</li></ul></section>
-<section><h2>اليوم 5: الـ AI في الأتمتة بمسؤولية</h2><p>تخلي الـ AI جزء موثوق من الأتمتة: تحمي الخصوصية، وتقيس الجودة بمجموعة أمثلة، وتقلل التكلفة (batches وcaching ونموذج أرخص لو اتجرّب)، وتعرف النماذج المحلية، وتحط إنسان في المكان الصح.</p><ul><li>الخصوصية قبل أي حاجة</li><li>قيس الجودة: eval صغير</li><li>التكلفة والنماذج المحلية</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني مساعد AI حقيقي للأتمتة من البيانات للـ MCP، وتعدّي الاختبار.</p></section>
+<section><h2>اليوم 1: أول استدعاء لنموذج لغوي</h2><p>تثبّت SDK الرسمي، وترسل رسالة بـ system prompt، وتقرأ الرد والتوكنز، وتحسب التكلفة، وتتعامل مع الأخطاء والرفض.</p><ul><li>messages.create</li><li>التوكنز والتكلفة</li><li>الأخطاء والرفض</li></ul></section>
+<section><h2>اليوم 2: البرومبتات في الكود والبيانات المنظمة</h2><p>تكتب برومبتات كقوالب بأمثلة، وتدير محادثة متعددة الأدوار، وتستخرج بيانات منظمة متحققاً منها بـ Pydantic بدلاً من أن تحلّل نصاً حراً — قلب أي أتمتة بالـ AI.</p><ul><li>البرومبت كقالب</li><li>المحادثة متعددة الأدوار</li><li>بيانات منظمة بـ Pydantic</li></ul></section>
+<section><h2>اليوم 3: أدوات للنموذج (tool use)</h2><p>تعطي النموذج دوال من كودك ليستدعيها (يبحث في قاعدتك، يحسب، يجلب الطقس)، بالـ tool runner، وتعرف الفرق بين أداة تقرأ وأداة تنفّذ فعلاً (وتحتاج إلى موافقة).</p><ul><li>النموذج يطلب، وكودك ينفّذ</li><li>@beta_tool والـ tool runner</li><li>أدوات تنفّذ أفعالاً: بحذر</li></ul></section>
+<section><h2>اليوم 4: MCP: أدواتك لأي مساعد AI</h2><p>تفهم MCP (البروتوكول الذي يصل المساعدين بالأدوات والبيانات)، وتبني MCP server بـ Python فيه tools وresources، وتوصّله بـ Claude Desktop أو Claude Code، وتعرف علاقته بـ n8n.</p><ul><li>MCP ببساطة</li><li>أول MCP server بـ MCPServer</li><li>توصيله، وn8n</li></ul></section>
+<section><h2>اليوم 5: الـ AI في الأتمتة بمسؤولية</h2><p>تجعل الـ AI جزءاً موثوقاً من الأتمتة: تحمي الخصوصية، وتقيس الجودة بمجموعة أمثلة، وتقلل التكلفة (batches وcaching ونموذج أرخص إذا جُرّب)، وتعرف النماذج المحلية، وتضع الإنسان في المكان الصحيح.</p><ul><li>الخصوصية قبل أي شيء</li><li>قِس الجودة: eval صغير</li><li>التكلفة والنماذج المحلية</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني مساعد AI حقيقياً للأتمتة من البيانات إلى الـ MCP، وتجتاز الاختبار.</p></section>
 <nav><a href="w22.html">الأسبوع السابق</a> <a href="w24.html">الأسبوع التالي</a></nav>
 </main>
 </body>

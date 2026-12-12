@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 11: التخطيط: Flexbox وGrid والتصميم المتجاوب · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="ترتّب أي صفحة: صفوف وأعمدة بـ Flexbox، وشبكات بـ Grid، ومواضع بـ position، وتصميم بيشتغل من الموبايل للشاشة الكبيرة بـ media queries وmobile-first — بالعربي والإنجليزي.">
+<meta name="description" content="ترتّب أي صفحة: صفوف وأعمدة بـ Flexbox، وشبكات بـ Grid، ومواضع بـ position، وتصميم يعمل من الموبايل إلى الشاشة الكبيرة بـ media queries وmobile-first — بالعربية والإنجليزية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w11.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w11.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w11.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w11.html">
 <meta property="og:title" content="الأسبوع 11: التخطيط: Flexbox وGrid والتصميم المتجاوب · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="ترتّب أي صفحة: صفوف وأعمدة بـ Flexbox، وشبكات بـ Grid، ومواضع بـ position، وتصميم بيشتغل من الموبايل للشاشة الكبيرة بـ media queries وmobile-first — بالعربي والإنجليزي.">
+<meta property="og:description" content="ترتّب أي صفحة: صفوف وأعمدة بـ Flexbox، وشبكات بـ Grid، ومواضع بـ position، وتصميم يعمل من الموبايل إلى الشاشة الكبيرة بـ media queries وmobile-first — بالعربية والإنجليزية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w11.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w11.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 11: التخطيط: Flexbox وGrid والتصميم المتجاوب</h1>
-<p>ترتّب أي صفحة: صفوف وأعمدة بـ Flexbox، وشبكات بـ Grid، ومواضع بـ position، وتصميم بيشتغل من الموبايل للشاشة الكبيرة بـ media queries وmobile-first — بالعربي والإنجليزي.</p>
+<p>ترتّب أي صفحة: صفوف وأعمدة بـ Flexbox، وشبكات بـ Grid، ومواضع بـ position، وتصميم يعمل من الموبايل إلى الشاشة الكبيرة بـ media queries وmobile-first — بالعربية والإنجليزية.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=11">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Flexbox: صف أو عمود من العناصر</h2><p>ترتّب عناصر في صف أو عمود بمسافات ومحاذاة، وتخليها تلف لسطر جديد.</p><ul><li>display: flex</li><li>justify-content وalign-items</li><li>flex-wrap: سطر جديد لما المكان يخلص</li><li>flex على الأبناء: grow وshrink وbasis</li><li>أنماط Flex اللي هتكررها</li></ul></section>
-<section><h2>اليوم 2: CSS Grid: شبكة صفوف وأعمدة</h2><p>تعمل تخطيط بعدين (صفوف وأعمدة) بـ Grid: أعمدة بنسب، وكروت متجاوبة من غير media query، ومناطق بأسماء.</p><ul><li>grid-template-columns وfr</li><li>الكروت المتجاوبة السحرية</li><li>عنصر بياخد أكتر من خانة</li><li>grid-template-areas: تخطيط بالأسماء</li><li>المحاذاة في Grid وimplicit rows</li></ul></section>
-<section><h2>اليوم 3: position وطبقات العناصر</h2><p>تحط عناصر في أماكن محددة: relative وabsolute (بادج على صورة)، وsticky (header لازق)، وfixed (زرار عائم)، وتتحكم في مين فوق مين.</p><ul><li>relative وabsolute</li><li>sticky: لازق وانت بتنزل</li><li>fixed: مثبّت في الشاشة</li><li>z-index: مين فوق مين</li><li>overflow وobject-fit</li></ul></section>
-<section><h2>اليوم 4: التصميم المتجاوب وmedia queries</h2><p>تصمم من الموبايل الأول وتكبّر، وتستخدم media queries وclamp والصور المتجاوبة، وتختبر على مقاسات حقيقية من غير سكرول جانبي.</p><ul><li>mobile-first</li><li>media queries ونقط التحول</li><li>مقاسات سايلة: clamp وmin وmax</li><li>مفيش سكرول جانبي</li><li>الأزرار والقراية على الموبايل</li></ul></section>
-<section><h2>اليوم 5: مشروع: لوحة متجاوبة كاملة</h2><p>تجمع Flex وGrid وposition وmedia queries في لوحة حقيقية بتشتغل على كل الشاشات وبالعربي والإنجليزي ووضعين ألوان.</p><ul><li>ارسم الأول بالمربعات</li><li>الهيكل بـ Grid areas</li><li>كروت الأرقام</li><li>الجدول على الموبايل</li><li>اختبر قبل ما تسلّم</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع التخطيط كله وتسلّم صفحة متجاوبة احترافية، وتعدّي اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: Flexbox: صف أو عمود من العناصر</h2><p>ترتّب العناصر في صف أو عمود بمسافات ومحاذاة، وتجعلها تلتف إلى سطر جديد.</p><ul><li>display: flex</li><li>justify-content وalign-items</li><li>flex-wrap: سطر جديد عندما ينتهي المكان</li><li>flex على الأبناء: grow وshrink وbasis</li><li>أنماط Flex التي ستكررها</li></ul></section>
+<section><h2>اليوم 2: CSS Grid: شبكة صفوف وأعمدة</h2><p>تنشئ تخطيطًا ببعدين (صفوف وأعمدة) بـ Grid: أعمدة بنسب، وبطاقات متجاوبة دون media query، ومناطق بأسماء.</p><ul><li>grid-template-columns وfr</li><li>البطاقات المتجاوبة السحرية</li><li>عنصر يأخذ أكثر من خانة</li><li>grid-template-areas: تخطيط بالأسماء</li><li>المحاذاة في Grid وimplicit rows</li></ul></section>
+<section><h2>اليوم 3: position وطبقات العناصر</h2><p>تضع العناصر في أماكن محددة: relative وabsolute (بادج على صورة)، وsticky (header ملتصق)، وfixed (زر عائم)، وتتحكم في من فوق من.</p><ul><li>relative وabsolute</li><li>sticky: ملتصق وأنت تنزل</li><li>fixed: مثبّت على الشاشة</li><li>z-index: من فوق من</li><li>overflow وobject-fit</li></ul></section>
+<section><h2>اليوم 4: التصميم المتجاوب وmedia queries</h2><p>تصمم للموبايل أولًا ثم تكبّر، وتستخدم media queries وclamp والصور المتجاوبة، وتختبر على مقاسات حقيقية دون تمرير جانبي.</p><ul><li>mobile-first</li><li>media queries ونقاط التحول</li><li>مقاسات مرنة: clamp وmin وmax</li><li>لا تمرير جانبي</li><li>الأزرار والقراءة على الموبايل</li></ul></section>
+<section><h2>اليوم 5: مشروع: لوحة متجاوبة كاملة</h2><p>تجمع Flex وGrid وposition وmedia queries في لوحة حقيقية تعمل على كل الشاشات وبالعربية والإنجليزية وبوضعَي ألوان.</p><ul><li>ارسم أولًا بالمربعات</li><li>الهيكل بـ Grid areas</li><li>بطاقات الأرقام</li><li>الجدول على الموبايل</li><li>اختبر قبل أن تسلّم</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع التخطيط كله وتسلّم صفحة متجاوبة احترافية، وتنجح في اختبار الأسبوع.</p></section>
 <nav><a href="w10.html">الأسبوع السابق</a> <a href="w12.html">الأسبوع التالي</a></nav>
 </main>
 </body>

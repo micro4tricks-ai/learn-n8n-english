@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 41: الأمان بعمق: الأسرار والصلاحيات والتدقيق · أتمتة n8n</title>
-<meta name="description" content="تحمي n8n زي ما تحمي بنك صغير — لأنه ماسك مفاتيح كل أنظمة العميل: نموذج تهديد، أسرار في secret store، صلاحيات ومشاريع وSSO و2FA، webhooks محمية، Code node والـ community nodes بحدود، تشفير وTLS، وتدقيق دوري وسجل أحداث. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.">
+<meta name="description" content="تحمي n8n كما تحمي بنكاً صغيراً — لأنه يمسك مفاتيح كل أنظمة العميل: نموذج تهديد، أسرار في secret store، صلاحيات ومشاريع وSSO و2FA، webhooks محمية، Code node والـ community nodes بحدود، تشفير وTLS، وتدقيق دوري وسجل أحداث. هذا الأسبوع مدخل عملي؛ والإتقان يحتاج إلى خبرة تشغيل حقيقية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w41.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w41.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w41.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w41.html">
 <meta property="og:title" content="الأسبوع 41: الأمان بعمق: الأسرار والصلاحيات والتدقيق · أتمتة n8n">
-<meta property="og:description" content="تحمي n8n زي ما تحمي بنك صغير — لأنه ماسك مفاتيح كل أنظمة العميل: نموذج تهديد، أسرار في secret store، صلاحيات ومشاريع وSSO و2FA، webhooks محمية، Code node والـ community nodes بحدود، تشفير وTLS، وتدقيق دوري وسجل أحداث. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.">
+<meta property="og:description" content="تحمي n8n كما تحمي بنكاً صغيراً — لأنه يمسك مفاتيح كل أنظمة العميل: نموذج تهديد، أسرار في secret store، صلاحيات ومشاريع وSSO و2FA، webhooks محمية، Code node والـ community nodes بحدود، تشفير وTLS، وتدقيق دوري وسجل أحداث. هذا الأسبوع مدخل عملي؛ والإتقان يحتاج إلى خبرة تشغيل حقيقية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w41.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w41.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 41: الأمان بعمق: الأسرار والصلاحيات والتدقيق</h1>
-<p>تحمي n8n زي ما تحمي بنك صغير — لأنه ماسك مفاتيح كل أنظمة العميل: نموذج تهديد، أسرار في secret store، صلاحيات ومشاريع وSSO و2FA، webhooks محمية، Code node والـ community nodes بحدود، تشفير وTLS، وتدقيق دوري وسجل أحداث. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.</p>
+<p>تحمي n8n كما تحمي بنكاً صغيراً — لأنه يمسك مفاتيح كل أنظمة العميل: نموذج تهديد، أسرار في secret store، صلاحيات ومشاريع وSSO و2FA، webhooks محمية، Code node والـ community nodes بحدود، تشفير وTLS، وتدقيق دوري وسجل أحداث. هذا الأسبوع مدخل عملي؛ والإتقان يحتاج إلى خبرة تشغيل حقيقية.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=41">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: نموذج التهديد</h2><p>تعرف مين ممكن يهاجم وإزاي، قبل ما تحمي.</p><ul><li>ليه n8n هدف ثمين</li><li>الدفاع في طبقات</li><li>أخطر 5 غلطات</li></ul></section>
+<section><h2>اليوم 1: نموذج التهديد</h2><p>تعرف من يمكن أن يهاجم وكيف، قبل أن تحمي.</p><ul><li>لماذا n8n هدف ثمين</li><li>الدفاع في طبقات</li><li>أخطر 5 أخطاء</li></ul></section>
 <section><h2>اليوم 2: الأسرار</h2><p>الأسرار متتسربش ومتتنسخش وبتتغير بسهولة.</p><ul><li>أماكن الأسرار</li><li>External secrets</li><li>التدوير والتسريب</li></ul></section>
-<section><h2>اليوم 3: الهوية والصلاحيات</h2><p>كل شخص يشوف ويعدّل اللي يخصه بس.</p><ul><li>المشاريع والأدوار</li><li>SSO و2FA</li><li>دخول وخروج الموظفين</li></ul></section>
-<section><h2>اليوم 4: تأمين التطبيق</h2><p>الـ webhooks والكود والـ nodes ميبقوش باب خلفي.</p><ul><li>webhooks</li><li>Code node وExecute Command</li><li>الـ community nodes</li></ul></section>
-<section><h2>اليوم 5: السيرفر والتدقيق</h2><p>السيرفر محدّث ومقفول، وكل تغيير متسجّل.</p><ul><li>السيرفر والشبكة</li><li>التدقيق الأمني</li><li>سجل الأحداث</li></ul></section>
+<section><h2>اليوم 3: الهوية والصلاحيات</h2><p>كل شخص يرى ويعدّل ما يخصه فقط.</p><ul><li>المشاريع والأدوار</li><li>SSO و2FA</li><li>دخول وخروج الموظفين</li></ul></section>
+<section><h2>اليوم 4: تأمين التطبيق</h2><p>ألا تصبح الـ webhooks والكود والـ nodes باباً خلفياً.</p><ul><li>webhooks</li><li>Code node وExecute Command</li><li>الـ community nodes</li></ul></section>
+<section><h2>اليوم 5: السيرفر والتدقيق</h2><p>السيرفر محدّث ومغلق، وكل تغيير مسجّل.</p><ul><li>السيرفر والشبكة</li><li>التدقيق الأمني</li><li>سجل الأحداث</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع واختباره</h2><p>n8n محمي بطبقات.</p></section>
 <nav><a href="w40.html">الأسبوع السابق</a> <a href="w42.html">الأسبوع التالي</a></nav>
 </main>

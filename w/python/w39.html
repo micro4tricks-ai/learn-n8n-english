@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 39: تقييم تطبيقات الـ LLM · بايثون للأتمتة والويب</title>
-<meta name="description" content="تبطّل تقول «شكله شغال» وتبدأ تقيس: تبني مجموعة اختبار وharness، تحسب precision وrecall وF1، تستخدم نموذج كحَكَم بـ rubric وتعايره بإنسان، تعرف الفرق حقيقي ولا صدفة بالإحصاء، وتحط التقييم في CI والإنتاج.">
+<meta name="description" content="تتوقف عن قول «يبدو أنه يعمل» وتبدأ القياس: تبني مجموعة اختبار وharness، وتحسب precision وrecall وF1، وتستخدم نموذجاً كحَكَم بـ rubric وتعايره بإنسان، وتعرف بالإحصاء هل الفرق حقيقي أم صدفة، وتضع التقييم في CI والإنتاج.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w39.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w39.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w39.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w39.html">
 <meta property="og:title" content="الأسبوع 39: تقييم تطبيقات الـ LLM · بايثون للأتمتة والويب">
-<meta property="og:description" content="تبطّل تقول «شكله شغال» وتبدأ تقيس: تبني مجموعة اختبار وharness، تحسب precision وrecall وF1، تستخدم نموذج كحَكَم بـ rubric وتعايره بإنسان، تعرف الفرق حقيقي ولا صدفة بالإحصاء، وتحط التقييم في CI والإنتاج.">
+<meta property="og:description" content="تتوقف عن قول «يبدو أنه يعمل» وتبدأ القياس: تبني مجموعة اختبار وharness، وتحسب precision وrecall وF1، وتستخدم نموذجاً كحَكَم بـ rubric وتعايره بإنسان، وتعرف بالإحصاء هل الفرق حقيقي أم صدفة، وتضع التقييم في CI والإنتاج.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w39.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w39.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 39: تقييم تطبيقات الـ LLM</h1>
-<p>تبطّل تقول «شكله شغال» وتبدأ تقيس: تبني مجموعة اختبار وharness، تحسب precision وrecall وF1، تستخدم نموذج كحَكَم بـ rubric وتعايره بإنسان، تعرف الفرق حقيقي ولا صدفة بالإحصاء، وتحط التقييم في CI والإنتاج.</p>
+<p>تتوقف عن قول «يبدو أنه يعمل» وتبدأ القياس: تبني مجموعة اختبار وharness، وتحسب precision وrecall وF1، وتستخدم نموذجاً كحَكَم بـ rubric وتعايره بإنسان، وتعرف بالإحصاء هل الفرق حقيقي أم صدفة، وتضع التقييم في CI والإنتاج.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=39">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ harness</h2><p>تشغّل نفس الاختبارات على أي نسخة.</p><ul><li>ليه evals</li><li>harness بسيط</li><li>مع Claude</li></ul></section>
-<section><h2>اليوم 2: المقاييس</h2><p>الرقم الصح للسؤال الصح.</p><ul><li>precision وrecall</li><li>أنهي واحد أهم؟</li><li>تقييم الاستخراج</li></ul></section>
-<section><h2>اليوم 3: النموذج كحَكَم</h2><p>تقيّم إجابات مفتوحة بشكل موثوق.</p><ul><li>rubric</li><li>المقارنة الزوجية والتحيز</li><li>عايِر الحَكَم</li></ul></section>
-<section><h2>اليوم 4: حقيقي ولا صدفة؟</h2><p>تعرف التحسن حقيقي قبل ما تحتفل.</p><ul><li>حجم العينة</li><li>فترة الثقة بالـ bootstrap</li><li>السرعة والتكلفة</li></ul></section>
-<section><h2>اليوم 5: التقييم في CI والإنتاج</h2><p>التقييم بقى جزء من كل تغيير.</p><ul><li>اختبار رجوع في CI</li><li>تحليل الأخطاء</li><li>التقييم في الإنتاج</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>كل تغيير في تطبيق الـ AI بقى مقاس.</p></section>
+<section><h2>اليوم 1: الـ harness</h2><p>تشغّل نفس الاختبارات على أي نسخة.</p><ul><li>لماذا evals</li><li>harness بسيط</li><li>مع Claude</li></ul></section>
+<section><h2>اليوم 2: المقاييس</h2><p>الرقم الصحيح للسؤال الصحيح.</p><ul><li>precision وrecall</li><li>أيهما أهم؟</li><li>تقييم الاستخراج</li></ul></section>
+<section><h2>اليوم 3: النموذج كحَكَم</h2><p>تقيّم الإجابات المفتوحة بشكل موثوق.</p><ul><li>rubric</li><li>المقارنة الزوجية والتحيز</li><li>عايِر الحَكَم</li></ul></section>
+<section><h2>اليوم 4: حقيقي أم صدفة؟</h2><p>تعرف أن التحسن حقيقي قبل أن تحتفل.</p><ul><li>حجم العينة</li><li>فترة الثقة بالـ bootstrap</li><li>السرعة والتكلفة</li></ul></section>
+<section><h2>اليوم 5: التقييم في CI والإنتاج</h2><p>أصبح التقييم جزءاً من كل تغيير.</p><ul><li>اختبار رجوع في CI</li><li>تحليل الأخطاء</li><li>التقييم في الإنتاج</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>كل تغيير في تطبيق الـ AI أصبح مقاساً.</p></section>
 <nav><a href="w38.html">الأسبوع السابق</a> <a href="w40.html">الأسبوع التالي</a></nav>
 </main>
 </body>

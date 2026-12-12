@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 12: الـ DOM والأحداث ومشروع الشهر · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تخلي الصفحة تتفاعل: تختار العناصر وتغيّر نصها وكلاساتها وخصايصها بأمان، وتبني عناصر جديدة، وتسمع للأحداث (click وinput وsubmit والكيبورد) بـ delegation، وتقرا الفورمز وتتحقق منها، وتحفظ في localStorage — وتسلّم مشروع الشهر التالت: أداة ويب تفاعلية كاملة بتبعت لـ n8n.">
+<meta name="description" content="تجعل الصفحة تتفاعل: تختار العناصر وتغيّر نصها وكلاساتها وخصائصها بأمان، وتبني عناصر جديدة، وتستمع للأحداث (click وinput وsubmit ولوحة المفاتيح) بـ delegation، وتقرأ الفورمز وتتحقق منها، وتحفظ في localStorage — وتسلّم مشروع الشهر الثالث: أداة ويب تفاعلية كاملة ترسل إلى n8n.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w12.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w12.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w12.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w12.html">
 <meta property="og:title" content="الأسبوع 12: الـ DOM والأحداث ومشروع الشهر · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تخلي الصفحة تتفاعل: تختار العناصر وتغيّر نصها وكلاساتها وخصايصها بأمان، وتبني عناصر جديدة، وتسمع للأحداث (click وinput وsubmit والكيبورد) بـ delegation، وتقرا الفورمز وتتحقق منها، وتحفظ في localStorage — وتسلّم مشروع الشهر التالت: أداة ويب تفاعلية كاملة بتبعت لـ n8n.">
+<meta property="og:description" content="تجعل الصفحة تتفاعل: تختار العناصر وتغيّر نصها وكلاساتها وخصائصها بأمان، وتبني عناصر جديدة، وتستمع للأحداث (click وinput وsubmit ولوحة المفاتيح) بـ delegation، وتقرأ الفورمز وتتحقق منها، وتحفظ في localStorage — وتسلّم مشروع الشهر الثالث: أداة ويب تفاعلية كاملة ترسل إلى n8n.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w12.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w12.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 12: الـ DOM والأحداث ومشروع الشهر</h1>
-<p>تخلي الصفحة تتفاعل: تختار العناصر وتغيّر نصها وكلاساتها وخصايصها بأمان، وتبني عناصر جديدة، وتسمع للأحداث (click وinput وsubmit والكيبورد) بـ delegation، وتقرا الفورمز وتتحقق منها، وتحفظ في localStorage — وتسلّم مشروع الشهر التالت: أداة ويب تفاعلية كاملة بتبعت لـ n8n.</p>
+<p>تجعل الصفحة تتفاعل: تختار العناصر وتغيّر نصها وكلاساتها وخصائصها بأمان، وتبني عناصر جديدة، وتستمع للأحداث (click وinput وsubmit ولوحة المفاتيح) بـ delegation، وتقرأ الفورمز وتتحقق منها، وتحفظ في localStorage — وتسلّم مشروع الشهر الثالث: أداة ويب تفاعلية كاملة ترسل إلى n8n.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=12">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ DOM: الصفحة كشجرة كائنات</h2><p>تفهم الـ DOM وتختار أي عنصر بـ querySelector، وتقرا وتغيّر النص والخصايص.</p><ul><li>الـ DOM إيه</li><li>querySelector وquerySelectorAll</li><li>textContent وinnerHTML</li><li>الخصايص والـ dataset</li><li>التنقل في الشجرة</li></ul></section>
-<section><h2>اليوم 2: تغيير الصفحة: كلاسات وعناصر جديدة</h2><p>تغيّر الشكل بالكلاسات (مش بـ style)، وتبني عناصر جديدة وتضيفها وتشيلها، وترسم قايمة من بيانات.</p><ul><li>classList: الشكل في CSS والقرار في JS</li><li>createElement: ابني عنصر</li><li>remove وreplaceChildren</li><li>القوالب: &lt;template&gt;</li><li>insertAdjacentHTML وأمانه</li></ul></section>
-<section><h2>اليوم 3: الأحداث: click وinput والكيبورد</h2><p>تسمع للأحداث بـ addEventListener، وتقرا كائن الحدث، وتستخدم event delegation لقوايم بتتغيّر، وتتحكم في الكيبورد.</p><ul><li>addEventListener</li><li>event delegation: مستمع واحد لعناصر كتير</li><li>preventDefault وstopPropagation</li><li>الكيبورد</li><li>input مع تأخير (debounce)</li></ul></section>
-<section><h2>اليوم 4: الفورمز في JS والتخزين في المتصفح</h2><p>تقرا الفورم كله بـ FormData، وتتحقق برسايل جنب الحقول، وتحفظ وتسترجع من localStorage بأمان.</p><ul><li>submit وFormData</li><li>التحقق برسايل واضحة</li><li>localStorage: ذاكرة صغيرة في المتصفح</li><li>تخزين آمن ضد الأخطاء</li><li>مسودة الفورم ومتضيعش</li></ul></section>
-<section><h2>اليوم 5: مشروع: فورم بيبعت لـ n8n</h2><p>تربط كل الشهر: صفحة HTML/CSS متجاوبة بفورم بيتحقق ويبعت JSON بـ fetch لـ webhook في n8n، بحالات التحميل والنجاح والخطأ.</p><ul><li>الخطة من الصفحة لـ n8n</li><li>الإرسال بـ fetch والحالات</li><li>الواجهة اللي بتتغيّر مع الحالة</li><li>الأمان على الطرفين</li><li>جرّب من غير n8n</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر التالت ومشروعه والاختبار</h2><p>تراجع HTML وCSS والـ DOM، وتسلّم مشروع الشهر التالت (أداة ويب تفاعلية كاملة)، وتعدّي اختبار الأسبوع وبعده امتحان الشهر — ختام المرحلة المكثّفة.</p></section>
+<section><h2>اليوم 1: الـ DOM: الصفحة كشجرة كائنات</h2><p>تفهم الـ DOM وتختار أي عنصر بـ querySelector، وتقرأ وتغيّر النص والخصائص.</p><ul><li>ما هو الـ DOM</li><li>querySelector وquerySelectorAll</li><li>textContent وinnerHTML</li><li>الخصائص والـ dataset</li><li>التنقل في الشجرة</li></ul></section>
+<section><h2>اليوم 2: تغيير الصفحة: كلاسات وعناصر جديدة</h2><p>تغيّر الشكل بالكلاسات (وليس بـ style)، وتبني عناصر جديدة وتضيفها وتزيلها، وترسم قائمة من البيانات.</p><ul><li>classList: الشكل في CSS والقرار في JS</li><li>createElement: ابنِ عنصرًا</li><li>remove وreplaceChildren</li><li>القوالب: &lt;template&gt;</li><li>insertAdjacentHTML وأمانه</li></ul></section>
+<section><h2>اليوم 3: الأحداث: click وinput ولوحة المفاتيح</h2><p>تستمع للأحداث بـ addEventListener، وتقرأ كائن الحدث، وتستخدم event delegation للقوائم المتغيّرة، وتتحكم في لوحة المفاتيح.</p><ul><li>addEventListener</li><li>event delegation: مستمع واحد لعناصر كثيرة</li><li>preventDefault وstopPropagation</li><li>لوحة المفاتيح</li><li>input مع تأخير (debounce)</li></ul></section>
+<section><h2>اليوم 4: الفورمز في JS والتخزين في المتصفح</h2><p>تقرأ الفورم كله بـ FormData، وتتحقق برسائل بجانب الحقول، وتحفظ وتسترجع من localStorage بأمان.</p><ul><li>submit وFormData</li><li>التحقق برسائل واضحة</li><li>localStorage: ذاكرة صغيرة في المتصفح</li><li>تخزين آمن ضد الأخطاء</li><li>مسودة الفورم ولا تضيع</li></ul></section>
+<section><h2>اليوم 5: مشروع: فورم يرسل إلى n8n</h2><p>تربط كل ما تعلمته في الشهر: صفحة HTML/CSS متجاوبة بفورم يتحقق ويرسل JSON بـ fetch إلى webhook في n8n، بحالات التحميل والنجاح والخطأ.</p><ul><li>الخطة من الصفحة إلى n8n</li><li>الإرسال بـ fetch والحالات</li><li>الواجهة التي تتغيّر مع الحالة</li><li>الأمان على الطرفين</li><li>جرّب دون n8n</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الثالث ومشروعه والاختبار</h2><p>تراجع HTML وCSS والـ DOM، وتسلّم مشروع الشهر الثالث (أداة ويب تفاعلية كاملة)، وتنجح في اختبار الأسبوع وبعده امتحان الشهر — ختام المرحلة المكثّفة.</p></section>
 <nav><a href="w11.html">الأسبوع السابق</a> <a href="w13.html">الأسبوع التالي</a></nav>
 </main>
 </body>

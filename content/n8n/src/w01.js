@@ -9,7 +9,7 @@ module.exports = {
   "en": "How n8n thinks: data, APIs and connections"
  },
  "goal": {
-  "ar": "أسبوع البداية: تفهم الـ items والـ Expressions، وتنادي APIs، وتربط Sheets وTelegram وGmail، وتحوّل البيانات، وتخلّي الـ Workflow يستحمل الأخطاء.",
+  "ar": "أسبوع البداية: تفهم الـ items والـ Expressions، وتستدعي APIs، وتربط Sheets وTelegram وGmail، وتحوّل البيانات، وتجعل الـ Workflow يتحمّل الأخطاء.",
   "en": "The starting week: understand items and expressions, call APIs, connect Sheets, Telegram and Gmail, transform data, and make a workflow survive errors."
  },
  "days": [
@@ -19,7 +19,7 @@ module.exports = {
     "en": "The n8n mindset: items, JSON and expressions"
    },
    "goal": {
-    "ar": "تفهم إزاي البيانات بتتحرك جوه n8n، وتكتب Expressions من غير تخمين، وتبني أول API صغيرة بـ Webhook.",
+    "ar": "تفهم كيف تتحرك البيانات داخل n8n، وتكتب Expressions بلا تخمين، وتبني أول API صغيرة بـ Webhook.",
     "en": "Understand how data moves inside n8n, write expressions without guessing, and build your first small API with a webhook."
    },
    "learn": [
@@ -29,18 +29,18 @@ module.exports = {
       "en": "Data is a list of items"
      },
      "p": {
-      "ar": "البيانات بتتنقل بين النودات كقايمة، وكل عنصر فيها item جواه `json`. والنود بتشتغل على كل item لوحده: لو دخل 3 هيخرج 3، من غير ما تعمل Loop.",
+      "ar": "تنتقل البيانات بين النودات كقائمة، وكل عنصر فيها item داخله `json`. والنود تعمل على كل item وحده: إذا دخل 3 سيخرج 3، دون أن تنشئ Loop.",
       "en": "Data moves between nodes as a list, and each element is an item holding `json`. A node works on each item separately: three go in, three come out, with no loop needed."
      },
      "ex": "[\n  { \"json\": { \"name\": \"Ali\",  \"age\": 30 } },\n  { \"json\": { \"name\": \"Sara\", \"age\": 17 } }\n]"
     },
     {
      "h": {
-      "ar": "الـ Expression: قيمة بتتحسب",
+      "ar": "الـ Expression: قيمة تُحسب",
       "en": "Expressions: computed values"
      },
      "p": {
-      "ar": "أي حقل تقدر تحوله من Fixed لـ Expression وتكتب بين `{{ }}`. و`$json` هو بيانات الـ item الحالي الجاي من النود اللي قبلها مباشرة.",
+      "ar": "يمكنك تحويل أي حقل من Fixed إلى Expression وتكتب بين `{{ }}`. و`$json` هو بيانات الـ item الحالي القادم من النود التي قبلها مباشرة.",
       "en": "You can switch any field from Fixed to Expression and write between `{{ }}`. `$json` is the data of the current item coming from the node directly before."
      },
      "ex": "{{ $json.name }}\n{{ $json.first + \" \" + $json.last }}\n{{ $json.age >= 18 ? \"adult\" : \"minor\" }}"
@@ -51,18 +51,18 @@ module.exports = {
       "en": "Test URL vs Production URL"
      },
      "p": {
-      "ar": "الـ Webhook ليه رابطين: رابط التجربة (فيه `/webhook-test/`) بيستقبل طلب واحد بعد ما تضغط Execute، ورابط الإنتاج (فيه `/webhook/`) شغال طول ما الـ Workflow متفعّل.",
+      "ar": "الـ Webhook له رابطان: رابط التجربة (فيه `/webhook-test/`) يستقبل طلباً واحداً بعد أن تضغط Execute، ورابط الإنتاج (فيه `/webhook/`) يعمل ما دام الـ Workflow مفعّلاً.",
       "en": "A webhook has two URLs: the test URL (containing `/webhook-test/`) accepts one request after you click Execute, and the production URL (containing `/webhook/`) works as long as the workflow is active."
      },
      "ex": "http://localhost:5678/webhook-test/hello\nhttp://localhost:5678/webhook/hello"
     },
     {
      "h": {
-      "ar": "Pin Data: ثبّت وكمّل",
+      "ar": "Pin Data: ثبّت وأكمل",
       "en": "Pin Data: pin it and keep going"
      },
      "p": {
-      "ar": "بعد ما نود تطلّع بيانات، ثبّتها (📌 Pin). التشغيلات التجريبية بعد كده بتستخدم البيانات المثبتة من غير ما تنادي الـ API أو تستنى Webhook تاني. التشغيل الحقيقي مبيتأثرش.",
+      "ar": "بعد أن تُخرج نود بيانات، ثبّتها (📌 Pin). التشغيلات التجريبية بعد ذلك تستخدم البيانات المثبتة دون أن تستدعي الـ API أو تنتظر Webhook آخر. التشغيل الحقيقي لا يتأثر.",
       "en": "Once a node outputs data, pin it (📌). Later test runs use the pinned data without calling the API or waiting for another webhook. Production runs are not affected."
      },
      "ex": {
@@ -73,23 +73,23 @@ module.exports = {
    ],
    "practice": [
     {
-     "ar": "شغّل n8n (`npx n8n` أو n8n Cloud) واعمل Workflow اسمه `D1 - Items Lab`",
+     "ar": "شغّل n8n (`npx n8n` أو n8n Cloud) وأنشئ Workflow اسمه `D1 - Items Lab`",
      "en": "Run n8n (`npx n8n` or n8n Cloud) and create a workflow called `D1 - Items Lab`"
     },
     {
-     "ar": "Manual Trigger ← Code بيطلّع 3 items (name, age, email بحروف كبيرة ومسافات)",
+     "ar": "Manual Trigger ← Code يُخرج 3 items (name, age, email بحروف كبيرة ومسافات)",
      "en": "Manual Trigger → Code that outputs 3 items (name, age, email with capitals and spaces)"
     },
     {
-     "ar": "Edit Fields: ضيف `fullName` و`emailClean` = `{{ $json.email.trim().toLowerCase() }}` و`isAdult` بـ ternary",
+     "ar": "Edit Fields: أضف `fullName` و`emailClean` = `{{ $json.email.trim().toLowerCase() }}` و`isAdult` بـ ternary",
      "en": "Edit Fields: add `fullName`, `emailClean` = `{{ $json.email.trim().toLowerCase() }}` and `isAdult` with a ternary"
     },
     {
-     "ar": "بدّل عرض الـ Output بين Table وJSON وSchema، واسحب حقل من Schema لحقل Expression (drag & drop)",
+     "ar": "بدّل عرض الـ Output بين Table وJSON وSchema، واسحب حقلاً من Schema إلى حقل Expression (drag & drop)",
      "en": "Switch the output view between Table, JSON and Schema, and drag a field from Schema into an expression field (drag & drop)"
     },
     {
-     "ar": "Workflow تاني: Webhook (GET، path = `hello`، Respond = Using Respond to Webhook Node)",
+     "ar": "Workflow آخر: Webhook (GET، path = `hello`، Respond = Using Respond to Webhook Node)",
      "en": "A second workflow: Webhook (GET, path = `hello`, Respond = Using Respond to Webhook Node)"
     },
     {
@@ -97,11 +97,11 @@ module.exports = {
      "en": "Respond to Webhook → Respond With: JSON → `{ \"message\": \"Hello {{ $json.query.name }}\" }`, and test it from the browser with `?name=Ali`"
     },
     {
-     "ar": "ثبّت (Pin) Output الـ Webhook وعدّل الرد 3 مرات من غير ما تبعت طلب جديد",
+     "ar": "ثبّت (Pin) Output الـ Webhook وعدّل الرد 3 مرات دون أن ترسل طلباً جديداً",
      "en": "Pin the webhook's output and change the reply 3 times without sending a new request"
     },
     {
-     "ar": "صدّر الـ Workflow كملف JSON (Download) وافتحه واقرا `nodes` و`connections`",
+     "ar": "صدّر الـ Workflow كملف JSON (Download) وافتحه واقرأ `nodes` و`connections`",
      "en": "Export the workflow as a JSON file (Download), open it and read `nodes` and `connections`"
     }
    ],
@@ -122,7 +122,7 @@ module.exports = {
     },
     {
      "u": {
-      "ar": "بيانات Webhook: فين بتلاقيها",
+      "ar": "بيانات Webhook: أين تجدها",
       "en": "Webhook data: where to find it"
      },
      "p": "GET  ?name=Ali      →  {{ $json.query.name }}\nPOST JSON body      →  {{ $json.body.name }}\nHeaders             →  {{ $json.headers[\"user-agent\"] }}"
@@ -139,7 +139,7 @@ module.exports = {
     {
      "t": "workflow",
      "m": {
-      "ar": "سير عمل — سلسلة نودات بتنفّذ مهمة كاملة",
+      "ar": "سير عمل — سلسلة نودات تنفّذ مهمة كاملة",
       "en": "A chain of nodes that performs a complete task"
      },
      "ex": "Webhook → Clean Data → Google Sheets → Telegram"
@@ -147,7 +147,7 @@ module.exports = {
     {
      "t": "node",
      "m": {
-      "ar": "نود — خطوة واحدة جوه الـ Workflow",
+      "ar": "نود — خطوة واحدة داخل الـ Workflow",
       "en": "A single step inside a workflow"
      },
      "ex": "HTTP Request, IF, Edit Fields…"
@@ -155,7 +155,7 @@ module.exports = {
     {
      "t": "trigger",
      "m": {
-      "ar": "محفّز — النود اللي بيبدأ تشغيل الـ Workflow",
+      "ar": "محفّز — النود التي تبدأ تشغيل الـ Workflow",
       "en": "The node that starts a workflow run"
      },
      "ex": "Schedule Trigger: every day at 09:00"
@@ -163,7 +163,7 @@ module.exports = {
     {
      "t": "execution",
      "m": {
-      "ar": "تشغيلة — مرة تنفيذ واحدة، وليها سجل",
+      "ar": "تشغيلة — مرة تنفيذ واحدة، ولها سجل",
       "en": "One run of a workflow, with its own log"
      },
      "ex": "Execution #1532 · Succeeded · 1.2s"
@@ -179,7 +179,7 @@ module.exports = {
     {
      "t": "expression",
      "m": {
-      "ar": "تعبير بين {{ }} بيحسب قيمة ديناميكية",
+      "ar": "تعبير بين {{ }} يحسب قيمة ديناميكية",
       "en": "An expression between {{ }} that computes a dynamic value"
      },
      "ex": "{{ $json.price * 1.14 }}"
@@ -187,7 +187,7 @@ module.exports = {
     {
      "t": "Webhook",
      "m": {
-      "ar": "رابط بيستقبل طلبات ويشغّل الـ Workflow",
+      "ar": "رابط يستقبل طلبات ويشغّل الـ Workflow",
       "en": "A URL that receives requests and starts the workflow"
      },
      "ex": "POST https://n8n.me/webhook/lead"
@@ -198,7 +198,7 @@ module.exports = {
      "t": "n8n Docs: Data structure",
      "url": "https://docs.n8n.io/data/data-structure/",
      "what": {
-      "ar": "الصفحة كلها (10 دقايق). قارن الأمثلة باللي بتشوفه في Output بتاعك.",
+      "ar": "الصفحة كلها (10 دقائق). قارن الأمثلة بما تراه في Output عندك.",
       "en": "The whole page (10 minutes). Compare the examples with what you see in your own output."
      }
     },
@@ -206,19 +206,19 @@ module.exports = {
      "t": "n8n Course: Level 1",
      "url": "https://docs.n8n.io/courses/level-one/",
      "what": {
-      "ar": "ابدأ الفصول الأولى بس، وكمّل الباقي على مدار الأسبوع.",
+      "ar": "ابدأ بالفصول الأولى فقط، وأكمل الباقي على مدار الأسبوع.",
       "en": "Start with the first chapters only, and continue through the week."
      }
     }
    ],
    "challenge": {
-    "ar": "Webhook بـ POST بيستقبل `{ \"name\": \"...\", \"age\": 20 }` ويرد بـ JSON فيه `greeting` و`isAdult`. ولو `name` فاضي: IF ← Respond to Webhook بـ Response Code = 400 ورسالة `name is required`. جرّبه بـ `curl.exe`.",
+    "ar": "Webhook بـ POST يستقبل `{ \"name\": \"...\", \"age\": 20 }` ويرد بـ JSON فيه `greeting` و`isAdult`. وإذا كان `name` فارغاً: IF ← Respond to Webhook بـ Response Code = 400 ورسالة `name is required`. جرّبه بـ `curl.exe`.",
     "en": "A POST webhook that receives `{ \"name\": \"...\", \"age\": 20 }` and replies with JSON containing `greeting` and `isAdult`. If `name` is empty: IF → Respond to Webhook with Response Code = 400 and the message `name is required`. Test it with `curl.exe`."
    },
    "quiz": [
     {
      "q": {
-      "ar": "البيانات اللي بتتنقل بين نودين في n8n شكلها إيه؟",
+      "ar": "ما شكل البيانات التي تنتقل بين نودين في n8n؟",
       "en": "What does the data passed between two nodes in n8n look like?"
      },
      "o": [
@@ -241,13 +241,13 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "دايمًا array من items، وكل item جواه json (وممكن binary).",
+      "ar": "دائماً array من items، وكل item داخله json (ويمكن binary).",
       "en": "Always an array of items, each containing json (and possibly binary)."
      }
     },
     {
      "q": {
-      "ar": "دخل 5 items على نود Edit Fields. الـ Expression بيتحسب كام مرة؟",
+      "ar": "دخلت 5 items على نود Edit Fields. كم مرة يُحسب الـ Expression؟",
       "en": "5 items enter an Edit Fields node. How many times is the expression evaluated?"
      },
      "o": [
@@ -264,19 +264,19 @@ module.exports = {
        "en": "Twice"
       },
       {
-       "ar": "لازم Loop عشان يشتغل",
+       "ar": "يجب Loop لكي يعمل",
        "en": "It needs a Loop to work"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "النودات بتشتغل على كل item تلقائيًا، فالـ Expression بيتحسب لكل item.",
+      "ar": "النودات تعمل على كل item تلقائياً، فيُحسب الـ Expression لكل item.",
       "en": "Nodes run on every item automatically, so the expression is evaluated for each item."
      }
     },
     {
      "q": {
-      "ar": "`{{ $json.email }}` بيقرا القيمة منين؟",
+      "ar": "من أين يقرأ `{{ $json.email }}` القيمة؟",
       "en": "Where does `{{ $json.email }}` read the value from?"
      },
      "o": [
@@ -285,7 +285,7 @@ module.exports = {
        "en": "From the first node in the workflow"
       },
       {
-       "ar": "من الـ item الحالي اللي جاي من النود اللي قبلها مباشرة",
+       "ar": "من الـ item الحالي القادم من النود التي قبلها مباشرة",
        "en": "From the current item coming from the node directly before"
       },
       {
@@ -293,7 +293,7 @@ module.exports = {
        "en": "From the credentials"
       },
       {
-       "ar": "من كل الـ items مع بعض",
+       "ar": "من كل الـ items معاً",
        "en": "From all items at once"
       }
      ],
@@ -311,7 +311,7 @@ module.exports = {
     "en": "APIs, HTTP and logic: IF, Switch and Merge"
    },
    "goal": {
-    "ar": "تكلّم أي API حتى لو مالوش نود جاهزة، وتفهم ردوده وأخطاءه، وتوجّه البيانات في مسارات حسب شروط.",
+    "ar": "تخاطب أي API حتى لو لم تكن له نود جاهزة، وتفهم ردوده وأخطاءه، وتوجّه البيانات في مسارات حسب شروط.",
     "en": "Call any API even when there's no ready-made node, understand its replies and errors, and route data down paths based on conditions."
    },
    "learn": [
@@ -321,7 +321,7 @@ module.exports = {
       "en": "Anatomy of an HTTP request"
      },
      "p": {
-      "ar": "أي طلب فيه: Method (GET للقراءة، POST للإرسال) وURL وHeaders وBody. الـ Query في آخر الرابط بعد `?`، والـ Body بيتبعت مع POST. والرد فيه Status Code وBody. في HTTP Request تقدر تلصق مثال من التوثيق بزرار Import cURL.",
+      "ar": "أي طلب فيه: Method (GET للقراءة، POST للإرسال) وURL وHeaders وBody. الـ Query في آخر الرابط بعد `?`، والـ Body يُرسل مع POST. والرد فيه Status Code وBody. في HTTP Request يمكنك لصق مثال من التوثيق بزر Import cURL.",
       "en": "Every request has a method (GET to read, POST to send), a URL, headers and a body. The query sits at the end of the URL after `?`; the body is sent with POST. The reply has a status code and a body. In HTTP Request you can paste an example from the docs with Import cURL."
      },
      "ex": "POST https://api.example.com/v1/leads\nContent-Type: application/json\nAuthorization: Bearer sk_123\n\n{ \"name\": \"Ali\", \"email\": \"ali@x.com\" }"
@@ -332,7 +332,7 @@ module.exports = {
       "en": "IF, Filter, Switch and Merge"
      },
      "p": {
-      "ar": "IF بيقسم لمسارين true/false. Filter بيسيب اللي بيطابق بس. Switch بيوزّع على أكتر من مسار. وMerge بيرجّع المسارات لبعض، أو يربط قايمتين بحقل مشترك.",
+      "ar": "IF يقسم إلى مسارين true/false. Filter يُبقي المطابق فقط. Switch يوزّع على أكثر من مسار. وMerge يعيد المسارات إلى بعضها، أو يربط قائمتين بحقل مشترك.",
       "en": "IF splits into two paths, true and false. Filter keeps only what matches. Switch routes to several paths. Merge brings paths back together, or joins two lists on a shared field."
      },
      "ex": {
@@ -343,23 +343,23 @@ module.exports = {
    ],
    "practice": [
     {
-     "ar": "HTTP Request: GET `https://jsonplaceholder.typicode.com/users` ← Filter (`id` > 5) ← Sort بالاسم ← Limit 3",
+     "ar": "HTTP Request: GET `https://jsonplaceholder.typicode.com/users` ← Filter (`id` > 5) ← Sort حسب الاسم ← Limit 3",
      "en": "HTTP Request: GET `https://jsonplaceholder.typicode.com/users` → Filter (`id` > 5) → Sort by name → Limit 3"
     },
     {
-     "ar": "افتح docs أي API، انسخ مثال cURL، وفي HTTP Request اضغط Import cURL وشوف n8n ملاه لوحده",
+     "ar": "افتح docs أي API، وانسخ مثال cURL، وفي HTTP Request اضغط Import cURL وانظر كيف ملأه n8n وحده",
      "en": "Open any API's docs, copy a cURL example, and in HTTP Request click Import cURL — watch n8n fill it in"
     },
     {
-     "ar": "طقس القاهرة من Open-Meteo (من غير مفتاح)، وEdit Fields يطلّع `temp` و`wind` بس",
+     "ar": "طقس القاهرة من Open-Meteo (دون مفتاح)، وEdit Fields يُخرج `temp` و`wind` فقط",
      "en": "Cairo weather from Open-Meteo (no key), with Edit Fields keeping only `temp` and `wind`"
     },
     {
-     "ar": "Switch على الحرارة: حر (> 30) / معتدل / برد، وكل مسار يضيف `advice` مختلف",
+     "ar": "Switch على الحرارة: حر (> 30) / معتدل / برد، وكل مسار يضيف `advice` مختلفاً",
      "en": "Switch on the temperature: hot (> 30) / mild / cold, with each path adding a different `advice`"
     },
     {
-     "ar": "POST على `https://jsonplaceholder.typicode.com/posts` بـ JSON Body جاي من Expressions",
+     "ar": "POST على `https://jsonplaceholder.typicode.com/posts` بـ JSON Body قادم من Expressions",
      "en": "POST to `https://jsonplaceholder.typicode.com/posts` with a JSON body built from expressions"
     },
     {
@@ -367,7 +367,7 @@ module.exports = {
      "en": "Merge (Combine by Matching Fields): join `/posts` with `/users` on `userId` = `id`"
     },
     {
-     "ar": "فعّل من Options: Include Response Headers and Status، وجرّب رابط غلط وشوف 404",
+     "ar": "فعّل من Options: Include Response Headers and Status، وجرّب رابطاً خاطئاً وانظر 404",
      "en": "Under Options enable Include Response Headers and Status, try a wrong URL and see the 404"
     }
    ],
@@ -408,7 +408,7 @@ module.exports = {
     {
      "t": "API",
      "m": {
-      "ar": "واجهة بيتكلم بيها برنامج مع برنامج",
+      "ar": "واجهة يتخاطب بها برنامج مع برنامج",
       "en": "An interface one program uses to talk to another"
      },
      "ex": "api.open-meteo.com/v1/forecast"
@@ -416,7 +416,7 @@ module.exports = {
     {
      "t": "HTTP Request",
      "m": {
-      "ar": "بيكلّم أي API",
+      "ar": "يخاطب أي API",
       "en": "Calls any API"
      },
      "ex": "GET https://api.github.com/users/n8n-io"
@@ -448,7 +448,7 @@ module.exports = {
     {
      "t": "IF",
      "m": {
-      "ar": "شرط بيقسم المسار لـ true وfalse",
+      "ar": "شرط يقسم المسار إلى true وfalse",
       "en": "A condition that splits the path into true and false"
      },
      "ex": "{{ $json.total }} > 1000 → true / false"
@@ -456,7 +456,7 @@ module.exports = {
     {
      "t": "Switch",
      "m": {
-      "ar": "بيوزّع الـ items على أكتر من مسار",
+      "ar": "يوزّع الـ items على أكثر من مسار",
       "en": "Routes items to more than one path"
      },
      "ex": "Rules: new | paid | refunded | fallback"
@@ -467,7 +467,7 @@ module.exports = {
      "t": "n8n Docs: HTTP Request node",
      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.httprequest/",
      "what": {
-      "ar": "Node parameters بس.",
+      "ar": "Node parameters فقط.",
       "en": "Node parameters only."
      }
     },
@@ -475,48 +475,48 @@ module.exports = {
      "t": "MDN: HTTP status codes",
      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
      "what": {
-      "ar": "اقرا 2xx و4xx كويس، والباقي مرجع.",
+      "ar": "اقرأ 2xx و4xx جيداً، والباقي مرجع.",
       "en": "Read 2xx and 4xx carefully; the rest is reference."
      }
     }
    ],
    "challenge": {
-    "ar": "Code يطلّع 3 مدن (name, lat, lon) ← HTTP Request واحد بيستخدم `{{ $json.lat }}` و`{{ $json.lon }}` ← Sort حسب الحرارة ← Aggregate ← Edit Fields يعمل رسالة واحدة فيها المدن التلاتة مرتبة.",
+    "ar": "Code يُخرج 3 مدن (name, lat, lon) ← HTTP Request واحد يستخدم `{{ $json.lat }}` و`{{ $json.lon }}` ← Sort حسب الحرارة ← Aggregate ← Edit Fields ينشئ رسالة واحدة فيها المدن الثلاث مرتبة.",
     "en": "Code outputs 3 cities (name, lat, lon) → one HTTP Request using `{{ $json.lat }}` and `{{ $json.lon }}` → Sort by temperature → Aggregate → Edit Fields builds one message listing the three cities in order."
    },
    "quiz": [
     {
      "q": {
-      "ar": "الـ API رجّع 401. غالبًا المشكلة إيه؟",
+      "ar": "الـ API أعاد 401. ما المشكلة غالباً؟",
       "en": "The API returned 401. What's most likely wrong?"
      },
      "o": [
       {
-       "ar": "السيرفر واقع",
+       "ar": "السيرفر متوقف",
        "en": "The server is down"
       },
       {
-       "ar": "المفتاح أو الـ Token غلط أو ناقص",
+       "ar": "المفتاح أو الـ Token خاطئ أو ناقص",
        "en": "The key or token is wrong or missing"
       },
       {
-       "ar": "الرابط مش موجود",
+       "ar": "الرابط غير موجود",
        "en": "The URL doesn't exist"
       },
       {
-       "ar": "بعت طلبات كتير",
+       "ar": "أرسلت طلبات كثيرة",
        "en": "You sent too many requests"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "401 Unauthorized = السيرفر مش عارف انت مين. راجع الـ Credential.",
+      "ar": "401 Unauthorized = السيرفر لا يعرف من أنت. راجع الـ Credential.",
       "en": "401 Unauthorized = the server doesn't know who you are. Check the credential."
      }
     },
     {
      "q": {
-      "ar": "عايز تقسم الطلبات على 4 مسارات حسب الحالة. هتستخدم إيه؟",
+      "ar": "تريد تقسيم الطلبات على 4 مسارات حسب الحالة. ماذا ستستخدم؟",
       "en": "You want to split requests into 4 paths by status. What do you use?"
      },
      "o": [
@@ -527,22 +527,22 @@ module.exports = {
      ],
      "a": 2,
      "why": {
-      "ar": "Switch بيوزّع على أكتر من مسار. IF مساريْن بس.",
+      "ar": "Switch يوزّع على أكثر من مسار. IF مساران فقط.",
       "en": "Switch routes to more than two paths. IF has only two."
      }
     },
     {
      "q": {
-      "ar": "الفرق بين Filter وIF؟",
+      "ar": "ما الفرق بين Filter وIF؟",
       "en": "What's the difference between Filter and IF?"
      },
      "o": [
       {
-       "ar": "مفيش فرق",
+       "ar": "لا يوجد فرق",
        "en": "There's no difference"
       },
       {
-       "ar": "Filter بيسيب اللي بيطابق بس، وIF بيطلّع مسارين",
+       "ar": "Filter يُبقي المطابق فقط، وIF يُخرج مسارين",
        "en": "Filter keeps only what matches, IF outputs two paths"
       },
       {
@@ -550,13 +550,13 @@ module.exports = {
        "en": "IF is faster"
       },
       {
-       "ar": "Filter بيشتغل على item واحد بس",
+       "ar": "Filter يعمل على item واحد فقط",
        "en": "Filter works on one item only"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "Filter بيرمي اللي مبيطابقش، وIF بيوديه على مسار false.",
+      "ar": "Filter يحذف غير المطابق، وIF يوجّهه إلى مسار false.",
       "en": "Filter drops what doesn't match; IF sends it down the false path."
      }
     }
@@ -568,7 +568,7 @@ module.exports = {
     "en": "Connecting services: Sheets, Telegram, Gmail and scheduling"
    },
    "goal": {
-    "ar": "تربط n8n بالأدوات اللي الناس بتدفع عشان يتعمل فيها أتمتة، وتشغّل الـ Workflow لوحده على جدول أو مع أي حدث.",
+    "ar": "تربط n8n بالأدوات التي يدفع الناس لأتمتتها، وتشغّل الـ Workflow وحده حسب جدول أو مع أي حدث.",
     "en": "Connect n8n to the tools people pay to automate, and make workflows run by themselves on a schedule or on any event."
    },
    "learn": [
@@ -578,11 +578,11 @@ module.exports = {
       "en": "Types of triggers"
      },
      "p": {
-      "ar": "Webhook = الخدمة بتكلمك أول ما يحصل حدث. Polling = n8n بيسأل كل فترة «في جديد؟» (زي Google Sheets Trigger). Schedule = على وقت ثابت، وممكن تكتبه Cron من 5 خانات: دقيقة، ساعة، يوم، شهر، يوم الأسبوع. اضبط الـ Timezone في Workflow Settings.",
+      "ar": "Webhook = الخدمة تخاطبك فور وقوع حدث. Polling = n8n يسأل كل فترة «هل من جديد؟» (مثل Google Sheets Trigger). Schedule = في وقت ثابت، ويمكنك كتابته Cron من 5 خانات: دقيقة، ساعة، يوم، شهر، يوم الأسبوع. اضبط الـ Timezone في Workflow Settings.",
       "en": "Webhook = the service calls you the moment something happens. Polling = n8n asks every so often “anything new?” (like the Google Sheets Trigger). Schedule = at a fixed time, which you can write as a 5-field cron: minute, hour, day, month, weekday. Set the timezone in Workflow Settings."
      },
      "ex": {
-      "ar": "0 9 * * 0-4    الساعة 9، من الأحد للخميس\n*/15 * * * *   كل ربع ساعة",
+      "ar": "0 9 * * 0-4    الساعة 9، من الأحد إلى الخميس\n*/15 * * * *   كل ربع ساعة",
       "en": "0 9 * * 0-4    9 AM, Sunday to Thursday\n*/15 * * * *   every 15 minutes"
      }
     },
@@ -592,7 +592,7 @@ module.exports = {
       "en": "Google Sheets operations"
      },
      "p": {
-      "ar": "Get Row(s) بيقرا، Append Row بيضيف، Update Row بيعدّل بعمود مطابقة، وAppend or Update بيعدّل لو الصف موجود ويضيف لو مش موجود (upsert). الصف الأول لازم يكون أسماء الأعمدة.",
+      "ar": "Get Row(s) يقرأ، Append Row يضيف، Update Row يعدّل بعمود مطابقة، وAppend or Update يعدّل إذا كان الصف موجوداً ويضيف إذا لم يكن موجوداً (upsert). الصف الأول يجب أن يكون أسماء الأعمدة.",
       "en": "Get Row(s) reads, Append Row adds, Update Row edits using a match column, and Append or Update edits the row if it exists and adds it if not (upsert). The first row must hold the column names."
      },
      "ex": "Operation: Append or Update Row\nColumn to match on: email"
@@ -603,7 +603,7 @@ module.exports = {
       "en": "Telegram bot and messages"
      },
      "p": {
-      "ar": "من @BotFather بتاخد Token. عشان تبعت محتاج Chat ID: ابعت رسالة للبوت وشغّل Telegram Trigger هتلاقيه في `message.chat.id`. ولتنسيق الرسالة اختار HTML (في تيليجرام Parse Mode، وفي Gmail Email Type).",
+      "ar": "من @BotFather تأخذ Token. لكي ترسل تحتاج Chat ID: أرسل رسالة للبوت وشغّل Telegram Trigger وستجده في `message.chat.id`. ولتنسيق الرسالة اختر HTML (في تيليجرام Parse Mode، وفي Gmail Email Type).",
       "en": "You get a token from @BotFather. To send you need a Chat ID: message the bot, run a Telegram Trigger, and find it in `message.chat.id`. To format the text choose HTML (Parse Mode in Telegram, Email Type in Gmail)."
      },
      "ex": "{{ $json.message.chat.id }}\n{{ $json.message.text }}"
@@ -611,11 +611,11 @@ module.exports = {
    ],
    "practice": [
     {
-     "ar": "اعمل Sheet اسمه `Leads` بأعمدة: `name, email, phone, source, status, notified_at` و5 صفوف تجريبية",
+     "ar": "أنشئ Sheet اسمه `Leads` بأعمدة: `name, email, phone, source, status, notified_at` و5 صفوف تجريبية",
      "en": "Create a Sheet called `Leads` with the columns `name, email, phone, source, status, notified_at` and 5 sample rows"
     },
     {
-     "ar": "اعمل Google Sheets Credential (أو سجّل دخول مباشرة لو n8n Cloud)",
+     "ar": "أنشئ Google Sheets Credential (أو سجّل الدخول مباشرة إذا كنت على n8n Cloud)",
      "en": "Create a Google Sheets credential (or sign in directly on n8n Cloud)"
     },
     {
@@ -623,11 +623,11 @@ module.exports = {
      "en": "Get Row(s) filtered by `status = new`"
     },
     {
-     "ar": "اعمل بوت من @BotFather، وTelegram Trigger ياخد منه Chat ID، وبعدين Send Message لنفسك",
+     "ar": "أنشئ بوت من @BotFather، وTelegram Trigger يأخذ منه Chat ID، ثم Send Message لنفسك",
      "en": "Create a bot with @BotFather, use a Telegram Trigger to get the Chat ID, then Send Message to yourself"
     },
     {
-     "ar": "Append or Update Row بـ `email` كعمود مطابقة، وجرّب تبعت نفس الإيميل مرتين",
+     "ar": "Append or Update Row بـ `email` كعمود مطابقة، وجرّب إرسال الإيميل نفسه مرتين",
      "en": "Append or Update Row with `email` as the match column, and try sending the same email twice"
     },
     {
@@ -670,7 +670,7 @@ module.exports = {
       "en": "Ready-made cron"
      },
      "p": {
-      "ar": "0 9 * * 0-4      كل يوم عمل 9 الصبح (أحد → خميس)\n0 */2 * * *      كل ساعتين\n30 17 * * 4      الخميس 5:30 العصر\n0 0 1 * *        أول كل شهر نص الليل",
+      "ar": "0 9 * * 0-4      كل يوم عمل 9 صباحاً (أحد → خميس)\n0 */2 * * *      كل ساعتين\n30 17 * * 4      الخميس 5:30 عصراً\n0 0 1 * *        أول كل شهر منتصف الليل",
       "en": "0 9 * * 0-4      every workday at 9 AM (Sun → Thu)\n0 */2 * * *      every two hours\n30 17 * * 4      Thursday at 5:30 PM\n0 0 1 * *        the 1st of each month at midnight"
      }
     }
@@ -690,7 +690,7 @@ module.exports = {
     {
      "t": "secret",
      "m": {
-      "ar": "معلومة سرية زي مفتاح أو توكن",
+      "ar": "معلومة سرية مثل مفتاح أو توكن",
       "en": "a confidential value such as a key or token"
      },
      "ex": "Never paste a secret into a node field."
@@ -706,11 +706,11 @@ module.exports = {
     {
      "t": "polling",
      "m": {
-      "ar": "فحص دوري بيسأل «في جديد؟» — عكس الـ Webhook",
+      "ar": "فحص دوري يسأل «هل من جديد؟» — عكس الـ Webhook",
       "en": "A periodic check asking “anything new?” — the opposite of a webhook"
      },
      "ex": {
-      "ar": "كل دقيقة: «في صف جديد؟»",
+      "ar": "كل دقيقة: «هل من صف جديد؟»",
       "en": "Every minute: “any new row?”"
      }
     },
@@ -733,7 +733,7 @@ module.exports = {
     {
      "t": "Append or Update (upsert)",
      "m": {
-      "ar": "يعدّل لو موجود ويضيف لو مش موجود",
+      "ar": "يعدّل إذا كان موجوداً ويضيف إذا لم يكن موجوداً",
       "en": "Updates if it exists, adds if it doesn't"
      },
      "ex": "Column to match on: email"
@@ -758,42 +758,42 @@ module.exports = {
     }
    ],
    "challenge": {
-    "ar": "ملخص Leads يومي: Schedule الساعة 9 ← Get Rows (`status = new`) ← Aggregate ← رسالة Telegram واحدة فيها العدد وقايمة الأسماء ← Update Row لكل واحد: `status = notified`. ولو مفيش جديد، متبعتش رسالة (IF على العدد).",
+    "ar": "ملخص Leads يومي: Schedule الساعة 9 ← Get Rows (`status = new`) ← Aggregate ← رسالة Telegram واحدة فيها العدد وقائمة الأسماء ← Update Row لكل واحد: `status = notified`. وإذا لم يوجد جديد، لا ترسل رسالة (IF على العدد).",
     "en": "A daily leads digest: Schedule at 9 → Get Rows (`status = new`) → Aggregate → one Telegram message with the count and list of names → Update Row for each: `status = notified`. If there's nothing new, don't send a message (IF on the count)."
    },
    "quiz": [
     {
      "q": {
-      "ar": "Google Sheets Trigger بيشتغل إزاي؟",
+      "ar": "كيف يعمل Google Sheets Trigger؟",
       "en": "How does the Google Sheets Trigger work?"
      },
      "o": [
       {
-       "ar": "جوجل بتبعت Webhook فوري",
+       "ar": "جوجل ترسل Webhook فورياً",
        "en": "Google sends an instant webhook"
       },
       {
-       "ar": "Polling: n8n بيسأل كل فترة",
+       "ar": "Polling: n8n يسأل كل فترة",
        "en": "Polling: n8n asks every so often"
       },
       {
-       "ar": "لازم تضغط Execute",
+       "ar": "يجب أن تضغط Execute",
        "en": "You have to click Execute"
       },
       {
-       "ar": "بيشتغل مرة في اليوم بس",
+       "ar": "يعمل مرة في اليوم فقط",
        "en": "It runs once a day only"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "Polling. عشان كده ممكن ياخد دقيقة لحد ما يلاحظ الصف الجديد.",
+      "ar": "Polling. لذلك قد يستغرق دقيقة حتى يلاحظ الصف الجديد.",
       "en": "Polling. That's why it can take a minute to notice the new row."
      }
     },
     {
      "q": {
-      "ar": "Append or Update Row محتاج إيه عشان يعرف الصف موجود ولا لأ؟",
+      "ar": "ماذا يحتاج Append or Update Row ليعرف هل الصف موجود أم لا؟",
       "en": "What does Append or Update Row need to know whether a row exists?"
      },
      "o": [
@@ -802,32 +802,32 @@ module.exports = {
        "en": "The row number"
       },
       {
-       "ar": "Column to match on زي email",
+       "ar": "Column to match on مثل email",
        "en": "A Column to match on, such as email"
       },
       {
-       "ar": "اسم الشيت بس",
+       "ar": "اسم الشيت فقط",
        "en": "Just the sheet name"
       },
       {
-       "ar": "مفيش حاجة",
+       "ar": "لا شيء",
        "en": "Nothing"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "عمود مطابقة بقيمة فريدة (email أو id) بيحدد هل يعدّل ولا يضيف.",
+      "ar": "عمود مطابقة بقيمة فريدة (email أو id) يحدد هل يعدّل أم يضيف.",
       "en": "A match column with a unique value (email or id) decides whether to update or add."
      }
     },
     {
      "q": {
-      "ar": "Cron `*/15 * * * *` معناه؟",
+      "ar": "ما معنى Cron `*/15 * * * *`؟",
       "en": "What does the cron `*/15 * * * *` mean?"
      },
      "o": [
       {
-       "ar": "الساعة 3 العصر",
+       "ar": "الساعة 3 عصراً",
        "en": "3 PM"
       },
       {
@@ -845,7 +845,7 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "الخانة الأولى هي الدقائق، و*/15 يعني كل 15 دقيقة.",
+      "ar": "الخانة الأولى هي الدقائق، و*/15 تعني كل 15 دقيقة.",
       "en": "The first field is minutes, and */15 means every 15 minutes."
      }
     }
@@ -857,7 +857,7 @@ module.exports = {
     "en": "Transforming data: the Code node, dates and built-in functions"
    },
    "goal": {
-    "ar": "تحوّل أي بيانات لأي شكل: بالنودات الجاهزة لما تكفي، وبـ JavaScript لما متكفيش، وتتعامل مع التواريخ صح.",
+    "ar": "تحوّل أي بيانات إلى أي شكل: بالنودات الجاهزة عندما تكفي، وبـ JavaScript عندما لا تكفي، وتتعامل مع التواريخ بشكل صحيح.",
     "en": "Turn any data into any shape: with built-in nodes when they're enough and with JavaScript when they're not, and handle dates correctly."
    },
    "learn": [
@@ -867,7 +867,7 @@ module.exports = {
       "en": "map, filter and reduce"
      },
      "p": {
-      "ar": "map بتحوّل كل عنصر، filter بتختار، reduce بتجمّع لقيمة واحدة. دي 80% من شغل Code node.",
+      "ar": "map تحوّل كل عنصر، filter تختار، reduce تجمّع إلى قيمة واحدة. هذه 80% من عمل Code node.",
       "en": "map transforms each element, filter selects, reduce combines into one value. That's 80% of Code node work."
      },
      "ex": "const items = $input.all();\nconst paid  = items.filter(i => i.json.status === \"paid\");\nconst total = paid.reduce((s, i) => s + i.json.amount, 0);"
@@ -878,18 +878,18 @@ module.exports = {
       "en": "Aggregate, Split Out and Summarize"
      },
      "p": {
-      "ar": "Aggregate بيجمّع items كتير في item واحد فيه array. Split Out العكس: array جوه item بتتحول items. Summarize زي Pivot Table: Sum وCount وAverage مع Group By.",
+      "ar": "Aggregate يجمّع items كثيرة في item واحد فيه array. Split Out عكسه: array داخل item تصبح items. Summarize مثل Pivot Table: Sum وCount وAverage مع Group By.",
       "en": "Aggregate gathers many items into one item holding an array. Split Out is the reverse: an array inside an item becomes items. Summarize is like a pivot table: Sum, Count and Average with Group By."
      },
      "ex": "5 items ← Aggregate ← 1 item { names: [...] }\n1 item { tags: [a,b,c] } ← Split Out ← 3 items"
     },
     {
      "h": {
-      "ar": "التواريخ والتنضيف",
+      "ar": "التواريخ والتنظيف",
       "en": "Dates and cleaning"
      },
      "p": {
-      "ar": "`$now` تاريخ Luxon: تقدر تضيف وتنسّق. ولتنضيف النصوص استخدم دوال زي `trim()` و`toLowerCase()`، و`replace(/\\D/g, \"\")` اللي بيشيل أي حاجة مش رقم.",
+      "ar": "`$now` تاريخ Luxon: يمكنك الإضافة إليه وتنسيقه. ولتنظيف النصوص استخدم دوال مثل `trim()` و`toLowerCase()`، و`replace(/\\D/g, \"\")` التي تحذف كل ما ليس رقماً.",
       "en": "`$now` is a Luxon date: you can add to it and format it. To clean text use functions such as `trim()` and `toLowerCase()`, and `replace(/\\D/g, \"\")`, which removes everything that is not a digit."
      },
      "ex": "{{ $now.plus({ days: 3 }).toFormat(\"yyyy-MM-dd\") }}\n{{ $json.email.trim().toLowerCase() }}\n{{ $json.phone.replace(/\\D/g, \"\") }}"
@@ -897,27 +897,27 @@ module.exports = {
    ],
    "practice": [
     {
-     "ar": "هات `/users` من JSONPlaceholder، وCode (All Items) يجمّعهم حسب `address.city` ويرجّع item لكل مدينة فيه العدد",
+     "ar": "أحضر `/users` من JSONPlaceholder، وCode (All Items) يجمّعهم حسب `address.city` ويُرجع item لكل مدينة فيه العدد",
      "en": "Get `/users` from JSONPlaceholder, and have Code (All Items) group them by `address.city` and return one item per city with its count"
     },
     {
-     "ar": "نفس النتيجة بنود Summarize (Count, Group By) وقارن بين الطريقتين",
+     "ar": "النتيجة نفسها بنود Summarize (Count, Group By) وقارن بين الطريقتين",
      "en": "Get the same result with the Summarize node (Count, Group By) and compare the two approaches"
     },
     {
-     "ar": "Code يرجّع item فيه `tags: [\"a\",\"b\",\"c\"]` ← Split Out ← Aggregate تاني",
+     "ar": "Code يُرجع item فيه `tags: [\"a\",\"b\",\"c\"]` ← Split Out ← Aggregate مرة أخرى",
      "en": "Code returns an item with `tags: [\"a\",\"b\",\"c\"]` → Split Out → Aggregate again"
     },
     {
-     "ar": "Edit Fields فيه 5 تواريخ: النهارده، بعد أسبوع، أول الشهر، آخر الشهر، وعدد الأيام لحد تاريخ معيّن",
+     "ar": "Edit Fields فيه 5 تواريخ: اليوم، بعد أسبوع، أول الشهر، آخر الشهر، وعدد الأيام حتى تاريخ معيّن",
      "en": "Edit Fields with 5 dates: today, a week from now, start of the month, end of the month, and days until a given date"
     },
     {
-     "ar": "نضّف 6 أرقام تليفون مكتوبة بأشكال مختلفة (`+20`، شرط، مسافات) لشكل موحد `01xxxxxxxxx`",
+     "ar": "نظّف 6 أرقام هاتف مكتوبة بأشكال مختلفة (`+20`، شرطات، مسافات) إلى شكل موحد `01xxxxxxxxx`",
      "en": "Clean 6 phone numbers written in different ways (`+20`, dashes, spaces) into one format `01xxxxxxxxx`"
     },
     {
-     "ar": "Code بيرمي Error واضح لو في item من غير email: `throw new Error(\"...\")`",
+     "ar": "Code يرمي Error واضحاً إذا وُجد item دون email: `throw new Error(\"...\")`",
      "en": "Code throws a clear error if an item has no email: `throw new Error(\"...\")`"
     }
    ],
@@ -931,7 +931,7 @@ module.exports = {
     },
     {
      "u": {
-      "ar": "تنضيف Leads كاملة",
+      "ar": "تنظيف Leads كامل",
       "en": "Full lead cleaning"
      },
      "p": "return $input.all().map(({ json }) => ({\n  json: {\n    name:  (json.name || \"\").trim().replace(/\\s+/g, \" \"),\n    email: (json.email || \"\").trim().toLowerCase(),\n    phone: String(json.phone || \"\").replace(/\\D/g, \"\").replace(/^20/, \"0\"),\n    valid: /^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$/i.test(json.email || \"\")\n  }\n}));"
@@ -955,7 +955,7 @@ module.exports = {
     {
      "t": "Code node",
      "m": {
-      "ar": "نود بتكتب فيها JavaScript",
+      "ar": "نود تكتب فيها JavaScript",
       "en": "A node where you write JavaScript"
      },
      "ex": "return $input.all().filter(i => i.json.ok);"
@@ -971,7 +971,7 @@ module.exports = {
     {
      "t": "Split Out",
      "m": {
-      "ar": "بيفتح array لـ items منفصلة",
+      "ar": "يفتح array إلى items منفصلة",
       "en": "Turns an array into separate items"
      },
      "ex": "Field to Split Out: tags"
@@ -987,7 +987,7 @@ module.exports = {
     {
      "t": "Luxon",
      "m": {
-      "ar": "مكتبة التواريخ جوه n8n",
+      "ar": "مكتبة التواريخ داخل n8n",
       "en": "The date library inside n8n"
      },
      "ex": "$now.plus({ days: 1 }).toFormat(\"dd/MM\")"
@@ -1014,7 +1014,7 @@ module.exports = {
      "t": "n8n Docs: Code node",
      "url": "https://docs.n8n.io/build/code-in-n8n/using-the-code-node",
      "what": {
-      "ar": "أول الصفحة والوضعين بس.",
+      "ar": "أول الصفحة والوضعان فقط.",
       "en": "The introduction and the two modes only."
      }
     },
@@ -1022,19 +1022,19 @@ module.exports = {
      "t": "javascript.info: Array methods",
      "url": "https://javascript.info/array-methods",
      "what": {
-      "ar": "map وfilter وreduce بس.",
+      "ar": "map وfilter وreduce فقط.",
       "en": "map, filter and reduce only."
      }
     }
    ],
    "challenge": {
-    "ar": "شيت فيه 20 طلب بيانات وسخة (أسماء بمسافات، إيميلات بحروف كبيرة، تليفونات بأشكال مختلفة، مبالغ نصية). ابني: Get Rows ← Code للتنضيف ← IF (valid) ← Summarize (Sum حسب المدينة) ← رسالة تقرير. والصفوف الغلط تروح شيت `Rejected`.",
+    "ar": "شيت فيه 20 طلباً ببيانات غير منظمة (أسماء بمسافات، إيميلات بحروف كبيرة، هواتف بأشكال مختلفة، مبالغ نصية). ابنِ: Get Rows ← Code للتنظيف ← IF (valid) ← Summarize (Sum حسب المدينة) ← رسالة تقرير. والصفوف الخاطئة تذهب إلى شيت `Rejected`.",
     "en": "A sheet with 20 messy orders (names with extra spaces, capitalized emails, phones in different formats, amounts as text). Build: Get Rows → Code to clean → IF (valid) → Summarize (Sum by city) → a report message. Invalid rows go to a `Rejected` sheet."
    },
    "quiz": [
     {
      "q": {
-      "ar": "في وضع Run Once for All Items، الكود لازم يرجّع إيه؟",
+      "ar": "في وضع Run Once for All Items، ماذا يجب أن يُرجع الكود؟",
       "en": "In Run Once for All Items mode, what must the code return?"
      },
      "o": [
@@ -1051,19 +1051,19 @@ module.exports = {
        "en": "An array of { json: {...} }"
       },
       {
-       "ar": "ولا حاجة",
+       "ar": "لا شيء",
        "en": "Nothing"
       }
      ],
      "a": 2,
      "why": {
-      "ar": "n8n مستني قايمة items، وكل item جواه json.",
+      "ar": "n8n ينتظر قائمة items، وكل item داخله json.",
       "en": "n8n expects a list of items, each with json inside."
      }
     },
     {
      "q": {
-      "ar": "عايز تحوّل 10 items لـ item واحد فيه قايمة الأسماء. أنهي نود؟",
+      "ar": "تريد تحويل 10 items إلى item واحد فيه قائمة الأسماء. أيّ نود؟",
       "en": "You want to turn 10 items into one item holding the list of names. Which node?"
      },
      "o": [
@@ -1074,13 +1074,13 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "Aggregate بيجمّع، وSplit Out بيعمل العكس.",
+      "ar": "Aggregate يجمّع، وSplit Out يفعل العكس.",
       "en": "Aggregate gathers; Split Out does the opposite."
      }
     },
     {
      "q": {
-      "ar": "`[1,2,3].reduce((s, x) => s + x, 0)` بترجع كام؟",
+      "ar": "ماذا تُرجع `[1,2,3].reduce((s, x) => s + x, 0)`؟",
       "en": "What does `[1,2,3].reduce((s, x) => s + x, 0)` return?"
      },
      "o": [
@@ -1091,7 +1091,7 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "reduce بتجمّع العناصر لقيمة واحدة، والقيمة الابتدائية هنا 0.",
+      "ar": "reduce تجمّع العناصر إلى قيمة واحدة، والقيمة الابتدائية هنا 0.",
       "en": "reduce combines the elements into one value, and the starting value here is 0."
      }
     }
@@ -1103,28 +1103,28 @@ module.exports = {
     "en": "Control and reliability: loops, sub-workflows and errors"
    },
    "goal": {
-    "ar": "تبني Workflow مبيقعش: بيحترم حدود الـ APIs، وبيتقسم لأجزاء بتتعاد، وبيبلّغك لما حاجة تفشل.",
+    "ar": "تبني Workflow لا يتعطل: يحترم حدود الـ APIs، وينقسم إلى أجزاء يُعاد استخدامها، ويبلّغك عندما يفشل شيء.",
     "en": "Build workflows that don't break: they respect API limits, split into reusable parts, and alert you when something fails."
    },
    "learn": [
     {
      "h": {
-      "ar": "إمتى تحتاج Loop Over Items؟",
+      "ar": "متى تحتاج Loop Over Items؟",
       "en": "When do you need Loop Over Items?"
      },
      "p": {
-      "ar": "n8n بيلف لوحده على الـ items، فالـ Loop الصريح محتاجه بس للدفعات (Batch) عشان حدود الطلبات، أو لما نود مبتدعمش items كتير، أو لما تحتاج Wait بين كل دفعة.",
+      "ar": "n8n يمر وحده على الـ items، فلا تحتاج الـ Loop الصريح إلا للدفعات (Batch) بسبب حدود الطلبات، أو عندما لا تدعم النود عدة items، أو عندما تحتاج Wait بين كل دفعة.",
       "en": "n8n loops over items on its own, so you only need an explicit loop for batches because of rate limits, when a node doesn't support many items, or when you need a Wait between batches."
      },
      "ex": {
-      "ar": "Loop Over Items (Batch Size: 10)\n  └─ loop → HTTP Request → Wait 1s → (يرجع للـ Loop)\n  └─ done → تقرير نهائي",
+      "ar": "Loop Over Items (Batch Size: 10)\n  └─ loop → HTTP Request → Wait 1s → (يعود إلى الـ Loop)\n  └─ done → تقرير نهائي",
       "en": "Loop Over Items (Batch Size: 10)\n  └─ loop → HTTP Request → Wait 1s → (back to the loop)\n  └─ done → final report"
      }
     },
     {
      "h": "Sub-workflows",
      "p": {
-      "ar": "Workflow صغير بيبدأ بـ Execute Workflow Trigger، وبتناديه بنود Execute Workflow. زي الدالة: تكتبه مرة وتستخدمه كتير، وخرج آخر نود فيه هو اللي بيرجع.",
+      "ar": "Workflow صغير يبدأ بـ Execute Workflow Trigger، وتستدعيه بنود Execute Workflow. مثل الدالة: تكتبه مرة وتستخدمه كثيراً، ومخرج آخر نود فيه هو الذي يعود.",
       "en": "A small workflow that starts with Execute Workflow Trigger and is called with the Execute Workflow node. Like a function: write it once, use it many times; the output of its last node is returned."
      },
      "ex": {
@@ -1134,11 +1134,11 @@ module.exports = {
     },
     {
      "h": {
-      "ar": "لما حاجة تفشل",
+      "ar": "عندما يفشل شيء",
       "en": "When something fails"
      },
      "p": {
-      "ar": "اتأكد من البيانات الأول، ولو غلط استخدم Stop and Error برسالة واضحة. واعمل Error Workflow يبدأ بـ Error Trigger واختاره من Settings عشان يبلّغك. ومن Executions افتح التشغيلة الفاشلة واضغط Debug in editor عشان تصلّح على نفس البيانات. (Debug in editor في Community محتاج تسجيل مجاني.)",
+      "ar": "تحقق من البيانات أولاً، وإذا كانت خاطئة استخدم Stop and Error برسالة واضحة. وأنشئ Error Workflow يبدأ بـ Error Trigger واختره من Settings لكي يبلّغك. ومن Executions افتح التشغيلة الفاشلة واضغط Debug in editor لكي تصلح على البيانات نفسها. (Debug in editor في Community يحتاج تسجيلاً مجانياً.)",
       "en": "Check the data first and, if it is wrong, use Stop and Error with a clear message. Build an Error Workflow that starts with Error Trigger and select it in Settings so it alerts you. In Executions, open a failed run and click Debug in editor to fix it against the same data. (In the Community Edition, Debug in editor needs a free registration.)"
      },
      "ex": "{{ $json.workflow.name }}\n{{ $json.execution.error.message }}\n{{ $json.execution.url }}"
@@ -1146,27 +1146,27 @@ module.exports = {
    ],
    "practice": [
     {
-     "ar": "Code يطلّع 25 item ← Loop Over Items (Batch 5) ← HTTP Request ← Wait ثانية ← وشوف مسار done",
+     "ar": "Code يُخرج 25 item ← Loop Over Items (Batch 5) ← HTTP Request ← Wait ثانية ← وانظر مسار done",
      "en": "Code outputs 25 items → Loop Over Items (batch 5) → HTTP Request → Wait 1 second → watch the done path"
     },
     {
-     "ar": "اعمل Sub-workflow `Clean Phone` بيستقبل `phone` ويرجّعه منضّف، وناديه من Workflow تاني",
+     "ar": "أنشئ Sub-workflow `Clean Phone` يستقبل `phone` ويعيده منظّفاً، واستدعه من Workflow آخر",
      "en": "Build a `Clean Phone` sub-workflow that receives `phone` and returns it cleaned, and call it from another workflow"
     },
     {
-     "ar": "على HTTP Request برابط غلط: فعّل Retry On Fail (3 محاولات) وشوف الـ Execution",
+     "ar": "على HTTP Request برابط خاطئ: فعّل Retry On Fail (3 محاولات) وانظر الـ Execution",
      "en": "On an HTTP Request with a wrong URL: enable Retry On Fail (3 tries) and look at the execution"
     },
     {
-     "ar": "غيّر On Error لـ Continue (using error output) ووجّه مسار الخطأ لشيت `Failures`",
+     "ar": "غيّر On Error إلى Continue (using error output) ووجّه مسار الخطأ إلى شيت `Failures`",
      "en": "Change On Error to Continue (using error output) and send the error path to a `Failures` sheet"
     },
     {
-     "ar": "اعمل Workflow `Error Alert` بـ Error Trigger ← Telegram، واربطه من Settings بـ Workflow بيفشل عمدًا",
+     "ar": "أنشئ Workflow `Error Alert` بـ Error Trigger ← Telegram، واربطه من Settings بـ Workflow يفشل عمداً",
      "en": "Build an `Error Alert` workflow with Error Trigger → Telegram, and link it in the Settings of a workflow that fails on purpose"
     },
     {
-     "ar": "IF للتحقق من الإيميل ← Stop and Error برسالة إنجليزي واضحة",
+     "ar": "IF للتحقق من الإيميل ← Stop and Error برسالة إنجليزية واضحة",
      "en": "IF to validate the email → Stop and Error with a clear English message"
     },
     {
@@ -1195,7 +1195,7 @@ module.exports = {
       "en": "A simple manual retry in Code (for an external fetch)"
      },
      "p": {
-      "ar": "// غالبًا Retry On Fail في إعدادات النود كفاية\nconst res = await this.helpers.httpRequest({\n  method: \"GET\",\n  url: \"https://jsonplaceholder.typicode.com/users/1\",\n  json: true\n});\nreturn [{ json: res }];",
+      "ar": "// غالباً يكفي Retry On Fail في إعدادات النود\nconst res = await this.helpers.httpRequest({\n  method: \"GET\",\n  url: \"https://jsonplaceholder.typicode.com/users/1\",\n  json: true\n});\nreturn [{ json: res }];",
       "en": "// Retry On Fail in the node settings is usually enough\nconst res = await this.helpers.httpRequest({\n  method: \"GET\",\n  url: \"https://jsonplaceholder.typicode.com/users/1\",\n  json: true\n});\nreturn [{ json: res }];"
      }
     },
@@ -1222,7 +1222,7 @@ module.exports = {
     {
      "t": "Error Trigger",
      "m": {
-      "ar": "بيشتغل لما Workflow تاني يفشل",
+      "ar": "يعمل عندما يفشل Workflow آخر",
       "en": "Fires when another workflow fails"
      },
      "ex": "{{ $json.execution.error.message }}"
@@ -1238,7 +1238,7 @@ module.exports = {
     {
      "t": "sub-workflow",
      "m": {
-      "ar": "Workflow بيتنادى من Workflow تاني زي الدالة",
+      "ar": "Workflow يُستدعى من Workflow آخر مثل الدالة",
       "en": "A workflow called from another workflow, like a function"
      },
      "ex": {
@@ -1257,7 +1257,7 @@ module.exports = {
     {
      "t": "error output",
      "m": {
-      "ar": "مسار منفصل للـ items اللي فشلت",
+      "ar": "مسار منفصل للـ items التي فشلت",
       "en": "A separate path for items that failed"
      },
      "ex": "On Error: Continue (using error output)"
@@ -1290,42 +1290,42 @@ module.exports = {
     }
    ],
    "challenge": {
-    "ar": "خد تحدي اليوم 4 وخليه جاهز للإنتاج: Retry على كل نود خارجية، ومسار خطأ للصفوف الغلط، وError Workflow على Telegram، وتنضيف التليفون في Sub-workflow. وبعدين افصل النت دقيقة وشوف التنبيه بيوصل ولا لأ.",
+    "ar": "خذ تحدي اليوم 4 واجعله جاهزاً للإنتاج: Retry على كل نود خارجية، ومسار خطأ للصفوف الخاطئة، وError Workflow على Telegram، وتنظيف الهاتف في Sub-workflow. ثم افصل الإنترنت دقيقة وانظر هل يصل التنبيه أم لا.",
     "en": "Take day 4's challenge and make it production-ready: Retry on every external node, an error path for bad rows, an Error Workflow on Telegram, and phone cleaning in a sub-workflow. Then disconnect the internet for a minute and see whether the alert arrives."
    },
    "quiz": [
     {
      "q": {
-      "ar": "إمتى فعلاً محتاج Loop Over Items؟",
+      "ar": "متى تحتاج Loop Over Items فعلاً؟",
       "en": "When do you really need Loop Over Items?"
      },
      "o": [
       {
-       "ar": "دايمًا مع أي items",
+       "ar": "دائماً مع أي items",
        "en": "Always, with any items"
       },
       {
-       "ar": "لما تحتاج دفعات أو Wait بين الطلبات عشان حدود الـ API",
+       "ar": "عندما تحتاج دفعات أو Wait بين الطلبات بسبب حدود الـ API",
        "en": "When you need batches or a Wait between requests because of API limits"
       },
       {
-       "ar": "عمره ما بيتحتاج",
+       "ar": "لا يُحتاج إليه أبداً",
        "en": "Never"
       },
       {
-       "ar": "مع IF بس",
+       "ar": "مع IF فقط",
        "en": "Only with IF"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "n8n بيلف لوحده. الـ Loop الصريح للدفعات والتحكم في السرعة.",
+      "ar": "n8n يكرر وحده. الـ Loop الصريح للدفعات والتحكم في السرعة.",
       "en": "n8n loops by itself. The explicit loop is for batching and controlling speed."
      }
     },
     {
      "q": {
-      "ar": "Error Trigger بيشتغل إمتى؟",
+      "ar": "متى يعمل Error Trigger؟",
       "en": "When does the Error Trigger fire?"
      },
      "o": [
@@ -1334,32 +1334,32 @@ module.exports = {
        "en": "Every hour"
       },
       {
-       "ar": "لما Workflow تاني مربوط بيه كـ Error Workflow يفشل",
+       "ar": "عندما يفشل Workflow آخر مربوط به كـ Error Workflow",
        "en": "When another workflow that uses it as its Error Workflow fails"
       },
       {
-       "ar": "لما تضغط Execute",
+       "ar": "عندما تضغط Execute",
        "en": "When you click Execute"
       },
       {
-       "ar": "لما الـ API يرد 200",
+       "ar": "عندما يرد الـ API بـ 200",
        "en": "When the API returns 200"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "بتربطه من Settings بتاع الـ Workflow الأصلي ← Error Workflow.",
+      "ar": "تربطه من Settings الخاصة بالـ Workflow الأصلي ← Error Workflow.",
       "en": "You link it from the original workflow's Settings → Error Workflow."
      }
     },
     {
      "q": {
-      "ar": "عايز الـ Workflow يكمّل حتى لو نود فشلت ويسجّل الخطأ. تعمل إيه؟",
+      "ar": "تريد أن يكمل الـ Workflow حتى لو فشلت نود ويسجّل الخطأ. ماذا تفعل؟",
       "en": "You want the workflow to keep going even if a node fails, and log the error. What do you do?"
      },
      "o": [
       {
-       "ar": "تمسح النود",
+       "ar": "تحذف النود",
        "en": "Delete the node"
       },
       {
@@ -1377,7 +1377,7 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "Continue using error output بيديلك مسار منفصل للـ items اللي فشلت.",
+      "ar": "Continue using error output يعطيك مساراً منفصلاً للـ items التي فشلت.",
       "en": "Continue using error output gives you a separate path for the items that failed."
      }
     }
@@ -1389,7 +1389,7 @@ module.exports = {
     "en": "Week review and test"
    },
    "goal": {
-    "ar": "راجع الخمس أيام، وسلّم مشروع الأسبوع، وخد الاختبار الأسبوعي. الأسبوع 2 بيفتح لما تجيب 70% أو أكتر.",
+    "ar": "راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وخذ الاختبار الأسبوعي. الأسبوع 2 يُفتح عندما تحصل على 70% أو أكثر.",
     "en": "Review the five days, hand in the weekly project, and take the weekly test. Week 2 opens when you score 70% or more."
    },
    "review": [
@@ -1415,80 +1415,80 @@ module.exports = {
     }
    ],
    "project": {
-    "ar": "ابني Workflow واحد بيجمع الأسبوع كله: Webhook بيستقبل طلب، وHTTP Request بيجيب بيانات من API، وIF بيفرز النتايج، وبيسجّل في Google Sheets، وبيبعت ملخص على Telegram، وليه Error Workflow. صدّره JSON واكتب README قصير بيشرح بيعمل إيه وإزاي تشغّله.",
+    "ar": "ابنِ Workflow واحداً يجمع الأسبوع كله: Webhook يستقبل طلباً، وHTTP Request يحضر بيانات من API، وIF يفرز النتائج، ويسجّل في Google Sheets، ويرسل ملخصاً على Telegram، وله Error Workflow. صدّره JSON واكتب README قصيراً يشرح ماذا يفعل وكيف تشغّله.",
     "en": "Build one workflow that combines the whole week: a Webhook receives a request, an HTTP Request gets data from an API, an IF sorts the results, it logs to Google Sheets, sends a summary on Telegram, and has an Error Workflow. Export it as JSON and write a short README that explains what it does and how to run it."
    },
    "test": [
     {
      "q": {
-      "ar": "رابط الـ Webhook اللي فيه /webhook-test/ بيشتغل إمتى؟",
+      "ar": "متى يعمل رابط الـ Webhook الذي فيه /webhook-test/؟",
       "en": "When does the webhook URL containing /webhook-test/ work?"
      },
      "o": [
       {
-       "ar": "طول الوقت",
+       "ar": "طوال الوقت",
        "en": "All the time"
       },
       {
-       "ar": "بعد ما تضغط Execute، ولطلب واحد",
+       "ar": "بعد أن تضغط Execute، ولطلب واحد",
        "en": "After you click Execute, for one request"
       },
       {
-       "ar": "لما الـ Workflow يتفعّل بس",
+       "ar": "عندما يُفعَّل الـ Workflow فقط",
        "en": "Only when the workflow is active"
       },
       {
-       "ar": "مبيشتغلش على localhost",
+       "ar": "لا يعمل على localhost",
        "en": "It doesn't work on localhost"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "Test URL للتجربة: بيستنى طلب واحد بعد Execute. الـ Production URL هو اللي بيشتغل مع التفعيل.",
+      "ar": "Test URL للتجربة: ينتظر طلباً واحداً بعد Execute. الـ Production URL هو الذي يعمل مع التفعيل.",
       "en": "The Test URL is for testing: it waits for one request after Execute. The Production URL is the one that works when the workflow is active."
      }
     },
     {
      "q": {
-      "ar": "فايدة Pin Data إيه؟",
+      "ar": "ما فائدة Pin Data؟",
       "en": "What is Pin Data for?"
      },
      "o": [
       {
-       "ar": "بتحذف البيانات",
+       "ar": "تحذف البيانات",
        "en": "It deletes the data"
       },
       {
-       "ar": "بتثبت Output نود عشان تكمّل بناء من غير ما تعيد تشغيلها",
+       "ar": "تثبّت Output نود لكي تكمل البناء دون أن تعيد تشغيلها",
        "en": "It freezes a node's output so you can keep building without re-running it"
       },
       {
-       "ar": "بتشفّر البيانات",
+       "ar": "تشفّر البيانات",
        "en": "It encrypts the data"
       },
       {
-       "ar": "بتسرّع الـ Production",
+       "ar": "تسرّع الـ Production",
        "en": "It speeds up production"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "بتثبت البيانات وقت البناء والتجربة بس، ومبتأثرش على التشغيل الفعلي.",
+      "ar": "تثبّت البيانات وقت البناء والتجربة فقط، ولا تؤثر على التشغيل الفعلي.",
       "en": "It freezes data only while building and testing, and doesn't affect live runs."
      }
     },
     {
      "q": {
-      "ar": "فين المكان الصح للـ API Key؟",
+      "ar": "أين المكان الصحيح للـ API Key؟",
       "en": "Where is the right place for an API key?"
      },
      "o": [
       {
-       "ar": "جوه الـ URL",
+       "ar": "داخل الـ URL",
        "en": "Inside the URL"
       },
       {
-       "ar": "في Credential (زي Header Auth)",
+       "ar": "في Credential (مثل Header Auth)",
        "en": "In a credential (such as Header Auth)"
       },
       {
@@ -1502,22 +1502,22 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "الـ Credentials بتتخزن مشفّرة ومبتطلعش لما تصدّر الـ Workflow.",
+      "ar": "الـ Credentials تُخزَّن مشفّرة ولا تظهر عندما تصدّر الـ Workflow.",
       "en": "Credentials are stored encrypted and aren't included when you export the workflow."
      }
     },
     {
      "q": {
-      "ar": "429 Too Many Requests معناها إيه؟",
+      "ar": "ما معنى 429 Too Many Requests؟",
       "en": "What does 429 Too Many Requests mean?"
      },
      "o": [
       {
-       "ar": "الطلب غلط",
+       "ar": "الطلب خاطئ",
        "en": "The request is wrong"
       },
       {
-       "ar": "عدّيت حد الطلبات المسموح",
+       "ar": "تجاوزت حد الطلبات المسموح",
        "en": "You exceeded the allowed request limit"
       },
       {
@@ -1525,7 +1525,7 @@ module.exports = {
        "en": "The data is too big"
       },
       {
-       "ar": "لازم تسجّل دخول",
+       "ar": "يجب أن تسجّل الدخول",
        "en": "You need to log in"
       }
      ],
@@ -1537,7 +1537,7 @@ module.exports = {
     },
     {
      "q": {
-      "ar": "منين بتجيب Chat ID بتاع تيليجرام؟",
+      "ar": "من أين تحصل على Chat ID الخاص بتيليجرام؟",
       "en": "Where do you get a Telegram Chat ID?"
      },
      "o": [
@@ -1546,11 +1546,11 @@ module.exports = {
        "en": "From @BotFather"
       },
       {
-       "ar": "من `message.chat.id` لما تبعت رسالة للبوت وتقراها بالـ Trigger",
+       "ar": "من `message.chat.id` عندما ترسل رسالة للبوت وتقرؤها بالـ Trigger",
        "en": "From `message.chat.id` when you message the bot and read it with the trigger"
       },
       {
-       "ar": "من إعدادات الموبايل",
+       "ar": "من إعدادات الهاتف",
        "en": "From your phone settings"
       },
       {
@@ -1560,13 +1560,13 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "الـ Token بيعرّف البوت، والـ Chat ID بيعرّف المحادثة، وبتلاقيه في الرسالة الجاية.",
+      "ar": "الـ Token يعرّف البوت، والـ Chat ID يعرّف المحادثة، وتجده في الرسالة القادمة.",
       "en": "The token identifies the bot, the Chat ID identifies the conversation, and you find it in the incoming message."
      }
     },
     {
      "q": {
-      "ar": "الوقت في الرسائل بيطلع متأخر ساعتين أو 3. الحل؟",
+      "ar": "الوقت في الرسائل يظهر متأخراً ساعتين أو 3. ما الحل؟",
       "en": "The time in your messages is 2 or 3 hours off. The fix?"
      },
      "o": [
@@ -1583,19 +1583,19 @@ module.exports = {
        "en": "Use Wait"
       },
       {
-       "ar": "متعملش حاجة",
+       "ar": "لا تفعل شيئاً",
        "en": "Do nothing"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "n8n ممكن يكون شغال بـ UTC. اضبط Timezone أو استخدم `$now.setZone(\"Africa/Cairo\")`.",
+      "ar": "قد يكون n8n يعمل بـ UTC. اضبط Timezone أو استخدم `$now.setZone(\"Africa/Cairo\")`.",
       "en": "n8n may be running in UTC. Set the timezone or use `$now.setZone(\"Africa/Cairo\")`."
      }
     },
     {
      "q": {
-      "ar": "إزاي تجيب تاريخ بعد 3 أيام؟",
+      "ar": "كيف تحصل على تاريخ ما بعد 3 أيام؟",
       "en": "How do you get the date 3 days from now?"
      },
      "o": [
@@ -1606,13 +1606,13 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "$now كائن Luxon DateTime، وplus بتاخد object فيه الوحدة.",
+      "ar": "$now كائن Luxon DateTime، وplus تأخذ object فيه الوحدة.",
       "en": "$now is a Luxon DateTime, and plus takes an object with the unit."
      }
     },
     {
      "q": {
-      "ar": "`\"+20 100-123\".replace(/\\D/g, \"\")` بترجع؟",
+      "ar": "ماذا تُرجع `\"+20 100-123\".replace(/\\D/g, \"\")`؟",
       "en": "What does `\"+20 100-123\".replace(/\\D/g, \"\")` return?"
      },
      "o": [
@@ -1626,26 +1626,26 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "\\D = أي حاجة مش رقم، وg = كل التطابقات، فبتتشال كلها.",
+      "ar": "\\D = كل ما ليس رقماً، وg = كل التطابقات، فتُحذف كلها.",
       "en": "\\D = anything that isn't a digit, and g = every match, so they're all removed."
      }
     },
     {
      "q": {
-      "ar": "الـ Sub-workflow بيرجّع إيه للـ Workflow الرئيسي؟",
+      "ar": "ماذا يُرجع الـ Sub-workflow إلى الـ Workflow الرئيسي؟",
       "en": "What does a sub-workflow return to the main workflow?"
      },
      "o": [
       {
-       "ar": "ولا حاجة",
+       "ar": "لا شيء",
        "en": "Nothing"
       },
       {
-       "ar": "Output آخر نود اتنفذت فيه",
+       "ar": "Output آخر نود نُفِّذت فيه",
        "en": "The output of the last node that ran in it"
       },
       {
-       "ar": "أول نود بس",
+       "ar": "أول نود فقط",
        "en": "Only the first node"
       },
       {
@@ -1655,36 +1655,36 @@ module.exports = {
      ],
      "a": 1,
      "why": {
-      "ar": "Output آخر نود في الـ Sub-workflow بيبقى Output نود Execute Workflow.",
+      "ar": "Output آخر نود في الـ Sub-workflow يصبح Output نود Execute Workflow.",
       "en": "The output of the last node in the sub-workflow becomes the output of the Execute Workflow node."
      }
     },
     {
      "q": {
-      "ar": "Debug in editor بيعمل إيه؟",
+      "ar": "ماذا يفعل Debug in editor؟",
       "en": "What does Debug in editor do?"
      },
      "o": [
       {
-       "ar": "بيمسح التشغيلة",
+       "ar": "يحذف التشغيلة",
        "en": "Deletes the run"
       },
       {
-       "ar": "بيحمّل بيانات تشغيلة قديمة في الـ Editor عشان تصلّح عليها",
+       "ar": "يحمّل بيانات تشغيلة قديمة في الـ Editor لكي تصلح عليها",
        "en": "Loads an old run's data into the editor so you can fix things against it"
       },
       {
-       "ar": "بيفعّل الـ Workflow",
+       "ar": "يفعّل الـ Workflow",
        "en": "Activates the workflow"
       },
       {
-       "ar": "بيبعت تقرير",
+       "ar": "يرسل تقريراً",
        "en": "Sends a report"
       }
      ],
      "a": 1,
      "why": {
-      "ar": "بيجيب بيانات التشغيلة الفاشلة (كأنها Pinned) عشان تجرّب الحل على نفس البيانات.",
+      "ar": "يحضر بيانات التشغيلة الفاشلة (كأنها Pinned) لكي تجرّب الحل على البيانات نفسها.",
       "en": "It brings in the failed run's data (as if pinned) so you can test the fix on the same data."
      }
     }

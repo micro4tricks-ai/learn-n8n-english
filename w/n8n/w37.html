@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 37: بناء Nodes مخصصة بـ TypeScript · أتمتة n8n</title>
-<meta name="description" content="تحوّل تكامل بتكرره في كل workflow لـ node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، تكتب الـ description والـ routing، تكتب execute بأخطاء وpairedItem، تختبر محليًا، وتنشر community node بإصدارات. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.">
+<meta name="description" content="تحوّل تكاملًا تكرره في كل workflow إلى node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، وتكتب الـ description والـ routing، وتكتب execute بأخطاء وpairedItem، وتختبر محليًا، وتنشر community node بإصدارات. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w37.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <meta property="og:title" content="الأسبوع 37: بناء Nodes مخصصة بـ TypeScript · أتمتة n8n">
-<meta property="og:description" content="تحوّل تكامل بتكرره في كل workflow لـ node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، تكتب الـ description والـ routing، تكتب execute بأخطاء وpairedItem، تختبر محليًا، وتنشر community node بإصدارات. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.">
+<meta property="og:description" content="تحوّل تكاملًا تكرره في كل workflow إلى node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، وتكتب الـ description والـ routing، وتكتب execute بأخطاء وpairedItem، وتختبر محليًا، وتنشر community node بإصدارات. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w37.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 37: بناء Nodes مخصصة بـ TypeScript</h1>
-<p>تحوّل تكامل بتكرره في كل workflow لـ node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، تكتب الـ description والـ routing، تكتب execute بأخطاء وpairedItem، تختبر محليًا، وتنشر community node بإصدارات. الأسبوع ده مدخل عملي؛ الإتقان محتاج خبرة تشغيل حقيقية.</p>
+<p>تحوّل تكاملًا تكرره في كل workflow إلى node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، وتكتب الـ description والـ routing، وتكتب execute بأخطاء وpairedItem، وتختبر محليًا، وتنشر community node بإصدارات. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=37">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: إمتى node مخصص؟</h2><p>تعرف الأسلوب الصح والهيكل.</p><ul><li>HTTP Request ولا node؟</li><li>declarative ولا programmatic؟</li><li>هيكل الباكدج</li></ul></section>
-<section><h2>اليوم 2: node بالأسلوب declarative</h2><p>node كامل بواجهة وطلبات من غير execute.</p><ul><li>الـ description</li><li>routing للطلبات</li><li>قوائم ديناميكية</li></ul></section>
-<section><h2>اليوم 3: node بالأسلوب programmatic</h2><p>execute بيلف على الـ items بأمان.</p><ul><li>execute</li><li>الأخطاء</li><li>ملفات وصفحات</li></ul></section>
-<section><h2>اليوم 4: الـ credentials والاختبار</h2><p>مصادقة آمنة وnode بيتختبر قبل ما يتنشر.</p><ul><li>credential type</li><li>التطوير المحلي</li><li>الـ linter والاختبارات</li></ul></section>
-<section><h2>اليوم 5: النشر والصيانة</h2><p>node منشور بيتحدث بأمان سنين.</p><ul><li>النشر على npm</li><li>الإصدارات والتوافق</li><li>الدعم والأمان</li></ul></section>
+<section><h2>اليوم 1: متى node مخصص؟</h2><p>تعرف الأسلوب الصحيح والهيكل.</p><ul><li>HTTP Request أم node؟</li><li>declarative أم programmatic؟</li><li>هيكل الباكدج</li></ul></section>
+<section><h2>اليوم 2: node بالأسلوب declarative</h2><p>node كامل بواجهة وطلبات دون execute.</p><ul><li>الـ description</li><li>routing للطلبات</li><li>قوائم ديناميكية</li></ul></section>
+<section><h2>اليوم 3: node بالأسلوب programmatic</h2><p>execute يمر على الـ items بأمان.</p><ul><li>execute</li><li>الأخطاء</li><li>ملفات وصفحات</li></ul></section>
+<section><h2>اليوم 4: الـ credentials والاختبار</h2><p>مصادقة آمنة وnode يُختبر قبل أن يُنشر.</p><ul><li>credential type</li><li>التطوير المحلي</li><li>الـ linter والاختبارات</li></ul></section>
+<section><h2>اليوم 5: النشر والصيانة</h2><p>node منشور يتحدّث بأمان لسنوات.</p><ul><li>النشر على npm</li><li>الإصدارات والتوافق</li><li>الدعم والأمان</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع واختباره</h2><p>node حقيقي منشور.</p></section>
 <nav><a href="w36.html">الأسبوع السابق</a> <a href="w38.html">الأسبوع التالي</a></nav>
 </main>

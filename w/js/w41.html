@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 41: الـ event loop والـ streams والـ workers بعمق · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تفهم Node من جوّه عشان تبني خدمات سريعة ومستقرة: ترتيب المهام في الـ event loop وقياس تأخره، streams بتحترم الذاكرة وتتحكم في الضغط، Web Streams والضغط، worker threads للحسابات التقيلة، وعمليات وcluster — وإمتى تستخدم كل واحد.">
+<meta name="description" content="تفهم Node من الداخل لكي تبني خدمات سريعة ومستقرة: ترتيب المهام في الـ event loop وقياس تأخره، streams تحترم الذاكرة وتتحكم في الضغط، Web Streams والضغط، worker threads للحسابات الثقيلة، وعمليات وcluster — ومتى تستخدم كل واحد.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w41.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w41.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w41.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w41.html">
 <meta property="og:title" content="الأسبوع 41: الـ event loop والـ streams والـ workers بعمق · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تفهم Node من جوّه عشان تبني خدمات سريعة ومستقرة: ترتيب المهام في الـ event loop وقياس تأخره، streams بتحترم الذاكرة وتتحكم في الضغط، Web Streams والضغط، worker threads للحسابات التقيلة، وعمليات وcluster — وإمتى تستخدم كل واحد.">
+<meta property="og:description" content="تفهم Node من الداخل لكي تبني خدمات سريعة ومستقرة: ترتيب المهام في الـ event loop وقياس تأخره، streams تحترم الذاكرة وتتحكم في الضغط، Web Streams والضغط، worker threads للحسابات الثقيلة، وعمليات وcluster — ومتى تستخدم كل واحد.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w41.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w41.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 41: الـ event loop والـ streams والـ workers بعمق</h1>
-<p>تفهم Node من جوّه عشان تبني خدمات سريعة ومستقرة: ترتيب المهام في الـ event loop وقياس تأخره، streams بتحترم الذاكرة وتتحكم في الضغط، Web Streams والضغط، worker threads للحسابات التقيلة، وعمليات وcluster — وإمتى تستخدم كل واحد.</p>
+<p>تفهم Node من الداخل لكي تبني خدمات سريعة ومستقرة: ترتيب المهام في الـ event loop وقياس تأخره، streams تحترم الذاكرة وتتحكم في الضغط، Web Streams والضغط، worker threads للحسابات الثقيلة، وعمليات وcluster — ومتى تستخدم كل واحد.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=41">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ event loop من جوّه</h2><p>تعرف أنهي سطر هيتنفذ إمتى.</p><ul><li>المهام وترتيبها</li><li>متوقفش الـ loop</li><li>الـ libuv thread pool</li></ul></section>
+<section><h2>اليوم 1: الـ event loop من الداخل</h2><p>تعرف أيّ سطر سيُنفَّذ ومتى.</p><ul><li>المهام وترتيبها</li><li>لا توقف الـ loop</li><li>الـ libuv thread pool</li></ul></section>
 <section><h2>اليوم 2: الـ streams بعمق</h2><p>بيانات بأي حجم بذاكرة ثابتة.</p><ul><li>الأنواع الأربعة</li><li>الضغط الراجع</li><li>async generators كـ transforms</li></ul></section>
-<section><h2>اليوم 3: Web Streams والضغط</h2><p>نفس الـ streams في Node والمتصفح.</p><ul><li>Web Streams</li><li>النص والضغط</li><li>zlib لملفات كبيرة</li></ul></section>
-<section><h2>اليوم 4: worker threads</h2><p>الحسابات التقيلة من غير ما توقف الخدمة.</p><ul><li>ليه workers</li><li>pool من الـ workers</li><li>Web Workers في المتصفح</li></ul></section>
-<section><h2>اليوم 5: العمليات والـ cluster</h2><p>الأداة الصح لكل نوع توازي.</p><ul><li>cluster</li><li>عمليات فرعية</li><li>إلغاء العمليات الطويلة</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>Node بتفهمه من جوّه.</p></section>
+<section><h2>اليوم 3: Web Streams والضغط</h2><p>الـ streams نفسها في Node والمتصفح.</p><ul><li>Web Streams</li><li>النص والضغط</li><li>zlib للملفات الكبيرة</li></ul></section>
+<section><h2>اليوم 4: worker threads</h2><p>الحسابات الثقيلة دون إيقاف الخدمة.</p><ul><li>لماذا workers</li><li>pool من الـ workers</li><li>Web Workers في المتصفح</li></ul></section>
+<section><h2>اليوم 5: العمليات والـ cluster</h2><p>الأداة الصحيحة لكل نوع توازٍ.</p><ul><li>cluster</li><li>عمليات فرعية</li><li>إلغاء العمليات الطويلة</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>Node تفهمه من الداخل.</p></section>
 <nav><a href="w40.html">الأسبوع السابق</a> <a href="w42.html">الأسبوع التالي</a></nav>
 </main>
 </body>

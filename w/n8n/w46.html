@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 46: إدارة وكالة أتمتة: الصيانة والـ SLAs والتوثيق · أتمتة n8n</title>
-<meta name="description" content="تحوّل المشاريع لدخل متكرر وعلاقات طويلة: باقات صيانة بقيمة واضحة، SLA بيتوفى بيه، توثيق لكل عميل يخلّي أي حد في الفريق يقدر يشتغل، عملية تسليم بجودة ثابتة، وأرقام الوكالة (الهامش، الاستغلال، التدفق النقدي) تحت السيطرة.">
+<meta name="description" content="تحوّل المشاريع إلى دخل متكرر وعلاقات طويلة: باقات صيانة بقيمة واضحة، وSLA يُوفى به، وتوثيق لكل عميل يمكّن أي شخص في الفريق من العمل، وعملية تسليم بجودة ثابتة، وأرقام الوكالة (الهامش، الاستغلال، التدفق النقدي) تحت السيطرة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w46.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w46.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w46.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w46.html">
 <meta property="og:title" content="الأسبوع 46: إدارة وكالة أتمتة: الصيانة والـ SLAs والتوثيق · أتمتة n8n">
-<meta property="og:description" content="تحوّل المشاريع لدخل متكرر وعلاقات طويلة: باقات صيانة بقيمة واضحة، SLA بيتوفى بيه، توثيق لكل عميل يخلّي أي حد في الفريق يقدر يشتغل، عملية تسليم بجودة ثابتة، وأرقام الوكالة (الهامش، الاستغلال، التدفق النقدي) تحت السيطرة.">
+<meta property="og:description" content="تحوّل المشاريع إلى دخل متكرر وعلاقات طويلة: باقات صيانة بقيمة واضحة، وSLA يُوفى به، وتوثيق لكل عميل يمكّن أي شخص في الفريق من العمل، وعملية تسليم بجودة ثابتة، وأرقام الوكالة (الهامش، الاستغلال، التدفق النقدي) تحت السيطرة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w46.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w46.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 46: إدارة وكالة أتمتة: الصيانة والـ SLAs والتوثيق</h1>
-<p>تحوّل المشاريع لدخل متكرر وعلاقات طويلة: باقات صيانة بقيمة واضحة، SLA بيتوفى بيه، توثيق لكل عميل يخلّي أي حد في الفريق يقدر يشتغل، عملية تسليم بجودة ثابتة، وأرقام الوكالة (الهامش، الاستغلال، التدفق النقدي) تحت السيطرة.</p>
+<p>تحوّل المشاريع إلى دخل متكرر وعلاقات طويلة: باقات صيانة بقيمة واضحة، وSLA يُوفى به، وتوثيق لكل عميل يمكّن أي شخص في الفريق من العمل، وعملية تسليم بجودة ثابتة، وأرقام الوكالة (الهامش، الاستغلال، التدفق النقدي) تحت السيطرة.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=46">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: باقات الصيانة</h2><p>دخل شهري متكرر مقابل راحة بال العميل.</p><ul><li>ليه صيانة؟</li><li>الباقات</li><li>التقرير الشهري</li></ul></section>
-<section><h2>اليوم 2: الـ SLA</h2><p>وعود واضحة تقدر توفي بيها.</p><ul><li>الرد والحل</li><li>الساعات والتعويض</li><li>اللي بره الـ SLA</li></ul></section>
-<section><h2>اليوم 3: التوثيق لكل عميل</h2><p>أي حد في الفريق يقدر يشتغل على أي عميل.</p><ul><li>wiki العميل</li><li>توثيق جوه n8n</li><li>التسليم والخروج</li></ul></section>
-<section><h2>اليوم 4: عملية التسليم</h2><p>كل مشروع بنفس الجودة مهما مين نفّذه.</p><ul><li>مراحل ثابتة</li><li>تعريف «خلص»</li><li>التقدير والتعلّم</li></ul></section>
-<section><h2>اليوم 5: أرقام الوكالة</h2><p>وكالة بتكسب فعلًا مش بس مشغولة.</p><ul><li>الهامش والاستغلال</li><li>التدفق النقدي</li><li>الفريق والعقود</li></ul></section>
+<section><h2>اليوم 1: باقات الصيانة</h2><p>دخل شهري متكرر مقابل راحة بال العميل.</p><ul><li>لماذا الصيانة؟</li><li>الباقات</li><li>التقرير الشهري</li></ul></section>
+<section><h2>اليوم 2: الـ SLA</h2><p>وعود واضحة يمكنك الوفاء بها.</p><ul><li>الرد والحل</li><li>الساعات والتعويض</li><li>ما هو خارج الـ SLA</li></ul></section>
+<section><h2>اليوم 3: التوثيق لكل عميل</h2><p>أي شخص في الفريق يستطيع العمل على أي عميل.</p><ul><li>wiki العميل</li><li>توثيق داخل n8n</li><li>التسليم والخروج</li></ul></section>
+<section><h2>اليوم 4: عملية التسليم</h2><p>كل مشروع بالجودة نفسها مهما كان من ينفّذه.</p><ul><li>مراحل ثابتة</li><li>تعريف «انتهى»</li><li>التقدير والتعلّم</li></ul></section>
+<section><h2>اليوم 5: أرقام الوكالة</h2><p>وكالة تربح فعلاً لا مجرد مشغولة.</p><ul><li>الهامش والاستغلال</li><li>التدفق النقدي</li><li>الفريق والعقود</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع واختباره</h2><p>وكالة مستقرة بدخل متكرر وجودة ثابتة.</p></section>
 <nav><a href="w45.html">الأسبوع السابق</a> <a href="w47.html">الأسبوع التالي</a></nav>
 </main>

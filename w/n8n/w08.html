@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 8: تحويل البيانات وأساسيات JavaScript · أتمتة n8n</title>
-<meta name="description" content="تحوّل البيانات من شكل لشكل بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript اللي هتحتاجها في Code node.">
+<meta name="description" content="تحوّل البيانات من شكل إلى آخر بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript التي ستحتاج إليها في Code node.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w08.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <meta property="og:title" content="الأسبوع 8: تحويل البيانات وأساسيات JavaScript · أتمتة n8n">
-<meta property="og:description" content="تحوّل البيانات من شكل لشكل بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript اللي هتحتاجها في Code node.">
+<meta property="og:description" content="تحوّل البيانات من شكل إلى آخر بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript التي ستحتاج إليها في Code node.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w08.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 8: تحويل البيانات وأساسيات JavaScript</h1>
-<p>تحوّل البيانات من شكل لشكل بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript اللي هتحتاجها في Code node.</p>
+<p>تحوّل البيانات من شكل إلى آخر بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript التي ستحتاج إليها في Code node.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=8">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Edit Fields بعمق</h2><p>تبني الشكل اللي النظام التاني عايزه بالظبط بـ Edit Fields من غير كود.</p><ul><li>Keep Only Set ولا Include</li><li>dot notation</li><li>الأنواع</li><li>Dot notation وحقول متداخلة</li></ul></section>
-<section><h2>اليوم 2: Merge بكل أوضاعه</h2><p>تختار وضع Merge الصح: تلزق، أو تطابق، أو بالترتيب، أو SQL، أو تختار فرع.</p><ul><li>الأوضاع</li><li>Keep Matches ولا كله</li><li>Choose Branch للانتظار</li><li>Merge بالـ SQL</li></ul></section>
+<section><h2>اليوم 1: Edit Fields بعمق</h2><p>تبني الشكل الذي يريده النظام الآخر بالضبط بـ Edit Fields من غير كود.</p><ul><li>Keep Only Set أم Include</li><li>dot notation</li><li>الأنواع</li><li>Dot notation وحقول متداخلة</li></ul></section>
+<section><h2>اليوم 2: Merge بكل أوضاعه</h2><p>تختار وضع Merge الصحيح: تلصق، أو تطابق، أو بالترتيب، أو SQL، أو تختار فرعاً.</p><ul><li>الأوضاع</li><li>Keep Matches أم الكل</li><li>Choose Branch للانتظار</li><li>Merge بالـ SQL</li></ul></section>
 <section><h2>اليوم 3: أساسيات JavaScript لـ n8n</h2><p>تكتب JavaScript بسيط سليم: متغيّرات، وobjects، وarrays، وشروط، ودوال.</p><ul><li>const وlet</li><li>objects وdestructuring</li><li>الشروط والدوال</li><li>Destructuring وspread</li></ul></section>
-<section><h2>اليوم 4: مقارنة البيانات وتنضيفها</h2><p>تقارن مجموعتين وتعرف الجديد والمتغيّر والمحذوف، وتنضّف التكرار والقيم الغلط.</p><ul><li>Compare Datasets</li><li>التنضيف</li><li>Limit وSort في الآخر</li><li>Compare Datasets: إيه اللي اتغيّر؟</li></ul></section>
-<section><h2>اليوم 5: جداول التحويل بين الأنظمة</h2><p>تحوّل قيم بين نظامين (حالات، عملات، وحدات) بجدول تحويل بدل IF كتير.</p><ul><li>lookup object</li><li>جدول في Sheet</li><li>الأرقام والعملات</li><li>جدول ربط القيم (lookup table)</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر التاني والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وخد الاختبار. الأسبوع 9 بيفتح لما تجيب 70% أو أكتر.</p></section>
+<section><h2>اليوم 4: مقارنة البيانات وتنظيفها</h2><p>تقارن مجموعتين وتعرف الجديد والمتغيّر والمحذوف، وتنظّف التكرار والقيم الخاطئة.</p><ul><li>Compare Datasets</li><li>التنظيف</li><li>Limit وSort في النهاية</li><li>Compare Datasets: ما الذي تغيّر؟</li></ul></section>
+<section><h2>اليوم 5: جداول التحويل بين الأنظمة</h2><p>تحوّل القيم بين نظامين (حالات، عملات، وحدات) بجدول تحويل بدلاً من IF كثيرة.</p><ul><li>lookup object</li><li>جدول في Sheet</li><li>الأرقام والعملات</li><li>جدول ربط القيم (lookup table)</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر التاني والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وأدِّ الاختبار. الأسبوع 9 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
 <nav><a href="w07.html">الأسبوع السابق</a> <a href="w09.html">الأسبوع التالي</a></nav>
 </main>
 </body>

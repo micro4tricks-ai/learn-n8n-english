@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 7: دوال المصفوفات: map وfilter وreduce · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تحوّل وتفلتر وتلخّص البيانات بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطهم في سلاسل مقرية، وتعرف إمتى تستخدم Set وMap — نفس الكود اللي هتكتبه في Code node كل يوم.">
+<meta name="description" content="تحوّل البيانات وتفلترها وتلخّصها بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطها في سلاسل مقروءة، وتعرف متى تستخدم Set وMap — الكود نفسه الذي ستكتبه في Code node كل يوم.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w07.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <meta property="og:title" content="الأسبوع 7: دوال المصفوفات: map وfilter وreduce · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تحوّل وتفلتر وتلخّص البيانات بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطهم في سلاسل مقرية، وتعرف إمتى تستخدم Set وMap — نفس الكود اللي هتكتبه في Code node كل يوم.">
+<meta property="og:description" content="تحوّل البيانات وتفلترها وتلخّصها بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطها في سلاسل مقروءة، وتعرف متى تستخدم Set وMap — الكود نفسه الذي ستكتبه في Code node كل يوم.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w07.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 7: دوال المصفوفات: map وfilter وreduce</h1>
-<p>تحوّل وتفلتر وتلخّص البيانات بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطهم في سلاسل مقرية، وتعرف إمتى تستخدم Set وMap — نفس الكود اللي هتكتبه في Code node كل يوم.</p>
+<p>تحوّل البيانات وتفلترها وتلخّصها بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطها في سلاسل مقروءة، وتعرف متى تستخدم Set وMap — الكود نفسه الذي ستكتبه في Code node كل يوم.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=7">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: map: حوّل كل عنصر</h2><p>تعمل مصفوفة جديدة من مصفوفة بتحويل كل عنصر، من غير ما تغيّر الأصل.</p><ul><li>map بدل لوب + push</li><li>map على كائنات</li><li>map في Code node</li><li>map مش لكل حاجة</li><li>Array.from وkeys/entries مع map</li></ul></section>
-<section><h2>اليوم 2: filter وfind وsome وevery</h2><p>تختار العناصر اللي تحقق شرط، وتلاقي أول واحد، وتسأل «فيه؟» و«كلهم؟».</p><ul><li>filter: سيب اللي يحقق الشرط</li><li>find وfindLast وfindIndex</li><li>some وevery: أسئلة نعم/لا</li><li>filter بشروط من برّه</li><li>includes وSet للبحث في قايمة</li></ul></section>
-<section><h2>اليوم 3: reduce: لخّص لقيمة واحدة</h2><p>تستخدم reduce للمجموع والعدّ والتجميع وبناء كائنات، وتعرف إمتى لوب عادي أوضح.</p><ul><li>reduce خطوة بخطوة</li><li>المجموع والأكبر والعدّ</li><li>reduce لبناء كائن</li><li>reduce لأكتر من رقم مرة واحدة</li><li>إمتى لوب عادي أوضح</li></ul></section>
-<section><h2>اليوم 4: السلاسل وflat وflatMap وSet وMap</h2><p>تربط map وfilter وreduce في سلسلة مقرية، وتفك المصفوفات المتداخلة بـ flatMap، وتستخدم Set وMap صح.</p><ul><li>سلسلة: filter ← map ← reduce</li><li>flat وflatMap للمصفوفات المتداخلة</li><li>Set: قيم فريدة</li><li>Map: مفاتيح من أي نوع</li><li>الربط بين قايمتين (join)</li></ul></section>
-<section><h2>اليوم 5: مشروع: لوحة طلبات من JSON</h2><p>تبني صفحة بتقرا JSON طلبات وتعرض ملخص وجدول بفلترة وترتيب وتجميع، كلها بـ map وfilter وreduce وSet وMap.</p><ul><li>البيانات والحالة</li><li>الملخص فوق الجدول</li><li>رسم الجدول بأمان</li><li>الفلاتر والأحداث</li><li>الصفحة كاملة مع بعض</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع methods المصفوفات وتسلّم أداة بيانات بسلاسل نضيفة، وتعدّي اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: map: حوّل كل عنصر</h2><p>تنشئ مصفوفة جديدة من مصفوفة بتحويل كل عنصر، دون أن تغيّر الأصل.</p><ul><li>map بدلاً من لوب + push</li><li>map على كائنات</li><li>map في Code node</li><li>map ليس لكل شيء</li><li>Array.from وkeys/entries مع map</li></ul></section>
+<section><h2>اليوم 2: filter وfind وsome وevery</h2><p>تختار العناصر التي تحقق شرطاً، وتجد أول واحد، وتسأل «هل يوجد؟» و«هل كلها؟».</p><ul><li>filter: أبقِ ما يحقق الشرط</li><li>find وfindLast وfindIndex</li><li>some وevery: أسئلة نعم/لا</li><li>filter بشروط من الخارج</li><li>includes وSet للبحث في قايمة</li></ul></section>
+<section><h2>اليوم 3: reduce: لخّص إلى قيمة واحدة</h2><p>تستخدم reduce للمجموع والعدّ والتجميع وبناء الكائنات، وتعرف متى يكون اللوب العادي أوضح.</p><ul><li>reduce خطوة بخطوة</li><li>المجموع والأكبر والعدّ</li><li>reduce لبناء كائن</li><li>reduce لأكثر من رقم في مرة واحدة</li><li>متى يكون اللوب العادي أوضح</li></ul></section>
+<section><h2>اليوم 4: السلاسل وflat وflatMap وSet وMap</h2><p>تربط map وfilter وreduce في سلسلة سهلة القراءة، وتفك المصفوفات المتداخلة بـ flatMap، وتستخدم Set وMap بشكل صحيح.</p><ul><li>سلسلة: filter ← map ← reduce</li><li>flat وflatMap للمصفوفات المتداخلة</li><li>Set: قيم فريدة</li><li>Map: مفاتيح من أي نوع</li><li>الربط بين قائمتين (join)</li></ul></section>
+<section><h2>اليوم 5: مشروع: لوحة طلبات من JSON</h2><p>تبني صفحة تقرأ JSON طلبات وتعرض ملخصًا وجدولًا بفلترة وترتيب وتجميع، كلها بـ map وfilter وreduce وSet وMap.</p><ul><li>البيانات والحالة</li><li>الملخص فوق الجدول</li><li>رسم الجدول بأمان</li><li>الفلاتر والأحداث</li><li>الصفحة كاملة معًا</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع methods المصفوفات وتسلّم أداة بيانات بسلاسل نظيفة، وتنجح في اختبار الأسبوع.</p></section>
 <nav><a href="w06.html">الأسبوع السابق</a> <a href="w08.html">الأسبوع التالي</a></nav>
 </main>
 </body>

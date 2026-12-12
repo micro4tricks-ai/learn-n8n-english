@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 35: الوقت الحقيقي: WebSockets وSSE · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تبعت تحديثات لحظية للوحات التحكم والفرق: تختار بين polling وSSE وWebSockets والـ webhooks، تبني SSE بإعادة اتصال، وWebSockets بنبض وغرف، وتكبّر على أكتر من سيرفر — وتوصّل n8n بلوحة حية.">
+<meta name="description" content="ترسل تحديثات لحظية للوحات التحكم والفرق: تختار بين polling وSSE وWebSockets والـ webhooks، وتبني SSE بإعادة اتصال، وWebSockets بنبض وغرف، وتتوسع على أكثر من خادم — وتوصل n8n بلوحة حية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w35.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w35.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w35.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w35.html">
 <meta property="og:title" content="الأسبوع 35: الوقت الحقيقي: WebSockets وSSE · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تبعت تحديثات لحظية للوحات التحكم والفرق: تختار بين polling وSSE وWebSockets والـ webhooks، تبني SSE بإعادة اتصال، وWebSockets بنبض وغرف، وتكبّر على أكتر من سيرفر — وتوصّل n8n بلوحة حية.">
+<meta property="og:description" content="ترسل تحديثات لحظية للوحات التحكم والفرق: تختار بين polling وSSE وWebSockets والـ webhooks، وتبني SSE بإعادة اتصال، وWebSockets بنبض وغرف، وتتوسع على أكثر من خادم — وتوصل n8n بلوحة حية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w35.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,13 +20,13 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w35.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 35: الوقت الحقيقي: WebSockets وSSE</h1>
-<p>تبعت تحديثات لحظية للوحات التحكم والفرق: تختار بين polling وSSE وWebSockets والـ webhooks، تبني SSE بإعادة اتصال، وWebSockets بنبض وغرف، وتكبّر على أكتر من سيرفر — وتوصّل n8n بلوحة حية.</p>
+<p>ترسل تحديثات لحظية للوحات التحكم والفرق: تختار بين polling وSSE وWebSockets والـ webhooks، وتبني SSE بإعادة اتصال، وWebSockets بنبض وغرف، وتتوسع على أكثر من خادم — وتوصل n8n بلوحة حية.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=35">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: اختيار الطريقة</h2><p>تعرف أنهي طريقة لأنهي موقف.</p><ul><li>الخيارات</li><li>long polling</li><li>polling ذكي</li></ul></section>
-<section><h2>اليوم 2: Server-Sent Events</h2><p>تيار تحديثات من السيرفر بإعادة اتصال تلقائية.</p><ul><li>السيرفر</li><li>العميل: EventSource</li><li>Last-Event-ID</li></ul></section>
-<section><h2>اليوم 3: WebSockets</h2><p>اتصال في الاتجاهين بنبض وإعادة اتصال.</p><ul><li>السيرفر بـ ws</li><li>العميل وإعادة الاتصال</li><li>النبض</li></ul></section>
-<section><h2>اليوم 4: الغرف والصلاحيات والتوسّع</h2><p>كل واحد ياخد اللي يخصّه، على أي عدد سيرفرات.</p><ul><li>غرف وقنوات</li><li>الصلاحيات على الاتصال</li><li>أكتر من سيرفر</li></ul></section>
-<section><h2>اليوم 5: الوقت الحقيقي مع الأتمتة</h2><p>n8n والأنظمة الخارجية بيغذّوا لوحة حية بثبات.</p><ul><li>الخط الكامل</li><li>متغرقش العميل</li><li>اختبار الوقت الحقيقي</li></ul></section>
+<section><h2>اليوم 1: اختيار الطريقة</h2><p>تعرف أي طريقة لأي موقف.</p><ul><li>الخيارات</li><li>long polling</li><li>polling ذكي</li></ul></section>
+<section><h2>اليوم 2: Server-Sent Events</h2><p>تيار تحديثات من الخادم بإعادة اتصال تلقائية.</p><ul><li>السيرفر</li><li>العميل: EventSource</li><li>Last-Event-ID</li></ul></section>
+<section><h2>اليوم 3: WebSockets</h2><p>اتصال في الاتجاهين بنبض وإعادة اتصال.</p><ul><li>الخادم بـ ws</li><li>العميل وإعادة الاتصال</li><li>النبض</li></ul></section>
+<section><h2>اليوم 4: الغرف والصلاحيات والتوسّع</h2><p>كل واحد يأخذ ما يخصه، على أي عدد من الخوادم.</p><ul><li>غرف وقنوات</li><li>الصلاحيات على الاتصال</li><li>أكثر من خادم</li></ul></section>
+<section><h2>اليوم 5: الوقت الحقيقي مع الأتمتة</h2><p>n8n والأنظمة الخارجية تغذّي لوحة حية بثبات.</p><ul><li>الخط الكامل</li><li>لا تغرق العميل</li><li>اختبار الوقت الحقيقي</li></ul></section>
 <section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>لوحة عمليات حية وموثوقة.</p></section>
 <nav><a href="w34.html">الأسبوع السابق</a> <a href="w36.html">الأسبوع التالي</a></nav>
 </main>

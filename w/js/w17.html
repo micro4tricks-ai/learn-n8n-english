@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 17: سكربتات أتمتة بـ Node.js وسطر الأوامر · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب سكربتات بتشتغل لوحدها كل يوم: options واضحة، جدولة من غير تداخل، لوج منظم، فولدرات «وارد» بتتعالج تلقائي، وتنبيهات لما حاجة تقع — نفس الأفكار اللي n8n بيعملها، بس بكودك.">
+<meta name="description" content="تكتب سكربتات تعمل وحدها كل يوم: options واضحة، وجدولة دون تداخل، ولوج منظم، ومجلدات «وارد» تُعالج تلقائياً، وتنبيهات حين يقع شيء — الأفكار نفسها التي ينفّذها n8n، لكن بكودك.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w17.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <meta property="og:title" content="الأسبوع 17: سكربتات أتمتة بـ Node.js وسطر الأوامر · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب سكربتات بتشتغل لوحدها كل يوم: options واضحة، جدولة من غير تداخل، لوج منظم، فولدرات «وارد» بتتعالج تلقائي، وتنبيهات لما حاجة تقع — نفس الأفكار اللي n8n بيعملها، بس بكودك.">
+<meta property="og:description" content="تكتب سكربتات تعمل وحدها كل يوم: options واضحة، وجدولة دون تداخل، ولوج منظم، ومجلدات «وارد» تُعالج تلقائياً، وتنبيهات حين يقع شيء — الأفكار نفسها التي ينفّذها n8n، لكن بكودك.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w17.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 17: سكربتات أتمتة بـ Node.js وسطر الأوامر</h1>
-<p>تكتب سكربتات بتشتغل لوحدها كل يوم: options واضحة، جدولة من غير تداخل، لوج منظم، فولدرات «وارد» بتتعالج تلقائي، وتنبيهات لما حاجة تقع — نفس الأفكار اللي n8n بيعملها، بس بكودك.</p>
+<p>تكتب سكربتات تعمل وحدها كل يوم: options واضحة، وجدولة دون تداخل، ولوج منظم، ومجلدات «وارد» تُعالج تلقائياً، وتنبيهات حين يقع شيء — الأفكار نفسها التي ينفّذها n8n، لكن بكودك.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=17">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: options بـ parseArgs</h2><p>تقرا options وflags بشكل صح ومن غير مكتبات.</p><ul><li>util.parseArgs</li><li>التحقق ورسالة usage</li><li>سكربت واحد ولا أوامر كتير؟</li></ul></section>
-<section><h2>اليوم 2: الجدولة من غير تداخل</h2><p>تشغّل سكربت كل ساعة أو كل يوم بأمان.</p><ul><li>مين يشغّل السكربت؟</li><li>قفل يمنع التشغيل مرتين</li><li>المنطقة الزمنية والتشغيل الجاي</li></ul></section>
-<section><h2>اليوم 3: لوج منظم</h2><p>تعرف السكربت عمل إيه ووقع فين من غير ما تكون قاعد قدامه.</p><ul><li>JSON lines</li><li>correlation id</li><li>تدوير اللوج</li></ul></section>
-<section><h2>اليوم 4: فولدرات الوارد</h2><p>تعالج ملفات بتوصل لفولدر تلقائيًا ومن غير ما تضيع حاجة.</p><ul><li>inbox ← done/failed</li><li>fs.watch ولا poll؟</li><li>ملفات جزئية وأسماء مؤقتة</li></ul></section>
-<section><h2>اليوم 5: التفاعل والتنبيهات</h2><p>تسأل لما فيه إنسان، وتنبّه لما مفيش.</p><ul><li>أسئلة بـ readline</li><li>مخرجات مقروءة</li><li>تنبيه لما حاجة تقع</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>سكربت أتمتة «يشتغل وانت نايم».</p></section>
+<section><h2>اليوم 1: options بـ parseArgs</h2><p>تقرأ options و flags بشكل صحيح ودون مكتبات.</p><ul><li>util.parseArgs</li><li>التحقق ورسالة usage</li><li>سكربت واحد أم أوامر كثيرة؟</li></ul></section>
+<section><h2>اليوم 2: الجدولة من غير تداخل</h2><p>تشغّل سكربتاً كل ساعة أو كل يوم بأمان.</p><ul><li>من يشغّل السكربت؟</li><li>قفل يمنع التشغيل مرتين</li><li>المنطقة الزمنية والتشغيل القادم</li></ul></section>
+<section><h2>اليوم 3: لوج منظم</h2><p>تعرف ماذا فعل السكربت وأين وقع دون أن تكون جالساً أمامه.</p><ul><li>JSON lines</li><li>correlation id</li><li>تدوير اللوج</li></ul></section>
+<section><h2>اليوم 4: مجلدات الوارد</h2><p>تعالج تلقائياً الملفات التي تصل إلى مجلد دون أن يضيع شيء.</p><ul><li>inbox ← done/failed</li><li>fs.watch أم poll؟</li><li>ملفات جزئية وأسماء مؤقتة</li></ul></section>
+<section><h2>اليوم 5: التفاعل والتنبيهات</h2><p>تسأل حين يوجد إنسان، وتنبّه حين لا يوجد.</p><ul><li>أسئلة بـ readline</li><li>مخرجات مقروءة</li><li>تنبيه حين يقع شيء</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>سكربت أتمتة «يعمل وأنت نائم».</p></section>
 <nav><a href="w16.html">الأسبوع السابق</a> <a href="w18.html">الأسبوع التالي</a></nav>
 </main>
 </body>
