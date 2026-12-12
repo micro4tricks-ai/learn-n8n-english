@@ -375,7 +375,7 @@ function searchIndex(){
     const r = doc.querySelector('#homeNow .resume-card.main');
     check(r && r.getAttribute('href') === 'js.html#journey?w=3&d=2', 'home: continue links to week 3 day 2 (' + (r && r.getAttribute('href')) + ')');
     check(doc.querySelector('#homeNow .goal-box [data-pace]'), 'home: the daily goal with the pace');
-    check([...doc.querySelectorAll('#homeNow [data-pace] option')].every(o => /[0-9]+ شهر/.test(o.textContent)), 'home: every pace says its months');
+    check([...doc.querySelectorAll('#homeNow [data-pace] option')].every(o => /(?:^|\D)(?:(?:[3-9]|10) أشهر|(?:1[1-9]|[2-9][0-9]) شهراً)/.test(o.textContent)), 'home: every pace says its months');
     if(errors.length){ failed = true; console.log('  ERRORS (index):', errors.slice(0, 5)); }
     w.close();
   }

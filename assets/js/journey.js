@@ -498,7 +498,16 @@
       '<label for="jr_' + id + '">' + label + '</label></div>';
   }
   function headStats(day, st){
-    return '⏱ ' + (day.minutes || (M.selWeek <= 12 ? 180 : 120)) + ' min · practice ' + st.p + '/' + st.pt + ' · quiz ' + st.q + '/' + st.qt;
+    var min = day.minutes || (M.selWeek <= 12 ? 180 : 120);
+    // a day longer than the chosen daily time is split into sessions
+    var per = window.SITE && SITE.plan ? SITE.plan.goal() : 0, n = per ? Math.ceil(min / per) : 1;
+    var split = n > 1 ? B(' · بسرعتك: ' + (n === 2 ? 'جلستان' : n + ' جلسات'), ' · ' + n + ' sessions at your pace') : '';
+    return '⏱ ' + B(min + ' دقيقة', min + ' min') + split + ' · ' +
+      B('التطبيق ' + st.p + ' من ' + st.pt + ' · الاختبار ' + st.q + ' من ' + st.qt, 'practice ' + st.p + '/' + st.pt + ' · quiz ' + st.q + '/' + st.qt);
+  }
+  function onPace(){
+    var w = M && weekObj(M.selWeek), day = w && w.days[M.selDay - 1], el = document.querySelector('#jrDay .day-stats');
+    if(el && day) el.textContent = headStats(day, dayStat(w, day));
   }
   function renderDay(w){
     var day = w.days[M.selDay - 1], box = document.getElementById('jrDay');
@@ -506,7 +515,7 @@
     if(day.d === 6){ renderTestDay(w, day, box); return; }
     var st = dayStat(w, day), step = 0, h = '';
     h += '<div class="sp-head"><h3>' + TF('اليوم {d}', { d: day.d }) + ': ' + esc(L(day.title)) + '</h3><p>' + esc(L(day.goal)) + '</p>' +
-      '<div class="mono">' + headStats(day, st) + '</div></div>';
+      '<div class="mono day-stats">' + headStats(day, st) + '</div></div>';
     h += block(++step, T('افهم: الشرح مع أمثلة'), '<div class="learn-grid">' + day.learn.map(function(l){
       return '<div class="learn-card' + (l.deep ? ' deep' : '') + '"><div class="lh">' + deepTag(l) + esc(L(l.h)) + '</div><p class="lp">' + fmt(L(l.p)) + '</p>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') + '</div>';
     }).join('') + '</div>');
@@ -951,7 +960,7 @@
       renderTabs(w);
       var day = w.days[M.selDay - 1];
       if(day.d !== 6){
-        var st = dayStat(w, day), mono = document.querySelector('#jrDay .sp-head .mono'), next = document.querySelector('#jrDay [data-jnext]');
+        var st = dayStat(w, day), mono = document.querySelector('#jrDay .day-stats'), next = document.querySelector('#jrDay [data-jnext]');
         if(mono) mono.textContent = headStats(day, st);
         if(st.done !== !!next) renderDay(w);
       }
@@ -1002,6 +1011,7 @@
     opts.el.addEventListener('keydown', onExKey);
     opts.el.addEventListener('input', onExInput);
     document.addEventListener('site:deeplink', onDeepLink);
+    document.addEventListener('site:pace', onPace);
     M.selWeek = currentWeek();
     var w = weekObj(M.selWeek);
     M.selDay = w ? firstOpenDay(w) : 1;
