@@ -29,7 +29,7 @@ pages.forEach(f => {
     '<meta name="twitter:card" content="summary_large_image">'
   ].concat(COURSES.includes(f) ? ['<script type="application/ld+json">' + JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Course', name: title, description: desc, url: url,
-    inLanguage: ['ar', 'en'], isAccessibleForFree: true, timeRequired: 'P48W', educationalLevel: 'Beginner to Expert',
+    inLanguage: ['ar', 'en'], isAccessibleForFree: true, timeRequired: 'P48W', educationalLevel: 'Beginner to Advanced',
     provider: { '@type': 'Person', name: 'Mahmoud Habashi', url: SITE },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: 'Free' },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT2H' }

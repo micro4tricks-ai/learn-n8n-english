@@ -13,9 +13,9 @@ JOURNEY.outline({
   { n: 7, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'بايثون المتقدم', en: 'Advanced Python' } },
   { n: 8, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'هندسة البيانات', en: 'Data engineering' } },
   { n: 9, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'أتمتة الويب والـ APIs المتقدمة', en: 'Advanced web automation and APIs' } },
-  { n: 10, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'هندسة الذكاء الاصطناعي', en: 'AI engineering' } },
-  { n: 11, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الجودة والمعمارية', en: 'Quality and architecture' } },
-  { n: 12, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الخبير في الإنتاج', en: 'The expert in production' } }
+  { n: 10, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'هندسة الذكاء الاصطناعي', en: 'AI engineering' } },
+  { n: 11, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الجودة والمعمارية', en: 'Quality and architecture' } },
+  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الخبير في الإنتاج', en: 'The expert in production' } }
  ],
  weeks: [
   { ar: 'البداية: Python والمتغيرات والأنواع', en: 'Getting started: Python, variables and types' },

@@ -13,9 +13,9 @@ JOURNEY.outline({
   { n: 7, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'معمارية الـ Workflows المتقدمة', en: 'Advanced workflow architecture' } },
   { n: 8, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'أنظمة الشغل الحقيقية', en: 'Real business systems' } },
   { n: 9, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'ذكاء اصطناعي متقدم', en: 'Advanced AI automation' } },
-  { n: 10, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'هندسة n8n من جوه: نظرة عامة', en: 'Engineering n8n from the inside: an overview' } },
-  { n: 11, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'المؤسسات والأمان والتوسّع: نظرة عامة', en: 'Enterprise, security and scale: an overview' } },
-  { n: 12, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الخبير: البيع والقيادة', en: 'The expert: selling and leading' } }
+  { n: 10, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'هندسة n8n من جوه: نظرة عامة', en: 'Engineering n8n from the inside: an overview' } },
+  { n: 11, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'المؤسسات والأمان والتوسّع: نظرة عامة', en: 'Enterprise, security and scale: an overview' } },
+  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الخبير: البيع والقيادة', en: 'The expert: selling and leading' } }
  ],
  weeks: [
   { ar: 'عقل n8n: البيانات والـ APIs والربط', en: 'How n8n thinks: data, APIs and connections' },

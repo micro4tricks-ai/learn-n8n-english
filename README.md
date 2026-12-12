@@ -49,7 +49,7 @@
 
 ## About
 
-Four free 48-week journeys in one site, for Arabic-speaking developers who want to **automate real work with n8n**, **write the Python and JavaScript behind it** and **work confidently in English** — from the first line to expert level:
+Four free 48-week journeys in one site, for Arabic-speaking developers who want to **automate real work with n8n**, **write the Python and JavaScript behind it** and **work confidently in English** — from the first line to ready for a first job:
 
 | Journey | For | Length | Pace |
 |---|---|---|---|
@@ -98,9 +98,9 @@ Content is written from the topics of a large reference shelf of programming boo
 | 7 | 25–28 | Professional | Advanced workflow architecture: patterns, binary data, reliability, testing and environments |
 | 8 | 29–32 | Professional | Real business systems: CRMs, e-commerce and payments, messaging at scale, documents and OCR |
 | 9 | 33–36 | Professional | Advanced AI automation: multi-agent systems, evaluation and guardrails, custom MCP tools, voice and vision |
-| 10 | 37–40 | Expert | Engineering n8n from the inside: custom nodes, the API, performance, observability |
-| 11 | 41–44 | Expert | Enterprise, security and scale: privacy, HA/DR, Kubernetes |
-| 12 | 45–48 | Expert | The expert: selling, agency operations, leading, capstone |
+| 10 | 37–40 | Advanced | Engineering n8n from the inside: custom nodes, the API, performance, observability |
+| 11 | 41–44 | Advanced | Enterprise, security and scale: privacy, HA/DR, Kubernetes |
+| 12 | 45–48 | Advanced | The expert: selling, agency operations, leading, capstone |
 
 Also on the page: **worked workflows** from real work, a glossary with flashcards, quick-reference cheat sheets, common errors explained, language tracks and a library of free resources.
 
@@ -117,9 +117,9 @@ Also on the page: **worked workflows** from real work, a glossary with flashcard
 | 7 | 25–28 | Professional | Advanced Python: decorators, typing, concurrency, packaging |
 | 8 | 29–32 | Professional | Data engineering: Polars, Postgres, ETL, data quality |
 | 9 | 33–36 | Professional | Advanced web automation and APIs: Playwright, scraping ethics, FastAPI, integrations |
-| 10 | 37–40 | Expert | AI engineering: embeddings and RAG, agents, evals, MCP servers |
-| 11 | 41–44 | Expert | Quality and architecture: performance, design patterns, testing in depth, security |
-| 12 | 45–48 | Expert | The expert in production: CI/CD and containers, cloud, observability, capstone |
+| 10 | 37–40 | Advanced | AI engineering: embeddings and RAG, agents, evals, MCP servers |
+| 11 | 41–44 | Advanced | Quality and architecture: performance, design patterns, testing in depth, security |
+| 12 | 45–48 | Advanced | The expert in production: CI/CD and containers, cloud, observability, capstone |
 
 Most examples have a **Run** button: Python runs in the browser (Pyodide, with pandas, sqlite3, Beautiful Soup and matplotlib), and HTML/JavaScript run in a sandboxed frame. You can edit the code and feed `input()`. Also on the page: a glossary by month, printable cheat sheets, automation projects, common errors explained and a library of free books, courses and docs.
 
@@ -136,9 +136,9 @@ Most examples have a **Run** button: Python runs in the browser (Pyodide, with p
 | 7 | 25–28 | Professional | TypeScript and quality: types, generics, testing, ESLint, Prettier and Git workflows |
 | 8 | 29–32 | Professional | Advanced front-end: modern CSS, accessibility and performance, components without a framework, React |
 | 9 | 33–36 | Professional | Back-end and data: SQL with node:sqlite, auth, real time, queues |
-| 10 | 37–40 | Expert | AI and extensions: the Claude API, MCP servers, custom n8n nodes, browser extensions |
-| 11 | 41–44 | Expert | Performance, architecture and security: the event loop and streams, patterns, web security, the edge |
-| 12 | 45–48 | Expert | The expert in production: Docker, CI/CD and monitoring, freelancing, capstone |
+| 10 | 37–40 | Advanced | AI and extensions: the Claude API, MCP servers, custom n8n nodes, browser extensions |
+| 11 | 41–44 | Advanced | Performance, architecture and security: the event loop and streams, patterns, web security, the edge |
+| 12 | 45–48 | Advanced | The expert in production: Docker, CI/CD and monitoring, freelancing, capstone |
 
 Browser examples run on the page; Node.js and TypeScript examples are checked in Node and come with a note on how to run them on your computer (`node main.mjs` / `node main.ts`).
 

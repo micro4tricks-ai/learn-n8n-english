@@ -13,9 +13,9 @@ JOURNEY.outline({
   { n: 7, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'TypeScript والجودة', en: 'TypeScript and quality' } },
   { n: 8, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'الواجهات المتقدمة', en: 'Advanced front-end' } },
   { n: 9, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'الباك إند والبيانات', en: 'Back-end and data' } },
-  { n: 10, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الذكاء الاصطناعي والإضافات', en: 'AI and extensions' } },
-  { n: 11, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الأداء والمعمارية والأمان', en: 'Performance, architecture and security' } },
-  { n: 12, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الخبير في الإنتاج', en: 'The expert in production' } }
+  { n: 10, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الذكاء الاصطناعي والإضافات', en: 'AI and extensions' } },
+  { n: 11, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الأداء والمعمارية والأمان', en: 'Performance, architecture and security' } },
+  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الخبير في الإنتاج', en: 'The expert in production' } }
  ],
  weeks: [
   { ar: 'البداية: جافاسكريبت في المتصفح وNode والمتغيرات والأنواع', en: 'Getting started: JavaScript in the browser and Node, variables and types' },

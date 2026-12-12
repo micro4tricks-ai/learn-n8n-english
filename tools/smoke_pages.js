@@ -92,7 +92,7 @@ const checks = {
       const nx = doc.querySelector('#mistakes [data-next]'); if(nx) nx.click();
     }
     check(w.SITE.items('mistakes').length === 1 && w.SITE.items('mistakes')[0].ok === 1, where + ': two right answers on one day keep the mistake');
-    { const m = w.SITE.get('mistakes'); m['n8n:w01d1q0'].okDay = '2026-01-01'; w.SITE.put('mistakes', m); }
+    { const m = w.SITE.get('mistakes'); delete m['n8n:w01d1q0'].okDay; m['n8n:w01d1q0'].at = Date.parse('2026-01-01T12:00:00Z'); w.SITE.put('mistakes', m); }
     doc.querySelector('#mistakes [data-tab="all"]').click();
     doc.querySelector('#mistakes .q-opt[data-o="1"]').click();
     check(w.SITE.items('mistakes').length === 0, where + ': a right answer on another day clears it');
