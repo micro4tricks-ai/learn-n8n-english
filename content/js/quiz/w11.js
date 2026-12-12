@@ -33,7 +33,7 @@ module.exports = {
     t3: [B('عمود عرضه 3fr', 'one column 3fr wide'), B('3 صفوف متساوية', '3 equal rows'), B('3 أعمدة كل واحد 1px', '3 columns of 1px each')],
     t4: ['grid-row: span 2', 'flex: 2', 'grid-column: 2'],
     t5: [B('الكارت fixed والبادج fixed برضه زي بعض', 'the card fixed and the badge fixed as well'), B('الكارت من غير position والبادج sticky', 'the card with no position, the badge sticky'), B('الكارت absolute والبادج relative جوه منه', 'the card absolute and the badge relative inside')],
-    t6: ['z-index: 9999', B('أب fixed', 'a fixed parent'), 'float: right'],
+    t6: ['z-index: 9999', B('أب position بتاعه fixed', 'a parent with position: fixed'), 'float: right'],
     t7: ['@media (max-width: 768px)', '@media (device: iphone)', '@media (max-device: 768px)'],
     t8: [B('60rem دايمًا حتى لو الشاشة أضيق منها', 'always 60rem, even on a narrower screen'), B('100% دايمًا ومفيش أي حد أقصى للعرض', 'always 100%, with no upper limit at all'), B('على الأقل 60rem ويكبر مع الشاشة', 'at least 60rem, growing with the screen')],
     t9: ['20px', '12px', '16px'],
