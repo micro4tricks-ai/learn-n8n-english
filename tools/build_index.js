@@ -61,7 +61,9 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
     push('t', v.t, v.m, 'n8n.html#terms?q=' + q(v.t));
     deck.push({ id: 'n:' + v.t.toLowerCase(), tr: 'n8n', t: v.t, m: v.m, ex: v.ex || '', w: v.w || 0 });
   });
-  D.CHEATS.forEach(c => c.items.forEach(it => push('c', it.p, bi(it.u), 'n8n.html#ref?q=' + q(it.p))));
+  const ref = [];   // the n8n quick reference: sheets on sheets.html
+  vm.runInNewContext(read('content/sections/sheets-n8n.js'), { SECTIONS: { extend: (p, id, more) => ref.push(...more.items) } });
+  ref.forEach(s => s.groups.forEach(g => g.rows.forEach(r => { const c = typeof r[0] === 'string' ? r[0] : r[0].ar; push('c', c, bi(r[1]), 'sheets.html#sheets?q=' + q(c)); })));
   D.ERRORS.forEach(e => push('e', e.m, bi(e.a), 'n8n.html#errors?q=' + q(e.m)));
   D.EXAMPLES.forEach(x => { const t = bi(x.t); push('x', t, bi(x.use), link('n8n.html#examples', t)); });
   D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('n8n.html#library', t)); });

@@ -229,11 +229,23 @@
       '<p class="section-desc">' + esc(B('كل لغة ومهارة لها رحلة كاملة يوماً بيوم. ابدأ ما تحتاج إليه حين تحتاج إليه.', 'Each language and skill has a full day-by-day journey. Start the one you need when you need it.')) + '</p>' +
       '<div class="track-grid">' + P.TRACKS.filter(function(t){ return t.id !== sec.getAttribute('data-journeys'); }).map(function(t){
         return '<a class="track-card journey-link" href="' + t.href + '"><span class="track-name"><span aria-hidden="true">' + t.icon + '</span> ' + esc(B(t.t[0], t.t[1])) + '</span><p class="track-why">' + esc(B(why[t.id][0], why[t.id][1])) + '</p></a>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' + (sec.getAttribute('data-journeys') === 'english' ?
+        '<p><a class="link-btn" href="' + sheetsHref('english') + '">📄 ' + esc(B('ملخصات الإنجليزية للطباعة', 'Printable English cheat sheets')) + '</a></p>' : '');
     var link = document.querySelector('a[data-journeys-link]');
     if(link) link.textContent = title;
   }
   journeyLinks();
+
+  // the cheat sheets of a journey live on sheets.html: n8n.html keeps its section as a link
+  function sheetsHref(track){ return 'sheets.html#sheets?f=' + track; }
+  function sheetLinks(){
+    var sec = document.querySelector('section[data-sheets]');
+    if(!sec) return;
+    sec.innerHTML = '<h2><span class="n">' + esc(sec.getAttribute('data-num')) + '</span> ' + esc(B('مرجع سريع', 'Quick reference')) + '</h2>' +
+      '<p class="section-desc">' + esc(B('أكواد وأوامر جاهزة للنسخ لكل لغة، ودوال n8n ومتغيراته والتواريخ، مع باقي الملخصات في صفحة واحدة.', 'Ready snippets to copy for every language, n8n functions, variables and dates, with the other cheat sheets on one page.')) + '</p>' +
+      '<p><a class="link-btn" href="' + sheetsHref(sec.getAttribute('data-sheets')) + '">📄 ' + esc(B('افتح ملخصات n8n', 'Open the n8n cheat sheets')) + '</a></p>';
+  }
+  sheetLinks();
 
   // the suggested order of the four journeys, and why
   function pathBlock(){

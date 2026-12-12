@@ -21,7 +21,7 @@
   function fmt(s){ return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
   var D = TDEEP(window.N8N_DATA);
-  var LVL = D.LVL, TERMS = D.TERMS, CHEATS = D.CHEATS, ERRORS = D.ERRORS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
+  var LVL = D.LVL, TERMS = D.TERMS, ERRORS = D.ERRORS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
   // words introduced in the journey join the glossary
   ((window.JOURNEY_TERMS || {}).n8n || []).forEach(function(v){
     TERMS.push({c:T('من الرحلة'), t:v.t, m:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
@@ -66,32 +66,6 @@
     }
     try{ navigator.clipboard.writeText(txt).then(done, fallback); }catch(e){ fallback(); }
   }
-  var activeRef = CHEATS[0].id;
-  function renderRef(){
-    var tabs = $('refTabs');
-    tabs.innerHTML = '';
-    CHEATS.forEach(function(c){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-tab' + (c.id === activeRef ? ' active' : '');
-      b.textContent = c.name;
-      b.addEventListener('click', function(){ activeRef = c.id; renderRef(); });
-      tabs.appendChild(b);
-    });
-    var cur = CHEATS.filter(function(c){ return c.id === activeRef; })[0];
-    var grid = $('refGrid');
-    grid.innerHTML = '';
-    cur.items.forEach(function(item){
-      var card = document.createElement('div');
-      card.className = 'phrase-card';
-      card.innerHTML =
-        '<div class="row"><div class="u">' + esc(item.u) + '</div><button type="button" class="copy-btn">' + T('نسخ') + '</button></div>' +
-        '<pre class="code" tabindex="0">' + esc(item.p) + '</pre>';
-      card.querySelector('.copy-btn').addEventListener('click', function(e){ copyText(item.p, e.currentTarget); });
-      grid.appendChild(card);
-    });
-  }
-
   // ---------------- glossary ----------------
   function termCard(v, prefix){
     var key = termKey(v.t);
@@ -375,7 +349,6 @@
   // the long lists are drawn when their section first opens (assets/js/site.js: whenOpen)
   SITE.whenOpen('library', renderLibrary);
   renderModeRow();
-  renderRef();
   renderCatTabs();
   SITE.whenOpen('terms', renderTerms);
   updateTermProgress();

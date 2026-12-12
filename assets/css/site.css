@@ -1279,3 +1279,8 @@ pre.code.editing{outline:2px solid var(--accent);outline-offset:1px;background:v
 @media (max-width:720px){ .path-steps{grid-template-columns:1fr;gap:22px;} .path-steps li:not(:last-child)::after,[dir="rtl"] .path-steps li:not(:last-child)::after{content:"↓";inset-inline-end:auto;inset-inline-start:50%;top:auto;bottom:-21px;transform:none;} }
 .journey-link{display:block;text-decoration:none;color:inherit;}
 .journey-link:hover{border-color:var(--accent);}
+/* cheat sheets: the track filter and the copy button of a row */
+.sheet-filter{margin-bottom:8px;}
+.sheet td.c{white-space:pre-wrap;}
+.copy-mini{background:none;border:0;cursor:pointer;color:var(--muted);font-size:13px;margin-inline-start:6px;padding:0 4px;}
+.copy-mini:hover{color:var(--accent-ink);}

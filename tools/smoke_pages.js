@@ -376,5 +376,25 @@ const checks = {
     check(shown && shown.getAttribute('href') === 'work.html#a2?m=workday', 'the journey day shows its practice link (' + (shown && shown.getAttribute('href')) + ')');
     j.w.close();
   }
+  // all cheat sheets are on sheets.html, filtered by track; the track pages link there
+  {
+    const a = await open('sheets.html#sheets?f=python', 'ar');
+    const ids = [...a.doc.querySelectorAll('#sheets .sheet')].map(x => x.getAttribute('data-sheet-id'));
+    check(ids.length >= 9 && ids.every(x => x === 'python' || x.startsWith('py-')), 'sheets?f=python shows only the Python sheets (' + ids.length + ')');
+    a.doc.querySelector('#sheets [data-track-filter="all"]').click();
+    const all = [...a.doc.querySelectorAll('#sheets .sheet')].map(x => x.getAttribute('data-sheet-id'));
+    check(all.length >= 30 && new Set(all).size === all.length && all.some(x => x.startsWith('js-')) && all.some(x => x.startsWith('n8n-')), 'every sheet of every track, ids unique (' + all.length + ')');
+    check(a.doc.querySelectorAll('#sheets .sheet.on').length === 1 && a.doc.querySelector('#sheets [data-copyrow]'), 'one sheet shown, rows can be copied');
+    a.w.close();
+    const b = await open('sheets.html#sheets?q=toLowerCase', 'ar');
+    await wait(100);
+    check(/toLowerCase/.test(b.doc.querySelector('#sheets .sheet.on').textContent), 'a search link opens the sheet that has the text');
+    b.w.close();
+    for(const [page, sel, track] of [['python.html', '#sheets', 'python'], ['js.html', '#sheets', 'js'], ['n8n.html', '#ref', 'n8n'], ['english.html', '#tracks', 'english']]){
+      const p = await open(page, 'ar');
+      check(p.doc.querySelector(sel + ' a[href="sheets.html#sheets?f=' + track + '"]') && !p.doc.querySelector(sel + ' .sheet'), page + ': a link to its sheets');
+      p.w.close();
+    }
+  }
   process.exit(failed ? 1 : 0);
 })();
