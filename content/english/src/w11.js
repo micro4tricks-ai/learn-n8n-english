@@ -23,7 +23,7 @@ module.exports = {
         B('اكتب Expected وActual لـ 4 مشاكل مختلفة.', 'Write Expected and Actual for 4 different problems.'),
         B('صلّح الجمل الناقصة: `Because the token expired.` و`When clicking Save.`', 'Fix the fragments: `Because the token expired.` and `When clicking Save.`')
       ],
-      words: ['result', 'user', 'access', 'press (a key)', 'click / double-click', 'drag', 'hotkey / shortcut'],
+      words: ['result', 'user', 'access', 'press (a key)', 'click / double-click', 'drag', 'hotkey / shortcut', { t: 'steps to reproduce', m: { ar: 'خطوات تكرار المشكلة', en: 'The steps to make the problem happen again' }, ex: 'Steps to reproduce: 1. Open settings 2. Click Save' }, { t: 'expected / actual behavior', m: { ar: 'السلوك المتوقع / اللي حصل فعلاً', en: 'What should happen / what actually happened' }, ex: 'Expected: a message. Actual: a crash.' }],
       read: [{ lib: 'Stack Overflow: How to ask a good question', what: B('اقرا قسم «Help others reproduce the problem».', 'Read the section "Help others reproduce the problem".') }],
       challenge: B('افتح issue حقيقي (في مشروعك أو أي مشروع مفتوح) بعنوان محدد وخطوات تكرار.', 'Open a real issue (in your project or any open-source one) with a specific title and reproduction steps.'),
       quiz: [
@@ -49,7 +49,7 @@ module.exports = {
         B('اكتب 5 جمل بتوصف مشاكل أداء بأرقام.', 'Write 5 sentences describing performance problems with numbers.'),
         B('حط also وeven في مكانهم في 4 جمل: It also fails on Linux. It even fails with an empty file.', 'Put also and even in the right place in 4 sentences: It also fails on Linux. It even fails with an empty file.')
       ],
-      words: ['operating system (OS)', 'CPU', 'RAM / memory', 'thread', 'cache', 'storage (full)', 'restart / reboot'],
+      words: ['operating system (OS)', 'CPU', 'RAM / memory', 'thread', 'cache', 'storage (full)', 'restart / reboot', { t: 'workaround', m: { ar: 'حل مؤقت لحد ما المشكلة تتصلح', en: 'A temporary fix until the real problem is solved' }, ex: 'As a workaround, restart the app.' }],
       read: [{ lib: 'GitHub Docs', what: B('دوّر على «About issue and pull request templates» واقرا مثال bug report template.', 'Search for "About issue and pull request templates" and read the bug-report template example.') }],
       challenge: B('اعمل issue template لمشروعك (bug_report.md) فيه كل الأقسام.', 'Create an issue template for your project (bug_report.md) with all the sections.'),
       quiz: [

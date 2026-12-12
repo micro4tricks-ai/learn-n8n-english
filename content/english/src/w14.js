@@ -23,7 +23,7 @@ module.exports = {
         B('اكتب وقول تعريف بنفسك في 3 جمل لاجتماع أول مرة.', 'Write and say a 3-sentence self-introduction for a first meeting.'),
         B('اوصف هيكل فريقك أو شركة تعرفها في 5 جمل (manager، department، head of…).', 'Describe your team\'s structure (or a company you know) in 5 sentences (manager, department, head of…).')
       ],
-      words: ['agenda', 'minutes (of a meeting)', 'conference call', 'colleague', 'manager / supervisor', 'department', 'head of (a team)'],
+      words: ['agenda', 'minutes (of a meeting)', 'conference call', 'colleague', 'manager / supervisor', 'department', 'head of (a team)', { t: 'blocker', m: { ar: 'حاجة موقفة شغلك', en: 'Something that\'s stopping your work' }, ex: 'No blockers today.' }, { t: 'roll back', m: { ar: 'يرجّع لنسخة قديمة', en: 'To go back to an older version' }, ex: 'We rolled back the last deploy.' }],
       read: [{ lib: 'BBC Learning English', what: B('دوّر على «meetings» في Business English واسمع درس.', 'Search for "meetings" in Business English and listen to a lesson.') }],
       challenge: B('سجّل تعريف بنفسك (30 ثانية) لاجتماع أول مرة مع فريق دولي، واسمعه وصلّح النطق.', 'Record a 30-second self-introduction for a first meeting with an international team, listen to it and fix your pronunciation.'),
       quiz: [

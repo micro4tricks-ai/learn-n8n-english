@@ -33,8 +33,7 @@ module.exports = {
         W('executive summary', 'ملخص قصير لمدير مشغول', 'a short summary for a busy manager', 'Put the executive summary at the top.'),
         W('gist', 'الفكرة الأساسية', 'the main idea', 'I got the gist of the talk.'),
         W('omit', 'تشيل/متذكرش', 'to leave out', 'Omit the details the reader does not need.'),
-        W('condense', 'تختصر من غير ما يضيع المعنى', 'to shorten without losing meaning', 'Condense the report to one page.')
-      ],
+        W('condense', 'تختصر من غير ما يضيع المعنى', 'to shorten without losing meaning', 'Condense the report to one page.'), { t: 'paraphrase', m: { ar: 'تقول نفس المعنى بكلام تاني', en: 'to say the same meaning in other words' }, ex: 'Paraphrase the error for the client.' }],
       read: ['lib:Google Technical Writing Courses', 'lib:Plain Language Guidelines'],
       challenge: B('اختار تقرير أو مقال طويل (1500+ كلمة) واكتب له: one-liner، وexecutive summary، وملخص صفحة — وخلّي AI يقارن ملخصك بالأصل ويقولك لو فاتك حاجة مهمة.', 'Pick a long report or article (1,500+ words) and write: a one-liner, an executive summary and a one-page summary — then ask an AI to compare yours with the original and say if you missed anything important.'),
       quiz: [

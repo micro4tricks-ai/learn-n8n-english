@@ -23,7 +23,7 @@ module.exports = {
         B('اشرح 4 flags في أوامر بتستخدمها (-r, -f, --force, -v).', 'Explain 4 flags in commands you use (-r, -f, --force, -v).'),
         B('اكتب 4 جمل بـ phrasal verbs والمفعول في مكانه: set it up، look it up، turn it off.', 'Write 4 sentences with phrasal verbs and the object in the right place: set it up, look it up, turn it off.')
       ],
-      words: ['push / pull', 'clone', 'terminal', 'command', 'flag / option', 'execute / run', 'script'],
+      words: ['push / pull', 'clone', 'terminal', 'command', 'flag / option', 'execute / run', 'script', { t: 'commit', m: { ar: 'حفظ نسخة من التعديلات', en: 'Saving a snapshot of your changes' }, ex: 'Commit your changes with a clear message.' }, { t: 'repository', m: { ar: 'مستودع الكود', en: 'A code repository' }, ex: 'Clone the repository to your computer.' }, { t: 'branch', m: { ar: 'فرع منفصل من الكود', en: 'A separate line of development in the code' }, ex: 'Create a new branch for this feature.' }, { t: 'imperative mood', m: { ar: 'صيغة الأمر: فعل في الأول من غير فاعل', en: 'the command form: a verb first with no subject' }, ex: 'Write commit messages in the imperative mood.' }],
       read: [{ lib: 'Pro Git (الكتاب الرسمي)', what: B('اقرا فصل «Git Basics» أول قسمين، وقول كل أمر بصوت عالي.', 'Read the first two sections of "Git Basics" and say each command out loud.') }],
       challenge: B('اكتب «Git cheat sheet» شخصي: 12 أمر، كل واحد بسطر إنجليزي بيشرح إمتى تستخدمه.', 'Write a personal Git cheat sheet: 12 commands, each with an English line saying when to use it.'),
       quiz: [
@@ -49,7 +49,7 @@ module.exports = {
         B('اكتب جسم commit (3 سطور) بيشرح ليه لتغيير عملته.', 'Write a 3-line commit body explaining why for a change you made.'),
         B('صلّح: `fixed bug.` و`Updates` و`changing the files and some stuff`.', 'Fix: `fixed bug.`, `Updates` and `changing the files and some stuff`.')
       ],
-      words: ['imperative', 'tense', 'present perfect', 'contraction', 'possessive', 'gerund', 'modal verb'],
+      words: ['imperative', 'tense', 'present perfect', 'contraction', 'possessive', 'gerund', 'modal verb', { t: 'feat / fix / docs', m: { ar: 'أنواع الـ commits في Conventional Commits', en: 'Commit types in Conventional Commits' }, ex: 'fix: handle empty email' }],
       read: [{ lib: 'How to Write a Git Commit Message', what: B('اقرا المقال كله وركّز على «The seven rules».', 'Read the whole article and focus on "The seven rules".') }],
       challenge: B('ضيف commit-msg template لمشروعك (.gitmessage) فيه تذكير بالقواعد، واستخدمه أسبوع.', 'Add a commit message template (.gitmessage) to your project with a reminder of the rules, and use it for a week.'),
       quiz: [
@@ -78,7 +78,7 @@ module.exports = {
       code: [
         { u: B('قالب PR تنسخه', 'A PR template to copy'), p: '## Summary\nWhy is this change needed?\n\n## Changes\n- \n\n## How to test\n1. \n\n## Notes\nRisks, follow-ups, screenshots.' }
       ],
-      words: ['LGTM', 'PTAL', 'WIP', 'PR / MR', 'CI/CD', 'continuous integration', 'QA'],
+      words: ['LGTM', 'PTAL', 'WIP', 'PR / MR', 'CI/CD', 'continuous integration', 'QA', { t: 'pull request (PR)', m: { ar: 'طلب دمج تعديلاتك في المشروع', en: 'A request to merge your changes into the project' }, ex: 'I opened a pull request with the fix.' }, { t: 'merge', m: { ar: 'دمج فرعين مع بعض', en: 'Combining two branches' }, ex: 'Merge your branch into main after the review.' }],
       read: [{ lib: 'GitHub Docs: Pull requests', what: B('اقرا «About pull requests» و«Creating a pull request».', 'Read "About pull requests" and "Creating a pull request".') }],
       challenge: B('ضيف ملف `.github/pull_request_template.md` لمشروعك بالقالب، وافتح PR حقيقي بيه.', 'Add a `.github/pull_request_template.md` file with the template to your project and open a real PR with it.'),
       quiz: [
@@ -102,7 +102,7 @@ module.exports = {
         B('حط الفواصل الصح في 4 قوايم وجمل بتبدأ بـ However/First/Also.', 'Add the right commas to 4 lists and to sentences starting with However/First/Also.'),
         B('قسّم (break down) مهمة كبيرة عندك لـ 5 مهام صغيرة واكتبهم بالأمر.', 'Break down a big task of yours into 5 small tasks and write them as imperatives.')
       ],
-      words: ['clean up', 'break down', 'point out', 'go over', 'sort out', 'wrap up', 'check out'],
+      words: ['clean up', 'break down', 'point out', 'go over', 'sort out', 'wrap up', 'check out', { t: 'review', m: { ar: 'مراجعة', en: 'A review' }, ex: 'Could you review my PR?' }],
       read: [{ lib: 'Google Engineering Practices: Code Review', what: B('اقرا «The CL author\'s guide» ← «Writing good CL descriptions».', 'Read "The CL author\'s guide" → "Writing good CL descriptions".') }],
       challenge: B('خد PR كبير (عندك أو في مشروع مفتوح) واكتب إزاي كنت هتقسّمه لـ 3 PRs أصغر، بوصف لكل واحد.', 'Take a big PR (yours or an open-source one) and write how you would break it down into 3 smaller PRs, with a description for each.'),
       quiz: [

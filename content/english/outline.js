@@ -18,7 +18,7 @@ JOURNEY.outline({
   { n: 12, level: { ar: 'مهارات متقدمة', en: 'Advanced skills' }, title: { ar: 'تواصل الخبراء', en: 'Expert communication' } }
  ],
  weeks: [
-  { ar: 'اقرا الأخطاء والتوثيق واكتب وتواصل', en: 'Read errors and docs, write, and communicate' },
+  { ar: 'أول خطوة: أخطاء قصيرة وأفعال الكمبيوتر وجمل بسيطة', en: 'First steps: short errors, computer verbs and simple sentences' },
   { ar: 'الجملة الإنجليزية: الفاعل والفعل والمفعول', en: 'The English sentence: subject, verb, object' },
   { ar: 'الأزمنة البسيطة: الحاضر والماضي والمستقبل', en: 'Simple tenses: present, past and future' },
   { ar: 'كلمات الكود ورسائل الأخطاء بعمق', en: 'Code words and error messages in depth' },

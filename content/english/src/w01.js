@@ -1,2093 +1,311 @@
-// english week 1 — made from the built week (it had no source until the 12-month plan). Edit this file now.
+// English week 1 — the A2 starting week for developers: short error messages, buttons and instructions,
+// words in your code, your workday in the present simple, and asking for help.
+const B = (ar, en) => ({ ar, en });
+const L = (h, p, ex) => ({ h, p, ex });
+const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
+const Q = (q, o, a, why) => ({ q, o, a, why });
 module.exports = {
- "level": "A1",
- "title": {
-  "ar": "اقرا الأخطاء والتوثيق واكتب وتواصل",
-  "en": "Read errors and docs, write, and communicate"
- },
- "goal": {
-  "ar": "أسبوع البداية: تقرا رسائل الأخطاء والتوثيق، وتسمّي حاجات الكود صح، وتكتب commit وREADME، وتسأل وترد بالإنجليزي.",
-  "en": "The starting week: read error messages and docs, name things in code well, write commits and a README, and ask and answer in English."
- },
- "days": [
-  {
-   "title": {
-    "ar": "اقرا رسائل الأخطاء والـ Traceback",
-    "en": "Reading error messages and tracebacks"
-   },
-   "goal": {
-    "ar": "تقرا أي رسالة خطأ بالإنجليزي وتفهم هي بتقول إيه ومنين جاية، من غير ما تنسخها في مترجم.",
-    "en": "Read any English error message and understand what it says and where it comes from, without pasting it into a translator."
-   },
-   "learn": [
-    {
-     "h": {
-      "ar": "شكل رسالة الخطأ",
-      "en": "The shape of an error message"
-     },
-     "p": {
-      "ar": "أغلب رسائل الأخطاء ليها نفس الشكل: نوع الخطأ، وبعده نقطتين، وبعدهم وصف قصير. اقرا النوع الأول لأنه بيقولك الفئة.",
-      "en": "Most error messages share the same shape: the error type, a colon, then a short description. Read the type first — it tells you the category."
-     },
-     "ex": "TypeError: can only concatenate str (not \"int\") to str\n└─ type ─┘  └──────────── message ────────────┘"
-    },
-    {
-     "h": {
-      "ar": "الـ Traceback بيتقري من تحت لفوق",
-      "en": "A traceback is read from the bottom up"
-     },
-     "p": {
-      "ar": "آخر سطر هو الخطأ نفسه، واللي فوقه هو الطريق اللي الكود مشي فيه لحد ما وقع. دوّر على أول سطر فيه اسم ملفك انت.",
-      "en": "The last line is the error itself, and the lines above it are the path the code took until it failed. Look for the first line that mentions your own file."
-     },
-     "ex": "Traceback (most recent call last):\n  File \"app.py\", line 12, in <module>\n    total = price + tax\nTypeError: unsupported operand type(s) for +: 'int' and 'str'"
-    },
-    {
-     "h": {
-      "ar": "الكلمات اللي بتتكرر في الأخطاء",
-      "en": "Words that keep appearing in errors"
-     },
-     "p": {
-      "ar": "expected (كان متوقع)، got (اللي وصل)، missing (ناقص)، invalid (مش صالح)، unexpected (مش متوقع)، not found (مش موجود)، denied (مرفوض)، out of range (برّه الحدود)، deprecated (قديم وهيتشال).",
-      "en": "expected (what it wanted), got (what arrived), missing, invalid, unexpected, not found, denied (refused), out of range (beyond the limits), deprecated (old and going away)."
-     },
-     "ex": "expected 2 arguments, got 3\nmissing 1 required positional argument: 'name'\nPermission denied"
-    },
-    {
-     "h": {
-      "ar": "الفرق بين: Error / Warning / Exception",
-      "en": "The difference: Error / Warning / Exception"
-     },
-     "p": {
-      "ar": "Error = حاجة وقفت البرنامج. Warning = تحذير والبرنامج كمّل. Exception = خطأ وقت التشغيل تقدر «تمسكه» (catch) بـ try/except.",
-      "en": "Error = something stopped the program. Warning = a caution, and the program carried on. Exception = a run-time error you can “catch” with try/except."
-     },
-     "ex": {
-      "ar": "DeprecationWarning: this function will be removed in version 3.0\n→ لسه شغال، بس غيّره قريب",
-      "en": "DeprecationWarning: this function will be removed in version 3.0\n→ still works, but change it soon"
-     }
-    },
-    {
-     "h": {
-      "ar": "أفعال بتوصف اللي حصل",
-      "en": "Verbs that describe what happened"
-     },
-     "p": {
-      "ar": "raise/throw = رمى خطأ. catch/handle = مسك الخطأ وتعامل معاه. fail = فشل. crash = وقع فجأة. hang/freeze = علّق. time out = خلص وقته.",
-      "en": "raise/throw = produce an error. catch/handle = grab the error and deal with it. fail. crash = stop suddenly. hang/freeze = get stuck. time out = run out of time."
-     },
-     "ex": "The request timed out after 30 seconds.\nThe app crashed on startup.\nThis function raises ValueError if the input is empty."
-    },
-    {
-     "h": {
-      "ar": "اسأل عن الخطأ صح",
-      "en": "Search for the error the right way"
-     },
-     "p": {
-      "ar": "وانت بتدوّر على حل: انسخ نوع الخطأ والرسالة من غير الأجزاء اللي خاصة بجهازك (المسارات والأسماء).",
-      "en": "When looking for a fix: copy the error type and message, without the parts specific to your machine (paths and names)."
-     },
-     "ex": "Search:  TypeError can only concatenate str (not \"int\") to str\nNot:     error line 12 app.py C:\\Users\\me\\…"
-    }
-   ],
-   "practice": [
-    {
-     "ar": "افتح Python واعمل 5 أخطاء بإيدك: `print(x)` و`\"a\" + 1` و`int(\"abc\")` و`[1,2][5]` و`{\"a\":1}[\"b\"]`",
-     "en": "Open Python and make 5 errors on purpose: `print(x)`, `\"a\" + 1`, `int(\"abc\")`, `[1,2][5]` and `{\"a\":1}[\"b\"]`"
-    },
-    {
-     "ar": "لكل خطأ: اكتب نوعه، والكلمة المهمة في الرسالة، ومعناها بالعربي في سطر واحد",
-     "en": "For each error: write its type, the key word in the message, and its meaning in your language in one line"
-    },
-    {
-     "ar": "اقرا Traceback فيه 3 مستويات من تحت لفوق، وحدد السطر اللي في ملفك انت",
-     "en": "Read a 3-level traceback from the bottom up and find the line in your own file"
-    },
-    {
-     "ar": "افتح قسم «رسائل الأخطاء» تحت واحفظ الكلمة المهمة في كل رسالة",
-     "en": "Open the “Error messages” section below and memorize the key word in each message"
-    },
-    {
-     "ar": "دوّر على خطأ واحد في Google بالطريقة الصح، وقارن النتايج بالبحث بالعربي",
-     "en": "Search for one error on Google the right way, and compare the results with searching in Arabic"
-    },
-    {
-     "ar": "اكتب بالإنجليزي جملة تشرح كل خطأ: `This error happens when …`",
-     "en": "Write one English sentence explaining each error: `This error happens when …`"
-    }
-   ],
-   "code": [
-    {
-     "u": {
-      "ar": "قالب تشرح بيه أي خطأ",
-      "en": "A template for explaining any error"
-     },
-     "p": "This error happens when ___.\nIt means that ___.\nTo fix it, I need to ___."
-    },
-    {
-     "u": {
-      "ar": "أمثلة مشروحة",
-      "en": "Explained examples"
-     },
-     "p": "NameError: name 'total' is not defined\n→ I used the variable \"total\" before creating it.\n\nKeyError: 'email'\n→ The dictionary does not have the key \"email\"."
-    },
-    {
-     "u": {
-      "ar": "كلمات الأخطاء في جملة",
-      "en": "Error words in a sentence"
-     },
-     "p": "The function expected a list but got a string.\nThe config file is missing.\nThe token is invalid or has expired."
-    }
-   ],
-   "words": [
-    {
-     "t": "error",
-     "m": {
-      "ar": "خطأ",
-      "en": "An error"
-     },
-     "ex": "Read the error message carefully."
-    },
-    {
-     "t": "exception",
-     "m": {
-      "ar": "استثناء (خطأ وقت التشغيل)",
-      "en": "An exception (a run-time error)"
-     },
-     "ex": "The code catches the exception and logs it."
-    },
-    {
-     "t": "traceback",
-     "m": {
-      "ar": "تتبع مسار الخطأ اللي بايثون بيطبعه",
-      "en": "The error path Python prints"
-     },
-     "ex": "The traceback shows where the error happened."
-    },
-    {
-     "t": "syntax error",
-     "m": {
-      "ar": "خطأ في صياغة الكود",
-      "en": "An error in how the code is written"
-     },
-     "ex": "A missing colon causes a syntax error."
-    },
-    {
-     "t": "debug",
-     "m": {
-      "ar": "تصحيح الأخطاء",
-      "en": "Finding and fixing errors"
-     },
-     "ex": "I spent an hour debugging this function."
-    },
-    {
-     "t": "warning",
-     "m": {
-      "ar": "تحذير",
-      "en": "A warning"
-     },
-     "ex": "The warning says this feature is deprecated."
-    },
-    {
-     "t": "crash",
-     "m": {
-      "ar": "توقف البرنامج فجأة",
-      "en": "The program stopping suddenly"
-     },
-     "ex": "The app crashes when the file is empty."
-    },
-    {
-     "t": "expected",
-     "m": {
-      "ar": "كان متوقع",
-      "en": "What was expected"
-     },
-     "ex": "expected 2 arguments, got 3"
-    },
-    {
-     "t": "got",
-     "m": {
-      "ar": "اللي وصل فعلاً (في رسائل الأخطاء)",
-      "en": "What actually arrived (in error messages)"
-     },
-     "ex": "expected str, got int"
-    },
-    {
-     "t": "missing",
-     "m": {
-      "ar": "ناقص",
-      "en": "Not there / left out"
-     },
-     "ex": "missing 1 required positional argument"
-    },
-    {
-     "t": "invalid",
-     "m": {
-      "ar": "مش صالح",
-      "en": "Not valid"
-     },
-     "ex": "invalid literal for int() with base 10"
-    },
-    {
-     "t": "unexpected",
-     "m": {
-      "ar": "مش متوقع",
-      "en": "Not expected"
-     },
-     "ex": "SyntaxError: unexpected EOF while parsing"
-    },
-    {
-     "t": "not found",
-     "m": {
-      "ar": "مش موجود",
-      "en": "Doesn't exist"
-     },
-     "ex": "404 Not Found"
-    },
-    {
-     "t": "denied",
-     "m": {
-      "ar": "مرفوض",
-      "en": "Refused"
-     },
-     "ex": "Permission denied"
-    },
-    {
-     "t": "out of range",
-     "m": {
-      "ar": "برّه الحدود المسموحة",
-      "en": "Outside the allowed limits"
-     },
-     "ex": "list index out of range"
-    },
-    {
-     "t": "deprecated",
-     "m": {
-      "ar": "قديم ولسه شغال بس هيتشال",
-      "en": "Old, still working, but going away"
-     },
-     "ex": "This function is deprecated and will be removed in 3.0."
-    },
-    {
-     "t": "raise",
-     "m": {
-      "ar": "يرمي خطأ",
-      "en": "To throw an error"
-     },
-     "ex": "The function raises ValueError if the input is empty."
-    },
-    {
-     "t": "catch / handle",
-     "m": {
-      "ar": "يمسك الخطأ ويتعامل معاه",
-      "en": "To catch an error and deal with it"
-     },
-     "ex": "Catch the exception and log it."
-    },
-    {
-     "t": "time out",
-     "m": {
-      "ar": "الوقت خلص قبل ما الرد يوصل",
-      "en": "Time ran out before the reply arrived"
-     },
-     "ex": "The request timed out after 30 seconds."
-    },
-    {
-     "t": "hang / freeze",
-     "m": {
-      "ar": "يعلّق ومبيستجيبش",
-      "en": "Gets stuck and stops responding"
-     },
-     "ex": "The app hangs when I click Save."
-    }
-   ],
-   "read": [
-    {
-     "t": {
-      "ar": "Automate the Boring Stuff (النسخة الإنجليزي)",
-      "en": "Automate the Boring Stuff (English edition)"
-     },
-     "url": "https://automatetheboringstuff.com/",
-     "what": {
-      "ar": "نفس الفصل اللي بتذاكره بالعربي: اقرا صفحة بالإنجليزي الأول.",
-      "en": "The same chapter you're studying in Arabic: read one page in English first."
-     }
-    }
-   ],
-   "challenge": {
-    "ar": "اختار 3 رسائل أخطاء ظهرتلك فعلاً (من Python أو n8n أو أي برنامج). ترجم كل رسالة كلمة كلمة، واكتب لكل واحدة 3 جمل إنجليزي: السبب إيه، ومعناه إيه، وصلّحته إزاي. وبعدين اقراهم بصوت عالي.",
-    "en": "Pick 3 error messages you actually got (from Python, n8n or any program). Translate each one word by word, and write 3 English sentences for each: what caused it, what it means, and how you fixed it. Then read them out loud."
-   },
-   "quiz": [
-    {
-     "q": {
-      "ar": "في الـ Traceback، أنهي سطر فيه الخطأ نفسه؟",
-      "en": "In a traceback, which line holds the actual error?"
-     },
-     "o": [
-      {
-       "ar": "أول سطر",
-       "en": "The first line"
-      },
-      {
-       "ar": "آخر سطر",
-       "en": "The last line"
-      },
-      {
-       "ar": "السطر اللي في النص",
-       "en": "The line in the middle"
-      },
-      {
-       "ar": "السطر اللي فيه Traceback",
-       "en": "The line that says Traceback"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "Traceback بيتقري من تحت لفوق: آخر سطر فيه نوع الخطأ ورسالته.",
-      "en": "A traceback is read bottom-up: the last line has the error type and its message."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"expected 2 arguments, got 3\" معناها؟",
-      "en": "What does \"expected 2 arguments, got 3\" mean?"
-     },
-     "o": [
-      {
-       "ar": "الدالة محتاجة 3 وانت بعت 2",
-       "en": "The function needs 3 and you sent 2"
-      },
-      {
-       "ar": "الدالة كانت مستنية 2 وانت بعت 3",
-       "en": "The function expected 2 and you sent 3"
-      },
-      {
-       "ar": "فيه خطأين",
-       "en": "There are two errors"
-      },
-      {
-       "ar": "الدالة مش موجودة",
-       "en": "The function doesn't exist"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "expected = كان متوقع، got = اللي وصل فعلاً.",
-      "en": "expected = what it wanted; got = what actually arrived."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"deprecated\" معناها إيه؟",
-      "en": "What does \"deprecated\" mean?"
-     },
-     "o": [
-      {
-       "ar": "مكسور ومش شغال",
-       "en": "Broken and not working"
-      },
-      {
-       "ar": "قديم ولسه شغال بس هيتشال قدام",
-       "en": "Old and still working, but it will be removed later"
-      },
-      {
-       "ar": "جديد",
-       "en": "New"
-      },
-      {
-       "ar": "ممنوع",
-       "en": "Forbidden"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "Deprecated = لسه شغال، بس مش مستحسن تستخدمه لأنه هيتشال في إصدار جاي.",
-      "en": "Deprecated = it still works, but you shouldn't use it because it'll be removed in a future version."
-     }
-    }
-   ]
-  },
-  {
-   "title": {
-    "ar": "اقرا التوثيق (Documentation)",
-    "en": "Reading documentation"
-   },
-   "goal": {
-    "ar": "تفتح أي صفحة توثيق وتعرف تلاقي اللي محتاجه بسرعة: الدالة بتاخد إيه، وبترجع إيه، وممكن ترمي أنهي خطأ.",
-    "en": "Open any docs page and quickly find what you need: what the function takes, what it returns, and which error it may raise."
-   },
-   "learn": [
-    {
-     "h": {
-      "ar": "هيكل صفحة التوثيق",
-      "en": "The structure of a docs page"
-     },
-     "p": {
-      "ar": "أغلب صفحات التوثيق فيها نفس الأقسام: Description، وParameters (المدخلات)، وReturns (الناتج)، وRaises (الأخطاء)، وExample، وNote أو Warning.",
-      "en": "Most docs pages share the same sections: Description, Parameters (inputs), Returns (output), Raises (errors), Example, and Note or Warning."
-     },
-     "ex": "requests.get(url, params=None, **kwargs)\n  Parameters: url – URL for the new Request object.\n  Returns: Response object\n  Return type: requests.Response"
-    },
-    {
-     "h": {
-      "ar": "التوثيق بيتكتب بالمضارع البسيط",
-      "en": "Docs are written in the present simple"
-     },
-     "p": {
-      "ar": "عشان كده هتلاقي الأفعال بـ s في الآخر: returns وtakes وraises وaccepts. وده نفس الأسلوب اللي تكتب بيه انت.",
-      "en": "That's why verbs end in s: returns, takes, raises, accepts. It's the same style you should write in."
-     },
-     "ex": "This function returns a list.\nThe method takes two arguments.\nIt raises KeyError if the key is missing."
-    },
-    {
-     "h": {
-      "ar": "المبني للمجهول (Passive) منتشر جدًا",
-      "en": "The passive voice is everywhere"
-     },
-     "p": {
-      "ar": "بيركّز على الحاجة اللي حصلت مش على مين عملها: is + الفعل في التصريف التالت (V3).",
-      "en": "It focuses on what happened, not on who did it: is + the verb's third form (V3)."
-     },
-     "ex": "The file is created automatically.\nAn exception is raised if the path does not exist.\nThis parameter is ignored when…"
-    },
-    {
-     "h": {
-      "ar": "كلمات الخيارات والشروط",
-      "en": "Words for options and conditions"
-     },
-     "p": {
-      "ar": "optional (اختياري)، required (إجباري)، default (القيمة الافتراضية)، if omitted (لو ما اتبعتش)، must (لازم)، should (المفروض)، may (ممكن).",
-      "en": "optional, required, default, if omitted (if not provided), must, should, may."
-     },
-     "ex": "timeout (optional): Number of seconds to wait. Defaults to None.\nThe name must be unique."
-    },
-    {
-     "h": {
-      "ar": "Note وWarning وTip",
-      "en": "Note, Warning and Tip"
-     },
-     "p": {
-      "ar": "Note = معلومة إضافية مهمة. Warning = خطر أو حاجة ممكن تضيّع بيانات. Tip = نصيحة. Deprecated since = قديمة من إصدار كذا.",
-      "en": "Note = extra important information. Warning = a danger, or something that could lose data. Tip = advice. Deprecated since = old since version X."
-     },
-     "ex": "Warning: This operation cannot be undone.\nNote: Only available in version 2.0 and later."
-    },
-    {
-     "h": {
-      "ar": "اقرا بذكاء (Skimming)",
-      "en": "Read smart (skimming)"
-     },
-     "p": {
-      "ar": "متقراش صفحة التوثيق كلها. اقرا أول جملة، وبعدين Parameters وReturns، وبعدين المثال. ولو لسه مش فاهم، ارجع للوصف.",
-      "en": "Don't read the whole docs page. Read the first sentence, then Parameters and Returns, then the example. If it's still unclear, go back to the description."
-     },
-     "ex": "1) First sentence  2) Parameters  3) Returns  4) Example"
-    }
-   ],
-   "practice": [
-    {
-     "ar": "افتح صفحة `str.split` في توثيق Python الرسمي، وحدد: بتاخد إيه، وبترجع إيه، وإيه الـ default",
-     "en": "Open the `str.split` page in the official Python docs and find: what it takes, what it returns, and what the default is"
-    },
-    {
-     "ar": "افتح صفحة `requests.get` واكتب معنى كل parameter بالعربي في سطر",
-     "en": "Open the `requests.get` page and write the meaning of each parameter in one line"
-    },
-    {
-     "ar": "دوّر في 3 صفحات توثيق على كلمات `optional` و`default` و`must` و`raises`، واكتب الجمل اللي فيها",
-     "en": "Search 3 docs pages for the words `optional`, `default`, `must` and `raises`, and copy the sentences they appear in"
-    },
-    {
-     "ar": "حوّل 5 جمل من التوثيق لجملك انت بنفس القاعدة (Present simple و Passive)",
-     "en": "Rewrite 5 sentences from the docs as your own sentences using the same rule (present simple and passive)"
-    },
-    {
-     "ar": "اقرا صفحة توثيق كاملة بطريقة Skimming في 5 دقايق بس، وبعدين لخّصها في 3 جمل إنجليزي",
-     "en": "Skim a full docs page in just 5 minutes, then summarize it in 3 English sentences"
-    },
-    {
-     "ar": "افتح أي صفحة وخلي DeepL في تاب تاني، ومتفتحوش غير للكلمة اللي فهمتهاش من السياق",
-     "en": "Open any page with DeepL in another tab, and only use it for words you couldn't work out from context"
-    }
-   ],
-   "code": [
-    {
-     "u": {
-      "ar": "قالب قراءة أي دالة",
-      "en": "A template for reading any function"
-     },
-     "p": "Function: ___\nIt takes: ___ (required) and ___ (optional, default = ___)\nIt returns: ___\nIt raises: ___ when ___"
-    },
-    {
-     "u": {
-      "ar": "اكتب docstring زي التوثيق",
-      "en": "Write a docstring like the docs"
-     },
-     "p": "def clean_email(email: str) -> str:\n    \"\"\"Return the email in lowercase without spaces.\n\n    Raises ValueError if the email is empty.\n    \"\"\""
-    },
-    {
-     "u": {
-      "ar": "جمل Passive مفيدة",
-      "en": "Useful passive sentences"
-     },
-     "p": "The data is saved to the database.\nThe email is sent after the form is submitted.\nThis value is calculated automatically."
-    }
-   ],
-   "words": [
-    {
-     "t": "argument",
-     "m": {
-      "ar": "وسيط — القيمة اللي بتبعتها للدالة",
-      "en": "The value you pass to a function"
-     },
-     "ex": "Pass the file name as the first argument."
-    },
-    {
-     "t": "parameter",
-     "m": {
-      "ar": "مُعامل — الاسم اللي بتستقبل بيه الدالة الوسيط",
-      "en": "The name a function uses to receive an argument"
-     },
-     "ex": "The function has two parameters: name and age."
-    },
-    {
-     "t": "return",
-     "m": {
-      "ar": "إرجاع قيمة من الدالة",
-      "en": "Giving a value back from a function"
-     },
-     "ex": "The function returns None if nothing is found."
-    },
-    {
-     "t": "version",
-     "m": {
-      "ar": "إصدار الحزمة أو البرنامج",
-      "en": "The version of a package or program"
-     },
-     "ex": "Which version of Python are you using?"
-    },
-    {
-     "t": "default value",
-     "m": {
-      "ar": "القيمة الافتراضية لو ما حددتش حاجة",
-      "en": "The value used if you don't set one"
-     },
-     "ex": "The default value of timeout is 30 seconds."
-    },
-    {
-     "t": "optional",
-     "m": {
-      "ar": "اختياري",
-      "en": "Not required"
-     },
-     "ex": "timeout (optional): seconds to wait."
-    },
-    {
-     "t": "required",
-     "m": {
-      "ar": "إجباري",
-      "en": "Must be provided"
-     },
-     "ex": "The url parameter is required."
-    },
-    {
-     "t": "defaults to",
-     "m": {
-      "ar": "القيمة الافتراضية هي",
-      "en": "The default value is"
-     },
-     "ex": "Defaults to None."
-    },
-    {
-     "t": "if omitted",
-     "m": {
-      "ar": "لو ما اتبعتش",
-      "en": "If not provided"
-     },
-     "ex": "If omitted, the current date is used."
-    },
-    {
-     "t": "returns",
-     "m": {
-      "ar": "بيرجّع",
-      "en": "Gives back"
-     },
-     "ex": "Returns a list of strings."
-    },
-    {
-     "t": "raises",
-     "m": {
-      "ar": "بيرمي (خطأ)",
-      "en": "Throws (an error)"
-     },
-     "ex": "Raises KeyError if the key is not found."
-    },
-    {
-     "t": "iterable",
-     "m": {
-      "ar": "حاجة تقدر تلف عليها (list، string…)",
-      "en": "Something you can loop over (list, string…)"
-     },
-     "ex": "Accepts any iterable, such as a list or a tuple."
-    },
-    {
-     "t": "callable",
-     "m": {
-      "ar": "حاجة تقدر تناديها زي الدالة",
-      "en": "Something you can call like a function"
-     },
-     "ex": "key must be a callable that takes one argument."
-    },
-    {
-     "t": "supported",
-     "m": {
-      "ar": "مدعوم",
-      "en": "Works with / is allowed"
-     },
-     "ex": "Only UTF-8 is supported."
-    },
-    {
-     "t": "undo",
-     "m": {
-      "ar": "ترجع في خطوة",
-      "en": "To reverse a step"
-     },
-     "ex": "This action cannot be undone."
-    },
-    {
-     "t": "note / warning",
-     "m": {
-      "ar": "ملاحظة / تحذير في التوثيق",
-      "en": "A note / warning in the docs"
-     },
-     "ex": "Note: available since version 2.0."
-    },
-    {
-     "t": "backward compatible",
-     "m": {
-      "ar": "متوافق مع الإصدارات القديمة",
-      "en": "Works with older versions"
-     },
-     "ex": "The new version is backward compatible."
-    }
-   ],
-   "read": [
-    {
-     "t": "Reverso Context",
-     "url": "https://context.reverso.net/",
-     "what": {
-      "ar": "استخدمه لما مش عارف تحط الكلمة في جملة.",
-      "en": "Use it when you don't know how to put a word in a sentence."
-     }
-    },
-    {
-     "t": "Google Developer Documentation Style Guide",
-     "url": "https://developers.google.com/style",
-     "what": {
-      "ar": "Highlights (صفحة واحدة) + Word list كمرجع.",
-      "en": "Highlights (one page) + the Word list as a reference."
-     }
-    },
-    {
-     "t": {
-      "ar": "Python Tutorial (الرسمي)",
-      "en": "The Python Tutorial (official)"
-     },
-     "url": "https://docs.python.org/3/tutorial/",
-     "what": {
-      "ar": "قسم 3 و4: اقرا من غير ترجمة، ودوّن الكلمات الجديدة.",
-      "en": "Sections 3 and 4: read without translating and note new words."
-     }
-    },
-    {
-     "t": "freeCodeCamp News",
-     "url": "https://www.freecodecamp.org/news/",
-     "what": {
-      "ar": "مقال قصير في اليوم في موضوع بتتعلمه.",
-      "en": "One short article a day on the topic you're learning."
-     }
-    }
-   ],
-   "challenge": {
-    "ar": "اختار دالة في مكتبة بتستخدمها (من Python أو n8n). اكتب لها «صفحة توثيق» صغيرة بالإنجليزي فيها Description وParameters وReturns وExample وNote. واستخدم Passive مرتين على الأقل.",
-    "en": "Pick a function in a library you use (Python or n8n). Write a small English “docs page” for it with Description, Parameters, Returns, Example and Note. Use the passive at least twice."
-   },
-   "quiz": [
-    {
-     "q": {
-      "ar": "في صفحة التوثيق، القسم اللي بيقولك الدالة بترجّع إيه اسمه؟",
-      "en": "On a docs page, what's the section that tells you what the function returns called?"
-     },
-     "o": [
-      "Parameters",
-      "Returns",
-      "Raises",
-      "Example"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "Returns = اللي الدالة بترجّعه (الناتج).",
-      "en": "Returns = what the function gives back (the output)."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"timeout (optional). Defaults to None.\" يعني؟",
-      "en": "What does \"timeout (optional). Defaults to None.\" mean?"
-     },
-     "o": [
-      {
-       "ar": "لازم تبعت timeout",
-       "en": "You must send timeout"
-      },
-      {
-       "ar": "ممكن تبعته، ولو ما بعتوش قيمته None",
-       "en": "You can send it, and if you don't, its value is None"
-      },
-      {
-       "ar": "timeout ممنوع",
-       "en": "timeout is not allowed"
-      },
-      {
-       "ar": "timeout بيبقى صفر",
-       "en": "timeout is zero"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "optional = اختياري، Defaults to = القيمة لو ما حددتش حاجة.",
-      "en": "optional = not required; Defaults to = the value if you don't set one."
-     }
-    },
-    {
-     "q": {
-      "ar": "أنهي جملة مكتوبة بأسلوب التوثيق الصح؟",
-      "en": "Which sentence is written in proper docs style?"
-     },
-     "o": [
-      "This function return a list.",
-      "This function returns a list.",
-      "This function is return a list.",
-      "This function returning a list."
-     ],
-     "a": 1,
-     "why": {
-      "ar": "مضارع بسيط مع he/she/it فبناخد s: returns.",
-      "en": "Present simple with he/she/it takes an s: returns."
-     }
-    }
-   ]
-  },
-  {
-   "title": {
-    "ar": "لغة الكود: الأسماء والتعليقات والـ Docstrings",
-    "en": "The language of code: names, comments and docstrings"
-   },
-   "goal": {
-    "ar": "تفهم أسماء الدوال والمتغيرات من أول نظرة، وتسمّي حاجتك بإنجليزي صح، وتكتب تعليقات واضحة.",
-    "en": "Understand function and variable names at a glance, name your own things in correct English, and write clear comments."
-   },
-   "learn": [
-    {
-     "h": {
-      "ar": "أسماء الدوال بتبدأ بفعل",
-      "en": "Function names start with a verb"
-     },
-     "p": {
-      "ar": "الدالة بتعمل حاجة، فاسمها بيبدأ بفعل: get وset وfetch وload وsave وparse وvalidate وconvert وhandle وsend وbuild وcalculate.",
-      "en": "A function does something, so its name starts with a verb: get, set, fetch, load, save, parse, validate, convert, handle, send, build, calculate."
-     },
-     "ex": "get_user(), fetch_orders(), parse_date(), validate_email(),\nsend_invoice(), calculate_total(), handle_error()"
-    },
-    {
-     "h": {
-      "ar": "المتغيرات أسماء، والـ Boolean سؤال",
-      "en": "Variables are nouns; booleans are questions"
-     },
-     "p": {
-      "ar": "المتغير اسم (user وorders وtotal_price). والقيم اللي True/False بتبدأ بـ is أو has أو can أو should.",
-      "en": "A variable is a noun (user, orders, total_price). True/False values start with is, has, can or should."
-     },
-     "ex": {
-      "ar": "is_active, has_paid, can_edit, should_retry\nuser_count (مش count_user)",
-      "en": "is_active, has_paid, can_edit, should_retry\nuser_count (not count_user)"
-     }
-    },
-    {
-     "h": {
-      "ar": "المفرد والجمع",
-      "en": "Singular and plural"
-     },
-     "p": {
-      "ar": "قايمة = اسم جمع (users)، وعنصر واحد = مفرد (user). ولو في حلقة: for user in users.",
-      "en": "A list = a plural noun (users); one element = singular (user). In a loop: for user in users."
-     },
-     "ex": "for order in orders:\n    total += order.amount"
-    },
-    {
-     "h": {
-      "ar": "التعليقات: اشرح «ليه» مش «إيه»",
-      "en": "Comments: explain “why”, not “what”"
-     },
-     "p": {
-      "ar": "الكود بيقول بيعمل إيه، والتعليق يقول ليه. وخلّيه قصير وبصيغة الأمر أو المضارع. وTODO وFIXME وNOTE ليهم معنى متفق عليه.",
-      "en": "The code says what it does; the comment says why. Keep it short, in the imperative or present tense. TODO, FIXME and NOTE have agreed meanings."
-     },
-     "ex": "# Retry 3 times because the API sometimes returns 502\n# TODO: move this key to an environment variable\n# FIXME: fails when the list is empty"
-    },
-    {
-     "h": {
-      "ar": "اختصارات بتتكرر",
-      "en": "Common abbreviations"
-     },
-     "p": {
-      "ar": "args (arguments)، kwargs (keyword arguments)، init (initialize)، config (configuration)، env (environment)، repo (repository)، auth (authentication)، db (database)، msg (message)، idx (index)، tmp (temporary)، err (error).",
-      "en": "args (arguments), kwargs (keyword arguments), init (initialize), config (configuration), env (environment), repo (repository), auth (authentication), db (database), msg (message), idx (index), tmp (temporary), err (error)."
-     },
-     "ex": "def __init__(self, config):\n    self.db = connect(config[\"db_url\"])"
-    },
-    {
-     "h": "Naming conventions",
-     "p": {
-      "ar": "snake_case في Python، وcamelCase في JavaScript، وPascalCase للـ classes، وUPPER_CASE للثوابت.",
-      "en": "snake_case in Python, camelCase in JavaScript, PascalCase for classes, and UPPER_CASE for constants."
-     },
-     "ex": "max_retries (Python)  maxRetries (JS)\nclass UserAccount    API_BASE_URL = \"…\""
-    }
-   ],
-   "practice": [
-    {
-     "ar": "افتح أي كود Python أو JavaScript عندك، واكتب معنى 15 اسم (دوال ومتغيرات) بالعربي",
-     "en": "Open any Python or JavaScript code you have and write the meaning of 15 names (functions and variables)"
-    },
-    {
-     "ar": "غيّر أسماء 5 متغيرات في كودك لأسماء إنجليزي أوضح (مثلاً `x` ← `total_price`)",
-     "en": "Rename 5 variables in your code to clearer English names (e.g. `x` → `total_price`)"
-    },
-    {
-     "ar": "اكتب 5 تعليقات بتشرح «ليه» في كودك، مش «إيه»",
-     "en": "Write 5 comments in your code that explain “why”, not “what”"
-    },
-    {
-     "ar": "حوّل 10 أسماء من snake_case لـ camelCase والعكس",
-     "en": "Convert 10 names from snake_case to camelCase and back"
-    },
-    {
-     "ar": "اقرا ملف فيه TODO وFIXME في أي مشروع على GitHub وترجمهم",
-     "en": "Read a file with TODO and FIXME comments in any project on GitHub and translate them"
-    },
-    {
-     "ar": "افتح «من كتابك مباشرة» في بنك المفردات واقرا أمثلتها بصوت عالي",
-     "en": "Open “From your book” in the vocabulary bank and read its examples out loud"
-    }
-   ],
-   "code": [
-    {
-     "u": {
-      "ar": "أسماء كويسة مقابل أسماء وحشة",
-      "en": "Good names vs bad names"
-     },
-     "p": "# Bad\ndef f(l):\n    t = 0\n    for i in l: t += i\n    return t\n\n# Good\ndef calculate_total(prices):\n    total = 0\n    for price in prices:\n        total += price\n    return total"
-    },
-    {
-     "u": {
-      "ar": "تعليقات بتشرح السبب",
-      "en": "Comments that explain the reason"
-     },
-     "p": "# Use UTC so reports match across time zones\ncreated_at = datetime.now(timezone.utc)\n\n# NOTE: the API limits us to 60 requests per minute\ntime.sleep(1)"
-    },
-    {
-     "u": {
-      "ar": "أفعال الأسماء وأشهر معانيها",
-      "en": "Naming verbs and their usual meanings"
-     },
-     "p": {
-      "ar": "fetch  = يجيب من مكان بعيد (API)\nparse  = يحلّل نص لشكل مفهوم\nvalidate = يتأكد إنه صح\nhandle = يتعامل مع\nrender = يعرض / يرسم",
-      "en": "fetch  = get from somewhere remote (an API)\nparse  = turn text into a usable structure\nvalidate = check that it's correct\nhandle = deal with\nrender = display / draw"
-     }
-    }
-   ],
-   "words": [
-    {
-     "t": "variable",
-     "m": {
-      "ar": "متغيّر — مكان بيتخزن فيه قيمة",
-      "en": "A place where a value is stored"
-     },
-     "ex": "The variable \"total\" stores the final price."
-    },
-    {
-     "t": "function",
-     "m": {
-      "ar": "دالة — كتلة كود بتنفذ مهمة معينة",
-      "en": "A block of code that performs a specific task"
-     },
-     "ex": "This function sends an email to every new user."
-    },
-    {
-     "t": "comment",
-     "m": {
-      "ar": "تعليق في الكود (بيبدأ بـ #)",
-      "en": "A note in the code (starts with #)"
-     },
-     "ex": "Write a comment to explain why this line is needed."
-    },
-    {
-     "t": "refactor",
-     "m": {
-      "ar": "إعادة تنظيم الكود من غير ما تغيّر وظيفته",
-      "en": "Reorganizing code without changing what it does"
-     },
-     "ex": "I refactored the code to make it easier to read."
-    },
-    {
-     "t": "naming convention",
-     "m": {
-      "ar": "قاعدة تسمية المتغيّرات (زي snake_case)",
-      "en": "A rule for naming variables (like snake_case)"
-     },
-     "ex": "Python uses snake_case as its naming convention."
-    },
-    {
-     "t": "hardcode",
-     "m": {
-      "ar": "كتابة قيمة ثابتة جوه الكود بدل ما تكون متغيّرة",
-      "en": "Writing a fixed value into the code instead of making it configurable"
-     },
-     "ex": "Do not hardcode the password in the script."
-    },
-    {
-     "t": "fetch",
-     "m": {
-      "ar": "يجيب (من مكان بعيد زي API)",
-      "en": "To get (from somewhere remote, like an API)"
-     },
-     "ex": "fetch_orders() gets orders from the API."
-    },
-    {
-     "t": "validate",
-     "m": {
-      "ar": "يتأكد إنه صحيح",
-      "en": "To check that it's correct"
-     },
-     "ex": "validate_email() returns True if the email is valid."
-    },
-    {
-     "t": "handle",
-     "m": {
-      "ar": "يتعامل مع",
-      "en": "To deal with"
-     },
-     "ex": "handle_error() logs the error and sends an alert."
-    },
-    {
-     "t": "render",
-     "m": {
-      "ar": "يعرض / يرسم على الشاشة",
-      "en": "To display / draw on screen"
-     },
-     "ex": "The page renders the list of products."
-    },
-    {
-     "t": "initialize (init)",
-     "m": {
-      "ar": "يجهّز القيم الأولية",
-      "en": "To set up the starting values"
-     },
-     "ex": "Initialize the counter to zero."
-    },
-    {
-     "t": "TODO / FIXME",
-     "m": {
-      "ar": "لسه هيتعمل / مشكلة لازم تتصلح",
-      "en": "Still to be done / a problem that must be fixed"
-     },
-     "ex": "# TODO: add pagination"
-    },
-    {
-     "t": "docstring",
-     "m": {
-      "ar": "نص توثيق جوه الدالة",
-      "en": "Documentation text inside a function"
-     },
-     "ex": "\"\"\"Return the total price including tax.\"\"\""
-    },
-    {
-     "t": "snake_case / camelCase",
-     "m": {
-      "ar": "طرق كتابة الأسماء",
-      "en": "Ways of writing names"
-     },
-     "ex": "max_retries vs maxRetries"
-    },
-    {
-     "t": "config",
-     "m": {
-      "ar": "إعدادات (configuration)",
-      "en": "Settings (configuration)"
-     },
-     "ex": "Load the config from settings.json."
-    }
-   ],
-   "read": [
-    {
-     "t": {
-      "ar": "Automate the Boring Stuff (النسخة الإنجليزي)",
-      "en": "Automate the Boring Stuff (English edition)"
-     },
-     "url": "https://automatetheboringstuff.com/",
-     "what": {
-      "ar": "نفس الفصل اللي بتذاكره بالعربي: اقرا صفحة بالإنجليزي الأول.",
-      "en": "The same chapter you're studying in Arabic: read one page in English first."
-     }
-    }
-   ],
-   "challenge": {
-    "ar": "خد سكربت كتبته قبل كده (20 سطر على الأقل). غيّر كل الأسماء لإنجليزي واضح، وضيف docstring لكل دالة، و3 تعليقات بتشرح «ليه». وبعدين اشرح السكربت بصوت عالي بالإنجليزي في دقيقة.",
-    "en": "Take a script you wrote before (at least 20 lines). Rename everything in clear English, add a docstring to every function and 3 comments explaining “why”. Then explain the script out loud in English in one minute."
-   },
-   "quiz": [
-    {
-     "q": {
-      "ar": "أنسب اسم لدالة بتجيب الطلبات من API؟",
-      "en": "Best name for a function that gets orders from an API?"
-     },
-     "o": [
-      "orders()",
-      "fetch_orders()",
-      "ordersFetching()",
-      "o()"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "اسم الدالة بيبدأ بفعل، وfetch معناها يجيب من مكان بعيد.",
-      "en": "Function names start with a verb, and fetch means getting something from a remote place."
-     }
-    },
-    {
-     "q": {
-      "ar": "أنسب اسم لمتغير True/False بيقول هل المستخدم دفع؟",
-      "en": "Best name for a True/False variable saying whether the user has paid?"
-     },
-     "o": [
-      "paid_user",
-      "has_paid",
-      "payment",
-      "pay"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "الـ Boolean بيتسمّى زي سؤال: is_ أو has_ أو can_.",
-      "en": "Booleans are named like questions: is_, has_ or can_."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"# FIXME: fails when the list is empty\" معناها؟",
-      "en": "What does \"# FIXME: fails when the list is empty\" mean?"
-     },
-     "o": [
-      {
-       "ar": "الكود ده ممتاز",
-       "en": "This code is excellent"
-      },
-      {
-       "ar": "فيه مشكلة معروفة لازم تتصلح: بيفشل لو القايمة فاضية",
-       "en": "There's a known problem that must be fixed: it fails when the list is empty"
-      },
-      {
-       "ar": "امسح السطر ده",
-       "en": "Delete this line"
-      },
-      {
-       "ar": "القايمة لازم تبقى فاضية",
-       "en": "The list must be empty"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "FIXME = فيه مشكلة لازم تتصلح. TODO = حاجة لسه هتتعمل.",
-      "en": "FIXME = there's a problem to fix. TODO = something still to be done."
-     }
-    }
-   ]
-  },
-  {
-   "title": {
-    "ar": "اكتب: Commits وREADME وتقارير الأخطاء",
-    "en": "Writing: commits, READMEs and bug reports"
-   },
-   "goal": {
-    "ar": "تكتب commit messages وREADME وbug reports بالإنجليزي بشكل احترافي، زي اللي بتشوفهم في المشاريع الكبيرة.",
-    "en": "Write commit messages, READMEs and bug reports in professional English, like the ones in big projects."
-   },
-   "learn": [
-    {
-     "h": {
-      "ar": "Commit message بصيغة الأمر",
-      "en": "Commit messages in the imperative"
-     },
-     "p": {
-      "ar": "السطر الأول قصير (أقل من 50 حرف تقريبًا)، ويبدأ بفعل أمر من غير نقطة في الآخر. كأنك بتكمّل جملة «If applied, this commit will …».",
-      "en": "The first line is short (roughly under 50 characters) and starts with an imperative verb, with no period at the end — as if completing the sentence “If applied, this commit will …”."
-     },
-     "ex": "Add login with Google\nFix crash when the cart is empty\nUpdate README with setup steps"
-    },
-    {
-     "h": "Conventional Commits",
-     "p": {
-      "ar": "بادئة بتقول نوع التغيير: feat (ميزة جديدة)، fix (تصليح)، docs (توثيق)، refactor (إعادة تنظيم)، chore (شغل صيانة)، test (اختبارات).",
-      "en": "A prefix that says the type of change: feat (new feature), fix (bug fix), docs (documentation), refactor (restructuring), chore (maintenance), test (tests)."
-     },
-     "ex": "feat: add CSV export\nfix: handle empty email in signup form\ndocs: explain how to run with Docker"
-    },
-    {
-     "h": {
-      "ar": "هيكل الـ README",
-      "en": "The structure of a README"
-     },
-     "p": {
-      "ar": "Title، وسطر بيقول المشروع بيعمل إيه، وFeatures، وInstallation، وUsage، وConfiguration، وContributing، وLicense.",
-      "en": "Title, a line saying what the project does, Features, Installation, Usage, Configuration, Contributing and License."
-     },
-     "ex": "# Invoice Bot\nSends payment reminders from a Google Sheet.\n## Installation\n## Usage"
-    },
-    {
-     "h": {
-      "ar": "تقرير bug احترافي",
-      "en": "A professional bug report"
-     },
-     "p": {
-      "ar": "Summary، وSteps to reproduce، وExpected behavior، وActual behavior، وEnvironment (النظام والإصدار)، وScreenshots أو Logs.",
-      "en": "Summary, Steps to reproduce, Expected behavior, Actual behavior, Environment (OS and version), and Screenshots or Logs."
-     },
-     "ex": "Steps to reproduce:\n1. Open the settings page\n2. Click \"Save\" with an empty name\nExpected: an error message\nActual: the page crashes"
-    },
-    {
-     "h": {
-      "ar": "الأزمنة اللي هتحتاجها",
-      "en": "The tenses you'll need"
-     },
-     "p": {
-      "ar": "Present simple للحقايق (The app sends…). Past simple للي حصل (I clicked…، It crashed…). Present perfect للي حصل ولسه أثره موجود (I have tried…، It has stopped working).",
-      "en": "Present simple for facts (The app sends…). Past simple for what happened (I clicked…, It crashed…). Present perfect for what happened and still matters (I have tried…, It has stopped working)."
-     },
-     "ex": "I clicked \"Save\" and nothing happened.\nI have tried restarting the server.\nThe app sends an email every morning."
-    },
-    {
-     "h": {
-      "ar": "اكتب أقصر وأوضح",
-      "en": "Write shorter and clearer"
-     },
-     "p": {
-      "ar": "جملة واحدة = فكرة واحدة. شيل very وreally وkind of. واستخدم كلمة بسيطة بدل المعقدة (use بدل utilize).",
-      "en": "One sentence = one idea. Cut very, really and kind of. Use the simple word instead of the fancy one (use instead of utilize)."
-     },
-     "ex": "Before: In order to be able to utilize the tool…\nAfter:  To use the tool…"
-    }
-   ],
-   "practice": [
-    {
-     "ar": "اكتب 10 commit messages لتغييرات حقيقية أو متخيلة بصيغة Conventional Commits",
-     "en": "Write 10 commit messages for real or imagined changes in Conventional Commits format"
-    },
-    {
-     "ar": "صلّح الـ commits دي: `fixed bug`، `changes`، `adding the new login page.`",
-     "en": "Fix these commits: `fixed bug`, `changes`, `adding the new login page.`"
-    },
-    {
-     "ar": "اكتب README كامل لمشروع عندك باستخدام القالب اللي تحت",
-     "en": "Write a complete README for one of your projects using the template below"
-    },
-    {
-     "ar": "اكتب bug report لمشكلة قابلتك فعلاً بالهيكل الكامل",
-     "en": "Write a fully structured bug report for a problem you actually ran into"
-    },
-    {
-     "ar": "افتح 3 issues في مشروع مشهور على GitHub، وحدد فيهم Steps وExpected وActual",
-     "en": "Open 3 issues in a popular GitHub project and identify Steps, Expected and Actual in each"
-    },
-    {
-     "ar": "حط الـ README بتاعك في LanguageTool أو Hemingway من المكتبة وصلّح اللي يقولك عليه",
-     "en": "Run your README through LanguageTool or Hemingway from the library and fix what it flags"
-    }
-   ],
-   "code": [
-    {
-     "u": {
-      "ar": "قالب README",
-      "en": "README template"
-     },
-     "p": "# Project Name\nOne sentence that explains what it does and for whom.\n\n## Features\n- ...\n\n## Installation\n```bash\npip install -r requirements.txt\n```\n\n## Usage\n```bash\npython main.py --input data.csv\n```\n\n## Configuration\nSet `API_KEY` in a `.env` file.\n\n## License\nMIT"
-    },
-    {
-     "u": {
-      "ar": "قالب Bug report",
-      "en": "Bug report template"
-     },
-     "p": "**Summary:** ___ fails when ___.\n\n**Steps to reproduce:**\n1. ___\n2. ___\n\n**Expected behavior:** ___\n**Actual behavior:** ___\n\n**Environment:** Windows 11, Python 3.12, version 1.4.0\n**Logs:**\n```\n(paste the error here)\n```"
-    },
-    {
-     "u": {
-      "ar": "Commits جاهزة",
-      "en": "Ready-made commits"
-     },
-     "p": "feat: add daily email report\nfix: prevent duplicate rows in Google Sheets\nrefactor: split main.py into smaller modules\ndocs: add screenshots to README\nchore: update dependencies"
-    }
-   ],
-   "words": [
-    {
-     "t": "repository",
-     "m": {
-      "ar": "مستودع الكود",
-      "en": "A code repository"
-     },
-     "ex": "Clone the repository to your computer."
-    },
-    {
-     "t": "commit",
-     "m": {
-      "ar": "حفظ نسخة من التعديلات",
-      "en": "Saving a snapshot of your changes"
-     },
-     "ex": "Commit your changes with a clear message."
-    },
-    {
-     "t": "branch",
-     "m": {
-      "ar": "فرع منفصل من الكود",
-      "en": "A separate line of development in the code"
-     },
-     "ex": "Create a new branch for this feature."
-    },
-    {
-     "t": "merge",
-     "m": {
-      "ar": "دمج فرعين مع بعض",
-      "en": "Combining two branches"
-     },
-     "ex": "Merge your branch into main after the review."
-    },
-    {
-     "t": "bug",
-     "m": {
-      "ar": "عيب برمجي بيسبب سلوك غلط",
-      "en": "A defect that causes wrong behavior"
-     },
-     "ex": "We found a bug in the login page."
-    },
-    {
-     "t": "feat / fix / docs",
-     "m": {
-      "ar": "أنواع الـ commits في Conventional Commits",
-      "en": "Commit types in Conventional Commits"
-     },
-     "ex": "fix: handle empty email"
-    },
-    {
-     "t": "steps to reproduce",
-     "m": {
-      "ar": "خطوات تكرار المشكلة",
-      "en": "The steps to make the problem happen again"
-     },
-     "ex": "Steps to reproduce: 1. Open settings 2. Click Save"
-    },
-    {
-     "t": "expected / actual behavior",
-     "m": {
-      "ar": "السلوك المتوقع / اللي حصل فعلاً",
-      "en": "What should happen / what actually happened"
-     },
-     "ex": "Expected: a message. Actual: a crash."
-    },
-    {
-     "t": "workaround",
-     "m": {
-      "ar": "حل مؤقت لحد ما المشكلة تتصلح",
-      "en": "A temporary fix until the real problem is solved"
-     },
-     "ex": "As a workaround, restart the app."
-    },
-    {
-     "t": "changelog",
-     "m": {
-      "ar": "سجل التغييرات بين الإصدارات",
-      "en": "A record of changes between versions"
-     },
-     "ex": "See the changelog for breaking changes."
-    },
-    {
-     "t": "breaking change",
-     "m": {
-      "ar": "تغيير بيبوّظ الكود القديم",
-      "en": "A change that breaks existing code"
-     },
-     "ex": "Version 2.0 has breaking changes."
-    },
-    {
-     "t": "pull request (PR)",
-     "m": {
-      "ar": "طلب دمج تعديلاتك في المشروع",
-      "en": "A request to merge your changes into the project"
-     },
-     "ex": "I opened a pull request with the fix."
-    },
-    {
-     "t": "review",
-     "m": {
-      "ar": "مراجعة",
-      "en": "A review"
-     },
-     "ex": "Could you review my PR?"
-    }
-   ],
-   "read": [
-    {
-     "t": "Google Technical Writing Courses",
-     "url": "https://developers.google.com/tech-writing",
-     "what": {
-      "ar": "Technical Writing One: الوحدات Words وActive voice وShort sentences وLists.",
-      "en": "Technical Writing One: the Words, Active voice, Short sentences and Lists units."
-     }
-    },
-    {
-     "t": "Google Developer Documentation Style Guide",
-     "url": "https://developers.google.com/style",
-     "what": {
-      "ar": "Highlights (صفحة واحدة) + Word list كمرجع.",
-      "en": "Highlights (one page) + the Word list as a reference."
-     }
-    },
-    {
-     "t": "Conventional Commits",
-     "url": "https://www.conventionalcommits.org/",
-     "what": {
-      "ar": "Summary وExamples (10 دقايق).",
-      "en": "Summary and Examples (10 minutes)."
-     }
-    },
-    {
-     "t": "Make a README",
-     "url": "https://www.makeareadme.com/",
-     "what": "Suggestions for a good README."
-    },
-    {
-     "t": "How to Write a Git Commit Message",
-     "url": "https://cbea.ms/git-commit/",
-     "what": {
-      "ar": "The seven rules (10 دقايق).",
-      "en": "The seven rules (10 minutes)."
-     }
-    },
-    {
-     "t": "Keep a Changelog",
-     "url": "https://keepachangelog.com/",
-     "what": {
-      "ar": "الصفحة كلها (10 دقايق).",
-      "en": "The whole page (10 minutes)."
-     }
-    },
-    {
-     "t": "LanguageTool",
-     "url": "https://languagetool.org/",
-     "what": {
-      "ar": "حط فيه كل README وإيميل قبل ما تبعته.",
-      "en": "Run every README and email through it before sending."
-     }
-    },
-    {
-     "t": "Hemingway Editor",
-     "url": "https://hemingwayapp.com/",
-     "what": {
-      "ar": "حط فيه README بتاعك وقصّر الجمل الحمرا.",
-      "en": "Paste your README and shorten the red sentences."
-     }
-    },
-    {
-     "t": "Purdue OWL",
-     "url": "https://owl.purdue.edu/",
-     "what": {
-      "ar": "General Writing ← Punctuation و Professional Writing ← Email.",
-      "en": "General Writing → Punctuation, and Professional Writing → Email."
-     }
-    },
-    {
-     "t": "GitHub ReadME Guides",
-     "url": "https://github.com/readme/guides",
-     "what": {
-      "ar": "اختار مقال عن documentation أو README.",
-      "en": "Pick an article about documentation or READMEs."
-     }
-    }
-   ],
-   "challenge": {
-    "ar": "ارفع مشروع صغير على GitHub فيه: README كامل بالقالب، و5 commits على الأقل بصيغة Conventional Commits، وissue واحد فيه bug report بالهيكل الكامل. كله بالإنجليزي ومن غير مترجم.",
-    "en": "Push a small project to GitHub with: a complete README from the template, at least 5 commits in Conventional Commits format, and one issue containing a fully structured bug report. All in English, with no translator."
-   },
-   "quiz": [
-    {
-     "q": {
-      "ar": "أنهي commit message مكتوب صح؟",
-      "en": "Which commit message is written correctly?"
-     },
-     "o": [
-      "fixed the bug.",
-      "Fix crash when cart is empty",
-      "fixing some stuff",
-      "Bug fix!!!"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "صيغة أمر، وقصير، ومحدد، ومن غير نقطة في الآخر.",
-      "en": "Imperative, short, specific, and no period at the end."
-     }
-    },
-    {
-     "q": {
-      "ar": "في Conventional Commits، ميزة جديدة بتبدأ بإيه؟",
-      "en": "In Conventional Commits, what does a new feature start with?"
-     },
-     "o": [
-      "fix:",
-      "feat:",
-      "new:",
-      "add:"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "feat = feature جديدة. fix = تصليح bug.",
-      "en": "feat = a new feature. fix = a bug fix."
-     }
-    },
-    {
-     "q": {
-      "ar": "في bug report، \"Expected behavior\" معناه؟",
-      "en": "In a bug report, what does \"Expected behavior\" mean?"
-     },
-     "o": [
-      {
-       "ar": "اللي حصل فعلاً",
-       "en": "What actually happened"
-      },
-      {
-       "ar": "اللي كان المفروض يحصل",
-       "en": "What should have happened"
-      },
-      {
-       "ar": "خطوات إعادة المشكلة",
-       "en": "The steps to reproduce the problem"
-      },
-      {
-       "ar": "نسخة البرنامج",
-       "en": "The program version"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "Expected = المتوقع، وActual = اللي حصل فعلاً.",
-      "en": "Expected = what should happen; Actual = what really happened."
-     }
-    }
-   ]
-  },
-  {
-   "title": {
-    "ar": "التواصل: تسأل وتطلب وترد على عميل",
-    "en": "Communication: asking, requesting and replying to clients"
-   },
-   "goal": {
-    "ar": "تكتب سؤال في منتدى بيجيب ردود، ورسايل Slack وإيميلات مهذبة وواضحة لزمايلك وللعملاء.",
-    "en": "Write forum questions that get answers, and polite, clear Slack messages and emails for teammates and clients."
-   },
-   "learn": [
-    {
-     "h": {
-      "ar": "سؤال بيجيب رد",
-      "en": "A question that gets answered"
-     },
-     "p": {
-      "ar": "عنوان محدد، واللي انت عايز تعمله، واللي جرّبته، والخطأ بالظبط، والكود المختصر اللي بيطلّع المشكلة. ومتقولش «urgent» ولا «plz».",
-      "en": "A specific title, what you want to do, what you tried, the exact error, and a minimal code sample that reproduces it. Don't say “urgent” or “plz”."
-     },
-     "ex": "Title: TypeError when adding price and tax in Python\nI am trying to…  I tried…  I get this error:…"
-    },
-    {
-     "h": {
-      "ar": "الطلب بأدب",
-      "en": "Asking politely"
-     },
-     "p": {
-      "ar": "Could you…? وWould you mind…? وI was wondering if… أكتر احترامًا من Give me… أو I want….",
-      "en": "Could you…?, Would you mind…? and I was wondering if… are more respectful than Give me… or I want…."
-     },
-     "ex": "Could you review my pull request when you have time?\nWould you mind sharing the logs?"
-    },
-    {
-     "h": {
-      "ar": "أفعال مركّبة (Phrasal verbs) في الشغل",
-      "en": "Phrasal verbs at work"
-     },
-     "p": {
-      "ar": "set up (يجهّز)، log in (يسجّل دخول)، sign up (يعمل حساب)، look into (يبحث في)، figure out (يفهم/يحل)، run into (يقابل مشكلة)، follow up (يتابع)، roll back (يرجّع نسخة)، back up (ياخد نسخة احتياطية).",
-      "en": "set up, log in, sign up, look into (investigate), figure out (understand/solve), run into (hit a problem), follow up, roll back (revert a version), back up (make a backup)."
-     },
-     "ex": "I ran into an issue while setting up the server.\nI will look into it and follow up tomorrow."
-    },
-    {
-     "h": {
-      "ar": "إيميل لعميل",
-      "en": "An email to a client"
-     },
-     "p": {
-      "ar": "تحية، وسبب الرسالة في أول سطر، والتفاصيل في نقاط، والخطوة الجاية بتاريخ، والختام.",
-      "en": "A greeting, the reason for the message in the first line, the details as bullet points, the next step with a date, and a sign-off."
-     },
-     "ex": "Hi Sarah,\nQuick update on the automation project:\n- The Sheets integration is done.\n- Testing starts Monday.\nI will send a demo video by Thursday.\nBest regards,"
-    },
-    {
-     "h": {
-      "ar": "تعتذر وتصلّح من غير ما تقلل من نفسك",
-      "en": "Apologize and fix without putting yourself down"
-     },
-     "p": {
-      "ar": "متكترش sorry. قول اللي حصل، والحل، والتوقيت.",
-      "en": "Don't overuse sorry. Say what happened, the fix, and the timing."
-     },
-     "ex": "Thanks for flagging this. The issue was caused by a wrong date format. It is fixed now, and I added a check so it will not happen again."
-    },
-    {
-     "h": {
-      "ar": "Standup في 3 جمل",
-      "en": "A standup in 3 sentences"
-     },
-     "p": {
-      "ar": "Yesterday I… Today I will… Blockers: …، أو No blockers.",
-      "en": "Yesterday I… Today I will… Blockers: …, or No blockers."
-     },
-     "ex": "Yesterday I finished the login page.\nToday I will write tests for it.\nNo blockers."
-    }
-   ],
-   "practice": [
-    {
-     "ar": "اكتب سؤال كامل عن مشكلة حقيقية بالهيكل (Title، Goal، Tried، Error، Code)",
-     "en": "Write a full question about a real problem using the structure (Title, Goal, Tried, Error, Code)"
-    },
-    {
-     "ar": "حوّل 5 جمل «أوامر» لطلبات مؤدبة بـ Could you أو Would you mind",
-     "en": "Turn 5 “command” sentences into polite requests with Could you or Would you mind"
-    },
-    {
-     "ar": "اكتب 8 جمل، كل جملة فيها phrasal verb من الدرس",
-     "en": "Write 8 sentences, each using a phrasal verb from the lesson"
-    },
-    {
-     "ar": "اكتب إيميل update لعميل عن مشروع (حقيقي أو متخيل)",
-     "en": "Write an update email to a client about a project (real or imagined)"
-    },
-    {
-     "ar": "اكتب رد على عميل زعلان بسبب bug، بالطريقة اللي في الدرس",
-     "en": "Write a reply to a client who's upset about a bug, the way the lesson shows"
-    },
-    {
-     "ar": "اكتب standup لـ 3 أيام متتالية",
-     "en": "Write a standup for 3 days in a row"
-    }
-   ],
-   "code": [
-    {
-     "u": {
-      "ar": "قالب سؤال في منتدى أو Stack Overflow",
-      "en": "Template for a forum or Stack Overflow question"
-     },
-     "p": "Title: [Error type] when [doing what] in [tool/language]\n\nI am trying to ___.\nI tried ___ and ___, but I get this error:\n\n```\n(paste the full error)\n```\n\nHere is a minimal example:\n```\n(10 lines or less)\n```\nWhat am I missing?"
-    },
-    {
-     "u": {
-      "ar": "قالب update لعميل",
-      "en": "Template for a client update"
-     },
-     "p": "Hi ___,\n\nQuick update on ___:\n- Done: ___\n- In progress: ___\n- Next: ___ (by ___)\n\nLet me know if you have any questions.\n\nBest regards,\n___"
-    },
-    {
-     "u": {
-      "ar": "جمل Slack سريعة",
-      "en": "Quick Slack sentences"
-     },
-     "p": "Quick question: ___?\nI'm looking into it now.\nThanks, that fixed it!\nCould you take a look at this when you have a minute?\nHeads-up: the server will be down at 10 PM for maintenance."
-    }
-   ],
-   "words": [
-    {
-     "t": "request",
-     "m": {
-      "ar": "طلب (من متصفح لسيرفر)",
-      "en": "A request (from a browser to a server)"
-     },
-     "ex": "The browser sends a request to the server."
-    },
-    {
-     "t": "set up",
-     "m": {
-      "ar": "يجهّز / يعمل الإعداد",
-      "en": "To prepare / configure"
-     },
-     "ex": "I set up the server yesterday."
-    },
-    {
-     "t": "figure out",
-     "m": {
-      "ar": "يفهم / يلاقي حل",
-      "en": "To understand / find a solution"
-     },
-     "ex": "I figured out why the test fails."
-    },
-    {
-     "t": "run into",
-     "m": {
-      "ar": "يقابل (مشكلة)",
-      "en": "To come across (a problem)"
-     },
-     "ex": "I ran into an error with the API."
-    },
-    {
-     "t": "look into",
-     "m": {
-      "ar": "يبحث ويحقق في",
-      "en": "To investigate"
-     },
-     "ex": "I will look into it today."
-    },
-    {
-     "t": "follow up",
-     "m": {
-      "ar": "يتابع",
-      "en": "To check back later"
-     },
-     "ex": "I will follow up by email tomorrow."
-    },
-    {
-     "t": "roll back",
-     "m": {
-      "ar": "يرجّع لنسخة قديمة",
-      "en": "To go back to an older version"
-     },
-     "ex": "We rolled back the last deploy."
-    },
-    {
-     "t": "heads-up",
-     "m": {
-      "ar": "تنبيه مسبق",
-      "en": "An advance warning"
-     },
-     "ex": "Heads-up: the server restarts at 10 PM."
-    },
-    {
-     "t": "blocker",
-     "m": {
-      "ar": "حاجة موقفة شغلك",
-      "en": "Something that's stopping your work"
-     },
-     "ex": "No blockers today."
-    },
-    {
-     "t": "deadline",
-     "m": {
-      "ar": "آخر موعد",
-      "en": "The final date"
-     },
-     "ex": "The deadline is Thursday."
-    },
-    {
-     "t": "ETA",
-     "m": {
-      "ar": "الوقت المتوقع للانتهاء",
-      "en": "The expected time of completion"
-     },
-     "ex": "What is the ETA for the fix?"
-    }
-   ],
-   "read": [
-    {
-     "t": "Reverso Context",
-     "url": "https://context.reverso.net/",
-     "what": {
-      "ar": "استخدمه لما مش عارف تحط الكلمة في جملة.",
-      "en": "Use it when you don't know how to put a word in a sentence."
-     }
-    },
-    {
-     "t": "Stack Overflow: How to ask a good question",
-     "url": "https://stackoverflow.com/help/how-to-ask",
-     "what": {
-      "ar": "الصفحة كلها (5 دقايق)، وبعدين How to create a Minimal Reproducible Example.",
-      "en": "The whole page (5 minutes), then How to create a Minimal Reproducible Example."
-     }
-    },
-    {
-     "t": "LanguageTool",
-     "url": "https://languagetool.org/",
-     "what": {
-      "ar": "حط فيه كل README وإيميل قبل ما تبعته.",
-      "en": "Run every README and email through it before sending."
-     }
-    }
-   ],
-   "challenge": {
-    "ar": "ابعت (أو جهّز) 3 رسايل حقيقية بالإنجليزي: سؤال في community.n8n.io أو Stack Overflow بالقالب، وإيميل update لعميل أو صاحب، ورد على مشكلة بالطريقة الاحترافية. اقراهم بصوت عالي قبل ما تبعت.",
-    "en": "Send (or prepare) 3 real messages in English: a question on community.n8n.io or Stack Overflow using the template, an update email to a client or friend, and a professional reply to a problem. Read them out loud before sending."
-   },
-   "quiz": [
-    {
-     "q": {
-      "ar": "أنهي أكتر أدب ووضوح؟",
-      "en": "Which is the most polite and clear?"
-     },
-     "o": [
-      "Send me the file now.",
-      "Could you send me the file when you have a moment?",
-      "I want the file.",
-      "File please urgent"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "Could you… when you have a moment مؤدبة ومحددة.",
-      "en": "Could you… when you have a moment is polite and specific."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"I ran into an issue\" معناها؟",
-      "en": "What does \"I ran into an issue\" mean?"
-     },
-     "o": [
-      {
-       "ar": "هربت من مشكلة",
-       "en": "I escaped a problem"
-      },
-      {
-       "ar": "قابلتني مشكلة",
-       "en": "I hit a problem"
-      },
-      {
-       "ar": "حليت مشكلة",
-       "en": "I solved a problem"
-      },
-      {
-       "ar": "عملت مشكلة عمدًا",
-       "en": "I caused a problem on purpose"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "run into = يقابل (مشكلة) من غير ما يتوقعها.",
-      "en": "run into = come across (a problem) unexpectedly."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"I will look into it\" معناها؟",
-      "en": "What does \"I will look into it\" mean?"
-     },
-     "o": [
-      {
-       "ar": "هبص عليه وخلاص",
-       "en": "I'll glance at it and that's it"
-      },
-      {
-       "ar": "هبحث في الموضوع وأشوفه",
-       "en": "I'll investigate the issue"
-      },
-      {
-       "ar": "مش هعمل حاجة",
-       "en": "I won't do anything"
-      },
-      {
-       "ar": "هقفله",
-       "en": "I'll close it"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "look into = يبحث ويحقق في مشكلة.",
-      "en": "look into = research and investigate a problem."
-     }
-    }
-   ]
-  },
-  {
-   "title": {
-    "ar": "مراجعة الأسبوع والاختبار",
-    "en": "Week review and test"
-   },
-   "goal": {
-    "ar": "راجع الخمس أيام، وسلّم مشروع الأسبوع، وخد الاختبار الأسبوعي. الأسبوع 2 بيفتح لما تجيب 70% أو أكتر.",
-    "en": "Review the five days, hand in the weekly project, and take the weekly test. Week 2 opens when you score 70% or more."
-   },
-   "review": [
-    {
-     "ar": "راجع اليوم 1: اقرا رسائل الأخطاء والـ Traceback",
-     "en": "Review day 1: Reading error messages and tracebacks"
-    },
-    {
-     "ar": "راجع اليوم 2: اقرا التوثيق (Documentation)",
-     "en": "Review day 2: Reading documentation"
-    },
-    {
-     "ar": "راجع اليوم 3: لغة الكود: الأسماء والتعليقات والـ Docstrings",
-     "en": "Review day 3: The language of code: names, comments and docstrings"
-    },
-    {
-     "ar": "راجع اليوم 4: اكتب: Commits وREADME وتقارير الأخطاء",
-     "en": "Review day 4: Writing: commits, READMEs and bug reports"
-    },
-    {
-     "ar": "راجع اليوم 5: التواصل: تسأل وتطلب وترد على عميل",
-     "en": "Review day 5: Communication: asking, requesting and replying to clients"
-    }
-   ],
-   "project": {
-    "ar": "اكتب بالإنجليزي لمشروع صغير عندك: README (الوصف، والتشغيل، والاستخدام)، و3 رسائل commit، وbug report واحد، وإيميل قصير لعميل بيشرح اللي عملته. اقراهم بصوت عالي، وصحّح أي كلمة مش متأكد منها بالقاموس.",
-    "en": "For a small project of yours, write in English: a README (description, setup, usage), 3 commit messages, one bug report, and a short email to a client explaining what you did. Read them out loud and check any word you are not sure about in a dictionary."
-   },
-   "test": [
-    {
-     "q": {
-      "ar": "\"This function raises ValueError\" يعني؟",
-      "en": "What does \"This function raises ValueError\" mean?"
-     },
-     "o": [
-      {
-       "ar": "الدالة بتصلّح ValueError",
-       "en": "The function fixes ValueError"
-      },
-      {
-       "ar": "الدالة بترمي خطأ ValueError في حالة معيّنة",
-       "en": "The function throws a ValueError in a certain case"
-      },
-      {
-       "ar": "الدالة بتزوّد قيمة",
-       "en": "The function increases a value"
-      },
-      {
-       "ar": "الدالة بتتجاهل الخطأ",
-       "en": "The function ignores the error"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "raise = يرمي/يطلّع خطأ، وده عكس catch/handle.",
-      "en": "raise = throw/produce an error — the opposite of catch/handle."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"The request timed out\" معناها؟",
-      "en": "What does \"The request timed out\" mean?"
-     },
-     "o": [
-      {
-       "ar": "الطلب نجح بسرعة",
-       "en": "The request succeeded quickly"
-      },
-      {
-       "ar": "الطلب خلص وقته من غير رد",
-       "en": "The request ran out of time without a reply"
-      },
-      {
-       "ar": "الطلب اتلغى من المستخدم",
-       "en": "The user cancelled the request"
-      },
-      {
-       "ar": "الطلب اتبعت مرتين",
-       "en": "The request was sent twice"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "time out = الوقت المسموح خلص قبل ما الرد يوصل.",
-      "en": "time out = the allowed time ran out before the reply arrived."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"An exception is raised if the file does not exist.\" نوعها؟",
-      "en": "What kind of sentence is \"An exception is raised if the file does not exist.\"?"
-     },
-     "o": [
-      "Active",
-      {
-       "ar": "Passive (مبني للمجهول)",
-       "en": "Passive"
-      },
-      {
-       "ar": "سؤال",
-       "en": "A question"
-      },
-      {
-       "ar": "أمر",
-       "en": "A command"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "is + raised (V3) = مبني للمجهول، ومركّز على الخطأ مش على مين رماه.",
-      "en": "is + raised (V3) = passive, focusing on the error rather than who raised it."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"Warning: This operation cannot be undone.\" معناها؟",
-      "en": "What does \"Warning: This operation cannot be undone.\" mean?"
-     },
-     "o": [
-      {
-       "ar": "العملية دي سريعة",
-       "en": "This operation is fast"
-      },
-      {
-       "ar": "مش هتقدر ترجع في العملية دي",
-       "en": "You can't reverse this operation"
-      },
-      {
-       "ar": "العملية فيها خطأ",
-       "en": "The operation has an error"
-      },
-      {
-       "ar": "العملية مش متاحة",
-       "en": "The operation isn't available"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "undo = ترجع في الخطوة. cannot be undone = مفيش رجوع.",
-      "en": "undo = reverse a step. cannot be undone = there's no going back."
-     }
-    },
-    {
-     "q": {
-      "ar": "في Python، اسم الثابت بيتكتب إزاي؟",
-      "en": "In Python, how is a constant's name written?"
-     },
-     "o": [
-      "maxRetries",
-      "max_retries",
-      "MAX_RETRIES",
-      "MaxRetries"
-     ],
-     "a": 2,
-     "why": {
-      "ar": "الثوابت بتتكتب UPPER_CASE.",
-      "en": "Constants are written in UPPER_CASE."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"kwargs\" اختصار لإيه؟",
-      "en": "What is \"kwargs\" short for?"
-     },
-     "o": [
-      "key words",
-      "keyword arguments",
-      "kilo words",
-      "known args"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "kwargs = keyword arguments، يعني وسائط بالاسم زي timeout=10.",
-      "en": "kwargs = keyword arguments, i.e. named arguments like timeout=10."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"I ___ restarting the server, but it still fails.\" أنسب كلمة؟",
-      "en": "\"I ___ restarting the server, but it still fails.\" Best word?"
-     },
-     "o": [
-      "try",
-      "have tried",
-      "am try",
-      "tried to trying"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "Present perfect للي عملته ولسه ليه علاقة بالوضع دلوقتي.",
-      "en": "Present perfect for something you did that still relates to the situation now."
-     }
-    },
-    {
-     "q": {
-      "ar": "أبسط بديل لـ \"utilize\"؟",
-      "en": "The simplest alternative to \"utilize\"?"
-     },
-     "o": [
-      "utilization",
-      "use",
-      "make usage",
-      "employ of"
-     ],
-     "a": 1,
-     "why": {
-      "ar": "في الكتابة التقنية الكلمة البسيطة أحسن دايمًا.",
-      "en": "In technical writing the simple word is always better."
-     }
-    },
-    {
-     "q": {
-      "ar": "إيه اللي لازم يبقى في سؤال المنتدى؟",
-      "en": "What must a forum question include?"
-     },
-     "o": [
-      "\"Urgent!!! please help\"",
-      {
-       "ar": "اللي جرّبته، والخطأ بالظبط، ومثال صغير",
-       "en": "What you tried, the exact error, and a small example"
-      },
-      {
-       "ar": "رابط المشروع كله بس",
-       "en": "Just a link to the whole project"
-      },
-      {
-       "ar": "اسمك ورقمك",
-       "en": "Your name and phone number"
-      }
-     ],
-     "a": 1,
-     "why": {
-      "ar": "السؤال الواضح اللي فيه محاولاتك والخطأ الكامل هو اللي بياخد رد.",
-      "en": "A clear question with your attempts and the full error is the one that gets answered."
-     }
-    },
-    {
-     "q": {
-      "ar": "\"roll back\" في الشغل معناها؟",
-      "en": "What does \"roll back\" mean at work?"
-     },
-     "o": [
-      {
-       "ar": "ترجع لنسخة قديمة من الكود أو السيرفر",
-       "en": "Go back to an older version of the code or server"
-      },
-      {
-       "ar": "تلف الشاشة",
-       "en": "Rotate the screen"
-      },
-      {
-       "ar": "تمسح المشروع",
-       "en": "Delete the project"
-      },
-      {
-       "ar": "ترفع نسخة جديدة",
-       "en": "Deploy a new version"
-      }
-     ],
-     "a": 0,
-     "why": {
-      "ar": "roll back = ترجع لإصدار سابق لما الجديد يعمل مشاكل.",
-      "en": "roll back = revert to a previous version when the new one causes problems."
-     }
-    }
-   ]
-  }
- ]
+  level: 'A2',
+  title: B('أول خطوة: أخطاء قصيرة وأفعال الكمبيوتر وجمل بسيطة', 'First steps: short errors, computer verbs and simple sentences'),
+  goal: B('أسبوع البداية: تفهم رسايل الخطأ القصيرة والأزرار والتعليمات، وتسمّي الحاجات في كودك، وتتكلم عن يومك في الشغل، وتطلب مساعدة بأدب.',
+          'The starting week: understand short error messages, buttons and instructions, name things in your code, talk about your workday, and ask for help politely.'),
+  days: [
+    { title: B('رسايل الخطأ القصيرة', 'Short error messages'),
+      goal: B('تقرا رسالة خطأ قصيرة وتفهم المشكلة في إيه.', 'Read a short error message and understand what the problem is.'),
+      learn: [
+        L(B('النوع الأول وبعدين الرسالة', 'The type first, then the message'),
+          B('رسايل كتير بتبدأ بنوع المشكلة وبعده نقطتين: **Error:** أو **Warning:**. الـ error يعني حاجة وقفت، والـ warning تنبيه والبرنامج غالبًا مكمّل.', 'Many messages start with the kind of problem and a colon: **Error:** or **Warning:**. An error means something stopped. A warning tells you to be careful, and the program often continues.'),
+          'Error: File not found\nWarning: Your password is weak'),
+        L(B('تلات أشكال بتتكرر', 'Three patterns you will see a lot'),
+          B('**… not found** يعني الحاجة مش موجودة. **Invalid …** يعني القيمة غلط. **Missing …** يعني حاجة ناقصة.', '**… not found** means the thing is not there. **Invalid …** means the value is wrong. **Missing …** means something that you need is not there.'),
+          'User not found\nInvalid email\nMissing password'),
+        L(B('is وare في الرسايل', 'is and are in messages'),
+          B('الرسالة الكاملة فيها فعل to be: **is** للمفرد و**are** للجمع. وللنفي **is not (isn\'t)**.', 'A full message has the verb to be: **is** for one thing and **are** for more than one. The negative is **is not (isn\'t)**.'),
+          'The file is empty.\nTwo fields are empty.\nThe password is not correct.'),
+        L(B('لما تكون مش مسموح لك', 'When you are not allowed'),
+          B('**Access denied** أو **Permission denied** يعني مش مسموح لك تفتح الحاجة دي أو تغيّرها. اسأل صاحب الملف أو المدير عن الصلاحية.', '**Access denied** or **Permission denied** means you are not allowed to open or change this thing. Ask the owner or your manager for permission.'),
+          'Permission denied: report.csv')
+      ],
+      practice: [
+        B('اكتب 5 رسايل خطأ شفتها قبل كده، وتحت كل واحدة معناها بالعربي.', 'Write 5 error messages you have seen, with the Arabic meaning under each one.'),
+        B('حط خط تحت نوع المشكلة (Error أو Warning) في كل رسالة.', 'Underline the kind of problem (Error or Warning) in each message.'),
+        B('اكتب 5 جمل بـ is أو are عن مشكلة: The file is… ، The fields are…', 'Write 5 sentences with is or are about a problem: The file is…, The fields are…'),
+        B('اكتب رسالة قصيرة لكل حالة: ملف مش موجود، إيميل غلط، باسورد ناقص.', 'Write a short message for each case: a file that is not there, a wrong email, a password that is not typed.'),
+        B('اقرا رسايلك بصوت عالي 3 مرات.', 'Read your messages aloud 3 times.'),
+        B('اعمل قايمة كلمات شخصية بكلمات اليوم وجملة لكل كلمة.', 'Make your own word list with today\'s words and one sentence for each.')
+      ],
+      code: [
+        { u: B('رسايل قصيرة', 'Short messages'), p: 'Error: File not found\nError: Invalid email\nError: Missing password' },
+        { u: B('اشرح المشكلة في جملتين', 'Explain the problem in two sentences'), p: 'I see an error.\nThe error says: "___".' }
+      ],
+      words: [
+        W('error', 'خطأ', 'something that is wrong', 'I see an error on the screen.'),
+        W('warning', 'تحذير', 'a message that tells you to be careful', 'This warning is about your password.'),
+        W('crash', 'البرنامج يقع فجأة', 'to stop working suddenly', 'The app can crash on old phones.'),
+        W('missing', 'ناقص', 'not there when you need it', 'The file is missing.'),
+        W('invalid', 'مش صالح', 'wrong and not accepted', 'This email is invalid.'),
+        W('not found', 'مش موجود', 'the thing you asked for is not there', 'Page not found.'),
+        W('denied', 'مرفوض', 'not allowed', 'Access is denied.')
+      ],
+      read: [{ t: 'Python Tutorial — Errors and Exceptions', url: 'https://docs.python.org/3/tutorial/errors.html', what: B('اقرا أول جزء بس (Syntax Errors) وشوف شكل الرسالة.', 'Read only the first part (Syntax Errors) and look at the shape of the message.') }],
+      challenge: B('خد 3 رسايل خطأ من جهازك واشرح كل واحدة لصاحبك في جملتين.', 'Take 3 error messages from your computer and explain each one to a friend in two sentences.'),
+      quiz: [
+        Q(B('«File not found» معناها:', '"File not found" means:'),
+          [B('الملف فاضي من جوه', 'The file has nothing inside'), B('الملف مش موجود', 'The file is not there'), B('الملف كبير جدًا', 'The file is much too big'), B('الملف اتحفظ خلاص', 'The file is saved now')], 1,
+          B('not found = البرنامج دوّر عليه وملقاهوش.', 'not found = the program looked for it and could not find it.')),
+        Q(B('«Invalid email» معناها:', '"Invalid email" means:'),
+          [B('الإيميل لسه موصلش', 'The email did not arrive yet'), B('الإيميل مكتوب غلط', 'The email is not correct'), B('الإيميل مهم ومستعجل', 'The email is important and urgent'), B('الإيميل اتبعت مرتين', 'The email was sent two times')], 1,
+          B('invalid = القيمة غلط ومش مقبولة.', 'invalid = the value is wrong and is not accepted.')),
+        Q(B('اختار الجملة الصح:', 'Choose the correct sentence:'),
+          ['The fields is empty.', 'The fields are empty.', 'The fields empty.', 'The fields are emptys.'], 1,
+          B('fields جمع فبناخد are، والصفة مبتتجمعش.', 'fields is plural, so we use are. An adjective has no plural.'))
+      ] },
+
+    { title: B('الأزرار والتعليمات القصيرة', 'Buttons, menus and short instructions'),
+      goal: B('تفهم الأزرار والقوايم والتعليمات القصيرة في البرامج.', 'Understand buttons, menus and short instructions in software.'),
+      learn: [
+        L(B('التعليمات بتبدأ بالفعل', 'Instructions start with the verb'),
+          B('التعليمة مفيهاش you: بتبدأ بالفعل على طول. **Click Save.** ، **Open the file.** ، **Enter your name.**', 'An instruction has no "you". It starts with the verb: **Click Save.**, **Open the file.**, **Enter your name.**'),
+          '1. Open Settings.\n2. Click Account.\n3. Enter your new password.\n4. Click Save.'),
+        L(B('النفي: Don\'t', 'The negative: Don\'t'),
+          B('عشان تقول متعملش حاجة: **Don\'t** + الفعل من غير أي إضافة. **Don\'t close this window.**', 'To tell someone not to do something, use **Don\'t** + the base verb: **Don\'t close this window.**'),
+          "Don't close the window.\nDon't delete this folder."),
+        L(B('أزرار بتشوفها كل يوم', 'Buttons you see every day'),
+          B('**Save** احفظ، **Cancel** إلغاء، **Delete** امسح، **Undo** تراجع، **Settings** الإعدادات، **Sign in** سجّل دخول.', '**Save** keeps your work, **Cancel** stops the action, **Delete** removes something, **Undo** goes back one step, **Settings** changes how the app works, **Sign in** opens your account.'),
+          '[ Cancel ]  [ Save ]\nEdit → Undo'),
+        L(B('optional وrequired', 'optional and required'),
+          B('جنب خانة في فورم: **required** يعني لازم تملاها، و**optional** يعني براحتك.', 'Next to a box in a form, **required** means you must fill it in. **Optional** means you can leave it empty.'),
+          'Name (required)\nPhone (optional)')
+      ],
+      practice: [
+        B('افتح برنامج بتستخدمه واكتب 10 أزرار أو قوايم بالإنجليزي ومعناها.', 'Open a program you use and write 10 buttons or menu items in English with their meanings.'),
+        B('اكتب 6 خطوات لتغيير الباسورد، وكل خطوة تبدأ بفعل.', 'Write 6 steps to change a password. Start each step with a verb.'),
+        B('اكتب 4 تعليمات تبدأ بـ Don\'t.', 'Write 4 instructions that start with Don\'t.'),
+        B('غيّر لغة برنامج للإنجليزي واستخدمه 10 دقايق.', 'Change the language of one program to English and use it for 10 minutes.'),
+        B('اقرا الخطوات بصوت عالي وخلّي حد ينفذها.', 'Read your steps aloud and ask someone to follow them.'),
+        B('ارسم فورم صغير وعلّم كل خانة required أو optional.', 'Draw a small form and mark each box required or optional.')
+      ],
+      code: [
+        { u: B('خطوات قصيرة', 'Short steps'), p: '1. Open ___.\n2. Click ___.\n3. Enter ___.\n4. Click Save.' },
+        { u: B('تحذير قصير', 'A short warning'), p: "Don't ___ this ___." }
+      ],
+      words: [
+        W('click', 'تدوس بالماوس', 'to press a button on the mouse', 'Click the blue button.'),
+        W('download', 'تنزّل ملف', 'to copy a file from the internet to your computer', 'Download the report.'),
+        W('settings', 'الإعدادات', 'the place where you change how an app works', 'Open the settings.'),
+        W('version', 'إصدار', 'one form of a program, with a number', 'I have version 2 of the app.'),
+        W('optional', 'اختياري', 'you can choose to use it or not', 'The phone number is optional.'),
+        W('required', 'مطلوب', 'you must give it', 'An email address is required.'),
+        W('undo', 'تراجع عن آخر خطوة', 'to go back one step', 'Click Undo to get the text back.')
+      ],
+      read: [{ t: 'Cambridge Grammar — Imperative clauses', url: 'https://dictionary.cambridge.org/grammar/british-grammar/imperative-clauses-be-quiet', what: B('اقرا أول قسم وأمثلته.', 'Read the first section and its examples.') }],
+      challenge: B('اكتب دليل من 8 خطوات لصاحبك: إزاي يشغّل برنامج بسيط.', 'Write an 8-step guide for a friend: how to start a simple program.'),
+      quiz: [
+        Q(B('عايز تقول «متقفلش الشباك ده»:', 'To tell someone not to close a window:'),
+          ['No close this window.', "Don't close this window.", 'Not closing this window.', "Don't to close this window."], 1,
+          B('Don\'t + الفعل من غير to.', "Don't + the base verb, without to.")),
+        Q(B('خانة مكتوب جنبها «required»:', 'A box marked "required":'),
+          [B('تقدر تسيبها فاضية', 'You can leave it empty'), B('لازم تملاها', 'You must fill it in'), B('اتملت لوحدها خلاص', 'It is filled in for you'), B('مينفعش تكتب فيها', 'You cannot type in it')], 1,
+          B('required = مطلوب، عكسها optional.', 'required = you must give it. The opposite is optional.')),
+        Q(B('مسحت سطر بالغلط. تدوس:', 'You deleted a line by mistake. You click:'),
+          ['Save', 'Undo', 'Delete', 'Sign in'], 1,
+          B('Undo بيرجّعك خطوة.', 'Undo takes you back one step.'))
+      ] },
+
+    { title: B('كلمات في كودك', 'Words in your code'),
+      goal: B('تسمّي الحاجات في كودك بالإنجليزي وتقول هي بتعمل إيه.', 'Name the things in your code in English and say what they do.'),
+      learn: [
+        L(B('a وan وthe', 'a, an and the'),
+          B('**a / an** لحاجة واحدة أول مرة (an قبل صوت متحرك: an error)، و**the** لحاجة معروفة.', 'Use **a / an** for one thing the first time you talk about it (an before a vowel sound: an error). Use **the** when we know which one.'),
+          'I write a function. The function sends an email.'),
+        L(B('This is… و These are…', 'This is… and These are…'),
+          B('عشان تعرّف حاجة: **This is** للمفرد و**These are** للجمع.', 'To show something, use **This is** for one thing and **These are** for more than one.'),
+          'This is a variable.\nThese are comments.'),
+        L(B('أسامي الدوال بتبدأ بفعل', 'Function names start with a verb'),
+          B('الدالة بتعمل حاجة، فاسمها فعل وبعده اسم: **getName** ، **sendEmail** ، **save_file**.', 'A function does something, so its name is a verb and then a noun: **getName**, **sendEmail**, **save_file**.'),
+          'get_user()\nsend_email()\nsave_file()'),
+        L(B('الـ comment جملة قصيرة', 'A comment is a short sentence'),
+          B('اكتب الـ comment بجملة بسيطة واضحة: ليه السطر ده موجود.', 'Write a comment as a short, clear sentence: why this line is here.'),
+          '# Wait here because the server is slow.')
+      ],
+      practice: [
+        B('اختار ملف كود واكتب 8 حاجات فيه: This is a variable…', 'Choose a code file and write about 8 things in it: This is a variable…'),
+        B('اكتب 8 جمل عن الكود فيها a أو an أو the.', 'Write 8 sentences about code with a, an or the.'),
+        B('اكتب 8 أسامي دوال: فعل + اسم.', 'Write 8 function names: verb + noun.'),
+        B('اكتب 4 comments قصيرة بالإنجليزي لكود بتاعك.', 'Write 4 short English comments for your own code.'),
+        B('اقرا 5 أسطر من كودك وقول الأسامي بصوت عالي.', 'Read 5 lines of your code and say the names aloud.'),
+        B('اكتب 5 جمل بـ These are…', 'Write 5 sentences with These are…')
+      ],
+      code: [
+        { u: B('عرّف حاجة في الكود', 'Say what something is'), p: 'This is a ___. It ___ the ___.' },
+        { u: B('comment بسيط', 'A simple comment'), p: '# This function ___ the ___.' }
+      ],
+      words: [
+        W('variable', 'متغيّر', 'a name that keeps a value', 'This variable keeps the price.'),
+        W('function', 'دالة', 'a block of code that does one job', 'The function adds two numbers.'),
+        W('comment', 'تعليق في الكود', 'a note for people inside the code', 'I write a comment above the function.'),
+        W('value', 'قيمة', 'what a variable keeps', 'The value is 10.'),
+        W('name', 'اسم', 'the word we use for a thing', 'Choose a clear name.'),
+        W('line', 'سطر', 'one row of code or text', 'The error is on line 5.'),
+        W('folder', 'فولدر / مجلد', 'a place that keeps files', 'Put the file in this folder.')
+      ],
+      read: [{ t: 'Automate the Boring Stuff — Chapter 1', url: 'https://automatetheboringstuff.com/3e/chapter1.html', what: B('اقرا صفحة واحدة عن variables بالإنجليزي.', 'Read one page about variables in English.') }],
+      challenge: B('اشرح ملف كود صغير في 6 جمل قصيرة وسجّل صوتك.', 'Explain a small code file in 6 short sentences and record yourself.'),
+      quiz: [
+        Q(B('أنهي اسم مناسب لدالة بتبعت إيميل؟', 'Which is a good name for a function that sends an email?'),
+          ['email_variable', 'send_email', 'emails_list', 'sending_of'], 1,
+          B('الدالة اسمها بيبدأ بفعل: send.', 'A function name starts with a verb: send.')),
+        Q(B('اختار الصح:', 'Choose the correct sentence:'),
+          ['This is a error.', 'This is an error.', 'This is error.', 'This are an error.'], 1,
+          B('error بتبدأ بصوت متحرك فبناخد an.', 'error starts with a vowel sound, so we use an.')),
+        Q(B('الـ variable هي:', 'A variable is:'),
+          [B('ملف بيتنزل من الإنترنت', 'a file you get from the internet'), B('اسم بيحفظ قيمة', 'a name that keeps a value'), B('رسالة بتحذّرك من خطر', 'a message that warns you'), B('زرار بيرجّعك خطوة', 'a button that goes back a step')], 1,
+          B('variable = اسم مربوط بقيمة.', 'A variable is a name joined to a value.'))
+      ] },
+
+    { title: B('يومك في الشغل: المضارع البسيط', 'Your workday: the present simple'),
+      goal: B('تحكي بتعمل إيه في يومك العادي بجمل قصيرة.', 'Say what you do on a normal day in short sentences.'),
+      learn: [
+        L(B('I work · He works', 'I work · He works'),
+          B('العادة بنقولها بالمضارع البسيط. مع **he / she / it** بنزوّد **s** على الفعل.', 'We use the present simple for habits. With **he / she / it** the verb takes **s**.'),
+          'I write code.\nShe tests the app.\nThe server sends the report.'),
+        L(B('النفي: don\'t وdoesn\'t', 'The negative: don\'t and doesn\'t'),
+          B('**don\'t** مع I / you / we / they، و**doesn\'t** مع he / she / it، والفعل بعدهم من غير s.', 'Use **don\'t** with I / you / we / they and **doesn\'t** with he / she / it. The verb after them has no s.'),
+          "I don't work on Friday.\nThe button doesn't work."),
+        L(B('السؤال: Do وDoes', 'Questions: Do and Does'),
+          B('السؤال: **Do / Does** في الأول وبعدين الفاعل وبعدين الفعل.', 'A question starts with **Do / Does**, then the subject, then the verb.'),
+          'Do you use Python?\nDoes the app work on your phone?'),
+        L(B('كلمات الوقت', 'Time words'),
+          B('**today, usually, every day, in the morning**. و**usually** بتيجي قبل الفعل: I usually start at 9.', '**today, usually, every day, in the morning**. **usually** comes before the verb: I usually start at 9.'),
+          'I usually read messages in the morning.')
+      ],
+      practice: [
+        B('اكتب 8 جمل عن يومك بتبدأ بـ I.', 'Write 8 sentences about your day that start with I.'),
+        B('اكتب نفس الجمل عن زميل (he أو she) وزوّد s.', 'Write the same sentences about a colleague (he or she) and add s.'),
+        B('اكتب 4 جمل بـ don\'t و4 بـ doesn\'t.', "Write 4 sentences with don't and 4 with doesn't."),
+        B('اكتب 6 أسئلة بـ Do وDoes وجاوب عليها.', 'Write 6 questions with Do and Does and answer them.'),
+        B('اتكلم دقيقة عن يومك وسجّل صوتك.', 'Talk about your day for one minute and record yourself.'),
+        B('اسمع التسجيل وعلّم كل s نسيتها.', 'Listen to the recording and mark every s you forgot.')
+      ],
+      code: [
+        { u: B('يومي في 4 جمل', 'My day in 4 sentences'), p: 'I usually start at ___.\nI ___ every day.\nMy team ___.\nI finish at ___.' },
+        { u: B('سؤال لزميل', 'A question for a colleague'), p: 'Do you usually ___?' }
+      ],
+      words: [
+        W('bug', 'غلطة في البرنامج', 'a mistake in a program', 'I fix a bug every week.'),
+        W('team', 'فريق', 'the people you work with', 'My team has five people.'),
+        W('task', 'مهمة', 'one piece of work to do', 'This task is small.'),
+        W('test', 'تختبر', 'to check that something works', 'We test the app before Thursday.'),
+        W('today', 'النهارده', 'this day', 'Today I work at home.'),
+        W('usually', 'في العادة', 'on most days', 'I usually start at nine.'),
+        W('finish', 'تخلّص', 'to come to the end of something', 'I finish work at five.')
+      ],
+      read: [{ t: 'Perfect English Grammar — Present simple', url: 'https://www.perfect-english-grammar.com/present-simple.html', what: B('اقرا الشرح وحل أول تمرين مرتبط بيه.', 'Read the explanation and do the first linked exercise.') }],
+      challenge: B('احكي لصاحبك يومك في 8 جمل، واسأله 3 أسئلة عن يومه.', 'Tell a friend about your day in 8 sentences, and ask them 3 questions about theirs.'),
+      quiz: [
+        Q(B('اختار الصح:', 'Choose the correct sentence:'),
+          ['She test the app every day.', 'She tests the app every day.', 'She testing the app every day.', 'She is test the app every day.'], 1,
+          B('مع she بنزوّد s في المضارع البسيط.', 'With she, the present simple verb takes s.')),
+        Q(B('نفي «The button works»:', 'The negative of "The button works" is:'),
+          ["The button don't work.", "The button doesn't work.", "The button doesn't works.", 'The button not works.'], 1,
+          B('doesn\'t + الفعل من غير s.', "doesn't + the verb without s.")),
+        Q(B('السؤال الصح:', 'The correct question is:'),
+          ['You use Python?', 'Do you use Python?', 'Are you use Python?', 'Does you use Python?'], 1,
+          B('السؤال بيبدأ بـ Do مع you.', 'A question with you starts with Do.'))
+      ] },
+
+    { title: B('تطلب مساعدة', 'Asking for help'),
+      goal: B('تطلب مساعدة بأدب وتقول مشكلتك في جملتين.', 'Ask for help politely and say your problem in two sentences.'),
+      learn: [
+        L(B('Can you…? وCould you…?', 'Can you…? and Could you…?'),
+          B('**Can you help me?** مع زمايلك. **Could you help me, please?** أأدب. وبعد الاتنين الفعل من غير to.', '**Can you help me?** is fine with colleagues. **Could you help me, please?** is more polite. After both, use the base verb without to.'),
+          'Can you check this?\nCould you send me the file, please?'),
+        L(B('قول المشكلة', 'Say the problem'),
+          B('جملتين كفاية: **I have a problem with…** وبعدين **I see this error: …**', 'Two sentences are enough: **I have a problem with…** and then **I see this error: …**'),
+          'I have a problem with the login page.\nI see this error: "Invalid password".'),
+        L(B('لو مفهمتش', 'When you do not understand'),
+          B('**Sorry, I don\'t understand.** / **Can you say that again, please?** / **What does … mean?**', "**Sorry, I don't understand.** / **Can you say that again, please?** / **What does … mean?**"),
+          'What does "deadline" mean?'),
+        L(B('اشكر', 'Say thank you'),
+          B('**Thanks for your help.** و**That works now, thank you.**', '**Thanks for your help.** and **That works now, thank you.**'),
+          'That works now. Thank you!')
+      ],
+      practice: [
+        B('اكتب 6 طلبات بـ Can you و6 بـ Could you.', 'Write 6 requests with Can you and 6 with Could you.'),
+        B('اكتب رسالة من 3 جمل لزميل عن مشكلة حقيقية.', 'Write a 3-sentence message to a colleague about a real problem.'),
+        B('احفظ 3 جمل لما متفهمش وقولهم بصوت عالي.', 'Learn 3 sentences for when you do not understand and say them aloud.'),
+        B('اسأل «What does … mean?» عن 5 كلمات ودوّر على الإجابة في القاموس.', 'Ask "What does … mean?" about 5 words and find the answers in a dictionary.'),
+        B('اكتب رد شكر قصير بعد ما المشكلة تتحل.', 'Write a short thank-you reply after the problem is solved.'),
+        B('مثّل مع صاحبك: واحد يطلب مساعدة والتاني يرد.', 'Role-play with a friend: one asks for help and the other answers.')
+      ],
+      code: [
+        { u: B('طلب مساعدة', 'Asking for help'), p: 'Hi ___,\nI have a problem with ___.\nI see this error: "___".\nCould you help me, please?' },
+        { u: B('شكر', 'Thank you'), p: 'Thanks for your help. ___ works now.' }
+      ],
+      words: [
+        W('request', 'طلب', 'something you ask for', 'I have a small request.'),
+        W('set up', 'تجهّز وتظبط', 'to make something ready to use', 'Can you help me set up the project?'),
+        W('deadline', 'آخر ميعاد للتسليم', 'the last day to finish something', 'The deadline is Sunday.'),
+        W('help', 'تساعد', 'to make a job easier for someone', 'Can you help me?'),
+        W('problem', 'مشكلة', 'something that is difficult or wrong', 'I have a problem with my password.'),
+        W('question', 'سؤال', 'something you ask to get information', 'I have a question about this task.'),
+        W('answer', 'إجابة / رد', 'what you say after a question', 'Thanks for your answer.')
+      ],
+      read: [{ t: 'Cambridge Grammar — Requests', url: 'https://dictionary.cambridge.org/grammar/british-grammar/requests', what: B('اقرا أمثلة can وcould بس.', 'Read only the examples with can and could.') }],
+      challenge: B('ابعت سؤال حقيقي بالإنجليزي لزميل أو في مجموعة تعلّم.', 'Send one real question in English to a colleague or a study group.'),
+      quiz: [
+        Q(B('أأدب طلب:', 'The most polite request is:'),
+          ['Send me the file.', 'Could you send me the file, please?', 'You send me the file now.', 'I want that you send me the file.'], 1,
+          B('Could you + please أأدب من الأمر.', 'Could you + please is more polite than an order.')),
+        Q(B('اختار الصح:', 'Choose the correct sentence:'),
+          ['Can you to help me?', 'Can you help me?', 'Can you helping me?', 'Do you can help me?'], 1,
+          B('بعد can الفعل من غير to.', 'After can, use the verb without to.')),
+        Q(B('مفهمتش الكلام وعايزه يتعاد:', 'You did not understand and want to hear it again:'),
+          ['Repeat you the talk.', 'Can you say that again, please?', 'Can you tell again me that?', 'I am not understand, say.'], 1,
+          B('دي الجملة المهذبة المعتادة.', 'This is the usual polite sentence.'))
+      ] },
+
+    { title: B('مراجعة الأسبوع والاختبار', 'Week review and test'),
+      goal: B('راجع الخمس أيام، وسلّم مشروع الأسبوع، وخد الاختبار. الأسبوع 2 بيفتح لما تجيب 70% أو أكتر.', 'Review the five days, hand in the weekly project and take the test. Week 2 opens when you score 70% or more.'),
+      review: [
+        B('راجع اليوم 1: رسايل الخطأ القصيرة.', 'Review day 1: short error messages.'),
+        B('راجع اليوم 2: الأزرار والتعليمات.', 'Review day 2: buttons and instructions.'),
+        B('راجع اليوم 3: كلمات في كودك وa / an / the.', 'Review day 3: words in your code, and a / an / the.'),
+        B('راجع اليوم 4: المضارع البسيط.', 'Review day 4: the present simple.'),
+        B('راجع اليوم 5: تطلب مساعدة بأدب.', 'Review day 5: asking for help politely.')
+      ],
+      project: B('اعمل صفحة واحدة بالإنجليزي: 5 رسايل خطأ ومعناها، و5 خطوات لبرنامج بتستخدمه، و5 جمل عن يومك، ورسالة قصيرة تطلب فيها مساعدة. اقراها بصوت عالي.', 'Make one page in English: 5 error messages and their meanings, 5 steps for a program you use, 5 sentences about your day, and a short message asking for help. Read it aloud.'),
+      test: [
+        Q(B('«Warning: Low battery» معناها:', '"Warning: Low battery" means:'),
+          [B('البطارية بايظة خالص', 'The battery is broken'), B('خلي بالك، البطارية قليلة', 'Be careful: there is little power left'), B('البطارية اتشحنت كلها', 'The battery is full now'), B('الجهاز مفيهوش بطارية', 'The device has no battery')], 1,
+          B('warning = تنبيه، وlow = قليل.', 'warning = be careful; low = only a little is left.')),
+        Q(B('«Missing password» معناها:', '"Missing password" means:'),
+          [B('الباسورد طويل زيادة عن اللازم', 'The password is much too long'), B('الباسورد مش مكتوب', 'You did not type the password'), B('الباسورد قديم ولازم يتغيّر', 'The password is old and must change'), B('الباسورد صح ومقبول', 'The password is correct and accepted')], 1,
+          B('missing = حاجة لازمة ومش موجودة.', 'missing = something you need is not there.')),
+        Q(B('«Permission denied» معناها:', '"Permission denied" means:'),
+          [B('الملف مش موجود على الجهاز', 'The file is not on the computer'), B('مش مسموح لك تعمل ده', 'You are not allowed to do this'), B('لازم تحفظ الملف الأول', 'You must save the file first'), B('البرنامج محتاج إصدار جديد', 'The program needs a new version')], 1,
+          B('denied = مرفوض.', 'denied = not allowed.')),
+        Q(B('أنهي تعليمة مكتوبة صح؟', 'Which instruction is correct?'),
+          ['You to click Save.', 'Click Save.', 'Clicking Save you.', 'Save you click.'], 1,
+          B('التعليمة بتبدأ بالفعل ومن غير فاعل.', 'An instruction starts with the verb and has no subject.')),
+        Q(B('خانة «optional» يعني:', 'An "optional" box means:'),
+          [B('لازم تملاها قبل ما تحفظ', 'you must fill it before saving'), B('مينفعش تتغيّر بعد كده', 'you cannot change it later'), B('تقدر تسيبها فاضية', 'you can leave it empty'), B('بتتملي بأرقام بس', 'you can only type numbers')], 2,
+          B('optional = اختياري.', 'optional = you can choose.')),
+        Q(B('اختار الصح:', 'Choose the correct sentence:'),
+          ['This are a function.', 'This is a function.', 'This is an function.', 'This a is function.'], 1,
+          B('مفرد: This is، وfunction بتبدأ بحرف ساكن فبناخد a.', 'One thing: This is. function starts with a consonant sound, so we use a.')),
+        Q(B('اختار الصح عن زميلك:', 'Choose the correct sentence about your colleague:'),
+          ['He work with my team.', 'He works with my team.', 'He working with my team.', 'He is work with my team.'], 1,
+          B('مع he الفعل بياخد s.', 'With he, the verb takes s.')),
+        Q(B('سؤال صح عن زميلة:', 'A correct question about a colleague:'),
+          ['Do she test the app?', 'Does she test the app?', 'Does she tests the app?', 'Is she test the app?'], 1,
+          B('مع she: Does، والفعل من غير s.', 'With she: Does, and the verb has no s.')),
+        Q(B('رسالة طلب مساعدة كويسة:', 'A good message to ask for help:'),
+          [B('«الحقوني!!! دلوقتي حالًا!!! الموضوع ضروري جدًا»', '"Help!!! Now!!! It is very, very urgent, please!!!"'), 'I see "Invalid email". Could you help me, please?', 'It is not working again. You must fix it for me today.', 'Hello. I have a question. Hello? Are you there? Hello?'], 1,
+          B('فيها الخطأ بالظبط وطلب مهذب.', 'It gives the exact error and asks politely.')),
+        Q(B('«The deadline is Thursday» معناها:', '"The deadline is Thursday" means:'),
+          [B('الشغل لازم يخلص بحلول الخميس', 'The work must be finished by Thursday'), B('الشغل هيبدأ من أول يوم الخميس', 'The work will start on Thursday morning'), B('الخميس أجازة من الشغل للفريق كله', 'Thursday is a day off for the whole team'), B('اجتماع الفريق اتلغى يوم الخميس', 'The team meeting on Thursday is cancelled')], 0,
+          B('deadline = آخر ميعاد.', 'deadline = the last time to finish.'))
+      ] }
+  ]
 };

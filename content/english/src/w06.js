@@ -24,7 +24,7 @@ module.exports = {
         B('اكتب 6 جمل بـ make / do / take في الشغل: make a decision، do a review، take a break.', 'Write 6 work sentences with make / do / take: make a decision, do a review, take a break.'),
         B('صلّح: `discuss about the plan` و`contact with the client` و`explain me the error`.', 'Fix: `discuss about the plan`, `contact with the client` and `explain me the error`.')
       ],
-      words: ['implement', 'maintain', 'ensure', 'provide', 'require', 'retrieve', 'specify'],
+      words: ['implement', 'maintain', 'ensure', 'provide', 'require', 'retrieve', 'specify', { t: 'naming convention', m: { ar: 'قاعدة تسمية المتغيّرات (زي snake_case)', en: 'A rule for naming variables (like snake_case)' }, ex: 'Python uses snake_case as its naming convention.' }, { t: 'snake_case / camelCase', m: { ar: 'طرق كتابة الأسماء', en: 'Ways of writing names' }, ex: 'max_retries vs maxRetries' }, { t: 'config', m: { ar: 'إعدادات (configuration)', en: 'Settings (configuration)' }, ex: 'Load the config from settings.json.' }, { t: 'initialize (init)', m: { ar: 'يجهّز القيم الأولية', en: 'To set up the starting values' }, ex: 'Initialize the counter to zero.' }],
       read: [{ lib: 'PEP 8 — Style Guide for Python', what: B('اقرا قسم «Naming Conventions» ولاحظ الـ snake_case وأسماء الكلاسات.', 'Read the "Naming Conventions" section and notice snake_case and class names.') }],
       challenge: B('خد ملف كود قديم عندك وأعد تسميته بالكامل، واكتب commit message بتشرح اللي عملته.', 'Take an old code file of yours, rename everything in it, and write a commit message explaining what you did.'),
       quiz: [
@@ -53,7 +53,7 @@ module.exports = {
       code: [
         { u: B('تعليق بيوصف تنضيف نص', 'A comment describing text cleanup'), p: '# Remove the whitespace, convert the name to lowercase,\n# and replace spaces with underscores.\nslug = name.strip().lower().replace(" ", "_")' }
       ],
-      words: ['concatenate', 'split', 'join', 'strip', 'replace', 'uppercase / lowercase', 'whitespace'],
+      words: ['concatenate', 'split', 'join', 'strip', 'replace', 'uppercase / lowercase', 'whitespace', { t: 'refactor', m: { ar: 'إعادة تنظيم الكود من غير ما تغيّر وظيفته', en: 'Reorganizing code without changing what it does' }, ex: 'I refactored the code to make it easier to read.' }, { t: 'hardcode', m: { ar: 'كتابة قيمة ثابتة جوه الكود بدل ما تكون متغيّرة', en: 'Writing a fixed value into the code instead of making it configurable' }, ex: 'Do not hardcode the password in the script.' }, { t: 'validate', m: { ar: 'يتأكد إنه صحيح', en: 'To check that it\'s correct' }, ex: 'validate_email() returns True if the email is valid.' }, { t: 'handle', m: { ar: 'يتعامل مع', en: 'To deal with' }, ex: 'handle_error() logs the error and sends an alert.' }],
       read: [{ lib: 'Automate the Boring Stuff (النسخة الإنجليزي)', what: B('اقرا فصل «Manipulating Strings» وركّز على أسماء الدوال وشرحها.', 'Read the "Manipulating Strings" chapter and focus on the method names and their descriptions.') }],
       challenge: B('اكتب «cheat sheet» فيها 10 عمليات نصوص، كل واحدة بمثال كود وجملة إنجليزي.', 'Write a cheat sheet of 10 string operations, each with a code example and an English sentence.'),
       quiz: [
@@ -105,7 +105,7 @@ module.exports = {
         B('اكتب 3 جمل بـ explain و3 بـ describe من غير «explain me».', 'Write 3 sentences with explain and 3 with describe, never "explain me".'),
         B('اكتب 3 تعليقات TODO/FIXME واضحة فيها السبب والمطلوب.', 'Write 3 clear TODO/FIXME comments with the reason and what is needed.')
       ],
-      words: ['enable / disable', 'allocate', 'clarify', 'analyze', 'optimize', 'summarize', 'differentiate'],
+      words: ['enable / disable', 'allocate', 'clarify', 'analyze', 'optimize', 'summarize', 'differentiate', { t: 'docstring', m: { ar: 'نص توثيق جوه الدالة', en: 'Documentation text inside a function' }, ex: '"""Return the total price including tax."""' }, { t: 'TODO / FIXME', m: { ar: 'لسه هيتعمل / مشكلة لازم تتصلح', en: 'Still to be done / a problem that must be fixed' }, ex: '# TODO: add pagination' }],
       read: [{ lib: 'PEP 257 — Docstring Conventions', what: B('اقرا «One-line Docstrings» و«Multi-line Docstrings».', 'Read "One-line Docstrings" and "Multi-line Docstrings".') }],
       challenge: B('اختار أطول دالة عندك واكتب لها docstring كامل وتعليقين «ليه» جوه الكود، وخلّي حد يقراهم ويقولك فهم إيه.', 'Take your longest function and write it a full docstring and two "why" comments inside, then ask someone to read them and tell you what they understood.'),
       quiz: [
@@ -129,7 +129,7 @@ module.exports = {
         B('اكتب 6 جمل بأفعال وحروف جرها: depend on، consist of، belong to، refer to، apply for، wait for.', 'Write 6 sentences with verb + preposition: depend on, consist of, belong to, refer to, apply for, wait for.'),
         B('اكتب أسماء 8 أدوات بالحروف الكبيرة الصح: GitHub، JavaScript، PostgreSQL، macOS، npm…', 'Write the names of 8 tools with the correct capitals: GitHub, JavaScript, PostgreSQL, macOS, npm…')
       ],
-      words: ['CSV', 'delimiter', 'header row', 'serialize / deserialize', 'parse', 'schema', 'encryption'],
+      words: ['CSV', 'delimiter', 'header row', 'serialize / deserialize', 'parse', 'schema', 'encryption', { t: 'fetch', m: { ar: 'يجيب (من مكان بعيد زي API)', en: 'To get (from somewhere remote, like an API)' }, ex: 'fetch_orders() gets orders from the API.' }, { t: 'render', m: { ar: 'يعرض / يرسم على الشاشة', en: 'To display / draw on screen' }, ex: 'The page renders the list of products.' }],
       read: [{ lib: 'Real Python', what: B('دوّر على «Reading and Writing CSV Files in Python» واقرا الجزء الأول.', 'Search for "Reading and Writing CSV Files in Python" and read the first part.') }],
       challenge: B('اكتب سكربت بيحوّل CSV لـ JSON، ومعاه README صغير بالإنجليزي بيوصف شكل الملفين.', 'Write a script that converts CSV to JSON, with a small English README describing both file formats.'),
       quiz: [
