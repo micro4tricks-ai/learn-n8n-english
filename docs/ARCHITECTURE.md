@@ -23,7 +23,7 @@ except the optional services listed under [Outside services](#outside-services).
 | `library.html` | The libraries of the four journeys in one list (`#library?f=<track>&q=…`). «Read» marks stay in `n8n_plan_v2.lib`, `eng_plan_v1.lib` and the `done` store (`pylib:`, `jslib:`) | sections (`content/sections/library.js`) + `assets/js/library.js`, reading the four data files and `content/library/*.js` |
 | `tips.html` | Computer and phone tips, checklists, shortcut sheets, glossary | sections only (`content/sections/tips*.js`) |
 | `modules.html` | Topics the journeys share (Regex, SQL, Docker, Git, freelancing), linked from week reading lists | sections (`content/sections/modules*.js`, type `module`) + `assets/js/modules.js`. An example with `run` (`py`, `node`, `sql`, `git`, `docker`, `compose`) was run when written and `out` is its output; after changing one run `node tools/check_modules.js` (add `--docker` for the Docker ones) |
-| `progress.html` | «My achievements»: the four journeys read from the browser, a printable summary, a certificate per passed monthly exam | sections (`content/sections/progress.js`) + `assets/js/achieve.js` + the four outlines |
+| `progress.html` | «My achievements»: the four journeys read from the browser, a printable summary, a self-study badge per passed monthly exam | sections (`content/sections/progress.js`) + `assets/js/achieve.js` + the four outlines |
 
 Runnable examples: `journey.js` adds a Run/Edit bar to any example with `run`, and calls the page's `runCode`; Node.js examples (`node: 1`) show a note on running them locally instead. On `python.html` that is `assets/js/pyrun.js` (Pyodide in a module worker: loads the libraries the code imports, 15 s limit, returns printed output and saved images) for Python, and a `sandbox="allow-scripts"` iframe for HTML/JavaScript. The lab's Python playground uses the same `pyrun.js`.
 
@@ -155,10 +155,9 @@ and the tests on every push; `links.yml` checks the links weekly.
 | Supabase (`config.js`) | Optional accounts and sync | only after sign-in |
 | cdn.jsdelivr.net | Luxon (expressions), Pyodide (Python), loaded only inside the sandboxed runner | only when the lab runs that language |
 | api.n8n.io | Template search | only when searching templates |
-| The browser's speech recognition (Google in Chrome) | Pronunciation scoring | only when you press 🎙 |
+| The browser's speech recognition (Google in Chrome) | Clarity practice (speech to text) | only when you press 🎙 |
 | giscus.app (`config.js`) | Comments as GitHub Discussions | only when a discussion box is opened |
 | GoatCounter (`config.js`) | Visit counts, no cookies | only when a code is set (empty by default) |
-| Google Fonts | Fonts | every page |
 | The learner's own n8n (`localhost`, `127.0.0.1` or `*.app.n8n.cloud`) | The lab's «n8n on your computer» tests and «open in my n8n» | only when the learner uses them; straight from the browser |
 
 ## Security

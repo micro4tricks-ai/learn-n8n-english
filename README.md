@@ -60,7 +60,7 @@ Four free 48-week journeys in one site, for Arabic-speaking developers who want 
 
 Every week has five study days (explanation → hands-on practice → words/terms → reading → short quiz) and a sixth day with a review, a weekly project and a **weekly test**: the next week opens at **70%**. Months 1–3 are an **intensive start** (an extra «intensive hour» each day). Eleven monthly exams and a final exam with a capstone project close each month and the journey.
 
-> **Status:** all 48 weeks of the four journeys are written (1,152 study days), with 11 monthly exams and a final exam per journey and a printable completion certificate. See the [student guide](docs/STUDENT_GUIDE.md) and the [content guide](docs/CONTENT.md).
+> **Status:** all 48 weeks of the four journeys are written (1,152 study days), with 11 monthly exams and a final exam per journey and a printable self-study completion record (not an accredited certificate). See the [student guide](docs/STUDENT_GUIDE.md) and the [content guide](docs/CONTENT.md).
 
 <div dir="rtl">
 
@@ -167,14 +167,16 @@ Five pages that work with all four journeys (menu **More**):
 
 | Page | What you do there |
 |---|---|
-| 🔁 **My review** — `review.html` | 10–15 minutes a day of spaced review with **FSRS** (the Anki algorithm, via [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)) over ~6,600 cards: English words, workplace English phrases, n8n, Python and JavaScript terms, grammar rules. A **mistakes notebook** collects every question you got wrong in the journey, exams and quizzes and asks it again, mixed, until you answer it right twice. **Stats**: a study-day heatmap, your best weekly-test scores in all four journeys, weak spots. **Backup** to a file and restore on any device, and download all 192 weeks for offline use. |
+| 🔁 **My review** — `review.html` | 10–15 minutes a day of spaced review with **FSRS** (the Anki algorithm, via [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs)) over ~6,600 cards: English words, workplace English phrases, n8n, Python and JavaScript terms, grammar rules. A **mistakes notebook** collects every question you got wrong in the journey, exams and quizzes and asks it again, mixed, until you answer it right on two different days. **Stats**: a study-day heatmap, your best weekly-test scores in all four journeys, weak spots. **Backup** to a file and restore on any device, and download all 192 weeks for offline use. |
 | 🧪 **Lab** — `lab.html` | Paste any n8n workflow JSON (or open a sample) to see it as a zoomable **diagram**, a **step-by-step explanation**, and a **checker** (secrets typed into nodes, open webhooks, unconnected nodes, no error handling, pinned data…). Search the **official n8n template library** and open any template the same way. ****Test yourself on your own n8n**: 12 exercises checked live against the n8n on your computer. **Playgrounds** with 45 checked challenges: n8n expressions (with `$json`, `$input`, Luxon `$now` and n8n's extra methods), JavaScript for the Code node, **Python** (real CPython via Pyodide) and **SQL** (SQLite via sql.js on a shop database). |
 | 💼 **Workplace English** — `work.html` | **51 dialogue modules** from a developer's day at work on two levels (**A2** 27, **B1** 24), following the topics of freeCodeCamp's English for Developers certifications with original dialogues: hear each line, keep the key phrases, pass the module quiz (80%), then a **20-question exam per level**. |
 | 🎙️ **Speaking practice** — `speak.html` | **clarity practice** (your speech is turned into text and compared word by word), practice for **sounds that are hard for Arabic speakers** (p/b, v/f, short and long vowels, consonant clusters), **shadowing** with your own recording next to the model voice, **dictation** with a word diff, and **10 real work situations** (stand-up, asking for help, bug report, code review, estimates, client call, status email, interview, disagreeing, demo). |
 | 🤖 **Prompts** — `prompts.html` | A library of **187 prompts** in 15 areas (coding, n8n and automation, AI agents, data, English, client and business work, studying…): fill the boxes and copy. A **20-lesson prompt-writing course**. **My prompts**: save your own with variables, tags, version history, export/import; synced with your account. |
 | 💡 **Computer tips** — `tips.html` | 375 long-term computer and phone tips in 16 areas (Windows, files, backups, troubleshooting, security and scams, passwords, privacy, Wi-Fi, browsers, email, Office, phones, media, hardware, free software, AI), 10 checklists (new PC, monthly check-up, scammed, lost phone, selling a device…), 8 printable shortcut sheets and a 192-term glossary. Written for the site in Egyptian Arabic and English. |
-| 🏆 **My achievements** — `progress.html` | What you finished in the four journeys (read from the browser), a printable summary for a CV, and a certificate for every monthly exam you pass. The home page also has «continue where you stopped», a 4-question quiz that picks a journey and a pace, and a daily goal in minutes with a calendar reminder. |
+| 🏆 **My achievements** — `progress.html` | What you finished in the four journeys (read from the browser), a printable summary for a CV, and a self-study badge for every monthly exam you pass. The home page also has «continue where you stopped», a 4-question quiz that picks a journey and a pace, and a daily goal in minutes with a calendar reminder. |
 | 📄 **Cheat sheets** — `sheets.html` | print-ready sheets for every track (filter by journey): n8n expressions, main nodes, JavaScript for the Code node, Python, SQL, Git, Docker for n8n, HTTP and status codes, Regex, English tenses for work, ready phrases. |
+| ⚠️ **Error messages** — `errors.html` · 📚 **Library** — `library.html` | the errors and the resources of all four journeys, each with a journey filter and search |
+| 🧩 **Shared modules** — `modules.html` | Regex, SQL, Docker, Git and freelancing, with checked examples and practice |
 
 On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in Arabic and English, with links straight to the word, rule, resource, week or day.
 
@@ -194,8 +196,9 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
 ## Features
 
 - 🗺️ **48-week journey** — a map of 12 months × 4 weeks (months 1–3 intensive at 3 hours a day, then 2 hours); days open in order and each week opens after its weekly test (70%). "Continue where you left off" takes you to the right day.
-- 📝 **Tests that are recorded** — every weekly-test attempt is saved with its score and answers; retake as often as you like, the best score counts.
-- 🎓 **Monthly and final exams** — each month's exam opens after its 4 weekly tests (20 questions drawn from that month); the final draws 48 questions from all 48 weeks. Every attempt gets new questions. Passing the final shows a printable certificate.
+- 📝 **Tests that are recorded** — the weekly test draws 12 questions from the week's bank; after two failed attempts the next opens in 30 minutes; a skip test passes a week you already know at 85%.
+- 🧮 **Graded code exercises** — in the Python and JavaScript weeks and four n8n weeks.
+- 🎓 **Monthly and final exams** — each month's exam opens after its 4 weekly tests (20 questions drawn from that month); the final draws 48 questions from all 48 weeks. Every attempt draws again. Passing the final shows a printable self-study record.
 - 👤 **Optional account** — sign in with a one-time link sent to your email (no password) to keep progress and test results online and continue on another device. Without an account everything still works in the browser.
 - 🌐 **Arabic ⇄ English on every page** — the UI, lessons, tasks, quizzes and vocabulary all switch language and direction (RTL ↔ LTR).
 - 📱 **Fits any screen** — from a 320 px phone (one column, no sideways scrolling) to a tablet (two columns), a desktop (a sidebar with the weeks next to the lesson) and wide screens (more columns).
@@ -247,7 +250,8 @@ n8n.html                The n8n journey page
 python.html             The Python journey page
 js.html                 The JavaScript journey page
 english.html            The English journey page
-review.html lab.html work.html speak.html prompts.html sheets.html tips.html progress.html   Tool pages (built from content/sections)
+review.html lab.html work.html speak.html prompts.html sheets.html errors.html library.html modules.html tips.html progress.html   Tool pages
+w/                      Built static pages, one per week, for search engines
 sw.js · manifest.webmanifest                               Offline app (sw.js is generated)
 content/
   pages.js              The list of pages: menus, footer, home cards and search read it
@@ -346,7 +350,7 @@ Suggestions, corrections and new free resources are welcome.
 
 No ads and no tracking cookies. Without an account, everything you do stays in your own browser's `localStorage`. If you choose to sign in, your email address, your journey progress, your test attempts and your review, mistakes, lab and prompts data are stored in the project's Supabase database, where row-level security lets only your account read them. Signing out keeps your progress on the device.
 
-A few features talk to other services only when you use them: pronunciation scoring uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground downloads its engine from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies, no personal data) is **on** while a site code is set in `assets/js/config.js`.
+A few features talk to other services only when you use them: speaking practice uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground downloads its engine from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies) is **on** while a site code is set in `assets/js/config.js`; the «useful / not useful» buttons add an anonymous count. Fonts and the counter script are served by the site itself. You can delete your account and its data from «My account». Full text: [privacy page](https://micro4tricks-ai.github.io/learn-n8n-english/privacy.html).
 
 ## Content and credits
 

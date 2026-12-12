@@ -30,7 +30,9 @@
 ## القواعد
 
 - **اليوم** بيخلص لما تعلّم كل مهام «اتمرّن بإيدك» وتجاوب 60% من اختباره صح. لو غلطت، اضغط «امسح الإجابات وجاوب تاني» بعد ما تراجع.
-- **اليوم السادس**: مراجعة + مشروع الأسبوع + **اختبار أسبوعي** (10–12 سؤال). الأسبوع اللي بعده بيفتح لما تجيب **70% أو أكتر**. تقدر تعيده براحتك، وأحسن درجة هي اللي بتتحسب.
+- **اليوم السادس**: مراجعة + مشروع الأسبوع + **اختبار أسبوعي** (12 سؤال بتتسحب من بنك الأسبوع). الأسبوع اللي بعده بيفتح لما تجيب **70% أو أكتر**. تقدر تعيده، وأحسن درجة هي اللي بتتحسب. بعد محاولتين غير ناجحتين المحاولة التالية بتفتح بعد 30 دقيقة. ولو عارف الأسبوع، فيه **اختبار تخطٍّ** بنجاح 85%.
+- **تمارين الكود** (بايثون وجافاسكربت وأربعة أسابيع في n8n): تكتب الحل وتضغط «تحقّق».
+- **لقيت غلطة؟** تحت كل يوم رابط «أبلغ عن خطأ».
 - **امتحان الشهر**: بيفتح لما تعدّي اختبارات أسابيع الشهر الأربعة. 20 سؤال من الشهر كله، وكل محاولة بأسئلة جديدة. مش شرط عشان تكمّل، بس هو أحسن مقياس إنك ماسك الشهر فعلًا.
 - **الامتحان النهائي**: بعد الأسبوع 48، و48 سؤال من الرحلة كلها (سؤال من كل أسبوع). لو نجحت، بتظهرلك **إفادة إتمام ذاتية** تقدر تطبعها (ليست شهادة معتمدة).
 
@@ -89,7 +91,7 @@ Four 48-week journeys (n8n automation, Python, JavaScript, and English for devel
 
 - **Study days 1–5**: understand → practise (check each task) → words → reading → a 3-question quiz. A day is done when every practice task is checked and 60% of the quiz is right.
 - **Day 6**: review, the weekly project, and the weekly test. The next week opens at **70%**; retake as often as you like — your best score counts.
-- **Monthly exams** (20 questions drawn from the month) open after the month's four weekly tests. The **final exam** (48 questions, one from each week) opens after week 48; passing it shows a printable certificate. Every attempt draws new questions.
+- **Monthly exams** (20 questions drawn from the month) open after the month's four weekly tests. The **final exam** (48 questions, one from each week) opens after week 48; passing it shows a printable self-study record (not an accredited certificate). Every attempt draws again. The weekly test draws 12 questions from the week's bank, with a 30-minute wait after two failed attempts and a skip test at 85%.
 - **Library**: more than 800 free resources, each saying exactly what to read; filter by section, level, language and done/not done.
 - **Progress** is saved in your browser. Sign in with an email link (no password) to keep it online and continue on any device, or download a backup file from «My review».
 - **Tools** (menu «More»): *My review* (10–15 min of spaced review a day + the mistakes notebook), *Lab* (expressions, JavaScript, Python and SQL challenges; view and check any workflow), *Speaking practice*, *Prompts*, *Cheat sheets*, *Computer tips* (tips, checklists, shortcuts and a glossary). Search everything with `Ctrl K` or `/`.
