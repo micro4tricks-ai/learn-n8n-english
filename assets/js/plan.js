@@ -18,7 +18,7 @@
     { id: 'n8n', href: 'n8n.html', icon: '⚙️', t: ['رحلة n8n', 'The n8n journey'] },
     { id: 'python', href: 'python.html', icon: '🐍', t: ['رحلة بايثون', 'The Python journey'] },
     { id: 'js', href: 'js.html', icon: '🟨', t: ['رحلة جافاسكريبت', 'The JavaScript journey'] },
-    { id: 'english', href: 'english.html', icon: '🔤', t: ['إنجليزي المبرمج', 'English for developers'] }
+    { id: 'english', href: 'english.html', icon: '🔤', t: ['إنجليزية المبرمج', 'English for developers'] }
   ];
   P.track = function(id){ return P.TRACKS.filter(function(t){ return t.id === id; })[0]; };
 
@@ -26,7 +26,7 @@
   // A journey day is planned at about 2.5 hours (3 h in the intensive first months, 2 h after), 6 days a week.
   P.PACES = {
     intense: { min: 180, t: ['مكثّف', 'Intensive'], d: ['3 ساعات في اليوم', '3 hours a day'] },
-    normal: { min: 120, t: ['عادي', 'Normal'], d: ['ساعتين في اليوم', '2 hours a day'] },
+    normal: { min: 120, t: ['عادي', 'Normal'], d: ['ساعتان في اليوم', '2 hours a day'] },
     light: { min: 45, t: ['خفيف', 'Light'], d: ['45 دقيقة في اليوم', '45 minutes a day'] }
   };
   P.pace = function(){ var p = get('site_pace'); return P.PACES[p] ? p : 'normal'; };
@@ -97,17 +97,17 @@
     try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(B('وقت المذاكرة – رحلة المبرمج', 'Study time – Developer Journey')) +
       '&dates=' + stamp(t.s) + '/' + stamp(t.e) + '&recur=' + encodeURIComponent('RRULE:FREQ=DAILY') +
-      '&details=' + encodeURIComponent(B('كمّل من حيث وقفت: ', 'Continue where you stopped: ') + home()) + (tz ? '&ctz=' + encodeURIComponent(tz) : '');
+      '&details=' + encodeURIComponent(B('تابع من حيث توقفت: ', 'Continue where you stopped: ') + home()) + (tz ? '&ctz=' + encodeURIComponent(tz) : '');
   }
   P.reminder = function(){
     var t = get('site_remind') || '20:00';
     var d = S.dialog('remindDlg', B('ذكّرني كل يوم', 'Remind me every day'),
-      '<p>' + esc(B('اختار الساعة وضيف ميعاد بيتكرر كل يوم لتقويمك، والتقويم هو اللي هيفكّرك في ميعاد المذاكرة على موبايلك.',
+      '<p>' + esc(B('اختر الساعة وأضف إلى تقويمك موعداً يتكرر كل يوم، وسيذكّرك التقويم بموعد المذاكرة على هاتفك.',
         'Pick a time and add an event that repeats every day to your calendar; the calendar then reminds you on your phone when it is time to study.')) + '</p>' +
       '<label for="remindAt">' + esc(B('الساعة', 'Time')) + '</label><input id="remindAt" class="acct-in" type="time" value="' + esc(t) + '" dir="ltr">' +
-      '<div class="acct-row"><a class="link-btn" data-gcal target="_blank" rel="noopener" href="' + esc(googleUrl(t)) + '">📅 ' + esc(B('ضيفه لـ Google Calendar', 'Add to Google Calendar')) + '</a>' +
+      '<div class="acct-row"><a class="link-btn" data-gcal target="_blank" rel="noopener" href="' + esc(googleUrl(t)) + '">📅 ' + esc(B('أضفه إلى Google Calendar', 'Add to Google Calendar')) + '</a>' +
       ('<button type="button" class="ghost-btn" data-remind>⬇️ ' + esc(B('ملف لأي تقويم (.ics)', 'File for any calendar (.ics)')) + '</button>') + '</div>' +
-      '<p class="sub-note">' + esc(B('مدته على قد هدفك اليومي (' + P.goal() + ' دقيقة). الملف بيفتح في Outlook وتقويم آيفون وغيرهم. عشان تلغيه امسحه من التقويم.', 'It lasts as long as your daily goal (' + P.goal() + ' min). The file opens in Outlook, the iPhone calendar and others. To stop it, delete it from your calendar.')) + '</p>');
+      '<p class="sub-note">' + esc(B('مدته على قدر هدفك اليومي (' + P.goal() + ' دقيقة). يُفتح الملف في Outlook وتقويم iPhone وغيرهما. لإلغائه احذفه من التقويم.', 'It lasts as long as your daily goal (' + P.goal() + ' min). The file opens in Outlook, the iPhone calendar and others. To stop it, delete it from your calendar.')) + '</p>');
     var input = d.querySelector('#remindAt'), g = d.querySelector('[data-gcal]');
     input.onchange = input.oninput = function(){ put('site_remind', input.value || '20:00'); g.href = googleUrl(input.value); };
     var f = d.querySelector('[data-remind]');
@@ -116,23 +116,23 @@
       put('site_remind', input.value || '20:00');
       var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//learn-n8n-english//daily plan//AR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
         'UID:study-' + now.getTime() + '@learn-n8n-english', 'DTSTAMP:' + now.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''), 'DTSTART:' + stamp(t2.s), 'DURATION:PT' + P.goal() + 'M', 'RRULE:FREQ=DAILY',
-        'SUMMARY:' + B('وقت المذاكرة – رحلة المبرمج', 'Study time – Developer Journey'), 'DESCRIPTION:' + B('كمّل من حيث وقفت: ', 'Continue where you stopped: ') + url, 'URL:' + url,
+        'SUMMARY:' + B('وقت المذاكرة – رحلة المبرمج', 'Study time – Developer Journey'), 'DESCRIPTION:' + B('تابع من حيث توقفت: ', 'Continue where you stopped: ') + url, 'URL:' + url,
         'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:PT0M', 'DESCRIPTION:' + B('وقت المذاكرة', 'Study time'), 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
       S.download('study-reminder.ics', ics, 'text/calendar');
-      S.toast(B('نزل ملف التذكير. افتحه وضيفه للتقويم.', 'The reminder file is downloaded. Open it and add it to your calendar.'));
+      S.toast(B('تم تنزيل ملف التذكير. افتحه وأضفه إلى التقويم.', 'The reminder file is downloaded. Open it and add it to your calendar.'));
     };
   };
 
   // ---------- today's goal (a bar shown on the home and the journey pages) ----------
   function goalHtml(){
     var m = P.minutes(), g = P.goal(), pct = Math.min(100, Math.round(m / g * 100)), pace = P.pace();
-    return '<div class="goal-row"><span class="goal-t">🎯 ' + esc(B('هدف النهارده', "Today's goal")) + '</span>' +
-      '<span class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + g + '" aria-valuenow="' + Math.min(m, g) + '" aria-label="' + esc(B('دقايق المذاكرة النهارده', 'Study minutes today')) + '"><span style="width:' + pct + '%"></span></span>' +
-      '<span class="goal-n"><bdi dir="ltr">' + m + ' / ' + g + '</bdi> ' + esc(B('دقيقة', 'min')) + '</span>' + (m >= g ? '<span class="goal-ok">✓ ' + esc(B('خلّصت هدفك', 'Goal reached')) + '</span>' : '') + '</div>' +
+    return '<div class="goal-row"><span class="goal-t">🎯 ' + esc(B('هدف اليوم', "Today's goal")) + '</span>' +
+      '<span class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + g + '" aria-valuenow="' + Math.min(m, g) + '" aria-label="' + esc(B('دقائق المذاكرة اليوم', 'Study minutes today')) + '"><span style="width:' + pct + '%"></span></span>' +
+      '<span class="goal-n"><bdi dir="ltr">' + m + ' / ' + g + '</bdi> ' + esc(B('دقيقة', 'min')) + '</span>' + (m >= g ? '<span class="goal-ok">✓ ' + esc(B('حققت هدفك', 'Goal reached')) + '</span>' : '') + '</div>' +
       '<div class="goal-tools"><label class="pace-pick"><span>' + esc(B('سرعتك:', 'Your pace:')) + '</span><select data-pace>' + Object.keys(P.PACES).map(function(k){
         return '<option value="' + k + '"' + (k === pace ? ' selected' : '') + '>' + esc(B(P.PACES[k].t[0] + ' · ' + P.PACES[k].d[0] + ' · حوالي ' + P.months(k) + ' شهراً', P.PACES[k].t[1] + ' · ' + P.PACES[k].d[1] + ' · about ' + P.months(k) + ' months')) + '</option>';
       }).join('') + '</select></label>' +
-      '<span class="sub-note goal-eta">' + esc(B('بالسرعة دي الرحلة بتخلص في حوالي ' + P.months() + ' شهر' + (P.sessions() > 1 ? '، واليوم الواحد من الرحلة بياخد حوالي ' + P.sessions() + ' جلسة' : ''),
+      '<span class="sub-note goal-eta">' + esc(B('بهذه السرعة تنتهي الرحلة في نحو ' + P.months() + ' شهر' + (P.sessions() > 1 ? '، ويستغرق اليوم الواحد من الرحلة نحو ' + P.sessions() + ' جلسة' : ''),
         'At this pace a journey takes about ' + P.months() + ' months' + (P.sessions() > 1 ? ', and one journey day takes about ' + P.sessions() + ' sessions' : ''))) + '</span>' +
       '<button type="button" class="ghost-btn" data-remindme>📅 ' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button>' +
       '<a class="ghost-btn" ' + S.pageAttrs('progress.html') + '>🏆 ' + esc(B('إنجازاتي', 'My achievements')) + '</a></div>';
@@ -144,7 +144,7 @@
     P.setPace(e.target.value);
     e.target.blur();
     paintGoal();
-    S.toast(B('اتغيّرت سرعتك: ', 'Pace changed: ') + B(P.PACES[P.pace()].d[0], P.PACES[P.pace()].d[1]));
+    S.toast(B('تغيّرت سرعتك: ', 'Pace changed: ') + B(P.PACES[P.pace()].d[0], P.PACES[P.pace()].d[1]));
   });
   document.addEventListener('click', function(e){
     if(e.target.closest && e.target.closest('[data-remindme]')) P.reminder();
@@ -177,7 +177,7 @@
       document.body.classList.toggle('fresh-start', fresh);
       if(fresh){
         box.innerHTML = '<div class="first-day"><b>👋 ' + esc(B('أول مرة هنا؟ ابدأ بيومك الأول', 'New here? Start with your first day')) + '</b>' +
-          '<p>' + esc(B('كل يوم فيه شرح قصير، وتطبيق، واختبار صغير. اليوم الأول بياخد حوالي 30 لـ 45 دقيقة، وتقدمك بيتحفظ لوحده في المتصفح. اختار السرعة اللي تناسبك، وتقدر تغيّرها في أي وقت.',
+          '<p>' + esc(B('كل يوم فيه شرح قصير وتطبيق واختبار صغير. يستغرق اليوم الأول نحو 30 إلى 45 دقيقة، ويُحفظ تقدمك تلقائياً في المتصفح. اختر السرعة التي تناسبك، ويمكنك تغييرها في أي وقت.',
             'Every day has a short lesson, practice and a small quiz. The first day takes about 30 to 45 minutes, and your progress is saved in the browser by itself. Pick a pace that suits you; you can change it any time.')) + '</p>' +
           '<div class="pace-cards" role="radiogroup" aria-label="' + esc(B('السرعة', 'Pace')) + '">' + Object.keys(P.PACES).map(function(k){
             var on = k === P.pace();
@@ -279,31 +279,31 @@
       h += '<div class="resume-list">' + list.map(function(s, i){
         var t = P.track(s.id);
         return '<a class="resume-card' + (i === 0 ? ' main' : '') + '" data-track="' + esc(s.id) + '" href="' + esc(P.resumeHref(s)) + '"><span class="ri" aria-hidden="true">' + t.icon + '</span>' +
-          '<span class="rt"><b>' + esc(i === 0 ? B('كمّل من حيث وقفت', 'Continue where you stopped') : B(t.t[0], t.t[1])) + '</b>' +
-          '<span>' + esc((i === 0 ? B(t.t[0], t.t[1]) + ' · ' : '') + B('الأسبوع ' + s.week + ' · اليوم ' + s.day + ' · عدّيت ' + s.weeks + ' من 48 أسبوع', 'Week ' + s.week + ' · day ' + s.day + ' · ' + s.weeks + ' of 48 weeks passed')) + '</span></span>' +
+          '<span class="rt"><b>' + esc(i === 0 ? B('تابع من حيث توقفت', 'Continue where you stopped') : B(t.t[0], t.t[1])) + '</b>' +
+          '<span>' + esc((i === 0 ? B(t.t[0], t.t[1]) + ' · ' : '') + B('الأسبوع ' + s.week + ' · اليوم ' + s.day + ' · اجتزت ' + s.weeks + ' من 48 أسبوع', 'Week ' + s.week + ' · day ' + s.day + ' · ' + s.weeks + ' of 48 weeks passed')) + '</span></span>' +
           '<span class="go" aria-hidden="true">' + B('←', '→') + '</span></a>';
       }).join('') + '</div><div class="goal-box">' + goalHtml() + '</div>' + homeHeat() +
-        '<p class="sub-note home-quiz-again"><button type="button" class="link-like" data-quiz>' + esc(B('عايز تبدأ رحلة تانية؟ اعرف أنهي تناسبك', 'Starting another journey? Find the one that fits you')) + '</button></p>';
+        '<p class="sub-note home-quiz-again"><button type="button" class="link-like" data-quiz>' + esc(B('تريد أن تبدأ رحلة أخرى؟ اعرف أيها يناسبك', 'Starting another journey? Find the one that fits you')) + '</button></p>';
     }else{
-      h += '<div class="quiz-cta"><div><b>' + esc(B('مش عارف تبدأ منين؟', 'Not sure where to start?')) + '</b><span>' + esc(B('جاوب 4 أسئلة (دقيقة واحدة) ونقولك أنهي رحلة تبدأ بيها وبأي سرعة.', 'Answer 4 questions (one minute) and we tell you which journey to start and at what pace.')) + '</span></div>' +
-        '<button type="button" class="link-btn" data-quiz>🧭 ' + esc(B('ساعدني أختار', 'Help me choose')) + '</button></div>';
+      h += '<div class="quiz-cta"><div><b>' + esc(B('لا تعرف من أين تبدأ؟', 'Not sure where to start?')) + '</b><span>' + esc(B('أجب عن 4 أسئلة (دقيقة واحدة) ونخبرك بأي رحلة تبدأ وبأي سرعة.', 'Answer 4 questions (one minute) and we tell you which journey to start and at what pace.')) + '</span></div>' +
+        '<button type="button" class="link-btn" data-quiz>🧭 ' + esc(B('ساعدني على الاختيار', 'Help me choose')) + '</button></div>';
     }
     el.innerHTML = h;
     el.addEventListener('click', function(e){ if(e.target.closest('[data-quiz]')) quiz(); });
   }
 
   var QUIZ = [
-    { k: 'goal', q: ['عايز توصل لإيه؟', 'What do you want to reach?'], o: [
-      ['n8n', '⚙️ أأتمت شغلي وأربط البرامج ببعض بأقل كود', '⚙️ Automate my work and connect apps with little code'],
-      ['python', '🐍 أكتب سكربتات وأدوات وأشتغل على ملفات وبيانات', '🐍 Write scripts and tools, and work with files and data'],
-      ['js', '🟨 أعمل صفحات وفورمز وأأتمت المتصفح', '🟨 Build pages and forms, and automate the browser'],
-      ['english', '🔤 أفهم وأكتب وأتكلم إنجليزي الشغل', '🔤 Read, write and speak work English']] },
-    { k: 'code', q: ['خبرتك في البرمجة؟', 'Your coding experience?'], o: [
-      ['0', 'ولا حاجة لسه', 'None yet'], ['1', 'جربت شوية أساسيات', 'I tried some basics'], ['2', 'بكتب كود ومرتاح فيه', 'I write code comfortably']] },
-    { k: 'en', q: ['الإنجليزي بتاعك؟', 'Your English?'], o: [
-      ['0', 'ضعيف، بقف عند رسايل الأخطاء', 'Weak: error messages stop me'], ['1', 'بقرا وأفهم مع الترجمة', 'I read with a translator'], ['2', 'بقرا التوثيق عادي', 'I read documentation fine']] },
-    { k: 'time', q: ['وقتك في اليوم؟', 'Time you have a day?'], o: [
-      ['light', '45 إلى 60 دقيقة (مناسبة للبداية)', '45 to 60 minutes (good to start with)'], ['normal', 'حوالي ساعتين', 'About 2 hours'], ['intense', '3 ساعات أو أكتر', '3 hours or more']] }
+    { k: 'goal', q: ['ما الذي تريد الوصول إليه؟', 'What do you want to reach?'], o: [
+      ['n8n', '⚙️ أتمتة عملي وربط البرامج ببعضها بأقل قدر من الكود', '⚙️ Automate my work and connect apps with little code'],
+      ['python', '🐍 كتابة سكربتات وأدوات والعمل على الملفات والبيانات', '🐍 Write scripts and tools, and work with files and data'],
+      ['js', '🟨 إنشاء صفحات ونماذج وأتمتة المتصفح', '🟨 Build pages and forms, and automate the browser'],
+      ['english', '🔤 فهم إنجليزية العمل وكتابتها والتحدث بها', '🔤 Read, write and speak work English']] },
+    { k: 'code', q: ['ما خبرتك في البرمجة؟', 'Your coding experience?'], o: [
+      ['0', 'لا خبرة بعد', 'None yet'], ['1', 'جربت بعض الأساسيات', 'I tried some basics'], ['2', 'أكتب الكود بارتياح', 'I write code comfortably']] },
+    { k: 'en', q: ['ما مستواك في الإنجليزية؟', 'Your English?'], o: [
+      ['0', 'ضعيف، أتوقف عند رسائل الأخطاء', 'Weak: error messages stop me'], ['1', 'أقرأ وأفهم مع الترجمة', 'I read with a translator'], ['2', 'أقرأ التوثيق بسهولة', 'I read documentation fine']] },
+    { k: 'time', q: ['ما وقتك في اليوم؟', 'Time you have a day?'], o: [
+      ['light', '45 إلى 60 دقيقة (مناسبة للبداية)', '45 to 60 minutes (good to start with)'], ['normal', 'حوالي ساعتين', 'About 2 hours'], ['intense', '3 ساعات أو أكثر', '3 hours or more']] }
   ];
   function quiz(){
     var ans = {}, step = 0;
@@ -311,22 +311,22 @@
       var d;
       if(step < QUIZ.length){
         var q = QUIZ[step];
-        d = S.dialog('quizDlg', B('أنهي رحلة تناسبك؟', 'Which journey fits you?'),
+        d = S.dialog('quizDlg', B('أي رحلة تناسبك؟', 'Which journey fits you?'),
           '<p class="sub-note">' + esc(B('سؤال ' + (step + 1) + ' من ' + QUIZ.length, 'Question ' + (step + 1) + ' of ' + QUIZ.length)) + '</p><h4 class="quiz-q">' + esc(B(q.q[0], q.q[1])) + '</h4>' +
           (q.k === 'time' ? '<p class="sub-note">' + esc(B('مدة الرحلة كاملة: ' + P.months('light') + ' شهراً بـ 45 دقيقة، و' + P.months('normal') + ' شهراً بساعتين، و' + P.months('intense') + ' أشهر بثلاث ساعات.', 'A whole journey takes ' + P.months('light') + ' months at 45 minutes a day, ' + P.months('normal') + ' at 2 hours, and ' + P.months('intense') + ' at 3 hours.')) + '</p>' : '') +
           '<div class="quiz-opts">' + q.o.map(function(o){ return '<button type="button" class="ghost-btn" data-qa="' + esc(o[0]) + '">' + esc(B(o[1], o[2])) + '</button>'; }).join('') + '</div>');
       }else{
         var t = P.track(ans.goal), pace = ans.time, tips = [];
         if(ans.code === '0' && pace !== 'light') tips.push(B('ننصح المبتدئ بأن يبدأ بـ 45 إلى 60 دقيقة يومياً (حوالي ' + P.months('light') + ' شهراً بهذه السرعة)، ثم يزيد الوقت بعد أن تتكوّن العادة.', 'As a beginner, start with 45 to 60 minutes a day (about ' + P.months('light') + ' months at that pace), and add time once the habit is there.'));
-        if(ans.code === '2' && ans.goal !== 'english') tips.push(B('عندك خبرة: الأسابيع الأولى هتعدّيها بسرعة. خلّص مهام اليوم واختباره، ومتقعدش عليه أكتر من اللازم.', 'You have experience: the first weeks will go fast. Do the day\'s tasks and quiz, and move on.'));
-        if(ans.code === '0' && ans.goal !== 'english') tips.push(B('بادئ من الصفر؟ تمام. ابدأ من الأسبوع 1 ومتستعجلش، كل يوم بيبني على اللي قبله.', 'Starting from zero? Fine. Begin at week 1 and take your time: every day builds on the one before.'));
-        if(ans.en === '0' && ans.goal !== 'english') tips.push(B('الإنجليزي هيسهّل عليك كل حاجة: خصّص 20–30 دقيقة في اليوم لرحلة «إنجليزي المبرمج» جنب رحلتك.', 'English will make everything easier: give 20–30 minutes a day to «English for developers» next to your journey.'));
+        if(ans.code === '2' && ans.goal !== 'english') tips.push(B('لديك خبرة: ستمر على الأسابيع الأولى بسرعة. أتمم مهام اليوم واختباره، ولا تُطل فيه أكثر من اللازم.', 'You have experience: the first weeks will go fast. Do the day\'s tasks and quiz, and move on.'));
+        if(ans.code === '0' && ans.goal !== 'english') tips.push(B('تبدأ من الصفر؟ حسناً. ابدأ من الأسبوع 1 ولا تتعجل، فكل يوم يبني على ما قبله.', 'Starting from zero? Fine. Begin at week 1 and take your time: every day builds on the one before.'));
+        if(ans.en === '0' && ans.goal !== 'english') tips.push(B('ستسهّل عليك الإنجليزية كل شيء: خصّص 20–30 دقيقة في اليوم لرحلة «إنجليزية المبرمج» إلى جانب رحلتك.', 'English will make everything easier: give 20–30 minutes a day to «English for developers» next to your journey.'));
         if(ans.goal === 'english' && ans.code !== '0') tips.push(B('ركّز على أقسام قراءة الأخطاء والتوثيق، وجرّب «تدريب الكلام» مرتين في الأسبوع.', 'Focus on reading errors and documentation, and try «Speaking practice» twice a week.'));
-        tips.push(B('راجع 10 دقايق كل يوم في «مراجعتي» عشان متنساش اللي اتعلمته.', 'Review for 10 minutes a day in «My review» so you keep what you learned.'));
+        tips.push(B('راجع 10 دقائق كل يوم في «مراجعتي» كي لا تنسى ما تعلمته.', 'Review for 10 minutes a day in «My review» so you keep what you learned.'));
         d = S.dialog('quizDlg', B('رحلتك المقترحة', 'Your suggested journey'),
           '<div class="quiz-res"><span class="ri" aria-hidden="true">' + t.icon + '</span><div><b>' + esc(B(t.t[0], t.t[1])) + '</b><span>' + esc(B('بسرعة «' + P.PACES[pace].t[0] + '» (' + P.PACES[pace].d[0] + '): حوالي ' + P.months(pace) + ' شهر', 'At a «' + P.PACES[pace].t[1] + '» pace (' + P.PACES[pace].d[1] + '): about ' + P.months(pace) + ' months')) + '</span></div></div>' +
           '<ul class="quiz-tips">' + tips.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-          '<div class="acct-row"><a class="link-btn" data-qgo href="' + t.href + '#journey">▶ ' + esc(B('ابدأ ' + t.t[0], 'Start ' + t.t[1])) + '</a><button type="button" class="ghost-btn" data-qagain>' + esc(B('جاوب تاني', 'Answer again')) + '</button></div>');
+          '<div class="acct-row"><a class="link-btn" data-qgo href="' + t.href + '#journey">▶ ' + esc(B('ابدأ ' + t.t[0], 'Start ' + t.t[1])) + '</a><button type="button" class="ghost-btn" data-qagain>' + esc(B('أجب مرة أخرى', 'Answer again')) + '</button></div>');
         put('site_quiz', { goal: ans.goal, code: ans.code, en: ans.en, time: ans.time, at: Date.now() });
         P.setPace(pace);
       }
@@ -351,11 +351,11 @@
     var b = document.createElement('button');
     b.type = 'button'; b.className = 'link-like more-intro';
     b.setAttribute('aria-controls', p.id); b.setAttribute('aria-expanded', 'false');
-    b.textContent = B('اقرا أكتر', 'Read more');
+    b.textContent = B('اقرأ المزيد', 'Read more');
     b.addEventListener('click', function(){
       var open = p.classList.toggle('clamp') === false;
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
-      b.textContent = open ? B('اقرا أقل', 'Read less') : B('اقرا أكتر', 'Read more');
+      b.textContent = open ? B('اقرأ أقل', 'Read less') : B('اقرأ المزيد', 'Read more');
     });
     p.parentNode.insertBefore(b, p.nextSibling);
   }

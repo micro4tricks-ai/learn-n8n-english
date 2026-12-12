@@ -294,7 +294,7 @@ const checks = {
     w.SITE.setItem('done', 'work-exam:a2', { s: 18, n: 20, day: '2026-10-26' });
     check(/2 (من|of) 27/.test(doc.querySelectorAll('#summary .ach-track')[4].textContent), where + ': workplace English modules counted');
     const certs = [...doc.querySelectorAll('#certs .cert')];
-    check(certs.length === 2 && /إنجليزي الشغل|Workplace English/.test(certs[1].textContent), where + ': a workplace English badge');
+    check(certs.length === 2 && /إنجليزية العمل|Workplace English/.test(certs[1].textContent), where + ': a workplace English badge');
     check(certs.every(c => c.querySelector('.cert-disclaimer') && !/\b[ABC][12]\b/.test(c.textContent)), where + ': every badge says it is not accredited and names no CEFR level');
   }
 };

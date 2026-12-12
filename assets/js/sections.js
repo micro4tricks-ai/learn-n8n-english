@@ -132,7 +132,7 @@
           h += '<pre tabindex="0" class="md-code" dir="' + (it.rtl ? 'rtl' : 'ltr') + '"><code>' + esc(X.fill(code, v)) + '</code></pre>' +
             '<div class="jr-actions"><button type="button" class="copy-btn" data-copy>' + B('نسخ', 'Copy') + '</button>' +
             (sec.saveLabel ? '<button type="button" class="ghost-btn" data-save>' + esc(L(sec.saveLabel)) + '</button>' : '') +
-            (names.length ? '<span class="sub-note">' + esc(B('املا الخانات والبرومبت بيتملي لوحده قبل النسخ.', 'Fill the boxes and the text updates before you copy.')) + '</span>' : '') + '</div>';
+            (names.length ? '<span class="sub-note">' + esc(B('املأ الخانات ليمتلئ البرومبت تلقائياً قبل النسخ.', 'Fill the boxes and the text updates before you copy.')) + '</span>' : '') + '</div>';
         }
       }
       if(it.tip) h += '<div class="ex-tip">💡 ' + S.inline(it.tip) + '</div>';
@@ -145,8 +145,8 @@
       var items = (sec.items || []).filter(match);
       count.textContent = B(items.length + ' من ' + sec.items.length, items.length + ' of ' + sec.items.length);
       var rest = items.length - shown;
-      grid.innerHTML = items.length ? items.slice(0, shown).map(card).join('') : '<p class="sub-note">' + esc(tab === 'fav' ? B('لسه ما علّمتش على حاجة ⭐.', 'Nothing starred yet ⭐.') : B('مفيش نتايج.', 'No results.')) + '</p>';
-      if(rest > 0) grid.insertAdjacentHTML('beforeend', '<button type="button" class="ghost-btn more-cards" data-more>' + esc(B('اعرض كمان ' + Math.min(rest, PAGE) + ' (فاضل ' + rest + ')', 'Show ' + Math.min(rest, PAGE) + ' more (' + rest + ' left)')) + '</button>');
+      grid.innerHTML = items.length ? items.slice(0, shown).map(card).join('') : '<p class="sub-note">' + esc(tab === 'fav' ? B('لم تضع ⭐ على شيء بعد.', 'Nothing starred yet ⭐.') : B('لا توجد نتائج.', 'No results.')) + '</p>';
+      if(rest > 0) grid.insertAdjacentHTML('beforeend', '<button type="button" class="ghost-btn more-cards" data-more>' + esc(B('اعرض المزيد ' + Math.min(rest, PAGE) + ' (بقي ' + rest + ')', 'Show ' + Math.min(rest, PAGE) + ' more (' + rest + ' left)')) + '</button>');
     }
     function item(id){ return (sec.items || []).filter(function(x){ return x.id === id; })[0]; }
     el.addEventListener('click', function(e){
@@ -186,7 +186,7 @@
     function done(it){ var d = S.get('done')[sec.id + ':' + it.id]; return !!(d && !d.del); }
     function paint(){
       var n = (sec.items || []).filter(done).length;
-      el.innerHTML = '<p class="progress-txt">' + esc(B('خلّصت ' + n + ' من ' + sec.items.length, 'Done ' + n + ' of ' + sec.items.length)) + '</p>' +
+      el.innerHTML = '<p class="progress-txt">' + esc(B('أتممت ' + n + ' من ' + sec.items.length, 'Done ' + n + ' of ' + sec.items.length)) + '</p>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(n / sec.items.length * 100) + '%"></div></div>' +
         '<div class="lesson-list">' + sec.items.map(function(it, i){
           var d = done(it);
@@ -196,7 +196,7 @@
             (it.example ? '<pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(L(it.example)) + '</code></pre>' : '') +
             (it['try'] ? '<div class="challenge"><b>' + esc(B('جرّب بنفسك:', 'Try it:')) + '</b> ' + S.md(it['try']) + '</div>' : '') +
             (it.links ? '<div class="md-links">' + it.links.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.t)) + ' ↗</a>'; }).join('') + '</div>' : '') +
-            '<label class="task"><input type="checkbox" data-done' + (d ? ' checked' : '') + '> ' + esc(sec.doneLabel ? L(sec.doneLabel) : B('خلّصت الدرس ده', 'I finished this lesson')) + '</label></details>';
+            '<label class="task"><input type="checkbox" data-done' + (d ? ' checked' : '') + '> ' + esc(sec.doneLabel ? L(sec.doneLabel) : B('أتممت هذا الدرس', 'I finished this lesson')) + '</label></details>';
         }).join('') + '</div>';
     }
     el.addEventListener('change', function(e){
@@ -262,7 +262,7 @@
         '<div class="cat-tabs no-print">' + shown().map(function(s){
         return '<button type="button" class="cat-tab' + (s.id === tab ? ' active' : '') + '" data-sheet="' + s.id + '">' + esc(L(s.t)) + '</button>';
       }).join('') + '</div>' +
-        '<div class="jr-actions no-print"><button type="button" class="link-btn" data-print>🖨 ' + B('اطبع الملخص ده', 'Print this sheet') + '</button>' +
+        '<div class="jr-actions no-print"><button type="button" class="link-btn" data-print>🖨 ' + B('اطبع هذا الملخص', 'Print this sheet') + '</button>' +
         '<button type="button" class="ghost-btn" data-printall>🖨 ' + B('اطبع كل الملخصات', 'Print every sheet') + '</button></div>' +
         shown().map(function(s){ return sheet(s, s.id === tab); }).join('');
     }

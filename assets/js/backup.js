@@ -43,7 +43,7 @@
   // returns the number of keys restored; throws on a file that is not a backup of this site
   S.importBackup = function(text){
     var b = JSON.parse(text);
-    if(!b || b.app !== 'learn-n8n-english' || !b.data) throw new Error(S.B('الملف ده مش نسخة احتياطية من الموقع.', 'This file is not a backup of this site.'));
+    if(!b || b.app !== 'learn-n8n-english' || !b.data) throw new Error(S.B('هذا الملف ليس نسخة احتياطية من الموقع.', 'This file is not a backup of this site.'));
     var n = 0;
     Object.keys(b.data).forEach(function(k){
       if(!BACKUP.test(k) || typeof b.data[k] !== 'string') return;

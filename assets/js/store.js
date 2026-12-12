@@ -133,12 +133,12 @@
       var k = S.today(d), n = a[k] || 0;
       if(n){ studied++; run++; best = Math.max(best, run); } else run = 0;
       var x = Math.floor(i / 7) * (cell + gap) + 28, y = (i % 7) * (cell + gap) + 16;
-      var lbl = d.toLocaleDateString(window.LANG === 'en' ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short' }) + ': ' + (n ? S.B(n + ' نشاط', n + (n === 1 ? ' action' : ' actions')) : S.B('مفيش مذاكرة', 'no study'));
+      var lbl = d.toLocaleDateString(window.LANG === 'en' ? 'en-GB' : 'ar-EG', { day: 'numeric', month: 'short' }) + ': ' + (n ? S.B(n + ' نشاط', n + (n === 1 ? ' action' : ' actions')) : S.B('لا مذاكرة', 'no study'));
       svg += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" rx="3" class="h' + bin(n) + '" data-tip="' + S.esc(lbl) + '"><title>' + S.esc(lbl) + '</title></rect>';
       if(d.getDate() === 1) svg += '<text x="' + x + '" y="10" class="heat-m">' + S.esc(d.toLocaleDateString(window.LANG === 'en' ? 'en-GB' : 'ar-EG', { month: 'short' })) + '</text>';
     }
     svg += '</svg>';
-    var legend = '<div class="heat-legend" dir="ltr"><span>' + S.esc(S.B('أقل', 'Less')) + '</span>' + [0, 1, 2, 3, 4].map(function(c){ return '<i class="h' + c + '"></i>'; }).join('') + '<span>' + S.esc(S.B('أكتر', 'More')) + '</span></div>';
+    var legend = '<div class="heat-legend" dir="ltr"><span>' + S.esc(S.B('أقل', 'Less')) + '</span>' + [0, 1, 2, 3, 4].map(function(c){ return '<i class="h' + c + '"></i>'; }).join('') + '<span>' + S.esc(S.B('أكثر', 'More')) + '</span></div>';
     return { html: svg + legend, studied: studied, best: best };
   };
   S.activity = function(){ try{ return JSON.parse(localStorage.getItem(PREFIX + 'activity')) || {}; }catch(e){ return {}; } };

@@ -7,7 +7,7 @@ JOURNEY.outline({
   { n: 1, level: 'A2', title: { ar: 'أساسيات الجملة والأخطاء', en: 'Sentence basics and errors' } },
   { n: 2, level: 'A2 → B1', title: { ar: 'التوثيق ولغة الكود', en: 'Docs and the language of code' } },
   { n: 3, level: 'B1', title: { ar: 'الكتابة التقنية', en: 'Technical writing' } },
-  { n: 4, level: 'B1', title: { ar: 'التواصل في الشغل', en: 'Communication at work' } },
+  { n: 4, level: 'B1', title: { ar: 'التواصل في العمل', en: 'Communication at work' } },
   { n: 5, level: 'B1 → B2', title: { ar: 'الاستماع والنطق والعرض', en: 'Listening, pronunciation and presenting' } },
   { n: 6, level: 'B2', title: { ar: 'المقابلات والعملاء', en: 'Interviews and clients' } },
   { n: 7, level: 'B2', title: { ar: 'القراءة التقنية المتقدمة', en: 'Advanced technical reading' } },

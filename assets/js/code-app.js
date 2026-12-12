@@ -11,7 +11,7 @@
     var st = JOURNEY.stats();
     box.innerHTML = '<div class="streak-card"><div class="num">' + S.streak() + '</div><div class="lbl">' + esc(B('يوم متتالي 🔥', 'day streak 🔥')) + '</div></div>' +
       '<div class="streak-card"><div class="num alt">' + st.pct + '%</div><div class="lbl">' + esc(B('الرحلة', 'Journey')) + '</div></div>' +
-      '<div class="streak-card"><div class="num">' + st.weeks + '/' + (st.totalWeeks || 48) + '</div><div class="lbl">' + esc(B('أسابيع عدّيتها', 'weeks passed')) + '</div></div>';
+      '<div class="streak-card"><div class="num">' + st.weeks + '/' + (st.totalWeeks || 48) + '</div><div class="lbl">' + esc(B('أسابيع اجتزتها', 'weeks passed')) + '</div></div>';
   }
 
   // HTML/CSS/JavaScript examples run in a sandboxed frame (scripts allowed, no access to this page or its storage);
@@ -40,7 +40,7 @@
     window.addEventListener('message', onMsg);
     setTimeout(function(){ window.removeEventListener('message', onMsg); }, 60000);
     out.className = 'run-out ok';
-    out.textContent = kind === 'html' ? B('المعاينة تحت ↓', 'Preview below ↓') : B('(مفيش console.log لسه)', '(no console.log yet)');
+    out.textContent = kind === 'html' ? B('المعاينة تحت ↓', 'Preview below ↓') : B('(لا يوجد console.log بعد)', '(no console.log yet)');
     out.hidden = kind === 'html';
     frame.hidden = kind === 'js' && !html;
     window.SANDBOX.page(frame, doc);
@@ -70,13 +70,13 @@
     if(kind === 'html' || kind === 'js') return runWeb(code, out, btn, kind, html);
     out.hidden = false;
     out.className = 'run-out';
-    out.textContent = B('بيشغّل…', 'Running…');
+    out.textContent = B('يجري التشغيل…', 'Running…');
     btn.disabled = true;
     window.PYRUN.run(code, function(msg){ out.textContent = msg; }, stdin).then(function(r){
       btn.disabled = false;
       var text = (r.out || '').replace(/\n+$/, '');
       showImages(out, r.images);
-      if(r.ok){ out.textContent = text || B('(اتشغّل من غير ما يطبع حاجة)', '(ran without printing anything)'); out.classList.add('ok'); return; }
+      if(r.ok){ out.textContent = text || B('(تم التشغيل دون أي مخرجات)', '(ran without printing anything)'); out.classList.add('ok'); return; }
       out.textContent = (text ? text + '\n' : '') + r.error;
       out.classList.add('bad');
     });
@@ -100,7 +100,7 @@
     el.innerHTML = '<div class="lib-tools"><label class="lib-search"><span>' + esc(B('ابحث في المصطلحات:', 'Search the terms:')) + '</span>' +
       '<input type="search" autocomplete="off" placeholder="' + esc(sec.placeholder || 'list, dict, request, selector…') + '"></label><span class="lib-count" aria-live="polite"></span></div>' +
       '<div class="cat-tabs"></div><div class="vocab-grid"></div>' +
-      '<p class="sub-note">' + S.inline(sec.reviewNote || B('كل المصطلحات دي بتدخل مراجعتك اليومية في [صفحة المراجعة](review.html) (فعّل «مصطلحات بايثون»).', 'All of these terms join your daily review on [the review page](review.html) (turn on «Python terms»).')) + '</p>';
+      '<p class="sub-note">' + S.inline(sec.reviewNote || B('تدخل كل هذه المصطلحات في مراجعتك اليومية في [صفحة المراجعة](review.html) (فعّل «مصطلحات بايثون»).', 'All of these terms join your daily review on [the review page](review.html) (turn on «Python terms»).')) + '</p>';
     var input = el.querySelector('input'), tabs = el.querySelector('.cat-tabs'), grid = el.querySelector('.vocab-grid'), count = el.querySelector('.lib-count');
     var months = (JOURNEY.outlines[track] || {}).months || [];
     function paint(){
@@ -118,15 +118,15 @@
         var mean = esc(L(v.m)).replace(/`([^`]+)`/g, '<code>$1</code>');
         return '<div class="vocab-card"><div><div class="term" dir="ltr">' + esc(v.t) + '</div><div class="mean">' + mean + '</div>' +
           (v.ex ? '<div class="tex" dir="ltr"><code>' + esc(L(v.ex)) + '</code></div>' : '') +'<div class="sub-note"><a href="#journey?w=' + v.w + '">' + esc(B('الأسبوع ', 'Week ') + v.w) + '</a></div></div></div>';
-      }).join('') : '<p class="sub-note">' + esc(B('مفيش نتايج.', 'No results.')) + '</p>';
+      }).join('') : '<p class="sub-note">' + esc(B('لا توجد نتائج.', 'No results.')) + '</p>';
     }
     input.addEventListener('input', function(){ q = input.value.trim(); paint(); });
     tabs.addEventListener('click', function(e){ var b = e.target.closest('[data-m]'); if(!b) return; month = Number(b.dataset.m); paint(); });
     // the words file (300 KB) loads the first time this section opens
-    count.textContent = B('بيحمّل…', 'Loading…');
+    count.textContent = B('يجري التحميل…', 'Loading…');
     var have = function(){ return (window.JOURNEY_TERMS || {})[track]; };
     (have() ? Promise.resolve() : S.loadScript('content/' + track + '/terms.js' + (S.version ? '?v=' + S.version : ''))).then(function(){
       all = (have() || []).slice(); paint();
-    }, function(){ count.textContent = B('مقدرناش نحمّل المصطلحات. اتأكد من النت.', 'Could not load the terms. Check your connection.'); });
+    }, function(){ count.textContent = B('تعذّر تحميل المصطلحات. تأكد من الاتصال بالإنترنت.', 'Could not load the terms. Check your connection.'); });
   });
 })();

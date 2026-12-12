@@ -80,28 +80,28 @@ SECTIONS.add({
 });
 SECTIONS.add({
   page: 'speak', id: 'shadow', order: 2, type: 'shadow', sentences: SPEAK_SENTENCES,
-  title: { ar: 'Shadowing: اسمع وقلّد', en: 'Shadowing: listen and copy' },
+  title: { ar: 'Shadowing: استمع وقلّد', en: 'Shadowing: listen and copy' },
   nav: { ar: 'Shadowing', en: 'Shadowing' },
   desc: {
-    ar: 'أسرع طريقة تحسّن بيها النطق والإيقاع: اسمع الجملة، وقولها ورا الصوت على طول بنفس السرعة والنغمة، وسجّل نفسك وقارن. ابدأ بسرعة أبطأ وزوّدها. التسجيل بيفضل على جهازك ومش بيترفع.',
+    ar: 'أسرع طريقة لتحسين النطق والإيقاع: استمع إلى الجملة، وقلها خلف الصوت مباشرة بالسرعة والنغمة نفسيهما، وسجّل نفسك وقارن. ابدأ بسرعة أبطأ ثم زدها. يبقى التسجيل على جهازك ولا يُرفع.',
     en: 'The quickest way to improve pronunciation and rhythm: listen to the sentence, say it right behind the voice with the same speed and tune, then record yourself and compare. Start slower and speed up. Your recording stays on your device and is not uploaded.'
   }
 });
 SECTIONS.add({
   page: 'speak', id: 'dictation', order: 3, type: 'dictation', sentences: SPEAK_SENTENCES,
-  title: { ar: 'إملاء: اسمع واكتب', en: 'Dictation: listen and type' },
+  title: { ar: 'إملاء: استمع واكتب', en: 'Dictation: listen and type' },
   nav: { ar: 'الإملاء', en: 'Dictation' },
   desc: {
-    ar: 'اسمع الجملة (تقدر تعيدها وتبطّأها) واكتبها زي ما سمعتها بالظبط. بعد «اتأكد» هتشوف الكلمات الصح والغلط والناقصة. تمرين ممتاز للاستماع والإملاء مع بعض.',
+    ar: 'استمع إلى الجملة (يمكنك إعادتها وإبطاؤها) واكتبها كما سمعتها تماماً. بعد «تأكد» سترى الكلمات الصحيحة والخاطئة والناقصة. تمرين ممتاز للاستماع والإملاء معاً.',
     en: 'Listen to the sentence (replay and slow it down as you like) and type it exactly as you heard it. After «Check» you see the right, wrong and missing words. A great exercise for listening and spelling together.'
   }
 });
 SECTIONS.add({
   page: 'speak', id: 'situations', order: 4, type: 'lessons', kind: 'sc',
-  title: { ar: 'مواقف شغل حقيقية', en: 'Real work situations' },
-  nav: { ar: 'مواقف الشغل', en: 'Work situations' },
+  title: { ar: 'مواقف عمل حقيقية', en: 'Real work situations' },
+  nav: { ar: 'مواقف العمل', en: 'Work situations' },
   desc: {
-    ar: 'عشر مواقف هتقابلها في أي شغل مع فريق أو عميل أجنبي. في كل موقف: الجمل الجاهزة ومعناها، ومثال حوار كامل، وتمرين تعمله بصوتك أو بالكتابة. اقرا المثال بصوت عالي، وبعدين اعمل التمرين من غير ما تبص.',
+    ar: 'عشرة مواقف ستقابلها في أي عمل مع فريق أو عميل أجنبي. في كل موقف: الجمل الجاهزة ومعناها، ومثال حوار كامل، وتمرين تؤديه بصوتك أو بالكتابة. اقرأ المثال بصوت عالٍ، ثم أدِّ التمرين دون النظر.',
     en: 'Ten situations you will meet working with a foreign team or client. Each one has ready phrases with their meaning, a full sample dialogue, and an exercise to do out loud or in writing. Read the sample aloud, then do the exercise without looking.'
   },
   items: [

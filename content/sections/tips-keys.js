@@ -7,7 +7,7 @@ SECTIONS.add({
   title: { ar: 'ورق الاختصارات', en: 'Shortcut sheets' },
   nav: { ar: 'الاختصارات', en: 'Shortcuts' },
   desc: {
-    ar: 'كل ورقة صفحة A4 تطبعها وتحطها جنب الشاشة. اتعلّم 3 اختصارات في الأسبوع لحد ما إيدك تعملها لوحدها.',
+    ar: 'كل ورقة صفحة A4 تطبعها وتضعها بجوار الشاشة. تعلّم 3 اختصارات في الأسبوع حتى تؤديها يدك تلقائياً.',
     en: 'Each sheet is one A4 page to print and keep by your screen. Learn 3 shortcuts a week until your hands do them by themselves.'
   },
   items: [

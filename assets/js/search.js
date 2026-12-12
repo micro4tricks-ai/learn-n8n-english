@@ -90,7 +90,7 @@
         S.esc(S.B('كلمة، مصطلح، قاعدة، مصدر، برومبت، أسبوع…', 'A word, term, rule, resource, prompt, week…')) + '">' +
         '<button type="button" class="acct-x" data-sx aria-label="' + S.esc(S.B('إغلاق', 'Close')) + '">✕</button></div>' +
         '<ul class="search-res" id="siteRes" role="listbox"></ul><p class="search-hint">' +
-        S.esc(S.B('↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق. البحث بالعربي والإنجليزي.', '↑ ↓ to move · Enter to open · Esc to close. Search in Arabic or English.')) + '</p>';
+        S.esc(S.B('↑ ↓ للتنقل · Enter للفتح · Esc للإغلاق. البحث بالعربية والإنجليزية.', '↑ ↓ to move · Enter to open · Esc to close. Search in Arabic or English.')) + '</p>';
       document.body.appendChild(dlg);
       var input = dlg.querySelector('#siteQ');
       input.addEventListener('input', function(){ sel = 0; runSearch(); });
@@ -135,11 +135,11 @@
   }
   function paint(){
     var ul = dlg.querySelector('#siteRes'), q = dlg.querySelector('#siteQ').value.trim();
-    if(!q){ ul.innerHTML = '<li class="search-empty">' + S.esc(S.B('اكتب أي حاجة: webhook، past simple، Docker، مراجعة كود…', 'Type anything: webhook, past simple, Docker, code review…')) + '</li>'; return; }
+    if(!q){ ul.innerHTML = '<li class="search-empty">' + S.esc(S.B('اكتب أي شيء: webhook، past simple، Docker، مراجعة كود…', 'Type anything: webhook, past simple, Docker, code review…')) + '</li>'; return; }
     var note = complete() ? '' : failed && !pending ? S.B('تعذّر تحميل جزء من فهرس البحث. أغلق البحث وافتحه لتعيد المحاولة.', 'Part of the search index could not be loaded. Close the search and open it to try again.')
       : S.B('جارٍ تحميل بقية فهرس البحث…', 'Loading the rest of the search index…');
     var more = note ? '<li class="search-empty search-more" role="presentation">' + S.esc(note) + '</li>' : '';
-    if(!results.length){ ul.innerHTML = more || '<li class="search-empty">' + S.esc(S.B('مفيش نتايج. جرّب كلمة تانية أو بالإنجليزي.', 'No results. Try another word, or Arabic.')) + '</li>'; return; }
+    if(!results.length){ ul.innerHTML = more || '<li class="search-empty">' + S.esc(S.B('لا توجد نتائج. جرّب كلمة أخرى أو بالإنجليزية.', 'No results. Try another word, or Arabic.')) + '</li>'; return; }
     ul.innerHTML = results.map(function(r, i){
       var k = KINDS[r.k] || ['', ''];
       var t = S.L(r.t), s = S.L(r.s);

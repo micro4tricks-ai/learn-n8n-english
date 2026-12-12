@@ -7,7 +7,7 @@ const TRACKS = {
   n8n: { page: 'n8n.html', ar: 'أتمتة n8n', en: 'n8n automation' },
   python: { page: 'python.html', ar: 'بايثون للأتمتة والويب', en: 'Python for automation and the web' },
   js: { page: 'js.html', ar: 'جافاسكريبت والويب للأتمتة', en: 'JavaScript and the web for automation' },
-  english: { page: 'english.html', ar: 'الإنجليزي للمبرمجين', en: 'English for developers' }
+  english: { page: 'english.html', ar: 'الإنجليزية للمبرمجين', en: 'English for developers' }
 };
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rich = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>');

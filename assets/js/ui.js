@@ -54,7 +54,7 @@
   function paintTheme(){
     document.querySelectorAll('[data-theme-toggle]').forEach(function(b){
       var toLight = T('الوضع الفاتح');
-      var toDark = T('الوضع الغامق');
+      var toDark = T('الوضع الداكن');
       b.innerHTML = '<span aria-hidden="true">' + (isDark() ? '☀️' : '🌙') + '</span> ' + (isDark() ? toLight : toDark);
     });
   }
@@ -172,8 +172,8 @@
   top.type = 'button';
   top.className = 'to-top';
   top.hidden = true;
-  top.setAttribute('aria-label', B('ارجع لأول الصفحة', 'Back to the top'));
-  top.title = B('ارجع لأول الصفحة (T)', 'Back to the top (T)');
+  top.setAttribute('aria-label', B('ارجع إلى أول الصفحة', 'Back to the top'));
+  top.title = B('ارجع إلى أول الصفحة (T)', 'Back to the top (T)');
   top.innerHTML = '<span aria-hidden="true">↑</span>';
   document.body.appendChild(top);
   function toTop(){
@@ -207,16 +207,16 @@
   }
   function showNet(){
     var p = S.netPage(), s = S.netSession(), mins = Math.max(1, Math.round((Date.now() - s.start) / 60000));
-    var d = S.dialog('netDlg', B('استهلاك النت', 'Data used'),
+    var d = S.dialog('netDlg', B('استهلاك الإنترنت', 'Data used'),
       '<div class="net-grid">' +
       '<div class="streak-card"><div class="num" dir="ltr">' + esc(S.fmtBytes(s.bytes)) + '</div><div class="lbl">' + esc(B('الجلسة كلها (' + s.pages + ' صفحة، ' + mins + ' دقيقة)', 'This session (' + s.pages + (s.pages === 1 ? ' page, ' : ' pages, ') + mins + ' min)')) + '</div></div>' +
-      '<div class="streak-card"><div class="num alt" dir="ltr">' + esc(S.fmtBytes(p.bytes)) + '</div><div class="lbl">' + esc(B('الصفحة دي', 'This page')) + '</div></div></div>' +
+      '<div class="streak-card"><div class="num alt" dir="ltr">' + esc(S.fmtBytes(p.bytes)) + '</div><div class="lbl">' + esc(B('هذه الصفحة', 'This page')) + '</div></div></div>' +
       '<ul class="net-list">' +
-      '<li>' + esc(B('ملفات اتحمّلت من الكاش (من غير نت): ', 'Files loaded from the cache (no data): ')) + '<b dir="ltr">' + p.cached + '</b></li>' +
-      (p.unknown ? '<li>' + esc(B('ملفات من مواقع تانية مش بتقول حجمها (مش محسوبة): ', 'Files from other sites that do not share their size (not counted): ')) + '<b dir="ltr">' + p.unknown + '</b></li>' : '') +
-      '</ul><p class="sub-note">' + esc(B('الجلسة = التبويب ده من ساعة ما فتحته. أول زيارة بتحمّل الخطوط والصفحة، وبعدها أغلب الملفات بتيجي من الكاش. تشغيل Python أول مرة بيحمّل حوالي 10 ميجا (وpandas حوالي 20). عشان توفّر: نزّل الموقع للأوفلاين مرة واحدة من صفحة «مراجعتي».', 'A session is this tab since you opened it. The first visit loads the fonts and the page; after that most files come from the cache. Running Python the first time downloads about 10 MB (pandas about 20). To save data: download the site for offline use once from the «My review» page.')) + '</p>' +
+      '<li>' + esc(B('ملفات حُمّلت من الذاكرة المؤقتة (بدون إنترنت): ', 'Files loaded from the cache (no data): ')) + '<b dir="ltr">' + p.cached + '</b></li>' +
+      (p.unknown ? '<li>' + esc(B('ملفات من مواقع أخرى لا تذكر حجمها (غير محسوبة): ', 'Files from other sites that do not share their size (not counted): ')) + '<b dir="ltr">' + p.unknown + '</b></li>' : '') +
+      '</ul><p class="sub-note">' + esc(B('الجلسة = هذا التبويب منذ فتحته. تحمّل أول زيارة الخطوط والصفحة، وبعدها تأتي أغلب الملفات من الذاكرة المؤقتة. تشغيل Python في أول مرة يحمّل نحو 10 ميغابايت (وpandas نحو 20). للتوفير: نزّل الموقع للعمل بدون إنترنت مرة واحدة من صفحة «مراجعتي».', 'A session is this tab since you opened it. The first visit loads the fonts and the page; after that most files come from the cache. Running Python the first time downloads about 10 MB (pandas about 20). To save data: download the site for offline use once from the «My review» page.')) + '</p>' +
       '<div class="acct-row"><button type="button" class="ghost-btn" data-netreset>' + esc(B('صفّر العدّاد', 'Reset the meter')) + '</button></div>');
-    d.querySelector('[data-netreset]').onclick = function(){ S.netReset(); S.closeDialog(d); paintChip(); S.toast(B('العدّاد اتصفّر.', 'The meter is reset.')); };
+    d.querySelector('[data-netreset]').onclick = function(){ S.netReset(); S.closeDialog(d); paintChip(); S.toast(B('صُفّر العدّاد.', 'The meter is reset.')); };
   }
   S.showNet = showNet;
   paintChip();
@@ -243,26 +243,26 @@
   }
   var KEYS = [
     [B('عام', 'General'), [
-      ['?', B('القايمة دي', 'This list')],
+      ['?', B('هذه القائمة', 'This list')],
       ['Ctrl K  /  /', B('ابحث في الموقع كله', 'Search the whole site')],
-      ['T', B('ارجع لأول الصفحة', 'Back to the top')],
+      ['T', B('ارجع إلى أول الصفحة', 'Back to the top')],
       ['+  −', B('كبّر / صغّر الخط', 'Bigger / smaller text')],
-      ['L', B('بدّل اللغة (عربي / English)', 'Switch the language (Arabic / English)')],
-      ['U', B('استهلاك النت في الجلسة دي', 'Data this session used')],
-      ['Esc', B('اقفل أي نافذة مفتوحة', 'Close any open window')]
+      ['L', B('بدّل اللغة (العربية / English)', 'Switch the language (Arabic / English)')],
+      ['U', B('استهلاك الإنترنت في هذه الجلسة', 'Data this session used')],
+      ['Esc', B('أغلق أي نافذة مفتوحة', 'Close any open window')]
     ]],
-    [B('روح لصفحة: اضغط G وبعدها حرف', 'Go to a page: press G, then a letter'), [
+    [B('انتقل إلى صفحة: اضغط G ثم حرفاً', 'Go to a page: press G, then a letter'), [
       ['G H', B('الرئيسية', 'Home')], ['G N', 'n8n'], ['G P', B('بايثون', 'Python')], ['G J', B('جافاسكريبت', 'JavaScript')],
-      ['G E', B('الإنجليزي', 'English')], ['G R', B('مراجعتي', 'My review')], ['G L', B('المعمل', 'Lab')],
+      ['G E', B('الإنجليزية', 'English')], ['G R', B('مراجعتي', 'My review')], ['G L', B('المعمل', 'Lab')],
       ['G S', B('تدريب الكلام', 'Speaking practice')], ['G A', B('البرومبتات', 'Prompts')], ['G C', B('الملخصات', 'Cheat sheets')]
     ]],
     [B('في الرحلة', 'In a journey'), [
-      ['[  ]', B('اليوم اللي قبل / اللي بعد', 'Previous / next day')],
-      ['Ctrl Enter', B('شغّل الكود وانت بتعدّله (وفي المعمل)', 'Run the code while you edit it (and in the lab)')]
+      ['[  ]', B('اليوم السابق / التالي', 'Previous / next day')],
+      ['Ctrl Enter', B('شغّل الكود وأنت تعدّله (وفي المعمل)', 'Run the code while you edit it (and in the lab)')]
     ]],
     [B('في البحث والمراجعة', 'In search and review'), [
-      ['↑ ↓  Enter', B('اتنقّل بين النتايج وافتح', 'Move through the results and open')],
-      ['Space', B('اقلب الكارت', 'Flip the card')], ['1 2 3 4', B('قيّم الكارت', 'Rate the card')]
+      ['↑ ↓  Enter', B('تنقّل بين النتائج وافتح', 'Move through the results and open')],
+      ['Space', B('اقلب البطاقة', 'Flip the card')], ['1 2 3 4', B('قيّم البطاقة', 'Rate the card')]
     ]]
   ];
   function showKeys(){
@@ -317,7 +317,7 @@
     var bar = document.createElement('nav');
     bar.className = 'bottom-bar no-print';
     bar.setAttribute('aria-label', B('تنقّل سريع', 'Quick navigation'));
-    bar.innerHTML = [['#journey', '📅', B('النهارده', 'Today')], ['review.html', '🔁', B('مراجعتي', 'Review')], ['progress.html', '🏆', B('إنجازاتي', 'Progress')]].map(function(x){
+    bar.innerHTML = [['#journey', '📅', B('اليوم', 'Today')], ['review.html', '🔁', B('مراجعتي', 'Review')], ['progress.html', '🏆', B('إنجازاتي', 'Progress')]].map(function(x){
       return '<a href="' + x[0] + '"><span aria-hidden="true">' + x[1] + '</span>' + esc(x[2]) + '</a>';
     }).join('') + '<button type="button" data-bsearch><span aria-hidden="true">🔍</span>' + esc(B('بحث', 'Search')) + '</button>';
     bar.querySelector('[data-bsearch]').addEventListener('click', function(){ if(S.openSearch) S.openSearch(); });

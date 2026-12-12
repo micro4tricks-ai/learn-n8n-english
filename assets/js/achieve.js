@@ -6,7 +6,7 @@
   var J = window.JOURNEY = window.JOURNEY || {};
   if(!J.outline){ J.outlines = J.outlines || {}; J.outline = function(o){ J.outlines[o.track] = o; }; }
   var S = window.SITE, X = window.SECTIONS, B = S.B, L = S.L, esc = S.esc;
-  var NAMES = { n8n: { ar: 'أتمتة n8n', en: 'n8n automation' }, english: { ar: 'الإنجليزي للمبرمجين', en: 'English for developers' },
+  var NAMES = { n8n: { ar: 'أتمتة n8n', en: 'n8n automation' }, english: { ar: 'الإنجليزية للمبرمجين', en: 'English for developers' },
     python: { ar: 'بايثون للأتمتة والويب', en: 'Python for automation and the web' }, js: { ar: 'جافاسكريبت والويب للأتمتة', en: 'JavaScript and the web for automation' } };
   // workplace English (work.html): module counts per level, checked against content/sections/work-*.js by smoke_pages
   var WORK = [{ id: 'a2', n: 27, t: ['مستوى A2', 'Level A2'] }, { id: 'b1', n: 24, t: ['مستوى B1', 'Level B1'] }];
@@ -51,39 +51,39 @@
     function paint(){
       var all = P.all(), mins = P.allMinutes(), act = S.activity(), days = Object.keys(act).length;
       var weeks = all.reduce(function(n, s){ return n + s.weeks; }, 0), exams = all.reduce(function(n, s){ return n + s.exams.length; }, 0);
-      var h = '<div class="ach-sheet"><div class="ach-name"><label for="achName">' + esc(B('اسمك (بيظهر على الشهادات والملخص):', 'Your name (shown on the certificates and the summary):')) + '</label>' +
+      var h = '<div class="ach-sheet"><div class="ach-name"><label for="achName">' + esc(B('اسمك (يظهر على الشهادات والملخص):', 'Your name (shown on the certificates and the summary):')) + '</label>' +
         '<input id="achName" class="acct-in" autocomplete="name" maxlength="60" value="' + esc(name()) + '"></div>' +
         '<h3 class="ach-print-t">' + esc(B('إنجازاتي في رحلة المبرمج', 'My achievements on Developer Journey')) + (name() ? ' — ' + esc(name()) : '') + '</h3>' +
         '<div class="stat-cards ach-stats">' +
         '<div class="streak-card"><div class="num">' + S.streak() + '</div><div class="lbl">' + esc(B('يوم متتالي 🔥', 'day streak 🔥')) + '</div></div>' +
         '<div class="streak-card"><div class="num alt">' + days + '</div><div class="lbl">' + esc(B('يوم ذاكرت فيه', 'study days')) + '</div></div>' +
         '<div class="streak-card"><div class="num" dir="ltr">' + (mins >= 60 ? Math.floor(mins / 60) + 'h ' + (mins % 60) + 'm' : mins + 'm') + '</div><div class="lbl">' + esc(B('وقت المذاكرة', 'study time')) + '</div></div>' +
-        '<div class="streak-card"><div class="num">' + weeks + '</div><div class="lbl">' + esc(B('أسبوع ومشروع خلّصتهم', 'weeks and projects done')) + '</div></div>' +
-        '<div class="streak-card"><div class="num alt">' + exams + '</div><div class="lbl">' + esc(B('امتحان شهري عدّيته', 'monthly exams passed')) + '</div></div></div>' +
+        '<div class="streak-card"><div class="num">' + weeks + '</div><div class="lbl">' + esc(B('أسبوع ومشروع أتممتها', 'weeks and projects done')) + '</div></div>' +
+        '<div class="streak-card"><div class="num alt">' + exams + '</div><div class="lbl">' + esc(B('امتحان شهري اجتزته', 'monthly exams passed')) + '</div></div></div>' +
         '<div class="ach-tracks">' + all.map(function(s){
           var t = P.track(s.id), pct = Math.round(s.weeks / 48 * 100);
           return '<article class="ach-track' + (s.started ? '' : ' idle') + '" data-track="' + esc(s.id) + '"><h4><span aria-hidden="true">' + t.icon + '</span> ' + esc(B(t.t[0], t.t[1])) + '</h4>' +
             '<div class="progress-bar"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-            '<p>' + esc(s.started ? B('عدّيت ' + s.weeks + ' من 48 أسبوع (' + pct + '%) · ' + s.exams.length + ' امتحان شهري', s.weeks + ' of 48 weeks passed (' + pct + '%) · ' + s.exams.length + ' monthly exams') : B('لسه ما بدأتش', 'Not started yet')) + '</p>' +
+            '<p>' + esc(s.started ? B('اجتزت ' + s.weeks + ' من 48 أسبوع (' + pct + '%) · ' + s.exams.length + ' امتحان شهري', s.weeks + ' of 48 weeks passed (' + pct + '%) · ' + s.exams.length + ' monthly exams') : B('لم تبدأ بعد', 'Not started yet')) + '</p>' +
             (s.exams.length ? '<ul class="ach-months">' + s.exams.map(function(e){
               return '<li>' + esc(e.final ? B('🎓 الامتحان النهائي', '🎓 Final exam') : B('الشهر ' + e.m + ': ', 'Month ' + e.m + ': ') + month(s.id, e.m)) + ' <span class="tag">' + e.best + '%</span></li>';
             }).join('') + '</ul>' : '') +
-            '<a class="ghost-btn no-print" href="' + esc(s.started ? P.resumeHref(s) : t.href + '#journey') + '">' + esc(s.started ? B('كمّل', 'Continue') : B('ابدأ', 'Start')) + ' ' + B('←', '→') + '</a></article>';
+            '<a class="ghost-btn no-print" href="' + esc(s.started ? P.resumeHref(s) : t.href + '#journey') + '">' + esc(s.started ? B('تابع', 'Continue') : B('ابدأ', 'Start')) + ' ' + B('←', '→') + '</a></article>';
         }).join('') + workCard() + '</div>' +
-        '<p class="sub-note ach-foot">' + esc(B('micro4tricks-ai.github.io/learn-n8n-english · اتعمل في ', 'micro4tricks-ai.github.io/learn-n8n-english · made on ') + date(Date.now())) + '</p>' + disclaimer() + '</div>' +
+        '<p class="sub-note ach-foot">' + esc(B('micro4tricks-ai.github.io/learn-n8n-english · أُنشئ في ', 'micro4tricks-ai.github.io/learn-n8n-english · made on ') + date(Date.now())) + '</p>' + disclaimer() + '</div>' +
         '<div class="jr-actions no-print"><button type="button" class="link-btn" data-achprint>🖨 ' + esc(B('اطبع أو احفظ PDF (للـ CV أو LinkedIn)', 'Print or save as PDF (for a CV or LinkedIn)')) + '</button>' +
         '<button type="button" class="ghost-btn" data-achcopy>📋 ' + esc(B('انسخ ملخص نصي', 'Copy a text summary')) + '</button></div>';
       el.innerHTML = h;
     }
     function workCard(){
       var started = WORK.some(function(w){ return workDone(w.id) || workExam(w.id); });
-      return '<article class="ach-track' + (started ? '' : ' idle') + '" data-track="english"><h4><span aria-hidden="true">💼</span> ' + esc(B('إنجليزي الشغل', 'Workplace English')) + '</h4>' +
+      return '<article class="ach-track' + (started ? '' : ' idle') + '" data-track="english"><h4><span aria-hidden="true">💼</span> ' + esc(B('إنجليزية العمل', 'Workplace English')) + '</h4>' +
         WORK.map(function(w){
           var n = workDone(w.id), x = workExam(w.id);
-          return '<p>' + esc(B(w.t[0] + ': ' + n + ' من ' + w.n + ' موديول', w.t[1] + ': ' + n + ' of ' + w.n + ' modules')) + (x ? ' <span class="tag">🏅 ' + esc(B('عدّى الامتحان', 'exam passed')) + ' ' + Math.round(x.s / x.n * 100) + '%</span>' : '') + '</p>' +
+          return '<p>' + esc(B(w.t[0] + ': ' + n + ' من ' + w.n + ' موديول', w.t[1] + ': ' + n + ' of ' + w.n + ' modules')) + (x ? ' <span class="tag">🏅 ' + esc(B('اجتاز الامتحان', 'exam passed')) + ' ' + Math.round(x.s / x.n * 100) + '%</span>' : '') + '</p>' +
             '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(n / w.n * 100) + '%"></div></div>';
         }).join('') +
-        '<a class="ghost-btn no-print" href="work.html">' + esc(started ? B('كمّل', 'Continue') : B('ابدأ', 'Start')) + ' ' + B('←', '→') + '</a></article>';
+        '<a class="ghost-btn no-print" href="work.html">' + esc(started ? B('تابع', 'Continue') : B('ابدأ', 'Start')) + ' ' + B('←', '→') + '</a></article>';
     }
     function text(){
       var P = S.plan, lines = [B('إنجازاتي في رحلة المبرمج', 'My achievements on Developer Journey') + (name() ? ' — ' + name() : '')];
@@ -93,7 +93,7 @@
       });
       WORK.forEach(function(w){
         var n = workDone(w.id), x = workExam(w.id);
-        if(n || x) lines.push('• ' + B('إنجليزي الشغل ' + w.t[0] + ': ' + n + ' من ' + w.n + ' موديول' + (x ? '، وعدّى الامتحان' : ''), 'Workplace English ' + w.t[1] + ': ' + n + ' of ' + w.n + ' modules' + (x ? ', exam passed' : '')));
+        if(n || x) lines.push('• ' + B('إنجليزية العمل ' + w.t[0] + ': ' + n + ' من ' + w.n + ' موديول' + (x ? '، واجتاز الامتحان' : ''), 'Workplace English ' + w.t[1] + ': ' + n + ' of ' + w.n + ' modules' + (x ? ', exam passed' : '')));
       });
       lines.push('https://micro4tricks-ai.github.io/learn-n8n-english/');
       return lines.join('\n');
@@ -120,9 +120,9 @@
       var who = name();
       el.innerHTML = (who ? '' : '<p class="sub-note no-print">' + esc(B('اكتب اسمك في الجزء العلوي ليظهر على الشارات والإفادات.', 'Type your name in the part above so it shows on your badges and records.')) + '</p>') +
         '<div class="certs">' + list.map(function(x, i){
-          if(x.w) return '<article class="cert" data-cert="' + i + '"><div class="cert-in"><span class="cert-k">' + esc(B('شارة إنجليزي الشغل', 'Workplace English badge')) + '</span>' +
+          if(x.w) return '<article class="cert" data-cert="' + i + '"><div class="cert-in"><span class="cert-k">' + esc(B('شارة إنجليزية العمل', 'Workplace English badge')) + '</span>' +
             '<p class="cert-who">' + esc(who || B('متعلّم في رحلة المبرمج', 'A Developer Journey learner')) + '</p>' +
-            '<p>' + esc(B('أتمّ وحدات «إنجليزي الشغل» (المجموعة ' + (x.w.id === 'a2' ? 'الأولى' : 'الثانية') + ') واجتاز امتحانها بنتيجة ' + x.x.s + ' من ' + x.x.n + '.',
+            '<p>' + esc(B('أتمّ وحدات «إنجليزية العمل» (المجموعة ' + (x.w.id === 'a2' ? 'الأولى' : 'الثانية') + ') واجتاز امتحانها بنتيجة ' + x.x.s + ' من ' + x.x.n + '.',
               'completed the «Workplace English» modules (set ' + (x.w.id === 'a2' ? '1' : '2') + ') and passed their exam with ' + x.x.s + ' of ' + x.x.n + '.')) + '</p>' +
             '<p class="cert-date">' + esc(date(x.x.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' + disclaimer() + '</div>' +
             '<button type="button" class="ghost-btn no-print" data-certprint="' + i + '">🖨 ' + esc(B('اطبع', 'Print')) + '</button></article>';
@@ -130,7 +130,7 @@
           return '<article class="cert" data-cert="' + i + '"><div class="cert-in"><span class="cert-k">' + esc(x.e.final ? B('إفادة إتمام ذاتي', 'Self-study completion record') : B('شارة إنجاز شهرية', 'Monthly achievement badge')) + '</span>' +
             '<p class="cert-who">' + esc(who || B('متعلّم في رحلة المبرمج', 'A Developer Journey learner')) + '</p>' +
             '<p>' + esc(x.e.final ? B('أتمّ رحلة «' + nm + '» (48 أسبوعاً) واجتاز الامتحان النهائي بدرجة ' + x.e.best + '%.', 'completed the 48-week «' + nm + '» journey and passed the final exam with ' + x.e.best + '%.')
-              : B('خلّص الشهر ' + x.e.m + ' من رحلة «' + nm + '»' + (mt ? ': ' + mt : '') + '، بمشاريعه واختباراته الأسبوعية، ونجح في امتحان الشهر بدرجة ' + x.e.best + '%.', 'completed month ' + x.e.m + ' of the «' + nm + '» journey' + (mt ? ': ' + mt : '') + ', with its weekly projects and tests, and passed the monthly exam with ' + x.e.best + '%.')) + '</p>' +
+              : B('أتمّ الشهر ' + x.e.m + ' من رحلة «' + nm + '»' + (mt ? ': ' + mt : '') + '، بمشاريعه واختباراته الأسبوعية، ونجح في امتحان الشهر بدرجة ' + x.e.best + '%.', 'completed month ' + x.e.m + ' of the «' + nm + '» journey' + (mt ? ': ' + mt : '') + ', with its weekly projects and tests, and passed the monthly exam with ' + x.e.best + '%.')) + '</p>' +
             exitPoint(x.s.id, x.e.m) + '<p class="cert-date">' + esc(date(x.e.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' + disclaimer() + '</div>' +
             '<button type="button" class="ghost-btn no-print" data-certprint="' + i + '">🖨 ' + esc(B('اطبع', 'Print')) + '</button></article>';
         }).join('') + '</div>';

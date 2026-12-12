@@ -67,7 +67,7 @@
     var nt = document.createElement('button');
     nt.type = 'button'; nt.className = 'nav-toggle';
     nt.setAttribute('aria-controls', links.id); nt.setAttribute('aria-expanded', 'false');
-    nt.setAttribute('aria-label', S.B('القايمة', 'Menu'));
+    nt.setAttribute('aria-label', S.B('القائمة', 'Menu'));
     nt.innerHTML = '<span aria-hidden="true">☰</span>';
     nt.addEventListener('click', function(){
       var on = !bar.classList.contains('nav-open');
@@ -155,7 +155,7 @@
   S.commentsHtml = function(term, title){
     if(!S.commentsOn()) return '';
     return '<details class="talk" data-term="' + S.esc(term) + '"><summary>💬 ' + S.esc(S.B('النقاش والأسئلة', 'Discussion and questions')) + (title ? ': ' + S.esc(title) : '') + '</summary>' +
-      '<p class="sub-note">' + S.esc(S.B('اسأل أو شارك حلّك أو بلّغ عن غلطة. التعليقات بحساب GitHub وبتتحفظ كـ Discussions في مستودع الموقع.', 'Ask, share your solution or report a mistake. Comments use a GitHub account and are kept as Discussions in the site repository.')) + '</p><div class="talk-box"></div></details>';
+      '<p class="sub-note">' + S.esc(S.B('اسأل أو شارك حلّك أو أبلغ عن خطأ. التعليقات بحساب GitHub، وتُحفظ كـ Discussions في مستودع الموقع.', 'Ask, share your solution or report a mistake. Comments use a GitHub account and are kept as Discussions in the site repository.')) + '</p><div class="talk-box"></div></details>';
   };
   document.addEventListener('toggle', function(e){
     var d = e.target;
@@ -166,7 +166,7 @@
     // repository is not set up
     S.comments(box, d.getAttribute('data-term'));
     var sc = box.querySelector('script');
-    if(sc) sc.onerror = function(){ box.innerHTML = '<p class="sub-note">' + S.esc(S.B('مقدرناش نحمّل النقاش. اتأكد من النت.', 'Could not load the discussion. Check your connection.')) + '</p>'; d._loaded = false; };
+    if(sc) sc.onerror = function(){ box.innerHTML = '<p class="sub-note">' + S.esc(S.B('تعذّر تحميل النقاش. تأكد من الاتصال بالإنترنت.', 'Could not load the discussion. Check your connection.')) + '</p>'; d._loaded = false; };
   }, true);
   function analytics(){
     if(!CFG.goatcounter || /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol === 'file:') return;

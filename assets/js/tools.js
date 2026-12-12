@@ -56,7 +56,7 @@
       var text = typeof json === 'string' ? json : JSON.stringify(json, null, 2);
       S.copy(text, btn);
       window.open(S.n8n.base() + '/workflow/new', '_blank', 'noopener');
-      S.toast(S.B('الـ Workflow اتنسخ. في n8n دوس على اللوحة الفاضية واضغط Ctrl+V.', 'The workflow is copied. In n8n click the empty canvas and press Ctrl+V.'));
+      S.toast(S.B('نُسخ الـ Workflow. في n8n اضغط على اللوحة الفارغة ثم Ctrl+V.', 'The workflow is copied. In n8n click the empty canvas and press Ctrl+V.'));
     },
     // POST body to a Webhook: test = the editor's «listen for test event» address (/webhook-test/…)
     // → {ok, status, data} or {ok: false, net: true} when n8n could not be reached (or CORS blocked the answer)
@@ -97,10 +97,10 @@
       // the claude.ai copy cannot reach the computer's VS Code: vscode.dev and the file only
       ('<button type="button" class="link-btn" data-vs="app">💻 ' + S.esc(S.B('VS Code على جهازي', 'VS Code on my computer')) + '</button>') +
       '<button type="button" class="ghost-btn" data-vs="web">🌐 ' + S.esc(S.B('vscode.dev في المتصفح', 'vscode.dev in the browser')) + '</button>' +
-      '<button type="button" class="ghost-btn" data-vs="file">⬇️ ' + S.esc(S.B('نزّل الملف بس', 'Just download the file')) + '</button></div>' +
-      ('<label class="vs-dir"><span>' + S.esc(S.B('مكان مجلد التنزيلات على جهازك (مرة واحدة، عشان VS Code يلاقي الملف):', 'Where your downloads folder is (once, so VS Code can find the file):')) + '</span>' +
+      '<button type="button" class="ghost-btn" data-vs="file">⬇️ ' + S.esc(S.B('نزّل الملف فقط', 'Just download the file')) + '</button></div>' +
+      ('<label class="vs-dir"><span>' + S.esc(S.B('مكان مجلد التنزيلات على جهازك (مرة واحدة، ليجد VS Code الملف):', 'Where your downloads folder is (once, so VS Code can find the file):')) + '</span>' +
       '<input class="acct-in" dir="ltr" spellcheck="false" autocomplete="off" placeholder="C:\\Users\\you\\Downloads" value="' + S.esc(dir) + '"></label>' +
-      '<p class="sub-note">' + S.esc(S.B('على ويندوز: افتح المجلد وانسخ المسار من شريط العنوان. على ماك: /Users/اسمك/Downloads. لو المتصفح بيسألك فين تحفظ، احفظ في نفس المجلد ده.', 'On Windows: open the folder and copy the path from the address bar. On a Mac: /Users/yourname/Downloads. If the browser asks where to save, save into this folder.')) + '</p>') +
+      '<p class="sub-note">' + S.esc(S.B('على Windows: افتح المجلد وانسخ المسار من شريط العنوان. على Mac: /Users/اسمك/Downloads. إن كان المتصفح يسألك أين تحفظ، فاحفظ في المجلد نفسه.', 'On Windows: open the folder and copy the path from the address bar. On a Mac: /Users/yourname/Downloads. If the browser asks where to save, save into this folder.')) + '</p>') +
       '<p class="acct-msg" role="status" data-vsmsg></p>');
     d.onclick = function(e){
       var b = e.target.closest && e.target.closest('[data-vs]');
@@ -109,17 +109,17 @@
       if(how === 'web'){
         S.copy(code);
         window.open('https://vscode.dev/', '_blank', 'noopener');
-        msg.textContent = S.B('الكود اتنسخ. في vscode.dev: File ← New File، اختار اسم ينتهي بـ .' + ext + ' والصق بـ Ctrl+V.', 'The code is copied. In vscode.dev: File → New File, pick a name ending in .' + ext + ' and paste with Ctrl+V.');
+        msg.textContent = S.B('نُسخ الكود. في vscode.dev: File ← New File، اختر اسماً ينتهي بـ .' + ext + ' والصق بـ Ctrl+V.', 'The code is copied. In vscode.dev: File → New File, pick a name ending in .' + ext + ' and paste with Ctrl+V.');
         return;
       }
       download(name, code);
-      if(how === 'file'){ msg.textContent = S.B('الملف اتنزّل. افتحه في VS Code بالسحب للبرنامج، أو من الترمينال: code ' + name, 'The file is downloaded. Drag it into VS Code, or from a terminal: code ' + name); return; }
+      if(how === 'file'){ msg.textContent = S.B('تم تنزيل الملف. افتحه في VS Code بسحبه إلى البرنامج، أو من الطرفية: code ' + name, 'The file is downloaded. Drag it into VS Code, or from a terminal: code ' + name); return; }
       var folder = input.value.trim();
-      if(!folder){ msg.textContent = S.B('الملف اتنزّل. اكتب مكان مجلد التنزيلات فوق ودوس الزرار تاني عشان VS Code يفتحه لوحده.', 'The file is downloaded. Type where your downloads folder is above and press the button again so VS Code opens it by itself.'); input.focus(); return; }
+      if(!folder){ msg.textContent = S.B('تم تنزيل الملف. اكتب مكان مجلد التنزيلات في الأعلى واضغط الزر مرة أخرى ليفتحه VS Code تلقائياً.', 'The file is downloaded. Type where your downloads folder is above and press the button again so VS Code opens it by itself.'); input.focus(); return; }
       lsSet(DL_KEY, folder);
       // give the download a moment to land before VS Code looks for it
       setTimeout(function(){ openApp(vscodeUrl(folder, name)); }, 900);
-      msg.textContent = S.B('بيفتح VS Code… لو المتصفح سألك «Open Visual Studio Code?» دوس Open. لو مفتحش: اتأكد إن VS Code متثبّت وإن المسار صح.', 'Opening VS Code… If the browser asks «Open Visual Studio Code?», press Open. If nothing opens, check VS Code is installed and the path is right.');
+      msg.textContent = S.B('يجري فتح VS Code… إن سألك المتصفح «Open Visual Studio Code?» فاضغط Open. وإن لم يفتح: تأكد من أن VS Code مثبّت وأن المسار صحيح.', 'Opening VS Code… If the browser asks «Open Visual Studio Code?», press Open. If nothing opens, check VS Code is installed and the path is right.');
     };
     return d;
   };

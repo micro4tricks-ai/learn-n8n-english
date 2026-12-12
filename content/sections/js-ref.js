@@ -10,7 +10,7 @@ SECTIONS.add({
 SECTIONS.add({
   page: 'js', id: 'projects', order: 4, type: 'lessons', kind: 'pj',
   title: { ar: 'مشاريع أتمتة جاهزة للتنفيذ', en: 'Automation projects to build' }, nav: { ar: 'المشاريع', en: 'Projects' },
-  desc: { ar: 'أفكار مشاريع حقيقية بجافاسكريبت من شغل الشركات الصغيرة، كل واحد بخطواته والمهارات اللي بيستخدمها ورقم الأسبوع اللي اتعلمتها فيه. اعملها جنب الرحلة وحط أحسنهم في الـ portfolio.', en: 'Real JavaScript project ideas from small-business work, each with its steps, the skills it uses and the week you learned them. Build them alongside the journey and put the best in your portfolio.' },
+  desc: { ar: 'أفكار مشاريع حقيقية بجافاسكريبت من أعمال الشركات الصغيرة، كل منها بخطواته والمهارات التي يستخدمها ورقم الأسبوع الذي تعلمتها فيه. نفّذها إلى جانب الرحلة وضع أفضلها في الـ portfolio.', en: 'Real JavaScript project ideas from small-business work, each with its steps, the skills it uses and the week you learned them. Build them alongside the journey and put the best in your portfolio.' },
   items: [
     { id: 'j-landing', min: 120, t: { ar: 'صفحة هبوط بفورم بيوصل لـ n8n', en: 'A landing page whose form reaches n8n' },
       body: { ar: 'صفحة متجاوبة بـ HTML وCSS، وفورم بيتحقق من الموبايل والإيميل بجافاسكريبت، ويبعت بـ fetch لـ Webhook في n8n، ويعرض رسالة نجاح أو خطأ من غير إعادة تحميل.\n\n**الخطوات:** 1. الهيكل والدلالة. 2. Grid وFlexbox وmedia query. 3. التحقق بـ JS. 4. fetch بـ JSON. 5. حالات التحميل والخطأ.\n\n**المهارات:** الأسابيع 9–12 و14.', en: 'A responsive page in HTML and CSS, with a form that checks the phone and email in JavaScript, sends them with fetch to an n8n webhook, and shows a success or error message without reloading.\n\n**Steps:** 1. Structure and semantics. 2. Grid, Flexbox and a media query. 3. Validation in JS. 4. A JSON fetch. 5. Loading and error states.\n\n**Skills:** weeks 9–12 and 14.' },
@@ -56,8 +56,8 @@ function E(id, cat, msg, ar, en, fixAr, fixEn, code){
 }
 SECTIONS.add({
   page: 'js', id: 'errors', order: 5, type: 'viewlink', view: 'errors', track: 'js', kind: 'e',
-  title: { ar: 'رسائل أخطاء هتقابلها', en: 'Error messages you will meet' }, nav: { ar: 'الأخطاء', en: 'Errors' },
-  desc: { ar: 'أشهر أخطاء جافاسكريبت والمتصفح وNode والأدوات: معناها، وسببها الغالب، والحل، ومثال. اقرا **أول سطر** في الخطأ والملف ورقم السطر اللي جنبه.', en: 'The commonest errors in JavaScript, the browser, Node and the tools: what they mean, the usual cause, the fix and an example. Read the **first line** of the error and the file and line number next to it.' },
+  title: { ar: 'رسائل أخطاء ستقابلها', en: 'Error messages you will meet' }, nav: { ar: 'الأخطاء', en: 'Errors' },
+  desc: { ar: 'أشهر أخطاء جافاسكريبت والمتصفح وNode والأدوات: معناها، وسببها الغالب، والحل، ومثال. اقرأ **أول سطر** في الخطأ والملف ورقم السطر المجاور له.', en: 'The commonest errors in JavaScript, the browser, Node and the tools: what they mean, the usual cause, the fix and an example. Read the **first line** of the error and the file and line number next to it.' },
   searchHint: { ar: 'undefined، CORS، EADDRINUSE…', en: 'undefined, CORS, EADDRINUSE…' },
   cats: [{ id: 'js', t: { ar: 'جافاسكريبت', en: 'JavaScript' } }, { id: 'dom', t: { ar: 'المتصفح والـ DOM', en: 'Browser and DOM' } }, { id: 'node', t: { ar: 'Node.js وnpm', en: 'Node.js and npm' } }, { id: 'web', t: { ar: 'الويب والـ APIs', en: 'Web and APIs' } }, { id: 'ts', t: { ar: 'TypeScript والأدوات', en: 'TypeScript and tools' } }],
   items: [

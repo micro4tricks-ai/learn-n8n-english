@@ -20,7 +20,7 @@
       var fg = document.createElement('p'), fa = document.createElement('a');
       fg.className = 'frame-guard';
       fa.href = location.href; fa.target = '_blank'; fa.rel = 'noopener';
-      fa.textContent = LANG === 'en' ? 'Open Developer Journey in its own tab ↗' : 'افتح «رحلة المبرمج» في صفحة لوحدها ↗';
+      fa.textContent = LANG === 'en' ? 'Open Developer Journey in its own tab ↗' : 'افتح «رحلة المبرمج» في صفحة مستقلة ↗';
       fg.appendChild(fa);
       document.body.appendChild(fg);
     }

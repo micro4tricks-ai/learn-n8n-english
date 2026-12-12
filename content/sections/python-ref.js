@@ -10,7 +10,7 @@ SECTIONS.add({
 SECTIONS.add({
   page: 'python', id: 'projects', order: 4, type: 'lessons', kind: 'pj',
   title: { ar: 'مشاريع أتمتة جاهزة للتنفيذ', en: 'Automation projects to build' }, nav: { ar: 'المشاريع', en: 'Projects' },
-  desc: { ar: 'أفكار مشاريع حقيقية من شغل الشركات الصغيرة، كل واحد بخطواته والمهارات اللي بيستخدمها ورقم الأسبوع اللي اتعلمتها فيه. اعملها بعد الرحلة أو جنبها، وحط أحسنهم في الـ portfolio.', en: 'Real project ideas from small-business work, each with its steps, the skills it uses and the week you learned them. Build them after the journey or alongside it, and put the best in your portfolio.' },
+  desc: { ar: 'أفكار مشاريع حقيقية من أعمال الشركات الصغيرة، كل منها بخطواته والمهارات التي يستخدمها ورقم الأسبوع الذي تعلمتها فيه. نفّذها بعد الرحلة أو معها، وضع أفضلها في الـ portfolio.', en: 'Real project ideas from small-business work, each with its steps, the skills it uses and the week you learned them. Build them after the journey or alongside it, and put the best in your portfolio.' },
   items: [
     { id: 'p-downloads', min: 90, t: { ar: 'منظّم فولدر التنزيلات', en: 'A downloads-folder organiser' },
       body: { ar: 'سكربت بيرتّب أي فولدر حسب نوع الملف والسنة، ويكشف المكرر بالـ hash، ويشتغل dry run الأول.\n\n**الخطوات:** 1. قواعد في `rules.toml`. 2. لف بـ `rglob`. 3. نقل بـ `shutil.move` مع رقم لو الاسم موجود. 4. لوج وتقرير JSON. 5. جدولة أسبوعية.\n\n**المهارات:** الأسابيع 8 و9 و20.', en: 'A script that sorts any folder by file type and year, detects duplicates by hash, and runs as a dry run first.\n\n**Steps:** 1. Rules in `rules.toml`. 2. Walk with `rglob`. 3. Move with `shutil.move`, adding a number when a name exists. 4. A log and a JSON report. 5. A weekly schedule.\n\n**Skills:** weeks 8, 9 and 20.' },
@@ -50,8 +50,8 @@ function E(id, cat, msg, ar, en, fixAr, fixEn, code){
 }
 SECTIONS.add({
   page: 'python', id: 'errors', order: 5, type: 'viewlink', view: 'errors', track: 'python', kind: 'e',
-  title: { ar: 'رسائل أخطاء هتقابلها', en: 'Error messages you will meet' }, nav: { ar: 'الأخطاء', en: 'Errors' },
-  desc: { ar: 'أشهر أخطاء Python والأدوات اللي حواليها: معناها، وسببها الغالب، والحل، ومثال. اقرا **آخر سطر** في الـ traceback الأول.', en: 'The commonest errors in Python and its tools: what they mean, the usual cause, the fix and an example. Read the **last line** of the traceback first.' },
+  title: { ar: 'رسائل أخطاء ستقابلها', en: 'Error messages you will meet' }, nav: { ar: 'الأخطاء', en: 'Errors' },
+  desc: { ar: 'أشهر أخطاء Python والأدوات المحيطة بها: معناها، وسببها الغالب، والحل، ومثال. اقرأ **آخر سطر** في الـ traceback أولاً.', en: 'The commonest errors in Python and its tools: what they mean, the usual cause, the fix and an example. Read the **last line** of the traceback first.' },
   searchHint: { ar: 'KeyError، encoding، 429…', en: 'KeyError, encoding, 429…' },
   cats: [{ id: 'py', t: { ar: 'Python', en: 'Python' } }, { id: 'files', t: { ar: 'الملفات والبيانات', en: 'Files and data' } }, { id: 'web', t: { ar: 'الويب والـ APIs', en: 'Web and APIs' } }, { id: 'env', t: { ar: 'البيئة والأدوات', en: 'Environment and tools' } }],
   items: [

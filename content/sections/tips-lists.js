@@ -7,13 +7,13 @@ function L(id, min, t, body, tryIt){
 }
 SECTIONS.add({
   page: 'tips', id: 'lists', order: 2, kind: 'ls', type: 'lessons',
-  title: { ar: 'قوايم جاهزة للمواقف المهمة', en: 'Ready checklists for key moments' },
-  nav: { ar: 'القوايم', en: 'Checklists' },
+  title: { ar: 'قوائم جاهزة للمواقف المهمة', en: 'Ready checklists for key moments' },
+  nav: { ar: 'القوائم', en: 'Checklists' },
   desc: {
-    ar: 'خطوات بالترتيب للحاجات اللي بتحصل مرة كل فترة وبننسى نعملها صح. علّم على القايمة لما تخلّصها.',
+    ar: 'خطوات مرتّبة للأمور التي تحدث من حين لآخر وننسى تنفيذها بشكل صحيح. علّم القائمة عندما تتمها.',
     en: 'Ordered steps for things that happen now and then and are easy to get wrong. Tick a checklist when you finish it.'
   },
-  doneLabel: { ar: 'عملت القايمة دي', en: 'I did this checklist' },
+  doneLabel: { ar: 'أتممت هذه القائمة', en: 'I did this checklist' },
   items: [
     L('cl-new-pc', 20,
       ["إعداد جهاز كمبيوتر جديد", "Setting up a new PC"],

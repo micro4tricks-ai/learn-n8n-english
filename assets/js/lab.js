@@ -12,58 +12,58 @@
   // ======================= workflow viewer =======================
   // what each common node does, for the step-by-step explanation
   var NODE = {
-    webhook: ['⚡', 'بيستقبل طلب HTTP من برّه (فورم، تطبيق، خدمة تانية) ويبدأ التشغيل.', 'Receives an HTTP request from outside (a form, an app, another service) and starts the run.'],
-    scheduleTrigger: ['⏰', 'بيشغّل الـ Workflow لوحده في مواعيد ثابتة.', 'Runs the workflow by itself on a schedule.'],
-    cron: ['⏰', 'بيشغّل الـ Workflow لوحده في مواعيد ثابتة.', 'Runs the workflow by itself on a schedule.'],
-    manualTrigger: ['▶', 'بيبدأ لما تدوس Execute بإيدك (للتجربة).', 'Starts when you click Execute (for testing).'],
-    formTrigger: ['📝', 'بيعرض فورم من n8n نفسه، وكل إرسال بيبدأ تشغيل.', 'Shows a form hosted by n8n; each submission starts a run.'],
-    errorTrigger: ['⚠️', 'بيشتغل لما Workflow تاني يقع، عشان تتنبّه أو تسجّل الخطأ.', 'Runs when another workflow fails, so you can alert or log it.'],
-    chatTrigger: ['💬', 'بيستقبل رسايل شات ويبدأ التشغيل مع كل رسالة.', 'Receives chat messages and starts a run for each one.'],
-    set: ['✏️', 'بيضيف أو يعدّل حقول في البيانات.', 'Adds or changes fields in the data.'],
-    code: ['{ }', 'بيشغّل كود JavaScript أو Python على الـ items.', 'Runs JavaScript or Python code on the items.'],
-    if: ['🔀', 'بيفحص شرط ويبعت البيانات لفرع «صح» أو «غلط».', 'Checks a condition and sends the data to the true or false branch.'],
-    switch: ['🔀', 'بيوزّع البيانات على فروع كتير حسب قيمة.', 'Routes the data to several branches by a value.'],
-    filter: ['⛃', 'بيسيب الـ items اللي بتحقق الشرط بس.', 'Keeps only the items that match a condition.'],
-    merge: ['⛙', 'بيجمع بيانات من فرعين في فرع واحد.', 'Combines data from two branches into one.'],
-    splitInBatches: ['🔁', 'بيقسم الـ items لدفعات ويلف عليهم واحدة واحدة.', 'Splits the items into batches and loops over them.'],
-    splitOut: ['⇶', 'بيحوّل array جوه item لـ items منفصلة.', 'Turns an array inside an item into separate items.'],
-    aggregate: ['Σ', 'بيجمع items كتير في item واحد.', 'Combines many items into one.'],
-    wait: ['⏳', 'بيستنى وقت معيّن أو لحد ما حاجة تحصل.', 'Waits for a time or until something happens.'],
-    httpRequest: ['🌐', 'بيكلّم أي API: يجيب أو يبعت بيانات.', 'Calls any API to get or send data.'],
-    respondToWebhook: ['↩️', 'بيرد على اللي بعت الطلب للـ Webhook.', 'Replies to whoever sent the webhook request.'],
-    googleSheets: ['📊', 'بيقرا أو يكتب صفوف في Google Sheets.', 'Reads or writes rows in Google Sheets.'],
-    gmail: ['✉️', 'بيبعت أو يقرا إيميلات Gmail.', 'Sends or reads Gmail messages.'],
-    emailSend: ['✉️', 'بيبعت إيميل عن طريق SMTP.', 'Sends an email over SMTP.'],
-    telegram: ['✈️', 'بيبعت رسالة أو ملف على Telegram.', 'Sends a message or a file on Telegram.'],
-    slack: ['#', 'بيبعت رسالة على Slack.', 'Sends a message on Slack.'],
-    postgres: ['🗄', 'بينفّذ استعلام على PostgreSQL.', 'Runs a query on PostgreSQL.'],
-    mySql: ['🗄', 'بينفّذ استعلام على MySQL.', 'Runs a query on MySQL.'],
-    airtable: ['▦', 'بيقرا أو يكتب سجلات في Airtable.', 'Reads or writes Airtable records.'],
-    notion: ['▤', 'بيقرا أو يكتب صفحات وقواعد بيانات Notion.', 'Reads or writes Notion pages and databases.'],
-    dateTime: ['📅', 'بيحوّل ويحسب التواريخ.', 'Formats and computes dates.'],
-    noOp: ['○', 'مبيعملش حاجة، مجرد علامة في الرسمة.', 'Does nothing; a marker in the diagram.'],
-    executeWorkflow: ['↪', 'بيشغّل Workflow تاني (sub-workflow).', 'Runs another workflow (a sub-workflow).'],
-    stickyNote: ['🗒', 'ملاحظة مكتوبة في الرسمة.', 'A note on the canvas.'],
-    agent: ['🤖', 'وكيل ذكاء اصطناعي: بيفكّر ويختار الأدوات اللي يستخدمها عشان يرد.', 'An AI agent: it reasons and picks the tools to use to answer.'],
-    chainLlm: ['🧠', 'بيبعت برومبت لموديل لغة ويرجّع رده.', 'Sends a prompt to a language model and returns its reply.'],
-    lmChatOpenAi: ['🧠', 'موديل اللغة اللي الوكيل بيفكّر بيه (OpenAI).', 'The language model the agent thinks with (OpenAI).'],
-    lmChatAnthropic: ['🧠', 'موديل اللغة اللي الوكيل بيفكّر بيه (Anthropic Claude).', 'The language model the agent thinks with (Anthropic Claude).'],
-    lmChatGoogleGemini: ['🧠', 'موديل اللغة اللي الوكيل بيفكّر بيه (Google Gemini).', 'The language model the agent thinks with (Google Gemini).'],
-    memoryBufferWindow: ['💾', 'ذاكرة المحادثة: آخر رسايل عشان الوكيل يفتكر السياق.', 'Chat memory: the last messages so the agent keeps the context.'],
-    toolHttpRequest: ['🛠', 'أداة للوكيل: بيكلّم API لما يحتاج معلومة.', 'A tool for the agent: calls an API when it needs information.'],
+    webhook: ['⚡', 'يستقبل طلب HTTP من الخارج (نموذج أو تطبيق أو خدمة أخرى) ويبدأ التشغيل.', 'Receives an HTTP request from outside (a form, an app, another service) and starts the run.'],
+    scheduleTrigger: ['⏰', 'يشغّل الـ Workflow تلقائياً في مواعيد ثابتة.', 'Runs the workflow by itself on a schedule.'],
+    cron: ['⏰', 'يشغّل الـ Workflow تلقائياً في مواعيد ثابتة.', 'Runs the workflow by itself on a schedule.'],
+    manualTrigger: ['▶', 'يبدأ عندما تضغط Execute بنفسك (للتجربة).', 'Starts when you click Execute (for testing).'],
+    formTrigger: ['📝', 'يعرض نموذجاً من n8n نفسه، وكل إرسال يبدأ تشغيلاً.', 'Shows a form hosted by n8n; each submission starts a run.'],
+    errorTrigger: ['⚠️', 'يعمل عندما يفشل Workflow آخر، لتنبّهك أو تسجّل الخطأ.', 'Runs when another workflow fails, so you can alert or log it.'],
+    chatTrigger: ['💬', 'يستقبل رسائل الدردشة ويبدأ التشغيل مع كل رسالة.', 'Receives chat messages and starts a run for each one.'],
+    set: ['✏️', 'يضيف حقولاً في البيانات أو يعدّلها.', 'Adds or changes fields in the data.'],
+    code: ['{ }', 'يشغّل كود JavaScript أو Python على الـ items.', 'Runs JavaScript or Python code on the items.'],
+    if: ['🔀', 'يفحص شرطاً ويرسل البيانات إلى فرع «صحيح» أو «خطأ».', 'Checks a condition and sends the data to the true or false branch.'],
+    switch: ['🔀', 'يوزّع البيانات على فروع عديدة حسب قيمة.', 'Routes the data to several branches by a value.'],
+    filter: ['⛃', 'يُبقي فقط الـ items التي تحقق الشرط.', 'Keeps only the items that match a condition.'],
+    merge: ['⛙', 'يجمع البيانات من فرعين في فرع واحد.', 'Combines data from two branches into one.'],
+    splitInBatches: ['🔁', 'يقسّم الـ items إلى دفعات ويمر عليها واحدة واحدة.', 'Splits the items into batches and loops over them.'],
+    splitOut: ['⇶', 'يحوّل array داخل item إلى items منفصلة.', 'Turns an array inside an item into separate items.'],
+    aggregate: ['Σ', 'يجمع items كثيرة في item واحد.', 'Combines many items into one.'],
+    wait: ['⏳', 'ينتظر وقتاً محدداً أو حتى يحدث شيء ما.', 'Waits for a time or until something happens.'],
+    httpRequest: ['🌐', 'يتصل بأي API: يجلب البيانات أو يرسلها.', 'Calls any API to get or send data.'],
+    respondToWebhook: ['↩️', 'يرد على من أرسل الطلب إلى الـ Webhook.', 'Replies to whoever sent the webhook request.'],
+    googleSheets: ['📊', 'يقرأ صفوفاً في Google Sheets أو يكتبها.', 'Reads or writes rows in Google Sheets.'],
+    gmail: ['✉️', 'يرسل رسائل Gmail أو يقرؤها.', 'Sends or reads Gmail messages.'],
+    emailSend: ['✉️', 'يرسل بريداً عن طريق SMTP.', 'Sends an email over SMTP.'],
+    telegram: ['✈️', 'يرسل رسالة أو ملفاً على Telegram.', 'Sends a message or a file on Telegram.'],
+    slack: ['#', 'يرسل رسالة على Slack.', 'Sends a message on Slack.'],
+    postgres: ['🗄', 'ينفّذ استعلاماً على PostgreSQL.', 'Runs a query on PostgreSQL.'],
+    mySql: ['🗄', 'ينفّذ استعلاماً على MySQL.', 'Runs a query on MySQL.'],
+    airtable: ['▦', 'يقرأ السجلات في Airtable أو يكتبها.', 'Reads or writes Airtable records.'],
+    notion: ['▤', 'يقرأ صفحات Notion وقواعد بياناته أو يكتبها.', 'Reads or writes Notion pages and databases.'],
+    dateTime: ['📅', 'يحوّل التواريخ ويحسبها.', 'Formats and computes dates.'],
+    noOp: ['○', 'لا يفعل شيئاً، مجرد علامة في الرسم.', 'Does nothing; a marker in the diagram.'],
+    executeWorkflow: ['↪', 'يشغّل Workflow آخر (sub-workflow).', 'Runs another workflow (a sub-workflow).'],
+    stickyNote: ['🗒', 'ملاحظة مكتوبة في الرسم.', 'A note on the canvas.'],
+    agent: ['🤖', 'وكيل ذكاء اصطناعي: يفكّر ويختار الأدوات التي يستخدمها ليرد.', 'An AI agent: it reasons and picks the tools to use to answer.'],
+    chainLlm: ['🧠', 'يرسل برومبت إلى نموذج لغوي ويعيد رده.', 'Sends a prompt to a language model and returns its reply.'],
+    lmChatOpenAi: ['🧠', 'النموذج اللغوي الذي يفكّر به الوكيل (OpenAI).', 'The language model the agent thinks with (OpenAI).'],
+    lmChatAnthropic: ['🧠', 'النموذج اللغوي الذي يفكّر به الوكيل (Anthropic Claude).', 'The language model the agent thinks with (Anthropic Claude).'],
+    lmChatGoogleGemini: ['🧠', 'النموذج اللغوي الذي يفكّر به الوكيل (Google Gemini).', 'The language model the agent thinks with (Google Gemini).'],
+    memoryBufferWindow: ['💾', 'ذاكرة المحادثة: آخر الرسائل ليتذكر الوكيل السياق.', 'Chat memory: the last messages so the agent keeps the context.'],
+    toolHttpRequest: ['🛠', 'أداة للوكيل: يتصل بـ API عندما يحتاج إلى معلومة.', 'A tool for the agent: calls an API when it needs information.'],
     toolCode: ['🛠', 'أداة للوكيل مكتوبة بالكود.', 'A tool for the agent written in code.'],
     vectorStoreInMemory: ['📚', 'مخزن vectors للبحث في مستنداتك (RAG).', 'A vector store to search your documents (RAG).'],
-    outputParserStructured: ['🧾', 'بيجبر رد الموديل يطلع JSON بشكل محدد.', 'Forces the model reply into a fixed JSON shape.']
+    outputParserStructured: ['🧾', 'يجبر رد النموذج على أن يكون JSON بشكل محدد.', 'Forces the model reply into a fixed JSON shape.']
   };
   function num(v, d){ v = Number(v); return isFinite(v) ? v : (d || 0); }
   function short(type){ return String(type || '').split('.').pop(); }
   function info(type){
     var k = short(type), n = NODE[k];
     if(!n){
-      if(/trigger$/i.test(k)) return ['⚡', 'بيبدأ التشغيل لما حدث يحصل في الخدمة دي.', 'Starts a run when an event happens in this service.'];
+      if(/trigger$/i.test(k)) return ['⚡', 'يبدأ التشغيل عند وقوع حدث في هذه الخدمة.', 'Starts a run when an event happens in this service.'];
       if(/^tool/i.test(k)) return ['🛠', 'أداة للوكيل.', 'A tool for the agent.'];
-      if(/^lmChat|^lm/i.test(k)) return ['🧠', 'موديل لغة.', 'A language model.'];
-      return ['◆', 'نود بتتعامل مع خدمة أو بيانات.', 'A node that works with a service or data.'];
+      if(/^lmChat|^lm/i.test(k)) return ['🧠', 'نموذج لغوي.', 'A language model.'];
+      return ['◆', 'عقدة تتعامل مع خدمة أو بيانات.', 'A node that works with a service or data.'];
     }
     return n;
   }
@@ -74,7 +74,7 @@
   function parseWorkflow(text){
     var j = typeof text === 'string' ? JSON.parse(text) : text;
     for(var i = 0; i < 3 && j && !j.nodes && j.workflow; i++) j = j.workflow;
-    if(!j || !Array.isArray(j.nodes)) throw new Error(B('ده مش JSON بتاع Workflow: مفيش `nodes`.', 'This is not workflow JSON: there are no `nodes`.'));
+    if(!j || !Array.isArray(j.nodes)) throw new Error(B('هذا ليس JSON لـ Workflow: لا يوجد `nodes`.', 'This is not workflow JSON: there are no `nodes`.'));
     // the JSON can come from anyone (a pasted file, a template): names and types become text, positions and sizes numbers
     j.nodes = j.nodes.filter(function(n){ return n && typeof n === 'object'; }).map(function(n){
       var p = Array.isArray(n.position) ? n.position : [0, 0];
@@ -111,13 +111,13 @@
     var nodes = wf.nodes.filter(function(n){ return short(n.type) !== 'stickyNote'; });
     nodes.forEach(function(n){ names[n.name] = n; });
     function add(l, ar, en){ res.push([l, { ar: ar, en: en }]); }
-    if(!nodes.some(isTrigger)) add('warn', 'مفيش Trigger: الـ Workflow ده مش هيشتغل لوحده غير لو اتنادى من Workflow تاني.', 'No trigger: this workflow will not run by itself unless another workflow calls it.');
+    if(!nodes.some(isTrigger)) add('warn', 'لا يوجد Trigger: لن يعمل هذا الـ Workflow من تلقاء نفسه إلا إذا استدعاه Workflow آخر.', 'No trigger: this workflow will not run by itself unless another workflow calls it.');
     // secrets typed into parameters
     nodes.forEach(function(n){
       (function walk(o, key){
         if(o == null) return;
         if(typeof o === 'string'){
-          if(SECRET.test(o) || (SECRET_KEY.test(key || '') && o.length >= 6 && o.charAt(0) !== '=')) add('bad', 'في «' + n.name + '» فيه مفتاح أو باسورد مكتوب في النود نفسها. أي حد يشوف الـ JSON هيشوفه: حطّه في Credentials.', 'In «' + n.name + '» a key or password is typed into the node itself. Anyone who sees the JSON sees it: put it in Credentials.');
+          if(SECRET.test(o) || (SECRET_KEY.test(key || '') && o.length >= 6 && o.charAt(0) !== '=')) add('bad', 'في «' + n.name + '» يوجد مفتاح أو كلمة سر مكتوبة في العقدة نفسها. سيراها كل من يطّلع على الـ JSON: ضعها في Credentials.', 'In «' + n.name + '» a key or password is typed into the node itself. Anyone who sees the JSON sees it: put it in Credentials.');
           return;
         }
         if(typeof o === 'object'){
@@ -126,24 +126,24 @@
         }
       })(n.parameters, '');
       if(short(n.type) === 'webhook' && (!n.parameters || !n.parameters.authentication || n.parameters.authentication === 'none'))
-        add('warn', '«' + n.name + '» Webhook مفتوح لأي حد يعرف الرابط. فعّل Authentication (Header Auth مثلًا) أو اتأكد من توقيع الطلب.', '«' + n.name + '» is a webhook open to anyone with the link. Turn on Authentication (Header Auth, say) or verify a request signature.');
-      if(n.disabled) add('tip', '«' + n.name + '» متوقفة (disabled). لو مش محتاجها امسحها عشان الرسمة تفضل واضحة.', '«' + n.name + '» is disabled. If you do not need it, delete it to keep the diagram clear.');
+        add('warn', '«' + n.name + '» Webhook مفتوح لكل من يعرف الرابط. فعّل Authentication (مثل Header Auth) أو تحقق من توقيع الطلب.', '«' + n.name + '» is a webhook open to anyone with the link. Turn on Authentication (Header Auth, say) or verify a request signature.');
+      if(n.disabled) add('tip', '«' + n.name + '» متوقفة (disabled). إن لم تكن بحاجة إليها فاحذفها ليبقى الرسم واضحاً.', '«' + n.name + '» is disabled. If you do not need it, delete it to keep the diagram clear.');
       if(/\d$/.test(n.name) || n.name === n.type || ['HTTP Request', 'Code', 'Edit Fields', 'Set', 'IF', 'If', 'Switch', 'Merge', 'Webhook'].indexOf(n.name) !== -1 && nodes.filter(function(x){ return short(x.type) === short(n.type); }).length > 1)
-        add('tip', 'غيّر اسم «' + n.name + '» لاسم بيقول بيعمل إيه (زي «Get customer»): الأخطاء والـ Expressions بتبقى أوضح.', 'Rename «' + n.name + '» to say what it does (like «Get customer»): errors and expressions read better.');
-      if(short(n.type) === 'httpRequest' && !n.retryOnFail) add('tip', '«' + n.name + '»: فعّل Retry On Fail من الإعدادات؛ الـ APIs بتقع أحيانًا لثواني.', '«' + n.name + '»: turn on Retry On Fail in the settings; APIs fail for a few seconds sometimes.');
+        add('tip', 'غيّر اسم «' + n.name + '» إلى اسم يدل على وظيفتها (مثل «Get customer»): تصبح الأخطاء والـ Expressions أوضح.', 'Rename «' + n.name + '» to say what it does (like «Get customer»): errors and expressions read better.');
+      if(short(n.type) === 'httpRequest' && !n.retryOnFail) add('tip', '«' + n.name + '»: فعّل Retry On Fail من الإعدادات؛ الـ APIs تتعطل أحياناً لثوانٍ.', '«' + n.name + '»: turn on Retry On Fail in the settings; APIs fail for a few seconds sometimes.');
       var code = n.parameters && (n.parameters.jsCode || n.parameters.pythonCode);
-      if(code && code.split('\n').length > 80) add('tip', '«' + n.name + '» فيها كود طويل (' + code.split('\n').length + ' سطر). قسّمه على نودات أو Sub-workflow عشان يبقى أسهل في الصيانة.', '«' + n.name + '» holds long code (' + code.split('\n').length + ' lines). Split it into nodes or a sub-workflow so it is easier to maintain.');
+      if(code && code.split('\n').length > 80) add('tip', '«' + n.name + '» فيها كود طويل (' + code.split('\n').length + ' سطر). قسّمه على عدة عقد أو Sub-workflow لتسهل صيانته.', '«' + n.name + '» holds long code (' + code.split('\n').length + ' lines). Split it into nodes or a sub-workflow so it is easier to maintain.');
     });
     // nodes nothing connects to
     var linked = {};
     E.forEach(function(e){ linked[e.from] = 1; linked[e.to] = 1; });
-    nodes.forEach(function(n){ if(!linked[n.name] && nodes.length > 1) add('warn', '«' + n.name + '» مش متوصلة بأي نود، فمش هتشتغل.', '«' + n.name + '» is not connected to anything, so it never runs.'); });
-    E.forEach(function(e){ if(!names[e.to] && !wf.nodes.some(function(n){ return n.name === e.to; })) add('bad', 'فيه وصلة لنود اسمها «' + e.to + '» مش موجودة.', 'A connection points to a node named «' + e.to + '» that does not exist.'); });
+    nodes.forEach(function(n){ if(!linked[n.name] && nodes.length > 1) add('warn', '«' + n.name + '» غير متصلة بأي عقدة، فلن تعمل.', '«' + n.name + '» is not connected to anything, so it never runs.'); });
+    E.forEach(function(e){ if(!names[e.to] && !wf.nodes.some(function(n){ return n.name === e.to; })) add('bad', 'يوجد توصيل إلى عقدة اسمها «' + e.to + '» غير موجودة.', 'A connection points to a node named «' + e.to + '» that does not exist.'); });
     var handles = (wf.settings && wf.settings.errorWorkflow) || nodes.some(function(n){ return short(n.type) === 'errorTrigger' || n.onError || n.continueOnFail; });
-    if(!handles && nodes.length > 2) add('warn', 'مفيش معالجة أخطاء: لو خطوة وقعت محدش هيعرف. اعمل Error Workflow (Error Trigger ← تنبيه) واختاره من Settings.', 'No error handling: if a step fails, nobody finds out. Make an error workflow (Error Trigger → alert) and pick it in Settings.');
-    if(wf.pinData && Object.keys(wf.pinData).length) add('warn', 'الـ JSON فيه بيانات مثبّتة (pinData) — ممكن تكون بيانات عملاء حقيقية. امسحها قبل ما تشارك الـ Workflow.', 'The JSON contains pinned data (pinData), which may be real customer data. Remove it before you share the workflow.');
-    if(nodes.length > 40) add('tip', 'الـ Workflow كبير (' + nodes.length + ' نود). قسّمه على Sub-workflows بـ Execute Workflow.', 'This workflow is large (' + nodes.length + ' nodes). Split it into sub-workflows with Execute Workflow.');
-    if(!res.some(function(r){ return r[0] !== 'tip'; })) res.unshift(['ok', { ar: 'مفيش مشاكل مهمة 👍', en: 'No important problems 👍' }]);
+    if(!handles && nodes.length > 2) add('warn', 'لا توجد معالجة للأخطاء: إذا فشلت خطوة فلن يعلم أحد. أنشئ Error Workflow (Error Trigger ← تنبيه) واختره من Settings.', 'No error handling: if a step fails, nobody finds out. Make an error workflow (Error Trigger → alert) and pick it in Settings.');
+    if(wf.pinData && Object.keys(wf.pinData).length) add('warn', 'في الـ JSON بيانات مثبّتة (pinData) — ربما تكون بيانات عملاء حقيقية. احذفها قبل مشاركة الـ Workflow.', 'The JSON contains pinned data (pinData), which may be real customer data. Remove it before you share the workflow.');
+    if(nodes.length > 40) add('tip', 'الـ Workflow كبير (' + nodes.length + ' عقدة). قسّمه إلى Sub-workflows باستخدام Execute Workflow.', 'This workflow is large (' + nodes.length + ' nodes). Split it into sub-workflows with Execute Workflow.');
+    if(!res.some(function(r){ return r[0] !== 'tip'; })) res.unshift(['ok', { ar: 'لا توجد مشاكل مهمة 👍', en: 'No important problems 👍' }]);
     return res;
   }
   // the steps in run order: from the triggers along the main connections
@@ -164,9 +164,9 @@
       var i = info(n.type), branch = '';
       if(short(n.type) === 'if' && outs.length){
         var t = outs.filter(function(e){ return e.out === 0; }).map(function(e){ return e.to; }), f = outs.filter(function(e){ return e.out === 1; }).map(function(e){ return e.to; });
-        branch = B(' لو الشرط صح ← ' + (t.join('، ') || '—') + '، ولو غلط ← ' + (f.join('، ') || '—') + '.', ' If true → ' + (t.join(', ') || '—') + '; if false → ' + (f.join(', ') || '—') + '.');
+        branch = B(' إذا تحقق الشرط ← ' + (t.join('، ') || '—') + '، وإلا ← ' + (f.join('، ') || '—') + '.', ' If true → ' + (t.join(', ') || '—') + '; if false → ' + (f.join(', ') || '—') + '.');
       }
-      if(subs.length) branch += B(' ومتوصّل بيه: ', ' Connected to it: ') + subs.map(function(e){ return e.from; }).join(B('، ', ', ')) + '.';
+      if(subs.length) branch += B(' ومتصل به: ', ' Connected to it: ') + subs.map(function(e){ return e.from; }).join(B('، ', ', ')) + '.';
       return { n: n, icon: i[0], text: B(i[1], i[2]) + branch };
     });
   }
@@ -216,7 +216,7 @@
     var wf = null, box = null, view = null, sel = -1;
     el.innerHTML =
       '<div class="cat-tabs wf-samples">' + (sec.samples || []).map(function(s){ return '<button type="button" class="cat-tab" data-sample="' + s.id + '">' + esc(L(s.t)) + '</button>'; }).join('') + '</div>' +
-      '<details class="wf-paste"><summary>' + esc(B('الصق JSON بتاعك', 'Paste your own JSON')) + '</summary>' +
+      '<details class="wf-paste"><summary>' + esc(B('الصق الـ JSON الخاص بك', 'Paste your own JSON')) + '</summary>' +
       '<textarea class="lab-code" rows="6" dir="ltr" spellcheck="false" placeholder="{ &quot;nodes&quot;: [ … ], &quot;connections&quot;: { … } }" aria-label="' + esc(B('JSON الـ Workflow', 'Workflow JSON')) + '"></textarea>' +
       '<div class="jr-actions"><button type="button" class="link-btn" data-show>' + esc(B('اعرضه', 'Show it')) + '</button></div></details>' +
       '<p class="acct-msg" role="alert" data-err></p><div class="wf-out-box" hidden></div>';
@@ -231,16 +231,16 @@
       wf.nodes.forEach(function(n){ Object.keys(n.credentials || {}).forEach(function(k){ creds.push(k + (n.credentials[k].name ? ' (' + n.credentials[k].name + ')' : '')); }); });
       out.hidden = false;
       out.innerHTML = '<h3 class="sub-h">' + esc(title || wf.name || B('Workflow', 'Workflow')) + ' <span class="sub-note">· ' +
-        esc(B(wf.nodes.filter(function(n){ return short(n.type) !== 'stickyNote'; }).length + ' نود', wf.nodes.filter(function(n){ return short(n.type) !== 'stickyNote'; }).length + ' nodes')) + '</span></h3>' +
+        esc(B(wf.nodes.filter(function(n){ return short(n.type) !== 'stickyNote'; }).length + ' عقدة', wf.nodes.filter(function(n){ return short(n.type) !== 'stickyNote'; }).length + ' nodes')) + '</span></h3>' +
         '<div class="wf-canvas"><div class="wf-zoom" role="group" aria-label="' + esc(B('التكبير', 'Zoom')) + '"><button type="button" data-z="in" aria-label="' + esc(B('كبّر', 'Zoom in')) + '">+</button><button type="button" data-z="out" aria-label="' + esc(B('صغّر', 'Zoom out')) + '">−</button><button type="button" data-z="fit">' + esc(B('الكل', 'Fit')) + '</button></div>' +
-        '<svg class="wf-svg" dir="ltr" role="img" aria-label="' + esc(B('رسمة الـ Workflow', 'Workflow diagram')) + '" viewBox="' + box.join(' ') + '">' + d.svg + '</svg></div>' +
+        '<svg class="wf-svg" dir="ltr" role="img" aria-label="' + esc(B('رسم الـ Workflow', 'Workflow diagram')) + '" viewBox="' + box.join(' ') + '">' + d.svg + '</svg></div>' +
         '<div class="wf-detail" aria-live="polite"></div>' +
-        '<div class="learn-grid wf-info"><div class="md-card"><h3>' + esc(B('بيعمل إيه خطوة بخطوة', 'What it does, step by step')) + '</h3><ol class="wf-steps">' +
+        '<div class="learn-grid wf-info"><div class="md-card"><h3>' + esc(B('ماذا يفعل خطوة بخطوة', 'What it does, step by step')) + '</h3><ol class="wf-steps">' +
         st.map(function(s){ return '<li><b>' + esc(s.icon) + ' ' + esc(s.n.name) + '</b> — ' + esc(s.text) + '</li>'; }).join('') + '</ol>' +
         (creds.length ? '<p class="sub-note">' + esc(B('بيستخدم Credentials: ', 'Uses credentials: ')) + '<span dir="ltr">' + esc(creds.join(', ')) + '</span></p>' : '') + '</div>' +
         '<div class="md-card"><h3>' + esc(B('الفحص', 'Checks')) + '</h3><ul class="wf-lint">' + ls.map(function(r){ return '<li class="' + r[0] + '">' + icons[r[0]] + ' ' + S.inline(r[1]) + '</li>'; }).join('') + '</ul>' +
         '<div class="jr-actions"><button type="button" class="ghost-btn" data-copyjson>' + esc(B('انسخ JSON للاستيراد في n8n', 'Copy JSON to import into n8n')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-ton8n>📤 ' + esc(B('افتحه في n8n بتاعي', 'Open it in my n8n')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-ton8n>📤 ' + esc(B('افتحه في n8n الخاص بي', 'Open it in my n8n')) + '</button>' +
         '<button type="button" class="ghost-btn" data-tovs>💻 VS Code</button></div></div></div>';
       bindPan(out.querySelector('.wf-svg'));
     }
@@ -308,11 +308,11 @@
     var grid = el.querySelector('.tpl-grid'), msg = el.querySelector('[data-msg]'), token = 0;
     function search(q){
       var my = ++token;
-      msg.textContent = B('بيدوّر…', 'Searching…');
+      msg.textContent = B('يجري البحث…', 'Searching…');
       fetch('https://api.n8n.io/templates/search?rows=12&page=1&search=' + encodeURIComponent(q)).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }).then(function(j){
         if(my !== token) return;
         var list = j.workflows || [];
-        msg.textContent = B('لقينا ' + (j.totalWorkflows || list.length) + ' قالب — دي أول ' + list.length + '.', (j.totalWorkflows || list.length) + ' templates found — here are the first ' + list.length + '.');
+        msg.textContent = B('وجدنا ' + (j.totalWorkflows || list.length) + ' قالب — هذه أول ' + list.length + '.', (j.totalWorkflows || list.length) + ' templates found — here are the first ' + list.length + '.');
         grid.innerHTML = list.map(function(w){
           var nodes = (w.nodes || []).map(function(n){ return n.displayName || short(n.name); }).filter(function(x, i, a){ return x && a.indexOf(x) === i; }).slice(0, 6);
           return '<article class="md-card"><h3 dir="auto">' + esc(w.name) + '</h3><div class="lib-badges">' +
@@ -323,7 +323,7 @@
         }).join('');
       }).catch(function(){
         if(my !== token) return;
-        msg.textContent = B('مقدرناش نوصل لمكتبة القوالب دلوقتي. اتأكد من النت وجرّب تاني.', 'Could not reach the template library right now. Check your connection and try again.');
+        msg.textContent = B('تعذّر الوصول إلى مكتبة القوالب الآن. تأكد من الاتصال بالإنترنت وجرّب مرة أخرى.', 'Could not reach the template library right now. Check your connection and try again.');
       });
     }
     el.querySelector('form').addEventListener('submit', function(e){ e.preventDefault(); var q = el.querySelector('input').value.trim(); if(q) search(q); });
@@ -334,7 +334,7 @@
       fetch('https://api.n8n.io/templates/workflows/' + encodeURIComponent(b.dataset.open)).then(function(r){ return r.json(); }).then(function(j){
         b.disabled = false;
         if(viewer) viewer.show(j, j.workflow && j.workflow.name);
-      }).catch(function(){ b.disabled = false; S.toast(B('مقدرناش نحمّل القالب.', 'Could not load the template.')); });
+      }).catch(function(){ b.disabled = false; S.toast(B('تعذّر تحميل القالب.', 'Could not load the template.')); });
     });
   });
 
@@ -401,11 +401,11 @@
     function solved(it){ var s = S.get('lab')['n8n-' + it.id]; return !!(s && !s.del && s.ok); }
     function short(v){ var s = JSON.stringify(v); return s.length > 160 ? s.slice(0, 159) + '…' : s; }
     var SETUP = {
-      ar: '- **أسرع طريقة:** ثبّت [Node.js](https://nodejs.org/) (الإصدار اللي n8n بيطلبه، حاليًا 24 أو أحدث)، وافتح الترمينال واكتب `npx n8n` واستنى لحد ما يقول إنه شغال على `http://localhost:5678`.\n- **بـ Docker:** `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`\n- أول مرة هيطلب منك تعمل حساب مالك، والحساب ده على جهازك بس.\n- لو المتصفح قال إن الموقع عايز يوصل لأجهزة وتطبيقات على جهازك أو شبكتك، دوس **Allow**: ده اللي بيخلّي الموقع يكلّم n8n بتاعك. Chrome وEdge وFirefox بيسمحوا بده، وSafari ساعات بيمنعه.\n- لو بتستخدم n8n Cloud اكتب عنوانه هنا (زي `https://اسمك.app.n8n.cloud`). الموقع بيكلّم بس n8n اللي على جهازك أو n8n Cloud.',
+      ar: '- **أسرع طريقة:** ثبّت [Node.js](https://nodejs.org/) (الإصدار الذي يطلبه n8n، حالياً 24 أو أحدث)، وافتح الطرفية واكتب `npx n8n` وانتظر حتى يخبرك بأنه يعمل على `http://localhost:5678`.\n- **بـ Docker:** `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`\n- في أول مرة سيطلب منك إنشاء حساب المالك، وهذا الحساب على جهازك فقط.\n- إذا قال المتصفح إن الموقع يريد الوصول إلى أجهزة وتطبيقات على جهازك أو شبكتك، فاضغط **Allow**: هذا ما يسمح للموقع بالتواصل مع n8n الخاص بك. يسمح Chrome وEdge وFirefox بذلك، وقد يمنعه Safari أحياناً.\n- إن كنت تستخدم n8n Cloud فاكتب عنوانه هنا (مثل `https://اسمك.app.n8n.cloud`). لا يتصل الموقع إلا بـ n8n على جهازك أو n8n Cloud.',
       en: '- **Quickest:** install [Node.js](https://nodejs.org/) (the version n8n asks for, currently 24 or newer), open a terminal, type `npx n8n` and wait until it says it is running on `http://localhost:5678`.\n- **With Docker:** `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`\n- The first time it asks you to create an owner account; that account lives on your computer only.\n- If the browser says the site wants to reach apps and devices on your computer or network, press **Allow**: that is what lets the site talk to your n8n. Chrome, Edge and Firefox allow it; Safari sometimes blocks it.\n- If you use n8n Cloud, type its address here (like `https://yourname.app.n8n.cloud`). The site only talks to an n8n on your computer or on n8n Cloud.'
     };
     var STEPS = {
-      ar: '1. دوس **افتح Workflow البداية**: بيتنسخ ويفتح n8n. دوس على اللوحة الفاضية واضغط `Ctrl+V`.\n2. كمّل النود المطلوبة واحفظ (`Ctrl+S`).\n3. **تجربة سريعة:** دوس **Execute workflow** في n8n (الـ Webhook بيستنى طلب واحد)، وبعدين **جرّب حالة** هنا. كرّر لكل حالة.\n4. **التصحيح الكامل:** فعّل الـ Workflow (زرار **Publish** في n8n 2، أو **Active** في الإصدارات الأقدم) ودوس **صحّح كل الحالات**.',
+      ar: '1. اضغط **افتح Workflow البداية**: يُنسخ ويُفتح n8n. اضغط على اللوحة الفارغة ثم `Ctrl+V`.\n2. أكمل العقدة المطلوبة واحفظ (`Ctrl+S`).\n3. **تجربة سريعة:** اضغط **Execute workflow** في n8n (ينتظر الـ Webhook طلباً واحداً)، ثم **جرّب حالة** هنا. كرّر لكل حالة.\n4. **التصحيح الكامل:** فعّل الـ Workflow (زر **Publish** في n8n 2، أو **Active** في الإصدارات الأقدم) واضغط **صحّح كل الحالات**.',
       en: '1. Press **Open the starter workflow**: it is copied and n8n opens. Click the empty canvas and press `Ctrl+V`.\n2. Finish the node the task asks for and save (`Ctrl+S`).\n3. **Quick try:** press **Execute workflow** in n8n (the webhook waits for one request), then **Try one case** here. Repeat for each case.\n4. **Full check:** turn the workflow on (**Publish** in n8n 2, **Active** in older versions) and press **Check every case**.'
     };
     function paint(){
@@ -413,24 +413,24 @@
       el.innerHTML =
         '<div class="md-card n8n-setup"><h3>⚙️ ' + esc(B('شغّل n8n على جهازك واربطه بالموقع', 'Run n8n on your computer and connect it')) + '</h3>' +
         '<div class="md-body">' + S.md(SETUP) + '</div>' +
-        '<form class="lib-tools n8n-url"><label class="lib-search"><span>' + esc(B('عنوان n8n بتاعك:', 'Your n8n address:')) + '</span>' +
+        '<form class="lib-tools n8n-url"><label class="lib-search"><span>' + esc(B('عنوان n8n الخاص بك:', 'Your n8n address:')) + '</span>' +
         '<input type="url" dir="ltr" autocomplete="off" spellcheck="false" value="' + esc(base) + '" placeholder="http://localhost:5678"></label>' +
         '<button type="submit" class="link-btn">' + esc(B('احفظ واختبر الاتصال', 'Save and test the connection')) + '</button></form>' +
         '<p class="sub-note" data-conn aria-live="polite"></p></div>' +
         '<div class="lab-head"><label class="lib-filter"><span>' + esc(B('التمرين:', 'Exercise:')) + '</span><select data-pick>' +
         items.map(function(it, i){ return '<option value="' + i + '"' + (it === cur ? ' selected' : '') + '>' + (solved(it) ? '✓ ' : '') + (i + 1) + '. ' + esc(L(it.t)) + '</option>'; }).join('') +
-        '</select></label><span class="lab-prog">' + esc(B('حلّيت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length)) + '</span></div>' +
+        '</select></label><span class="lab-prog">' + esc(B('حللت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length)) + '</span></div>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(n / items.length * 100) + '%"></div></div>' +
         '<div class="md-card lab-task"><div class="md-top"><h3>' + esc(L(cur.t)) + '</h3>' + X.lvl(cur.lvl) + '</div><div class="md-body">' + S.md(cur.task) + '</div>' +
-        '<p class="sub-note">' + esc(B('العنوان اللي الموقع بيبعتله:', 'The address the site sends to:')) + ' <code data-url>POST ' + esc(base + '/webhook/' + cur.path) + '</code></p>' +
-        '<div class="sql-wrap"><table class="num-table n8n-cases" dir="ltr"><tr><th>#</th><th>' + esc(B('اللي هيتبعت (body)', 'Sent (body)')) + '</th><th>' + esc(B('الرد لازم يبقى فيه', 'The reply must hold')) + '</th></tr>' +
+        '<p class="sub-note">' + esc(B('العنوان الذي يرسل إليه الموقع:', 'The address the site sends to:')) + ' <code data-url>POST ' + esc(base + '/webhook/' + cur.path) + '</code></p>' +
+        '<div class="sql-wrap"><table class="num-table n8n-cases" dir="ltr"><tr><th>#</th><th>' + esc(B('البيانات المرسلة (body)', 'Sent (body)')) + '</th><th>' + esc(B('يجب أن يحتوي الرد على', 'The reply must hold')) + '</th></tr>' +
         cur.cases.map(function(c, i){ return '<tr data-case="' + i + '"><td>' + (i + 1) + '</td><td><code>' + esc(short(c[0])) + '</code></td><td><code>' + esc(short(c[1])) + '</code></td></tr>'; }).join('') + '</table></div></div>' +
-        '<details class="ans n8n-steps"><summary>' + esc(B('إزاي أحل وأصحّح؟', 'How do I solve and check it?')) + '</summary><div class="md-body">' + S.md(STEPS) + '</div></details>' +
+        '<details class="ans n8n-steps"><summary>' + esc(B('كيف أحل وأصحّح؟', 'How do I solve and check it?')) + '</summary><div class="md-body">' + S.md(STEPS) + '</div></details>' +
         '<div class="jr-actions"><button type="button" class="link-btn" data-start>📋 ' + esc(B('افتح Workflow البداية في n8n', 'Open the starter workflow in n8n')) + '</button>' +
         '<button type="button" class="ghost-btn" data-one>🧪 ' + esc(B('جرّب حالة (وضع Test)', 'Try one case (test mode)')) + '</button>' +
         '<button type="button" class="ghost-btn" data-all>▶ ' + esc(B('صحّح كل الحالات (بعد Publish)', 'Check every case (after Publish)')) + '</button></div>' +
         '<div class="lab-result" aria-live="polite"></div><pre class="lab-out" dir="ltr" hidden></pre>' +
-        '<details class="ans lab-sol"><summary>' + esc(B('اعرض الحل (بعد ما تحاول)', 'Show the solution (after you try)')) + '</summary>' +
+        '<details class="ans lab-sol"><summary>' + esc(B('اعرض الحل (بعد المحاولة)', 'Show the solution (after you try)')) + '</summary>' +
         '<div class="jr-actions"><button type="button" class="ghost-btn" data-sol>📤 ' + esc(B('افتح الحل في n8n', 'Open the solution in n8n')) + '</button>' +
         '<button type="button" class="ghost-btn" data-solvs>💻 VS Code</button></div>' +
         '<pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(solText(cur)) + '</code></pre></details>';
@@ -453,22 +453,22 @@
     function pass(){
       if(!solved(cur)) S.setItem('lab', 'n8n-' + cur.id, { ok: 1 });
       var i = items.indexOf(cur), n = items.filter(solved).length;
-      result(true, B('✓ n8n بتاعك جاوب صح على كل الحالات! ', '✓ Your n8n answered every case right! ') + (i < items.length - 1 ? B('روح للتمرين اللي بعده.', 'Move on to the next exercise.') : B('خلّصت كل التمارين 🎉', 'You finished every exercise 🎉')));
+      result(true, B('✓ أجاب n8n الخاص بك إجابة صحيحة عن كل الحالات! ', '✓ Your n8n answered every case right! ') + (i < items.length - 1 ? B('انتقل إلى التمرين التالي.', 'Move on to the next exercise.') : B('أتممت كل التمارين 🎉', 'You finished every exercise 🎉')));
       var sel = el.querySelector('[data-pick]'); if(sel) sel.options[i].textContent = '✓ ' + (i + 1) + '. ' + L(cur.t);
-      el.querySelector('.lab-prog').textContent = B('حلّيت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length);
+      el.querySelector('.lab-prog').textContent = B('حللت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length);
       el.querySelector('.progress-fill').style.width = Math.round(n / items.length * 100) + '%';
     }
     // why a request failed, in words: n8n down, or up but the webhook is not listening
     function explain(r, test){
       if(!r.net){
         var m = r.data && typeof r.data === 'object' ? (r.data.message || '') + (r.data.hint ? '\n' + r.data.hint : '') : String(r.data || '');
-        return Promise.resolve(B('n8n رد بخطأ ', 'n8n answered with error ') + r.status + (m ? ':\n' + m : '') + (r.status === 500 ? B('\nغالبًا فيه نود وقعت: افتح Executions في n8n وشوف الرسالة.', '\nA node probably failed: open Executions in n8n and read the message.') : ''));
+        return Promise.resolve(B('رد n8n بخطأ ', 'n8n answered with error ') + r.status + (m ? ':\n' + m : '') + (r.status === 500 ? B('\nغالباً توقفت إحدى العقد: افتح Executions في n8n واقرأ الرسالة.', '\nA node probably failed: open Executions in n8n and read the message.') : ''));
       }
-      if(r.timeout) return Promise.resolve(B('n8n مردّش في 20 ثانية.', 'n8n did not answer within 20 seconds.'));
+      if(r.timeout) return Promise.resolve(B('لم يرد n8n خلال 20 ثانية.', 'n8n did not answer within 20 seconds.'));
       return S.n8n.ping().then(function(up){
-        if(!up) return B('مش قادرين نوصل لـ n8n على ', 'Could not reach n8n at ') + S.n8n.base() + B('. اتأكد إنه شغال وإن العنوان صح، ولو المتصفح سألك عن الوصول لجهازك أو شبكتك دوس Allow.', '. Check it is running and the address is right, and if the browser asks about reaching your computer or network, press Allow.');
-        return test ? B('n8n شغال، بس الـ Webhook مش مستني طلب: دوس Execute workflow في n8n الأول (كل ضغطة = حالة واحدة)، واتأكد إن الـ path هو ', 'n8n is running, but the webhook is not waiting for a request: press Execute workflow in n8n first (one press = one case), and check the path is ') + cur.path
-          : B('n8n شغال، بس الـ Webhook ده مش متسجّل: اعمل Publish للـ Workflow (أو فعّله)، واتأكد إن الـ path هو ', 'n8n is running, but this webhook is not registered: publish (or activate) the workflow, and check the path is ') + cur.path;
+        if(!up) return B('تعذّر الوصول إلى n8n على ', 'Could not reach n8n at ') + S.n8n.base() + B('. تأكد من أنه يعمل ومن صحة العنوان، وإذا سألك المتصفح عن الوصول إلى جهازك أو شبكتك فاضغط Allow.', '. Check it is running and the address is right, and if the browser asks about reaching your computer or network, press Allow.');
+        return test ? B('n8n يعمل، لكن الـ Webhook لا ينتظر طلباً: اضغط Execute workflow في n8n أولاً (كل ضغطة = حالة واحدة)، وتأكد من أن الـ path هو ', 'n8n is running, but the webhook is not waiting for a request: press Execute workflow in n8n first (one press = one case), and check the path is ') + cur.path
+          : B('n8n يعمل، لكن هذا الـ Webhook غير مسجَّل: اعمل Publish للـ Workflow (أو فعّله)، وتأكد من أن الـ path هو ', 'n8n is running, but this webhook is not registered: publish (or activate) the workflow, and check the path is ') + cur.path;
       });
     }
     function runCase(i, test){
@@ -481,13 +481,13 @@
       });
     }
     function runAll(){
-      result(true, B('بيصحّح…', 'Checking…')); el.querySelector('.lab-result').className = 'lab-result';
+      result(true, B('يجري التصحيح…', 'Checking…')); el.querySelector('.lab-result').className = 'lab-result';
       output('');
       var lines = [], bad = 0, i = 0;
       (function next(){
         if(i >= cur.cases.length){
           output(lines.join('\n'));
-          if(!bad) pass(); else result(false, B(bad + ' من ' + cur.cases.length + ' حالات مش صح. قارن رد n8n بالمتوقع تحت.', bad + ' of ' + cur.cases.length + ' cases are wrong. Compare n8n\'s reply with the expected one below.'));
+          if(!bad) pass(); else result(false, B(bad + ' من ' + cur.cases.length + ' حالات غير صحيحة. قارن رد n8n بالمتوقع أدناه.', bad + ' of ' + cur.cases.length + ' cases are wrong. Compare n8n\'s reply with the expected one below.'));
           return;
         }
         runCase(i, false).then(function(r){
@@ -501,27 +501,27 @@
     function runOne(){
       var done = tried[cur.id] = tried[cur.id] || {};
       var i = 0; while(i < cur.cases.length - 1 && done[i]) i++;
-      result(true, B('بيبعت الحالة ' + (i + 1) + '…', 'Sending case ' + (i + 1) + '…')); el.querySelector('.lab-result').className = 'lab-result';
+      result(true, B('يرسل الحالة ' + (i + 1) + '…', 'Sending case ' + (i + 1) + '…')); el.querySelector('.lab-result').className = 'lab-result';
       runCase(i, true).then(function(r){
         if(r.fatal){ result(false, r.msg); return; }
         output((r.ok ? '✓ ' : '✗ ') + r.msg);
-        if(!r.ok){ result(false, B('الحالة ' + (i + 1) + ' مش صح. عدّل، ودوس Execute workflow تاني وجرّب.', 'Case ' + (i + 1) + ' is wrong. Fix it, press Execute workflow again and retry.')); return; }
+        if(!r.ok){ result(false, B('الحالة ' + (i + 1) + ' غير صحيحة. عدّل، ثم اضغط Execute workflow مرة أخرى وجرّب.', 'Case ' + (i + 1) + ' is wrong. Fix it, press Execute workflow again and retry.')); return; }
         done[i] = true;
         var left = cur.cases.filter(function(_, k){ return !done[k]; }).length;
         if(!left){ pass(); return; }
-        result(true, B('الحالة ' + (i + 1) + ' صح ✓ دوس Execute workflow في n8n تاني وجرّب الحالة اللي بعدها (فاضل ' + left + ').', 'Case ' + (i + 1) + ' is right ✓ Press Execute workflow in n8n again and try the next case (' + left + ' left).'));
+        result(true, B('الحالة ' + (i + 1) + ' صحيحة ✓ اضغط Execute workflow في n8n مرة أخرى وجرّب الحالة التالية (بقي ' + left + ').', 'Case ' + (i + 1) + ' is right ✓ Press Execute workflow in n8n again and try the next case (' + left + ' left).'));
       });
     }
     el.addEventListener('submit', function(e){
       if(!e.target.classList.contains('n8n-url')) return;
       e.preventDefault();
       var input = e.target.querySelector('input'), msg = el.querySelector('[data-conn]');
-      if(!S.n8n.setBase(input.value)){ msg.textContent = B('العنوان لازم يبقى على جهازك (زي http://localhost:5678) أو n8n Cloud (زي https://اسمك.app.n8n.cloud).', 'The address must be on your computer (like http://localhost:5678) or n8n Cloud (like https://yourname.app.n8n.cloud).'); return; }
+      if(!S.n8n.setBase(input.value)){ msg.textContent = B('يجب أن يكون العنوان على جهازك (مثل http://localhost:5678) أو على n8n Cloud (مثل https://اسمك.app.n8n.cloud).', 'The address must be on your computer (like http://localhost:5678) or n8n Cloud (like https://yourname.app.n8n.cloud).'); return; }
       input.value = S.n8n.base();
-      msg.textContent = B('بيختبر…', 'Testing…');
+      msg.textContent = B('يجري الاختبار…', 'Testing…');
       el.querySelector('[data-url]').textContent = 'POST ' + S.n8n.base() + '/webhook/' + cur.path;
       S.n8n.ping().then(function(up){
-        msg.textContent = up ? B('✓ n8n شغال على ', '✓ n8n is running at ') + S.n8n.base() : B('✗ مفيش رد من ', '✗ No answer from ') + S.n8n.base() + B('. اتأكد إن n8n شغال، ولو المتصفح سألك عن الوصول لجهازك دوس Allow.', '. Check n8n is running, and if the browser asks about reaching your computer, press Allow.');
+        msg.textContent = up ? B('✓ n8n يعمل على ', '✓ n8n is running at ') + S.n8n.base() : B('✗ لا يوجد رد من ', '✗ No answer from ') + S.n8n.base() + B('. تأكد من أن n8n يعمل، وإذا سألك المتصفح عن الوصول إلى جهازك فاضغط Allow.', '. Check n8n is running, and if the browser asks about reaching your computer, press Allow.');
       });
     });
     el.addEventListener('click', function(e){
@@ -560,7 +560,7 @@
       // a fresh worker in the sandboxed runner frame (sandbox.js): the code can't reach this site's storage or sign-in
       if(!blobUrl) blobUrl = workerSrc();
       var w = window.SANDBOX.worker({ src: blobUrl }), done = false;
-      var t = setTimeout(function(){ if(done) return; done = true; w.terminate(); resolve({ ok: false, timeout: true, error: B('الكود أخد أكتر من ' + (ms / 1000) + ' ثواني ووقفناه. غالبًا فيه loop مش بيخلص.', 'The code took more than ' + (ms / 1000) + ' seconds and was stopped. There is probably a loop that never ends.'), logs: [] }); }, ms);
+      var t = setTimeout(function(){ if(done) return; done = true; w.terminate(); resolve({ ok: false, timeout: true, error: B('استغرق الكود أكثر من ' + (ms / 1000) + ' ثوانٍ فأوقفناه. غالباً توجد حلقة لا تنتهي.', 'The code took more than ' + (ms / 1000) + ' seconds and was stopped. There is probably a loop that never ends.'), logs: [] }); }, ms);
       w.onmessage = function(e){ if(done) return; done = true; clearTimeout(t); w.terminate(); resolve(e.data); };
       w.onerror = function(e){ if(done) return; done = true; clearTimeout(t); w.terminate(); resolve({ ok: false, error: e.message, logs: [] }); e.preventDefault(); };
       w.postMessage(msg);
@@ -586,7 +586,7 @@
     return ra.every(function(x, i){ return x === rb[i]; });
   }
   function table(r){
-    if(!r) return '<p class="sub-note">' + esc(B('الاستعلام اتنفّذ ومرجعش صفوف.', 'The query ran and returned no rows.')) + '</p>';
+    if(!r) return '<p class="sub-note">' + esc(B('نُفّذ الاستعلام ولم يُرجع أي صفوف.', 'The query ran and returned no rows.')) + '</p>';
     return '<div class="sql-wrap"><table class="num-table sql-table" dir="ltr"><tr>' + r.columns.map(function(c){ return '<th>' + esc(c) + '</th>'; }).join('') + '</tr>' +
       r.values.slice(0, 200).map(function(v){ return '<tr>' + v.map(function(x){ return '<td>' + esc(x === null ? 'NULL' : x) + '</td>'; }).join('') + '</tr>'; }).join('') + '</table></div>' +
       '<p class="sub-note">' + esc(B(r.values.length + ' صف', r.values.length + (r.values.length === 1 ? ' row' : ' rows'))) + '</p>';
@@ -608,48 +608,48 @@
       var n = items.filter(solved).length;
       el.innerHTML = '<div class="lab-head"><label class="lib-filter"><span>' + esc(B('التحدي:', 'Challenge:')) + '</span><select data-pick>' +
         items.map(function(it, i){ return '<option value="' + i + '"' + (it === cur ? ' selected' : '') + '>' + (solved(it) ? '✓ ' : '') + (i + 1) + '. ' + esc(L(it.t)) + '</option>'; }).join('') +
-        '</select></label><span class="lab-prog">' + esc(B('حلّيت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length)) + '</span></div>' +
+        '</select></label><span class="lab-prog">' + esc(B('حللت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length)) + '</span></div>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(n / items.length * 100) + '%"></div></div>' +
         '<div class="md-card lab-task"><div class="md-top"><h3>' + esc(L(cur.t)) + '</h3>' + X.lvl(cur.lvl) + '</div><div class="md-body">' + S.md(cur.task) + '</div>' +
         (lang === 'sql' ? '<details class="ans"><summary>' + esc(B('الجداول', 'The tables')) + '</summary><pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(sec.schema.filter(function(s){ return /^CREATE/.test(s); }).join('\n')) + '</code></pre></details>' : '') + '</div>' +
-        (lang === 'expr' ? '<label class="lab-lbl">' + esc(B('البيانات (الـ items اللي داخلة، JSON):', 'The data (incoming items, JSON):')) + '<textarea class="lab-code input" rows="4" dir="ltr" spellcheck="false">' + esc(JSON.stringify(cur.input || [{}], null, 2)) + '</textarea></label>' : '') +
+        (lang === 'expr' ? '<label class="lab-lbl">' + esc(B('البيانات (الـ items الداخلة، JSON):', 'The data (incoming items, JSON):')) + '<textarea class="lab-code input" rows="4" dir="ltr" spellcheck="false">' + esc(JSON.stringify(cur.input || [{}], null, 2)) + '</textarea></label>' : '') +
         '<label class="lab-lbl">' + esc(lang === 'expr' ? B('الـ Expression:', 'The expression:') : B('الكود:', 'The code:')) +
         '<textarea class="lab-code main" rows="' + (lang === 'expr' ? 2 : lang === 'sql' ? 5 : 10) + '" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off">' + esc(draftOf(cur)) + '</textarea></label>' +
         '<div class="jr-actions"><button type="button" class="link-btn" data-run>▶ ' + esc(B('شغّل', 'Run')) + ' <kbd>Ctrl+Enter</kbd></button>' +
-        '<button type="button" class="ghost-btn" data-check>✓ ' + esc(B('اتأكد من الحل', 'Check')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-check>✓ ' + esc(B('تأكد من الحل', 'Check')) + '</button>' +
         '<button type="button" class="ghost-btn" data-reset>' + esc(B('ابدأ من الأول', 'Start over')) + '</button>' +
-        (lang === 'sql' ? '<button type="button" class="ghost-btn" data-resetdb>' + esc(B('رجّع البيانات', 'Reset data')) + '</button>' : '') +
+        (lang === 'sql' ? '<button type="button" class="ghost-btn" data-resetdb>' + esc(B('استعد البيانات', 'Reset data')) + '</button>' : '') +
         (lang !== 'expr' ? '<button type="button" class="ghost-btn" data-tovs>💻 VS Code</button>' : '') + '</div>' +
         '<div class="lab-result" aria-live="polite"></div><pre class="lab-out" dir="ltr" hidden></pre><div class="lab-table"></div>' +
-        '<details class="ans lab-sol"><summary>' + esc(B('اعرض الحل (بعد ما تحاول)', 'Show the solution (after you try)')) + '</summary><pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(cur.solution) + '</code></pre></details>';
+        '<details class="ans lab-sol"><summary>' + esc(B('اعرض الحل (بعد المحاولة)', 'Show the solution (after you try)')) + '</summary><pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(cur.solution) + '</code></pre></details>';
     }
     function result(ok, text){ var r = el.querySelector('.lab-result'); r.className = 'lab-result jr-result ' + (ok ? 'pass' : 'fail'); r.textContent = text; }
     function output(text, isErr){ var o = el.querySelector('.lab-out'); o.hidden = !text; o.textContent = text || ''; o.classList.toggle('err', !!isErr); }
     function pass(){
       if(!solved(cur)) S.setItem('lab', cur.id, { ok: 1 });
-      result(true, B('✓ حل صح! ', '✓ Correct! ') + (items.indexOf(cur) < items.length - 1 ? B('روح للتحدي اللي بعده.', 'Move on to the next challenge.') : B('خلّصت كل تحديات القسم ده 🎉', 'You finished every challenge in this section 🎉')));
+      result(true, B('✓ الحل صحيح! ', '✓ Correct! ') + (items.indexOf(cur) < items.length - 1 ? B('انتقل إلى التحدي التالي.', 'Move on to the next challenge.') : B('أتممت كل تحديات هذا القسم 🎉', 'You finished every challenge in this section 🎉')));
       var sel = el.querySelector('[data-pick]'); if(sel) sel.options[items.indexOf(cur)].textContent = '✓ ' + (items.indexOf(cur) + 1) + '. ' + L(cur.t);
       var prog = el.querySelector('.lab-prog'), n = items.filter(solved).length;
-      if(prog) prog.textContent = B('حلّيت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length);
+      if(prog) prog.textContent = B('حللت ' + n + ' من ' + items.length, 'Solved ' + n + ' of ' + items.length);
       var f = el.querySelector('.progress-fill'); if(f) f.style.width = Math.round(n / items.length * 100) + '%';
     }
     function run(check){
       saveDraft();
       var code = el.querySelector('.lab-code.main').value;
-      el.querySelector('.lab-result').className = 'lab-result'; el.querySelector('.lab-result').textContent = B('بيشتغل…', 'Running…');
+      el.querySelector('.lab-result').className = 'lab-result'; el.querySelector('.lab-result').textContent = B('يجري التشغيل…', 'Running…');
       el.querySelector('.lab-table').innerHTML = '';
       if(lang === 'expr'){
         var items0;
         try{ items0 = JSON.parse(el.querySelector('.lab-code.input').value); if(!Array.isArray(items0)) items0 = [items0]; }
-        catch(e){ result(false, B('الـ JSON بتاع البيانات فيه غلطة: ', 'The data JSON has an error: ') + e.message); return; }
+        catch(e){ result(false, B('في JSON البيانات خطأ: ', 'The data JSON has an error: ') + e.message); return; }
         runJS({ kind: 'expr', code: code, items: items0 }, 4000).then(function(r){
-          if(!r.ok){ output(r.error, true); result(false, B('الـ Expression فيها خطأ.', 'The expression has an error.')); return; }
+          if(!r.ok){ output(r.error, true); result(false, B('في الـ Expression خطأ.', 'The expression has an error.')); return; }
           output(r.text + '\n\n// ' + B('النوع: ', 'type: ') + r.type);
           if(!check){ el.querySelector('.lab-result').textContent = ''; return; }
           // the check uses the challenge's own data, so editing the data box can't fake a pass
           runJS({ kind: 'expr', code: code, items: cur.input || [{}] }, 4000).then(function(r2){
             var ok = r2.ok && (cur.match ? new RegExp(cur.match).test(String(r2.value)) : canon(r2.value) === canon(cur.expect));
-            if(ok) pass(); else result(false, B('لسه مش مطابق. المتوقع: ', 'Not matching yet. Expected: ') + (cur.match ? B('نص بالشكل ', 'text shaped like ') + cur.match : JSON.stringify(cur.expect)) + B(' — نتيجتك: ', ' — yours: ') + (r2.ok ? JSON.stringify(r2.value) : r2.error));
+            if(ok) pass(); else result(false, B('غير مطابق بعد. المتوقع: ', 'Not matching yet. Expected: ') + (cur.match ? B('نص بالشكل ', 'text shaped like ') + cur.match : JSON.stringify(cur.expect)) + B(' — نتيجتك: ', ' — yours: ') + (r2.ok ? JSON.stringify(r2.value) : r2.error));
           });
         });
         return;
@@ -657,25 +657,25 @@
       if(lang === 'js'){
         runJS({ kind: 'js', code: code, tests: check ? cur.tests.map(function(t){ return t[0]; }) : [] }, 3000).then(function(r){
           output((r.logs || []).join('\n') + (r.ok ? '' : ((r.logs || []).length ? '\n' : '') + '⛔ ' + r.error), !r.ok);
-          if(!r.ok){ result(false, r.timeout ? r.error : B('الكود فيه خطأ، اقرا الرسالة تحت.', 'The code has an error; read the message below.')); return; }
-          if(!check){ el.querySelector('.lab-result').textContent = (r.logs || []).length ? '' : B('اتنفّذ من غير ما يطبع حاجة. استخدم console.log عشان تشوف قيم.', 'It ran without printing anything. Use console.log to see values.'); return; }
+          if(!r.ok){ result(false, r.timeout ? r.error : B('في الكود خطأ، اقرأ الرسالة أدناه.', 'The code has an error; read the message below.')); return; }
+          if(!check){ el.querySelector('.lab-result').textContent = (r.logs || []).length ? '' : B('نُفّذ دون أي مخرجات. استخدم console.log لترى القيم.', 'It ran without printing anything. Use console.log to see values.'); return; }
           var bad = [];
           cur.tests.forEach(function(t, i){
             var got = r.results[i];
-            if(!got || got.e || canon(got.v) !== canon(t[1])) bad.push(t[0] + ' → ' + B('المتوقع ', 'expected ') + JSON.stringify(t[1]) + B('، طلع ', ', got ') + (got ? (got.e || JSON.stringify(got.v)) : '?'));
+            if(!got || got.e || canon(got.v) !== canon(t[1])) bad.push(t[0] + ' → ' + B('المتوقع ', 'expected ') + JSON.stringify(t[1]) + B('، وظهر ', ', got ') + (got ? (got.e || JSON.stringify(got.v)) : '?'));
           });
-          if(!bad.length) pass(); else { result(false, B('فيه ' + bad.length + ' من ' + cur.tests.length + ' حالات مش صح.', bad.length + ' of ' + cur.tests.length + ' cases are wrong.')); output(bad.join('\n'), true); }
+          if(!bad.length) pass(); else { result(false, B('يوجد ' + bad.length + ' من ' + cur.tests.length + ' حالات غير صحيحة.', bad.length + ' of ' + cur.tests.length + ' cases are wrong.')); output(bad.join('\n'), true); }
         });
         return;
       }
       if(lang === 'py'){
         runPy(code, function(s){ el.querySelector('.lab-result').textContent = s; }).then(function(r){
           output((r.out || '') + (r.ok ? '' : (r.out ? '\n' : '') + '⛔ ' + r.error), !r.ok);
-          if(!r.ok){ result(false, B('الكود فيه خطأ، اقرا الرسالة تحت.', 'The code has an error; read the message below.')); return; }
+          if(!r.ok){ result(false, B('في الكود خطأ، اقرأ الرسالة أدناه.', 'The code has an error; read the message below.')); return; }
           el.querySelector('.lab-result').textContent = '';
           if(!check) return;
           if(String(r.out || '').trim() === String(cur.out).trim()) pass();
-          else result(false, B('اللي اتطبع مش مطابق. المتوقع:\n', 'The printed output does not match. Expected:\n') + cur.out);
+          else result(false, B('المخرجات غير مطابقة. المتوقع:\n', 'The printed output does not match. Expected:\n') + cur.out);
         });
         return;
       }
@@ -684,7 +684,7 @@
           if(!db) db = freshDb(SQL, sec.schema);
           var mine;
           try{ var res = db.exec(code); mine = res[res.length - 1]; }
-          catch(e){ output('⛔ ' + e.message, true); result(false, B('الاستعلام فيه خطأ.', 'The query has an error.')); return; }
+          catch(e){ output('⛔ ' + e.message, true); result(false, B('في الاستعلام خطأ.', 'The query has an error.')); return; }
           output('');
           el.querySelector('.lab-table').innerHTML = table(mine);
           el.querySelector('.lab-result').className = 'lab-result'; el.querySelector('.lab-result').textContent = '';
@@ -694,8 +694,8 @@
           try{ ra = a.exec(code); ra = ra[ra.length - 1]; rb = b.exec(cur.solution); rb = rb[rb.length - 1]; }catch(e){ result(false, e.message); return; }
           finally{ a.close(); b.close(); }
           if(sameResult(ra, rb, /order\s+by/i.test(cur.solution))) pass();
-          else { result(false, B('النتيجة مش مطابقة لنتيجة الحل. النتيجة المتوقعة:', 'The result does not match the solution. The expected result:')); el.querySelector('.lab-table').innerHTML += '<h4 class="sub-h">' + esc(B('المتوقع', 'Expected')) + '</h4>' + table(rb); }
-        }, function(){ result(false, B('مقدرناش نحمّل SQLite. اتأكد من النت وجرّب تاني.', 'Could not load SQLite. Check your connection and try again.')); });
+          else { result(false, B('النتيجة لا تطابق نتيجة الحل. النتيجة المتوقعة:', 'The result does not match the solution. The expected result:')); el.querySelector('.lab-table').innerHTML += '<h4 class="sub-h">' + esc(B('المتوقع', 'Expected')) + '</h4>' + table(rb); }
+        }, function(){ result(false, B('تعذّر تحميل SQLite. تأكد من الاتصال بالإنترنت وجرّب مرة أخرى.', 'Could not load SQLite. Check your connection and try again.')); });
       }
     }
     el.addEventListener('click', function(e){
@@ -704,7 +704,7 @@
       if(b.hasAttribute('data-run')) run(false);
       else if(b.hasAttribute('data-check')) run(true);
       else if(b.hasAttribute('data-reset')){ delete drafts[cur.id]; lsSet('site_lab_draft', drafts); paint(); }
-      else if(b.hasAttribute('data-resetdb')){ if(db){ db.close(); db = null; } S.toast(B('البيانات رجعت زي الأول.', 'The data is back to the start.')); }
+      else if(b.hasAttribute('data-resetdb')){ if(db){ db.close(); db = null; } S.toast(B('استُعيدت البيانات كما كانت.', 'The data is back to the start.')); }
       else if(b.hasAttribute('data-tovs')){ saveDraft(); S.openInEditor(el.querySelector('.lab-code.main').value, { js: 'js', py: 'py', sql: 'sql' }[lang], 'lab-' + cur.id); }
     });
     el.addEventListener('change', function(e){ if(e.target.hasAttribute('data-pick')){ saveDraft(); cur = items[Number(e.target.value)]; paint(); } });

@@ -11,7 +11,7 @@ SECTIONS.add({
   title: { ar: 'اعرض أي Workflow وافحصه', en: 'View and check any workflow' },
   nav: { ar: 'عارض الـ Workflow', en: 'Workflow viewer' },
   desc: {
-    ar: 'الصق JSON أي Workflow (من n8n: اختار النودات أو كل الـ Workflow ← Ctrl+C) أو افتح مثال. هترسمه رسمة تقدر تكبّرها وتحركها، وتشرح كل خطوة بتعمل إيه، وتفحصه: أسرار مكتوبة في النودات، Webhook من غير حماية، نودات مش متوصلة، ومن غير معالجة أخطاء. كل ده جوه المتصفح بتاعك: الـ JSON مش بيتبعت لأي مكان.',
+    ar: 'الصق JSON أي Workflow (من n8n: حدّد العقد أو كل الـ Workflow ← Ctrl+C) أو افتح مثالاً. سيرسمه رسماً يمكنك تكبيره وتحريكه، ويشرح ما تفعله كل خطوة، ويفحصه: أسرار مكتوبة في العقد، وWebhook بلا حماية، وعقد غير متصلة، وغياب معالجة الأخطاء. كل ذلك داخل متصفحك: لا يُرسل الـ JSON إلى أي مكان.',
     en: 'Paste any workflow JSON (in n8n: select the nodes or the whole workflow → Ctrl+C) or open a sample. It is drawn as a diagram you can zoom and move, each step is explained, and it is checked: secrets typed into nodes, unprotected webhooks, unconnected nodes, no error handling. All of it runs in your browser: the JSON is not sent anywhere.'
   },
   samples: [
@@ -82,17 +82,17 @@ SECTIONS.add({
   title: { ar: 'مكتبة قوالب n8n الرسمية', en: 'The official n8n template library' },
   nav: { ar: 'القوالب', en: 'Templates' },
   desc: {
-    ar: 'دوّر في آلاف القوالب اللي على n8n.io، وافتح أي قالب هنا كرسمة وشوف خطواته وفحصه قبل ما تستورده. ابحث بالإنجليزي: telegram، invoice، AI agent… (البحث بيوصل لـ api.n8n.io مباشرة.)',
+    ar: 'ابحث في آلاف القوالب على n8n.io، وافتح أي قالب هنا على شكل رسم وشاهد خطواته وفحصه قبل استيراده. ابحث بالإنجليزية: telegram، invoice، AI agent… (يتصل البحث بـ api.n8n.io مباشرة.)',
     en: 'Search the thousands of templates on n8n.io, and open any of them here as a diagram with its steps and checks before you import it. Search in English: telegram, invoice, AI agent… (The search goes straight to api.n8n.io.)'
   }
 });
 
 SECTIONS.add({
   page: 'lab', id: 'expr', order: 3, type: 'playground', lang: 'expr', kind: 'ch',
-  title: { ar: 'تدريب Expressions بتاعة n8n', en: 'n8n expressions practice' },
+  title: { ar: 'تدريب على Expressions في n8n', en: 'n8n expressions practice' },
   nav: { ar: 'Expressions', en: 'Expressions' },
   desc: {
-    ar: 'اكتب Expression زي اللي بتكتبها في أي حقل في n8n، على بيانات item جاهزة (تقدر تعدّلها). فيه `$json` و`$input` و`$now` (Luxon) وأشهر الدوال الإضافية زي `.extractDomain()` و`.sum()` و`$ifEmpty()`. ده محاكي تقريبي للتدريب، والنتيجة النهائية دايمًا جرّبها في n8n نفسه.',
+    ar: 'اكتب Expression مثل التي تكتبها في أي حقل في n8n، على بيانات item جاهزة (يمكنك تعديلها). تتوفر `$json` و`$input` و`$now` (Luxon) وأشهر الدوال الإضافية مثل `.extractDomain()` و`.sum()` و`$ifEmpty()`. هذا محاكٍ تقريبي للتدريب، أما النتيجة النهائية فجرّبها دائماً في n8n نفسه.',
     en: 'Write an expression the way you would in any n8n field, on ready item data (you can edit it). You get `$json`, `$input`, `$now` (Luxon) and the common extra functions such as `.extractDomain()`, `.sum()` and `$ifEmpty()`. This is an approximate simulator for practice; always confirm the final result in n8n itself.'
   },
   items: [
@@ -129,10 +129,10 @@ SECTIONS.add({
 
 SECTIONS.add({
   page: 'lab', id: 'js', order: 4, type: 'playground', lang: 'js', kind: 'ch',
-  title: { ar: 'JavaScript لنود Code', en: 'JavaScript for the Code node' },
+  title: { ar: 'JavaScript لعقدة Code', en: 'JavaScript for the Code node' },
   nav: { ar: 'JavaScript', en: 'JavaScript' },
   desc: {
-    ar: 'تحديات بتتكرر في شغل n8n الحقيقي: تنضيف بيانات، تجميع، وتحويل لشكل الـ items. اكتب الدالة ودوس «شغّل» (Ctrl+Enter) عشان تشوف الـ `console.log`، و«اتأكد من الحل» عشان تتجرّب على حالات اختبار. الكود بيشتغل في Worker معزول في المتصفح، وبيقف لوحده لو علّق.',
+    ar: 'تحديات تتكرر في أعمال n8n الحقيقية: تنظيف البيانات، وتجميعها، وتحويلها إلى شكل الـ items. اكتب الدالة واضغط «شغّل» (Ctrl+Enter) لترى مخرجات `console.log`، و«تأكد من الحل» لتُجرَّب على حالات اختبار. يعمل الكود في Worker معزول في المتصفح، ويتوقف تلقائياً إن علق.',
     en: 'Challenges that come up in real n8n work: cleaning data, grouping, and reshaping into items. Write the function and press «Run» (Ctrl+Enter) to see your `console.log` output, and «Check» to test it against cases. The code runs in an isolated worker in your browser and stops by itself if it hangs.'
   },
   items: [
@@ -180,7 +180,7 @@ SECTIONS.add({
   title: { ar: 'Python في المتصفح', en: 'Python in the browser' },
   nav: { ar: 'Python', en: 'Python' },
   desc: {
-    ar: 'Python حقيقي (CPython عن طريق Pyodide) شغّال جوه المتصفح. أول تشغيل بيحمّل حوالي 10 ميجا مرة واحدة وبعدين بيبقى سريع. المطلوب في كل تحدي إن اللي بيتطبع يطابق الناتج المتوقع.',
+    ar: 'Python حقيقي (CPython عبر Pyodide) يعمل داخل المتصفح. يحمّل أول تشغيل نحو 10 ميغابايت مرة واحدة ثم يصبح سريعاً. المطلوب في كل تحدٍّ أن تطابق المخرجات الناتج المتوقع.',
     en: 'Real Python (CPython through Pyodide) running in your browser. The first run downloads about 10 MB once, then it is quick. Each challenge passes when what you print matches the expected output.'
   },
   items: [
@@ -211,7 +211,7 @@ SECTIONS.add({
   title: { ar: 'SQL على قاعدة بيانات متجر', en: 'SQL on a shop database' },
   nav: { ar: 'SQL', en: 'SQL' },
   desc: {
-    ar: 'قاعدة بيانات SQLite حقيقية جوه المتصفح لمتجر صغير: `customers` و`products` و`orders` و`order_items`. اكتب الاستعلام وشغّله وشوف الجدول. الحل صح لما نتيجتك تطابق نتيجة الحل. تقدر تعدّل البيانات براحتك، وزرار «رجّع البيانات» بيرجّعها زي الأول.',
+    ar: 'قاعدة بيانات SQLite حقيقية داخل المتصفح لمتجر صغير: `customers` و`products` و`orders` و`order_items`. اكتب الاستعلام وشغّله وشاهد الجدول. الحل صحيح عندما تطابق نتيجتك نتيجة الحل. يمكنك تعديل البيانات كما تشاء، وزر «استعد البيانات» يعيدها كما كانت.',
     en: 'A real SQLite database in your browser for a small shop: `customers`, `products`, `orders` and `order_items`. Write the query, run it and see the table. You pass when your result matches the solution’s. Change the data as you like; «Reset data» puts it back.'
   },
   schema: [
@@ -256,10 +256,10 @@ SECTIONS.add({
 // tools/test_n8n_local.js imports every solution into a real n8n and runs the cases against it.
 SECTIONS.add({
   page: 'lab', id: 'n8n', order: 1.5, type: 'n8nlocal', kind: 'ch',
-  title: { ar: 'اختبر نفسك على n8n بتاعك', en: 'Test yourself on your own n8n' },
+  title: { ar: 'اختبر نفسك على n8n الخاص بك', en: 'Test yourself on your own n8n' },
   nav: { ar: 'n8n على جهازك', en: 'n8n on your computer' },
   desc: {
-    ar: 'شغّل n8n على جهازك واربطه بالموقع: كل تمرين بيديك Workflow بداية تفتحه في n8n بضغطة، تكمّله بإيدك، والموقع يبعتله بيانات حقيقية ويصحّح الرد. الاتصال بيحصل من المتصفح بتاعك لـ n8n بتاعك مباشرة: مفيش حاجة بتعدّي على أي سيرفر تاني.',
+    ar: 'شغّل n8n على جهازك واربطه بالموقع: يعطيك كل تمرين Workflow بداية تفتحه في n8n بضغطة، وتكمّله بيدك، ثم يرسل إليه الموقع بيانات حقيقية ويصحّح الرد. يتم الاتصال من متصفحك إلى n8n الخاص بك مباشرة: لا يمر شيء عبر أي خادم آخر.',
     en: 'Run n8n on your computer and connect it to the site: each exercise gives you a starter workflow that opens in n8n with one click; you finish it yourself, and the site sends it real data and checks the answer. The connection goes straight from your browser to your n8n: nothing passes through any other server.'
   },
   items: [

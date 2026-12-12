@@ -46,37 +46,37 @@
   document.body.appendChild(dlg);
 
   function renderBtn(){
-    btn.innerHTML = '<span class="acct-dot ' + (user ? (status === 'error' ? 'err' : 'on') : '') + '" aria-hidden="true"></span>' + (user ? T('حسابي') : T('سجّل دخول'));
-    btn.title = user ? TF('داخل بـ {e}', { e: user.email }) : T('احفظ تقدمك أونلاين');
+    btn.innerHTML = '<span class="acct-dot ' + (user ? (status === 'error' ? 'err' : 'on') : '') + '" aria-hidden="true"></span>' + (user ? T('حسابي') : T('سجّل الدخول'));
+    btn.title = user ? TF('مسجّل الدخول بـ {e}', { e: user.email }) : T('احفظ تقدمك على الإنترنت');
   }
   function statusLine(){
-    if(status === 'syncing') return T('بيزامن…');
-    if(status === 'error') return T('مش قادرين نوصل للسيرفر دلوقتي. تقدمك محفوظ على الجهاز ده، وهنزامن تاني لما النت يرجع.');
+    if(status === 'syncing') return T('تجري المزامنة…');
+    if(status === 'error') return T('تعذّر الوصول إلى الخادم الآن. تقدمك محفوظ على هذا الجهاز، وسنزامن مرة أخرى عند عودة الاتصال.');
     if(lastSync) return TF('آخر مزامنة: {t}', { t: new Date(lastSync).toLocaleTimeString(window.LANG === 'en' ? 'en-US' : 'ar-EG', { hour: '2-digit', minute: '2-digit' }) });
-    return T('لسه ما زامنّاش.');
+    return T('لم تتم المزامنة بعد.');
   }
   function render(){
     renderBtn();
     var h = '<button type="button" class="acct-x" data-a="close" aria-label="' + esc(T('إغلاق')) + '">✕</button><h3 id="acctTitle">' + T('حسابك') + '</h3>';
     if(user){
-      h += '<p>' + TF('داخل بـ {e}', { e: '<b>' + esc(user.email) + '</b>' }) + '</p>' +
+      h += '<p>' + TF('مسجّل الدخول بـ {e}', { e: '<b>' + esc(user.email) + '</b>' }) + '</p>' +
         '<p class="acct-status" role="status">' + esc(statusLine()) + '</p>' +
-        '<div class="acct-row"><button type="button" class="link-btn" data-a="sync">' + T('زامن دلوقتي') + '</button>' +
-        '<button type="button" class="ghost-btn" data-a="out">' + T('اخرج') + '</button></div>' +
-        '<p class="sub-note">' + T('لما تخرج، تقدمك بيفضل على الجهاز ده، ونسخته الأونلاين بتفضل محفوظة في حسابك.') + '</p>' + deleteBox() + '<p class="sub-note">' + privacyLink() + '</p>';
+        '<div class="acct-row"><button type="button" class="link-btn" data-a="sync">' + T('زامن الآن') + '</button>' +
+        '<button type="button" class="ghost-btn" data-a="out">' + T('تسجيل الخروج') + '</button></div>' +
+        '<p class="sub-note">' + T('عند تسجيل الخروج يبقى تقدمك على هذا الجهاز، وتظل نسخته على الإنترنت محفوظة في حسابك.') + '</p>' + deleteBox() + '<p class="sub-note">' + privacyLink() + '</p>';
     }else if(pendingEmail){
-      h += '<p>' + TF('بعتنا رابط دخول على {e}. افتح الإيميل ودوس على الرابط وهتدخل على طول. ولو الإيميل فيه كود أرقام، اكتبه هنا.', { e: '<b>' + esc(pendingEmail) + '</b>' }) + '</p>' +
-        '<form data-f="code"><label for="acctCode">' + T('الكود (لو وصلك)') + '</label>' +
+      h += '<p>' + TF('أرسلنا رابط دخول إلى {e}. افتح البريد واضغط على الرابط لتدخل مباشرة. وإن وجدت في الرسالة رمزاً من أرقام فاكتبه هنا.', { e: '<b>' + esc(pendingEmail) + '</b>' }) + '</p>' +
+        '<form data-f="code"><label for="acctCode">' + T('الرمز (إن وصلك)') + '</label>' +
         '<input id="acctCode" class="acct-in mono" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10" required>' +
         '<div class="acct-row"><button type="submit" class="link-btn">' + T('ادخل') + '</button>' +
-        '<button type="button" class="ghost-btn" data-a="back">' + T('غيّر الإيميل') + '</button></div></form>';
+        '<button type="button" class="ghost-btn" data-a="back">' + T('غيّر البريد') + '</button></div></form>';
     }else{
-      h += '<p>' + T('سجّل بالإيميل عشان تقدمك ونتايج اختباراتك تتحفظ أونلاين وتكمّل من أي جهاز. مفيش باسورد: هيوصلك رابط دخول على الإيميل.') + '</p>' +
-        '<form data-f="email"><label for="acctEmail">' + T('الإيميل') + '</label>' +
+      h += '<p>' + T('سجّل بالبريد الإلكتروني ليُحفظ تقدمك ونتائج اختباراتك على الإنترنت وتتابع من أي جهاز. لا توجد كلمة سر: سيصلك رابط دخول على بريدك.') + '</p>' +
+        '<form data-f="email"><label for="acctEmail">' + T('البريد الإلكتروني') + '</label>' +
         '<input id="acctEmail" class="acct-in" type="email" autocomplete="email" dir="ltr" required>' +
-        '<div class="acct-row"><button type="submit" class="link-btn">' + T('ابعت رابط الدخول') + '</button></div></form>' +
+        '<div class="acct-row"><button type="submit" class="link-btn">' + T('أرسل رابط الدخول') + '</button></div></form>' +
         '<p class="sub-note">' + esc(B('بإرسال الرابط توافق على حفظ بريدك وتقدمك كما تشرح ', 'By sending the link you agree that your email and progress are stored as described in the ')) + privacyLink() + '.</p>' +
-        '<p class="sub-note">' + T('الحساب اختياري. من غيره تقدمك بيتحفظ في المتصفح بس.') + '</p>';
+        '<p class="sub-note">' + T('الحساب اختياري. من دونه يُحفظ تقدمك في المتصفح فقط.') + '</p>';
     }
     h += '<p class="acct-msg" role="alert">' + esc(lastError) + '</p>';
     dlg.innerHTML = h;
@@ -122,7 +122,7 @@
     var f = dlg.querySelector('input'); if(f) f.focus();
   }
   function close(){ if(dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
-  function fail(e){ lastError = T('حصلت مشكلة:') + ' ' + ((e && e.message) || e); render(); }
+  function fail(e){ lastError = T('حدثت مشكلة:') + ' ' + ((e && e.message) || e); render(); }
 
   btn.addEventListener('click', open);
   dlg.addEventListener('click', function(e){
@@ -144,7 +144,7 @@
     lastError = '';
     if(f === 'email'){
       var email = dlg.querySelector('#acctEmail').value.trim();
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ lastError = T('اكتب إيميل صحيح.'); render(); return; }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ lastError = T('اكتب بريداً إلكترونياً صحيحاً.'); render(); return; }
       ready().then(function(c){ return c.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.href.split('#')[0] } }); }).then(function(r){
         if(r.error) return fail(r.error);
         pendingEmail = email; render();
@@ -154,7 +154,7 @@
     if(f === 'code'){
       var code = dlg.querySelector('#acctCode').value.replace(/\D/g, '');
       ready().then(function(c){ return c.auth.verifyOtp({ email: pendingEmail, token: code, type: 'email' }); }).then(function(r){
-        if(r.error){ lastError = T('الكود مش صح أو خلص وقته. جرّب تاني أو اطلب كود جديد.'); render(); return; }
+        if(r.error){ lastError = T('الرمز غير صحيح أو انتهت صلاحيته. جرّب مرة أخرى أو اطلب رمزاً جديداً.'); render(); return; }
         pendingEmail = '';
       }, fail);
     }
@@ -228,7 +228,7 @@
       status = 'ok'; lastSync = Date.now(); lastError = '';
     }, function(e){
       status = 'error';
-      if(e && e.message && navigator.onLine !== false) lastError = T('حصلت مشكلة:') + ' ' + e.message;
+      if(e && e.message && navigator.onLine !== false) lastError = T('حدثت مشكلة:') + ' ' + e.message;
     }).then(function(){
       busy = false;
       if(dlg.open) render(); else renderBtn();

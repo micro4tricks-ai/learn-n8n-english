@@ -144,7 +144,7 @@ const push = (k, t, s, u) => index[part].push([k, t, short(s), u]);
     const k = p[0].toLowerCase();
     if(said.has(k)) return;
     said.add(k);
-    deck.push({ id: 'wk:' + k, tr: 'english', t: p[0], m: { ar: p[1], en: s.id.toUpperCase() + ' · ' + m.t.en }, ex: '', c: { ar: 'إنجليزي الشغل ' + s.id.toUpperCase(), en: 'Workplace English ' + s.id.toUpperCase() } });
+    deck.push({ id: 'wk:' + k, tr: 'english', t: p[0], m: { ar: p[1], en: s.id.toUpperCase() + ' · ' + m.t.en }, ex: '', c: { ar: 'إنجليزية العمل ' + s.id.toUpperCase(), en: 'Workplace English ' + s.id.toUpperCase() } });
   })));
   secs.forEach(s => {
     if(!s.kind || !s.items) return;

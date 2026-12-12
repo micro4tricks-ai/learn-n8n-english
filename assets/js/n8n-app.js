@@ -13,9 +13,9 @@
     el.innerHTML = '<p class="section-desc" id="termsDesc"></p><div class="mode-row" id="modeRow"></div>' +
       '<div id="flashBox" class="flash-wrap" hidden><button type="button" class="flash" id="flashCard" aria-live="polite"></button><div class="flash-ctl">' +
       '<button type="button" class="cat-tab" id="flashPrev">' + B('السابق', 'Previous') + '</button><button type="button" class="cat-tab know" id="flashKnow"></button>' +
-      '<button type="button" class="cat-tab" id="flashNext"></button><button type="button" class="cat-tab" id="flashShuffle">' + B('لخبط الترتيب', 'Shuffle') + '</button></div>' +
+      '<button type="button" class="cat-tab" id="flashNext"></button><button type="button" class="cat-tab" id="flashShuffle">' + B('اخلط الترتيب', 'Shuffle') + '</button></div>' +
       '<div class="flash-meta" id="flashMeta"></div></div>' +
-      '<div id="listBox"><h3 class="sub-h">' + B('🎯 مصطلحات اليوم أو الأسبوع اللي فاتحه', '🎯 Terms for the day or week you have open') + '</h3><p class="sub-note" id="focusLabel"></p>' +
+      '<div id="listBox"><h3 class="sub-h">' + B('🎯 مصطلحات اليوم أو الأسبوع المفتوح', '🎯 Terms for the day or week you have open') + '</h3><p class="sub-note" id="focusLabel"></p>' +
       '<div class="vocab-grid" id="focusGrid" style="margin-bottom:22px;"></div></div>' +
       '<div class="progress-bar"><div class="progress-fill" id="vocabFill"></div></div><div class="progress-txt" id="vocabTxt"></div>' +
       '<div class="lib-tools" style="margin-top:12px;"><label class="lib-search" for="termSearch"><span>' + B('ابحث في المصطلحات:', 'Search terms:') + '</span>' +
@@ -26,10 +26,10 @@
   // everything below needs the sections in the page
   X.ready(function(){
   var card = function(cls, id, label){ return '<div class="streak-card"><div class="num' + cls + '" id="' + id + '"></div><div class="lbl">' + label + '</div></div>'; };
-  document.getElementById('pageStats').innerHTML = card('', 'streakNum', B('يوم متتالي 🔥', 'day streak 🔥')) + card(' alt', 'journeyPct', B('الرحلة', 'Journey')) + card('', 'weeksNum', B('أسابيع عدّيتها', 'Weeks passed'));
+  document.getElementById('pageStats').innerHTML = card('', 'streakNum', B('يوم متتالي 🔥', 'day streak 🔥')) + card(' alt', 'journeyPct', B('الرحلة', 'Journey')) + card('', 'weeksNum', B('أسابيع اجتزتها', 'Weeks passed'));
   document.querySelector('#snav a[href="#tracks"]').setAttribute('data-journeys-link', '');
   var tip = document.createElement('section');
-  tip.innerHTML = '<div class="tip">' + B('<b>نصيحة:</b> متتعلمش اللغة لوحدها في الفراغ. كل ما تتعلم حاجة جديدة، استخدمها في Workflow حقيقي في نفس اليوم — Regex تنضّف بيه رقم تليفون، وPython تنادي بيها API. اللي بتستخدمه بيثبت، واللي بتقراه بس بيتنسى.',
+  tip.innerHTML = '<div class="tip">' + B('<b>نصيحة:</b> لا تتعلم اللغة وحدها في فراغ. كلما تعلمت شيئاً جديداً فاستخدمه في Workflow حقيقي في اليوم نفسه — Regex تنظّف به رقم هاتف، وPython تستدعي به API. ما تستخدمه يثبت، وما تقرؤه فقط يُنسى.',
     '<b>Tip:</b> Don\'t learn a language in a vacuum. Every time you learn something new, use it in a real workflow the same day — Regex to clean a phone number, Python to call an API. What you use sticks; what you only read gets forgotten.') + '</div>';
   var page = document.getElementById('page');
   page.insertBefore(tip, page.querySelector('.page-talk'));
@@ -158,8 +158,8 @@
     var list = focusList();
     list.forEach(function(v){ g.appendChild(termCard(v, 'focus')); });
     $('focusLabel').textContent = focusDay
-      ? TF(SITE.B('الأسبوع {w} · اليوم {d}: {n} مصطلح. بيتغيّروا مع اليوم اللي فاتحه في الرحلة.', 'Week {w} · Day {d}: {n} terms. They change with the day you have open in the journey.'), {w:focusWeek, d:focusDay.d, n:list.length})
-      : SITE.B('افتح يوم في الرحلة وهتلاقي مصطلحاته هنا.', 'Open a day in the journey and its terms will appear here.');
+      ? TF(SITE.B('الأسبوع {w} · اليوم {d}: {n} مصطلح. تتغيّر مع اليوم المفتوح في الرحلة.', 'Week {w} · Day {d}: {n} terms. They change with the day you have open in the journey.'), {w:focusWeek, d:focusDay.d, n:list.length})
+      : SITE.B('افتح يوماً في الرحلة لتجد مصطلحاته هنا.', 'Open a day in the journey and its terms will appear here.');
     if(flashOn) buildDeck();
   }
 
@@ -174,19 +174,19 @@
   }
   function renderFlash(){
     var card = $('flashCard');
-    if(!deck.length){ card.innerHTML = '<div class="f-mean">' + SITE.B('مفيش مصطلحات هنا', 'No terms here') + '</div>'; $('flashMeta').textContent = ''; return; }
+    if(!deck.length){ card.innerHTML = '<div class="f-mean">' + SITE.B('لا توجد مصطلحات هنا', 'No terms here') + '</div>'; $('flashMeta').textContent = ''; return; }
     var v = deck[deckPos % deck.length];
     card.innerHTML = '<div class="f-cat">' + esc(v.c) + '</div><div class="f-term">' + esc(v.t) + '</div>' +
       (flipped
         ? '<div class="f-mean">' + esc(v.m) + '</div>' + (v.ex ? '<div class="f-ex">' + esc(v.ex) + '</div>' : '')
-        : '<div class="f-hint">' + SITE.B('افتكر المعنى، وبعدين اضغط تقلب البطاقة', 'Recall the meaning, then click to flip the card') + '</div>');
+        : '<div class="f-hint">' + SITE.B('تذكّر المعنى، ثم اضغط لقلب البطاقة', 'Recall the meaning, then click to flip the card') + '</div>');
     var i = (deckPos % deck.length) + 1;
     $('flashMeta').textContent = SITE.B('بطاقة ' + i + ' من ' + deck.length, 'Card ' + i + ' of ' + deck.length);
   }
   function renderModeRow(){
     var row = $('modeRow');
     row.innerHTML = '';
-    [['list',SITE.B('عرض القايمة', 'List view')],['focus',SITE.B('بطاقات: مصطلحات اليوم', 'Flashcards: today\'s terms')],['all',SITE.B('بطاقات: التصنيف المختار', 'Flashcards: selected category')]].forEach(function(m){
+    [['list',SITE.B('عرض القائمة', 'List view')],['focus',SITE.B('بطاقات: مصطلحات اليوم', 'Flashcards: today\'s terms')],['all',SITE.B('بطاقات: التصنيف المختار', 'Flashcards: selected category')]].forEach(function(m){
       var on = (m[0] === 'list' && !flashOn) || (flashOn && flashScope === m[0]);
       var b = document.createElement('button');
       b.type = 'button';

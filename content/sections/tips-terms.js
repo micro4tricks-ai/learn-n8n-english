@@ -9,13 +9,13 @@ SECTIONS.add({
   title: { ar: 'قاموس مصطلحات الكمبيوتر', en: 'Glossary of computer terms' },
   nav: { ar: 'القاموس', en: 'Glossary' },
   desc: {
-    ar: 'كل مصطلح بشرح قصير بكلام بسيط. ابحث بالاختصار (زي `SSD` أو `VPN`) أو بالعربي.',
+    ar: 'كل مصطلح بشرح قصير بكلام بسيط. ابحث بالاختصار (مثل `SSD` أو `VPN`) أو بالعربية.',
     en: 'Each term with a short plain-language explanation. Search by abbreviation (like `SSD` or `VPN`) or by meaning.'
   },
   searchHint: { ar: 'مثلًا: SSD، DNS، رامات…', en: 'e.g. SSD, DNS, RAM…' },
   cats: [
     { id: 'hw', t: { ar: 'الأجهزة والمكونات', en: 'Hardware' } },
-    { id: 'net', t: { ar: 'الشبكات والنت', en: 'Networks' } },
+    { id: 'net', t: { ar: 'الشبكات والإنترنت', en: 'Networks' } },
     { id: 'sec', t: { ar: 'الأمان والخصوصية', en: 'Security and privacy' } },
     { id: 'files', t: { ar: 'الملفات والصيغ', en: 'Files and formats' } },
     { id: 'av', t: { ar: 'الشاشة والصوت والصورة', en: 'Screen, sound and image' } },

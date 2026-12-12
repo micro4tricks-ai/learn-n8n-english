@@ -6,7 +6,7 @@ SECTIONS.add({
   page: 'sheets', id: 'sheets', order: 1, type: 'sheets', kind: 's',
   title: { ar: 'ورق الملخصات', en: 'Cheat sheets' },
   desc: {
-    ar: 'كل ملخص صفحة واحدة تتطبع A4 وتتعلّق جنب الشاشة. اختار الملخص ودوس «اطبع»، أو اطبعهم كلهم مرة واحدة (كل ملخص في صفحة). من نافذة الطباعة تقدر تختار «Save as PDF».',
+    ar: 'كل ملخص صفحة واحدة تُطبع A4 وتُعلَّق بجوار الشاشة. اختر الملخص واضغط «اطبع»، أو اطبعها كلها مرة واحدة (كل ملخص في صفحة). من نافذة الطباعة يمكنك اختيار «Save as PDF».',
     en: 'Each sheet is one A4 page to print and keep by your screen. Pick a sheet and press «Print», or print them all at once (one sheet per page). In the print window you can choose «Save as PDF».'
   },
   items: [

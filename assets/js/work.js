@@ -18,16 +18,16 @@
       var key = mod.id + '-q' + (i + 1);
       if(r[0] === 'f'){
         var o = [r[2]].concat(r[3]);
-        return { key: key, gap: r[1], q: { ar: 'كمّل الجملة: ' + r[1], en: 'Complete the sentence: ' + r[1] }, o: o, a: 0, why: { ar: r[4], en: r[5] } };
+        return { key: key, gap: r[1], q: { ar: 'أكمل الجملة: ' + r[1], en: 'Complete the sentence: ' + r[1] }, o: o, a: 0, why: { ar: r[4], en: r[5] } };
       }
       return { key: key, q: { ar: r[1], en: r[2] }, o: r[3], a: r[4], why: { ar: r[5], en: r[6] } };
     });
   }
   X.workQuestions = questions;   // for the tests
   function gap(s){ return esc(s).replace(/_{3,}/g, '<span class="wk-gap">_____</span>'); }
-  function qText(q){ return q.gap ? '<span class="wk-fill">' + esc(B('كمّل الجملة:', 'Complete the sentence:')) + '</span> <span dir="ltr" class="wk-en">' + gap(q.gap) + '</span>' : esc(L(q.q)); }
+  function qText(q){ return q.gap ? '<span class="wk-fill">' + esc(B('أكمل الجملة:', 'Complete the sentence:')) + '</span> <span dir="ltr" class="wk-en">' + gap(q.gap) + '</span>' : esc(L(q.q)); }
   function doneOf(id){ var d = S.get('done')[id]; return d && !d.del ? d : null; }
-  function speakBtn(text){ return S.canSpeak ? '<button type="button" class="speak" data-say="' + esc(text) + '" aria-label="' + esc(B('اسمع', 'Listen')) + '">🔊</button>' : ''; }
+  function speakBtn(text){ return S.canSpeak ? '<button type="button" class="speak" data-say="' + esc(text) + '" aria-label="' + esc(B('استمع', 'Listen')) + '">🔊</button>' : ''; }
   function arabicNote(ar){ return window.LANG === 'ar' && ar ? '<span class="wk-ar">' + esc(ar) + '</span>' : ''; }
 
   // a list of questions answered in place; onAnswer(q, i, right) after each answer, onEnd(score) when all are answered
@@ -43,7 +43,7 @@
             if(a != null){ if(i === q.a) cls = ' right'; else if(i === a) cls = ' wrong'; }
             return '<button type="button" class="q-opt' + cls + '" data-k="' + k + '" data-o="' + i + '"' + (a != null ? ' disabled' : '') + '>' + esc(q.o[i]) + '</button>';
           }).join('') + '</div>' +
-          (a != null ? '<div class="q-why">' + (a === q.a ? '✓ ' + esc(B('صح.', 'Right.')) : '✗ ' + esc(B('الإجابة الصح متعلّمة بالأخضر.', 'The right answer is in green.'))) + ' ' + esc(L(q.why)) + '</div>' : '') + '</div>';
+          (a != null ? '<div class="q-why">' + (a === q.a ? '✓ ' + esc(B('صح.', 'Right.')) : '✗ ' + esc(B('الإجابة الصحيحة مظلَّلة بالأخضر.', 'The right answer is in green.'))) + ' ' + esc(L(q.why)) + '</div>' : '') + '</div>';
       }).join('');
       if(n === qs.length){
         var score = qs.filter(function(q){ return ans[q.key] === q.a; }).length;
@@ -70,7 +70,7 @@
     var mods = sec.items || [];
     function head(){
       var n = mods.filter(function(m){ return doneOf(sec.id + ':' + m.id); }).length;
-      return '<p class="progress-txt">' + esc(B('خلّصت ' + n + ' من ' + mods.length + ' موديول', 'Done ' + n + ' of ' + mods.length + ' modules')) + '</p>' +
+      return '<p class="progress-txt">' + esc(B('أتممت ' + n + ' من ' + mods.length + ' موديول', 'Done ' + n + ' of ' + mods.length + ' modules')) + '</p>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(n / (mods.length || 1) * 100) + '%"></div></div>';
     }
     function summary(m, i){
@@ -87,28 +87,28 @@
       var lines = m.d || [];
       body.innerHTML = '<div class="md-body">' + S.md(m.body) + '</div>' +
         '<h3 class="wk-h">💬 ' + esc(B('الحوار', 'The dialogue')) + '</h3>' +
-        (S.canSpeak ? '<div class="jr-actions"><button type="button" class="ghost-btn" data-play>▶ ' + esc(B('اسمع الحوار كله', 'Play the whole dialogue')) + '</button>' +
-          '<button type="button" class="ghost-btn" data-stop>■ ' + esc(B('وقّف', 'Stop')) + '</button></div>' : '') +
+        (S.canSpeak ? '<div class="jr-actions"><button type="button" class="ghost-btn" data-play>▶ ' + esc(B('استمع إلى الحوار كله', 'Play the whole dialogue')) + '</button>' +
+          '<button type="button" class="ghost-btn" data-stop>■ ' + esc(B('أوقف', 'Stop')) + '</button></div>' : '') +
         // a chat: the first speaker on one side, everyone else on the other, each with their initial
         '<ol class="wk-dialogue" dir="ltr">' + lines.map(function(l, k){
           var side = l[0] === lines[0][0] ? 'a' : 'b';
           return '<li data-line="' + k + '" class="wk-' + side + '"><span class="wk-av" aria-hidden="true">' + esc(l[0].charAt(0)) + '</span>' +
             '<div class="wk-bubble"><b class="wk-who">' + esc(l[0]) + '</b> <span class="wk-en">' + esc(l[1]) + '</span> ' + speakBtn(l[1]) + arabicNote(l[2]) + '</div></li>';
         }).join('') + '</ol>' +
-        (m.ph && m.ph.length ? '<h3 class="wk-h">🧩 ' + esc(B('جمل تاخدها معاك', 'Phrases to keep')) + '</h3><ul class="wk-phrases">' + m.ph.map(function(p){
+        (m.ph && m.ph.length ? '<h3 class="wk-h">🧩 ' + esc(B('جمل تأخذها معك', 'Phrases to keep')) + '</h3><ul class="wk-phrases">' + m.ph.map(function(p){
           return '<li><span class="wk-en" dir="ltr">' + esc(p[0]) + '</span> ' + speakBtn(p[0]) + arabicNote(p[1]) + '</li>';
         }).join('') + '</ul>' : '') +
         '<h3 class="wk-h">✅ ' + esc(B('اختبار الموديول', 'Module quiz')) + '</h3><p class="sub-note">' +
-        esc(B('جاوب على الكل. لو جبت ' + Math.round(PASS * 100) + '% أو أكتر الموديول يتعلّم إنه خلص.', 'Answer them all. ' + Math.round(PASS * 100) + '% or more marks the module as done.')) + '</p><div class="wk-quiz"></div>';
+        esc(B('أجب عن الكل. إن حصلت على ' + Math.round(PASS * 100) + '% أو أكثر يُعلَّم الموديول مكتملاً.', 'Answer them all. ' + Math.round(PASS * 100) + '% or more marks the module as done.')) + '</p><div class="wk-quiz"></div>';
       var qs = questions(m);
       quiz(body.querySelector('.wk-quiz'), qs, function(score){
         var need = Math.ceil(qs.length * PASS), ok = score >= need, id = sec.id + ':' + m.id, old = doneOf(id);
         if(ok && (!old || old.s < score)) S.setItem('done', id, { s: score, n: qs.length });
         refresh(det);
-        return '<div class="q-why wk-result' + (ok ? ' ok' : '') + '">' + esc(ok ? B('برافو! جبت ' + score + ' من ' + qs.length + '، والموديول ده خلص ✓', 'Well done! ' + score + ' of ' + qs.length + ', this module is done ✓') :
-          B('جبت ' + score + ' من ' + qs.length + '. محتاج ' + need + '. اقرا الحوار تاني وجرّب.', score + ' of ' + qs.length + '. You need ' + need + '. Read the dialogue again and retry.')) +
+        return '<div class="q-why wk-result' + (ok ? ' ok' : '') + '">' + esc(ok ? B('أحسنت! حصلت على ' + score + ' من ' + qs.length + '، واكتمل هذا الموديول ✓', 'Well done! ' + score + ' of ' + qs.length + ', this module is done ✓') :
+          B('حصلت على ' + score + ' من ' + qs.length + '. تحتاج إلى ' + need + '. اقرأ الحوار مرة أخرى وجرّب.', score + ' of ' + qs.length + '. You need ' + need + '. Read the dialogue again and retry.')) +
           ' <button type="button" class="link-btn" data-retry>' + esc(B('أعد الاختبار', 'Retry the quiz')) + '</button></div>';
-      }, { ar: 'إنجليزي الشغل: ' + m.t.ar, en: 'Workplace English: ' + m.t.en });
+      }, { ar: 'إنجليزية العمل: ' + m.t.ar, en: 'Workplace English: ' + m.t.en });
     }
     function refresh(det){
       el.querySelector('.wk-head').innerHTML = head();
@@ -156,8 +156,8 @@
         var d = doneOf('work-exam:' + lv.id), n = bank(lv.id).length;
         return '<div class="md-card wk-exam"><h3>' + esc(L(lv.t)) + '</h3><p class="sub-note">' + esc(B(EXAM_N + ' سؤال عشوائي من ' + n + ' سؤال في الموديولات. النجاح ' + Math.round(PASS * 100) + '%.',
           EXAM_N + ' random questions out of the ' + n + ' in the modules. Pass mark ' + Math.round(PASS * 100) + '%.')) + '</p>' +
-          (d ? '<p class="wk-pass">🏅 ' + esc(B('عدّيت الامتحان ده: ' + d.s + ' من ' + d.n + ' (' + d.day + ')', 'You passed this exam: ' + d.s + ' of ' + d.n + ' (' + d.day + ')')) + '</p>' : '') +
-          '<button type="button" class="link-btn" data-start="' + esc(lv.id) + '">' + esc(B(d ? 'امتحن تاني' : 'ابدأ الامتحان', d ? 'Take it again' : 'Start the exam')) + '</button></div>';
+          (d ? '<p class="wk-pass">🏅 ' + esc(B('اجتزت هذا الامتحان: ' + d.s + ' من ' + d.n + ' (' + d.day + ')', 'You passed this exam: ' + d.s + ' of ' + d.n + ' (' + d.day + ')')) + '</p>' : '') +
+          '<button type="button" class="link-btn" data-start="' + esc(lv.id) + '">' + esc(B(d ? 'أعد الامتحان' : 'ابدأ الامتحان', d ? 'Take it again' : 'Start the exam')) + '</button></div>';
       }).join('');
     }
     el.addEventListener('click', function(e){
@@ -172,8 +172,8 @@
       quiz(run.querySelector('.wk-quiz'), qs, function(score){
         var ok = score >= Math.ceil(qs.length * PASS), best = doneOf('work-exam:' + id);
         if(ok && (!best || best.s <= score)){ S.setItem('done', 'work-exam:' + id, { s: score, n: qs.length, day: S.today() }); paint(); }
-        return '<div class="q-why wk-result' + (ok ? ' ok' : '') + '">' + esc(ok ? B('مبروك! عدّيت امتحان ' + L(lv.t) + ' بـ ' + score + ' من ' + qs.length + ' 🏅', 'Congratulations! You passed ' + L(lv.t) + ' with ' + score + ' of ' + qs.length + ' 🏅') :
-          B('جبت ' + score + ' من ' + qs.length + '. ارجع للموديولات اللي غلطت فيها (هتلاقي الأسئلة في دفتر الأخطاء) وجرّب تاني.', score + ' of ' + qs.length + '. Go back to the modules you missed (the questions are in your mistakes notebook) and try again.')) + '</div>';
+        return '<div class="q-why wk-result' + (ok ? ' ok' : '') + '">' + esc(ok ? B('مبروك! اجتزت امتحان ' + L(lv.t) + ' بـ ' + score + ' من ' + qs.length + ' 🏅', 'Congratulations! You passed ' + L(lv.t) + ' with ' + score + ' of ' + qs.length + ' 🏅') :
+          B('حصلت على ' + score + ' من ' + qs.length + '. ارجع إلى الموديولات التي أخطأت فيها (ستجد الأسئلة في دفتر الأخطاء) وجرّب مرة أخرى.', score + ' of ' + qs.length + '. Go back to the modules you missed (the questions are in your mistakes notebook) and try again.')) + '</div>';
       }, { ar: 'امتحان ' + lv.t.ar, en: lv.t.en + ' exam' });
       run.scrollIntoView({ block: 'start' });
     });
