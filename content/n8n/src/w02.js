@@ -95,7 +95,7 @@ module.exports = {
       ],
       words: ['repository', 'commit', 'push / pull / clone', '.gitignore',
         { t: 'git diff', m: B('بيعرض الفرق بين نسختين من الملفات', 'shows the difference between two versions of files'), ex: 'git diff workflows/lead-alert.json' }],
-      read: ['lib:Pro Git', 'lib:Oh Shit, Git!?!'],
+      read: ['lib:Pro Git', 'lib:Oh Shit, Git!?!', { t: B('وحدة مشتركة: Git', 'Shared module: Git'), url: 'modules.html#git', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل README للـ repo فيه جدول: اسم كل workflow، وبيعمل إيه، والـ trigger بتاعه، والـ credentials اللي محتاجها.', 'Write a README for the repo with a table: each workflow\'s name, what it does, its trigger and the credentials it needs.'),
       quiz: [
         { q: B('الترتيب الصح:', 'The correct order:'), o: ['commit → add → push', 'add → commit → push', 'push → add → commit'], a: 1, why: B('تجهّز، تسجّل، ترفع.', 'Stage, record, upload.') },

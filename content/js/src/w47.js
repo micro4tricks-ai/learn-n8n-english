@@ -81,7 +81,7 @@ module.exports = {
         W('deposit', 'عربون', 'an upfront partial payment', 'A 40% deposit starts the project.'),
         W('payment terms', 'شروط الدفع', 'when and how payment is due', 'Payment terms are 7 days.')
       ],
-      read: [{ lib: 'Node.js best practices', what: B('اختار ممارسات تذكرها في العرض كقيمة مضافة.', 'Pick practices to mention in proposals as added value.') }],
+      read: [{ lib: 'Node.js best practices', what: B('اختار ممارسات تذكرها في العرض كقيمة مضافة.', 'Pick practices to mention in proposals as added value.') }, { t: B('وحدة مشتركة: العمل الحر', 'Shared module: Freelancing'), url: 'modules.html#freelance', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('جهّز «حقيبة التسعير»: حساب سعرك الأدنى، جدول أسعار لعروضك الـ productized، قالب proposal بـ 3 اختيارات ومولّد بسيط بـ Node، وقالب milestones بالدفعات — واستخدمها في عرض حقيقي واحد.', 'Prepare your «pricing kit»: your floor-rate calculation, a price table for your productized offers, a 3-option proposal template with a simple Node generator, and a milestone-payment template — and use it in one real proposal.'),
       quiz: [
         Q(B('ساعات قابلة للفوترة في الشهر:', 'Billable hours per month:'), [['أقل بكتير من 160 (مبيعات وإدارة وتعلّم)', 'far fewer than 160 (sales, admin, learning)'], ['160 بالظبط', 'exactly 160'], ['240', '240']], 0, B('واقعية.', 'Realism.')),

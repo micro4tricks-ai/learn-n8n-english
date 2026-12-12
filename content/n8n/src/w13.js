@@ -28,7 +28,7 @@ module.exports = {
       words: ['table / row / column', 'query', 'SELECT / WHERE',
         { t: 'ORDER BY / LIMIT', m: B('ترتيب النتايج وتحديد عددها', 'sorting results and limiting how many'), ex: 'ORDER BY total DESC LIMIT 5' },
         { t: 'CREATE TABLE', m: B('أمر بيعمل جدول جديد بأعمدته', 'a command that creates a new table with its columns'), ex: 'CREATE TABLE leads (…)' }],
-      read: ['lib:SQLBolt', 'lib:PostgreSQL Tutorial (الرسمي)'],
+      read: ['lib:SQLBolt', 'lib:PostgreSQL Tutorial (الرسمي)', { t: B('وحدة مشتركة: SQL', 'Shared module: SQL'), url: 'modules.html#sql', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('نقل شيت leads عندك لجدول Postgres (يدوي أو CSV import) واكتب 5 استعلامات بتجاوب على أسئلة حقيقية.', 'Move your leads sheet into a Postgres table (manually or via CSV import) and write 5 queries answering real questions.'),
       quiz: [
         { q: B('تقرا leads اللي status = new:', 'Read leads with status = new:'), o: ["SELECT * FROM leads WHERE status = 'new';", 'GET leads new', 'READ leads'], a: 0, why: B('SELECT + WHERE.', 'SELECT + WHERE.') },

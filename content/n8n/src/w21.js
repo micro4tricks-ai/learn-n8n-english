@@ -58,7 +58,7 @@ module.exports = {
       words: ['image', 'container', 'volume',
         { t: 'docker run', m: B('أمر بيعمل ويشغّل container', 'the command that creates and starts a container'), ex: 'docker run -d --name n8n …' },
         { t: 'port mapping', m: B('ربط بورت الجهاز ببورت الـ container', 'linking a host port to a container port'), ex: '-p 5678:5678' }],
-      read: ['lib:Docker for Beginners (Docker Curriculum)', 'lib:Play with Docker'],
+      read: ['lib:Docker for Beginners (Docker Curriculum)', 'lib:Play with Docker', { t: B('وحدة مشتركة: Docker', 'Shared module: Docker'), url: 'modules.html#docker', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اكتب «Docker cheat sheet» لـ n8n: run، logs، stop/start، update (pull + recreate)، backup للـ volume.', 'Write a Docker cheat sheet for n8n: run, logs, stop/start, update (pull + recreate) and volume backup.'),
       quiz: [
         { q: B('من غير volume ومسحت الـ container:', 'Without a volume, when you delete the container:'), o: [B('الـ workflows بتروح', 'the workflows are lost'), B('مفيش مشكلة', 'no problem'), B('بتتنقل لوحدها', 'they move automatically')], a: 0, why: B('البيانات جوه الـ container.', 'The data was inside the container.') },

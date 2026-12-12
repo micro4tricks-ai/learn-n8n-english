@@ -43,7 +43,7 @@ module.exports = {
         W('dockerfile linting', 'فحص الـ Dockerfile', 'checking a Dockerfile for mistakes', 'Dockerfile linting runs in CI.'),
         W('hadolint', 'أداة فحص Dockerfile', 'a Dockerfile linter', 'hadolint warned about latest.')
       ],
-      read: [{ t: 'uv: Using uv in Docker', url: 'https://docs.astral.sh/uv/guides/integration/docker/', what: B('اقرا Intermediate layers وCaching.', 'Read Intermediate layers and Caching.') }],
+      read: [{ t: 'uv: Using uv in Docker', url: 'https://docs.astral.sh/uv/guides/integration/docker/', what: B('اقرا Intermediate layers وCaching.', 'Read Intermediate layers and Caching.') }, { t: B('وحدة مشتركة: Docker', 'Shared module: Docker'), url: 'modules.html#docker', what: B('شرح الموضوع في مكان واحد: أمثلة وأخطاء شائعة وتمارين محلولة.', 'The topic in one place: examples, common mistakes and solved tasks.') }],
       challenge: B('اعمل Dockerfile إنتاج لخدمة المتجر: multi-stage بـ uv وcache mount، slim مثبّتة، non-root، exec-form CMD، HEALTHCHECK — وقارن الحجم وزمن إعادة البناء بالنسخة القديمة، ونظّف كل تحذيرات hadolint.', 'Write a production Dockerfile for the shop service: multi-stage with uv and a cache mount, a pinned slim base, non-root, exec-form CMD, a HEALTHCHECK — compare size and rebuild time with the old version, and clear every hadolint warning.'),
       quiz: [
         Q(B('multi-stage بيفيد في:', 'Multi-stage helps:'), [['صورة نهائية أصغر من غير أدوات البناء', 'a smaller final image without build tools'], ['أسرع CPU', 'a faster CPU'], ['تشفير', 'encryption']], 0, B('حجم.', 'Size.')),
