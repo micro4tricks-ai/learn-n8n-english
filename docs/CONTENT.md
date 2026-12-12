@@ -42,6 +42,22 @@ Months 1–3 of the n8n, English and Python journeys also have an «intensive ho
 
 `content/<track>/outline.js` lists the 12 months, the 48 week titles, and `ready`: the weeks that have a file. The build updates `ready` for you. A week that isn't in `ready` shows "coming soon" on the map.
 
+## Quiz overrides: `content/<track>/quiz/wNN.js`
+
+Optional, merged by the build. It can replace the **wrong** options of a question and add weekly-test questions, without touching the answer index, so saved progress stays valid.
+
+```js
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {                      // 'd2q0' = day 2, quiz question 0; 't3' = weekly test question 3 (0-based, as built)
+    d1q0: [B('…', '…'), B('…', '…'), B('…', '…')]   // 3 wrong options: they take the old wrong places, the last is appended
+  },
+  test: [ { q: B('…', '…'), o: [B('…', '…'), '…', '…', '…'], a: 2, why: B('…', '…') } ]   // appended to the day-6 test
+};
+```
+
+`node tools/check_quiz.js [track] --list` reports weak questions: fewer than 4 options, the right option being the longest in more than 35% of a week, throwaway options, duplicates, and a test bank under 24 (the learner gets 12 of them per attempt).
+
 ## 2. The week file
 
 ```js
