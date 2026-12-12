@@ -17,14 +17,14 @@ module.exports = {
     d3q2: ['position: relative', 'position: static', 'position: absolute'],
     d3q3: ['object-fit: fill', 'width: auto', 'object-position: center'],
 
-    d4q0: ['max-width', 'device-name', 'orientation'],
-    d4q1: [B('أسماء الأجهزة المشهورة', 'popular device names'), B('رقم عشوائي', 'a random number'), B('عدد ألوان الصفحة', 'the number of colours used')],
+    d4q0: ['max-width', 'max-device-width', 'orientation'],
+    d4q1: [B('أسماء الأجهزة المشهورة', 'popular device names'), B('عرض شاشتك إنت', 'the width of your own screen'), B('خطوات ثابتة كل 100px', 'fixed steps of every 100px')],
     d4q2: [B('4vw دايمًا مهما كان حجم الشاشة صغير أو كبير', 'always 4vw, however small or large the screen is'), B('1rem دايمًا، والقيم التانية للطباعة على الورق بس', 'always 1rem, and the other two values are for print only'), B('بين 4vw و2rem، و1rem بيتجاهله المتصفح', 'between 4vw and 2rem, while 1rem is ignored')],
     d4q3: ['font-size: 0', 'position: fixed', 'white-space: nowrap'],
 
     d5q0: [B('position absolute', 'position absolute'), B('جدول', 'a table'), B('float لكل صندوق', 'a float per box')],
     d5q1: [B('ترتيب الكود القديم من غير تفكير', 'whatever order the old code had'), B('حجم كل صندوق على الشاشة الكبيرة', 'the size of each box on the large screen'), B('لون كل صندوق، والأغمق يطلع فوق', 'the colour of each box, darkest first')],
-    d5q2: [B('لون بس', 'colour only'), B('مخفي', 'hidden'), B('حركة متكررة', 'a looping animation')],
+    d5q2: [B('لون بس', 'colour only'), B('خط أكبر بس', 'a bigger font only'), B('حركة متكررة', 'a looping animation')],
     d5q3: [B('صغّر الخط لـ 8px لحد ما الأعمدة كلها تبان', 'shrink the text to 8px until every column fits'), B('امسح الأعمدة الزيادة من الداتا على الموبايل', 'delete the extra columns from the data on phones'), B('خلّي الصفحة كلها تعمل scroll بالعرض', 'let the whole page scroll sideways instead')],
 
     t0: [B('في عمود', 'in a column'), B('فوق بعض', 'on top of each other'), B('في شبكة', 'in a grid')],

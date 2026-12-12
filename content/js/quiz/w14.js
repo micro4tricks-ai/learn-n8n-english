@@ -4,10 +4,10 @@ module.exports = {
   options: {
     d1q0: [B('بيرمي خطأ', 'throws an error'), B('بيرجّع null', 'returns null'), B('بيعيد الطلب لوحده من تاني', 'retries the request on its own')],
     d1q1: ['await res.body.json()', 'JSON.parse(res)', 'res.json'],
-    d1q2: [B('السيرفر واقع', 'the server is down'), B('تم بنجاح', 'success'), B('العنوان المطلوب مش موجود', 'the address was not found')],
+    d1q2: [B('السيرفر واقع', 'the server is down'), B('معندكش صلاحية على العنصر', 'you lack permission for it'), B('العنوان المطلوب مش موجود', 'the address was not found')],
 
     d2q0: [B('الكائن نفسه في body على طول', 'the object itself placed in body'), B('method: GET مع body فيه الكائن', 'method: GET with the object in body'), B('URLSearchParams وContent-Type: JSON', 'URLSearchParams with a JSON type')],
-    d2q1: [B('+ عادي', 'plain +'), B('مينفعش', 'impossible'), 'JSON.stringify(q)'],
+    d2q1: [B('+ عادي', 'plain +'), 'escape(q)', 'JSON.stringify(q)'],
     d2q2: ['PUT', 'DELETE', 'GET'],
 
     d3q0: [B('آمن لو مخفي', 'is safe if hidden'), B('آمن بعد التصغير', 'is safe once minified'), B('آمن مع https', 'is safe with https')],
@@ -15,12 +15,12 @@ module.exports = {
     d3q2: [B('بيفشل بنفس خطأ CORS', 'fails with the same error'), B('محتاج no-cors', 'needs no-cors'), B('محتاج preflight', 'needs a preflight')],
 
     d4q0: [B('أعيد المحاولة فورًا', 'retry at once'), B('أستسلم من أول مرة', 'give up at once'), B('أستنى 30 ملي ثانية وأعيد', 'wait 30 milliseconds and retry')],
-    d4q1: [B('عشان الـ Promise أصغر من البيانات', 'the promise is smaller than the data'), B('عشان البيانات تفضل بعد قفل الصفحة', 'the data survives closing the page'), B('عشان الأخطاء تتخزن ومتتكررش أبدًا', 'errors are stored and never happen again')],
+    d4q1: [B('عشان الـ Promise أصغر من البيانات', 'the promise is smaller than the data'), B('عشان البيانات تفضل بعد قفل الصفحة', 'the data survives closing the page'), B('عشان الطلب اللي فشل ميتعادش أبدًا', 'so a failed request is never retried')],
     d4q2: [B('يخفي الخطأ عن اللي نادى الدالة', 'hiding the error from the caller'), B('يعيد الطلب لوحده لحد ما ينجح', 'retrying by itself until it works'), B('يخلي الطلب يرجع أسرع من السيرفر', 'making the server reply faster')],
 
     d5q0: [B('أول رد 404', 'the first 404'), B('بعد 3 صفحات دايمًا', 'always after 3 pages'), B('العناصر تساوي الـ limit بالظبط ولسه الـ total مش معروف', 'items are exactly equal to the limit and total is unknown')],
     d5q1: [B('الشبكة بقت أسرع مع كل طلب', 'the network gets faster on each call'), B('مش محتاج تفحص status تاني أبدًا', 'you never need to check status again'), B('البيانات بتتخزن لوحدها في المتصفح', 'the data is cached automatically')],
-    d5q2: ['toUpperCase', 'parseInt', 'Number.toCurrency'],
+    d5q2: ['Math.round', 'JSON.stringify', 'Number.toCurrency'],
 
     t0: [B('السيرفر يرد بـ status 404', 'the server replies with status 404'), '500', '401'],
     t1: [B('status 200 بس', 'status 200 only'), B('مفيش خطأ JSON', 'no JSON error'), 'status 200–399'],
@@ -32,8 +32,8 @@ module.exports = {
     t7: [B('كاش لآخر رد رجع من السيرفر', 'a cache of the last server reply'), B('خطأ بيطلع لما CORS يرفض الطلب', 'an error raised when CORS rejects'), B('إعادة الطلب بعد رد 429', 'a retry sent after a 429 reply')],
     t8: ['{ timeout: ms }', 'setTimeout(fetch(url), ms)', '{ maxTime: ms }'],
     t9: [B('صلّح البيانات وابعت تاني', 'fix the data and resend'), B('سجّل دخول من جديد', 'sign in again'), B('أعد الطلب فورًا كذا مرة', 'retry at once several times')],
-    t10: [B('بتبقى أسرع', 'gets faster'), B('بتبقى أأمن', 'gets safer'), B('بتقف لوحدها', 'stops itself')],
-    t11: [B('عدّل كل الملفات', 'edit every file'), B('ابدأ من الأول', 'start over'), B('غيّر الـ API نفسه', 'change the API itself')]
+    t10: [B('بتفوّت آخر صفحة', 'skips the last page'), B('بتقف بعد أول صفحة', 'stops after page one'), B('بترجّع قايمة فاضية', 'returns an empty list')],
+    t11: [B('عدّل كل الملفات', 'edit every file'), B('اعمل if للاسمين في كل مكان', 'add an if for both names everywhere'), B('استنى الـ API يرجّع الاسم القديم', 'wait for the old name to return')]
   },
   test: [
     { q: B('الكود ده بيطبع إيه: `console.log(new URLSearchParams({q:"red pen",page:2}).toString())`', 'What does this print: `console.log(new URLSearchParams({q:"red pen",page:2}).toString())`'),

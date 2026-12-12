@@ -10,7 +10,7 @@ module.exports = {
     d2q0: ['el.style.color = "red"', 'el.innerHTML = "<font color=red>"', 'el.setAttribute("color", "red")'],
     d2q1: [B('يحط الكلاس دايمًا حتى لو موجود قبل كده', 'it always adds the class, even if already there'), B('يشيل الكلاس دايمًا حتى لو مش موجود', 'it always removes the class, even if missing'), B('يبدّل اسم الكلاس القديم بـ open', 'it renames the old class to open')],
     d2q2: ['innerHTML += data', 'document.write(data)', 'insertAdjacentHTML + data'],
-    d2q3: [B('بيظهر في الصفحة على طول', 'it shows on the page right away'), B('بيشغّل JavaScript لوحده', 'it runs JavaScript by itself'), B('بيتعرض بس على الموبايل', 'it shows only on phones')],
+    d2q3: [B('بيظهر في الصفحة على طول', 'it shows on the page right away'), B('بيشغّل JavaScript لوحده', 'it runs JavaScript by itself'), B('بيتبعت للسيرفر مع الفورم', 'it is sent to the server with forms')],
 
     d3q0: ['e.type', 'e.key', 'e.currentTarget'],
     d3q1: [B('مستمع منفصل لكل زرار لما الصفحة تفتح', 'a separate listener per button on page load'), B('onclick مكتوبة جوه HTML لكل زرار', 'an onclick written in the HTML of every button'), B('setInterval يدوّر على أي ضغطة', 'a setInterval that looks for clicks')],
@@ -38,7 +38,7 @@ module.exports = {
     t8: ['e.key === "Enter"', 'e.ctrlKey', 'e.currentTarget === document'],
     t9: [B('مصفوفة من قيم الحقول كلها بالترتيب', 'an array of all field values in order'), B('نص JSON جاهز يتبعت للسيرفر على طول', 'JSON text ready to be sent to the server'), B('كائن بكل العناصر اللي ليها id', 'an object of every element that has an id')],
     t10: [B('JSON.parse على طول من غير أي افتراض', 'JSON.parse directly, with no fallback at all'), B('استخدم النص زي ما هو من غير JSON.parse', 'use the stored string as is, without JSON.parse'), B('JSON.stringify على القيمة قبل ما تستخدمها', 'JSON.stringify the value before using it')],
-    t11: [B('شغال عادي', 'works as usual'), B('مخفي خالص', 'is hidden entirely'), B('يتمسح من الصفحة', 'is removed from the page')],
+    t11: [B('شغال عادي', 'works as usual'), B('مخفي خالص', 'is hidden entirely'), B('يكتب «اتبعت» على طول', 'says «Sent» right away')],
     t12: [B('امسح الفورم عشان المستخدم يبدأ من جديد', 'clear the form so the user starts over'), B('أعد تحميل الصفحة من غير ما تقول حاجة', 'reload the page without saying anything'), B('اكتب الخطأ في console وبس', 'just log the error to the console')]
   },
   test: [
@@ -61,10 +61,10 @@ module.exports = {
       o: ['cart', 'JSON.stringify(cart)', 'JSON.parse(cart)', 'String(cart)'], a: 1,
       why: B('من غير JSON.stringify الكائن بيتحفظ كـ "[object Object]" والبيانات بتضيع.', 'Without JSON.stringify an object is stored as "[object Object]" and the data is lost.') },
     { q: B('ضفت زرار «حذف» لصفوف اتعملت بعد تحميل الصفحة، ومبيشتغلش. السبب الأرجح؟', 'You added a «delete» button to rows created after page load and it does nothing. Most likely why?'),
-      o: [B('createElement مبيعملش أزرار', 'createElement cannot create buttons'), B('textContent بيمنع الضغط على الزرار', 'textContent blocks clicks on the button'), B('المستمعين اتربطوا على الأزرار اللي كانت موجودة وقتها', 'listeners were attached only to the buttons that existed then'), B('الأزرار الجديدة محتاجة reload', 'new buttons need a page reload')], a: 2,
+      o: [B('الضغط مبيشتغلش على أزرار معمولة بـ JS', 'clicks do not fire on buttons made with JS'), B('كل زرار جديد محتاج id مختلف', 'each new button needs its own unique id'), B('المستمعين اتربطوا على الأزرار اللي كانت موجودة وقتها', 'listeners were attached only to the buttons that existed then'), B('الأزرار الجديدة محتاجة reload', 'new buttons need a page reload')], a: 2,
       why: B('استخدم event delegation: مستمع واحد على الأب وتشوف e.target.closest("button").', 'Use event delegation: one listener on the parent and check e.target.closest("button").') },
     { q: B('`document.querySelector("#btn").addEventListener(...)` بيدّي «Cannot read properties of null». السبب؟', '`document.querySelector("#btn").addEventListener(...)` throws «Cannot read properties of null». Why?'),
-      o: [B('addEventListener مش بيشتغل على الأزرار', 'addEventListener does not work on buttons'), B('لازم تكتب "btn" من غير #', 'you must write "btn" without the #'), B('querySelector بيرجّع مصفوفة', 'querySelector returns an array'), B('العنصر مش موجود وقت تشغيل السكربت', 'the element did not exist when the script ran')], a: 3,
+      o: [B('المستخدم لسه مضغطش على الزرار', 'the user has not clicked the button yet'), B('لازم تكتب "btn" من غير #', 'you must write "btn" without the #'), B('querySelector بيرجّع مصفوفة', 'querySelector returns an array'), B('العنصر مش موجود وقت تشغيل السكربت', 'the element did not exist when the script ran')], a: 3,
       why: B('لو السكربت اشتغل قبل ما HTML يتقري (من غير defer أو module) أو الـ id غلط، النتيجة null.', 'If the script runs before the HTML is parsed (no defer or module) or the id is wrong, you get null.') },
     { q: B('المستخدم كتب في خانة الاسم `<img src=x onerror=alert(1)>`. إيه اللي يعرضه بأمان؟', 'A user typed `<img src=x onerror=alert(1)>` as their name. What displays it safely?'),
       o: ['el.textContent = name', 'el.innerHTML = name', 'el.insertAdjacentHTML("beforeend", name)', 'el.outerHTML = name'], a: 0,

@@ -2,34 +2,34 @@
 const B = (ar, en) => ({ ar, en });
 module.exports = {
   options: {
-    d1q0: [B('replace لعلامات التنصيص', 'replacing quotes'), 'base64', B('template literal بدل علامة +', 'a template literal instead of +')],
+    d1q0: [B('replace لعلامات التنصيص', 'replacing quotes'), B('تحديد أقصى طول للمدخل', 'limiting input length'), B('template literal بدل علامة +', 'a template literal instead of +')],
     d1q1: ['WHERE TOP 10', 'GROUP BY 10', 'ORDER BY total ASC LIMIT 10'],
     d1q2: [B('ممكن يتكرر', 'may repeat'), B('اختياري دايمًا', 'always optional'), B('أول عمود في أي جدول', 'just the first column')],
     d2q0: ['JOIN', 'WHERE', 'UNION'],
     d2q1: ['WHERE', 'ORDER BY', 'GROUP BY'],
     d2q2: [B('جدول تاني للتليفونات', 'another table for phones'), B('JS loop على كل الصفوف', 'a JS loop over all rows'), 'ORDER BY phone']
     ,
-    d3q0: ['CSS', 'README', B('الفحص في الواجهة', 'form checks')],
-    d3q1: [B('الخطوتين الأولانيين يفضلوا', 'the first two stay'), B('القاعدة كلها بتقع', 'a database crash'), B('الخطوة التالتة بس تتلغي', 'only step three is undone')],
+    d3q0: [B('try/catch في الكود', 'try/catch in code'), B('أنواع TypeScript', 'TypeScript types'), B('الفحص في الواجهة', 'form checks')],
+    d3q1: [B('الخطوتين الأولانيين يفضلوا', 'the first two stay'), B('بتتحفظ كلها ومعاها علامة خطأ', 'all are saved with an error flag'), B('الخطوة التالتة بس تتلغي', 'only step three is undone')],
     d3q2: [B('صفين', 'two rows'), 'DELETE', 'UPDATE … WHERE id'],
     d4q0: ['?, ?', ':name', '${a}, ${b}'],
     d4q1: [B('عادي، بيترجع لوحده', 'fine, it returns itself'), B('pg بيفتح اتصالات جديدة من غير حد', 'pg opens new ones without limit'), B('الاتصال بيتقفل بعد أول استعلام', 'the connection closes after one query')],
     d4q2: [B('تمام', 'fine'), B('أسرع طريقة', 'the fastest way'), B('محتاج pool لكل طلب', 'needs a pool per order')],
-    d5q0: [B('تعديل يدوي', 'a manual edit'), B('حذف الجدول', 'drop the table'), B('ملف JSON جنب القاعدة', 'a JSON file beside the database')],
-    d5q1: [B('عادي', 'normal'), B('الجدول بيتمسح ويتعمل تاني', 'the table is dropped and rebuilt'), B('بيحصل مع كل deploy', 'happens on every single deployment')],
+    d5q0: [B('تعديل يدوي', 'a manual edit'), B('مسح القاعدة وعملها من جديد', 'recreate the database'), B('ملف JSON جنب القاعدة', 'a JSON file beside the database')],
+    d5q1: [B('عادي', 'normal'), B('التغيير بيتطبق مرتين', 'the change is applied twice'), B('بيحصل مع كل deploy', 'happens on every single deployment')],
     d5q2: [B('كفاية', 'is enough'), B('كفاية مدام الـ cron نجح', 'is safe if cron succeeded'), B('مضمون مدام حجم الملف كبير', 'is safe if the file is large')],
     t0: [B('عمود اختياري', 'an optional column'), B('فهرس نصي', 'a text index'), B('عمود بيشاور على جدول تاني', 'a column pointing to another table')],
     t1: [B('آمن', 'safe'), B('syntax error بس', 'just a syntax error'), 'prepared statement'],
-    t2: ['UNION', 'LIMIT', 'GROUP BY'],
+    t2: ['UNION', 'WHERE', 'GROUP BY'],
     t3: ['ORDER BY city', 'DISTINCT city', 'WHERE city + SUM(total)'],
     t4: [B('نفس الحاجة', 'the same'), B('HAVING قبل التجميع', 'HAVING before grouping'), B('HAVING للنصوص وWHERE للأرقام', 'HAVING is for text, WHERE for numbers')],
-    t5: [B('تمام', 'fine'), B('انقل الجدول لملف JSON', 'move it to a JSON file'), B('زوّد LIMIT وخلاص', 'just add a LIMIT')],
+    t5: [B('تمام', 'fine'), B('قسّم الجدول لجدولين', 'split the table in two'), B('زوّد LIMIT وخلاص', 'just add a LIMIT')],
     t6: ['CHECK', 'DEFAULT', 'NOT NULL'],
     t7: [B('3 أوامر منفصلة', '3 separate statements'), 'VIEW', 'JOIN'],
     t8: ['INSERT', 'UPDATE … WHERE id', B('INSERT وتمسح المكرر بالليل', 'INSERT + nightly dedupe')],
     t9: [B('أيوه', 'yes'), B('ساعات', 'sometimes'), B('أيوه، وpool جديد لكل طلب', 'yes, with a new pool per request')],
     t10: ['JOIN', 'index', 'deadlock'],
-    t11: [B('تعديل يدوي', 'a manual edit'), B('ملف Excel', 'an Excel file'), B('مسح القاعدة وإنشاءها من جديد', 'drop and recreate the database')]
+    t11: [B('تعديل يدوي', 'a manual edit'), B('ملف SQL من غير رقم', 'an unnumbered SQL file'), B('مسح القاعدة وإنشاءها من جديد', 'drop and recreate the database')]
   },
   test: [
     { q: B('الكود ده بيطبع إيه: `const input = "x\' OR \'1\'=\'1"; console.log("SELECT * FROM users WHERE name = \'" + input + "\'");`', 'What does this print: `const input = "x\' OR \'1\'=\'1"; console.log("SELECT * FROM users WHERE name = \'" + input + "\'");`'), o: ['SELECT * FROM users WHERE name = \'x\'', 'SELECT * FROM users WHERE name = \'x\\\' OR \\\'1\\\'=\\\'1\'', 'SELECT * FROM users WHERE name = \'x\' OR \'1\'=\'1\'', 'SELECT * FROM users WHERE name = input'], a: 2, why: B('لزق النصوص بيخلي المدخل جزء من SQL: الشرط \'1\'=\'1\' صح دايمًا فيرجّع كل الصفوف. استخدم parameterized query.', 'Joining strings makes the input part of the SQL: \'1\'=\'1\' is always true and returns every row. Use a parameterized query.') },

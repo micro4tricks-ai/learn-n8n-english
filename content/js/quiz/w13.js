@@ -29,10 +29,10 @@ module.exports = {
     t4: [B('await ورا await', 'await after await'), B('setTimeout بين الطلبين', 'a setTimeout between'), B('Promise.race للاتنين', 'Promise.race on both')],
     t5: ['Promise.race', 'Promise.any', 'Promise.all + .finally()'],
     t6: ['Promise.all', 'Promise.allSettled', 'Promise.race'],
-    t7: [B('استنى على طول', 'just wait'), B('شيل await', 'drop the await'), B('لف عليه بـ forEach', 'use forEach')],
+    t7: [B('استنى على طول', 'just wait'), B('حط try/catch وبس', 'add try/catch only'), B('أعد الطلب في loop', 'retry it in a loop')],
     t8: ['clearTimeout', 'break', 'Promise.reject'],
     t9: [B('كل الأخطاء اللي ممكن ترجع من الـ API', 'every error the API could ever return'), B('البطء لأنه بيبعت كل الطلبات مرة واحدة', 'slowness, by sending everything at once'), B('إن أي طلب يتأخر أو يقف في النص', 'any request from being late or stalling')],
-    t10: [B('ثابت صفر من غير أي انتظار', 'is always zero, no waiting'), B('ساعة كاملة بين كل محاولة', 'is a full hour between tries'), B('بيقل كل مرة عشان نخلص أسرع', 'shrinks each time to finish fast')],
+    t10: [B('ثابت صفر من غير أي انتظار', 'is always zero, no waiting'), B('ثابت ثانية واحدة كل مرة', 'stays at exactly one second'), B('بيقل كل مرة عشان نخلص أسرع', 'shrinks each time to finish fast')],
     t11: [B('بيتجاهل في صمت', 'is silently ignored'), B('بيعيد لوحده تاني', 'retries by itself'), B('بيتحول لـ null', 'turns into null')]
   },
   test: [

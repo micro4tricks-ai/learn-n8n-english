@@ -7,7 +7,7 @@ module.exports = {
     d1q2: [B('ARIA في كل حاجة', 'ARIA everywhere'), B('role=button دايمًا', 'always role=button'), B('aria-label على كل div', 'aria-label on every div')],
     d2q0: [B('الشكل بيبقى أجمل بس', 'it only looks prettier'), B('الزرار بيخرج من ترتيب Tab', 'the button leaves the Tab order'), B('الزرار مبيقبلش دوسة الماوس', 'mouse clicks stop working')],
     d2q1: [B('يروح أول الصفحة', 'goes to the top'), B('يفضل جوه المودال المخفي', 'stays in the hidden modal'), B('ينتقل للعنصر اللي بعد الزرار', 'moves past the opener button')],
-    d2q2: ['alert()', 'console.log', 'document.title'],
+    d2q2: ['alert()', B('تغيير لون الزرار', 'a button colour change'), 'document.title'],
     d3q0: ['LCP', 'CLS', 'FCP'],
     d3q1: ['LCP', 'INP', 'TTFB'],
     d3q2: [B('سيبه زي ما هو', 'leave it as it is'), B('حط async على الدالة بس', 'just mark it async'), B('لفّه في Promise.resolve', 'wrap it in Promise.resolve')],
@@ -15,12 +15,12 @@ module.exports = {
     d4q1: ['font-weight: 400', 'preload only', 'font-display: block'],
     d4q2: [B('بيخلي الصفحة أسرع', 'making the page faster'), B('مفيش أي فرق', 'no difference at all'), B('lazy-loaded', 'lazy-loaded')],
     d5q0: [B('كل المشاكل', 'every problem'), B('مشاكل السرعة بس', 'only speed problems'), B('مشاكل قارئ الشاشة كلها', 'all screen reader problems')],
-    d5q1: [B('تسرّع السيرفر', 'speed up the server'), B('تقلل عدد الاختبارات', 'reduce the number of tests'), B('تحدد تكلفة استضافة الموقع', 'cap the hosting bill of the site')],
+    d5q1: [B('تسرّع السيرفر', 'speed up the server'), B('تغني عن قياس المستخدمين', 'replace measuring real users'), B('ترفع نتيجة axe', 'raise the axe score')],
     d5q2: [B('واي فاي المكتب', 'the office Wi-Fi'), B('أحدث لابتوب', 'the newest laptop'), B('localhost من غير throttling', 'localhost, not throttled')],
     t0: [B('خط كبير', 'large text'), B('ألوان كتير', 'many colours'), B('فيديو بيشتغل لوحده', 'autoplaying video')],
     t1: ['alt', 'class', 'data-name'],
     t2: [B('ألوان الصفحة', 'page colours'), B('سرعة تحميل الصفحة', 'page loading speed'), B('ترجمة النص أوتوماتيك', 'translating the text automatically')],
-    t3: [B('يقفل الصفحة', 'closes the page'), B('يعدّي إعلان الفيديو', 'skips a video advert'), B('يعدّي الفورم من غير ما يتملي', 'skips filling in the form')],
+    t3: [B('يرجع لأول الصفحة', 'jumps back to the top'), B('يفتح القايمة الرئيسية', 'opens the main menu'), B('ينط للينك اللي بعده في القايمة', 'moves to the next link in the menu')],
     t4: [B('مفيش أي حاجة خاصة', 'nothing special at all'), B('popup في نافذة متصفح جديدة', 'a new browser popup window'), B('بيخفي الصفحة بس والتركيز بيفضل مكانه', 'hides the page, focus stays put')],
     t5: ['landmark', 'heading', 'alert dialog'],
     t6: ['≤ 10 s', '≤ 0.1', '≤ 200 ms'],
@@ -28,7 +28,7 @@ module.exports = {
     t8: ['CSS zoom', 'loading="eager"', 'width="100%"'],
     t9: [B('script في head', 'a script in head'), 'preload', '<script defer>'],
     t10: [B('صور كبيرة', 'big images'), B('خطوط', 'fonts'), 'layout shift'],
-    t11: ['Prettier', 'tsc', 'Husky']
+    t11: ['Prettier', 'tsc', 'web-vitals']
   },
   test: [
     { q: B('الكود ده بيطبع إيه: `const rate = (v, good, poor) => v <= good ? "good" : v > poor ? "poor" : "needs work"; console.log(rate(2400, 2500, 4000), rate(350, 200, 500));`', 'What does this print: `const rate = (v, good, poor) => v <= good ? "good" : v > poor ? "poor" : "needs work"; console.log(rate(2400, 2500, 4000), rate(350, 200, 500));`'), o: ['good poor', 'good needs work', 'needs work needs work', 'good good'], a: 1, why: B('LCP 2400ms أقل من 2500 فكويس، وINP 350ms بين 200 و500 فمحتاج تحسين.', 'LCP of 2400ms is within 2500 so it is good; INP of 350ms sits between 200 and 500 so it needs work.') },

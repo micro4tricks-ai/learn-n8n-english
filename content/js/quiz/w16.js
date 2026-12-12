@@ -3,12 +3,12 @@ const B = (ar, en) => ({ ar, en });
 module.exports = {
   options: {
     d1q0: ['string', 'JSON', 'Array'],
-    d1q1: [B('افحص وبعدين اقرا', 'check, then read'), B('متقراش أصلاً', 'never read it'), B('اقرا وتجاهل أي خطأ', 'read, ignore every error')],
+    d1q1: [B('افحص وبعدين اقرا', 'check, then read'), B('اعمل ملف فاضي كل مرة', 'create an empty one every run'), B('اقرا وتجاهل أي خطأ', 'read, ignore every error')],
     d1q2: [B('في الأول', 'at the start'), B('في نص الشغل', 'halfway through'), B('قبل قراية الـ input', 'before reading the input')],
 
     d2q0: ['process.cwd()', B('مسار نسبي', 'a relative path'), 'os.homedir()'],
     d2q1: ['a/../b', 'a/b', 'a'],
-    d2q2: [B('استخدمه زي ما هو', 'use it as is'), B('حوّله لحروف كبيرة', 'uppercase it'), B('حط قبله ./', 'prefix it with ./')],
+    d2q2: [B('استخدمه زي ما هو', 'use it as is'), B('شيل المسافات بس', 'only trim the spaces'), B('حط قبله ./', 'prefix it with ./')],
 
     d3q0: ['process.argv[0]', 'process.argv[1]', 'process.args[0]'],
     d3q1: [B('فشل', 'failure'), B('تحذير', 'a warning'), B('اتلغى', 'cancelled')],
@@ -20,7 +20,7 @@ module.exports = {
 
     d5q0: [B('writeFile عادي على الملف نفسه', 'a plain writeFile on the same file'), B('appendFile على الملف القديم', 'appendFile onto the old file'), B('امسح القديم وبعدين اكتب الجديد', 'delete the old one, then write')],
     d5q1: [B('ملف CSV واحد اسمه ** جوه reports', 'one CSV file named ** inside reports'), B('الفولدرات بس من غير أي ملفات', 'only folders, with no files at all'), B('ملفات CSV في reports نفسها بس', 'CSV files directly in reports only')],
-    d5q2: [B('يمسح كل الملفات من غير ما يسأل', 'deletes all files without asking'), B('يشغّل أسرع لأنه بيتخطّى القراية', 'runs faster because it skips reading'), B('ينفّذ من غير ما يطبع أي رسالة', 'does the work but prints nothing')],
+    d5q2: [B('يسأل قبل كل خطوة وينفّذها', 'asks before each step, then does it'), B('يشغّل أسرع لأنه بيتخطّى القراية', 'runs faster because it skips reading'), B('ينفّذ من غير ما يطبع أي رسالة', 'does the work but prints nothing')],
 
     t0: ['a Buffer', 'an object', 'an array'],
     t1: [B('مفيش صلاحية', 'no permission'), B('JSON بايظ', 'bad JSON'), B('الملف موجود قبل كده', 'the file already exists')],
@@ -29,7 +29,7 @@ module.exports = {
     t4: ['process.cwd()', B('مسار نسبي', 'a relative path'), 'process.argv[0]'],
     t5: [B('اسم السكربت', 'the script name'), B('مسار node', 'the node path'), B('عدد الـ arguments', 'the argument count')],
     t6: ['stdout', 'stdin', 'argv'],
-    t7: [B('ولا حاجة محتاجة تتعمل', 'no handling is ever needed'), B('إعادة تشغيل السكربت لوحده', 'the script restarts by itself'), B('exit code 0 من غير أي تنظيف', 'exit code 0 with no clean-up')],
+    t7: [B('try/catch حوالين main بس', 'a try/catch around main only'), B('إعادة تشغيل السكربت لوحده', 'the script restarts by itself'), B('exit code 0 من غير أي تنظيف', 'exit code 0 with no clean-up')],
     t8: ['exec("git " + input)', 'eval(input)', 'execSync(input)'],
     t9: [B('في فولدر المشروع ونسيبها للأبد هناك', 'kept in the project folder forever'), B('في Git عشان نقدر نرجعلها بعدين', 'committed to Git so we can get them back'), B('على سطح المكتب بأسماء ثابتة ومن غير مسح', 'on the desktop with fixed names, never deleted')],
     t10: ['appendFile', B('كتابة أسرع', 'a faster write'), 'writeFileSync'],
@@ -58,7 +58,7 @@ module.exports = {
       o: [B('قبل ما يبدأ أي إرسال', 'before any sending starts'), B('مرة واحدة أول التشغيل', 'once, when it starts'), B('بعد ما الإرسال ينجح', 'after the send succeeds'), B('عمره ما يتحدّث', 'it is never updated')], a: 2,
       why: B('لو حدّثت قبل الإرسال ووقع، التقرير هيتعدّ مبعوت وهو مبعتش.', 'If you update first and then crash, the report counts as sent although it was not.') },
     { q: B('سكربت بيشتغل من التيرمنال وبيفشل من cron بـ ENOENT على config.json. السبب الأرجح؟', 'A script works from your terminal but fails from cron with ENOENT on config.json. Most likely why?'),
-      o: [B('cron مبيقدرش يقرا ملفات JSON', 'cron cannot read JSON files'), B('الملف كبير على cron', 'the file is too big for cron'), B('لازم config.json يبقى executable', 'config.json must be executable'), B('المسار نسبي والـ cwd مختلف', 'the path is relative and the cwd differs')], a: 3,
+      o: [B('cron بيشغّل الملف CommonJS مش ESM', 'cron runs the file as CommonJS, not ESM'), B('لازم config.json يتضاف في PATH', 'config.json must be added to PATH'), B('لازم config.json يبقى executable', 'config.json must be executable'), B('المسار نسبي والـ cwd مختلف', 'the path is relative and the cwd differs')], a: 3,
       why: B('المسار النسبي بيتحسب من مكان التشغيل. استخدم import.meta.dirname.', 'A relative path is resolved from where the process was started. Use import.meta.dirname.') },
     { q: B('عايز تمرّر اسم ملف من المستخدم لأمر خارجي. ليه execFile أأمن من exec؟', 'You pass a user’s file name to an external command. Why is execFile safer than exec?'),
       o: [B('الاسم بيتبعت كـ argument من غير shell يفسّره', 'the name is passed as an argument with no shell parsing it'), B('لأنه بيشفّر الاسم قبل ما يبعته', 'because it encrypts the name before sending it'), B('لأنه بيمنع أي مسار فيه مسافات', 'because it rejects any path that has spaces'), B('لأنه بيشتغل من غير صلاحيات خالص', 'because it runs with no permissions at all')], a: 0,
