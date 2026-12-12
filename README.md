@@ -56,7 +56,7 @@ Four free 48-week journeys in one site, for Arabic-speaking developers who want 
 | ⚙️ **The n8n Journey** — `n8n.html` | Building automations with n8n plus the languages around it: JavaScript, Python, JSON/HTTP, SQL, Regex, Git, Docker and AI — up to custom nodes, enterprise scale and selling your own automation business | 48 weeks (12 months) | 3 h/day in months 1–3, then 2 h/day, 6 days a week |
 | 🐍 **The Python Journey** — `python.html` | Python for automation from the first line: files, Excel, PDF, APIs, scraping, SQL, pandas, FastAPI — up to RAG, agents, evals, MCP servers, architecture, testing, security, CI/CD and the cloud. Examples run on the page | 48 weeks (12 months) | 3 h/day in months 1–3, then 2 h/day, 6 days a week |
 | 🟨 **The JavaScript Journey** — `js.html` | JavaScript, HTML, CSS, Node.js and TypeScript for automation: the DOM, async code, Node scripts, n8n Code nodes, Apps Script, Playwright — up to the Claude API, MCP servers, custom n8n nodes, browser extensions, the edge and production. Examples run on the page or in Node | 48 weeks (12 months) | 3 h/day in months 1–3, then 2 h/day, 6 days a week |
-| 📘 **English for Developers** — `english.html` | The English you use every day at work: error messages, docs, commits, emails, meetings, interviews, sales calls, contracts and talks — from A1 to C2 | 48 weeks (12 months) | 3 h/day in months 1–3, then 2 h/day, 6 days a week |
+| 📘 **English for Developers** — `english.html` | The English you use every day at work: error messages, docs, commits, emails, meetings, interviews, sales calls, contracts and talks — from A2 towards a practical B2, then advanced skills | 48 weeks (12 months) | 3 h/day in months 1–3, then 2 h/day, 6 days a week |
 
 Every week has five study days (explanation → hands-on practice → words/terms → reading → short quiz) and a sixth day with a review, a weekly project and a **weekly test**: the next week opens at **70%**. Months 1–3 are an **intensive start** (an extra «intensive hour» each day). Eleven monthly exams and a final exam with a capstone project close each month and the journey.
 
@@ -156,8 +156,8 @@ Browser examples run on the page; Node.js and TypeScript examples are checked in
 | 8 | 29–32 | B2 → C1 | Advanced professional writing: design docs, persuasion, articles |
 | 9 | 33–36 | C1 | Speaking and leading: meetings, feedback, mentoring, talks |
 | 10 | 37–40 | C1 | Business English for freelancers: sales calls, contracts, pricing, support |
-| 11 | 41–44 | C1 → C2 | Fluency and nuance: idioms, tone and hedging, advanced grammar, AI/cloud/security vocabulary |
-| 12 | 45–48 | C2 | Expert communication: executive writing, senior interviews, public presence, capstone |
+| 11 | 41–44 | Advanced skills | Fluency and nuance: idioms, tone and hedging, advanced grammar, AI/cloud/security vocabulary |
+| 12 | 45–48 | Advanced skills | Expert communication: executive writing, senior interviews, public presence, capstone |
 
 Also on the page: worked texts, a vocabulary bank with audio, ready-made sentences, grammar rules by topic with a grammar quiz, error messages and HTTP codes, references and a library.
 
@@ -347,7 +347,7 @@ Suggestions, corrections and new free resources are welcome.
 
 No ads and no tracking cookies. Without an account, everything you do stays in your own browser's `localStorage`. If you choose to sign in, your email address, your journey progress, your test attempts and your review, mistakes, lab and prompts data are stored in the project's Supabase database, where row-level security lets only your account read them. Signing out keeps your progress on the device.
 
-A few features talk to other services only when you use them: pronunciation scoring uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground downloads its engine from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies, no personal data) is off unless a site code is set in `assets/js/config.js`.
+A few features talk to other services only when you use them: pronunciation scoring uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground downloads its engine from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies, no personal data) is **on** while a site code is set in `assets/js/config.js`.
 
 ## Content and credits
 

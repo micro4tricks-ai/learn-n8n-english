@@ -16,6 +16,7 @@
     return Object.keys(d).filter(function(k){ return k.indexOf(lv + ':') === 0 && d[k] && !d[k].del && d[k].n; }).length;
   }
   function workExam(lv){ var x = S.get('done')['work-exam:' + lv]; return x && !x.del ? x : null; }
+  function disclaimer(){ return '<p class="cert-disclaimer">' + esc(B('هذه إفادة ذاتية من موقع تعليمي مجاني. ليست شهادة معتمدة من جهة تعليمية أو مهنية، ولا تُعد مؤهلاً رسمياً.', 'This is a self-study record from a free learning site. It is not an accredited certificate and is not a formal qualification.')) + '</p>'; }
   function name(){ try{ return localStorage.getItem('site_name') || ''; }catch(e){ return ''; } }
   function setName(v){ try{ localStorage.setItem('site_name', v); }catch(e){} }
   function date(ms){ return new Date(ms).toLocaleDateString(window.LANG === 'en' ? 'en-GB' : 'ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }); }
@@ -53,7 +54,7 @@
             }).join('') + '</ul>' : '') +
             '<a class="ghost-btn no-print" href="' + esc(s.started ? P.resumeHref(s) : t.href + '#journey') + '">' + esc(s.started ? B('كمّل', 'Continue') : B('ابدأ', 'Start')) + ' ' + B('←', '→') + '</a></article>';
         }).join('') + workCard() + '</div>' +
-        '<p class="sub-note ach-foot">' + esc(B('micro4tricks-ai.github.io/learn-n8n-english · اتعمل في ', 'micro4tricks-ai.github.io/learn-n8n-english · made on ') + date(Date.now())) + '</p></div>' +
+        '<p class="sub-note ach-foot">' + esc(B('micro4tricks-ai.github.io/learn-n8n-english · اتعمل في ', 'micro4tricks-ai.github.io/learn-n8n-english · made on ') + date(Date.now())) + '</p>' + disclaimer() + '</div>' +
         '<div class="jr-actions no-print"><button type="button" class="link-btn" data-achprint>🖨 ' + esc(B('اطبع أو احفظ PDF (للـ CV أو LinkedIn)', 'Print or save as PDF (for a CV or LinkedIn)')) + '</button>' +
         '<button type="button" class="ghost-btn" data-achcopy>📋 ' + esc(B('انسخ ملخص نصي', 'Copy a text summary')) + '</button></div>';
       el.innerHTML = h;
@@ -97,25 +98,25 @@
       P.all().forEach(function(s){ s.exams.forEach(function(e){ list.push({ s: s, e: e }); }); });
       WORK.forEach(function(w){ var x = workExam(w.id); if(x) list.push({ w: w, x: x }); });
       if(!list.length){
-        el.innerHTML = '<p class="sub-note">' + esc(B('لسه مفيش شهادات. كل شهر بيخلص بامتحان، ولما تعدّيه بـ 70% أو أكتر شهادته بتظهر هنا وتقدر تطبعها.', 'No certificates yet. Every month ends with an exam; pass it with 70% or more and its certificate shows up here, ready to print.')) + '</p>';
+        el.innerHTML = '<p class="sub-note">' + esc(B('لا توجد إنجازات بعد. ينتهي كل شهر بامتحان، وعند اجتيازه بنسبة 70% أو أكثر تظهر شارته هنا ويمكنك طباعتها.', 'Nothing here yet. Every month ends with an exam; pass it with 70% or more and its badge shows up here, ready to print.')) + '</p>';
         return;
       }
       var who = name();
-      el.innerHTML = (who ? '' : '<p class="sub-note no-print">' + esc(B('اكتب اسمك في الجزء اللي فوق عشان يظهر على الشهادات.', 'Type your name in the part above so it shows on the certificates.')) + '</p>') +
+      el.innerHTML = (who ? '' : '<p class="sub-note no-print">' + esc(B('اكتب اسمك في الجزء العلوي ليظهر على الشارات والإفادات.', 'Type your name in the part above so it shows on your badges and records.')) + '</p>') +
         '<div class="certs">' + list.map(function(x, i){
-          if(x.w) return '<article class="cert" data-cert="' + i + '"><div class="cert-in"><span class="cert-k">' + esc(B('شهادة إنجليزي الشغل', 'Workplace English certificate')) + '</span>' +
+          if(x.w) return '<article class="cert" data-cert="' + i + '"><div class="cert-in"><span class="cert-k">' + esc(B('شارة إنجليزي الشغل', 'Workplace English badge')) + '</span>' +
             '<p class="cert-who">' + esc(who || B('متعلّم في رحلة المبرمج', 'A Developer Journey learner')) + '</p>' +
-            '<p>' + esc(B('خلّص موديولات «إنجليزي الشغل» ' + x.w.t[0] + ' (حوارات المبرمج في الشغل) ونجح في امتحان المستوى بـ ' + x.x.s + ' من ' + x.x.n + '.',
-              'completed the «Workplace English» ' + x.w.t[1] + ' modules (a developer\'s conversations at work) and passed the level exam with ' + x.x.s + ' of ' + x.x.n + '.')) + '</p>' +
-            '<p class="cert-date">' + esc(date(x.x.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p></div>' +
-            '<button type="button" class="ghost-btn no-print" data-certprint="' + i + '">🖨 ' + esc(B('اطبع الشهادة', 'Print the certificate')) + '</button></article>';
+            '<p>' + esc(B('أتمّ وحدات «إنجليزي الشغل» (المجموعة ' + (x.w.id === 'a2' ? 'الأولى' : 'الثانية') + ') واجتاز امتحانها بنتيجة ' + x.x.s + ' من ' + x.x.n + '.',
+              'completed the «Workplace English» modules (set ' + (x.w.id === 'a2' ? '1' : '2') + ') and passed their exam with ' + x.x.s + ' of ' + x.x.n + '.')) + '</p>' +
+            '<p class="cert-date">' + esc(date(x.x.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' + disclaimer() + '</div>' +
+            '<button type="button" class="ghost-btn no-print" data-certprint="' + i + '">🖨 ' + esc(B('اطبع', 'Print')) + '</button></article>';
           var nm = L(NAMES[x.s.id]), mt = month(x.s.id, x.e.m);
-          return '<article class="cert" data-cert="' + i + '"><div class="cert-in"><span class="cert-k">' + esc(x.e.final ? B('شهادة إتمام الرحلة', 'Journey completion certificate') : B('شهادة إتمام شهر', 'Monthly certificate')) + '</span>' +
+          return '<article class="cert" data-cert="' + i + '"><div class="cert-in"><span class="cert-k">' + esc(x.e.final ? B('إفادة إتمام ذاتي', 'Self-study completion record') : B('شارة إنجاز شهرية', 'Monthly achievement badge')) + '</span>' +
             '<p class="cert-who">' + esc(who || B('متعلّم في رحلة المبرمج', 'A Developer Journey learner')) + '</p>' +
-            '<p>' + esc(x.e.final ? B('خلّص رحلة الـ 48 أسبوع في «' + nm + '» من مبتدئ لخبير، ونجح في الامتحان النهائي بدرجة ' + x.e.best + '%.', 'completed the 48-week «' + nm + '» journey from beginner to expert and passed the final exam with ' + x.e.best + '%.')
+            '<p>' + esc(x.e.final ? B('أتمّ رحلة «' + nm + '» (48 أسبوعاً) واجتاز الامتحان النهائي بدرجة ' + x.e.best + '%.', 'completed the 48-week «' + nm + '» journey and passed the final exam with ' + x.e.best + '%.')
               : B('خلّص الشهر ' + x.e.m + ' من رحلة «' + nm + '»' + (mt ? ': ' + mt : '') + '، بمشاريعه واختباراته الأسبوعية، ونجح في امتحان الشهر بدرجة ' + x.e.best + '%.', 'completed month ' + x.e.m + ' of the «' + nm + '» journey' + (mt ? ': ' + mt : '') + ', with its weekly projects and tests, and passed the monthly exam with ' + x.e.best + '%.')) + '</p>' +
-            '<p class="cert-date">' + esc(date(x.e.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p></div>' +
-            '<button type="button" class="ghost-btn no-print" data-certprint="' + i + '">🖨 ' + esc(B('اطبع الشهادة', 'Print the certificate')) + '</button></article>';
+            '<p class="cert-date">' + esc(date(x.e.at)) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' + disclaimer() + '</div>' +
+            '<button type="button" class="ghost-btn no-print" data-certprint="' + i + '">🖨 ' + esc(B('اطبع', 'Print')) + '</button></article>';
         }).join('') + '</div>';
     }
     el.addEventListener('click', function(e){

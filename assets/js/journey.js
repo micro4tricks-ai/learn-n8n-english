@@ -125,6 +125,7 @@
     return window.TF ? window.TF(s, v) : s.replace(/\{(\w+)\}/g, function(_, k){ return v && v[k] != null ? v[k] : ''; });
   }
   var L = J.L;
+  function B(ar, en){ return window.LANG === 'en' ? en : ar; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   // content text: `code` and **bold** (bold only outside code, so `2 ** 3` stays as written)
   function fmt(s){
@@ -332,11 +333,13 @@
     }
     if(m === LAST() && examPassed(m)){
       var at = list.filter(function(t){ return t.score / t.total >= J.rules.PASS; })[0];
-      h += '<div class="jr-cert" id="jrCert"><div class="jr-cert-t">🎓 ' + T('شهادة إتمام') + '</div>' +
-        '<p>' + TF('خلّصت رحلة الـ {w} أسبوع في «{track}» من مبتدئ لخبير: {d} يوم، و{w} اختبار أسبوعي، و{e} امتحان شهري، والامتحان النهائي بأحسن درجة {p}%.',
-          { track: L(TRACK_NAME[M.track]), w: N(), d: M.span.days, e: LAST() - 1, p: Math.round(best * 100) }) + '</p>' +
+      var tn = L(TRACK_NAME[M.track]), pct = Math.round(best * 100);
+      h += '<div class="jr-cert" id="jrCert"><div class="jr-cert-t">🎓 ' + B('إفادة إتمام ذاتي', 'Self-study completion record') + '</div>' +
+        '<p>' + esc(B('أتممت رحلة «' + tn + '»: ' + N() + ' أسبوعاً و' + M.span.days + ' يوماً، و' + N() + ' اختباراً أسبوعياً، و' + (LAST() - 1) + ' امتحاناً شهرياً، والامتحان النهائي بأفضل درجة ' + pct + '%.',
+          'Completed the «' + tn + '» journey: ' + N() + ' weeks and ' + M.span.days + ' days, ' + N() + ' weekly tests, ' + (LAST() - 1) + ' monthly exams, and the final exam with a best score of ' + pct + '%.')) + '</p>' +
         '<p class="mono">' + new Date(at ? at.at : Date.now()).toISOString().slice(0, 10) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' +
-        '<button type="button" class="ghost-btn" data-jprint>' + T('اطبع الشهادة') + '</button></div>';
+        '<p class="cert-disclaimer">' + esc(B('هذه إفادة ذاتية من موقع تعليمي مجاني. ليست شهادة معتمدة من جهة تعليمية أو مهنية، ولا تُعد مؤهلاً رسمياً.', 'This is a self-study record from a free learning site. It is not an accredited certificate and is not a formal qualification.')) + '</p>' +
+        '<button type="button" class="ghost-btn" data-jprint>' + B('اطبع الإفادة', 'Print the record') + '</button></div>';
     }
     M.main.innerHTML = h;
   }

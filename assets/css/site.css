@@ -1237,3 +1237,6 @@ pre.code.editing{outline:2px solid var(--accent);outline-offset:1px;background:v
   body.has-bbar{padding-bottom:68px;}
   body.has-bbar .to-top{bottom:calc(76px + env(safe-area-inset-bottom, 0px));}
 }
+
+/* self-study records: the line saying it is not an accredited certificate (also printed) */
+.cert-disclaimer{font-size:.8rem;opacity:.85;margin-top:10px;border-top:1px dashed currentColor;padding-top:6px}

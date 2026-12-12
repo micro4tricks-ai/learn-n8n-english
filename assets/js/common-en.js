@@ -206,5 +206,11 @@ window.I18N_ADD && I18N_ADD({
  "قرابة 900 كلمة بالنطق، وأكتر من 110 قاعدة جرامر": "About 900 words with pronunciation, and more than 110 grammar rules",
  "يوم دراسة في الرحلة": "A study day in the journey",
  "الوضع الغامق": "Dark mode",
- "الوضع الفاتح": "Light mode"
+ "الوضع الفاتح": "Light mode",
+ "تعلّم الأتمتة وبايثون وجافاسكريبت والإنجليزية التقنية بخطة واضحة يوماً بيوم": "Learn automation, Python, JavaScript and technical English with a clear day-by-day plan",
+ "أربع رحلات مجانية، كل واحدة 12 شهر من الصفر حتى الجاهزية لأول عمل. كل يوم فيه شرح وتطبيق واختبار قصير، وتقدمك بيتحفظ لوحده. اختار السرعة اللي تناسبك: من 45 دقيقة لـ 3 ساعات في اليوم.": "Four free journeys, each 12 months from zero to ready for a first job. Every day has explanation, practice and a short quiz, and your progress is saved in this browser. Choose the pace that suits you: from 45 minutes to 3 hours a day.",
+ "📈 من الصفر لأول عمل": "📈 Zero to first job",
+ "مشروع واختبار كل أسبوع، وامتحان نهائي بإفادة إتمام ذاتية": "A project and a test every week, and a final exam with a self-study completion record",
+ "📈 من A2 إلى B2 عملي": "📈 A2 to practical B2",
+ "أربع رحلات تعلم مجانية بالعربي والإنجليزي، كل واحدة 12 شهراً من البداية حتى الجاهزية لأول عمل: أتمتة n8n، وبايثون، وجافاسكريبت والويب، والإنجليزي التقني للمبرمجين.": "Four free learning journeys in Arabic and English, each 12 months from the start to ready for a first job: n8n automation, Python, JavaScript and the web, and technical English for developers."
 });

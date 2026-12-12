@@ -7,7 +7,7 @@ SECTIONS.add({
 });
 SECTIONS.add({
   page: 'progress', id: 'certs', order: 2, kind: 'c', open: true,
-  title: { ar: 'شهاداتك', en: 'Your certificates' },
-  desc: { ar: 'شهادة لكل شهر عدّيت امتحانه، وشهادة للرحلة كلها بعد الامتحان النهائي، وشهادة لكل مستوى عدّيت امتحانه في «إنجليزي الشغل».', en: 'A certificate for every month whose exam you passed, one for the whole journey after the final exam, and one for every «Workplace English» level exam you passed.' },
+  title: { ar: 'شاراتك وإفاداتك', en: 'Your badges and records' },
+  desc: { ar: 'شارة لكل شهر اجتزت امتحانه، وإفادة ذاتية بعد الامتحان النهائي لكل رحلة، وشارة لكل مجموعة في «إنجليزي الشغل». هذه ليست شهادات معتمدة.', en: 'A badge for every month whose exam you passed, a self-study record after each journey\'s final exam, and a badge per Workplace English set. None of these is an accredited certificate.' },
   type: 'certs'
 });

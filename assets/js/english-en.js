@@ -2968,5 +2968,7 @@ window.I18N_ADD && I18N_ADD({
  "رحلة 12 شهر": "12-month journey",
  "⏱ الشهور 1–3: 3 ساعات في اليوم (ساعة التكثيف ⚡ زيادة)": "⏱ Months 1–3: 3 hours a day (plus the ⚡ intensive hour)",
  "من الرحلة": "From the journey",
- "💼 حوارات الشغل A2 وB1": "💼 Workplace dialogues A2 and B1"
+ "💼 حوارات الشغل A2 وB1": "💼 Workplace dialogues A2 and B1",
+ "رحلة 12 شهر (48 أسبوع) من A2 نحو B2 العملي في إنجليزي الشغل: أول 3 شهور مكثّفة 3 ساعات في اليوم، وبعدها ساعتين في اليوم، 6 أيام في الأسبوع. تقرا رسائل الأخطاء والتوثيق، وتكتب commits وREADME وإيميلات، وتتكلم في الاجتماعات والمقابلات. كل يوم فيه شرح وتطبيق وكلمات بالنطق وقراءة واختبار قصير، وآخر كل أسبوع مشروع واختبار لازم تعدّي فيه بـ 70%.": "A 12-month (48-week) journey from A2 towards a practical B2 in English at work: the first 3 months are intensive at 3 hours a day, then 2 hours a day, 6 days a week. You read error messages and docs, write commits, READMEs and emails, and speak in meetings and interviews. Every day has explanation, practice, words with pronunciation, reading and a short quiz, and every week ends with a project and a test you need 70% on.",
+ "إنجليزي تقني للمبرمجين: 48 أسبوعاً من A2 نحو B2 العملي، بنصوص محلولة ومفردات بالنطق واختبارات ومكتبة.": "Technical English for developers: 48 weeks from A2 towards a practical B2, with worked texts, vocabulary with pronunciation, quizzes and a library."
 });
