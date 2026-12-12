@@ -10,8 +10,8 @@ except the optional services listed under [Outside services](#outside-services).
 |---|---|---|
 | `index.html` | Home | static HTML + the tool cards from `content/pages.js` |
 | `n8n.html`, `english.html` | Two of the four 48-week journeys and their reference sections | static HTML + `assets/js/*-data.js` + `assets/js/journey.js` + the week files |
-| `python.html` | The Python journey, built like a tool page | sections (`content/sections/python.js`, `python-ref.js`) + `content/library/python.js` + `assets/js/code-app.js` + `journey.js` + the week files |
-| `js.html` | The JavaScript journey, built the same way | sections (`content/sections/js.js`, `js-ref.js`) + `content/library/js.js` + `assets/js/code-app.js` + `journey.js` + the week files |
+| `python.html` | The Python journey, built like a tool page | sections (`content/sections/python.js`, `python-ref.js`) + `assets/js/code-app.js` + `journey.js` + the week files |
+| `js.html` | The JavaScript journey, built the same way | sections (`content/sections/js.js`, `js-ref.js`) + `assets/js/code-app.js` + `journey.js` + the week files |
 | `review.html` | Spaced review (FSRS), mistakes notebook, stats, backup | sections (`content/sections/review.js`) + `assets/js/review.js` |
 | `lab.html` | Workflow viewer/checker, template search, playgrounds | sections + `assets/js/lab.js`, `assets/js/lab-expr.js` |
 | `work.html` | Workplace English: 51 dialogue modules (A2 27, B1 24) with a quiz each and a 20-question exam per level; modules done go to the `done` store (`a2:<id>`, `work-exam:<level>`) | sections + `assets/js/work.js` (types `workmods`, `workexam`) |
@@ -19,6 +19,7 @@ except the optional services listed under [Outside services](#outside-services).
 | `prompts.html` | Prompt library, prompt course, my prompts | sections + `assets/js/prompts.js` |
 | `sheets.html` | Printable cheat sheets | sections only |
 | `errors.html` | The error messages of the four journeys in one list (track filter, search; `#errors?f=<track>&q=…`). The track pages point at it (`SITE.viewLink`) | sections (`content/sections/errors.js`) + `assets/js/errors.js`, reading `N8N_DATA.ERRORS`, `EN_DATA.ERRORS` and `python-ref.js` / `js-ref.js` |
+| `library.html` | The libraries of the four journeys in one list (`#library?f=<track>&q=…`). «Read» marks stay in `n8n_plan_v2.lib`, `eng_plan_v1.lib` and the `done` store (`pylib:`, `jslib:`) | sections (`content/sections/library.js`) + `assets/js/library.js`, reading the four data files and `content/library/*.js` |
 | `tips.html` | Computer and phone tips, checklists, shortcut sheets, glossary | sections only (`content/sections/tips*.js`) |
 | `progress.html` | «My achievements»: the four journeys read from the browser, a printable summary, a certificate per passed monthly exam | sections (`content/sections/progress.js`) + `assets/js/achieve.js` + the four outlines |
 

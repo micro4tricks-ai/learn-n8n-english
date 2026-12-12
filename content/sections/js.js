@@ -1,5 +1,5 @@
 // Sections of js.html: the 48-week journey, the term bank, the cheat sheets, the automation projects, the common
-// errors and the library. Section types: journey/pyterms/pylibrary (assets/js/code-app.js, with track 'js'),
+// errors and the library. Section types: journey/pyterms (and viewlink) (assets/js/code-app.js, with track 'js'),
 // sheets/lessons/cards (assets/js/sections.js). Sheets, projects and errors live in content/sections/js-ref.js.
 SECTIONS.add({
   page: 'js', id: 'journey', order: 1, type: 'journey', track: 'js', open: true,
@@ -20,7 +20,7 @@ SECTIONS.add({
 });
 
 SECTIONS.add({
-  page: 'js', id: 'library', order: 6, type: 'pylibrary', data: 'JS_DATA', doneKey: 'jslib', libPlaceholder: 'fetch, flexbox, Playwright…',
+  page: 'js', id: 'library', order: 6, type: 'viewlink', view: 'library', track: 'js',
   title: { ar: 'المكتبة', en: 'The library' }, nav: { ar: 'المكتبة', en: 'Library' },
   desc: {
     ar: 'مصادر مجانية بس: توثيق MDN وNode.js وTypeScript الرسمي، وكتب أصحابها نشروها مجانًا (زي The Modern JavaScript Tutorial وEloquent JavaScript)، وكورسات وألعاب وتمارين وأدوات، بالعربي والإنجليزي. كل مصدر بيقولك تقرا منه إيه بالظبط، وعلّم على اللي خلّصته.',

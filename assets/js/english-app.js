@@ -13,7 +13,17 @@
       return s;
     }catch(e){ return freshState(); }
   }
-  function saveState(){ SITE.write(STORE_KEY, JSON.stringify(state)); if(window.SITE && SITE.touch) SITE.touch(); }
+  // the «read» marks of the library belong to library.html (and so may today's study day): a page left open in
+  // another tab must not write its older copy over them
+  function keepStored(){
+    try{
+      var cur = JSON.parse(localStorage.getItem(STORE_KEY));
+      if(!cur) return;
+      state.lib = cur.lib || {};
+      if(cur.lastDate === new Date().toDateString() && state.lastDate !== cur.lastDate){ state.lastDate = cur.lastDate; state.streak = cur.streak; }
+    }catch(e){}
+  }
+  function saveState(){ keepStored(); SITE.write(STORE_KEY, JSON.stringify(state)); if(window.SITE && SITE.touch) SITE.touch(); }
   var state = loadState();
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   // `text` in backticks becomes inline code
@@ -471,68 +481,8 @@
     });
   })();
 
-  // ================= library =================
-  var libCats = [T('الكل')].concat(Array.from(new Set(LIBRARY.map(function(b){ return b.c; }))));
-  var activeLib = T('الكل');
-  function libKey(b){ return 'l_' + b.url.replace(/[^a-z0-9]+/gi, '_').slice(-60); }
-  function renderLibTabs(){
-    var tabs = $('libTabs');
-    tabs.innerHTML = '';
-    libCats.forEach(function(c){
-      var n = c === T('الكل') ? LIBRARY.length
-        : LIBRARY.filter(function(b){ return b.c === c; }).length;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-tab' + (c === activeLib ? ' active' : '');
-      b.innerHTML = esc(c) + ' <span class="cnt">' + n + '</span>';
-      b.addEventListener('click', function(){ activeLib = c; renderLibTabs(); renderLibrary(); });
-      tabs.appendChild(b);
-    });
-  }
-  // level filter: a range like "Beginner → intermediate" matches both ends; "All levels" matches everything
-  var LVRX = { b: /مبتدئ|beginner|A1|A2/i, i: /متوسط|intermediate|B1|B2/i, a: /متقدم|advanced|C1|C2/i };
-  function libFilterOk(b){
-    var lv = $('libLevel').value, st = $('libStatus').value, lg = $('libLang') ? $('libLang').value : '';
-    if(lv && !/كل المستويات|all levels/i.test(b.lvl) && !LVRX[lv].test(b.lvl)) return false;
-    if(st && (st === 'done') !== !!state.lib[libKey(b)]) return false;
-    if(lg && (lg === 'ar') !== (b.lang === T('عربي'))) return false;
-    return true;
-  }
-  function renderLibrary(){
-    var q = ($('libSearch').value || '').trim().toLowerCase();
-    var list = LIBRARY.filter(function(b){
-      if(activeLib !== T('الكل') && b.c !== activeLib) return false;
-      if(!libFilterOk(b)) return false;
-      return !q || [b.t, b.c, b.type, b.why, b.read].join(' ').toLowerCase().indexOf(q) !== -1;
-    });
-    var readN = LIBRARY.filter(function(b){ return state.lib[libKey(b)]; }).length;
-    $('libCount').textContent = TF('{n} مصدر ظاهر · استخدمت {r} من {t}', {n:list.length, r:readN, t:LIBRARY.length});
-    var g = $('libGrid');
-    g.innerHTML = '';
-    list.forEach(function(b){
-      var k = libKey(b), done = !!state.lib[k];
-      var card = document.createElement('div');
-      card.className = 'lib-card' + (done ? ' read' : '');
-      card.innerHTML =
-        '<div class="lib-top"><div class="lib-t"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.t) + ' ↗</a></div></div>' +
-        '<div class="lib-badges"><span class="badge free">' + esc(b.type) + '</span><span class="badge">' + esc(b.lvl) + '</span><span class="badge">' + esc(b.c) + '</span></div>' +
-        '<p class="lib-why">' + fmt(b.why) + '</p>' +
-        '<div class="lib-read"><b>' + T('استخدمه في:') + ' </b>' + fmt(b.read) + '</div>' +
-        '<div class="lib-url">' + esc(b.url.replace(/^https?:\/\//, '')) + '</div>' +
-        '<div class="task"><input type="checkbox" id="lib_' + k + '" data-lib="' + k + '"' + (done ? ' checked' : '') + '><label for="lib_' + k + '">' + T('جرّبته / قريت الجزء المطلوب') + '</label></div>';
-      g.appendChild(card);
-    });
-    if(!list.length) g.innerHTML = '<p class="sub-note">' + T('مفيش نتايج. جرّب كلمة تانية.') + '</p>';
-  }
-  $('libSearch').addEventListener('input', renderLibrary);
-  ['libLevel', 'libStatus', 'libLang'].forEach(function(id){ if($(id)) $(id).addEventListener('change', renderLibrary); });
-  $('libGrid').addEventListener('change', function(e){
-    if(!e.target.matches('input[data-lib]')) return;
-    state.lib[e.target.dataset.lib] = e.target.checked;
-    if(e.target.checked) markToday();
-    saveState();
-    renderLibrary();
-  });
+  // ---------------- library: all four journeys share library.html ----------------
+  SITE.viewLink($('libLink'), 'library', 'english');
 
   // ================= errors: all four journeys share errors.html =================
   SITE.viewLink($('errLink'), 'errors', 'english');
@@ -639,8 +589,6 @@
   updateVocabProgress();
   SITE.whenOpen('phrases', renderPhrases);
   SITE.whenOpen('grammar', renderGrammar);
-  renderLibTabs();
-  SITE.whenOpen('library', renderLibrary);
   updateTotals();
 
   // jump to #section links now that the page content exists

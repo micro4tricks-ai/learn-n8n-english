@@ -1,5 +1,5 @@
 // Sections of python.html: the 48-week (12-month) journey, the term bank, the cheat sheets, the automation projects,
-// the common errors and the library. Section types: journey/pyterms/pylibrary (assets/js/code-app.js),
+// the common errors and the library. Section types: journey/pyterms (and viewlink) (assets/js/code-app.js),
 // sheets/lessons/cards (assets/js/sections.js). Sheets, projects and errors live in content/sections/python-ref.js.
 SECTIONS.add({
   page: 'python', id: 'journey', order: 1, type: 'journey', open: true,
@@ -19,7 +19,7 @@ SECTIONS.add({
 });
 
 SECTIONS.add({
-  page: 'python', id: 'library', order: 6, type: 'pylibrary',
+  page: 'python', id: 'library', order: 6, type: 'viewlink', view: 'library', track: 'python',
   title: { ar: 'المكتبة', en: 'The library' }, nav: { ar: 'المكتبة', en: 'Library' },
   desc: {
     ar: 'مصادر مجانية بس: توثيق Python الرسمي، وكتب أصحابها نشروها مجانًا على مواقعهم (زي Automate the Boring Stuff وThink Python وEloquent JavaScript)، وكورسات وتمارين وأدوات، بالعربي والإنجليزي. جنب كل مصدر مكتوب تقرا منه إيه بالظبط. علّم على اللي خلّصته.',

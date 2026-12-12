@@ -66,7 +66,7 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
   ref.forEach(s => s.groups.forEach(g => g.rows.forEach(r => { const c = typeof r[0] === 'string' ? r[0] : r[0].ar; push('c', c, bi(r[1]), 'sheets.html#sheets?q=' + q(c)); })));
   D.ERRORS.forEach(e => { const t = bi(e.m); push('e', t, bi(e.a), link('errors.html#errors?f=n8n', t)); });
   D.EXAMPLES.forEach(x => { const t = bi(x.t); push('x', t, bi(x.use), link('n8n.html#examples', t)); });
-  D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('n8n.html#library', t)); });
+  D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('library.html#library?f=n8n', t)); });
   weeks.forEach(w => {
     push('w', w.title, w.goal, 'n8n.html#journey?w=' + w.n);
     w.days.forEach(d => push('d', d.title, d.goal, 'n8n.html#journey?w=' + w.n + '&d=' + d.d));
@@ -98,7 +98,7 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
   D.PHRASES.forEach(p => push('p', p.p, bi(p.u), 'english.html#phrases?q=' + q(p.p)));
   D.ERRORS.forEach(e => { const t = bi(e.msg); push('e', t, bi(e.meaning), link('errors.html#errors?f=english', t)); });
   D.READINGS.forEach(r => { const t = bi(r.t); push('r', t, bi(r.cat), link('english.html#reading', t)); });
-  D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('english.html#library', t)); });
+  D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('library.html#library?f=english', t)); });
   weeks.forEach(w => {
     push('w', w.title, w.goal, 'english.html#journey?w=' + w.n);
     w.days.forEach(d => push('d', d.title, d.goal, 'english.html#journey?w=' + w.n + '&d=' + d.d));
@@ -114,7 +114,7 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
     push('t', v.t, v.m, track + '.html#terms?q=' + q(v.t));
     deck.push({ id: prefix + v.t.toLowerCase(), tr: track, t: v.t, m: v.m, ex: v.ex || '', w: v.w || 0 });
   });
-  win[data].LIBRARY.forEach(b => push('l', b.t, b.why, link(track + '.html#library', b.t)));
+  win[data].LIBRARY.forEach(b => push('l', b.t, b.why, link('library.html#library?f=' + track, b.t)));
   const wdir = path.join(ROOT, 'content', track, 'weeks');
   if (fs.existsSync(wdir)) fs.readdirSync(wdir).filter(f => /^w\d\d\.js$/.test(f)).sort().forEach(f =>
     vm.runInNewContext(fs.readFileSync(path.join(wdir, f), 'utf8'), { JOURNEY: { week: w => {
