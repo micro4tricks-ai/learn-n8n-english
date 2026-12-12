@@ -42,7 +42,7 @@ module.exports = {
       B('تفاصيل الاتصال خطوة بخطوة', 'every step of the connection'),
       B('إعادة المحاولة لو الطلب فشل', 'a retry when the request fails')],
 
-    d5q0: ['HTTP Request3', 'HTTP Request (نسخة تانية v2)', 'Shopify'],
+    d5q0: ['HTTP Request3', 'HTTP Request (second v2)', 'Shopify'],
     d5q1: [B('تعطيل الـ nodes اللي حواليها مؤقتًا', 'disable the nodes around it for a while'),
       B('تخزين قيمة تقراها من expression', 'store a value that an expression can read'),
       B('حفظ الباسوردات جنب النود اللي محتاجاها', 'keep passwords next to the node that needs them')],
