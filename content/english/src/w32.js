@@ -175,7 +175,7 @@ module.exports = {
       challenge: B('اكمل الـ postmortem بقسم Action items (5 خطوات قابلة للتنفيذ مصنّفة)، واكتب إيميل المشاركة، واعرضه في 3 دقايق بصوت عالي.', 'Finish the postmortem with an Action items section (5 classified actionable items), write the sharing email, and present it aloud in 3 minutes.'),
       quiz: [
         Q(B('خطوة قابلة للتنفيذ:', 'An actionable item:'), ['verb + owner + date + ticket', '«Be careful»', '«Improve things»'], 0, B('واضحة.', 'Clear.')),
-        Q(B('تنبيه قبل انتهاء المفتاح نوعه:', 'An alert before a key expires is a:'), ['detect action', 'prevent action', 'process action'], 0, B('اكتشاف أسرع.', 'Faster detection.')),
+        Q(B('حسب تقسيم الدرس، تنبيه بيقولك إن مفتاح قرب ينتهي نوعه:', 'In this lesson\'s grouping, an alert that says a key will expire soon is a:'), ['detect action', 'prevent action', 'process action'], 0, B('اكتشاف أسرع.', 'Faster detection.')),
         Q(B('بعد شهر:', 'A month later:'), ['check whether the items were done', 'forget it', 'write a new postmortem'], 0, B('متابعة.', 'Follow up.'))
       ] },
 

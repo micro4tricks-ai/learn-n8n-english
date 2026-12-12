@@ -22,7 +22,7 @@ module.exports = { days: [
       B('اقرا commits في مشروع مفتوح المصدر كبير ولاحظ إزاي بيكتبوا الجسم.', 'Read commits in a big open-source project and notice how they write the body.')],
     words: [W('commit body', 'الجزء بعد السطر الأول اللي بيشرح ليه', 'the part after the first line that explains why', 'Explain the reason in the commit body.'),
       W('previously', 'قبل كده', 'before now', 'Previously the job ran twice.')],
-    quiz: [Q(B('جسم الـ commit المفروض يشرح:', 'The commit body should explain:'), ['why the change was made', 'every line changed', 'your name'], 0, B('الـ diff بيوري إيه.', 'The diff shows what.'))] },
+    quiz: [Q(B('العنوان بيقول إيه اللي اتغيّر. الـ body بيضيف أساسًا:', 'The subject says what changed. The body mainly adds:'), ['why the change was made', 'every line changed', 'your name'], 0, B('الـ diff بيوري إيه.', 'The diff shows what.'))] },
   { learn: [L(B('لغة مراجعة الكود', 'Code review language'),
       B('المراجعة باحترام: اسأل بدل ما تأمر (`What do you think about…?`، `Could we…?`)، قول السبب، وفرّق بين المهم والذوق: `nit:` (nitpick، حاجة صغيرة اختيارية)، `blocking:` (لازم قبل الدمج). والرد على المراجعة: `Good catch, fixed.`، `I kept it because…`، `Done in 3f2a1c.`',
         'Review with respect: ask rather than order (`What do you think about…?`, `Could we…?`), give the reason, and separate what matters from taste: `nit:` (a nitpick, small and optional), `blocking:` (must be fixed before merging). Replying to a review: `Good catch, fixed.`, `I kept it because…`, `Done in 3f2a1c.`'),

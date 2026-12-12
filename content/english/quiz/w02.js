@@ -24,7 +24,7 @@ module.exports = {
     t0: ['The database very big.', 'The database are very big.', 'Very big the database.'],
     t1: ['I wrote a script simple.', 'I wrote simple a script.', 'I wrote a simply script.'],
     t2: ['a / a', 'an / an', 'a / an'],
-    t3: ['There are an error in line 5.', 'It has an error in line 5 there.', 'There have an error in line 5.'],
+    t3: ['There are an error on line 5.', 'It has an error on line 5 there.', 'There have an error on line 5.'],
     t4: ['librarys', 'libraryes', 'libraryies'],
     t5: ['deployment', 'commit', 'request'],
     t6: ['How I can run the tests?', 'How can run I the tests?', 'How I run can the tests?'],

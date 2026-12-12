@@ -49,7 +49,7 @@ module.exports = { days: [
       B('اكتب closing comment لـ issue: السبب والحل وإزاي اتأكدت.', 'Write a closing comment for an issue: the cause, the fix and how you checked.')],
     words: [W('root cause', 'السبب الحقيقي الأساسي للمشكلة', 'the real, underlying cause of a problem', 'We found the root cause in the retry logic.'),
       W('symptom', 'العلامة اللي بتشوفها مش السبب', 'the sign you see, not the cause', 'Duplicate rows were only a symptom.')],
-    quiz: [Q(B('«duplicate rows» في المثال ده:', '«duplicate rows» in this example is:'), ['the symptom', 'the root cause', 'the fix'], 0, B('اللي بتشوفه.', 'What you see.'))] },
+    quiz: [Q(B('في bug report، جملة «The export has duplicate rows» بتوصف:', 'In a bug report, «The export has duplicate rows» describes:'), ['the symptom', 'the root cause', 'the fix'], 0, B('اللي بتشوفه.', 'What you see.'))] },
   { review: [B('⚡ repro steps، والبيئة والـ logs من غير أسرار، وexpected/actual.', '⚡ Repro steps, environment and logs without secrets, and expected/actual.'),
       B('⚡ الخطورة والتكرار والـ regression، والسبب الجذري: اكتب بلاغ خطأ كامل لأداة مفتوحة المصدر (من غير ما تبعته لو مش حقيقي).', '⚡ Severity, frequency and regressions, and root causes: write a complete bug report for an open-source tool (do not send it unless it is real).')] }
 ] };
