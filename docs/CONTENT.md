@@ -38,6 +38,27 @@ The build stops when a word is already taught in another week of the same track,
 
 Months 1–3 of the n8n, English and Python journeys also have an «intensive hour» per week in `content/<track>/intensive/wNN.js` (extra deep-dive examples, marked ⚡ on the page).
 
+## Code exercises: `content/<track>/exercises/wNN.js` (python, js, n8n)
+
+Code the learner writes under the week and grades with «تحقّق». The file exports a list; the build copies it into the week as `exercises`.
+
+```js
+const B = (ar, en) => ({ ar, en });
+module.exports = [ {
+  task: B('…', '…'),                 // names the function, or gives the exact output
+  starter: 'def total(prices):\n    pass\n',
+  check: { test: 'assert total([1, 2]) == 3, "total([1, 2]) -> 3"' },   // or { out: '3' }
+  hints: [B('…', '…'), B('…', '…')],   // opened one at a time
+  solution: 'def total(prices):\n    return sum(prices)\n'              // shown after a pass or three attempts
+} ];
+```
+
+- `check.out` compares what was printed (trailing spaces ignored). `check.test` is code run after the learner's: Python `assert`, JavaScript `expect(got, want, label)` and `assert(value, label)` (both may `await`).
+- Python: `stdin` feeds `input()`. It runs in Pyodide, so standard library only: no files you did not write, network, threads, processes or `asyncio.run`.
+- JavaScript runs in a worker: no DOM, `fetch`, `require` or `import`. Ask for pure functions. With `input: [{ json: … }]` the code is an n8n Code node body (`$input`, `$json`, `items`, and its `return` is `result` in the test).
+- A pass is saved by position (`done['exwNN_0']`): add new exercises at the end. Passing counts for no unlock rule.
+- `node tools/test_exercises.js` checks that every solution passes and every starter fails.
+
 ## 1. The outline
 
 `content/<track>/outline.js` lists the 12 months, the 48 week titles, and `ready`: the weeks that have a file. The build updates `ready` for you. A week that isn't in `ready` shows "coming soon" on the map.
