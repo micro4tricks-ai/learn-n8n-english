@@ -1296,3 +1296,7 @@ pre.code.editing{outline:2px solid var(--accent);outline-offset:1px;background:v
 .copy-mini{background:none;border:0;cursor:pointer;color:var(--muted);font-size:13px;margin-inline-start:6px;padding:0 4px;}
 .copy-mini:hover{color:var(--accent-ink);}
 a.link-btn{display:inline-block;text-decoration:none;}
+
+  /* keep the footer and later sections still while the sections and the deck load */
+  main#page{min-height:100vh;}
+  main[data-page="review"] > #today{min-height:640px;}
