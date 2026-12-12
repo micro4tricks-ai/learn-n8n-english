@@ -53,7 +53,7 @@
     toolHttpRequest: ['🛠', 'أداة للوكيل: يتصل بـ API عندما يحتاج إلى معلومة.', 'A tool for the agent: calls an API when it needs information.'],
     toolCode: ['🛠', 'أداة للوكيل مكتوبة بالكود.', 'A tool for the agent written in code.'],
     vectorStoreInMemory: ['📚', 'مخزن vectors للبحث في مستنداتك (RAG).', 'A vector store to search your documents (RAG).'],
-    outputParserStructured: ['🧾', 'يجبر رد النموذج على أن يكون JSON بشكل محدد.', 'Forces the model reply into a fixed JSON shape.']
+    outputParserStructured: ['🧾', 'يجبر رد النموذج اللغوي على أن يكون JSON بشكل محدد.', 'Forces the model reply into a fixed JSON shape.']
   };
   function num(v, d){ v = Number(v); return isFinite(v) ? v : (d || 0); }
   function short(type){ return String(type || '').split('.').pop(); }

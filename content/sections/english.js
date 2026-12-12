@@ -17,7 +17,7 @@ SECTIONS.add({
   page: 'english', id: 'quiz', order: 2, type: 'quiz', eager: true,
   title: { ar: 'اختبارات', en: 'Quizzes' },
   desc: {
-    ar: 'اختر إجابة وستعرف فوراً إن كانت صحيحة أم خاطئة، ولماذا. السؤال الذي تخطئ فيه تجده في تبويب «التي أخطأت فيها»، فارجع إليه بعد يوم.',
+    ar: 'اختر إجابة وستعرف فوراً إن كانت صحيحة أم خاطئة، ولماذا. السؤال الذي تخطئ فيه تجده في تبويب «أسئلة أخطأت فيها»، فارجع إليه بعد يوم.',
     en: 'Pick an answer and you\'ll see right away whether it\'s right or wrong, and why. Questions you get wrong show up in the “The ones I got wrong” tab, so come back to them after a day.'
   }
 });

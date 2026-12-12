@@ -237,7 +237,7 @@
   function renderQuiz(){
     var tabs = $('quizTabs');
     tabs.innerHTML = '';
-    [['g',SITE.B('اختبار القواعد', 'Grammar quiz')],['x',SITE.B('مراجعة شاملة', 'Full review')],['all',SITE.B('كل الأسئلة', 'All questions')],['wrong',SITE.B('التي أخطأت فيها', 'The ones I got wrong')]].forEach(function(t){
+    [['g',SITE.B('اختبار القواعد', 'Grammar quiz')],['x',SITE.B('مراجعة شاملة', 'Full review')],['all',SITE.B('كل الأسئلة', 'All questions')],['wrong',SITE.B('أسئلة أخطأت فيها', 'The ones I got wrong')]].forEach(function(t){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'cat-tab' + (quizTab === t[0] ? ' active' : '');
