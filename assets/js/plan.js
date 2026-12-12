@@ -86,7 +86,7 @@
   // A calendar event repeating every day: a Google Calendar link (works everywhere, also in the claude.ai copy),
   // or an .ics file for any calendar app (not offered in the claude.ai copy, which saves only a few file types).
   function stamp(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + 'T' + pad(d.getHours()) + pad(d.getMinutes()) + '00'; }
-  function home(){ return S.embed ? S.embed.base : location.href.split('#')[0].replace(/[^/]*$/, ''); }
+  function home(){ return location.href.split('#')[0].replace(/[^/]*$/, ''); }
   function slot(time){
     var v = String(time || '20:00').split(':'), s = new Date();
     s.setHours(Number(v[0]) || 0, Number(v[1]) || 0, 0, 0);
@@ -106,7 +106,7 @@
         'Pick a time and add an event that repeats every day to your calendar; the calendar then reminds you on your phone when it is time to study.')) + '</p>' +
       '<label for="remindAt">' + esc(B('الساعة', 'Time')) + '</label><input id="remindAt" class="acct-in" type="time" value="' + esc(t) + '" dir="ltr">' +
       '<div class="acct-row"><a class="link-btn" data-gcal target="_blank" rel="noopener" href="' + esc(googleUrl(t)) + '">📅 ' + esc(B('ضيفه لـ Google Calendar', 'Add to Google Calendar')) + '</a>' +
-      (S.embed ? '' : '<button type="button" class="ghost-btn" data-remind>⬇️ ' + esc(B('ملف لأي تقويم (.ics)', 'File for any calendar (.ics)')) + '</button>') + '</div>' +
+      ('<button type="button" class="ghost-btn" data-remind>⬇️ ' + esc(B('ملف لأي تقويم (.ics)', 'File for any calendar (.ics)')) + '</button>') + '</div>' +
       '<p class="sub-note">' + esc(B('مدته على قد هدفك اليومي (' + P.goal() + ' دقيقة). الملف بيفتح في Outlook وتقويم آيفون وغيرهم. عشان تلغيه امسحه من التقويم.', 'It lasts as long as your daily goal (' + P.goal() + ' min). The file opens in Outlook, the iPhone calendar and others. To stop it, delete it from your calendar.')) + '</p>');
     var input = d.querySelector('#remindAt'), g = d.querySelector('[data-gcal]');
     input.onchange = input.oninput = function(){ put('site_remind', input.value || '20:00'); g.href = googleUrl(input.value); };
