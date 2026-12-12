@@ -109,7 +109,18 @@ const checks = {
     check(doc.querySelector('#js [data-run]'), where + ': JavaScript playground');
   },
   async speak({ doc }, where){
-    check(doc.querySelectorAll('main#page > section').length >= 4, where + ': speak sections');
+    check(doc.querySelectorAll('main#page > section').length >= 5, where + ': speak sections');
+    check(doc.querySelectorAll('#sounds .cat-tab').length === 5 && doc.querySelector('#sounds .sp-sent'), where + ': the hard-sounds practice');
+    // the microphone: a privacy notice first, only once
+    { let started = 0;
+      const mic = await open('speak.html', where.endsWith('ar') ? 'ar' : 'en', w => { w.SpeechRecognition = function(){ this.start = () => { started++; }; this.stop = () => {}; }; });
+      mic.doc.querySelector('#pronounce [data-rec]').click();
+      check(started === 0 && mic.doc.querySelector('#micDlg [data-micok]'), where + ': privacy notice before the first microphone use');
+      mic.doc.querySelector('#micDlg [data-micok]').click();
+      check(started === 1 && mic.w.localStorage.getItem('site_mic_ok') === '1', where + ': agreeing starts listening');
+      mic.doc.querySelector('#sounds [data-rec]').click();
+      check(started === 2, where + ': the notice is shown once');
+      mic.w.close(); }
     check(doc.querySelector('#dictation [data-check]'), where + ': dictation check button');
     const inp = doc.querySelector('#dictation textarea');
     if(inp){ inp.value = 'hello'; doc.querySelector('#dictation [data-check]').click(); check(doc.querySelector('#dictation .diff'), where + ': dictation shows a diff'); }
@@ -246,6 +257,13 @@ const checks = {
       if(lang === 'en'){ const left = arabicLeft(doc, w, '.mine-user'); if(left.length){ failed = true; console.log('  Arabic left in EN:', left.slice(0, 12)); } }
       w.close();
     }
+  }
+  // the English journey states its starting level and asks for an outside test
+  for(const lang of ['ar', 'en']){
+    const { doc, w } = await open('english.html', lang);
+    const p = doc.querySelector('#journey .eng-start');
+    check(p && /A2/.test(p.textContent) && p.querySelector('a[href="https://www.efset.org/"]'), 'english.html ' + lang + ': A2 start and an external test');
+    w.close();
   }
   // site search: index loads, Arabic and English queries find things, results link somewhere
   {

@@ -347,6 +347,9 @@
         '<div class="jr-actions"><button type="button" class="ghost-btn" data-jeretake>' + T('امتحان جديد بأسئلة تانية') + '</button></div>';
       if(ok && (m === 3 || m === 6)) h += '<p class="sub-note jr-exit">🏁 ' + esc(B('هذه محطة خروج محترمة: من يتوقف هنا أتمّ جزءاً كاملاً. ', 'This is a respectable exit point: stopping here still leaves you with something whole. ')) +
         '<a href="progress.html#certs">' + esc(B('اطّلع على شارتك والمشروع المقترح', 'See your badge and the suggested project')) + '</a></p>';
+      // English: every 3 months, an outside test says where you really are
+      if(ok && M.track === 'english' && m % 3 === 0 && m < LAST()) h += '<p class="sub-note jr-cefr">🧭 ' + esc(B('مرّت 3 أشهر: قِس مستواك الفعلي الآن باختبار خارجي مجاني، مثل ', 'Three months have passed: measure your real level now with a free external test, such as ')) +
+        '<a href="https://www.efset.org/" target="_blank" rel="noopener">EF SET ↗</a>.</p>';
     }else{
       var picked = qs.filter(function(_, i){ return E.sel[i] != null; }).length;
       h += '<div class="jr-actions"><button type="button" class="link-btn" data-jesubmit' + (picked === qs.length ? '' : ' disabled') + '>' + T('سلّم الاختبار') + '</button>' +

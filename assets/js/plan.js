@@ -150,6 +150,17 @@
     if(e.target.closest && e.target.closest('[data-remindme]')) P.reminder();
   });
 
+  // the English journey: what it needs to start, and how to measure real progress
+  function englishStart(){
+    var p = document.createElement('p');
+    p.className = 'sub-note eng-start';
+    p.innerHTML = '<b>' + esc(B('شرط البدء: مستوى A2.', 'Starting requirement: level A2.')) + '</b> ' +
+      esc(B('أي أنك تقرأ جملاً قصيرة وتفهمها وتكتب عن يومك بجمل بسيطة. وكل 3 أشهر قِس مستواك الفعلي باختبار خارجي مجاني وفق الإطار الأوروبي CEFR، مثل ',
+        'That means you read and understand short sentences and can write about your day in simple ones. Every 3 months, measure your real level with a free external CEFR test, such as ')) +
+      '<a href="https://www.efset.org/" target="_blank" rel="noopener">EF SET ↗</a>.';
+    return p;
+  }
+
   // ---------- journey pages: a first-day card or today's goal ----------
   function journeyPage(){
     var J = window.JOURNEY, sec = document.getElementById('journey');
@@ -160,6 +171,7 @@
     var box = document.createElement('div');
     box.className = 'plan-box';
     app.parentNode.insertBefore(box, app);
+    if(id === 'english') app.parentNode.insertBefore(englishStart(), box);
     function paint(){
       var st = J.stats ? J.stats() : { days: 0 }, fresh = !P.summary(id).started && !st.days;
       document.body.classList.toggle('fresh-start', fresh);

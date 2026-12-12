@@ -42,11 +42,40 @@ var SPEAK_SENTENCES = [
 
 SECTIONS.add({
   page: 'speak', id: 'pronounce', order: 1, type: 'pronounce', sentences: SPEAK_SENTENCES,
-  title: { ar: 'النطق بتقييم', en: 'Scored pronunciation' },
-  nav: { ar: 'النطق', en: 'Pronunciation' },
+  title: { ar: 'تدريب على الوضوح', en: 'Clarity practice' },
+  nav: { ar: 'الوضوح', en: 'Clarity' },
   desc: {
-    ar: 'اسمع الجملة، وبعدين دوس 🎙 وقولها. المتصفح بيحوّل كلامك لنص ويقارنه بالجملة: كل كلمة اتفهمت بتنوّر أخضر، واللي مااتفهمتش أحمر. ده بيقيس **هل كلامك مفهوم**، مش لكنتك. شغّال على Chrome وEdge وSafari (مش Firefox)، وChrome بيبعت الصوت لخدمة Google عشان يحوّله لنص.',
-    en: 'Listen to the sentence, then press 🎙 and say it. The browser turns your speech into text and compares it with the sentence: each word it understood turns green, the rest red. It measures **whether you are understood**, not your accent. It works in Chrome, Edge and Safari (not Firefox), and Chrome sends the audio to Google to turn it into text.'
+    ar: 'استمع إلى الجملة، ثم اضغط 🎙 وقلها. يحوّل المتصفح كلامك إلى نص ويقارنه بالجملة: تظهر الكلمة المفهومة بالأخضر وغيرها بالأحمر. هذا يقيس **وضوح كلامك** (هل يُفهم)، وليس نطقك أو لكنتك. يعمل في Chrome وEdge وSafari (لا يعمل في Firefox)، ويُرسل الصوت إلى خدمة التعرف على الكلام التابعة لشركة المتصفح.',
+    en: 'Listen to the sentence, then press 🎙 and say it. The browser turns your speech into text and compares it with the sentence: each word it understood turns green, the rest red. It measures the **clarity** of your speech (whether it is understood), not your pronunciation or accent. It works in Chrome, Edge and Safari (not Firefox), and the audio goes to the browser maker’s speech service.'
+  }
+});
+// Sounds that Arabic speakers often mix up. Ids start with «mp-»: best scores are stored by sentence id.
+SECTIONS.add({
+  page: 'speak', id: 'sounds', order: 1.5, type: 'pronounce',
+  tabs: [['all', 'الكل', 'All'], ['pb', 'p / b', 'p / b'], ['vf', 'v / f', 'v / f'], ['vow', 'الحركات القصيرة والطويلة', 'Short and long vowels'], ['cl', 'تجمّع السواكن', 'Consonant clusters']],
+  sentences: [
+    { id: 'mp-pb1', lvl: 'pb', en: 'Please push the public branch.', ar: 'من فضلك ارفع الفرع العام.' },
+    { id: 'mp-pb2', lvl: 'pb', en: 'Put the password in the big box.', ar: 'ضع كلمة السر في المربع الكبير.' },
+    { id: 'mp-pb3', lvl: 'pb', en: 'Bob paid for the backup plan.', ar: 'دفع بوب ثمن خطة النسخ الاحتياطي.' },
+    { id: 'mp-pb4', lvl: 'pb', en: 'The pipeline broke before the big pull request.', ar: 'تعطّل خط النشر قبل طلب الدمج الكبير.' },
+    { id: 'mp-vf1', lvl: 'vf', en: 'Save the file before five.', ar: 'احفظ الملف قبل الخامسة.' },
+    { id: 'mp-vf2', lvl: 'vf', en: 'The first version is very fast.', ar: 'الإصدار الأول سريع جداً.' },
+    { id: 'mp-vf3', lvl: 'vf', en: 'Verify every value in the filter.', ar: 'تحقق من كل قيمة في المرشّح.' },
+    { id: 'mp-vf4', lvl: 'vf', en: 'We have a few developers on leave.', ar: 'لدينا بعض المطوّرين في إجازة.' },
+    { id: 'mp-vow1', lvl: 'vow', en: 'Ship the sheet to the whole team.', ar: 'أرسل الورقة إلى الفريق كله.' },
+    { id: 'mp-vow2', lvl: 'vow', en: 'Please leave the live server alone.', ar: 'من فضلك لا تلمس الخادم العامل.' },
+    { id: 'mp-vow3', lvl: 'vow', en: 'Fill in this field if you feel unsure.', ar: 'املأ هذا الحقل إن كنت غير متأكد.' },
+    { id: 'mp-vow4', lvl: 'vow', en: 'The full log is in the pool folder.', ar: 'السجل الكامل في مجلد المجموعة.' },
+    { id: 'mp-cl1', lvl: 'cl', en: 'The script stops after three strings.', ar: 'يتوقف السكربت بعد ثلاث سلاسل نصية.' },
+    { id: 'mp-cl2', lvl: 'cl', en: 'Please split the request into small steps.', ar: 'من فضلك قسّم الطلب إلى خطوات صغيرة.' },
+    { id: 'mp-cl3', lvl: 'cl', en: 'The next sprint starts on Friday.', ar: 'تبدأ الدورة القادمة يوم الجمعة.' },
+    { id: 'mp-cl4', lvl: 'cl', en: 'We asked the client to test the scripts.', ar: 'طلبنا من العميل تجربة السكربتات.' }
+  ],
+  title: { ar: 'أصوات صعبة على العرب', en: 'Sounds that are hard for Arabic speakers' },
+  nav: { ar: 'الأصوات', en: 'Sounds' },
+  desc: {
+    ar: 'أربعة مواضع يكثر فيها الخلط: `p` و`b`، و`v` و`f`، والحركات القصيرة والطويلة (`ship` و`sheet`)، وتجمّع السواكن دون إضافة حركة بينها (`script` لا `sekript`). استمع ببطء، ثم قل الجملة. قد يخمّن المتصفح الكلمة الصحيحة من السياق، فسجّل صوتك أيضاً في قسم Shadowing وقارنه بأذنك.',
+    en: 'Four places where mix-ups are common: `p` and `b`, `v` and `f`, short and long vowels (`ship` and `sheet`), and consonant clusters with no vowel slipped in (`script`, not `sekript`). Listen slowly, then say the sentence. The browser may guess the right word from context, so also record yourself under Shadowing and compare by ear.'
   }
 });
 SECTIONS.add({
