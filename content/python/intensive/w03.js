@@ -38,7 +38,7 @@ module.exports = { days: [
       B('اطبع المجموع الجاري لمبيعات أسبوع يوم بيوم.', 'Print the running sum of a week’s sales day by day.')],
     words: [W('sentinel', 'قيمة خاصة بتقول للـ loop يقف', 'a special value that tells a loop to stop', '"done" is the sentinel here.'),
       W('running sum', 'مجموع بيتحدّث مع كل عنصر', 'a total updated with each item', 'Print the running sum after each day.')],
-    quiz: [Q(B('في المثال، الرقم 999 بعد done:', 'In the example, 999 after done:'), ['is never read', 'is added', 'causes an error'], 0, B('الـ loop وقفت.', 'The loop stopped.'))] },
+    quiz: [Q(B('while (line := next(lines)) != "done" على ["120", "done", "999"]: الـ "999"', 'while (line := next(lines)) != "done" over ["120", "done", "999"]: the "999"'), ['is never read', 'is added', 'causes an error'], 0, B('الـ loop وقفت.', 'The loop stopped.'))] },
   { learn: [L(B('enumerate وzip', 'enumerate and zip'),
       B('`enumerate(items, start=1)` بيدّيك رقم وعنصر مع بعض (بدل `range(len(...))`). و`zip(names, prices)` بيمشي على قايمتين جنب بعض. `zip(..., strict=True)` (بايثون 3.10+) بيطلع خطأ لو الطولين مختلفين بدل ما يسكت.',
         '`enumerate(items, start=1)` gives you a number and an item together (instead of `range(len(...))`). `zip(names, prices)` walks two lists side by side. `zip(..., strict=True)` (Python 3.10+) raises an error if the lengths differ instead of staying silent.'),

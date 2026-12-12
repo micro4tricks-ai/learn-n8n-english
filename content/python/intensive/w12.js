@@ -16,7 +16,7 @@ module.exports = { days: [
       B('لو pypdf متثبتة: قسّم PDF حسب مدى بيدخله المستخدم.', 'If pypdf is installed: split a PDF by a range the user enters.')],
     words: [W('page range', 'مجموعة صفحات زي 1-3,7', 'a set of pages like 1-3,7', 'Validate the page range first.'),
       W('extract text', 'تطلّع النص من ملف زي PDF', 'to pull the text out of a file such as a PDF', 'Extract text from each page.')],
-    quiz: [Q(B('`parse_pages("2,2,1", 5)` =', '`parse_pages("2,2,1", 5)` ='), ['[1, 2]', '[2, 2, 1]', '[2, 1]'], 0, B('set ثم sorted.', 'A set, then sorted.'))] },
+    quiz: [Q(B('parse_pages بترجّع أرقام الصفحات من غير تكرار ومترتبة. `parse_pages("2,2,1", 5)` =', 'parse_pages returns page numbers sorted, without repeats. `parse_pages("2,2,1", 5)` ='), ['[1, 2]', '[2, 2, 1]', '[2, 1]'], 0, B('set ثم sorted.', 'A set, then sorted.'))] },
   { learn: [L(B('قوالب بخانات: string.Template', 'Templates with placeholders: string.Template'),
       B('لعقود أو خطابات Word: القالب فيه خانات زي `$name` و`${date}`، وتملاها لكل عميل. `string.Template` آمن (مفيهوش تنفيذ كود) و`safe_substitute` بيسيب الخانة الناقصة زي ما هي بدل ما يكسر — تقدر بعدها تدوّر على `$` باقية. نفس الفكرة مع docx: تبدّل نص الخانة في كل paragraph.',
         'For Word contracts or letters: the template has placeholders like `$name` and `${date}`, filled per client. `string.Template` is safe (no code runs) and `safe_substitute` leaves a missing placeholder as it is instead of failing — then you can search for leftover `$`. The same idea works with docx: replace the placeholder text in each paragraph.'),

@@ -220,7 +220,7 @@ module.exports = {
         { q: B('انتظار 1 ثم 2 ثم 4 ثواني اسمه:', 'Waiting 1, then 2, then 4 seconds is called:'), o: ['exponential backoff', 'jitter', 'timeout'], a: 0, why: B('بيتضاعف.', 'It doubles.') },
         { q: B('سكربت خلص صح بيخرج بـ:', 'A script that succeeded exits with:'), o: ['0', '1', '130'], a: 0, why: B('صفر = نجاح.', 'Zero means success.') },
         { q: B('`raise NewError(...) from e` فايدتها:', 'What `raise NewError(...) from e` is for:'), o: [B('تحفظ الخطأ الأصلي كسبب', 'keeps the original error as the cause'), B('تمسح الخطأ القديم', 'deletes the old error'), B('تعيد المحاولة', 'retries')], a: 0, why: B('exception chaining.', 'Exception chaining.') },
-        { q: B('`average([])` بيطلّع:', '`average([])` raises:'), o: ['ZeroDivisionError', 'IndexError', 'ValueError'], a: 0, why: B('القسمة على len = 0.', 'Dividing by len, which is 0.') }
+        { q: B('`def average(v): return sum(v) / len(v)` — `average([])` بيطلّع:', '`def average(v): return sum(v) / len(v)` — `average([])` raises:'), o: ['ZeroDivisionError', 'IndexError', 'ValueError'], a: 0, why: B('القسمة على len = 0.', 'Dividing by len, which is 0.') }
       ] }
   ]
 };
