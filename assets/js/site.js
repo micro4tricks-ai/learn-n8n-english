@@ -598,6 +598,17 @@
     return { id: i === -1 ? h : h.slice(0, i), p: p };
   };
 
+  // ---------- a track page's pointer to a view that covers all four journeys (errors.html, library.html) ----------
+  // An older link to the track page (#errors?q=…) keeps its words: the pointer passes them on.
+  var VIEWS = { errors: ['⚠️ رسائل الأخطاء وحلولها', '⚠️ Error messages and fixes'], library: ['📚 مكتبة المصادر', '📚 The resource library'] };
+  S.viewLink = function(a, view, track){
+    function set(p){ a.href = view + '.html#' + view + '?f=' + track + (p && p.q ? '&q=' + encodeURIComponent(p.q) : ''); }
+    var h = S.hashParams();
+    set(h.id === view ? h.p : null);
+    a.textContent = S.B('افتح: ', 'Open: ') + S.B(VIEWS[view][0], VIEWS[view][1]);
+    document.addEventListener('site:deeplink', function(e){ if(e.detail && e.detail.id === view) set(e.detail.p); });
+  };
+
   // ---------- comments (giscus) and analytics (GoatCounter), both off until configured ----------
   var CFG = window.SITE_CONFIG || {};
   function commentsTheme(){

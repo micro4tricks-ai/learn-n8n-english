@@ -277,6 +277,9 @@ img{max-width:100%;}
     padding:14px 16px;box-shadow:var(--shadow);min-width:0;
   }
   .err-card .msg{font-family:'JetBrains Mono';direction:ltr;text-align:left;font-size:13.5px;font-weight:700;color:var(--accent-2);word-break:break-word;}
+  .err-card{min-width:0;}
+  .err-card h3.msg{margin:6px 0 0;}
+  .err-card .fav-btn{margin-inline-start:auto;}
   .err-card .meaning{font-size:14.5px;margin-top:6px;}
   .err-card .cause{font-size:13.5px;color:var(--muted);margin-top:4px;}
   .err-card .fix{font-size:13.5px;color:var(--accent-ink);margin-top:4px;}

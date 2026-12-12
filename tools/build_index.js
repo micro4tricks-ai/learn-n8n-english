@@ -41,7 +41,7 @@ const short = x => {
 };
 const q = s => encodeURIComponent(String(s).replace(/\s+/g, ' ').trim()).replace(/%20/g, '+');
 // a link that searches for the title in the page's language: {ar: url?q=عربي, en: url?q=English}
-const link = (base, t) => typeof t === 'object' ? { ar: base + '?q=' + q(t.ar), en: base + '?q=' + q(t.en) } : base + '?q=' + q(t);
+const link = (base, t) => { const s = base.indexOf('?') === -1 ? '?q=' : '&q='; return typeof t === 'object' ? { ar: base + s + q(t.ar), en: base + s + q(t.en) } : base + s + q(t); };
 
 const index = [], deck = [];
 const push = (k, t, s, u) => index.push([k, t, short(s), u]);
@@ -64,7 +64,7 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
   const ref = [];   // the n8n quick reference: sheets on sheets.html
   vm.runInNewContext(read('content/sections/sheets-n8n.js'), { SECTIONS: { extend: (p, id, more) => ref.push(...more.items) } });
   ref.forEach(s => s.groups.forEach(g => g.rows.forEach(r => { const c = typeof r[0] === 'string' ? r[0] : r[0].ar; push('c', c, bi(r[1]), 'sheets.html#sheets?q=' + q(c)); })));
-  D.ERRORS.forEach(e => push('e', e.m, bi(e.a), 'n8n.html#errors?q=' + q(e.m)));
+  D.ERRORS.forEach(e => { const t = bi(e.m); push('e', t, bi(e.a), link('errors.html#errors?f=n8n', t)); });
   D.EXAMPLES.forEach(x => { const t = bi(x.t); push('x', t, bi(x.use), link('n8n.html#examples', t)); });
   D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('n8n.html#library', t)); });
   weeks.forEach(w => {
@@ -96,7 +96,7 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
     deck.push({ id: 'g:' + g.h, tr: 'grammar', t: bi(g.h), m: bi(g.p), ex: '✗ ' + g.bad + '\n✓ ' + g.good, c: bi(g.c) });
   });
   D.PHRASES.forEach(p => push('p', p.p, bi(p.u), 'english.html#phrases?q=' + q(p.p)));
-  D.ERRORS.forEach(e => push('e', e.msg, bi(e.meaning), 'english.html#errors?q=' + q(e.msg)));
+  D.ERRORS.forEach(e => { const t = bi(e.msg); push('e', t, bi(e.meaning), link('errors.html#errors?f=english', t)); });
   D.READINGS.forEach(r => { const t = bi(r.t); push('r', t, bi(r.cat), link('english.html#reading', t)); });
   D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('english.html#library', t)); });
   weeks.forEach(w => {
@@ -144,7 +144,8 @@ const push = (k, t, s, u) => index.push([k, t, short(s), u]);
       const t = it.t;
       const snip = it.body || it.task || it.sub || (it.code ? String(typeof it.code === 'object' ? it.code.en : it.code) : '');
       // many sheets share a title («Regex», «SQL»), so a sheet is linked by its id
-      push(s.kind, t, snip, s.type === 'sheets' && s.page === 'sheets' ? 'sheets.html#sheets?s=' + it.id : link(s.page + '.html#' + s.id, t));
+      push(s.kind, t, snip, s.type === 'sheets' && s.page === 'sheets' ? 'sheets.html#sheets?s=' + it.id :
+        link(s.view === 'errors' ? 'errors.html#errors?f=' + s.track : s.page + '.html#' + s.id, t));
     });
   });
 }

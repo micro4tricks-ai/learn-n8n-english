@@ -18,6 +18,7 @@ except the optional services listed under [Outside services](#outside-services).
 | `speak.html` | Pronunciation, shadowing, dictation, work situations | sections + `assets/js/speak.js` |
 | `prompts.html` | Prompt library, prompt course, my prompts | sections + `assets/js/prompts.js` |
 | `sheets.html` | Printable cheat sheets | sections only |
+| `errors.html` | The error messages of the four journeys in one list (track filter, search; `#errors?f=<track>&q=…`). The track pages point at it (`SITE.viewLink`) | sections (`content/sections/errors.js`) + `assets/js/errors.js`, reading `N8N_DATA.ERRORS`, `EN_DATA.ERRORS` and `python-ref.js` / `js-ref.js` |
 | `tips.html` | Computer and phone tips, checklists, shortcut sheets, glossary | sections only (`content/sections/tips*.js`) |
 | `progress.html` | «My achievements»: the four journeys read from the browser, a printable summary, a certificate per passed monthly exam | sections (`content/sections/progress.js`) + `assets/js/achieve.js` + the four outlines |
 

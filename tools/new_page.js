@@ -27,7 +27,7 @@ const desc = entry && entry.desc ? entry.desc.ar : ar;
 const scripts = ['content/sections/' + id + '.js'].concat((extra.length ? extra : (entry && entry.scripts) || []).map(f => /^content\//.test(f) ? f : 'assets/js/' + f))
   .map(s => '<script src="' + s + '?v=' + V + '"></script>\n').join('');
 const html = fs.readFileSync(path.join(__dirname, 'page.template.html'), 'utf8')
-  .replace(/__V__/g, V).replace(/__ID__/g, id).replace('__TITLE__', title).replace('__DESC__', desc.replace(/"/g, '&quot;')).replace('__SCRIPTS__', scripts);
+  .replace(/__V__/g, V).replace(/__ID__/g, id).replace('__TITLE__', title).replace('__DESC__', desc.replace(/"/g, '&quot;')).replace('__SCRIPTS__', scripts).replace('__DICTS__', ['common-en'].concat(entry && entry.dicts || []).map(n => "'" + n + "'").join(', '));
 fs.writeFileSync(path.join(ROOT, id + '.html'), html);
 const content = path.join(ROOT, 'content/sections', id + '.js');
 if(!fs.existsSync(content)){

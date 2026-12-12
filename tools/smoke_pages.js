@@ -212,6 +212,28 @@ const checks = {
     check(doc.querySelectorAll('#sheets .sheet.on').length === 1, where + ': one sheet shown');
     doc.querySelector('#sheets [data-print]').click();
   },
+  async errors({ doc, w }, where){
+    const cards = () => [...doc.querySelectorAll('#errors .err-card')];
+    const total = cards().length;
+    const press = t => doc.querySelector('#errors [data-track-filter="' + t + '"]').click();
+    let sum = 0;
+    for(const t of ['n8n', 'python', 'js', 'english']){ press(t); const n = cards().length; sum += n; check(n >= 10, where + ': ' + t + ' errors are listed (' + n + ')'); }
+    check(sum === total, where + ': the four tracks make the whole list (' + sum + '/' + total + ')');
+    press('all');
+    const box = doc.querySelector('#errors input[type=search]');
+    const find = v => { box.value = v; box.dispatchEvent(new w.Event('input', { bubbles: true })); return cards().length; };
+    const found = find('NameError');
+    check(found >= 1 && found < total, where + ': search narrows the errors (' + found + ')');
+    check(find('zzzz-nothing') === 0, where + ': search with no match is empty');
+    find('');
+    // a starred error keeps the store key it had on its track page
+    press('python');
+    cards()[0].querySelector('[data-fav]').click();
+    const key = Object.keys(w.SITE.get('fav'))[0];
+    check(/^errors:/.test(key), where + ': a star is kept as errors:<id> (' + key + ')');
+    press('all'); doc.querySelector('#errors [data-starred]').click();
+    check(cards().length === 1, where + ': favourites filter');
+  },
   async progress({ doc, w }, where){
     check(doc.querySelectorAll('#summary .ach-track').length === 5, where + ': a card per journey and one for workplace English');
     check(/لا توجد إنجازات|Nothing here yet/.test(doc.querySelector('#certs').textContent), where + ': no certificates at first');
@@ -375,6 +397,30 @@ const checks = {
     const shown = j.doc.querySelector('#jrDay .practice-row a');
     check(shown && shown.getAttribute('href') === 'work.html#a2?m=workday', 'the journey day shows its practice link (' + (shown && shown.getAttribute('href')) + ')');
     j.w.close();
+  }
+  // one errors view for the four journeys: the track pages point at it and search results open it filtered
+  {
+    for(const [page, track] of [['python.html', 'python'], ['js.html', 'js'], ['n8n.html', 'n8n'], ['english.html', 'english']]){
+      const p = await open(page, 'ar');
+      check(p.doc.querySelector('#errors a[href="errors.html#errors?f=' + track + '"]') && !p.doc.querySelector('#errors .err-card, #errors .md-card'), page + ': a link to the errors view instead of its own list');
+      p.w.close();
+    }
+    const old = await open('n8n.html#errors?q=Authorization', 'ar');
+    await wait(100);
+    check(old.doc.querySelector('#errors a[href="errors.html#errors?f=n8n&q=Authorization"]'), 'an old n8n.html#errors?q= link passes its words on');
+    old.w.close();
+    const win = {}; win.window = win;
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-index.js'), 'utf8'), win);
+    const hits = win.SITE_INDEX.filter(r => r[0] === 'e').map(r => typeof r[3] === 'object' ? r[3].en : r[3]);
+    check(hits.length > 80 && hits.every(u => u.startsWith('errors.html#errors?f=')), 'every error search result opens the errors view (' + hits.length + ')');
+    for(const t of ['n8n', 'python', 'js', 'english']){
+      const url = hits.find(u => u.startsWith('errors.html#errors?f=' + t + '&'));
+      const r = await open(url, 'en');
+      await wait(100);
+      const shown = r.doc.querySelectorAll('#errors .err-card').length;
+      check(shown >= 1 && shown <= 5 && r.doc.querySelector('#errors [data-track-filter="' + t + '"]').getAttribute('aria-pressed') === 'true', t + ': the search link opens that error (' + shown + ' shown)');
+      r.w.close();
+    }
   }
   // all cheat sheets are on sheets.html, filtered by track; the track pages link there
   {

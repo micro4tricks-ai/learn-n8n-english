@@ -20,7 +20,7 @@
   function fmt(s){ return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
   var D = TDEEP(window.EN_DATA);
-  var VOCAB = D.VOCAB, READINGS = D.READINGS, PHRASES = D.PHRASES, GRAMMAR = D.GRAMMAR, GRAMMAR_QUIZ = D.GRAMMAR_QUIZ, EXTRA_QUIZ = D.EXTRA_QUIZ, REFS = D.REFS, LIBRARY = D.LIBRARY, ERRORS = D.ERRORS, TRACKS = D.TRACKS, LVL = D.LVL;
+  var VOCAB = D.VOCAB, READINGS = D.READINGS, PHRASES = D.PHRASES, GRAMMAR = D.GRAMMAR, GRAMMAR_QUIZ = D.GRAMMAR_QUIZ, EXTRA_QUIZ = D.EXTRA_QUIZ, REFS = D.REFS, LIBRARY = D.LIBRARY, TRACKS = D.TRACKS, LVL = D.LVL;
   // words introduced in the journey join the vocabulary bank
   ((window.JOURNEY_TERMS || {}).english || []).forEach(function(v){
     VOCAB.push({cat:T('من الرحلة'), term:v.t, mean:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
@@ -534,29 +534,8 @@
     renderLibrary();
   });
 
-  // ================= errors =================
-  var errGroups = Array.from(new Set(ERRORS.map(function(er){ return er.g; })));
-  var activeErr = errGroups[0];
-  function renderErrors(){
-    var tabs = $('errTabs');
-    tabs.innerHTML = '';
-    errGroups.forEach(function(g){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-tab' + (g === activeErr ? ' active' : '');
-      b.innerHTML = esc(g) + ' <span class="cnt">' + ERRORS.filter(function(er){ return er.g === g; }).length + '</span>';
-      b.addEventListener('click', function(){ activeErr = g; renderErrors(); });
-      tabs.appendChild(b);
-    });
-    $('errList').innerHTML = ERRORS.filter(function(er){ return er.g === activeErr; }).map(function(er){
-      return '<div class="err-card"><div class="msg" style="white-space:pre-wrap">' + esc(er.msg) + '</div>' +
-        '<div class="meaning">' + fmt(er.meaning) + '</div>' +
-        '<div class="cause">' + T('السبب الشائع:') + ' ' + fmt(er.cause) + '</div>' +
-        (er.fix ? '<div class="cause">' + T('الحل:') + ' ' + fmt(er.fix) + '</div>' : '') +
-        '<div class="fix">' + T('الكلمة المهمة:') + ' <span class="mono">' + esc(er.kw) + '</span></div></div>';
-    }).join('');
-  }
-  renderErrors();
+  // ================= errors: all four journeys share errors.html =================
+  SITE.viewLink($('errLink'), 'errors', 'english');
 
   // ================= references =================
   function renderRefs(){

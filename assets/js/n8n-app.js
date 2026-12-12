@@ -21,7 +21,7 @@
   function fmt(s){ return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
   var D = TDEEP(window.N8N_DATA);
-  var LVL = D.LVL, TERMS = D.TERMS, ERRORS = D.ERRORS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
+  var LVL = D.LVL, TERMS = D.TERMS, EXAMPLES = D.EXAMPLES, LIBRARY = D.LIBRARY;
   // words introduced in the journey join the glossary
   ((window.JOURNEY_TERMS || {}).n8n || []).forEach(function(v){
     TERMS.push({c:T('من الرحلة'), t:v.t, m:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
@@ -194,34 +194,8 @@
   $('termSearch').addEventListener('input', function(){ renderTerms(); });
   $('focusGrid').addEventListener('change', onTermChange);
 
-  // ---------------- errors ----------------
-  var errCats = [T('الكل')].concat(Array.from(new Set(ERRORS.map(function(e){ return e.c; }))));
-  var activeErr = 'n8n';
-  function renderErrors(){
-    var tabs = $('errTabs');
-    tabs.innerHTML = '';
-    errCats.forEach(function(c){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-tab' + (c === activeErr ? ' active' : '');
-      b.textContent = c;
-      b.addEventListener('click', function(){ activeErr = c; renderErrors(); });
-      tabs.appendChild(b);
-    });
-    var list = $('errList');
-    list.innerHTML = '';
-    ERRORS.filter(function(e){ return activeErr === T('الكل') || e.c === activeErr; }).forEach(function(er){
-      var card = document.createElement('div');
-      card.className = 'err-card';
-      card.innerHTML =
-        '<div class="msg">' + esc(er.m) + '</div>' +
-        '<div class="meaning">' + fmt(er.a) + '</div>' +
-        '<div class="cause">' + T('السبب الشائع:') + ' ' + fmt(er.cs) + '</div>' +
-        '<div class="fix">' + T('الحل:') + ' ' + fmt(er.f) + '</div>';
-      list.appendChild(card);
-    });
-  }
-
+  // ---------------- errors: all four journeys share errors.html ----------------
+  SITE.viewLink($('errLink'), 'errors', 'n8n');
 
   // ---------------- worked examples ----------------
   var LVLX = {1:[T('مبتدئ'),'l1'], 2:[T('متوسط'),'l2'], 3:[T('متقدم'),'l3']};
@@ -352,7 +326,6 @@
   renderCatTabs();
   SITE.whenOpen('terms', renderTerms);
   updateTermProgress();
-  renderErrors();
   renderFocus();
   updateTotals();
 
