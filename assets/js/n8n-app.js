@@ -179,6 +179,7 @@
     for(var i = deck.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
     deckPos = 0; flipped = false; renderFlash();
   });
+  $('flashNext').textContent = SITE.B('التالي', 'Next');
   $('flashKnow').textContent = SITE.B('أضفها إلى المراجعة 🔁', 'Add to review 🔁');
   $('flashKnow').addEventListener('click', function(){
     if(!deck.length) return;
@@ -203,6 +204,9 @@
   $('vocabGrid').addEventListener('change', onTermChange);
   $('termSearch').addEventListener('input', function(){ renderTerms(); });
   $('focusGrid').addEventListener('change', onTermChange);
+
+  $('termsDesc').textContent = SITE.B('مصطلحات n8n واللغات، ومع كل مصطلح مثال عملي. في البطاقات: انظر إلى المصطلح وتذكّر معناه ثم اقلب البطاقة، وزر «أضفها إلى المراجعة» يضعها في صفحة «مراجعتي» لتعود إليك في موعدها.',
+    'n8n and language terms, each with a practical example. In the flashcards: look at the term, recall the meaning, then flip; «Add to review» puts it in «My review» so it comes back on schedule.');
 
   // ---------------- errors: all four journeys share errors.html ----------------
   SITE.viewLink($('errLink'), 'errors', 'n8n');

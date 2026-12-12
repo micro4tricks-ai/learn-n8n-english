@@ -2022,5 +2022,6 @@ window.I18N_ADD && I18N_ADD({
  "⏱ الشهور 1–3: 3 ساعات في اليوم (ساعة التكثيف ⚡ زيادة)": "⏱ Months 1–3: 3 hours a day (plus the ⚡ intensive hour)",
  "من الرحلة": "From the journey",
  "رحلة 12 شهر (48 أسبوع) من البداية حتى الجاهزية لأول عمل: أول 3 شهور مكثّفة 3 ساعات في اليوم، وبعدها ساعتين في اليوم، 6 أيام في الأسبوع. كل يوم فيه شرح وتطبيق بإيدك ومصطلحات وقراءة واختبار قصير، وآخر كل أسبوع مشروع واختبار لازم تعدّي فيه بـ 70% عشان الأسبوع اللي بعده يفتح. ومعاها JavaScript وPython وSQL وDocker والذكاء الاصطناعي، لحد ما تسلّم مشاريع لعملاء وتشغّلها في الإنتاج.": "A 12-month (48-week) journey from the start to ready for a first job: the first 3 months are intensive at 3 hours a day, then 2 hours a day, 6 days a week. Every day has explanation, hands-on practice, terms, reading and a short quiz, and every week ends with a project and a test you need 70% on to open the next week. It includes JavaScript, Python, SQL, Docker and AI, up to delivering client projects and running them in production.",
- "n8n علامة تجارية لشركة n8n GmbH، وهذا الموقع مستقل لا يتبعها": "n8n is a trademark of n8n GmbH; this site is independent and not affiliated"
+ "n8n علامة تجارية لشركة n8n GmbH، وهذا الموقع مستقل لا يتبعها": "n8n is a trademark of n8n GmbH; this site is independent and not affiliated",
+ "رحلة n8n: 48 أسبوعاً من الصفر حتى أول عمل، بدروس يومية واختبارات وأمثلة محلولة وبطاقات مصطلحات.": "The n8n journey: 48 weeks from zero to a first job, with daily lessons, tests, worked examples and term cards."
 });

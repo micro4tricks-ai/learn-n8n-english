@@ -411,6 +411,7 @@
   });
   $('flashSpeak').hidden = !canSpeak;
   $('flashSpeak').addEventListener('click', function(){ var v = curCard(); if(v) speak(flipped && v.ex ? v.ex : v.term); });
+  $('flashNext').textContent = SITE.B('التالي', 'Next');
   $('flashKnow').textContent = SITE.B('أضفها إلى المراجعة 🔁', 'Add to review 🔁');
   $('flashKnow').addEventListener('click', function(){
     var v = curCard();

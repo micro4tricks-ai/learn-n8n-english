@@ -381,6 +381,7 @@ function searchIndex(){
   for(const [page, mode, prefix] of [['n8n', 2, 'n:'], ['english', 2, 'e:']]){
     const { doc, w, errors } = await open(page + '.html', 'ar');
     doc.querySelectorAll('#modeRow button')[mode].click();
+    check(doc.getElementById('flashNext').textContent === 'التالي' && doc.getElementById('termsDesc').textContent.includes('مراجعتي') && !/لسه|هيتشال/.test(doc.getElementById('terms').querySelector('.section-desc').textContent), page + ': no text about the removed «known» pile');
     const term = doc.querySelector('#flashCard .f-term').textContent.toLowerCase();
     doc.getElementById('flashKnow').click();
     const got = w.SITE.get('srs')[prefix + term];
