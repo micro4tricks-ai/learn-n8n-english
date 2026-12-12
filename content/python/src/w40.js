@@ -43,7 +43,7 @@ module.exports = {
         W('elicitation', 'السيرفر يطلب معلومة من المستخدم', 'a server asking the user for input', 'Elicitation asked which branch to use.'),
         W('sampling', 'السيرفر يطلب كتابة من نموذج الـ client', 'a server asking the client’s model to generate', 'Sampling lets the server summarise without its own key.')
       ],
-      read: [{ t: 'MCP specification', url: 'https://modelcontextprotocol.io/specification/latest', what: B('اقرا Overview وLifecycle.', 'Read Overview and Lifecycle.') }],
+      read: [{ t: 'MCP specification', url: 'https://modelcontextprotocol.io/specification/2025-11-25', what: B('اقرا Overview وLifecycle (نسخة 2025-11-25)، وبعدين بص على الـ changelog بتاع 2026-07-28.', 'Read Overview and Lifecycle (version 2025-11-25), then see the 2026-07-28 changelog.') }],
       challenge: B('وسّع الـ handler اليدوي: أداتين، resources/list وresources/read، أخطاء JSON-RPC صح (-32601، -32602)، ولوج على stderr — واكتب 6 رسايل اختبار ومخرجاتها المتوقعة.', 'Extend the hand-written handler: two tools, resources/list and resources/read, correct JSON-RPC errors (-32601, -32602), and logging to stderr — and write 6 test messages with their expected output.'),
       quiz: [
         Q(B('رسالة JSON-RPC من غير id:', 'A JSON-RPC message without an id:'), [['إشعار ملوش رد', 'a notification with no reply'], ['خطأ', 'an error'], ['طلب عادي', 'a normal request']], 0, B('إشعار.', 'Notification.')),

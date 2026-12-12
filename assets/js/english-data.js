@@ -1638,7 +1638,7 @@ window.EN_DATA = (function(){
     {"q": "\"The new version has ___ bugs.\"", "o":["less", "fewer", "little", "much"],"a":1,"why": "bugs بتتعد، فبنقول fewer."},
     {"q": "أنهي جملة أوضح في إيميل لعميل؟", "o":["The bug was fixed by us after it was found.", "We found the bug and fixed it.", "The bug, which was found, was fixed.", "Fixing of the bug was done."],"a":1,"why": "المبني للمعلوم أوضح."},
     {"q": "\"Contact me for ___ details.\"", "o":["farther", "further", "furthest", "far"],"a":1,"why": "further للمعنى (زيادة)."},
-    {"q": "In a sick-leave email: \"I don't feel ___, I have a fever.\"", "o":["good", "well", "nice", "fine good"],"a":1,"why": "feel well = صحتك كويسة."}
+    {"q": "\"I don't feel ___, I have a fever.\"", "o":["nicely", "well", "nice", "fine good"],"a":1,"why": "feel well = صحتك كويسة."}
   ];
 
   // ================= library =================
