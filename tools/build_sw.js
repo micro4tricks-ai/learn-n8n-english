@@ -21,7 +21,7 @@ pages.forEach(p => {
 });
 fs.readdirSync(path.join(ROOT, 'assets/fonts')).filter(f => f.endsWith('.woff2')).forEach(f => all.add('assets/fonts/' + f));
 // files a script loads on demand (not named in any page): the search index, the review deck, the lab's sql.js
-['assets/data/search-index.js', 'assets/data/deck.js', 'assets/js/vendor/supabase.js', 'content/python/terms.js', 'content/js/terms.js', 'assets/js/vendor/sqljs/sql-wasm.js', 'assets/js/vendor/sqljs/sql-wasm.wasm'].forEach(f => all.add(f + '?v=' + version));
+['n8n', 'english', 'python', 'js', 'tools'].map(p => 'assets/data/search-' + p + '.js').concat('assets/data/deck.js', 'assets/js/vendor/supabase.js', 'content/python/terms.js', 'content/js/terms.js', 'assets/js/vendor/sqljs/sql-wasm.js', 'assets/js/vendor/sqljs/sql-wasm.wasm').forEach(f => all.add(f + '?v=' + version));
 [...all].filter(f => f.endsWith('?v=__V__')).forEach(f => { all.delete(f); all.add(f.replace('__V__', version)); });
 [...all].forEach(f => { const p = f.split('?')[0]; if(p !== './' && !fs.existsSync(path.join(ROOT, p))) { console.error('missing file: ' + p); process.exitCode = 1; } });
 // the shared shell: pages, the stylesheet, icons and the scripts every page loads

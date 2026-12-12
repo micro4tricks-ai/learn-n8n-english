@@ -222,6 +222,51 @@ const checks = {
     check(doc.querySelectorAll('#sheets .sheet.on').length === 1, where + ': one sheet shown');
     doc.querySelector('#sheets [data-print]').click();
   },
+  async errors({ doc, w }, where){
+    const cards = () => [...doc.querySelectorAll('#errors .err-card')];
+    const total = cards().length;
+    const press = t => doc.querySelector('#errors [data-track-filter="' + t + '"]').click();
+    let sum = 0;
+    for(const t of ['n8n', 'python', 'js', 'english']){ press(t); const n = cards().length; sum += n; check(n >= 10, where + ': ' + t + ' errors are listed (' + n + ')'); }
+    check(sum === total, where + ': the four tracks make the whole list (' + sum + '/' + total + ')');
+    press('all');
+    const box = doc.querySelector('#errors input[type=search]');
+    const find = v => { box.value = v; box.dispatchEvent(new w.Event('input', { bubbles: true })); return cards().length; };
+    const found = find('NameError');
+    check(found >= 1 && found < total, where + ': search narrows the errors (' + found + ')');
+    check(find('zzzz-nothing') === 0, where + ': search with no match is empty');
+    find('');
+    // a starred error keeps the store key it had on its track page
+    press('python');
+    cards()[0].querySelector('[data-fav]').click();
+    const key = Object.keys(w.SITE.get('fav'))[0];
+    check(/^errors:/.test(key), where + ': a star is kept as errors:<id> (' + key + ')');
+    press('all'); doc.querySelector('#errors [data-starred]').click();
+    check(cards().length === 1, where + ': favourites filter');
+  },
+  async library({ doc, w }, where){
+    const box = doc.querySelector('#library');
+    const press = t => box.querySelector('[data-track-filter="' + t + '"]').click();
+    const nums = () => box.querySelector('.lib-count').textContent.match(/[0-9]+/g).map(Number);   // shown, read, of
+    const set = (id, v) => { const el = box.querySelector('select[data-f="' + id + '"]'); el.value = v; el.dispatchEvent(new w.Event('change', { bubbles: true })); };
+    const total = nums()[2];
+    let sum = 0;
+    for(const t of ['n8n', 'python', 'js', 'english']){
+      press(t);
+      const all = nums()[0]; sum += all;
+      check(all > 100, where + ': the ' + t + ' library is listed (' + all + ')');
+      check(box.querySelectorAll('.cat-tabs [data-cat]').length > 3, where + ': ' + t + ' categories');
+      set('lvl', 'a'); check(nums()[0] > 0 && nums()[0] < all, where + ': ' + t + ' level filter'); set('lvl', '');
+      set('status', 'done'); check(nums()[0] === 0, where + ': ' + t + ' nothing read yet'); set('status', '');
+      if(t !== 'english'){ set('lang', 'ar'); check(nums()[0] > 0 && nums()[0] < all, where + ': ' + t + ' language filter (' + nums()[0] + ')'); set('lang', ''); }
+      check(nums()[0] === all, where + ': ' + t + ' filters reset');
+    }
+    check(sum === total, where + ': the four libraries make the whole list (' + sum + '/' + total + ')');
+    press('all');
+    check(box.querySelectorAll('.lib-card').length === 48 && box.querySelector('[data-more]'), where + ': a long list shows 48 cards and «show more»');
+    box.querySelector('[data-more]').click();
+    check(box.querySelectorAll('.lib-card').length === 96, where + ': show more');
+  },
   async progress({ doc, w }, where){
     check(doc.querySelectorAll('#summary .ach-track').length === 5, where + ': a card per journey and one for workplace English');
     check(/لا توجد إنجازات|Nothing here yet/.test(doc.querySelector('#certs').textContent), where + ': no certificates at first');
@@ -254,6 +299,13 @@ const checks = {
   }
 };
 
+// every part of the search index, as the page merges them
+function searchIndex(){
+  const win = {}; win.window = win;
+  ['n8n', 'english', 'python', 'js', 'tools'].forEach(p => require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-' + p + '.js'), 'utf8'), win));
+  return { SITE_INDEX: Object.values(win.SITE_INDEX_PARTS).flat() };
+}
+
 (async () => {
   for(const p of pages.filter(p => fs.existsSync(path.join(ROOT, 'content/sections', p.id + '.js')))){
     for(const lang of ['ar', 'en']){
@@ -279,7 +331,8 @@ const checks = {
   {
     const { doc, w, errors } = await open('index.html', 'ar');
     w.SITE.openSearch();
-    await wait(300);
+    await w.SITE.loadSearch();
+    check(!doc.querySelector('#siteRes .search-more'), 'search: every part loaded');
     const inp = doc.getElementById('siteQ');
     for(const [q, want] of [['webhook', 'n8n.html'], ['متغير', ''], ['past simple', 'english.html'], ['docker', ''], ['برومبت', '']]){
       inp.value = q; inp.dispatchEvent(new w.Event('input'));
@@ -338,6 +391,7 @@ const checks = {
   for(const [page, mode, prefix] of [['n8n', 2, 'n:'], ['english', 2, 'e:']]){
     const { doc, w, errors } = await open(page + '.html', 'ar');
     doc.querySelectorAll('#modeRow button')[mode].click();
+    check(doc.getElementById('flashNext').textContent === 'التالي' && doc.getElementById('termsDesc').textContent.includes('مراجعتي') && !/لسه|هيتشال/.test(doc.getElementById('terms').querySelector('.section-desc').textContent), page + ': no text about the removed «known» pile');
     const term = doc.querySelector('#flashCard .f-term').textContent.toLowerCase();
     doc.getElementById('flashKnow').click();
     const got = w.SITE.get('srs')[prefix + term];
@@ -386,6 +440,144 @@ const checks = {
     check(shown && shown.getAttribute('href') === 'work.html#a2?m=workday', 'the journey day shows its practice link (' + (shown && shown.getAttribute('href')) + ')');
     j.w.close();
   }
+  // one errors view for the four journeys: the track pages point at it and search results open it filtered
+  {
+    for(const [page, track] of [['python.html', 'python'], ['js.html', 'js'], ['n8n.html', 'n8n'], ['english.html', 'english']]){
+      const p = await open(page, 'ar');
+      check(p.doc.querySelector('#errors a[href="errors.html#errors?f=' + track + '"]') && !p.doc.querySelector('#errors .err-card, #errors .md-card'), page + ': a link to the errors view instead of its own list');
+      p.w.close();
+    }
+    const old = await open('n8n.html#errors?q=Authorization', 'ar');
+    await wait(100);
+    check(old.doc.querySelector('#errors a[href="errors.html#errors?f=n8n&q=Authorization"]'), 'an old n8n.html#errors?q= link passes its words on');
+    old.w.close();
+    const win = searchIndex();
+    const hits = win.SITE_INDEX.filter(r => r[0] === 'e').map(r => typeof r[3] === 'object' ? r[3].en : r[3]);
+    check(hits.length > 80 && hits.every(u => u.startsWith('errors.html#errors?f=')), 'every error search result opens the errors view (' + hits.length + ')');
+    for(const t of ['n8n', 'python', 'js', 'english']){
+      const url = hits.find(u => u.startsWith('errors.html#errors?f=' + t + '&'));
+      const r = await open(url, 'en');
+      await wait(100);
+      const shown = r.doc.querySelectorAll('#errors .err-card').length;
+      check(shown >= 1 && shown <= 5 && r.doc.querySelector('#errors [data-track-filter="' + t + '"]').getAttribute('aria-pressed') === 'true', t + ': the search link opens that error (' + shown + ' shown)');
+      r.w.close();
+    }
+  }
+  // one library view: it reads and writes the «read» marks in the stores the track pages used, and nothing else in them
+  {
+    const key = u => 'l_' + u.replace(/[^a-z0-9]+/gi, '_').slice(-60);
+    const vm = require('vm'), lib = f => { const c = {}; c.window = c; vm.runInNewContext("window.N8N_DATA={LIBRARY:[]};window.EN_DATA={LIBRARY:[]};" , c); vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'content/library/' + f + '.js'), 'utf8'), c); return (c.PY_DATA || c.JS_DATA || (f === 'n8n' ? c.N8N_DATA : c.EN_DATA)).LIBRARY; };
+    const urls = { n8n: lib('n8n')[0].url, english: lib('english')[0].url }, ids = { python: lib('python')[0].id, js: lib('js')[0].id };
+    const extra = { n8n: { tasks: { t1: true }, sprint: { d1_0: true }, lib: { [key(urls.n8n)]: true, l_old: true }, lastDate: 'Mon Jan 05 2026', streak: 7 },
+      english: { vocab: { v1: true }, plan: { p: true }, lib: { [key(urls.english)]: true }, lastDate: null, streak: 0 } };
+    const seed = w => {
+      w.localStorage.setItem('n8n_plan_v2', JSON.stringify(extra.n8n));
+      w.localStorage.setItem('eng_plan_v1', JSON.stringify(extra.english));
+      w.localStorage.setItem('site_done', JSON.stringify({ ['pylib:' + ids.python]: { on: 1, at: 1 }, ['jslib:' + ids.js]: { on: 1, at: 1 }, 'a2:greet': { s: 5, n: 5, at: 1 } }));
+    };
+    const { doc, w, errors } = await open('library.html', 'ar', seed);
+    const box = doc.querySelector('#library');
+    const stored = k => JSON.parse(w.localStorage.getItem(k));
+    for(const [t, url] of [['n8n', urls.n8n], ['english', urls.english], ['python', lib('python')[0].url], ['js', lib('js')[0].url]]){
+      box.querySelector('[data-track-filter="' + t + '"]').click();
+      const sel = box.querySelector('select[data-f="status"]'); sel.value = 'done'; sel.dispatchEvent(new w.Event('change', { bubbles: true }));
+      const cards = [...box.querySelectorAll('.lib-card')];
+      check(cards.length === 1 && cards[0].querySelector('a').getAttribute('href') === url && cards[0].querySelector('[data-lib]').checked, t + ': the stored «read» mark shows on library.html');
+      sel.value = ''; sel.dispatchEvent(new w.Event('change', { bubbles: true }));
+      const boxes = () => [...box.querySelectorAll('.lib-card [data-lib]')];
+      const tick = (i, on) => { const c = boxes()[i]; c.checked = on; c.dispatchEvent(new w.Event('change', { bubbles: true })); };
+      // clear the stored mark and set another one
+      const at = () => boxes().findIndex(c => c.closest('.lib-card').querySelector('a').getAttribute('href') === url);
+      while(at() === -1 && box.querySelector('[data-more]')) box.querySelector('[data-more]').click();
+      const old = at(), other = old === 0 ? 1 : 0;
+      tick(other, true); tick(old, false);
+      check(boxes()[other].checked && !boxes()[old].checked, t + ': marks can be set and cleared');
+    }
+    const n = stored('n8n_plan_v2'), e = stored('eng_plan_v1'), d = stored('site_done');
+    check(n.tasks.t1 && n.sprint.d1_0 && n.lib.l_old === true && n.lib[key(urls.n8n)] === false && Object.values(n.lib).filter(Boolean).length === 2, 'n8n: the other fields and marks are kept');
+    check(n.lastDate === new Date().toDateString() && n.streak === 1, 'n8n: reading counts as a study day');
+    check(e.vocab.v1 && e.plan.p && Object.values(e.lib).filter(Boolean).length === 1, 'english: the other fields are kept');
+    check(d['a2:greet'].s === 5 && d['pylib:' + ids.python].del === 1 && d['jslib:' + ids.js].del === 1 && Object.keys(d).filter(k => /^(py|js)lib:/.test(k) && !d[k].del).length === 2, 'python and js: marks live in the done store');
+    if(errors.length){ failed = true; console.log('  ERRORS (library):', errors.slice(0, 5)); }
+    w.close();
+    // a fresh browser gets the full plan shape, and the track page loads with it
+    const f = await open('library.html#library?f=english', 'en');
+    const c = f.doc.querySelector('#library [data-lib]'); c.checked = true; c.dispatchEvent(new f.w.Event('change', { bubbles: true }));
+    const made = f.w.localStorage.getItem('eng_plan_v1');
+    check(JSON.parse(made).vocab && JSON.parse(made).streak === 1, 'a new plan store has every field');
+    f.w.close();
+    const tp = await open('english.html', 'ar', w => w.localStorage.setItem('eng_plan_v1', made));
+    check(!tp.errors.length, 'english.html loads with that store: ' + tp.errors[0]);
+    tp.w.close();
+  }
+  // a track page left open keeps the marks made meanwhile on library.html
+  for(const [page, plan] of [['n8n', 'n8n_plan_v2'], ['english', 'eng_plan_v1']]){
+    const { doc, w, errors } = await open(page + '.html', 'ar');
+    check(doc.querySelector('#library a[href="library.html#library?f=' + page + '"]') && !doc.querySelector('#library .lib-card'), page + ': a link to the library view instead of its own list');
+    w.localStorage.setItem(plan, JSON.stringify({ lib: { l_later: true } }));
+    doc.querySelector('#modeRow button').click();
+    const cb = doc.querySelector('#focusGrid input[type=checkbox], #vocabGrid input[type=checkbox]');
+    if(!cb){ w.SITE.opened('terms'); }
+    const box = cb || doc.querySelector('#vocabGrid input[type=checkbox]');
+    check(box, page + ': a word checkbox');
+    if(box){ box.checked = true; box.dispatchEvent(new w.Event('change', { bubbles: true })); check(JSON.parse(w.localStorage.getItem(plan)).lib.l_later === true, page + ': saving keeps the newer library marks'); }
+    if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
+    w.close();
+  }
+  for(const page of ['python', 'js']){
+    const { doc, w } = await open(page + '.html', 'ar');
+    check(doc.querySelector('#library a[href="library.html#library?f=' + page + '"]') && !doc.querySelector('#library .lib-card'), page + ': a link to the library view instead of its own list');
+    w.close();
+  }
+  {
+    const win = searchIndex();
+    const hits = win.SITE_INDEX.filter(r => r[0] === 'l').map(r => typeof r[3] === 'object' ? r[3].en : r[3]);
+    check(hits.length > 500 && hits.every(u => u.startsWith('library.html#library?f=')), 'every library search result opens the library view (' + hits.length + ')');
+    for(const t of ['n8n', 'python', 'js', 'english']){
+      const r = await open(hits.find(u => u.startsWith('library.html#library?f=' + t + '&')), 'en');
+      await wait(100);
+      const shown = r.doc.querySelectorAll('#library .lib-card').length;
+      check(shown >= 1 && shown <= 5, t + ': the search link opens that resource (' + shown + ' shown)');
+      r.w.close();
+    }
+  }
+  // review: English cards can be asked meaning first; the card keeps its id and schedule
+  {
+    const win = {}; win.window = win;
+    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/deck.js'), 'utf8'), win);
+    const word = win.SITE_DECK.find(d => d.tr === 'english' && d.id.startsWith('e:'));
+    const phrase = win.SITE_DECK.find(d => d.id.startsWith('wk:'));
+    const due = id => JSON.stringify({ [id]: { c: { due: '2026-01-01T00:00:00Z', stability: 1, difficulty: 5, elapsed_days: 0, scheduled_days: 1, learning_steps: 0, reps: 1, lapses: 0, state: 2 }, add: 1, at: 1 } });
+    for(const [card, lang, turned] of [[word, 'ar', true], [word, 'en', true], [phrase, 'ar', true], [phrase, 'en', false]]){
+      const where = 'review reverse ' + card.id + ' ' + lang;
+      const { doc, w, errors } = await open('review.html', lang, w => w.localStorage.setItem('site_srs', due(card.id)));
+      await wait(600);
+      const front = () => doc.querySelector('#today .srs-front');
+      check(front() && front().textContent.includes(card.t), where + ': the word comes first by default');
+      const box = doc.querySelector('#today [data-reverse]'); box.checked = true; box.dispatchEvent(new w.Event('change', { bubbles: true }));
+      check(front().textContent.includes(card.t) !== turned, where + (turned ? ': the meaning comes first' : ': a phrase with no English meaning stays word first'));
+      check(JSON.parse(w.localStorage.getItem('site_review_prefs')).reverse === true, where + ': the choice is kept');
+      doc.querySelector('#today [data-show]').click();
+      check(doc.querySelector('#today .srs-back').textContent.includes(turned ? card.t : card.m.en), where + ': the answer side');
+      doc.querySelector('#today [data-rate="3"]').click();
+      check(Object.keys(w.SITE.get('srs')).join() === card.id, where + ': the rating goes to the same card');
+      if(errors.length){ failed = true; console.log('  ERRORS:', errors.slice(0, 5)); }
+      w.close();
+    }
+  }
+  // the search loads the current journey's part first, then all the others
+  for(const [page, first] of [['python.html', 'python'], ['english.html', 'english'], ['library.html#library?f=js', 'js']]){
+    const { doc, w, errors } = await open(page, 'ar');
+    const asked = () => [...doc.querySelectorAll('script[src*="assets/data/search-"]')].map(x => x.getAttribute('src').match(/search-(\w+)/)[1]);
+    w.SITE.openSearch();
+    check(asked().join() === first, page + ': its own part is asked for first (' + asked() + ')');
+    await w.SITE.loadSearch();
+    check(asked().sort().join() === 'english,js,n8n,python,tools', page + ': then every other part');
+    const kinds = new Set(w.SITE.search('python', 500).map(r => String(typeof r.u === 'object' ? r.u.ar : r.u).split(/[.]html/)[0]));
+    check(kinds.size > 2, page + ': all journeys stay searchable (' + [...kinds] + ')');
+    if(errors.length){ failed = true; console.log('  ERRORS (' + page + '):', errors.slice(0, 5)); }
+    w.close();
+  }
   // all cheat sheets are on sheets.html, filtered by track; the track pages link there
   {
     const a = await open('sheets.html#sheets?f=python', 'ar');
@@ -400,8 +592,7 @@ const checks = {
     await wait(100);
     check(/toLowerCase/.test(b.doc.querySelector('#sheets .sheet.on').textContent), 'a search link opens the sheet that has the text');
     b.w.close();
-    const win = {}; win.window = win;
-    require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-index.js'), 'utf8'), win);
+    const win = searchIndex();
     check(win.SITE_INDEX.some(r => r.indexOf('sheets.html#sheets?s=py-regex') !== -1), 'search links a Python sheet by its id');
     const c = await open('sheets.html#sheets?s=py-regex', 'ar');
     await wait(100);

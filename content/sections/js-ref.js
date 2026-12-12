@@ -55,7 +55,7 @@ function E(id, cat, msg, ar, en, fixAr, fixEn, code){
   return { id: id, cat: cat, t: { ar: msg, en: msg }, body: { ar: ar + '\n\n**الحل:** ' + fixAr, en: en + '\n\n**Fix:** ' + fixEn }, code: code || '' };
 }
 SECTIONS.add({
-  page: 'js', id: 'errors', order: 5, type: 'cards', kind: 'e',
+  page: 'js', id: 'errors', order: 5, type: 'viewlink', view: 'errors', track: 'js', kind: 'e',
   title: { ar: 'رسائل أخطاء هتقابلها', en: 'Error messages you will meet' }, nav: { ar: 'الأخطاء', en: 'Errors' },
   desc: { ar: 'أشهر أخطاء جافاسكريبت والمتصفح وNode والأدوات: معناها، وسببها الغالب، والحل، ومثال. اقرا **أول سطر** في الخطأ والملف ورقم السطر اللي جنبه.', en: 'The commonest errors in JavaScript, the browser, Node and the tools: what they mean, the usual cause, the fix and an example. Read the **first line** of the error and the file and line number next to it.' },
   searchHint: { ar: 'undefined، CORS، EADDRINUSE…', en: 'undefined, CORS, EADDRINUSE…' },

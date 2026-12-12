@@ -216,6 +216,11 @@
   X.type('sheetlink', function(el, sec){
     el.innerHTML = '<p><a class="link-btn" href="sheets.html#sheets?f=' + sec.track + '">📄 ' + esc(B('افتح الملخصات في صفحة واحدة للطباعة', 'Open the printable cheat sheets')) + '</a></p>';
   });
+  // … and one that points at a view shared by the four journeys (section: view 'errors' or 'library', track)
+  X.type('viewlink', function(el, sec){
+    el.innerHTML = '<p><a class="link-btn" data-view="' + esc(sec.view) + '"></a></p>';
+    S.viewLink(el.querySelector('a'), sec.view, sec.track);
+  });
   var SHEET_TRACKS = [['all', 'الكل', 'All'], ['n8n', 'n8n', 'n8n'], ['python', 'بايثون', 'Python'], ['js', 'جافاسكريبت', 'JavaScript'], ['english', 'الإنجليزية', 'English'], ['tools', 'أدوات عامة', 'General tools']];
   X.type('sheets', function(el, sec){
     var tracked = sec.items.some(function(s){ return s.track; }), f = 'all';

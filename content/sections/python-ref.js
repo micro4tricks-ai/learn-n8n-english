@@ -49,7 +49,7 @@ function E(id, cat, msg, ar, en, fixAr, fixEn, code){
   return { id: id, cat: cat, t: { ar: msg, en: msg }, body: { ar: ar + '\n\n**الحل:** ' + fixAr, en: en + '\n\n**Fix:** ' + fixEn }, code: code || '' };
 }
 SECTIONS.add({
-  page: 'python', id: 'errors', order: 5, type: 'cards', kind: 'e',
+  page: 'python', id: 'errors', order: 5, type: 'viewlink', view: 'errors', track: 'python', kind: 'e',
   title: { ar: 'رسائل أخطاء هتقابلها', en: 'Error messages you will meet' }, nav: { ar: 'الأخطاء', en: 'Errors' },
   desc: { ar: 'أشهر أخطاء Python والأدوات اللي حواليها: معناها، وسببها الغالب، والحل، ومثال. اقرا **آخر سطر** في الـ traceback الأول.', en: 'The commonest errors in Python and its tools: what they mean, the usual cause, the fix and an example. Read the **last line** of the traceback first.' },
   searchHint: { ar: 'KeyError، encoding، 429…', en: 'KeyError, encoding, 429…' },

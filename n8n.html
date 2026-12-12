@@ -102,14 +102,14 @@
 
   <section id="terms">
     <h2 data-t=""><span class="n">03</span> بنك المصطلحات</h2>
-    <p class="section-desc">مصطلحات n8n واللغات، وجنب كل مصطلح مثال عملي. استخدم البطاقات: شوف المصطلح، افتكر معناه، واقلب البطاقة تتأكد. المصطلح اللي بتعرفه علّم عليه، وهيتشال من المراجعة.</p>
+    <p class="section-desc" id="termsDesc"></p>
     <div class="mode-row" id="modeRow"></div>
     <div id="flashBox" class="flash-wrap" hidden="">
       <button type="button" class="flash" id="flashCard" aria-live="polite"></button>
       <div class="flash-ctl">
         <button type="button" class="cat-tab" id="flashPrev">السابق</button>
         <button type="button" class="cat-tab know" id="flashKnow"></button>
-        <button type="button" class="cat-tab" id="flashNext">لسه، التالي</button>
+        <button type="button" class="cat-tab" id="flashNext"></button>
         <button type="button" class="cat-tab" id="flashShuffle">لخبط الترتيب</button>
       </div>
       <div class="flash-meta" id="flashMeta"></div>
@@ -133,13 +133,7 @@
   <section id="library">
     <h2 data-t=""><span class="n">05</span> المكتبة</h2>
     <p class="section-desc">قرابة 300 مصدر مجاني: توثيق n8n الرسمي لكل node، وكتب وكورسات JavaScript وPython وSQL، وAPIs للتجربة، والسيرفرات والأمان، والذكاء الاصطناعي، والعمل الحر، بالعربي والإنجليزي. جنب كل مصدر مكتوب تقرا منه إيه بالظبط، عشان متضيعش وقت في فصول مش محتاجها. فلتر بالقسم أو المستوى أو اللغة، وعلّم اللي خلّصته. كل الروابط لمواقع رسمية أو كتب أصحابها نشروها مجانًا.</p>
-    <div class="lib-tools">
-      <label class="lib-search" for="libSearch"><span>ابحث:</span><input type="search" id="libSearch" placeholder="Python، Docker، عربي…" autocomplete="off"></label>
-      <label class="lib-filter" for="libLevel"><span>المستوى:</span><select id="libLevel"><option value="">كل المستويات</option><option value="b">مبتدئ</option><option value="i">متوسط</option><option value="a">متقدم</option></select></label><label class="lib-filter" for="libLang"><span>اللغة:</span><select id="libLang"><option value="">كل اللغات</option><option value="ar">عربي</option><option value="en">إنجليزي</option></select></label><label class="lib-filter" for="libStatus"><span>الحالة:</span><select id="libStatus"><option value="">الكل</option><option value="todo">لسه مخلّصتوش</option><option value="done">خلّصته</option></select></label>
-      <span class="lib-count" id="libCount"></span>
-    </div>
-    <div class="cat-tabs" id="libTabs"></div>
-    <div class="lib-grid" id="libGrid"></div>
+    <p><a class="link-btn" id="libLink" data-view="library" href="library.html#library?f=n8n">library.html</a></p>
   </section>
 
   <section id="tracks" data-journeys="n8n" data-num="06"></section>
@@ -147,8 +141,7 @@
   <section id="errors">
     <h2 data-t=""><span class="n">07</span> رسائل أخطاء هتقابلها</h2>
     <p class="section-desc">أشهر الأخطاء في n8n واللغات، معناها، سببها الغالب، وطريقة الحل. اقرا الرسالة الإنجليزي كاملة قبل ما تدور على حل.</p>
-    <div class="cat-tabs" id="errTabs"></div>
-    <div class="err-list" id="errList"></div>
+    <p><a class="link-btn" id="errLink" data-view="errors" href="errors.html#errors?f=n8n">errors.html</a></p>
   </section>
 
   <section>
