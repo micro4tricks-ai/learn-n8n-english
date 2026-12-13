@@ -237,7 +237,7 @@
         '<div class="wf-detail" aria-live="polite"></div>' +
         '<div class="learn-grid wf-info"><div class="md-card"><h3>' + esc(B('ماذا يفعل خطوة بخطوة', 'What it does, step by step')) + '</h3><ol class="wf-steps">' +
         st.map(function(s){ return '<li><b>' + esc(s.icon) + ' ' + esc(s.n.name) + '</b> — ' + esc(s.text) + '</li>'; }).join('') + '</ol>' +
-        (creds.length ? '<p class="sub-note">' + esc(B('بيستخدم Credentials: ', 'Uses credentials: ')) + '<span dir="ltr">' + esc(creds.join(', ')) + '</span></p>' : '') + '</div>' +
+        (creds.length ? '<p class="sub-note">' + esc(B('يستخدم Credentials: ', 'Uses credentials: ')) + '<span dir="ltr">' + esc(creds.join(', ')) + '</span></p>' : '') + '</div>' +
         '<div class="md-card"><h3>' + esc(B('الفحص', 'Checks')) + '</h3><ul class="wf-lint">' + ls.map(function(r){ return '<li class="' + r[0] + '">' + icons[r[0]] + ' ' + S.inline(r[1]) + '</li>'; }).join('') + '</ul>' +
         '<div class="jr-actions"><button type="button" class="ghost-btn" data-copyjson>' + esc(B('انسخ JSON للاستيراد في n8n', 'Copy JSON to import into n8n')) + '</button>' +
         '<button type="button" class="ghost-btn" data-ton8n>📤 ' + esc(B('افتحه في n8n الخاص بي', 'Open it in my n8n')) + '</button>' +
@@ -468,7 +468,7 @@
       return S.n8n.ping().then(function(up){
         if(!up) return B('تعذّر الوصول إلى n8n على ', 'Could not reach n8n at ') + S.n8n.base() + B('. تأكد من أنه يعمل ومن صحة العنوان، وإذا سألك المتصفح عن الوصول إلى جهازك أو شبكتك فاضغط Allow.', '. Check it is running and the address is right, and if the browser asks about reaching your computer or network, press Allow.');
         return test ? B('n8n يعمل، لكن الـ Webhook لا ينتظر طلباً: اضغط Execute workflow في n8n أولاً (كل ضغطة = حالة واحدة)، وتأكد من أن الـ path هو ', 'n8n is running, but the webhook is not waiting for a request: press Execute workflow in n8n first (one press = one case), and check the path is ') + cur.path
-          : B('n8n يعمل، لكن هذا الـ Webhook غير مسجَّل: اعمل Publish للـ Workflow (أو فعّله)، وتأكد من أن الـ path هو ', 'n8n is running, but this webhook is not registered: publish (or activate) the workflow, and check the path is ') + cur.path;
+          : B('n8n يعمل، لكن هذا الـ Webhook غير مسجَّل: نفّذ Publish للـ Workflow (أو فعّله)، وتأكد من أن الـ path هو ', 'n8n is running, but this webhook is not registered: publish (or activate) the workflow, and check the path is ') + cur.path;
       });
     }
     function runCase(i, test){

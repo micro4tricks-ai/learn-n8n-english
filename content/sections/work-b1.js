@@ -73,7 +73,7 @@ SECTIONS.extend("work", "b1", { items: [
         ["f", "I think the site ___ be down for ten minutes.", "will", ["is going", "is"], "توقع بعد I think → will.", "A prediction after «I think» → «will»."],
         ["f", "We're going to ___ a new firewall rule.", "add", ["adding", "added"], "going to + فعل في أصله.", "«going to» + base verb."],
         ["m", "لماذا الصيانة؟", "Why is there maintenance?", ["To protect the site from DoS attacks", "To change the design", "To delete users"], 0, "to protect the site from DoS attacks.", "«…from DoS attacks.»"],
-        ["m", "ماذا ستفعل (لي) غداً؟", "What will Lea do tomorrow?", ["Send a notice to customers", "Run the maintenance", "Add a firewall rule"], 0, "I'm sending a notice to customers tomorrow.", "She is sending a notice."]] },
+        ["m", "ماذا ستفعل Lea غداً؟", "What will Lea do tomorrow?", ["Send a notice to customers", "Run the maintenance", "Add a firewall rule"], 0, "I'm sending a notice to customers tomorrow.", "She is sending a notice."]] },
 
   { id: "future-cont", t: { ar: "المستقبل المستمر عند وصف الأفعال", en: "Future continuous for actions" },
     body: { ar: "**will be + ing** لشيء سيكون جارياً في وقت معين في المستقبل: **At 3 pm I'll be presenting.**", en: "**will be + -ing** for something in progress at a future time: **At 3 pm I'll be presenting.**" },

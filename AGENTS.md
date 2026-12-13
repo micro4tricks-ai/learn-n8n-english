@@ -36,4 +36,4 @@ The owner is not a programmer and maintains this project only through AI tools. 
 ## Working with the owner
 - Work on a branch and open a pull request. Do not push to `main`.
 - Explain each change in simple, non-technical Arabic: what changed, why, what could break, and how to undo it (`git revert <commit>`).
-- Arabic in the interface is simple Modern Standard Arabic; lessons are plain Modern Standard Arabic too (no dialect, except quoted speech and sample data).
+- Arabic in the interface is simple Modern Standard Arabic; lessons, tips, prompts, cheat sheets, workplace English, speaking practice and Lab tasks are plain Modern Standard Arabic too (no dialect, except quoted speech and sample data).
