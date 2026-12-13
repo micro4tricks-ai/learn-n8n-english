@@ -65,7 +65,7 @@ module.exports = {
         { h: B('منذ مدة وأنا… = have been + ing', 'For "I have been…"'),
           p: B('بالعربية «بقالي ساعتين بدوّر على الـ bug» = I\'ve been looking for the bug for two hours. ولا تقل I am looking since two hours.', 'The Arabic "baqali" idea = I\'ve been looking for the bug for two hours. Don\'t say "I am looking since two hours".'),
           ex: 'The server has been restarting every 10 minutes since this morning.\nWe\'ve been using this library for three years.' },
-        'g:since لا من'
+        'g:for لا from للمدة'
       ],
       practice: [
         B('اكتب 6 جمل «بقالي» عن أشياء تعمل عليها (I\'ve been learning…, I\'ve been working on…).', 'Write 6 sentences about things you have been doing (I\'ve been learning…, I\'ve been working on…).'),

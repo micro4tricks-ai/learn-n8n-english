@@ -3,6 +3,9 @@ SECTIONS.add({
   page: 'changelog', id: 'log', order: 1, type: 'text', open: true,
   title: { ar: 'التغييرات', en: 'Changes' },
   items: [
+    { h: { ar: 'ديسمبر 2026: قوائم مقسّمة وتصحيحات', en: 'December 2026: grouped menus and fixes' },
+      body: { ar: '- القوائم وتذييل الصفحة وبطاقات الرئيسية مقسّمة إلى: الرحلات، وتدرّب، ومراجع، وتقدّمي.\n- «اختصارات الكيبورد» و«ثبّت الموقع» انتقلتا إلى «الإعدادات» ⚙️.\n- سطر تحت الدرس والمعمل يبيّن أن الكود يعمل على جهازك، وتصحيح حجم تنزيل Python.\n- تصحيح أخطاء في بعض أسئلة رحلة الإنجليزية وأمثلتها.',
+        en: '- Menus, the footer and the home cards are grouped into Journeys, Practise, Reference and My progress.\n- «Keyboard shortcuts» and «Install as an app» moved to the Settings menu ⚙️.\n- A line on lessons and the lab says the code runs on your device, and the Python download size is corrected.\n- Fixed mistakes in some English-journey questions and examples.' } },
     { h: { ar: 'ديسمبر 2026: الدروس بالفصحى المبسطة', en: 'December 2026: lessons in simple Modern Standard Arabic' },
       body: { ar: '- شرح الدروس وتطبيقاتها وأسئلتها في الرحلات الأربع أصبح بالعربية الفصحى المبسطة.\n- الكلام المنقول والأمثلة (رسائل العملاء مثلاً) تبقى كما تُقال.\n- صفحات النصائح والبرومبتات والملخصات وإنجليزية العمل وتدريب الكلام أصبحت بالفصحى أيضاً.',
         en: '- Lesson explanations, tasks and questions in all four journeys are now in simple Modern Standard Arabic.\n- Quoted speech and samples (customer messages, for example) stay as people say them.\n- Computer tips, prompts, cheat sheets, workplace English and speaking practice pages are in simple Modern Standard Arabic too.' } },

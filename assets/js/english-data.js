@@ -4975,7 +4975,7 @@ window.EN_DATA = (function(){
     {
       c: {ar: 'أخطاء شائعة عند العرب', en: 'Common mistakes by Arabic speakers'},
       id: 'since مش من',
-      h: {ar: 'since لا من', en: 'Not "from" for time up to now'},
+      h: {ar: 'for لا from للمدة', en: 'Use "for", not "from", for a length of time'},
       p: {ar: 'في العربية «بشتغل هنا من سنتين». في الإنجليزية for two years مع present perfect، لا from.', en: 'Arabic says "I work here from two years". English: I have worked here for two years.'},
       bad: 'I work here from two years.',
       good: 'I have worked here for two years.'
