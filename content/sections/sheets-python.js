@@ -16,33 +16,33 @@ var SHEETS = [
       G('الشروط والتكرار', 'Conditions and loops', [
         R('if x > 0: … elif x == 0: … else: …', 'شروط بفروع', 'Branching conditions'),
         R('label = "big" if total > 1000 else "small"', 'شرط في سطر', 'A one-line condition'),
-        R('for i, item in enumerate(items, 1):', 'لف برقم', 'Loop with a number'),
-        R('for a, b in zip(names, prices):', 'لف على قايمتين مع بعض', 'Loop over two lists together'),
-        R('while True: … if done: break', 'كرّر لحد ما', 'Repeat until'),
-        R('match cmd:  case "add": …  case _: …', 'اختيارات كتير', 'Many choices')
+        R('for i, item in enumerate(items, 1):', 'المرور برقم', 'Loop with a number'),
+        R('for a, b in zip(names, prices):', 'المرور على قائمتين معاً', 'Loop over two lists together'),
+        R('while True: … if done: break', 'كرّر حتى', 'Repeat until'),
+        R('match cmd:  case "add": …  case _: …', 'اختيارات كثيرة', 'Many choices')
       ]),
       G('الدوال', 'Functions', [
         R('def f(a, b=2, *args, **kwargs) -> int:', 'معاملات وافتراضي وأي عدد', 'Parameters, defaults and any number'),
-        R('return lo, hi          # a tuple', 'أكتر من قيمة راجعة', 'Several return values'),
+        R('return lo, hi          # a tuple', 'أكثر من قيمة مُعادة', 'Several return values'),
         R('sorted(rows, key=lambda r: r["total"], reverse=True)', 'ترتيب بدالة', 'Sorting with a function'),
         R('if __name__ == "__main__": main()', 'نقطة البداية', 'The entry point')
       ]),
       G('الأخطاء', 'Errors', [
-        R('try: … except ValueError as e: … else: … finally: …', 'امسك خطأ معيّن', 'Catch a specific error'),
-        R('raise ValueError(f"qty must be positive, got {qty}")', 'اطلّع خطأ واضح', 'Raise a clear error'),
+        R('try: … except ValueError as e: … else: … finally: …', 'امسك خطأً معيّناً', 'Catch a specific error'),
+        R('raise ValueError(f"qty must be positive, got {qty}")', 'ارمِ خطأً واضحاً', 'Raise a clear error'),
         R('logging.basicConfig(level=logging.INFO)', 'لوج بدل print', 'Logging instead of print'),
-        R('breakpoint()   # n, s, p x, c, q', 'وقّف وافحص', 'Pause and inspect')
+        R('breakpoint()   # n, s, p x, c, q', 'أوقف وافحص', 'Pause and inspect')
       ])
     ]),
-    S('data', 'النصوص والقوايم والـ dict', 'Strings, lists and dicts', 'أكتر methods بتستخدمها في تنضيف وتجميع البيانات.', 'The methods you use most to clean and group data.', [
+    S('data', 'النصوص والقوائم والـ dict', 'Strings, lists and dicts', 'أكثر methods تستخدمها في تنظيف البيانات وتجميعها.', 'The methods you use most to clean and group data.', [
       G('النصوص', 'Strings', [
-        R('s.strip().lower().title()', 'تنضيف وحروف', 'Trim and case'),
+        R('s.strip().lower().title()', 'تنظيف وحروف', 'Trim and case'),
         R('s.split(","); ", ".join(parts)', 'تقسيم وتجميع', 'Split and join'),
         R('s.replace("-", ""); s.startswith("INV"); "@" in s', 'تبديل وبحث', 'Replace and search'),
         R('s[0]; s[-1]; s[2:5]; s[::-1]', 'فهرسة وتقطيع', 'Indexing and slicing'),
         R('s.isdigit(); len(s)', 'فحص وطول', 'Checks and length')
       ]),
-      G('القوايم', 'Lists', [
+      G('القوائم', 'Lists', [
         R('items.append(x); items.extend(more); items.pop(0)', 'إضافة وإزالة', 'Add and remove'),
         R('[p * 1.14 for p in prices if p > 0]', 'list comprehension بفلتر', 'A filtered list comprehension'),
         R('sum(xs); min(xs); max(xs, key=len); sorted(xs)', 'تلخيص وترتيب', 'Summarise and sort'),
@@ -52,11 +52,11 @@ var SHEETS = [
       ]),
       G('الـ dict والـ set', 'Dicts and sets', [
         R('d.get("k", default); d["k"] = v; del d["k"]', 'قراءة آمنة وتعديل', 'Safe read and change'),
-        R('for k, v in d.items():', 'لف على المفتاح والقيمة', 'Loop over keys and values'),
+        R('for k, v in d.items():', 'المرور على المفتاح والقيمة', 'Loop over keys and values'),
         R('counts[w] = counts.get(w, 0) + 1', 'نمط العدّاد', 'The counter pattern'),
         R('Counter(xs).most_common(3); defaultdict(list)', 'عد وتجميع جاهز', 'Ready counting and grouping'),
         R('{k: v * 2 for k, v in d.items()}', 'dict comprehension', 'A dict comprehension'),
-        R('a | b; a & b; a - b; list(dict.fromkeys(xs))', 'مجموعات وشيل التكرار', 'Sets and de-duplicating')
+        R('a | b; a & b; a - b; list(dict.fromkeys(xs))', 'مجموعات وحذف المكرر', 'Sets and de-duplicating')
       ]),
       G('JSON', 'JSON', [
         R('json.dumps(d, ensure_ascii=False, indent=2)', 'Python → نص JSON', 'Python → JSON text'),
@@ -69,9 +69,9 @@ var SHEETS = [
       G('المسارات', 'Paths', [
         R('Path("reports") / "2026" / "sales.xlsx"', 'بناء مسار', 'Build a path'),
         R('p.name; p.stem; p.suffix; p.parent', 'أجزاء المسار', 'The parts of a path'),
-        R('p.mkdir(parents=True, exist_ok=True)', 'فولدر بأمان', 'A folder, safely'),
+        R('p.mkdir(parents=True, exist_ok=True)', 'مجلد بأمان', 'A folder, safely'),
         R('p.read_text(encoding="utf-8"); p.write_text(t, encoding="utf-8")', 'قراءة وكتابة', 'Read and write'),
-        R('Path(".").rglob("*.pdf")', 'دوّر في الفولدرات', 'Search the folders'),
+        R('Path(".").rglob("*.pdf")', 'ابحث في المجلدات', 'Search the folders'),
         R('shutil.copy2(a, b); shutil.move(a, b)', 'نسخ ونقل', 'Copy and move')
       ]),
       G('CSV وExcel', 'CSV and Excel', [
@@ -79,11 +79,11 @@ var SHEETS = [
         R('csv.DictWriter(f, fieldnames=cols); w.writeheader()', 'كتابة CSV', 'Write CSV'),
         R('encoding="utf-8-sig"', 'CSV عربي يفتح في Excel', 'Arabic CSV that opens in Excel'),
         R('load_workbook(p, data_only=True)["Sales"]', 'قراءة شيت', 'Read a sheet'),
-        R('ws.iter_rows(min_row=2, values_only=True)', 'لف على الصفوف', 'Loop over rows'),
+        R('ws.iter_rows(min_row=2, values_only=True)', 'المرور على الصفوف', 'Loop over rows'),
         R('cell.number_format = "#,##0.00"; ws.freeze_panes = "A2"', 'تنسيق', 'Formatting')
       ]),
       G('التواريخ', 'Dates', [
-        R('date.today(); datetime.now(ZoneInfo("Africa/Cairo"))', 'النهارده والآن', 'Today and now'),
+        R('date.today(); datetime.now(ZoneInfo("Africa/Cairo"))', 'اليوم والآن', 'Today and now'),
         R('d + timedelta(days=30); (d2 - d1).days', 'حساب مدد', 'Duration arithmetic'),
         R('d.strftime("%Y-%m-%d"); datetime.strptime(t, "%d/%m/%Y")', 'تنسيق وقراءة', 'Format and parse'),
         R('date.fromisoformat("2026-09-30")', 'من ISO', 'From ISO')
@@ -102,7 +102,7 @@ var SHEETS = [
         R('[A-Z]  [0-9]  [^0-9]', 'مجموعات حروف', 'Character classes'),
         R('^  $  \\b', 'أول وآخر وحدود كلمة', 'Start, end and word boundary'),
         R('(…)  (?P<name>…)  (?:…)  a|b', 'مجموعات وبدائل', 'Groups and alternatives'),
-        R('.*?', 'كسول: أقل حاجة', 'Lazy: as little as possible')
+        R('.*?', 'كسول: أقل ما يمكن', 'Lazy: as little as possible')
       ]),
       G('الدوال', 'Functions', [
         R('re.search(p, s); re.fullmatch(p, s)', 'أول تطابق / النص كله', 'First match / whole text'),
@@ -112,7 +112,7 @@ var SHEETS = [
         R('re.I  re.M  re.S  re.X', 'flags', 'Flags')
       ]),
       G('أنماط جاهزة', 'Ready patterns', [
-        R('\\b01[0125]\\d{8}\\b', 'موبايل مصري', 'Egyptian mobile'),
+        R('\\b01[0125]\\d{8}\\b', 'جوال مصري', 'Egyptian mobile'),
         R('[\\w.+-]+@[\\w-]+\\.[\\w.-]+', 'إيميل', 'Email'),
         R('\\b\\d{4}-\\d{2}-\\d{2}\\b', 'تاريخ ISO', 'ISO date'),
         R('\\d{1,3}(?:,\\d{3})*(?:\\.\\d+)?', 'رقم بفواصل', 'A number with separators'),
@@ -129,15 +129,15 @@ var SHEETS = [
       ]),
       G('الـ status codes', 'Status codes', [
         R('200 201 204', 'نجح', 'Success'),
-        R('400 401 403 404 409 422', 'غلط في الطلب أو الصلاحية', 'A request or permission problem'),
-        R('429', 'طلبات كتير: استنى Retry-After', 'Too many: wait for Retry-After'),
-        R('500 502 503 504', 'السيرفر: أعد المحاولة بعدين', 'The server: retry later')
+        R('400 401 403 404 409 422', 'خطأ في الطلب أو الصلاحية', 'A request or permission problem'),
+        R('429', 'طلبات كثيرة: انتظر Retry-After', 'Too many: wait for Retry-After'),
+        R('500 502 503 504', 'الخادم: أعد المحاولة لاحقاً', 'The server: retry later')
       ]),
       G('Scraping', 'Scraping', [
-        R('RobotFileParser(url + "/robots.txt").can_fetch(agent, url)', 'مسموح؟', 'Allowed?'),
+        R('RobotFileParser(url + "/robots.txt").can_fetch(agent, url)', 'هل هو مسموح؟', 'Allowed?'),
         R('soup = BeautifulSoup(html, "html.parser")', 'تحليل HTML', 'Parse HTML'),
         R('soup.select(".item"); el.select_one("h3 a")', 'CSS selectors', 'CSS selectors'),
-        R('el.get_text(strip=True); el["href"]; urljoin(page, href)', 'نص ولينكات', 'Text and links'),
+        R('el.get_text(strip=True); el["href"]; urljoin(page, href)', 'نص وروابط', 'Text and links'),
         R('page.goto(url); page.wait_for_selector(".x"); page.locator(".x")', 'Playwright', 'Playwright')
       ]),
       G('FastAPI', 'FastAPI', [
@@ -148,7 +148,7 @@ var SHEETS = [
         R('fastapi dev main.py      → /docs', 'تشغيل وتوثيق', 'Run and docs')
       ])
     ]),
-    S('pandas', 'pandas', 'pandas', 'قراءة وفلترة وتنضيف وتجميع وتصدير.', 'Reading, filtering, cleaning, grouping and exporting.', [
+    S('pandas', 'pandas', 'pandas', 'قراءة وفلترة وتنظيف وتجميع وتصدير.', 'Reading, filtering, cleaning, grouping and exporting.', [
       G('قراءة وفحص', 'Read and inspect', [
         R('df = pd.read_csv(p, parse_dates=["day"])', 'قراءة CSV', 'Read a CSV'),
         R('pd.read_excel(p, sheet_name="Sales")', 'قراءة Excel', 'Read Excel'),
@@ -162,7 +162,7 @@ var SHEETS = [
         R('df.sort_values("revenue", ascending=False); df.nlargest(5, "revenue")', 'ترتيب', 'Sort'),
         R('df.assign(revenue=lambda d: d.qty * d.price)', 'عمود جديد', 'A new column')
       ]),
-      G('تنضيف', 'Clean', [
+      G('تنظيف', 'Clean', [
         R('df.isna().sum(); df.fillna({"city": "unknown"}); df.dropna(subset=["price"])', 'الناقص', 'Gaps'),
         R('pd.to_numeric(s, errors="coerce"); pd.to_datetime(s, errors="coerce")', 'أنواع', 'Types'),
         R('df.drop_duplicates(subset=["email"])', 'مكرر', 'Duplicates'),
@@ -182,12 +182,12 @@ var SHEETS = [
         R('SELECT name, city FROM customers WHERE city = \'Cairo\' ORDER BY name LIMIT 10;', 'اختيار بشرط', 'Select with a condition'),
         R('WHERE total BETWEEN 100 AND 500 AND status IN (\'paid\', \'new\')', 'شروط', 'Conditions'),
         R('WHERE name LIKE \'%Pro%\'   ·   WHERE phone IS NULL', 'بحث وناقص', 'Search and missing'),
-        R('UPDATE t SET status = \'paid\' WHERE id = 4;   DELETE FROM t WHERE …;', 'تعديل ومسح (ومتنساش WHERE)', 'Change and delete (never forget WHERE)')
+        R('UPDATE t SET status = \'paid\' WHERE id = 4;   DELETE FROM t WHERE …;', 'تعديل ومسح (ولا تنسَ WHERE)', 'Change and delete (never forget WHERE)')
       ]),
       G('التجميع والربط', 'Grouping and joins', [
         R('SELECT status, COUNT(*), SUM(total) FROM orders GROUP BY status HAVING SUM(total) > 1000;', 'تجميع', 'Grouping'),
         R('FROM orders o JOIN customers c ON c.id = o.customer_id', 'JOIN', 'JOIN'),
-        R('LEFT JOIN orders o ON … WHERE o.id IS NULL', 'اللي ملهمش مقابل', 'Rows with no match'),
+        R('LEFT JOIN orders o ON … WHERE o.id IS NULL', 'ما ليس له مقابل', 'Rows with no match'),
         R('WITH paid AS (SELECT …) SELECT … FROM paid;', 'خطوات بأسماء', 'Named steps'),
         R('strftime(\'%Y-%m\', day)', 'الشهر من تاريخ', 'The month from a date')
       ]),
@@ -203,9 +203,9 @@ var SHEETS = [
       G('HTML', 'HTML', [
         R('<!doctype html><html lang="ar" dir="rtl">', 'بداية الصفحة', 'The page start'),
         R('<meta name="viewport" content="width=device-width, initial-scale=1">', 'الموبايل', 'Phones'),
-        R('<header> <nav> <main> <section> <article> <footer>', 'tags ليها معنى', 'Meaningful tags'),
+        R('<header> <nav> <main> <section> <article> <footer>', 'tags لها معنى', 'Meaningful tags'),
         R('<img src="a.png" alt="description">', 'صورة بوصف', 'An image with a description'),
-        R('<label for="e">Email</label><input id="e" name="email" type="email" required>', 'حقل فورم', 'A form field')
+        R('<label for="e">Email</label><input id="e" name="email" type="email" required>', 'حقل نموذج', 'A form field')
       ]),
       G('CSS', 'CSS', [
         R('.card { padding: 16px; border-radius: 12px; }   #total { }   a:hover { }', 'selectors', 'Selectors'),
@@ -213,7 +213,7 @@ var SHEETS = [
         R('display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap;', 'flexbox', 'Flexbox'),
         R('display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));', 'grid متجاوب', 'A responsive grid'),
         R('@media (min-width: 700px) { … }', 'شاشات أكبر', 'Bigger screens'),
-        R('margin-inline-start; padding-inline-end; text-align: start;', 'عربي وإنجليزي بنفس الـ CSS', 'Arabic and English with one CSS')
+        R('margin-inline-start; padding-inline-end; text-align: start;', 'العربية والإنجليزية بالـ CSS نفسها', 'Arabic and English with one CSS')
       ]),
       G('JavaScript', 'JavaScript', [
         R('const x = 1; let y = 2;   `Total: ${t}`;   a === b', 'أساسيات', 'Basics'),
@@ -234,7 +234,7 @@ var SHEETS = [
       ]),
       G('الجودة', 'Quality', [
         R('pytest -q; pytest -k phone -x; pytest --cov=app', 'اختبارات', 'Tests'),
-        R('@pytest.mark.parametrize("a, b", [(1, 2)])', 'حالات كتير', 'Many cases'),
+        R('@pytest.mark.parametrize("a, b", [(1, 2)])', 'حالات كثيرة', 'Many cases'),
         R('ruff check . --fix; ruff format .', 'فحص وتنسيق', 'Lint and format'),
         R('mypy app/', 'الأنواع', 'Types'),
         R('pre-commit install', 'فحص قبل كل commit', 'Checks before each commit')

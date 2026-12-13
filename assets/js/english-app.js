@@ -567,24 +567,24 @@
   // ---------- days with a matching dialogue (work.html) or speaking situation (speak.html) ----------
   // Links only: progress stays where it already is (the «done» store of those pages).
   var PRACTICE_T = {
-    'a2:workday': ['توصف يوم شغلك ومهامك', 'Talking about a typical workday'], 'a2:clarify': ['توضّح المعلومة', 'Clarifying information'],
-    'a2:ask-code': ['تطلب توضيح عشان تفهم كود', 'Asking for clarification on code'], 'a2:project': ['توصف المشروع اللي شغال عليه', 'Describing your current project'],
-    'a2:read-docs': ['تقرا التوثيق وتفهمه', 'Reading documentation'], 'a2:analyze-docs': ['تحلّل توثيق API', 'Analyzing API documentation'],
+    'a2:workday': ['تصف يوم عملك ومهامك', 'Talking about a typical workday'], 'a2:clarify': ['توضّح المعلومة', 'Clarifying information'],
+    'a2:ask-code': ['تطلب توضيحاً لكي تفهم الكود', 'Asking for clarification on code'], 'a2:project': ['تصف المشروع الذي تعمل عليه', 'Describing your current project'],
+    'a2:read-docs': ['تقرأ التوثيق وتفهمه', 'Reading documentation'], 'a2:analyze-docs': ['تحلّل توثيق API', 'Analyzing API documentation'],
     'a2:doc-code': ['توثّق الكود في مشروع', 'Documenting code'], 'a2:accomplish': ['تشارك تقدّمك وإنجازاتك', 'Sharing progress and accomplishments'],
-    'a2:github-help': ['تساعد زميل على GitHub', 'Helping a coworker on GitHub'], 'a2:support': ['تقدّم دعم فني وإرشاد', 'Offering technical support'],
-    'a2:standup': ['تشارك تقدّمك في الـ stand-up', 'Sharing progress in the stand-up'], 'a2:intro-online': ['تعرّف نفسك في اجتماع أونلاين', 'Introductions in an online meeting'],
-    'a2:background': ['تحكي عن دراستك وخبرتك', 'Educational and professional background'], 'a2:break-room': ['تفتح كلام في الاستراحة', 'Conversation starters in the break room'],
+    'a2:github-help': ['تساعد زميل على GitHub', 'Helping a coworker on GitHub'], 'a2:support': ['تقدّم الدعم الفني والإرشاد', 'Offering technical support'],
+    'a2:standup': ['تشارك تقدّمك في الـ stand-up', 'Sharing progress in the stand-up'], 'a2:intro-online': ['تعرّف بنفسك في اجتماع أونلاين', 'Introductions in an online meeting'],
+    'a2:background': ['تحكي عن دراستك وخبرتك', 'Educational and professional background'], 'a2:break-room': ['تبدأ حديثاً في الاستراحة', 'Conversation starters in the break room'],
     'a2:hobbies': ['الهوايات والاهتمامات', 'Hobbies and interests'],
-    'b1:past-act': ['تحكي أنشطة عملتها', 'Talking about past activities'], 'b1:future-plan': ['تخطط لأحداث جاية', 'Planning future events'],
+    'b1:past-act': ['تحكي أنشطة قمت بها', 'Talking about past activities'], 'b1:future-plan': ['تخطط لأحداث قادمة', 'Planning future events'],
     'b1:present-perfect': ['المضارع التام في الشغل', 'The present perfect at work'], 'b1:agree-b1': ['تعبّر عن الموافقة', 'Expressing agreement'],
-    'b1:disagree': ['تعبّر عن الاعتراض', 'Expressing disagreement'], 'b1:feedback': ['تدّي وتاخد feedback', 'Sharing feedback'],
-    'b1:concerns': ['تعبّر عن مخاوفك', 'Expressing concerns'], 'b1:past-exp': ['تحكي تجارب حصلت قبل كده', 'Talking about past experiences'],
-    'b1:manage-conv': ['تدير محادثة أو اجتماع', 'Managing a conversation'], 'b1:compare': ['تقرر بناءً على مقارنات', 'Decisions based on comparisons'],
+    'b1:disagree': ['تعبّر عن الاعتراض', 'Expressing disagreement'], 'b1:feedback': ['تقدّم وتتلقى feedback', 'Sharing feedback'],
+    'b1:concerns': ['تعبّر عن مخاوفك', 'Expressing concerns'], 'b1:past-exp': ['تحكي تجارب حدثت سابقاً', 'Talking about past experiences'],
+    'b1:manage-conv': ['تدير محادثة أو اجتماعاً', 'Managing a conversation'], 'b1:compare': ['تقرر بناءً على المقارنات', 'Decisions based on comparisons'],
     'b1:phrasal': ['Phrasal verbs في الشغل', 'Phrasal verbs at work'], 'b1:speculate': ['التخمين والطلبات', 'Speculation and requests'],
-    's:help': ['تطلب مساعدة صح', 'Asking for help the right way'], 's:bug': ['تكتب bug report', 'Writing a bug report'],
+    's:help': ['تطلب المساعدة بشكل صحيح', 'Asking for help the right way'], 's:bug': ['تكتب bug report', 'Writing a bug report'],
     's:email': ['إيميل تحديث للعميل', 'A status email to a client'], 's:standup': ['الـ Daily standup', 'The daily standup'],
     's:review': ['تعليقات مراجعة الكود', 'Code review comments'], 's:estimate': ['تقدير الوقت والتأخير', 'Estimates and delays'],
-    's:demo': ['تعرض شغلك (Demo)', 'Presenting your work (a demo)'], 's:interview': ['مقابلة شغل: عرّف نفسك', 'A job interview: tell me about yourself'],
+    's:demo': ['تعرض عملك (Demo)', 'Presenting your work (a demo)'], 's:interview': ['مقابلة عمل: عرّف نفسك', 'A job interview: tell me about yourself'],
     's:disagree': ['تختلف بأدب', 'Disagreeing politely'], 's:client': ['مكالمة مع عميل', 'A call with a client']
   };
   // 'week:day' → the matching exercises
