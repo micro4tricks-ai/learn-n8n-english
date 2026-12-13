@@ -472,6 +472,15 @@
       (x.stdin != null ? '<label class="run-in"><span>' + T('ما ستكتبه لـ input() (سطر لكل مرة):') + '</span><textarea rows="2" dir="ltr" spellcheck="false">' + esc(x.stdin) + '</textarea></label>' : '') +
       '</div><pre class="run-out" hidden aria-live="polite"></pre>';
   }
+  // one line per lesson day that has runnable examples: where the code runs, and what Python downloads
+  function runNote(day){
+    var kinds = day.learn.concat(day.code || []).filter(function(x){ return x.run && M.opts.runCode; })
+      .map(function(x){ return x.run === 1 || x.run === true ? 'py' : String(x.run); });
+    if(!kinds.length) return '';
+    return '<p class="sub-note run-note">' + esc(B('يعمل الكود على جهازك داخل المتصفح، ولا يُرسل إلى خادم لتشغيله.', 'The code runs on your own device, inside your browser. It is not sent to a server to be run.')) +
+      (kinds.indexOf('py') !== -1 ? ' ' + esc(B('تشغيل Python يحمّل نحو 6 ميغابايت من الإنترنت، وقد يتكرر ذلك كلما فتحت الصفحة.', 'Running Python downloads about 6 MB, and may do so again each time you open the page.')) : '') +
+      ' <a href="privacy.html">' + esc(B('التفاصيل', 'Details')) + '</a></p>';
+  }
   // content of the intensive hour (months 1–3, content/<track>/intensive)
   function deepTag(x){ return x && x.deep ? '<span class="deep-tag">⚡ ' + T('ساعة التكثيف') + '</span> ' : ''; }
   // a Node.js example can't run in the page: say how to run it on your computer
@@ -516,6 +525,7 @@
     var st = dayStat(w, day), step = 0, h = '';
     h += '<div class="sp-head"><h3>' + TF('اليوم {d}', { d: day.d }) + ': ' + esc(L(day.title)) + '</h3><p>' + esc(L(day.goal)) + '</p>' +
       '<div class="mono day-stats">' + headStats(day, st) + '</div></div>';
+    h += runNote(day);
     h += block(++step, T('افهم: الشرح مع أمثلة'), '<div class="learn-grid">' + day.learn.map(function(l){
       return '<div class="learn-card' + (l.deep ? ' deep' : '') + '"><div class="lh">' + deepTag(l) + esc(L(l.h)) + '</div><p class="lp">' + fmt(L(l.p)) + '</p>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') + '</div>';
     }).join('') + '</div>');

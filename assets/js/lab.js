@@ -620,6 +620,9 @@
         '<button type="button" class="ghost-btn" data-reset>' + esc(B('ابدأ من الأول', 'Start over')) + '</button>' +
         (lang === 'sql' ? '<button type="button" class="ghost-btn" data-resetdb>' + esc(B('استعد البيانات', 'Reset data')) + '</button>' : '') +
         (lang !== 'expr' ? '<button type="button" class="ghost-btn" data-tovs>💻 VS Code</button>' : '') + '</div>' +
+        '<p class="sub-note run-note">' + esc(B('يعمل الكود على جهازك داخل المتصفح، ولا يُرسل إلى خادم لتشغيله.', 'The code runs on your own device, inside your browser. It is not sent to a server to be run.')) +
+          (lang === 'py' ? ' ' + esc(B('تشغيل Python يحمّل نحو 6 ميغابايت من الإنترنت، وقد يتكرر ذلك كلما فتحت الصفحة.', 'Running Python downloads about 6 MB, and may do so again each time you open the page.')) : '') +
+          ' <a href="privacy.html">' + esc(B('التفاصيل', 'Details')) + '</a></p>' +
         '<div class="lab-result" aria-live="polite"></div><pre class="lab-out" dir="ltr" hidden></pre><div class="lab-table"></div>' +
         '<details class="ans lab-sol"><summary>' + esc(B('اعرض الحل (بعد المحاولة)', 'Show the solution (after you try)')) + '</summary><pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(cur.solution) + '</code></pre></details>';
     }
