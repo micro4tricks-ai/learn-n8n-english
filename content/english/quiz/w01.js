@@ -37,7 +37,7 @@ module.exports = {
       ['The app not work on my phone.', "The app doesn't work on my phone.", "The app don't work on my phone.", 'The app no working on my phone.'], 1,
       B('it: doesn\'t + الفعل.', "it: doesn't + verb.")),
     Q(B('سؤال صحيح لزملائك:', 'A correct question to your team:'),
-      ['Do you test the app today?', 'Are you test the app today?', 'Does you test the app today?', 'You do test the app today?'], 0,
+      ['Do you test the app every day?', 'Are you test the app every day?', 'Does you test the app every day?', 'You do test the app every day?'], 0,
       B('Do + you + الفعل.', 'Do + you + verb.')),
     Q(B('لا تفهم كلمة «settings». تسأل:', 'You do not understand the word "settings". You ask:'),
       ['What means settings?', 'What is mean settings?', 'What does "settings" mean?', 'What do mean the settings?'], 2,

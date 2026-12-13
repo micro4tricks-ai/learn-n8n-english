@@ -45,7 +45,7 @@ module.exports = {
       ],
       practice: [
         B('اكتب 5 أزواج جمل: واحدة past simple بوقت، وواحدة present perfect دون وقت.', 'Write 5 pairs of sentences: one past simple with a time, one present perfect without.'),
-        B('صحّح: `I have fixed it yesterday.` و`Did you ever use Docker?` و`We released it already.`', 'Fix: `I have fixed it yesterday.`, `Did you ever use Docker?` and `We released it already.`'),
+        B('صحّح: `I have fixed it yesterday.` و`I have seen that error last week.` و`We have released it on Monday.`', 'Fix: `I have fixed it yesterday.`, `I have seen that error last week.` and `We have released it on Monday.`'),
         B('اكتب incident update من 5 جمل عن مشكلة حقيقية أو متخيّلة.', 'Write a 5-sentence incident update about a real or imagined problem.'),
         B('اقرأ postmortem حقيقياً منشوراً واستخرج 5 جمل present perfect و5 past simple.', 'Read a real published postmortem and pick out 5 present-perfect and 5 past-simple sentences.')
       ],
