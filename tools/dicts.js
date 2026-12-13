@@ -1,4 +1,4 @@
-// The pages load their English dictionaries with <script>I18N.en('common-en', 'n8n-en')</script>, which writes the
+// The pages load their English dictionaries with <script>I18N.en('common-en')</script>, which writes the
 // <script> tags in place on English pages only (assets/js/i18n.js). jsdom does not run scripts written that way in
 // order, so the tools that read a page swap the call for the plain tags first.
 //   dicts(html, lang)  → html with the tags (English) or without them (Arabic)

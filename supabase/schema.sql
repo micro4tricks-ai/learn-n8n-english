@@ -48,7 +48,7 @@ drop policy if exists "own attempts insert" on public.test_attempts;
 create policy "own attempts insert" on public.test_attempts
   for insert to authenticated with check ((select auth.uid()) = user_id);
 
--- keep the progress JSON a sane size (a full 24-week journey is well under 1 MB)
+-- keep the progress JSON a sane size (a full 48-week journey is well under 1 MB)
 alter table public.progress drop constraint if exists progress_size;
 alter table public.progress add constraint progress_size check (pg_column_size(data) < 1000000);
 
@@ -122,3 +122,18 @@ end $$;
 revoke all on function public.limit_store_total() from public, anon, authenticated;
 drop trigger if exists user_store_total on public.user_store;
 create trigger user_store_total before insert or update on public.user_store for each row execute function public.limit_store_total();
+
+-- delete_my_account(): the signed-in user removes their own synced data and sign-in (the «Delete my account» button).
+-- SECURITY DEFINER so it can reach auth.users and the append-only attempts log; it only ever touches auth.uid().
+create or replace function public.delete_my_account() returns void
+  language plpgsql security definer set search_path = '' as $$
+declare uid uuid := (select auth.uid());
+begin
+  if uid is null then raise exception 'not signed in'; end if;
+  delete from public.progress where user_id = uid;
+  delete from public.test_attempts where user_id = uid;
+  delete from public.user_store where user_id = uid;
+  delete from auth.users where id = uid;
+end $$;
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;

@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['sounding exactly like a native speaker', 'knowing every word in the dictionary', 'a perfect accent with no trace of your first language'],
+    d1q1: ['speed of speaking', 'using slang and idioms', 'using long, difficult words'],
+    d1q2: ['meeting the team to agree on one view', 'correct grammar and spelling only', 'speaking fast without any pauses'],
+    d2q0: ['Let’s discuss about the price.', 'Let’s discuss on the price.', 'Let’s discuss for the price.'],
+    d2q1: ['I am agree.', 'I agreeing.', 'I am agreement.'],
+    d2q2: ['stop after every sentence to fix it', 'never correct any mistake at all', 'do not speak until your grammar is perfect'],
+    d3q0: ['ten emails that are all of the same type', 'the grammar exercises you have done', 'only the longest document you wrote'],
+    d3q1: ['a weekly plan for writing practice', 'a spreadsheet of client prices', 'a list of words you do not understand'],
+    d3q2: ['change only the client\'s logo', 'keep client names to look credible', 'only remove the dates from each document'],
+    d4q0: ['a long silence and then an apology', 'read from a script prepared earlier', 'many examples with no opinion at all'],
+    d4q1: ['stop talking', 'switch to Arabic', 'apologise and change topic'],
+    d4q2: ['writing many articles', 'speaking very loudly', 'speaking at great speed'],
+    d5q0: ['reviewing every word every day forever', 'reading fast just once', 'repeating a word 100 times in one day'],
+    d5q1: ['one exam, and then your level is fixed', '5 hours of study once a month', 'wait until work asks for it'],
+    d5q2: ['teachers stop learning', 'only trained teachers can learn well', 'do not explain anything until you are an expert'],
+    t0: ['A long background about the project and how it started.', 'Hope you are well, I am writing to…', 'My name is Omar and I work in the IT team.'],
+    t1: ['We discussed about the scope.', 'We discussed on the scope.', 'We discussed around of the scope.'],
+    t2: ['Sorry if you feel that way about it.', 'Mistakes happen to everyone, you know.', 'Sorry, but the requirements were not clear to me, so it is not really on me.'],
+    t3: ['an obligation that must be met', 'a clear prohibition', 'a promise of a guaranteed result'],
+    t4: ['The token has definitely expired, 100%.', 'The token expired. Done.', 'Maybe perhaps it could be the token, I think.'],
+    t5: ['Under no circumstances keys should be shared.', 'Under no circumstances keys never share.', 'Under no circumstances should keys not be shared.'],
+    t6: ['as many idioms as possible', 'slang, so you sound natural', 'long, complex sentences to sound advanced'],
+    t7: ['Draw every table in the database first.', 'Pick a cloud provider and its services.', 'Estimate the final price of the whole system.'],
+    t8: ['just the word “fix”', 'an apology for any possible mistakes', 'a copy of every line of code that changed'],
+    t9: ['a perfect native accent', 'knowing every word in the language', 'speaking at top speed without a single pause'],
+    t10: ['tests that measure intelligence', 'having a strong foreign accent', 'using clever, complex ideas'],
+    t11: ['stop using English for a while', 'one exam, and you are done', 'repeat the whole journey from the start each year']
+  },
+  test: [
+    { q: B('الهدف العملي لهذه الرحلة من مستويات CEFR هو:', 'Which CEFR target does this journey aim for?'), o: [B('A2: جمل يومية بسيطة', 'A2: simple everyday sentences'), B('B2 عملي في العمل', 'practical B2 at work'), B('لكنة native', 'a native accent'), B('حفظ قواعد A1 فقط', 'memorising A1 rules only')], a: 1, why: B('الهدف B2 عملي: تتابع النقاش التقني وتشرح رأيك وتكتب بوضوح.', 'The aim is practical B2: follow technical discussion, explain your view and write clearly.') },
+    { q: B('أيّ can-do statement مكتوبة بشكل صحيح كأنها بند تقييم؟', 'Which is written like a can-do statement?'), o: ['English is important for my career.', 'You should study English much more.', 'I can explain a problem and defend my solution.', 'My accent is nice and clear.'], a: 2, why: B('الـ can-do statement تبدأ بـ «I can…» وتصف شيئاً تستطيع فعله.', 'A can-do statement starts “I can…” and describes something you are able to do.') },
+    { q: B('أجريت mock test والـ listening ضعيف في الأرقام. ماذا تفعل؟', 'A mock test shows weak listening with numbers. What do you do?'), o: [B('تتجاهله لأن الدرجة الكلية جيدة', 'ignore it because the total is fine'), B('تعيد الاختبار نفسه حتى تحفظه', 'repeat the same test until you memorise it'), B('تدرس قواعد inversion', 'study inversion rules'), B('تتدرب على أرقام في كلام سريع وتسجلها', 'practise numbers in fast speech and log it')], a: 3, why: B('هدف الاختبار أن تعرف نقاط ضعفك وتعمل عليها تحديداً.', 'The test is there to find weak points so you can target them.') },
+    { q: B('أيّ جملة صحيحة؟', 'Which sentence is correct?'), o: ['I’m responsible for the integration.', 'I’m responsible of the integration.', 'I’m responsible about the integration.', 'I’m the responsible from integration.'], a: 0, why: B('الصيغة responsible for.', 'The correct form is “responsible for”.') },
+    { q: B('في error log، ماذا تسجّل مع الخطأ والتصحيح؟', 'In an error log, what do you record with the error and the correction?'), o: [B('اسم من صحّح لك فقط', 'only the name of who corrected you'), B('جملاً من عملك وآخر مرة حدث', 'sentences from your work and when it last happened'), B('درجة الـ IELTS', 'your IELTS score'), B('كل قواعد الإنجليزي', 'every rule of English grammar')], a: 1, why: B('الجمل الحقيقية والتاريخ تجعلك تتابع اختفاء الخطأ.', 'Real sentences and dates show you whether the error is disappearing.') },
+    { q: B('تريد أن تركّز على أخطائك. كم خطأ تقريباً في الشهر؟', 'How many errors should you focus on each month?'), o: ['50', 'all of them at once', '5', 'none; they will fix themselves'], a: 2, why: B('5 في الشهر حتى تختفي. الـ fossilised errors لا تُصلَح وحدها.', 'Five a month until they disappear. Fossilised errors do not fix themselves.') },
+    { q: B('آخر مرحلة في الـ final edit تنظر في:', 'The last stage of the final edit looks at:'), o: [B('الرسالة الرئيسية', 'the main message'), B('ترتيب العناوين', 'the order of headings'), B('اختيار المستندات', 'which documents to choose'), B('التفاصيل: الـ error log والـ style sheet', 'details: your error log and style sheet')], a: 3, why: B('الترتيب: المحتوى، ثم التركيب، ثم الجمل، ثم التفاصيل.', 'The order is content, structure, sentences, then details.') },
+    { q: B('تريد أن تثبت تقدمك في مقابلة. ما أقوى دليل؟', 'You want to prove your progress in an interview. What is the strongest evidence?'), o: [B('مستند من الشهر الأول بجانب مستند من آخر شهر مع 5 فروق', 'a month-one document beside a recent one, with five differences'), B('تقول «أصبح مستواي أفضل»', 'saying “My English is better now”'), B('عدد الساعات التي درستها', 'the number of hours you studied'), B('قائمة بالكلمات التي حفظتها', 'a list of the words you learned')], a: 0, why: B('before and after يُظهر الفرق بأمثلة حقيقية.', 'Before and after shows the difference with real examples.') },
+    { q: B('قبل أن تسجّل عرض الـ 15 دقيقة، ماذا تفعل؟', 'What do you do before recording the 15-minute talk?'), o: [B('تحفظه كلمة كلمة وتقرؤه من ورقة', 'memorise it and read it from paper'), B('تجري بروفة مرتين', 'rehearse it twice'), B('تحذف الأرقام', 'remove the numbers'), B('تمنع أي أسئلة', 'ban all questions')], a: 1, why: B('rehearsal مرتين قبل التسجيل، وبعده أسئلة حقيقية.', 'Rehearse twice before recording, then take real questions.') },
+    { q: B('لا تتذكر كلمة «invoice». أيّ تصرف هو talk around؟', 'You forget the word “invoice”. Which is talking around it?'), o: ['“Wait while I search a dictionary for five minutes.”', 'say it in Arabic and carry on', '“The document we send to ask for payment.”', 'stay silent until you remember'], a: 2, why: B('تصف الشيء بكلمات تعرفها وتكمل الكلام.', 'You describe the thing with words you know and keep going.') },
+    { q: B('تريد «input diet» جيدة. أيّ خطة أنسب؟', 'Which plan is a good input diet?'), o: [B('فيلم طويل مرة في الشهر فقط', 'one long film a month and nothing else'), B('6 ساعات يوم الجمعة ثم أسبوعان راحة', 'six hours on Friday, then two weeks off'), B('حفظ قائمة 500 كلمة', 'memorising a list of 500 words'), B('خليط يومي: podcast ومقال تقني وكتاب', 'a daily mix: a podcast, a tech article and a book')], a: 3, why: B('خليط منتظم كل يوم أفضل من جرعة كبيرة متقطعة.', 'A steady daily mix beats rare large doses.') },
+    { q: B('أيّ هدف في learning plan قابل للقياس؟', 'Which learning-plan goal is measurable?'), o: ['Publish 12 articles by December.', 'Improve my English.', 'Be more confident somehow.', 'Read more when I can.'], a: 0, why: B('فيه رقم وموعد.', 'It has a number and a deadline.') }
+  ]
+};

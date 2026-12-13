@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['Some results about our new reporting system', 'Slide four: information about report time', 'Everything about reports, time, steps and tools'],
+    d1q1: [B('لكي تنهي العرض', 'to end the talk'), B('لكي تعتذر عن شريحة ناقصة', 'to apologise for a missing slide'), B('لكي تطلب من شخص أن يعيد سؤاله', 'to ask someone to repeat a question')],
+    d1q2: [B('كل التفاصيل التقنية للمشروع من أول يوم إلى آخر يوم', 'every technical detail of the project from start to end'), B('نكتة طويلة وبعدها أول رسم بياني مباشرة', 'a long joke and then the first chart straight away'), B('اعتذار وبداية من دون خطة', 'an apology, then no plan')],
+    d2q0: ['Revenue rose with 20%.', 'Revenue rose of 20%.', 'Revenue was rose by 20%.'],
+    d2q1: [B('يبقى ثابتاً', 'stay the same'), B('يختفي تمامًا', 'disappear completely'), B('يزيد فقط', 'only go up')],
+    d2q2: ['Traffic peaked on 5,000 visits.', 'Traffic peaked by 5,000 visits.', 'Traffic was peak at 5,000 visits.'],
+    d3q0: ['A high percentage from users…', '20 percentage of users…', 'A high percents of users…'],
+    d3q1: [B('بشكل كبير جدًا', 'by a very large amount'), B('فجأة ومن دون إنذار', 'suddenly, without warning'), B('فورًا', 'at once')],
+    d3q2: ['We will 100% surely have 1 million users next week, with no doubt at all.', 'Users are forecast that maybe they will to be 5,000 in the future of them.', 'If the trend will continue, we reached 5,000 users next year.'],
+    d4q0: ['pie chart', 'pivot table', 'drop-down list'],
+    d4q1: ['Look at all these numbers, please.', 'Numbers are here, so you can read them now.', 'This means the fix worked very well for us.'],
+    d4q2: [B('أكثر من 100 بقليل', 'a little over 100'), B('100 بالضبط من دون كسور', 'exactly 100, no more'), B('حوالي نصف الـ100', 'about half of 100')],
+    d5q0: ['I don\'t know it, this isn\'t my job to answer.', 'That is not a good question, so let\'s go on.', 'I am not knowing, ask to another one please.'],
+    d5q1: [B('من الأصغر للأكبر', 'from smallest to largest'), B('بالترتيب الأبجدي', 'in alphabetical order'), B('بإخفاء الأرقام الصغيرة', 'by hiding the small numbers')],
+    d5q2: ['Between you and I, it\'s late.', 'Between I and you, it\'s late.', 'Between me and he, it\'s late.'],
+    t0: [B('كل نقطة تخطر ببالك', 'every point you can think of'), B('عشر نقاط على الأقل في الجسم', 'at least ten points'), B('ملخص الختام فقط من دون نقاط', 'only the closing summary')],
+    t1: [B('لكي تبدأ العرض وتعرّف بنفسك', 'to start the talk and say who you are'), B('لكي تعتذر وتؤجل العرض', 'to apologise and delay the talk'), B('لكي تعود إلى أول شريحة', 'to go back to the very first slide')],
+    t2: ['Errors dropped of 50 in 10.', 'Errors dropped at 50 by 10.', 'Errors were dropped since 50 until 10.'],
+    t3: ['There was a 10% increase of sales by.', 'There was increase 10% in sales.', 'There was a 10% increasing in sales.'],
+    t4: [B('يزيد بسرعة', 'rise very fast'), B('ينخفض فجأة', 'fall suddenly'), B('يصعد وينزل', 'go up and down')],
+    t5: [B('زيادة صغيرة وبطيئة', 'a small, slow increase'), B('نزول كبير وسريع', 'a big, fast fall'), B('زيادة بالتدريج', 'a gradual increase')],
+    t6: ['20 percentage of users', '20 percents of users', 'the percent 20 of users'],
+    t7: ['line chart', 'timeline', 'pivot table'],
+    t8: [B('النصف بالضبط', 'exactly half'), B('ضعف العدد', 'double the number'), B('أقل من الربع', 'less than a quarter')],
+    t9: [B('كل الأرقام واحدًا واحدًا ← نوع الرسم البياني', 'every number one by one → the chart type'), B('المعنى فقط', 'the meaning only'), B('الأسئلة أولًا ← الألوان ← عنوان العرض كله', 'questions first → the colours → the talk title')],
+    t10: [B('ترفض السؤال', 'refuse the question'), B('تنهي العرض قبل أي أسئلة أخرى', 'end the talk before any more questions'), B('تقول إن السؤال طُرح من قبل', 'say that the question was asked before')],
+    t11: [B('تحذف الصفوف المكررة من البيانات', 'deletes the repeated rows from the data'), B('ترسم خطاً بيانياً للتغيير مع الوقت', 'draws a line graph of change over time'), B('تنشئ قائمة منسدلة في الخلية', 'makes a drop-down list in a cell')]
+  },
+  test: [
+    { q: B('في آخر العرض، أنسب ترتيب للختام:', 'At the end of a talk, the best order for the close is:'), o: [B('اعتذار ← تفاصيل جديدة ← صمت', 'an apology → new details → silence'), B('الملخص ← المطلوب منهم ← الأسئلة', 'summary → what you want from them → questions'), B('الأسئلة ← التعريف بنفسك ← الخطة', 'questions → who you are → the plan'), B('خطة العرض ← نقطة رابعة جديدة', 'the plan → a new fourth point')], a: 1, why: B('الختام: تلخّص، تقول ماذا تريد منهم، ثم الأسئلة.', 'Close by summing up, saying what you want from them, then taking questions.') },
+    { q: B('أنهيت آخر نقطة وتريد أن تبدأ الملخص. تقول:', 'You finished the last point and want to start the summary. You say:'), o: ['Let\'s start with…', 'Good question.', 'To sum up, …', 'Moving on to the first point…'], a: 2, why: B('To sum up تعلن أن الملخص قادم.', 'To sum up tells the audience that the summary is coming.') },
+    { q: B('اقرأ: «Response time fell by 40 ms to 120 ms». كم كان قبل ذلك؟', 'Read: "Response time fell by 40 ms to 120 ms." What was it before?'), o: ['80 ms', '120 ms', '40 ms', '160 ms'], a: 3, why: B('by 40 = مقدار التغيير، to 120 = المستوى الجديد، إذن كان 160.', 'by 40 is the change and to 120 is the new level, so it was 160.') },
+    { q: B('الجملة الرسمية التي معناها مثل «Costs increased by 5%»:', 'The more formal sentence with the same meaning as "Costs increased by 5%" is:'), o: ['There was a 5% increase in costs.', 'There was a 5% increase of costs to.', 'Costs had a 5% of increasing.', 'It was increase the costs 5%.'], a: 0, why: B('There was a … increase in … صيغة الاسم.', 'The noun form is "There was a … increase in …".') },
+    { q: B('الرقم على الرسم البياني ثابت من يناير إلى مارس. تقول:', 'The line is flat from January to March. You say:'), o: ['Usage peaked from January to March.', 'Usage remained stable from January to March.', 'Usage fluctuated from January to March.', 'Usage rose sharply from January to March.'], a: 1, why: B('remain stable = ظل ثابتًا.', 'remain stable means it did not really change.') },
+    { q: B('اختر الصحيح في الفراغ: «There was a ___ drop in errors» (انخفاض بسيط).', 'Choose the word: "There was a ___ drop in errors" (a small one).'), o: ['slightly', 'sharply', 'slight', 'slighter than'], a: 2, why: B('قبل الاسم نستخدم الصفة slight، لا الحال slightly.', 'Before a noun use the adjective slight, not the adverb slightly.') },
+    { q: B('التكلفة كانت 100 وأصبحت 195. أنسب وصف:', 'Cost went from 100 to 195. The best description is:'), o: ['The cost almost halved.', 'The cost rose slightly.', 'The cost fell by half.', 'The cost almost doubled.'], a: 3, why: B('195 قريبة من ضعف 100.', '195 is nearly double 100.') },
+    { q: B('تريد مقارنة عدد الأخطاء في 5 أقسام. تختار:', 'You want to compare error counts for 5 teams. You choose a:'), o: ['bar chart', 'line chart', 'timeline', 'flow chart'], a: 0, why: B('bar chart للمقارنة بين مجموعات.', 'A bar chart is for comparing groups.') },
+    { q: B('بعد أن أجبت عن سؤال وتريد أن تتأكد أن الإجابة كافية:', 'After answering, you want to check that the answer was enough. You ask:'), o: ['Are you understand me now?', 'Does that answer your question?', 'Did you answered to your question?', 'Is that question your answer?'], a: 1, why: B('Does that answer your question? جملة الأسئلة والأجوبة المعتادة.', 'This is the usual Q&A check.') },
+    { q: B('اختر الصحيح:', 'Choose the correct one:'), o: ['Please send the slides to Sara and I.', 'Please send the slides to I and Sara.', 'Please send the slides to Sara and me.', 'Please send the slides for Sara and I.'], a: 2, why: B('بعد to نستخدم ضمير المفعول me.', 'After a preposition use the object pronoun me.') },
+    { q: B('أيّ شريحة تلتزم بقاعدة «فكرة واحدة في الشريحة»؟', 'Which slide follows the rule "one slide, one idea"?'), o: [B('فقرة كاملة ستقرؤها كلمة كلمة', 'a full paragraph that you read word for word'), B('خمس رسومات عن خمسة مواضيع', 'five charts about five different topics'), B('عنوان «معلومات» وجدول كبير', 'the title "Information" and a huge table'), B('عنوان برسالة واضحة + رسم + رقم', 'a message title + one chart + one number')], a: 3, why: B('العنوان يقول الرسالة، والمحتوى قليل ويدعمها.', 'The title states the message and the little content supports it.') },
+    { q: B('تريد رؤية أكبر الأرقام في أعلى الورقة. تقوم بـ:', 'You want the biggest numbers at the top of the sheet. You:'), o: ['sort descending', 'sort ascending', 'add a drop-down list', 'filter for empty cells'], a: 0, why: B('descending = من الأكبر إلى الأصغر.', 'descending goes from the largest to the smallest.') }
+  ]
+};

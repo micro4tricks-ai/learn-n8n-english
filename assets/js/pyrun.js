@@ -60,7 +60,7 @@
         var d = e.data;
         if(d.ready){ st.ready = true; res(); return; }
         if(d.load){ rej(new Error(d.error)); return; }
-        if(d.status){ if(st.onStatus) st.onStatus(B('بيحمّل مكتبة: ', 'Loading a library: ') + d.status.replace(/^Loading /, '')); return; }
+        if(d.status){ if(st.onStatus) st.onStatus(B('يجري تحميل المكتبة: ', 'Loading a library: ') + d.status.replace(/^Loading /, '')); return; }
         if(d.started){ if(st.onStart) st.onStart(); return; }
         var cb = st.wait.shift(); if(cb) cb(d);
       };
@@ -72,7 +72,7 @@
     if(!py) py = worker();
     var mine = py;
     mine.onStatus = onStatus || null;
-    if(!mine.ready && onStatus) onStatus(B('بيحمّل Python (حوالي 10 ميجا، أول مرة بس)…', 'Loading Python (about 10 MB, first time only)…'));
+    if(!mine.ready && onStatus) onStatus(B('يجري تحميل Python (نحو 10 ميغابايت، في أول مرة فقط)…', 'Loading Python (about 10 MB, first time only)…'));
     return mine.readyP.then(function(){
       return new Promise(function(resolve){
         var done = false, t = null;
@@ -81,15 +81,15 @@
           t = setTimeout(function(){
             if(done) return;
             done = true; mine.w.terminate(); if(py === mine) py = null;
-            resolve({ ok: false, timeout: true, error: B('الكود أخد أكتر من 15 ثانية ووقفناه (هنحمّل Python تاني في التشغيل الجاي).', 'The code took more than 15 seconds and was stopped (Python reloads on the next run).') });
+            resolve({ ok: false, timeout: true, error: B('استغرق الكود أكثر من 15 ثانية فأوقفناه (سنحمّل Python مرة أخرى في التشغيل القادم).', 'The code took more than 15 seconds and was stopped (Python reloads on the next run).') });
           }, ms);
         }
         arm(120000);   // loading libraries (pandas is ~20 MB) gets 2 minutes…
-        mine.onStart = function(){ if(onStatus) onStatus(B('بيشغّل…', 'Running…')); arm(15000); };   // …the code itself 15 s
+        mine.onStart = function(){ if(onStatus) onStatus(B('يجري التشغيل…', 'Running…')); arm(15000); };   // …the code itself 15 s
         mine.wait.push(function(r){ if(done) return; done = true; clearTimeout(t); resolve(r); });
         mine.w.postMessage({ code: code, stdin: stdin || '' });
       });
-    }, function(err){ if(py === mine) py = null; return { ok: false, error: B('مقدرناش نحمّل Python. اتأكد من النت وجرّب تاني.', 'Could not load Python. Check your connection and try again.') + ' (' + err.message + ')' }; });
+    }, function(err){ if(py === mine) py = null; return { ok: false, error: B('تعذّر تحميل Python. تأكد من الاتصال بالإنترنت وجرّب مرة أخرى.', 'Could not load Python. Check your connection and try again.') + ' (' + err.message + ')' }; });
   }
   window.PYRUN = { run: run, cdn: CDN };
 })();

@@ -1,7 +1,7 @@
 {
-  "name": "رحلة المبرمج — n8n والإنجليزي التقني",
+  "name": "رحلة المبرمج — n8n وبايثون وجافاسكريبت والإنجليزية التقنية",
   "short_name": "رحلة المبرمج",
-  "description": "رحلتين 24 أسبوع من الصفر للاحتراف: أتمتة n8n والإنجليزي التقني للمبرمجين، مع مراجعة ومعمل وبرومبتات.",
+  "description": "أربع رحلات مجانية، كل واحدة 48 أسبوعاً: أتمتة n8n، وبايثون، وجافاسكريبت والويب، والإنجليزية التقنية للمبرمجين، مع مراجعة متباعدة ومعمل.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -15,8 +15,10 @@
     { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
   "shortcuts": [
-    { "name": "مراجعة النهارده", "short_name": "مراجعتي", "url": "./review.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "مراجعة اليوم", "short_name": "مراجعتي", "url": "./review.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "رحلة n8n", "url": "./n8n.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "إنجليزي المبرمج", "url": "./english.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "إنجليزية المبرمج", "url": "./english.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "رحلة بايثون", "url": "./python.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "رحلة جافاسكريبت", "url": "./js.html", "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

@@ -4,12 +4,12 @@
 
 ## الفكرة في سطرين
 
-أربع رحلات، كل واحدة **48 أسبوع (12 شهر)**، **6 أيام في الأسبوع**: أول 3 شهور **مكثّفة بـ 3 ساعات في اليوم** (فيها «ساعة التكثيف» ⚡)، وبعدها **ساعتين في اليوم** من المتوسط للخبير:
+أربع رحلات، كل واحدة **48 أسبوع (12 شهر)**، **6 أيام في الأسبوع**: أول 3 شهور **مكثّفة بـ 3 ساعات في اليوم** (فيها «ساعة التكثيف» ⚡)، وبعدها **ساعتين في اليوم** من المتوسط للمتقدم:
 
 - **رحلة n8n** (`n8n.html`): من أول ما تشغّل n8n لحد النودز المخصصة والأمان والتوسّع وبيع خدماتك وإدارة فريق، ومعاها JavaScript وPython وSQL وRegex وGit وDocker والذكاء الاصطناعي.
 - **رحلة بايثون** (`python.html`): Python للأتمتة من أول سطر: ملفات وExcel وPDF وإيميل وAPIs وScraping وSQL وpandas وFastAPI والذكاء الاصطناعي وMCP، ومعاها HTML وCSS وJavaScript، لحد RAG والـ agents والتقييم وMCP والمعمارية والاختبارات والأمان والسحابة. أغلب الأمثلة فيها زرار **شغّل** بيشغّلها جوه الصفحة، وتقدر تعدّل الكود وتجرّب.
 - **رحلة جافاسكريبت** (`js.html`): JavaScript وHTML وCSS وNode.js وTypeScript للأتمتة: الـ DOM والكود غير المتزامن وسكربتات Node وCode node في n8n وApps Script وPlaywright، لحد Claude API وMCP ونودز n8n مخصصة وإضافات المتصفح والـ edge والنشر. أمثلة المتصفح بتشتغل في الصفحة، وأمثلة Node معاها طريقة تشغيلها على جهازك.
-- **إنجليزي المبرمج** (`english.html`): من A1 لحد C2 في إنجليزي الشغل: رسايل الأخطاء، والتوثيق، والإيميلات، والاجتماعات، والمقابلات، ومكالمات البيع والعقود والمحاضرات.
+- **إنجليزي المبرمج** (`english.html`): من A2 نحو B2 العملي (ثم مهارات متقدمة) في إنجليزي الشغل: رسايل الأخطاء، والتوثيق، والإيميلات، والاجتماعات، والمقابلات، ومكالمات البيع والعقود والمحاضرات.
 
 ابدأ برحلة واحدة (أو رحلة + الإنجليزي لو عندك وقت)، لأن أول 3 شهور مكثّفة. لو إنجليزيك ضعيف جدًا، ابدأ بالإنجليزي شهر الأول، لأن التوثيق كله إنجليزي. ورحلتا بايثون وجافاسكريبت بيكمّلوا رحلة n8n: اللي n8n مش بيعرف يعمله لوحده بتكتبه بكود.
 
@@ -30,9 +30,11 @@
 ## القواعد
 
 - **اليوم** بيخلص لما تعلّم كل مهام «اتمرّن بإيدك» وتجاوب 60% من اختباره صح. لو غلطت، اضغط «امسح الإجابات وجاوب تاني» بعد ما تراجع.
-- **اليوم السادس**: مراجعة + مشروع الأسبوع + **اختبار أسبوعي** (10–12 سؤال). الأسبوع اللي بعده بيفتح لما تجيب **70% أو أكتر**. تقدر تعيده براحتك، وأحسن درجة هي اللي بتتحسب.
+- **اليوم السادس**: مراجعة + مشروع الأسبوع + **اختبار أسبوعي** (12 سؤال بتتسحب من بنك الأسبوع). الأسبوع اللي بعده بيفتح لما تجيب **70% أو أكتر**. تقدر تعيده، وأحسن درجة هي اللي بتتحسب. بعد محاولتين غير ناجحتين المحاولة التالية بتفتح بعد 30 دقيقة. ولو عارف الأسبوع، فيه **اختبار تخطٍّ** بنجاح 85%.
+- **تمارين الكود** (بايثون وجافاسكربت وأربعة أسابيع في n8n): تكتب الحل وتضغط «تحقّق».
+- **لقيت غلطة؟** تحت كل يوم رابط «أبلغ عن خطأ».
 - **امتحان الشهر**: بيفتح لما تعدّي اختبارات أسابيع الشهر الأربعة. 20 سؤال من الشهر كله، وكل محاولة بأسئلة جديدة. مش شرط عشان تكمّل، بس هو أحسن مقياس إنك ماسك الشهر فعلًا.
-- **الامتحان النهائي**: بعد الأسبوع 48، و48 سؤال من الرحلة كلها (سؤال من كل أسبوع). لو نجحت، بتظهرلك **شهادة إتمام** تقدر تطبعها.
+- **الامتحان النهائي**: بعد الأسبوع 48، و48 سؤال من الرحلة كلها (سؤال من كل أسبوع). لو نجحت، بتظهرلك **إفادة إتمام ذاتية** تقدر تطبعها (ليست شهادة معتمدة).
 
 ## نصايح هتفرق معاك
 
@@ -51,10 +53,10 @@
 
 - **🎯 خطتك اليومية**: اختار سرعتك (مكثّف 3 ساعات، عادي ساعتين، خفيف 45 دقيقة) والموقع يحسبلك هدف كل يوم بالدقايق وإمتى هتخلّص. الدقايق بتتحسب لوحدها وانت بتذاكر. ودوس **📅 ذكّرني كل يوم** عشان تنزّل تذكير يومي تضيفه لتقويم موبايلك.
 - **🧭 مش عارف تبدأ منين؟** في الرئيسية جاوب 4 أسئلة والموقع يقترح عليك رحلة وسرعة. ولما ترجع، أول حاجة في الرئيسية زرار **كمّل من حيث وقفت** على الأسبوع واليوم بتوعك.
-- **🏆 إنجازاتي**: كل اللي خلّصته في الرحلات الأربعة في صفحة واحدة تطبعها أو تحفظها PDF للـ CV، وشهادة لكل شهر عدّيت امتحانه.
+- **🏆 إنجازاتي**: كل اللي خلّصته في الرحلات الأربعة في صفحة واحدة تطبعها أو تحفظها PDF للـ CV، وشارة لكل شهر عدّيت امتحانه.
 - **🔁 مراجعتي**: كل يوم 10–15 دقيقة، ويفضّل أول حاجة في الساعتين. البطاقات (كلمات، مصطلحات n8n وبايثون وجافاسكريبت، قواعد) بترجعلك قبل ما تنساها. افتكر المعنى **قبل** ما تقلب، وبعدين قيّم نفسك بصراحة. تحتها **دفتر الأخطاء**: كل سؤال غلطت فيه في أي اختبار بيتسجل لوحده ويرجعلك لحد ما تجاوبه صح مرتين. وفيه **إحصائياتك** و**نسخة احتياطية** وزرار تحمّل بيه الرحلات الأربعة (192 أسبوع) للمذاكرة من غير نت.
 - **🧪 المعمل**: لما الدرس فيه Expressions أو JavaScript أو Python أو SQL، اتمرّن على التحديات هنا من غير ما تثبّت حاجة. والصق أي Workflow عملته عشان تشوفه رسمة ويتفحص قبل ما تسلّمه (أسرار مكتوبة في النود، Webhook مفتوح، مفيش معالجة أخطاء…). وتقدر تدوّر في قوالب n8n الرسمية.
-- **🎙️ تدريب الكلام**: 10 دقايق كل يوم في رحلة الإنجليزي: نطق بتقييم، وShadowing بتسجيل صوتك، وإملاء، و10 مواقف شغل حقيقية.
+- **🎙️ تدريب الكلام**: 10 دقايق كل يوم في رحلة الإنجليزي: تدريب على وضوح الكلام وعلى الأصوات الصعبة (p/b وv/f)، وShadowing بتسجيل صوتك، وإملاء، و10 مواقف شغل حقيقية.
 - **🤖 البرومبتات**: 187 برومبت جاهز في 15 مجال تملا خاناتها وتنسخها، وكورس من 20 درس (10 أساسيات و10 متقدم للوكلاء والخرج المنظم والاختبار والحماية من الحقن) مفيد جدًا في شهور الذكاء الاصطناعي في الرحلات، وتقدر تحفظ برومبتاتك.
 - **📄 الملخصات**: اطبع الملخص اللي محتاجه وحطه جنبك وانت بتذاكر.
 - **🔍 البحث**: من أي صفحة دوس `Ctrl K` أو `/` واكتب أي كلمة بالعربي أو الإنجليزي.
@@ -63,7 +65,7 @@
 - **💻 VS Code**: تحت أمثلة الكود في الرحلات وفي المعمل زرار **VS Code**. بيفتح الكود (بتعديلاتك) في VS Code على جهازك: أول مرة اكتب مكان مجلد التنزيلات. أو افتحه في vscode.dev في المتصفح، أو نزّل الملف بس.
 - **⌨️ اختصارات الكيبورد**: دوس `?` في أي صفحة تشوف القايمة كلها. أهمها: `Ctrl K` للبحث، و`T` لأول الصفحة، و`G` وبعدها حرف عشان تروح لصفحة (`G N` لـ n8n، و`G L` للمعمل…)، و`[` و`]` لليوم اللي قبل واللي بعد، و`+` و`−` لحجم الخط.
 - **↑ أول الصفحة**: لما تنزل في الصفحة يظهر زرار ↑ في الركن يرجّعك لفوق.
-- **📶 استهلاك النت**: تحت في آخر كل صفحة مكتوب الجلسة دي استهلكت كام من النت (اضغط عليه للتفاصيل، أو دوس `U`). أول زيارة بتحمّل الصفحة والخطوط، وبعدها أغلب الملفات من الكاش. تشغيل Python أول مرة حوالي 10 ميجا. عشان توفّر، نزّل الموقع للأوفلاين مرة واحدة من «مراجعتي».
+- **📶 استهلاك النت**: في قائمة «الإعدادات» ⚙️ فوق مكتوب الجلسة دي استهلكت كام من النت (اضغط عليه للتفاصيل، أو دوس `U`). أول زيارة بتحمّل الصفحة والخطوط، وبعدها أغلب الملفات من الكاش. تشغيل Python أول مرة حوالي 10 ميجا. عشان توفّر، نزّل الموقع للأوفلاين مرة واحدة من «مراجعتي».
 
 ## حفظ التقدّم والحساب
 
@@ -85,11 +87,11 @@
 
 ## In English (short)
 
-Four 48-week journeys (n8n automation, Python, JavaScript, and English for developers from A1 to C2), 6 days a week: an intensive start of 3 hours a day in months 1–3, then 2 hours a day up to expert level. In the Python and JavaScript journeys most examples have a **Run** button: Python runs in the browser, and HTML/JavaScript in a sandboxed frame; Node.js examples come with how to run them on your computer.
+Four 48-week journeys (n8n automation, Python, JavaScript, and English for developers from A2 towards a practical B2), 6 days a week: an intensive start of 3 hours a day in months 1–3, then 2 hours a day up to an advanced level. In the Python and JavaScript journeys most examples have a **Run** button: Python runs in the browser, and HTML/JavaScript in a sandboxed frame; Node.js examples come with how to run them on your computer.
 
 - **Study days 1–5**: understand → practise (check each task) → words → reading → a 3-question quiz. A day is done when every practice task is checked and 60% of the quiz is right.
 - **Day 6**: review, the weekly project, and the weekly test. The next week opens at **70%**; retake as often as you like — your best score counts.
-- **Monthly exams** (20 questions drawn from the month) open after the month's four weekly tests. The **final exam** (48 questions, one from each week) opens after week 48; passing it shows a printable certificate. Every attempt draws new questions.
+- **Monthly exams** (20 questions drawn from the month) open after the month's four weekly tests. The **final exam** (48 questions, one from each week) opens after week 48; passing it shows a printable self-study record (not an accredited certificate). Every attempt draws again. The weekly test draws 12 questions from the week's bank, with a 30-minute wait after two failed attempts and a skip test at 85%.
 - **Library**: more than 800 free resources, each saying exactly what to read; filter by section, level, language and done/not done.
 - **Progress** is saved in your browser. Sign in with an email link (no password) to keep it online and continue on any device, or download a backup file from «My review».
 - **Tools** (menu «More»): *My review* (10–15 min of spaced review a day + the mistakes notebook), *Lab* (expressions, JavaScript, Python and SQL challenges; view and check any workflow), *Speaking practice*, *Prompts*, *Cheat sheets*, *Computer tips* (tips, checklists, shortcuts and a glossary). Search everything with `Ctrl K` or `/`.

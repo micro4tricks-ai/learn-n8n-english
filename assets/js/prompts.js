@@ -18,9 +18,9 @@
     function form(p){
       return '<form class="md-card mp-form"><h3>' + esc(p.id ? B('تعديل البرومبت', 'Edit prompt') : B('برومبت جديد', 'New prompt')) + '</h3>' +
         '<label class="lab-lbl">' + esc(B('الاسم', 'Name')) + '<input class="lab-in" name="t" required maxlength="120" dir="auto" value="' + esc(p.t || '') + '"></label>' +
-        '<label class="lab-lbl">' + esc(B('البرومبت (اكتب {{اسم}} لأي خانة عايز تملاها كل مرة)', 'The prompt (write {{name}} for any box you want to fill each time)')) +
+        '<label class="lab-lbl">' + esc(B('البرومبت (اكتب {{اسم}} لأي خانة تريد ملأها كل مرة)', 'The prompt (write {{name}} for any box you want to fill each time)')) +
         '<textarea class="lab-code" name="text" rows="8" required maxlength="20000" dir="auto">' + esc(p.text || '') + '</textarea></label>' +
-        '<label class="lab-lbl">' + esc(B('تاجز (مفصولة بفاصلة)', 'Tags (comma separated)')) + '<input class="lab-in" name="tags" maxlength="200" dir="auto" value="' + esc((p.tags || []).join(', ')) + '"></label>' +
+        '<label class="lab-lbl">' + esc(B('الوسوم (مفصولة بفاصلة)', 'Tags (comma separated)')) + '<input class="lab-in" name="tags" maxlength="200" dir="auto" value="' + esc((p.tags || []).join(', ')) + '"></label>' +
         '<div class="jr-actions"><button type="submit" class="link-btn">' + esc(B('احفظ', 'Save')) + '</button><button type="button" class="ghost-btn" data-cancel>' + esc(B('إلغاء', 'Cancel')) + '</button></div></form>';
     }
     function card(p){
@@ -32,11 +32,11 @@
         '<div class="jr-actions"><button type="button" class="copy-btn" data-copy>' + esc(B('نسخ', 'Copy')) + '</button>' +
         '<button type="button" class="ghost-btn" data-edit>' + esc(B('تعديل', 'Edit')) + '</button>' +
         '<button type="button" class="ghost-btn" data-dup>' + esc(B('نسخة منه', 'Duplicate')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-del>' + esc(sureDel === p.id ? B('متأكد؟ دوس تاني', 'Sure? Click again') : B('امسح', 'Delete')) + '</button></div>' +
+        '<button type="button" class="ghost-btn" data-del>' + esc(sureDel === p.id ? B('متأكد؟ اضغط مرة أخرى', 'Sure? Click again') : B('احذف', 'Delete')) + '</button></div>' +
         (p.v && p.v.length ? '<details class="ans"><summary>' + esc(B('النسخ القديمة (' + p.v.length + ')', 'Older versions (' + p.v.length + ')')) + '</summary><ul class="mk-list">' +
           p.v.slice().reverse().map(function(ver, i){
             return '<li><span class="mk-q mine-user" dir="auto">' + esc(ver.text.length > 160 ? ver.text.slice(0, 160) + '…' : ver.text) + '</span><span class="sub-note">' + esc(new Date(ver.at).toLocaleString(window.LANG === 'en' ? 'en-GB' : 'ar-EG')) + '</span>' +
-              '<button type="button" class="ghost-btn" data-restore="' + (p.v.length - 1 - i) + '">' + esc(B('رجّعها', 'Restore')) + '</button></li>';
+              '<button type="button" class="ghost-btn" data-restore="' + (p.v.length - 1 - i) + '">' + esc(B('استعدها', 'Restore')) + '</button></li>';
           }).join('') + '</ul></details>' : '') + '</article>';
     }
     function paint(){
@@ -47,7 +47,7 @@
         '<label class="ghost-btn file-btn">' + esc(B('استورد JSON', 'Import JSON')) + '<input type="file" accept=".json,application/json" data-import hidden></label></div>' +
         '<p class="acct-msg" role="alert">' + esc(msg) + '</p>';
       if(editing) h += form(editing);
-      if(!all.length && !editing) h += '<p class="sub-note">' + esc(B('لسه مفيش برومبتات. دوس «برومبت جديد»، أو «احفظه في برومبتاتي» على أي كارت في المكتبة وعدّله على مزاجك.', 'No prompts yet. Click «New prompt», or «Save to my prompts» on any library card and adapt it.')) + '</p>';
+      if(!all.length && !editing) h += '<p class="sub-note">' + esc(B('لا توجد برومبتات بعد. اضغط «برومبت جديد»، أو «احفظه في برومبتاتي» على أي بطاقة في المكتبة وعدّله كما تشاء.', 'No prompts yet. Click «New prompt», or «Save to my prompts» on any library card and adapt it.')) + '</p>';
       h += '<div class="md-grid">' + l.map(card).join('') + '</div>';
       el.innerHTML = h;
       var f = el.querySelector('.mp-form input[name="t"]'); if(f && !f.value) f.focus();
@@ -89,7 +89,7 @@
         var ver = p.v[Number(b.dataset.restore)], v = p.v.slice();
         v.push({ text: p.text, at: p.at });
         save(p.id, { t: p.t, text: ver.text, tags: p.tags, v: v, from: p.from });
-        S.toast(B('رجعت النسخة القديمة ✓', 'Old version restored ✓'));
+        S.toast(B('استُعيدت النسخة القديمة ✓', 'Old version restored ✓'));
         paint();
       }
     });
@@ -110,8 +110,8 @@
           if(!Array.isArray(arr)) throw new Error();
           var n = 0;
           arr.forEach(function(p){ if(p && typeof p.t === 'string' && typeof p.text === 'string'){ save(uid(), { t: p.t.slice(0, 120), text: p.text.slice(0, 20000), tags: Array.isArray(p.tags) ? p.tags.slice(0, 8).map(String) : [] }); n++; } });
-          msg = ''; S.toast(B('اتضاف ' + n + ' برومبت ✓', n + ' prompts added ✓'));
-        }catch(err){ msg = B('الملف ده مش ملف برومبتات من الموقع.', 'This file is not a prompts file from this site.'); }
+          msg = ''; S.toast(B('أُضيف ' + n + ' برومبت ✓', n + ' prompts added ✓'));
+        }catch(err){ msg = B('هذا الملف ليس ملف برومبتات من الموقع.', 'This file is not a prompts file from this site.'); }
         paint();
       };
       r.readAsText(e.target.files[0]);
@@ -120,7 +120,7 @@
     document.addEventListener('sections:save', function(e){
       var it = e.detail.item, id = uid();
       save(id, { t: L(it.t), text: String(L(it.code)), tags: [L((e.detail.sec.cats || []).filter(function(c){ return c.id === it.cat; })[0] ? e.detail.sec.cats.filter(function(c){ return c.id === it.cat; })[0].t : '')].filter(Boolean), from: it.id });
-      S.toast(B('اتحفظ في برومبتاتي ✓', 'Saved to my prompts ✓'));
+      S.toast(B('حُفظ في برومبتاتي ✓', 'Saved to my prompts ✓'));
       paint();
     });
     document.addEventListener('site:store', function(ev){ if(ev.detail && ev.detail.key === 'prompts' && ev.detail.remote && !editing) paint(); });

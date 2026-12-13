@@ -38,9 +38,46 @@ The build stops when a word is already taught in another week of the same track,
 
 Months 1–3 of the n8n, English and Python journeys also have an «intensive hour» per week in `content/<track>/intensive/wNN.js` (extra deep-dive examples, marked ⚡ on the page).
 
+## Code exercises: `content/<track>/exercises/wNN.js` (python, js, n8n)
+
+Code the learner writes under the week and grades with «تحقّق». The file exports a list; the build copies it into the week as `exercises`.
+
+```js
+const B = (ar, en) => ({ ar, en });
+module.exports = [ {
+  task: B('…', '…'),                 // names the function, or gives the exact output
+  starter: 'def total(prices):\n    pass\n',
+  check: { test: 'assert total([1, 2]) == 3, "total([1, 2]) -> 3"' },   // or { out: '3' }
+  hints: [B('…', '…'), B('…', '…')],   // opened one at a time
+  solution: 'def total(prices):\n    return sum(prices)\n'              // shown after a pass or three attempts
+} ];
+```
+
+- `check.out` compares what was printed (trailing spaces ignored). `check.test` is code run after the learner's: Python `assert`, JavaScript `expect(got, want, label)` and `assert(value, label)` (both may `await`).
+- Python: `stdin` feeds `input()`. It runs in Pyodide, so standard library only: no files you did not write, network, threads, processes or `asyncio.run`.
+- JavaScript runs in a worker: no DOM, `fetch`, `require` or `import`. Ask for pure functions. With `input: [{ json: … }]` the code is an n8n Code node body (`$input`, `$json`, `items`, and its `return` is `result` in the test).
+- A pass is saved by position (`done['exwNN_0']`): add new exercises at the end. Passing counts for no unlock rule.
+- `node tools/test_exercises.js` checks that every solution passes and every starter fails.
+
 ## 1. The outline
 
 `content/<track>/outline.js` lists the 12 months, the 48 week titles, and `ready`: the weeks that have a file. The build updates `ready` for you. A week that isn't in `ready` shows "coming soon" on the map.
+
+## Quiz overrides: `content/<track>/quiz/wNN.js`
+
+Optional, merged by the build. It can replace the **wrong** options of a question and add weekly-test questions, without touching the answer index, so saved progress stays valid.
+
+```js
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {                      // 'd2q0' = day 2, quiz question 0; 't3' = weekly test question 3 (0-based, as built)
+    d1q0: [B('…', '…'), B('…', '…'), B('…', '…')]   // 3 wrong options: they take the old wrong places, the last is appended
+  },
+  test: [ { q: B('…', '…'), o: [B('…', '…'), '…', '…', '…'], a: 2, why: B('…', '…') } ]   // appended to the day-6 test
+};
+```
+
+`node tools/check_quiz.js [track] --list` reports weak questions: fewer than 4 options, the right option being the longest in more than 35% of a week, throwaway options, duplicates, and a test bank under 24 (the learner gets 12 of them per attempt).
 
 ## 2. The week file
 
@@ -88,7 +125,7 @@ Rules the validator enforces (`node tools/test_content.js`, also part of `npm te
 - Every word is unique within a track: check before you add one (the build tells you which week already teaches it).
 - Examples are written for this site. Topics may follow a reference book, but never copy its text or examples; link to free or official resources only.
 - Sample keys and secrets must never look like a real provider’s format (use `example-…` values).
-- Arabic is Egyptian and plain; English is simple and correct. The `why` of every question explains the right answer, not just repeats it.
+- Interface text, headings and descriptions are Modern Standard Arabic (not dialect). All page content (lessons, tips, prompts, cheat sheets, workplace English, speaking practice, Lab tasks) is plain Modern Standard Arabic too; dialect only in quoted speech and sample data. English is simple and correct. The `why` of every question explains the right answer, not just repeats it.
 - Test questions check the week's goals, not trivia. Mix recall, reading code/text, and "what would you do" questions.
 
 ## 5. Check your work
@@ -103,7 +140,7 @@ Bump the `?v=` number on the script tags in the pages when you release, so brows
 
 ## 6. The library
 
-The original entries live in `assets/js/<track>-data.js` (Arabic, translated through the page dictionary). New entries go in `content/library/<track>.js` as rows with both languages:
+The original entries live in `assets/js/<track>-data.js` (`{ar, en}` pairs). New entries go in `content/library/<track>.js` as rows with both languages:
 
 ```js
 // [category, title, url, type, level, whyAr, whyEn, readAr, readEn, lang?]
@@ -113,3 +150,7 @@ The original entries live in `assets/js/<track>-data.js` (Arabic, translated thr
 - Link only free or official resources, and check every link before you add it.
 - Say exactly what to read (a chapter, a page, a section), not "read it all".
 - The level filter reads the `lvl` text: beginner / intermediate / advanced, a range, or "all levels".
+
+## Model names and image versions
+
+Write `__CLAUDE_OPUS__`, `__CLAUDE_SONNET__`, `__CLAUDE_HAIKU__` or `__PYTHON_IMAGE__` in week sources. The values live in `content/versions.js`.

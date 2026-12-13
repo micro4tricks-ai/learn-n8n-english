@@ -1,0 +1,52 @@
+// JavaScript week 1 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d2q1: ['0', '05', 'TypeError'],
+    d2q2: ['Order_total', 'ordertotal1', 'order-total'],
+    d3q0: ['"null"', '"undefined"', '"boolean"'],
+    d3q1: ['15', 'NaN', '"15"'],
+    d3q2: ['0', '""', 'null'],
+    d3q3: ['0', 'null', 'undefined'],
+    d4q0: ['run hello.js', 'npm hello.js', 'node run hello'],
+    d4q3: ['index.html', 'node_modules', 'package-lock.json'],
+    d5q3: ['1', '12', '"Jan"'],
+    t1: ['6', '5', 'SyntaxError'],
+    t2: ['"number"', '"text"', '"object"'],
+    t3: ['NaN', '" 7 "', '"7"'],
+    t4: ['"0"', '[]', '"false"'],
+    t5: ['null', '0', 'ReferenceError'],
+    t6: ['x', 'OrderTotal2', 'order_total'],
+    t7: ['"8"', '"5 3"', '"35"'],
+    t8: ['process.argv[0]', 'process.argv[1]', 'process.argv[3]'],
+    t10: ['3.14159', '"3.1"', '3.15'],
+    d1q0: [B('المتصفح فقط، لأنها لغة صفحات الويب وتحتاج إلى DOM', 'Only the browser, as it is a web page language that needs a DOM'), B('المتصفح وExcel وأي برنامج فيه معادلات', 'The browser, Excel and any program that has formulas'), B('الخادم فقط عن طريق Node.js', 'Only on servers, through Node.js')],
+    d1q1: ['print()', 'echo()', 'document.console()'],
+    d1q2: ['#', '--', '<!--'],
+    d1q3: [B('الكود نفسه مكتوباً بالكلام سطراً سطراً', 'the same code again in words, line by line'), B('اسمك وتاريخ آخر مرة فتحت فيها الملف', 'your name and the date you opened the file'), B('شرح لكل كلمة محجوزة', 'a note on each keyword')],
+    d2q0: [B('القيمة رقم ثابت، لا نص ولا boolean', 'the value is a number and not a string or a boolean'), B('ستتغير قيمة المتغير داخل loop أو شرط', 'the value will change later inside a loop or a condition'), B('المتغير يجب أن يُرى خارج البلوك', 'the variable must be visible outside its block')],
+    d2q3: [B('أبطأ بكثير من let في كل المتصفحات', 'it is much slower than let in every browser'), B('لا تقبل إلا الأرقام ولا تصلح مع النصوص', 'it only accepts numbers and cannot hold strings or objects'), B('لا تتغير قيمتها بعد أول تعريف', 'its value cannot be changed after the first assignment')],
+    d4q1: [B('شغّل السكربت قبل أن يقرأ المتصفح باقي الصفحة', 'run the script before the browser reads the rest of the page'), B('شغّل السكربت بعد ثانية من فتح الصفحة', 'run the script one second after the page opens'), B('لا تشغّل السكربت إلا عندما تستدعيه', 'do not run it until called')],
+    d4q2: [B('أن تنسى ; في آخر سطر من ملف جافاسكريبت', 'you forget a semicolon at the end of a line in a script'), B('أن تضع defer على الـ script في صفحة HTML', 'you add defer to the script tag in an HTML page'), B('أن تشغّل ملفاً غير موجود', 'you run a file that does not exist')],
+    d5q0: [B('رقم دائماً إذا كتب المستخدم أرقاماً', 'a number whenever the user types digits'), B('boolean: هل هناك قيمة أم لا', 'a boolean: filled or not'), B('عنصر الـ input نفسه', 'the input element itself')],
+    d5q1: ['process.input', 'process.args.slice(2)', 'window.location.search'],
+    d5q2: ['"12.5"', '12.50', '"13.00"'],
+    t0: [B('سكربت Node.js على جهازك أو خادم', 'a Node.js script on your computer or a server'), B('الـ Console في أدوات المطوّر بالمتصفح', 'the Console in the browser developer tools'), B('Code node داخل workflow في n8n', 'a Code node in an n8n workflow')],
+    t9: [B('يعمل فور تحميله حتى لو كانت الصفحة ما زالت تُقرأ', 'run as soon as it downloads, even while the page is loading'), B('يعمل فقط عندما يضغط المستخدم في الصفحة', 'run only when the user clicks somewhere on the page'), B('يُحمَّل ولا يعمل', 'download but never run')],
+    t11: [B('ما يفعله الكود نفسه لكن بالعربية', 'what the code does, repeated line by line'), B('اسم كاتب الكود ورقم هاتفه', 'who wrote the code and when'), B('ماذا يفعل الكود', 'what each symbol means')]
+  },
+  test: [
+    { q: B('ماذا يطبع هذا الكود: `let total = 100; total += 14; console.log(total);`', 'What does this print: `let total = 100; total += 14; console.log(total);`'), o: ['100', '10014', '114', '14'], a: 2, why: B('+= تضيف 14 إلى القيمة القديمة 100 وتخزّن الناتج في المتغير نفسه.', '+= adds 14 to the old value 100 and stores the result in the same variable.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log(typeof 3.5, typeof "3.5");`', 'What does this print: `console.log(typeof 3.5, typeof "3.5");`'), o: ['number string', 'float string', 'number number', 'decimal text'], a: 0, why: B('كل الأرقام نوعها number (لا يوجد float)، وأي شيء بين علامتي تنصيص string.', 'All numbers have the type number (there is no float), and anything in quotes is a string.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log(Number("12") + 3, "12" + 3);`', 'What does this print: `console.log(Number("12") + 3, "12" + 3);`'), o: ['15 15', '123 15', '123 123', '15 123'], a: 3, why: B('Number تحوّل النص إلى رقم فيصبح المجموع 15، أما "12" + 3 فيلصق النصين: 123.', 'Number turns the text into a number so it adds to 15, while "12" + 3 glues text together: 123.') },
+    { q: B('ماذا يطبع هذا الكود: `let city; console.log(city);`', 'What does this print: `let city; console.log(city);`'), o: ['null', 'undefined', 'ReferenceError', '""'], a: 1, why: B('المتغير المعرَّف دون قيمة يكون undefined وحده؛ أما null فيجب أن تضعها أنت.', 'A declared variable with no value is undefined by itself; null is something you set on purpose.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log(Boolean(""), Boolean("false"));`', 'What does this print: `console.log(Boolean(""), Boolean("false"));`'), o: ['false false', 'true false', 'false true', 'true true'], a: 2, why: B('النص الفارغ falsy، لكن أي نص غير فارغ truthy حتى لو كُتب فيه false.', 'The empty string is falsy, but any non-empty string is truthy, even one that says false.') },
+    { q: B('ماذا يطبع هذا الكود: `const price = 7; console.log(price.toFixed(2) + " EGP");`', 'What does this print: `const price = 7; console.log(price.toFixed(2) + " EGP");`'), o: ['7.00 EGP', '7 EGP', '7.0 EGP', '9 EGP'], a: 0, why: B('toFixed(2) تُرجع نصاً فيه رقمان بعد العلامة، ثم يُلصق به " EGP".', 'toFixed(2) returns text with two decimal places, and " EGP" is then appended to it.') },
+    { q: B('أكمل السطر لكي يطبع القيمة في الـ Console: `console.___("Hello");`', 'Complete the line so it prints to the Console: `console.___("Hello");`'), o: ['print', 'write', 'echo', 'log'], a: 3, why: B('الأمر هو console.log؛ الأسماء الأخرى من لغات أخرى وغير موجودة في console.', 'The command is console.log; the other names come from other languages and do not exist on console.') },
+    { q: B('أكمل السطر لكي تعرّف اسم متجر لن يتغير: `___ shopName = "Nile";`', 'Complete the line to declare a shop name that will not change: `___ shopName = "Nile";`'), o: ['let', 'const', 'var', 'final'], a: 1, why: B('const للقيمة التي لن تُسند إليها قيمة جديدة؛ final ليست كلمة في جافاسكريبت.', 'const is for a binding that will not be reassigned; final is not a JavaScript keyword.') },
+    { q: B('كتب زميلك `const 2nd = 5;` والكود لا يعمل. لماذا؟', 'A colleague wrote `const 2nd = 5;` and the code will not run. Why?'), o: [B('لا يمكن أن يبدأ اسم المتغير برقم', 'a variable name cannot start with a digit'), B('const لا تأخذ رقماً، ويجب استخدام let للأرقام', 'const cannot hold a number, numbers need let'), B('يجب ألا تقل الأسماء عن 4 حروف', 'names must be at least four characters long'), B('تنقص var قبل const في أول السطر', 'var is missing before const at the line start')], a: 0, why: B('يبدأ الاسم بحرف أو _ أو $، والأرقام تأتي بعد ذلك فقط.', 'A name starts with a letter, _ or $, and digits may only come after that.') },
+    { q: B('تريد قراءة أول رقم كتبته في `node add.js 4 9` كرقم. ماذا تكتب؟', 'You want the first value of `node add.js 4 9` as a number. What do you write?'), o: ['Number(process.argv[0])', 'process.argv[2]', 'Number(process.argv[2])', 'Number(process.argv[1])'], a: 2, why: B('أول خانتين مسار node ومسار الملف، فأول قيمة في الخانة 2، وهي نص فيجب استخدام Number.', 'The first two slots are the node path and the file path, so the first value is at 2, and it is text so it needs Number.') },
+    { q: B('صفحة فيها خانة كمية، والكود `qty.value + 1` أعطى 21 بدل 3. كيف تصلحها؟', 'A page has a quantity box, and `qty.value + 1` gave 21 instead of 3. How do you fix it?'), o: [B('تغيّر const إلى let في تعريف qty', 'change const to let where qty is declared'), B('تحوّل القيمة أولاً: Number(qty.value) + 1', 'convert first: Number(qty.value) + 1'), B('تضع defer على الـ script الخاص بالصفحة', 'add defer to the page script tag'), B('تحوّل الواحد إلى نص: qty.value + "1"', 'turn the one into text: qty.value + "1"')], a: 1, why: B('value دائماً نص، لذلك + تلصق؛ وNumber تجعلها جمعاً حقيقياً.', 'value is always text, so + joins it; Number makes it a real addition.') },
+    { q: B('السكربت في `<head>` دون defer ويقول إن الزر null. ما السبب؟', 'A script in `<head>` without defer says the button is null. Why?'), o: [B('المتصفح لا يستطيع العثور على الأزرار إلا في Node', 'browsers can only find buttons when Node runs'), B('يجب تعريف الزر بـ const في ملف HTML', 'the button must be declared with const in HTML'), B('ملف الـ JS المنفصل لا يستطيع لمس الصفحة', 'a separate JS file is not allowed to touch the page'), B('اشتغل الكود قبل أن يُقرأ الزر من الصفحة', 'the code ran before the button was read from the page')], a: 3, why: B('دون defer يعمل السكربت قبل أن يصل المتصفح إلى العنصر؛ وdefer يؤجله إلى ما بعد قراءة الصفحة.', 'Without defer the script runs before the browser reaches the element; defer delays it until the page is read.') }
+  ]
+};

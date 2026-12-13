@@ -1,0 +1,63 @@
+const B = (ar, en) => ({ ar, en });
+const C = (ar, en, code) => B(ar + '\n' + code, en + '\n' + code);
+const WHAT = (code) => C('ماذا يطبع هذا الكود؟', 'What does this code print?', code);
+const PD = 'import pandas as pd\n';
+module.exports = {
+  options: {
+    d1q0: ['DataFrame', 'Index', 'list'],
+    d1q1: ['df.head()', 'df.sum()', 'df.shape'],
+    d1q2: [B('يطلق TypeError لأن Series لا تُضرب', 'raises TypeError, as Series cannot be multiplied'), B('يضرب أول قيمة من كل عمود فقط', 'multiplies only the first value of each column'), B('يضرب كل قيمة في a في كل قيم b', 'multiplies every value in a by every value in b')],
+    d2q0: ['(a > 1) and (b < 5)', 'a > 1 & b < 5', '(a > 1) && (b < 5)'],
+    d2q1: [B('من الأصغر للأكبر', 'from smallest to largest'), B('يعكس ترتيب الصفوف الحالي', 'just reverses the current rows'), B('حسب رقم الصف من الأخير إلى الأول', 'by row number, last to first')],
+    d2q2: ['df.day.month', 'df.day.str.month', 'df.month(df.day)'],
+    d3q0: ['[5, 0]', "[5, 'x']", B('يطلق ValueError', 'raises ValueError')],
+    d3q1: ['df.count()', 'df.describe()', 'df.isna().all()'],
+    d3q2: [B('احذفها مباشرة دون مراجعة', 'delete it at once, without checking'), B('اجعلها صفراً حتى لا تؤثر', 'set it to zero so it has no effect'), B('استبدل بها المتوسط دون أن تسأل', 'replace it with the mean, no questions')],
+    d4q0: [B('مجموع واحد لكل b دون a', 'one overall sum of b, ignoring a'), B('عدد الصفوف لكل قيمة في a', 'the number of rows for each value of a'), B('مجموع a لكل قيمة موجودة في b', 'the sum of a for each value of b')],
+    d4q1: ['df.merge(other)', 'df.melt(id_vars="a")', 'pd.concat([a, b])'],
+    d4q2: ['df.month.sum()', 'df.groupby("day").sum()', 'df.set_index("day").rolling(30).sum()'],
+    d5q0: [B('الصفوف المشتركة بين الاثنين فقط', 'only the rows found in both'), B('كل صفوف b حتى التي ليس لها مقابل', 'every row of b, matched or not'), B('كل صفوف a وكل صفوف b معاً', 'every row of both a and b')],
+    d5q1: ['pd.merge', 'df.pivot', 'pd.pivot_table'],
+    d5q2: [B('لوب for بـ iterrows', 'a for loop with iterrows'), B('apply على كل صف', 'apply on every row'), B('list comprehension على itertuples', 'a list comprehension over itertuples')],
+    t0: [B('أسماء الأعمدة', 'the column names'), B('(عدد الأعمدة، عدد الصفوف)', '(columns, rows)'), B('نوع كل عمود', 'the type of each column')],
+    t1: [B('Series فيها قيمتان', 'a Series with two values'), B('يطلق KeyError', 'raises a KeyError'), B('الصفان اللذان اسمهما a وb', 'the two rows named a and b')],
+    t2: [B('أول عمود', 'the first column'), B('أول قيمة فقط', 'only the first value'), B('كل الصفوف ما عدا الأول', 'all rows except the first')],
+    t3: ['df.city == "Cairo"', 'df.loc["Cairo"]', 'df["Cairo"]'],
+    t4: [B('يحذف الصفوف التي فيها NaN', 'drops the rows that have NaN'), B('يجعل العمود كله أصفاراً', 'turns the whole column into zeros'), B('يستبدل بكل 0 القيمة NaN', 'replaces every 0 with NaN')],
+    t5: ['0', 'ValueError', "'abc'"],
+    t6: [B('آخر صف لكل بريد', 'the last row per email'), B('الصفوف التي بريدها غير متكرر فقط', 'only rows whose email never repeats'), B('كل الصفوف مع عمود True/False', 'all rows plus a True/False column')],
+    t7: ['("col", "sum")', '("col", "mean")', '("col", "nunique")'],
+    t8: ['concat([...], ignore_index=True)', 'value_counts(normalize=True)', 'merge(..., how="outer")'],
+    t9: [B('إصدار pandas قديم وفيه bug', 'an old pandas version with a bug'), B('الملفان أكبر من الذاكرة', 'the files are too big for memory'), B('how="inner" ينسخ كل صف مرتين', 'how="inner" copies every row twice')],
+    t10: ['to_excel("dashboard.xlsx")', 'to_clipboard(excel=False)', 'to_csv("out.csv", index=False)'],
+    t11: [B('غير موجودة في pandas أصلاً', 'it does not exist in pandas'), B('تغيّر البيانات الأصلية أثناء عملها', 'it changes the original data as it loops'), B('لا تعمل إلا على أعمدة النص', 'it only works on text columns')]
+  },
+  test: [
+    { q: WHAT(PD + 'df = pd.DataFrame({"a": [1, 2, 3], "b": [4, 5, 6]})\nprint(df.shape)'),
+      o: ['(2, 3)', '(3, 2)', '6', '3'], a: 1, why: B('`shape` هي (الصفوف، الأعمدة): 3 صفوف وعمودان.', '`shape` is (rows, columns): 3 rows and 2 columns.') },
+    { q: WHAT(PD + 'df = pd.DataFrame({"qty": [5, 1, 3, 2]})\nprint(df[df.qty > 2]["qty"].tolist())'),
+      o: ['[5, 3, 2]', '[True, False, True, False]', '[5, 3]', '[1, 2]'], a: 2, why: B('الفلتر يُبقي الصفوف التي الشرط فيها True، و2 ليست أكبر من 2.', 'The filter keeps rows where the condition is true, and 2 is not greater than 2.') },
+    { q: C('أكمل الفراغ حتى تأخذ طلبات القاهرة التي كميتها أكبر من 1:', 'Fill the blank to get Cairo orders with a quantity above 1:', PD + 'df = pd.DataFrame({"city": ["Cairo", "Cairo", "Giza"], "qty": [3, 1, 4]})\nprint(df[(df.city == "Cairo") ____ (df.qty > 1)].qty.tolist())'),
+      o: ['&', 'and', '&&', '|'], a: 0, why: B('في pandas نستخدم `&` بين الشروط، و`and` ترفع ValueError.', 'In pandas, conditions are joined with `&`; `and` raises a ValueError.') },
+    { q: C('أكمل الفراغ حتى تحضر أكبر صفين في total:', 'Fill the blank to get the two rows with the biggest total:', PD + 'df = pd.DataFrame({"total": [10, 90, 50]})\nprint(df.____(2, "total").total.tolist())'),
+      o: ['head', 'sort_values', 'max', 'nlargest'], a: 3, why: B('`nlargest(2, "total")` تعيد أكبر صفين مرتبين.', '`nlargest(2, "total")` returns the two biggest rows, in order.') },
+    { q: WHAT(PD + 's = pd.Series([2, None, 4])\nprint(s.mean())'),
+      o: ['2.0', '3.0', 'nan', '6.0'], a: 1, why: B('`mean` تتجاهل NaN: (2 + 4) / 2 = 3.', '`mean` skips NaN: (2 + 4) / 2 = 3.') },
+    { q: WHAT(PD + 's = pd.Series([1, None, 3])\nprint(len(s), s.count())'),
+      o: ['3 3', '2 2', '3 2', '2 3'], a: 2, why: B('`len` تعدّ كل الصفوف، و`count` تعدّ القيم الموجودة فقط.', '`len` counts all rows, while `count` counts only the values that exist.') },
+    { q: WHAT(PD + 's = pd.Series(["1,200", "50", "-"])\nnums = pd.to_numeric(s, errors="coerce")\nprint(nums.isna().sum())'),
+      o: ['2', '1', '0', '3'], a: 0, why: B('الفاصلة في "1,200" تمنع التحويل، و"-" أيضاً. احذف الفاصلة أولاً.', 'The comma in "1,200" blocks the conversion, and so does "-". Remove the comma first.') },
+    { q: WHAT(PD + 'df = pd.DataFrame({"email": [" A@x.com", "a@x.com"]})\nprint(len(df.drop_duplicates()))'),
+      o: ['1', '0', 'None', '2'], a: 3, why: B('المسافة وحرف A الكبير يجعلانهما قيمتين مختلفتين. نظّف أولاً ثم احذف المكرر.', 'The space and capital A make them different values. Clean first, then remove duplicates.') },
+    { q: C('أكمل الفراغ حتى تحذف المسافات من أول وآخر كل بريد:', 'Fill the blank to remove spaces at both ends of each email:', PD + 'df = pd.DataFrame({"email": [" a@x.com "]})\nprint(df.email.str.____().tolist())'),
+      o: ['trim', 'strip', 'lstrip', 'clean'], a: 1, why: B('`.str.strip()` مثل `strip` العادية لكن على العمود كله.', '`.str.strip()` is like the normal `strip`, applied to the whole column.') },
+    { q: WHAT(PD + 'df = pd.DataFrame({"city": ["Giza", "Cairo", "Giza"], "qty": [1, 5, 3]})\nprint(df.groupby("city")["qty"].sum().to_dict())'),
+      o: ["{'Giza': 1, 'Cairo': 5}", "{'Cairo': 1, 'Giza': 2}", "{'Cairo': 5, 'Giza': 4}", "{'Cairo': 5, 'Giza': 3}"], a: 2, why: B('`groupby` تجمع صفوف المدينة نفسها: Giza = 1 + 3.', '`groupby` puts rows of the same city together: Giza = 1 + 3.') },
+    { q: WHAT(PD + 'orders = pd.DataFrame({"cid": [1, 2]})\ncustomers = pd.DataFrame({"cid": [1, 1, 2], "name": ["Sara", "Sara", "Omar"]})\nprint(len(pd.merge(orders, customers, on="cid", how="left")))'),
+      o: ['3', '2', '5', '6'], a: 0, why: B('العميل 1 متكرر مرتين، فتضاعف طلبه. `validate="many_to_one"` كانت ستكشف هذا.', 'Customer 1 appears twice, so that order is doubled. `validate="many_to_one"` would catch it.') },
+    { q: C('أكمل الفراغ حتى تبقى كل الطلبات حتى لو كان العميل غير موجود:', 'Fill the blank so every order stays, even with an unknown customer:', PD + 'orders = pd.DataFrame({"cid": [1, 9]})\ncustomers = pd.DataFrame({"cid": [1, 2], "name": ["Sara", "Omar"]})\nprint(pd.merge(orders, customers, on="cid", how="____").cid.tolist())'),
+      o: ['inner', 'right', 'cross', 'left'], a: 3, why: B('`how="left"` يُبقي كل صفوف الجدول الأول، والناقص يصبح NaN.', '`how="left"` keeps every row of the first table, with NaN where nothing matches.') },
+    { q: WHAT(PD + 's = pd.Series([2, 3, 5])\nprint(s.cumsum().tolist())'),
+      o: ['[2, 3, 5]', '[2, 5, 10]', '[10]', '[5, 8]'], a: 1, why: B('`cumsum` مجموع تراكمي: كل قيمة هي مجموع ما قبلها معها.', '`cumsum` is a running total: each value is the sum so far.') }
+  ]
+};

@@ -1,0 +1,76 @@
+// JavaScript week 13 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['setTimeout 0', B('الاثنان معاً', 'both together'), B('الذي كُتب أولاً', 'whichever was written first')],
+    d1q1: [B('كل الدوال معًا', 'all functions at once'), B('بترتيب عشوائي', 'in a random order'), B('سطر لكل نواة في المعالج', 'one line per CPU core')],
+    d1q2: [B('تسرّع الصفحة', 'speeds up the page'), B('تعمل في الخلفية', 'runs in background'), B('تتأجل وحدها', 'is deferred for you')],
+
+    d2q0: [B('نعم', 'yes'), B('بعد ثانية', 'after a second'), B('إذا وُجد catch', 'if it has a catch')],
+    d2q1: ['undefined', B('القيمة نفسها', 'the value itself'), B('الـ Promise نفسه', 'the same promise')],
+    d2q2: [B('then فقط', 'only then'), B('catch فقط', 'only catch'), B('قبل then', 'before then')],
+
+    d3q0: [B('القيمة مباشرة', 'the value itself'), 'undefined', B('Promise فقط إذا كان فيها await', 'a promise only with await')],
+    d3q1: [B('≈ 3 ثواني', '≈ 3 seconds'), B('≈ 0 ثانية', '≈ 0 seconds'), B('≈ 2 ثانية', '≈ 2 seconds')],
+    d3q2: [B('خطأ syntax ولا يعمل البرنامج إطلاقاً', 'a syntax error and nothing runs'), B('تنتظر JavaScript القيمة من نفسها أيضاً', 'JavaScript waits for the value anyway'), B('تأخذ undefined ولا تعمل الدالة أصلاً', 'you get undefined and it never runs')],
+
+    d4q0: ['Promise.race + .catch()', 'Promise.race', 'Promise.any'],
+    d4q1: ['Promise.all', 'Promise.allSettled', 'Promise.race'],
+    d4q2: ['{ timeout: 5 }', '{ wait: 5000 }', '{ signal: 5000 }'],
+
+    d5q0: [B('Promise.all للألف كلها دفعة واحدة', 'one Promise.all over all 1000 at once'), B('loop دون await', 'a loop with no await'), B('async داخل forEach', 'async inside forEach')],
+    d5q1: ['400 / 401 / 403 / 404', B('أي خطأ مهما كان', 'any error at all'), '200 / 201 / 204'],
+    d5q2: [B('ينتظر كل واحدة', 'waits for each one'), B('يتوقف عند أول خطأ', 'stops at the first error'), B('يسبب خطأ syntax', 'is a syntax error')],
+
+    t0: ['log, timeout, then, log', 'then, log, log, timeout', 'log, log, timeout, then'],
+    t1: ['open / closed / pending', 'start / stop / pause', 'loading / done / error'],
+    t2: [B('تضيع ولا يستلمها أحد', 'is lost and unused'), B('تسبب خطأ في السلسلة', 'causes a chain error'), B('تعود إلى then السابق', 'goes back to the earlier then')],
+    t3: ['if / else', 'switch', 'finally'],
+    t4: [B('await بعد await', 'await after await'), B('setTimeout بين الطلبين', 'a setTimeout between'), B('Promise.race للاثنين', 'Promise.race on both')],
+    t5: ['Promise.race', 'Promise.any', 'Promise.all + .finally()'],
+    t6: ['Promise.all', 'Promise.allSettled', 'Promise.race'],
+    t7: [B('انتظر مباشرة', 'just wait'), B('ضع try/catch فقط', 'add try/catch only'), B('أعد الطلب في loop', 'retry it in a loop')],
+    t8: ['clearTimeout', 'break', 'Promise.reject'],
+    t9: [B('كل الأخطاء التي يمكن أن تأتي من الـ API', 'every error the API could ever return'), B('البطء لأنه يرسل كل الطلبات دفعة واحدة', 'slowness, by sending everything at once'), B('أن يتأخر أي طلب أو يتوقف في المنتصف', 'any request from being late or stalling')],
+    t10: [B('ثابت صفر دون أي انتظار', 'is always zero, no waiting'), B('ثابت ثانية واحدة كل مرة', 'stays at exactly one second'), B('يقل كل مرة حتى ننتهي أسرع', 'shrinks each time to finish fast')],
+    t11: [B('يُتجاهل في صمت', 'is silently ignored'), B('يُعاد وحده مرة أخرى', 'retries by itself'), B('يتحول إلى null', 'turns into null')]
+  },
+  test: [
+    { q: B('ماذا يطبع هذا الكود: `const r=[];r.push("a");setTimeout(()=>{r.push("b");console.log(r.join(""))},0);Promise.resolve().then(()=>r.push("c"));r.push("d")`', 'What does this print: `const r=[];r.push("a");setTimeout(()=>{r.push("b");console.log(r.join(""))},0);Promise.resolve().then(()=>r.push("c"));r.push("d")`'),
+      o: ['adcb', 'abcd', 'adbc', 'acdb'], a: 0,
+      why: B('الكود المتزامن أولاً (a, d)، وبعده الـ microtask (c)، وآخرها setTimeout (b).', 'Synchronous code first (a, d), then the microtask (c), and setTimeout last (b).') },
+    { q: B('ماذا يطبع هذا الكود: `Promise.resolve(2).then(x=>x*5).then(x=>{x+1}).then(x=>console.log(x))`', 'What does this print: `Promise.resolve(2).then(x=>x*5).then(x=>{x+1}).then(x=>console.log(x))`'),
+      o: ['11', 'undefined', '10', '2'], a: 1,
+      why: B('القوسان {} دون return يعنيان أن then يُرجع undefined لما بعده.', 'Braces with no return make that then pass undefined to the next one.') },
+    { q: B('ماذا يطبع هذا الكود: `Promise.reject("no").then(()=>"yes").catch(e=>e+"!").then(v=>console.log(v))`', 'What does this print: `Promise.reject("no").then(()=>"yes").catch(e=>e+"!").then(v=>console.log(v))`'),
+      o: ['yes', 'no', 'no!', 'yes!'], a: 2,
+      why: B('الرفض يتخطى then ويذهب إلى catch، وما يُرجعه catch يكمل إلى then الذي بعده.', 'The rejection skips then and lands in catch; what catch returns continues to the next then.') },
+    { q: B('ماذا يطبع هذا الكود: `async function f(){return 1} const x=f();console.log(typeof x, x instanceof Promise)`', 'What does this print: `async function f(){return 1} const x=f();console.log(typeof x, x instanceof Promise)`'),
+      o: ['number false', 'promise true', 'number true', 'object true'], a: 3,
+      why: B('دالة async تُرجع Promise دائماً، وtypeof له "object".', 'An async function always returns a promise, and typeof a promise is "object".') },
+    { q: B('أكمل السطر حتى تشغّل الطلبين بالتوازي: `const [a, b] = await Promise.___([getA(), getB()]);`', 'Complete the line to run both requests in parallel: `const [a, b] = await Promise.___([getA(), getB()]);`'),
+      o: ['all', 'any', 'race', 'resolve'], a: 0,
+      why: B('all ينتظر الكل ويُرجع مصفوفة بالترتيب. any وrace يُرجعان قيمة واحدة.', 'all waits for every promise and returns an array in order. any and race give a single value.') },
+    { q: B('أكمل السطر حتى تنشئ دالة انتظار: `const sleep = ms => new Promise(resolve => ___);`', 'Complete the line to write a sleep function: `const sleep = ms => new Promise(resolve => ___);`'),
+      o: ['setTimeout(resolve(), ms)', 'setTimeout(resolve, ms)', 'resolve(ms)', 'setTimeout(ms, resolve)'], a: 1,
+      why: B('تعطي setTimeout الدالة resolve نفسها. لو كتبت resolve() فستُستدعى فوراً دون انتظار.', 'Pass resolve itself to setTimeout. Writing resolve() would call it at once with no wait.') },
+    { q: B('تحتاج إلى إرسال 10 إيميلات بالترتيب، وكل واحد ينتظر الذي قبله. ماذا تكتب؟', 'You must send 10 emails in order, each waiting for the previous one. What do you write?'),
+      o: [B('list.forEach(async x => await send(x))', 'list.forEach(async x => await send(x))'), B('await Promise.all(list.map(send))', 'await Promise.all(list.map(send))'), B('for...of وبداخله await send(x)', 'a for...of loop with await send(x)'), B('await list.forEach(send)', 'await list.forEach(send)')], a: 2,
+      why: B('for...of مع await يسير واحداً بعد واحد. forEach لا ينتظر، وPromise.all يبدؤها كلها معاً.', 'for...of with await goes one by one. forEach does not wait and Promise.all starts them all together.') },
+    { q: B('هذا الكود لا يلتقط الخطأ: `try { fetchData(); } catch (e) {}` و fetchData دالة async. ما السبب؟', 'This does not catch the error: `try { fetchData(); } catch (e) {}` where fetchData is async. Why?'),
+      o: [B('try/catch لا يعمل مع الدوال أصلاً', 'try/catch never works with functions'), B('يجب استخدام finally بدلاً من catch', 'it needs finally instead of catch'), B('الخطأ في async يُطبع فقط ولا يمكن التقاطه', 'async errors can only be logged, never caught'), B('ينقص await قبل fetchData', 'await is missing before fetchData')], a: 3,
+      why: B('دون await يُرفض الـ Promise بعد انتهاء try، لذلك يجب `await fetchData()`.', 'Without await the promise rejects after try has finished, so write `await fetchData()`.') },
+    { q: B('في صفحة البحث قد يظهر رد قديم بعد الجديد. ما الأنسب؟', 'In a search page an old reply may arrive after a newer one. What fits best?'),
+      o: [B('ألغي الطلب القديم بـ AbortController', 'abort the old request with AbortController'), B('أزيد المهلة لكل طلب', 'raise the timeout of each request'), B('أستخدم Promise.all لكل الطلبات', 'use Promise.all on all the requests'), B('أعمل retry للطلب القديم', 'retry the old request')], a: 0,
+      why: B('إلغاء الطلب السابق يضمن ألا يغطي رد قديم على الجديد.', 'Cancelling the previous request makes sure a stale reply cannot overwrite the new one.') },
+    { q: B('بعد زر «احفظ» يبقى الـ spinner يعمل عندما يفشل الطلب. أين تضع سطر إخفائه؟', 'After «Save» the spinner stays on when the request fails. Where should the hiding line go?'),
+      o: [B('في آخر try بعد await', 'at the end of try after await'), B('داخل finally', 'inside finally'), B('قبل الطلب مباشرة', 'just before the request'), B('داخل then فقط', 'only inside then')], a: 1,
+      why: B('finally يُنفَّذ في النجاح والفشل، وأي سطر بعد await داخل try يُتخطى إذا حدث خطأ.', 'finally runs on success and failure; a line after await inside try is skipped on error.') },
+    { q: B('ماذا يطبع هذا الكود: `Promise.allSettled([Promise.resolve(1),Promise.reject(2)]).then(r=>console.log(r.map(x=>x.status).join()))`', 'What does this print: `Promise.allSettled([Promise.resolve(1),Promise.reject(2)]).then(r=>console.log(r.map(x=>x.status).join()))`'),
+      o: ['resolved,rejected', '1,2', 'fulfilled,rejected', 'fulfilled,failed'], a: 2,
+      why: B('allSettled يُرجع لكل واحد status: fulfilled أو rejected، ولا يفشل.', 'allSettled returns a status for each, fulfilled or rejected, and never rejects.') },
+    { q: B('API يرد 429 على طلباتك. ما أفضل تصرف؟', 'An API answers your requests with 429. What is the best move?'),
+      o: [B('أعيد الطلب فوراً في loop حتى ينجح', 'retry at once in a loop until it succeeds'), B('أرسل الطلبات كلها معاً بـ Promise.all', 'send all requests together with Promise.all'), B('أحذف الـ catch حتى لا تظهر الرسالة', 'remove the catch so the message is hidden'), B('أقلل التوازي وأنتظر وقتاً متزايداً', 'lower concurrency and wait longer each time')], a: 3,
+      why: B('429 تعني طلبات كثيرة: قلل السرعة وانتظر (وإذا وُجد Retry-After فالتزم به).', '429 means too many requests: slow down and wait (honour Retry-After if given).') }
+  ]
+};

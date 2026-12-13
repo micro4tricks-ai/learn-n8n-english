@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['the two are exactly the same', 'an estimate is a final binding price', 'a quote is a rough guess that may change'],
+    d1q1: ['Sorry, it’s quite expensive, I know.', 'The price is maybe around something.', 'I hope USD 1,800 is not too much for you?'],
+    d1q2: ['ignore them and see what happens', 'always take them out of your own fee', 'leave it until payment and then ask for them'],
+    d2q0: ['It took me many hours to build it.', 'Everyone in the market charges this.', 'It’s the price because it is a lot of work.'],
+    d2q1: ['OK, I can do it for half the price.', 'Then I think we can stop here.', 'That is a fair price, you should pay it.'],
+    d2q2: ['a discount code on the invoice', 'a fee for late payment', 'a separate day price for each service'],
+    d3q0: ['OK, I can give you 30% off right now.', 'No, the price is the price.', 'I can lower it if you really want me to.'],
+    d3q1: ['work for free', 'ignore the client', 'do the same work at lower quality and say nothing'],
+    d3q2: ['accept it and hope for the best', 'reply angrily and close', 'agree and then quit in the middle'],
+    d4q0: ['is paid faster', 'is accepted with no problem', 'turns into a credit note by itself'],
+    d4q1: ['after tax', 'the deposit', 'the overdue amount'],
+    d4q2: ['just "hi"', 'nothing at all', '"Money, please reply today"'],
+    d5q0: ['You owe me money, pay today!', 'Pay now or I stop all the work.', 'Why have you not paid my invoice yet?'],
+    d5q1: ['edit the old PDF and resend it', 'leave it as it is', 'fix it quietly on the next invoice'],
+    d5q2: ['suddenly on the next invoice', 'with long apologies', 'in secret, a little more each month'],
+    t0: ['a rough guess', 'a receipt for money paid', 'a published price list for everyone'],
+    t1: ['a daily discount', 'a delivery deadline', 'the number of project days'],
+    t2: ['put the price in a nice frame', 'lower the price', 'show your hours beside the price'],
+    t3: ['drop the price by half', 'end the call', 'tell them it is very cheap already'],
+    t4: ['Fine, whatever you want is OK.', 'Take it or leave it, that’s all.', 'I will think about it some day.'],
+    t5: ['stop negotiating', 'double the price', 'accept all of the other side’s demands'],
+    t6: ['very cheap', 'optional', 'still open to talk after signing'],
+    t7: ['the buyer’s phone number', 'the payment portal password', 'your bank account number'],
+    t8: ['has no details at all', 'is written by hand', 'shows only the total amount'],
+    t9: ['money paid back to the client', 'a price quote', 'a fee for paying late'],
+    t10: ['a thank-you card to the client', 'a loan from the client', 'an extra invoice that adds money'],
+    t11: ['the first friendly reminder', 'a routine monthly statement', 'a thank-you email after payment arrives']
+  },
+  test: [
+    { q: B('العميل يريد سعراً واحداً للمشروع كله حسب النطاق. أيّ نموذج هذا؟', 'The client wants one price for the whole scope. Which model is that?'), o: ['day rate', 'fixed fee', 'late fee', 'exchange rate'], a: 1, why: B('fixed fee = سعر واحد للنطاق.', 'A fixed fee is one price for the scope.') },
+    { q: B('في عرض سعر: «This quote is valid for 30 days». ما معناها؟', '"This quote is valid for 30 days" means what?'), o: [B('السعر مضمون لمدة ٣٠ يوماً فقط', 'The price holds for 30 days only'), B('الدفع خلال ٣٠ يوماً', 'Payment is due within 30 days'), B('سينتهي العمل في ٣٠ يوماً', 'The work will take 30 days'), B('يوجد ضمان ٣٠ يوماً', 'There is a 30-day warranty')], a: 0, why: B('هذه مدة صلاحية العرض لا الدفع ولا التسليم.', 'It is how long the offer holds, not payment or delivery.') },
+    { q: B('أيّ جملة توضح أن العميل يتحمل رسوم البنك؟', 'Which line says the client pays the bank charges?'), o: ['All prices are in US dollars only.', 'Prices exclude VAT where applicable.', 'Any transfer charges are paid by the Client.', 'Payment is by bank transfer or Wise.'], a: 2, why: B('تحدد من يدفع رسوم التحويل.', 'It states who pays the transfer charges.') },
+    { q: B('قال العميل إن السعر أعلى من المتوقع. تريد أن تعرف هل المشكلة في التوقيت أم المبلغ. ماذا تسأل؟', 'The client says the price is higher than expected. How do you ask if it is timing or amount?'), o: ['Why is your budget so small this year?', 'Do you want it cheaper or not at all?', 'Is your company having money problems?', 'Is it the total, or the timing of payments?'], a: 3, why: B('سؤال مهذب يفرق بين الحالتين.', 'A polite question that separates the two.') },
+    { q: B('لماذا تعرض ثلاث باقات بدلاً من سعر واحد؟', 'Why offer three packages instead of one price?'), o: [B('لكي يرتبك العميل ويختار الأغلى', 'So the client gets confused and pays most'), B('لكي يختار بينها بدلاً من أن يقول «لا»', 'So they choose among them rather than say no'), B('لكي لا تكتب نطاقاً للعمل', 'So you need not write a scope'), B('لكي تتجنب تحديد أي سعر', 'So you avoid naming any price')], a: 1, why: B('الاختيار بين خيارات يقلل «لا».', 'Choosing between options makes "no" less likely.') },
+    { q: B('طلب العميل تخفيضاً. أيّ رد يقلل السعر ويأخذ مقابلاً؟', 'The client asks for a lower price. Which reply trades the cut for something?'), o: ['I could offer 5% off if you pay 50% upfront.', 'Sure, I’ll take 20% off. No problem at all.', 'OK, I’ll do all of it for whatever you have.', 'I never discuss my prices with any client.'], a: 0, why: B('تخفيض مقابل دفع أسرع.', 'A reduction in exchange for faster payment.') },
+    { q: B('عميل جديد يرفض الدفعة المقدمة، وهي عندك غير قابلة للتفاوض. ماذا تقول؟', 'A new client refuses a deposit, and it is non-negotiable for you. What do you say?'), o: ['No deposit, no talk. Goodbye.', 'OK, forget the deposit this time.', 'The deposit stays, but I can adjust the milestones.', 'The deposit is optional if you prefer.'], a: 2, why: B('ثابت في النقطة المهمة ومرن في غيرها.', 'Firm on the key point, flexible elsewhere.') },
+    { q: B('أيّ صفقة يجب أن تنسحب منها بأدب؟', 'Which deal should you politely walk away from?'), o: [B('دفعة مقدمة ٤٠٪ و net 30', '40% deposit and net 30'), B('نطاق واضح وميزانية مناسبة', 'a clear scope and a fair budget'), B('عميل يريد تقسيم العمل على مرحلتين', 'a client who wants two phases'), B('مسؤولية بلا حدود و net 120', 'unlimited liability and net 120')], a: 3, why: B('شروط خطيرة على مالك.', 'These terms put your money at risk.') },
+    { q: B('فاتورة لها عدة بنود: كل بند فيه وصف وكمية وسعر. ما اسم كل سطر؟', 'Each invoice row has a description, quantity and price. What is a row called?'), o: ['net amount', 'line item', 'rate card', 'due date'], a: 1, why: B('line item = بند في الفاتورة.', 'A line item is one row of the invoice.') },
+    { q: B('قبل أول فاتورة لشركة كبيرة، أيّ سؤال مهم؟', 'Before the first invoice to a big company, which question matters?'), o: ['Do you need a PO number on the invoice?', 'Can you pay me before I send any invoice?', 'Can I leave the due date off the invoice?', 'Would you like me to skip the line items?'], a: 0, why: B('من غير رقم الـ PO قد تُعاد الفاتورة.', 'Without the PO number the invoice may bounce.') },
+    { q: B('الفاتورة متأخرة ١٠ أيام ومن المحتمل أن تكون قد دُفعت. أيّ رسالة أنسب؟', 'The invoice is 10 days late and may already be paid. Which message fits?'), o: ['You clearly did not pay. Send it now.', 'Is there a problem? Let me know sometime.', 'Could you confirm the date, or send the remittance?', 'No problem, pay whenever you like.'], a: 2, why: B('واضحة ومهذبة وتغطي الاحتمالين.', 'Clear and polite, and covers both cases.') },
+    { q: B('حدث تأخير من جهتك. أيّ لفتة حسن نية؟', 'You caused a delay. Which is a goodwill gesture?'), o: [B('تضيف غرامة على العميل', 'add a late fee for the client'), B('ساعة دعم إضافية مجاناً', 'an extra hour of support for free'), B('ترفع سعرك هذا الشهر', 'raise your price this month'), B('تؤخر الفاتورة القادمة من غير أن تقول', 'hold the next invoice without saying')], a: 1, why: B('شيء صغير مجاني يحافظ على العلاقة.', 'A small free extra protects the relationship.') }
+  ]
+};

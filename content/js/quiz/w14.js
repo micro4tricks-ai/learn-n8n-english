@@ -1,0 +1,76 @@
+// JavaScript week 14 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: [B('يرمي خطأً', 'throws an error'), B('يُرجع null', 'returns null'), B('يعيد الطلب وحده مرة أخرى', 'retries the request on its own')],
+    d1q1: ['await res.body.json()', 'JSON.parse(res)', 'res.json'],
+    d1q2: [B('السيرفر متوقف', 'the server is down'), B('ليست لديك صلاحية على العنصر', 'you lack permission for it'), B('العنوان المطلوب غير موجود', 'the address was not found')],
+
+    d2q0: [B('الكائن نفسه في body مباشرة', 'the object itself placed in body'), B('method: GET مع body فيه الكائن', 'method: GET with the object in body'), B('URLSearchParams وContent-Type: JSON', 'URLSearchParams with a JSON type')],
+    d2q1: [B('+ العادي', 'plain +'), 'escape(q)', 'JSON.stringify(q)'],
+    d2q2: ['PUT', 'DELETE', 'GET'],
+
+    d3q0: [B('آمن إذا أُخفي', 'is safe if hidden'), B('آمن بعد التصغير', 'is safe once minified'), B('آمن مع https', 'is safe with https')],
+    d3q1: [B('fetch بـ no-cors', 'fetch with no-cors'), B('ملف CSS', 'the CSS file'), B('headers الطلب', 'request headers')],
+    d3q2: [B('يفشل بخطأ CORS نفسه', 'fails with the same error'), B('يحتاج إلى no-cors', 'needs no-cors'), B('يحتاج إلى preflight', 'needs a preflight')],
+
+    d4q0: [B('أعيد المحاولة فوراً', 'retry at once'), B('أستسلم من أول مرة', 'give up at once'), B('أنتظر 30 ملي ثانية وأعيد', 'wait 30 milliseconds and retry')],
+    d4q1: [B('لأن الـ Promise أصغر من البيانات', 'the promise is smaller than the data'), B('حتى تبقى البيانات بعد إغلاق الصفحة', 'the data survives closing the page'), B('حتى لا يُعاد الطلب الذي فشل أبداً', 'so a failed request is never retried')],
+    d4q2: [B('يخفي الخطأ عمّن استدعى الدالة', 'hiding the error from the caller'), B('يعيد الطلب وحده حتى ينجح', 'retrying by itself until it works'), B('يجعل الطلب يعود من السيرفر أسرع', 'making the server reply faster')],
+
+    d5q0: [B('أول رد 404', 'the first 404'), B('بعد 3 صفحات دائماً', 'always after 3 pages'), B('العناصر تساوي الـ limit تماماً والـ total غير معروف بعد', 'items are exactly equal to the limit and total is unknown')],
+    d5q1: [B('الشبكة صارت أسرع مع كل طلب', 'the network gets faster on each call'), B('لا تحتاج إلى فحص status مرة أخرى أبداً', 'you never need to check status again'), B('البيانات تُخزَّن وحدها في المتصفح', 'the data is cached automatically')],
+    d5q2: ['Math.round', 'JSON.stringify', 'Number.toCurrency'],
+
+    t0: [B('السيرفر يرد بـ status 404', 'the server replies with status 404'), '500', '401'],
+    t1: [B('status 200 فقط', 'status 200 only'), B('لا يوجد خطأ JSON', 'no JSON error'), 'status 200–399'],
+    t2: [B('السيرفر متوقف للتحديث', 'the server is down for updates'), B('تم إنشاء العنصر', 'the item was created'), B('تحتاج إلى تسجيل الدخول', 'you must sign in first')],
+    t3: ['body: data', 'query: JSON.stringify(data)', 'body: data.toString()'],
+    t4: [B('جمع نصوص بـ +', 'joining with +'), 'JSON.stringify(q)', 'toString()'],
+    t5: [B('حذف العنصر', 'deletes it'), B('قراءة فقط', 'only reads'), B('يستبدل العنصر كله', 'replaces the whole item')],
+    t6: [B('لا مشكلة ما دام https', 'fine over https'), B('لا مشكلة إذا كان base64', 'fine if base64'), B('لا مشكلة في ملف JS منفصل', 'fine in a separate JS file')],
+    t7: [B('كاش لآخر رد جاء من السيرفر', 'a cache of the last server reply'), B('خطأ يظهر عندما يرفض CORS الطلب', 'an error raised when CORS rejects'), B('إعادة الطلب بعد رد 429', 'a retry sent after a 429 reply')],
+    t8: ['{ timeout: ms }', 'setTimeout(fetch(url), ms)', '{ maxTime: ms }'],
+    t9: [B('أصلح البيانات وأرسل مرة أخرى', 'fix the data and resend'), B('سجّل الدخول من جديد', 'sign in again'), B('أعد الطلب فوراً عدة مرات', 'retry at once several times')],
+    t10: [B('تفوّت آخر صفحة', 'skips the last page'), B('تتوقف بعد أول صفحة', 'stops after page one'), B('تُرجع قائمة فارغة', 'returns an empty list')],
+    t11: [B('عدّل كل الملفات', 'edit every file'), B('اكتب if للاسمين في كل مكان', 'add an if for both names everywhere'), B('انتظر حتى يُرجع الـ API الاسم القديم', 'wait for the old name to return')]
+  },
+  test: [
+    { q: B('ماذا يطبع هذا الكود: `console.log(new URLSearchParams({q:"red pen",page:2}).toString())`', 'What does this print: `console.log(new URLSearchParams({q:"red pen",page:2}).toString())`'),
+      o: ['q=red+pen&page=2', 'q=red pen&page=2', '?q=red+pen&page=2', 'q=red%20pen,page=2'], a: 0,
+      why: B('URLSearchParams يضع & بين القيم وتصبح المسافة +، دون ? في البداية.', 'URLSearchParams joins pairs with &, turns spaces into +, and adds no leading ?.') },
+    { q: B('ماذا يطبع هذا الكود: `const ok=s=>s>=200&&s<300;console.log([204,301,404].map(ok).join())`', 'What does this print: `const ok=s=>s>=200&&s<300;console.log([204,301,404].map(ok).join())`'),
+      o: ['true,true,false', 'true,false,false', 'false,false,false', 'true,false,true'], a: 1,
+      why: B('res.ok تعني أن status من 200 إلى 299. 204 نجاح، و301 و404 ليسا كذلك.', 'res.ok means a status from 200 to 299. 204 succeeds; 301 and 404 do not.') },
+    { q: B('ماذا يطبع هذا الكود: `const body=JSON.stringify({a:1,b:undefined,c:null});console.log(body)`', 'What does this print: `const body=JSON.stringify({a:1,b:undefined,c:null});console.log(body)`'),
+      o: ['{"a":1,"b":undefined,"c":null}', '{"a":1,"b":null,"c":null}', '{"a":1,"c":null}', '{"a":1}'], a: 2,
+      why: B('JSON.stringify يحذف المفاتيح التي قيمتها undefined ويُبقي null.', 'JSON.stringify drops keys whose value is undefined and keeps null.') },
+    { q: B('ماذا يطبع هذا الكود: `const total=45,limit=20;console.log(Math.ceil(total/limit), (3-1)*limit)`', 'What does this print: `const total=45,limit=20;console.log(Math.ceil(total/limit), (3-1)*limit)`'),
+      o: ['2 40', '3 60', '2.25 40', '3 40'], a: 3,
+      why: B('45 عنصراً على 20 = 3 صفحات، والصفحة الثالثة skip = 40.', '45 items at 20 per page is 3 pages, and page 3 has skip = 40.') },
+    { q: B('أكمل السطر حتى تقرأ JSON من الرد: `const data = await res.___;`', 'Complete the line to read JSON from the reply: `const data = await res.___;`'),
+      o: ['json()', 'json', 'body', 'data()'], a: 0,
+      why: B('json() دالة تُرجع Promise، لذلك يجب وضع الأقواس وawait.', 'json() is a method returning a promise, so it needs the brackets and await.') },
+    { q: B('أكمل السطر حتى ترسل التوكن: `headers: { "Authorization": "___ " + token }`', 'Complete the line to send the token: `headers: { "Authorization": "___ " + token }`'),
+      o: ['Token-Type', 'Bearer', 'Cookie', 'Content-Type'], a: 1,
+      why: B('الصيغة الأشهر `Authorization: Bearer <token>`، ولبعض الخدمات صيغة أخرى في التوثيق.', 'The common form is `Authorization: Bearer <token>`; some services document their own.') },
+    { q: B('أرجع API الرمز 401 لسكربتك. إلى ماذا تنظر أولاً؟', 'An API returns 401 to your script. What do you check first?'),
+      o: [B('شكل الـ body وأنواع كل الحقول المرسلة', 'the body shape and the types of every field sent'), B('سرعة الإنترنت ومهلة الطلب', 'network speed and the timeout'), B('التوكن موجود وصحيح وما زال صالحاً', 'that the token exists, is right and unexpired'), B('الـ limit والـ skip في العنوان', 'the limit and skip in the URL')], a: 2,
+      why: B('401 تعني المصادقة: التوكن غير موجود أو خاطئ أو منتهٍ.', '401 is about authentication: the token is missing, wrong or expired.') },
+    { q: B('صفحتك تستدعي API ويظهر خطأ CORS، وأنت لست صاحب الـ API. ما الحل العملي؟', 'Your page calls an API and hits a CORS error, and you do not own that API. The practical fix?'),
+      o: [B('أضيف header اسمه Access-Control-Allow-Origin في طلبي', 'add an Access-Control-Allow-Origin header to my request'), B('أضع mode: "no-cors" وأقرأ الرد بشكل عادي', 'set mode: "no-cors" and read the reply as usual'), B('أعطّل الحماية في متصفح كل مستخدم', 'disable security in every user’s browser'), B('أمرّر الطلب عبر سيرفري أو n8n', 'pass the request through my server or n8n')], a: 3,
+      why: B('CORS قاعدة في المتصفح والسيرفر هو الذي يسمح. من سيرفرك لا يوجد CORS.', 'CORS is a browser rule that the server controls. A server-side call has no CORS.') },
+    { q: B('هذا الكود يعرض «تم» حتى لو كان الرد 500: `await fetch(url); show("done")`. ما الإصلاح؟', 'This shows «done» even on a 500: `await fetch(url); show("done")`. The fix?'),
+      o: [B('أفحص res.ok وأرمي خطأ إذا كان false', 'check res.ok and throw when it is false'), B('أضع try/catch فقط حول fetch', 'only wrap fetch in try/catch'), B('أضيف await قبل show', 'add await before show'), B('أستخدم POST بدلاً من GET', 'use POST instead of GET')], a: 0,
+      why: B('try/catch وحده لا يلتقط 500 لأن fetch ينجح ما دام هناك رد.', 'try/catch alone misses a 500 because fetch resolves whenever there is a reply.') },
+    { q: B('تريد تغيير حقل status فقط في طلب موجود، دون أن ترسل الطلب كله. أيّ method؟', 'You want to change only the status field of an existing order without sending it all. Which method?'),
+      o: ['POST', 'PATCH', 'PUT', 'DELETE'], a: 1,
+      why: B('PATCH لتعديل جزء، وPUT عادة يستبدل العنصر كله.', 'PATCH edits part of an item; PUT usually replaces the whole item.') },
+    { q: B('POST لإنشاء طلب فشل بسبب timeout. لماذا الإعادة التلقائية خطيرة؟', 'A POST that creates an order timed out. Why is an automatic retry risky?'),
+      o: [B('لأن POST لا يمكن إرساله مرتين من الكود نفسه', 'because code cannot send the same POST twice'), B('لأن الـ timeout يعني أن التوكن تلف أو انتهى', 'because a timeout means the token is broken or expired'), B('قد يكون أُنشئ فعلاً فيتكرر الطلب', 'it may already have worked, creating a duplicate'), B('لأن السيرفر سيرد 404 على المحاولة الثانية', 'because the server will answer 404 next time')], a: 2,
+      why: B('POST ليس idempotent: استخدم idempotency key إذا كان الـ API يدعمه أو تأكد قبل الإعادة.', 'POST is not idempotent: use an idempotency key if supported, or check before retrying.') },
+    { q: B('تقرأ `await res.json()` على رد خطأ فيظهر «Unexpected token <». ماذا يعني غالباً؟', 'Calling `await res.json()` on an error reply gives «Unexpected token <». What does it usually mean?'),
+      o: [B('الـ JSON فيه عربي غير مشفّر', 'the JSON holds unencoded Arabic'), B('التوكن فيه علامة < خاطئة', 'the token contains a stray < sign'), B('يجب أن تكتب JSON.parse مرتين', 'JSON.parse must be run twice'), B('السيرفر أرجع صفحة HTML وليس JSON', 'the server sent an HTML page, not JSON')], a: 3,
+      why: B('صفحات الخطأ كثيراً ما تكون HTML تبدأ بـ <. اقرأ res.status و res.text() وأنت تعمل debug.', 'Error pages are often HTML starting with <. Read res.status and res.text() while debugging.') }
+  ]
+};

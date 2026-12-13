@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 39: الأداء: الـ workers وRedis والتوسّع · أتمتة n8n</title>
+<meta name="description" content="تشغّل n8n تحت حمل حقيقي (آلاف التشغيلات في الساعة): تفهم معمارية queue mode بالتفصيل، وتضبط concurrency وRedis وPostgres، وتتعامل مع الملفات الكبيرة، وتقيس بـ load test، وتكتشف عنق الزجاجة قبل أن يفاجئك. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w39.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
+<meta property="og:title" content="الأسبوع 39: الأداء: الـ workers وRedis والتوسّع · أتمتة n8n">
+<meta property="og:description" content="تشغّل n8n تحت حمل حقيقي (آلاف التشغيلات في الساعة): تفهم معمارية queue mode بالتفصيل، وتضبط concurrency وRedis وPostgres، وتتعامل مع الملفات الكبيرة، وتقيس بـ load test، وتكتشف عنق الزجاجة قبل أن يفاجئك. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w39.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 39: الأداء: الـ workers وRedis والتوسّع</h1>
+<p>تشغّل n8n تحت حمل حقيقي (آلاف التشغيلات في الساعة): تفهم معمارية queue mode بالتفصيل، وتضبط concurrency وRedis وPostgres، وتتعامل مع الملفات الكبيرة، وتقيس بـ load test، وتكتشف عنق الزجاجة قبل أن يفاجئك. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.</p>
+<p><a class="link-btn" href="../../n8n.html#journey?w=39">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: المعمارية من الداخل</h2><p>تعرف ماذا يفعل كل جزء في queue mode.</p><ul><li>الأجزاء</li><li>الإعدادات الأساسية</li><li>لماذا الفصل؟</li></ul></section>
+<section><h2>اليوم 2: ضبط Redis وPostgres</h2><p>حتى لا تكون القاعدة والطابور عنق الزجاجة.</p><ul><li>Postgres</li><li>Redis</li><li>أحجام البيانات</li></ul></section>
+<section><h2>اليوم 3: القياس: load test</h2><p>تعرف حدود نظامك بالأرقام.</p><ul><li>ماذا نقيس</li><li>k6</li><li>اقرأ النتيجة</li></ul></section>
+<section><h2>اليوم 4: workflows سريعة</h2><p>النتيجة نفسها بربع الوقت والتكلفة.</p><ul><li>أقل طلبات</li><li>التوازي الصحيح</li><li>التكلفة</li></ul></section>
+<section><h2>اليوم 5: التوسّع والمرونة</h2><p>n8n يكبر ويصغر مع الضغط دون أن يتعطل.</p><ul><li>أفقي أم رأسي؟</li><li>توسّع آلي</li><li>عندما يتعطل شيء</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع واختباره</h2><p>n8n يتحمل حملًا حقيقيًا بثقة.</p></section>
+<nav><a href="w38.html">الأسبوع السابق</a> <a href="w40.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 24: النشر ومشروع التخرج · بايثون للأتمتة والويب</title>
+<meta name="description" content="تشغّل عملك في الإنتاج: تضع تطبيق Python في Docker، وتشغّله مع n8n وPostgres بـ docker compose، وتنشره على سيرفر بـ HTTPS، وتجعل GitHub Actions يختبر وينشر تلقائياً، وتجهّز portfolio وعروض عمل حر — وتختم الرحلة بمشروع تخرج كامل.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w24.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
+<meta property="og:title" content="الأسبوع 24: النشر ومشروع التخرج · بايثون للأتمتة والويب">
+<meta property="og:description" content="تشغّل عملك في الإنتاج: تضع تطبيق Python في Docker، وتشغّله مع n8n وPostgres بـ docker compose، وتنشره على سيرفر بـ HTTPS، وتجعل GitHub Actions يختبر وينشر تلقائياً، وتجهّز portfolio وعروض عمل حر — وتختم الرحلة بمشروع تخرج كامل.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w24.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 24: النشر ومشروع التخرج</h1>
+<p>تشغّل عملك في الإنتاج: تضع تطبيق Python في Docker، وتشغّله مع n8n وPostgres بـ docker compose، وتنشره على سيرفر بـ HTTPS، وتجعل GitHub Actions يختبر وينشر تلقائياً، وتجهّز portfolio وعروض عمل حر — وتختم الرحلة بمشروع تخرج كامل.</p>
+<p><a class="link-btn" href="../../python.html#journey?w=24">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: Docker لتطبيق Python</h2><p>تكتب Dockerfile لتطبيق Python (FastAPI)، وتبني image وتشغّل container، وتمرّر الإعدادات والأسرار بمتغيرات البيئة، وتحفظ البيانات في volume.</p><ul><li>لماذا Docker؟</li><li>build وrun</li><li>الإعدادات من البيئة</li></ul></section>
+<section><h2>اليوم 2: docker compose: API وn8n وPostgres</h2><p>تشغّل أكتر من خدمة مع بعض بملف compose واحد: الـ API بتاعك وn8n وPostgres، بشبكة مشتركة وvolumes وhealthchecks وrestart، والأسرار من .env.</p><ul><li>ملف compose</li><li>الشبكة والأسرار</li><li>النسخ الاحتياطي</li></ul></section>
+<section><h2>اليوم 3: النشر على سيرفر بـ HTTPS</h2><p>تنشر المشروع على VPS: SSH، وتنزّل الكود بـ git، وcompose، وreverse proxy بـ Caddy لـ HTTPS تلقائي، وfirewall، ومتابعة اللوجات والتحديث.</p><ul><li>السيرفر</li><li>Caddy لـ HTTPS</li><li>التشغيل اليومي</li></ul></section>
+<section><h2>اليوم 4: GitHub Actions: CI/CD</h2><p>تجعل GitHub يشغّل ruff وmypy وpytest مع كل push وpull request، ويبني الـ image، وينشر تلقائياً عندما تنجح الاختبارات — بأسرار GitHub لا في الكود.</p><ul><li>workflow اختبارات (CI)</li><li>النشر بعد نجاح الاختبارات (CD)</li><li>تحديثات الحزم والأمان</li></ul></section>
+<section><h2>اليوم 5: العمل الحر والـ portfolio والخطوة القادمة</h2><p>تعرض عملك بـ portfolio مقنع، وتصوغ عروض أتمتة (Python + n8n) بأسعار منطقية، وتسلّم المشاريع بتوثيق وعقد صيانة، وتعرف ماذا تتعلم بعد ذلك.</p><ul><li>portfolio بيبيع</li><li>العروض والتسعير</li><li>التسليم والخطوة القادمة</li></ul></section>
+<section><h2>اليوم 6: مشروع التخرج والاختبار الأخير</h2><p>تبني مشروع تخرج كاملاً يجمع الرحلة كلها وتنشره، وتجتاز آخر اختبار ليُفتح الامتحان النهائي.</p></section>
+<nav><a href="w23.html">الأسبوع السابق</a> <a href="w25.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['saving every chat to reuse it later', 'training the model from scratch on your files', 'blocking the model from answering at all'],
+    d1q1: ['a retrieval request', 'a weekly eval case', 'model drift'],
+    d1q2: ['a person types every answer by hand', 'the model writes in a human style', 'the user keeps repeating the question'],
+    d2q0: ['the server’s time zone', 'a whole country with all its data centres', 'the hours when the service is available'],
+    d2q1: ['data coming into the cloud', 'data that stays stored for a long time', 'deleting old data from the cloud'],
+    d2q2: ['the place where the employees live', 'a backup copy of the data kept abroad', 'how long the data is kept'],
+    d3q0: ['a strong firewall', 'the plan we follow after a breach', 'the time an attacker spent inside'],
+    d3q1: ['encryption at rest', 'an audit log of changes', 'multi-factor authentication'],
+    d3q2: ['a zero-day vulnerability', 'ransomware', 'a penetration test'],
+    d4q0: ['a locked door', 'a fast car with no brakes', 'a closed-book exam from memory'],
+    d4q1: ['every technical detail of how it is built', 'the code itself, line by line', 'the names of all the libraries and tools'],
+    d4q2: ['add the customers’ names to the data', 'encrypt the data and keep the key', 'delete the whole database'],
+    d5q0: ['Yes, we are 100% secure in every possible way, so don’t worry.', 'Yes, we have it. (You plan to add it next year.)', 'N/A. Please ask our hosting provider about all of these questions.'],
+    d5q1: ['the time needed to repair the problem', 'the number of attackers trying to get in', 'the distance between data centres'],
+    d5q2: ['guess its meaning from how the word looks', 'use it at once so you sound expert', 'translate it word for word into Arabic'],
+    t0: ['We will roll it next week, as we said.', 'We will cancel its release next week.', 'We are gonna push it out sometime next week.'],
+    t1: ['It’s a total game changer, a home run.', 'It moves the needle big time, no kidding.', 'It’s a slam dunk for your bottom line.'],
+    t2: ['The cause is definitely the date format, 100%.', 'Maybe perhaps it could possibly be the date.', 'I have no idea at all what the cause could be.'],
+    t3: ['it is fine', 'take it as a joke and laugh along', 'treat it as a minor point you can skip'],
+    t4: ['If you need anything at all, just let me know.', 'You need anything? Just tell me.', 'Let me know whether you needed anything.'],
+    t5: ['We recommend every admin to uses MFA.', 'We recommend that every admin uses to MFA.', 'We recommend that every admin using MFA.'],
+    t6: ['checking the spelling of the answers', 'training the model on much more data', 'limiting how long the model’s answers are'],
+    t7: ['a faster, newer model that pays in one second', 'more tokens in each request', 'a thank-you message after each payment'],
+    t8: ['a server failing because of winter cold', 'a new project', 'shutting a server down to save money'],
+    t9: ['a strong security lock on the database', 'simply a contract with a long term', 'a client who is happy and won’t leave'],
+    t10: ['write a blog post about what happened', 'wait and see if it repeats', 'delete the logs to start clean'],
+    t11: ['technical details, then the tool names', 'only the code', 'the price only, with no word about the problem']
+  },
+  test: [
+    { q: B('موظف يقنع الـ help desk بالهاتف أنه المدير لكي يأخذ كلمة المرور. ما هذا؟', 'A caller convinces the help desk that he is the manager and gets a password. What is this?'), o: ['a zero-day', 'social engineering', 'ransomware', 'prompt injection'], a: 1, why: B('خداع الناس لا الأنظمة.', 'It tricks people, not systems.') },
+    { q: B('الـ assistant لا يرد بعدُ من مستنداتك ويختلق. أيّ إضافة تعالج هذا؟', 'The assistant invents answers instead of using your documents. Which addition helps?'), o: ['autoscaling', 'a jailbreak', 'retrieval from your documents', 'a longer cold start'], a: 2, why: B('الـ retrieval يحضر المعلومة من مستنداتك فيكون الرد grounded.', 'Retrieval fetches information from your documents, so the answer is grounded.') },
+    { q: B('كان الموديل دقيقاً قبل 3 أشهر، والآن أداؤه سيئ مع بيانات جديدة. ما اسم هذا؟', 'The model was accurate three months ago but now does badly on new data. What is this called?'), o: ['model drift', 'data leakage', 'a breach', 'vendor lock-in'], a: 0, why: B('model drift = الأداء يتغير مع الوقت، ونكتشفه بالـ evals.', 'Model drift is performance changing over time; evals catch it.') },
+    { q: B('«A team attacked our assistant for two days to find weaknesses.» ما اسم هذا؟', '“A team attacked our assistant for two days to find weaknesses.” What is this called?'), o: ['prompt injection', 'incident response', 'social engineering', 'red teaming'], a: 3, why: B('red teaming = هجوم متعمد ومصرح به لكي نجد نقاط الضعف.', 'Red teaming is a deliberate, authorised attack to find weaknesses.') },
+    { q: B('الـ uptime المطلوب 99.9%. كم توقفاً يعني هذا تقريباً في الشهر؟', 'The target uptime is 99.9%. About how much downtime a month does that allow?'), o: [B('حوالي 7 ساعات', 'about 7 hours'), B('حوالي 43 دقيقة', 'about 43 minutes'), B('حوالي 4 دقائق', 'about 4 minutes'), B('حوالي 3 أيام', 'about 3 days')], a: 1, why: B('99.9% تعني 0.1% توقفاً، حوالي 43 دقيقة في الشهر.', '99.9% leaves 0.1% of downtime, about 43 minutes a month.') },
+    { q: B('الخدمة تخدم عملاء كثيرين على نظام واحد، وبيانات كل واحد معزولة. هذا:', 'One system serves many clients, with each client’s data kept separate. This is:'), o: ['multi-tenant', 'multi-factor', 'serverless', 'infrastructure as code'], a: 0, why: B('multi-tenant = نظام واحد لعملاء كثيرين مع فصل البيانات.', 'Multi-tenant means one system for many clients with separated data.') },
+    { q: B('«Encryption at rest» معناها تشفير البيانات وهي:', '“Encryption at rest” means encrypting data while it is:'), o: [B('تُنقل على الشبكة', 'moving across the network'), B('تُمسح نهائياً', 'being permanently deleted'), B('مخزَّنة على القرص', 'stored on disk'), B('ظاهرة للمستخدم على الشاشة', 'shown to the user on screen')], a: 2, why: B('at rest = البيانات المخزَّنة، وin transit = وهي تُنقل.', '“At rest” is stored data; “in transit” is moving data.') },
+    { q: B('في security questionnaire: «Do you have ISO 27001?» وأنت لا تملكها. ماذا تكتب؟', 'A security questionnaire asks, “Do you have ISO 27001?” You don’t. What do you write?'), o: ['Yes, we are fully certified.', 'This question does not apply to companies like ours.', 'Almost, so we can say yes.', 'Not currently. We follow its main controls and can share details.'], a: 3, why: B('قل الحقيقة واذكر البديل الذي عندك، لأن الإجابات تصبح جزءاً من العقد.', 'Tell the truth and say what you do instead; the answers become part of the contract.') },
+    { q: B('في design review: «What’s the blast radius if this key leaks?» السؤال عن:', 'In a design review: “What’s the blast radius if this key leaks?” What is being asked?'), o: [B('مدى الضرر الذي يمكن أن يحدث', 'how far the damage could spread'), B('سرعة تغيير المفتاح', 'how fast the key can be rotated'), B('من الذي سرّب المفتاح', 'who leaked the key'), B('تكلفة الخدمة في الشهر', 'the monthly cost of the service')], a: 0, why: B('blast radius = الأشياء التي ستتأثر إذا حدثت المشكلة.', 'The blast radius is everything that would be affected if the problem happened.') },
+    { q: B('عميل يسأل: «Do you use our data to train the model?» ما أنسب رد؟', 'A client asks, “Do you use our data to train the model?” What is the best answer?'), o: ['Don’t worry, AI is very safe these days, everyone uses it.', 'The provider does not train on your data, and logs are kept for 30 days.', 'That is a technical detail you do not need.', 'We use a large language model with a system prompt and tool use.'], a: 1, why: B('رد مباشر ومحدد بالأرقام على سؤال العميل (بعد أن تتأكد من شروط المورّد).', 'A direct, specific answer with numbers (after checking the provider’s terms).') },
+    { q: B('العميل يجب أن تبقى بياناته داخل السعودية. هذا مطلب:', 'The client’s data must stay in Saudi Arabia. This requirement is:'), o: ['data retention', 'data leakage', 'data residency', 'vendor lock-in'], a: 2, why: B('data residency = اشتراط أن تبقى البيانات في بلد معين.', 'Data residency is a requirement that data stays in a certain country.') },
+    { q: B('أيّ شرح لمدير لـ MFA بالشكل «المصطلح ← المعنى ← لماذا يهمك»؟', 'Which explanation of MFA for a manager follows “term → meaning → why it matters”?'), o: ['MFA uses TOTP or FIDO2 as a second factor on the identity provider.', 'MFA is very important and everyone should enable it.', 'MFA stands for multi-factor authentication. That’s it.', 'MFA: staff confirm logins on their phone, which blocks most account takeovers.'], a: 3, why: B('يقول المصطلح ومعناه البسيط والأثر على العمل.', 'It gives the term, its plain meaning and the business impact.') }
+  ]
+};

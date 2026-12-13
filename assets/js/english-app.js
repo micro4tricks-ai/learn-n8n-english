@@ -1,7 +1,54 @@
+/* english.html: what goes inside its sections (their titles and texts: content/sections/english.js; the data:
+ * assets/js/english-data.js) and the code behind them, run once all the sections are in place. */
 (function(){
-  // translate static page text first, then wire the AR/EN switch
-  I18N.translateDOM(document.body);
-  I18N.bindToggle();
+  var S = window.SITE, X = window.SECTIONS, B = S.B, L = S.L;
+  X.type('journey', function(el, sec){
+    el.innerHTML = '<div class="sprint-intro">' + S.md(sec.intro) + '<div class="rhythm" aria-label="' + S.esc(B('تقسيم اليوم', 'Daily breakdown')) + '">' +
+      sec.rhythm.map(function(r){ return '<span>' + S.esc(L(r)) + '</span>'; }).join('') + '</div><p class="honest">' + S.esc(L(sec.note)) + '</p></div><div id="journeyApp"></div>';
+  });
+  X.type('quiz', function(el){
+    el.innerHTML = '<div class="cat-tabs" id="quizTabs"></div><div class="quiz-score" id="quizScore"></div><div class="quiz-list" id="quizList"></div>';
+  });
+  X.type('reading', function(el){
+    el.innerHTML = '<div class="cat-tabs" id="rdTabs"></div><div class="ex-grid" id="rdGrid"></div>';
+  });
+  X.type('terms', function(el){
+    el.innerHTML = '<p class="section-desc" id="termsDesc"></p><div class="mode-row" id="modeRow"></div>' +
+      '<div id="flashBox" class="flash-wrap" hidden><button type="button" class="flash" id="flashCard" aria-live="polite"></button><div class="flash-ctl">' +
+      '<button type="button" class="cat-tab" id="flashPrev">' + B('السابق', 'Previous') + '</button><button type="button" class="cat-tab" id="flashSpeak">' + B('🔊 انطق', '🔊 Say it') + '</button>' +
+      '<button type="button" class="cat-tab know" id="flashKnow"></button><button type="button" class="cat-tab" id="flashNext"></button>' +
+      '<button type="button" class="cat-tab" id="flashShuffle">' + B('اخلط الترتيب', 'Shuffle') + '</button></div><div class="flash-meta" id="flashMeta"></div></div>' +
+      '<div id="listBox"><h3 class="sub-h">' + B('🎯 كلمات اليوم المفتوح في الأسبوع المكثّف', '🎯 Words for the day you have open in the intensive week') + '</h3><p class="sub-note" id="focusLabel"></p>' +
+      '<div class="vocab-grid" id="focusGrid" style="margin-bottom:22px;"></div></div>' +
+      '<div class="progress-bar"><div class="progress-fill" id="vocabFill"></div></div><div class="progress-txt" id="vocabTxt"></div>' +
+      '<div class="lib-tools" style="margin-top:12px;"><label class="lib-search" for="termSearch"><span>' + B('ابحث:', 'Search:') + '</span>' +
+      '<input type="search" id="termSearch" placeholder="' + S.esc(B('loop، merge، استثناء…', 'loop, merge, exception…')) + '" autocomplete="off"></label></div>' +
+      '<div class="cat-tabs" id="catTabs"></div><div class="vocab-grid" id="vocabGrid"></div>';
+  });
+  X.type('phrases', function(el){
+    el.innerHTML = '<div class="cat-tabs" id="phTabs"></div><div class="phrase-grid" id="phraseGrid"></div>';
+  });
+  X.type('grammar', function(el){
+    el.innerHTML = '<div class="cat-tabs" id="gTabs"></div><div class="grammar-grid" id="grammarGrid"></div>' +
+      '<button type="button" class="link-btn" id="goGrammarQuiz">' + B('اختبر نفسك في القواعد (64 سؤال) ←', 'Test yourself on grammar (64 questions) →') + '</button>';
+  });
+  X.type('refs', function(el){
+    el.innerHTML = '<div id="refList"></div>';
+  });
+
+  // everything below needs the sections in the page
+  X.ready(function(){
+  var card = function(cls, id, label){ return '<div class="streak-card"><div class="num' + cls + '" id="' + id + '"></div><div class="lbl">' + label + '</div></div>'; };
+  document.getElementById('pageStats').innerHTML = card('', 'streakNum', B('يوم متتالي 🔥', 'day streak 🔥')) + card(' alt', 'journeyPct', B('الرحلة', 'Journey')) + card('', 'weeksNum', B('أسابيع اجتزتها', 'Weeks passed')) +
+    card('', 'quizPct', B('اختبارات القواعد', 'Grammar quizzes')) + card('', 'vocabPct', B('كلمات محفوظة', 'Words memorized'));
+  var page = document.getElementById('page'), snav = document.getElementById('snav');
+  snav.querySelector('a[href="#tracks"]').setAttribute('data-journeys-link', '');
+  snav.insertAdjacentHTML('beforeend', '<a href="work.html">' + B('💼 حوارات العمل A2 وB1', '💼 Workplace dialogues A2 and B1') + '</a>');
+  page.insertAdjacentHTML('afterbegin', '<div class="wow-card" id="wowCard" style="margin-top:18px"></div>');
+  var tip = document.createElement('section');
+  tip.innerHTML = '<div class="tip">' + B('<b>نصيحة:</b> لا تحاول حفظ «الإنجليزية العامة» أولاً. ابدأ بالكلمة التقنية، وشاهدها في كود حقيقي أو في رسالة خطأ ظهرت لك فعلاً، ثم احفظها. الكلمة التي تراها في سياقها تثبت أسرع من كلمة وحدها في قائمة. وانطق كل كلمة بصوت عالٍ مرة على الأقل.',
+    '<b>Tip:</b> Don\'t try to learn “general English” first. Start with the technical word, see it in real code or in an error message you actually got, then memorize it. Words you meet in context stick faster than words from a list. And say every word out loud at least once.') + '</div>';
+  page.insertBefore(tip, page.querySelector('.page-talk'));
 
   var STORE_KEY = 'eng_plan_v1';
   function freshState(){ return {tasks:{}, vocab:{}, sprint:{}, quiz:{}, lib:{}, plan:{}, skills:{}, proj:{}, cap:{}, lastDate:null, streak:0}; }
@@ -13,17 +60,27 @@
       return s;
     }catch(e){ return freshState(); }
   }
-  function saveState(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){} if(window.SITE && SITE.touch) SITE.touch(); }
+  // the «read» marks of the library belong to library.html (and so may today's study day): a page left open in
+  // another tab must not write its older copy over them
+  function keepStored(){
+    try{
+      var cur = JSON.parse(localStorage.getItem(STORE_KEY));
+      if(!cur) return;
+      state.lib = cur.lib || {};
+      if(cur.lastDate === new Date().toDateString() && state.lastDate !== cur.lastDate){ state.lastDate = cur.lastDate; state.streak = cur.streak; }
+    }catch(e){}
+  }
+  function saveState(){ keepStored(); SITE.write(STORE_KEY, JSON.stringify(state)); if(window.SITE && SITE.touch) SITE.touch(); }
   var state = loadState();
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   // `text` in backticks becomes inline code
   function fmt(s){ return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>'); }
 
   var D = TDEEP(window.EN_DATA);
-  var VOCAB = D.VOCAB, READINGS = D.READINGS, PHRASES = D.PHRASES, GRAMMAR = D.GRAMMAR, GRAMMAR_QUIZ = D.GRAMMAR_QUIZ, EXTRA_QUIZ = D.EXTRA_QUIZ, REFS = D.REFS, LIBRARY = D.LIBRARY, ERRORS = D.ERRORS, TRACKS = D.TRACKS, LVL = D.LVL;
+  var VOCAB = D.VOCAB, READINGS = D.READINGS, PHRASES = D.PHRASES, GRAMMAR = D.GRAMMAR, GRAMMAR_QUIZ = D.GRAMMAR_QUIZ, EXTRA_QUIZ = D.EXTRA_QUIZ, REFS = D.REFS, LIBRARY = D.LIBRARY;
   // words introduced in the journey join the vocabulary bank
   ((window.JOURNEY_TERMS || {}).english || []).forEach(function(v){
-    VOCAB.push({cat:T('من الرحلة'), term:v.t, mean:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
+    VOCAB.push({cat:SITE.B('من الرحلة', 'From the journey'), term:v.t, mean:JOURNEY.L(v.m), ex:JOURNEY.L(v.ex)});
   });
 
   // ================= helpers =================
@@ -41,7 +98,7 @@
     return (state.lastDate === dayStr(now) || state.lastDate === dayStr(y)) ? (state.streak || 0) : 0;
   }
   function copyText(txt, btn){
-    function done(){ btn.textContent = T('تم ✓'); setTimeout(function(){ btn.textContent = T('نسخ'); }, 1400); }
+    function done(){ btn.textContent = SITE.B('تم ✓', 'Done ✓'); setTimeout(function(){ btn.textContent = SITE.B('نسخ', 'Copy'); }, 1400); }
     function fallback(){
       try{
         var ta = document.createElement('textarea');
@@ -70,7 +127,7 @@
     sel.innerHTML = voices.length
       ? voices.map(function(v){ return '<option value="' + esc(v.name) + '"' + (v.name === voiceName ? ' selected' : '') + '>' +
           esc(v.name.replace(/^(Microsoft|Google)\s+/, '').replace(/\s+Online.*$/, '').replace(/\s*-\s*English.*$/, '')) + ' · ' + esc(v.lang) + '</option>'; }).join('')
-      : '<option value="">' + esc(T('مفيش صوت رجالي في المتصفح ده')) + '</option>';
+      : '<option value="">' + esc(SITE.B('لا يوجد صوت رجالي في هذا المتصفح', 'No male voice in this browser')) + '</option>';
     sel.disabled = !voices.length;
     if(voices.length && !voices.some(function(v){ return v.name === voiceName; })) voiceName = voices[0].name;
   }
@@ -103,7 +160,7 @@
     }catch(e){}
   }
   function speakBtn(text){
-    return canSpeak ? '<button type="button" class="speak" data-say="' + esc(text) + '" aria-label="' + esc(TF('انطق {w}', {w:text})) + '">🔊</button>' : '';
+    return canSpeak ? '<button type="button" class="speak" data-say="' + esc(text) + '" aria-label="' + esc(TF(SITE.B('انطق {w}', 'Pronounce {w}'), {w:text})) + '">🔊</button>' : '';
   }
   document.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('[data-say]') : null;
@@ -118,9 +175,9 @@
     if(!canSpeak || !lb) return;
     var box = document.createElement('span');
     box.className = 'voice-ctl';
-    box.innerHTML = '<label class="sr-only" for="voiceSel">' + esc(T('صوت النطق')) + '</label>' +
-      '<select id="voiceSel" title="' + esc(T('صوت النطق')) + '"></select>' +
-      '<button type="button" class="stop-btn" id="stopSpeak" hidden>⏹ ' + esc(T('إيقاف الصوت')) + '</button>';
+    box.innerHTML = '<label class="sr-only" for="voiceSel">' + esc(SITE.B('صوت النطق', 'Pronunciation voice')) + '</label>' +
+      '<select id="voiceSel" title="' + esc(SITE.B('صوت النطق', 'Pronunciation voice')) + '"></select>' +
+      '<button type="button" class="stop-btn" id="stopSpeak" hidden>⏹ ' + esc(SITE.B('إيقاف الصوت', 'Stop audio')) + '</button>';
     lb.parentNode.insertBefore(box, lb);
     $('voiceSel').addEventListener('change', function(){
       voiceName = this.value;
@@ -136,36 +193,36 @@
   var daysSinceEpoch = Math.floor(Date.now() / 86400000);
   var realWeekNum = Math.floor(daysSinceEpoch / 7);
   var wordOfWeekList = TDEEP([
-    {term:'variable', mean:'متغيّر — مكان بيتخزن فيه قيمة', ex:'A variable stores a value you can use later.', exAr:'المتغيّر بيخزن قيمة تقدر تستخدمها بعدين.'},
-    {term:'function', mean:'دالة — كتلة كود بتنفذ مهمة', ex:'This function takes a number and returns its square.', exAr:'الدالة دي بتاخد رقم وبترجع مربعه.'},
-    {term:'loop', mean:'حلقة تكرار', ex:'The loop repeats until the list is empty.', exAr:'الحلقة بتتكرر لحد ما القائمة تفضى.'},
-    {term:'error', mean:'خطأ', ex:'Read the error message carefully before fixing the code.', exAr:'اقرا رسالة الخطأ كويس قبل ما تصلّح الكود.'},
-    {term:'debug', mean:'تصحيح الأخطاء', ex:'I spent an hour debugging this script.', exAr:'قضيت ساعة أصلّح أخطاء السكريبت ده.'},
-    {term:'module', mean:'وحدة — ملف بايثون تقدر تستورده', ex:'You need to import the os module first.', exAr:'لازم تستورد وحدة os الأول.'},
-    {term:'argument', mean:'وسيط — القيمة اللي بتبعتها للدالة', ex:'Pass the filename as an argument to the function.', exAr:'ابعت اسم الملف كوسيط للدالة.'},
-    {term:'exception', mean:'استثناء — خطأ وقت التشغيل', ex:'Use try/except to catch the exception.', exAr:'استخدم try/except عشان تمسك الاستثناء.'},
-    {term:'index', mean:'فهرس — رقم موقع العنصر', ex:'"list index out of range" means you asked for an item that does not exist.', exAr:'الرسالة دي معناها إنك طلبت عنصر مش موجود في القائمة.'},
-    {term:'dictionary', mean:'قاموس', ex:'A dictionary maps keys to values.', exAr:'القاموس بيربط كل مفتاح بقيمة.'},
-    {term:'path', mean:'مسار الملف', ex:'Make sure the file path is correct.', exAr:'اتأكد إن مسار الملف صح.'},
-    {term:'deprecated', mean:'قديم وهيتشال', ex:'This method is deprecated. Use the new one instead.', exAr:'التابع ده قديم، استخدم الجديد بداله.'},
-    {term:'request', mean:'طلب (من متصفح لسيرفر)', ex:'The script sends a request to the server.', exAr:'السكريبت بيبعت طلب للسيرفر.'},
-    {term:'default value', mean:'القيمة الافتراضية', ex:'If you do not pass a value, it uses the default.', exAr:'لو ما بعتّش قيمة، بيستخدم القيمة الافتراضية.'},
-    {term:'scope', mean:'نطاق — المتغيّر متاح فين', ex:"A local variable is only visible inside its function's scope.", exAr:'المتغيّر المحلي متاح بس جوه نطاق الدالة بتاعته.'},
-    {term:'workaround', mean:'حل مؤقت', ex:'Until the fix is released, use this workaround.', exAr:'لحد ما التصليح ينزل، استخدم الحل المؤقت ده.'},
-    {term:'method', mean:'تابع — دالة تخص كائن معين', ex:'Call the .append() method to add an item.', exAr:'نادي على append() عشان تضيف عنصر.'},
-    {term:'regex', mean:'التعبير النمطي', ex:'Use a regex pattern to find all phone numbers.', exAr:'استخدم نمط regex عشان تلاقي كل أرقام التليفونات.'},
-    {term:'terminal', mean:'الطرفية — نافذة تنفيذ الأوامر', ex:'Open the terminal and type the command.', exAr:'افتح الطرفية واكتب الأمر.'},
-    {term:'automation', mean:'أتمتة', ex:'This is a simple example of automation with Python.', exAr:'ده مثال بسيط على الأتمتة باستخدام بايثون.'},
-    {term:'schedule', mean:'جدولة مهمة لوقت معين', ex:'You can schedule this script to run every morning.', exAr:'تقدر تجدول السكريبت ده يشتغل كل صباح.'},
-    {term:'attachment', mean:'مرفق في الإيميل', ex:'The email includes a PDF attachment.', exAr:'الإيميل فيه مرفق PDF.'},
-    {term:'traceback', mean:'تتبع مسار الخطأ', ex:'The traceback shows exactly where the error happened.', exAr:'الـ traceback بيوريك بالظبط الخطأ حصل فين.'},
-    {term:'follow up', mean:'يتابع', ex:'I will follow up with the client tomorrow.', exAr:'هتابع مع العميل بكرة.'}
+    {term: 'variable', mean: {ar: 'متغيّر — مكان تُخزَّن فيه قيمة', en: 'A place where a value is stored'}, ex: 'A variable stores a value you can use later.', exAr: 'المتغيّر يخزّن قيمة يمكنك استخدامها لاحقاً.'},
+    {term: 'function', mean: {ar: 'دالة — كتلة كود تنفّذ مهمة', en: 'A block of code that performs a task'}, ex: 'This function takes a number and returns its square.', exAr: 'هذه الدالة تأخذ رقماً وتُرجع مربعه.'},
+    {term: 'loop', mean: {ar: 'حلقة تكرار', en: 'A loop that repeats'}, ex: 'The loop repeats until the list is empty.', exAr: 'الحلقة تتكرر حتى تفرغ القائمة.'},
+    {term: 'error', mean: {ar: 'خطأ', en: 'An error'}, ex: 'Read the error message carefully before fixing the code.', exAr: 'اقرأ رسالة الخطأ جيداً قبل أن تصلح الكود.'},
+    {term: 'debug', mean: {ar: 'تصحيح الأخطاء', en: 'Finding and fixing errors'}, ex: 'I spent an hour debugging this script.', exAr: 'قضيت ساعة في تصحيح أخطاء هذا السكريبت.'},
+    {term: 'module', mean: {ar: 'وحدة — ملف بايثون يمكنك استيراده', en: 'A Python file you can import'}, ex: 'You need to import the os module first.', exAr: 'يجب أن تستورد وحدة os أولاً.'},
+    {term: 'argument', mean: {ar: 'وسيط — القيمة التي ترسلها إلى الدالة', en: 'The value you pass to a function'}, ex: 'Pass the filename as an argument to the function.', exAr: 'أرسل اسم الملف كوسيط إلى الدالة.'},
+    {term: 'exception', mean: {ar: 'استثناء — خطأ وقت التشغيل', en: 'An error at run time'}, ex: 'Use try/except to catch the exception.', exAr: 'استخدم try/except لكي تلتقط الاستثناء.'},
+    {term: 'index', mean: {ar: 'فهرس — رقم موقع العنصر', en: 'The position number of an element'}, ex: '"list index out of range" means you asked for an item that does not exist.', exAr: 'هذه الرسالة معناها أنك طلبت عنصراً غير موجود في القائمة.'},
+    {term: 'dictionary', mean: {ar: 'قاموس', en: 'A dictionary'}, ex: 'A dictionary maps keys to values.', exAr: 'القاموس يربط كل مفتاح بقيمة.'},
+    {term: 'path', mean: {ar: 'مسار الملف', en: 'The location of a file'}, ex: 'Make sure the file path is correct.', exAr: 'تأكد من أن مسار الملف صحيح.'},
+    {term: 'deprecated', mean: {ar: 'قديم وسيُزال', en: 'Old and going away'}, ex: 'This method is deprecated. Use the new one instead.', exAr: 'هذا التابع قديم، استخدم الجديد بدلاً منه.'},
+    {term: 'request', mean: {ar: 'طلب (من متصفح إلى سيرفر)', en: 'A request (from a browser to a server)'}, ex: 'The script sends a request to the server.', exAr: 'السكريبت يرسل طلباً إلى السيرفر.'},
+    {term: 'default value', mean: {ar: 'القيمة الافتراضية', en: 'The default value'}, ex: 'If you do not pass a value, it uses the default.', exAr: 'إذا لم ترسل قيمة، يستخدم القيمة الافتراضية.'},
+    {term: 'scope', mean: {ar: 'نطاق — أين يكون المتغيّر متاحاً', en: 'Where a variable is available'}, ex: 'A local variable is only visible inside its function\'s scope.', exAr: 'المتغيّر المحلي متاح فقط داخل نطاق دالته.'},
+    {term: 'workaround', mean: {ar: 'حل مؤقت', en: 'A temporary fix'}, ex: 'Until the fix is released, use this workaround.', exAr: 'إلى أن يصدر الإصلاح، استخدم هذا الحل المؤقت.'},
+    {term: 'method', mean: {ar: 'تابع — دالة تخص كائناً معيناً', en: 'A function that belongs to an object'}, ex: 'Call the .append() method to add an item.', exAr: 'استدعِ append() لكي تضيف عنصراً.'},
+    {term: 'regex', mean: {ar: 'التعبير النمطي', en: 'A regular expression'}, ex: 'Use a regex pattern to find all phone numbers.', exAr: 'استخدم نمط regex لكي تجد كل أرقام التليفونات.'},
+    {term: 'terminal', mean: {ar: 'الطرفية — نافذة تنفيذ الأوامر', en: 'The window where you run commands'}, ex: 'Open the terminal and type the command.', exAr: 'افتح الطرفية واكتب الأمر.'},
+    {term: 'automation', mean: {ar: 'أتمتة', en: 'Automation'}, ex: 'This is a simple example of automation with Python.', exAr: 'هذا مثال بسيط على الأتمتة باستخدام بايثون.'},
+    {term: 'schedule', mean: {ar: 'جدولة مهمة لوقت معين', en: 'Scheduling a task for a certain time'}, ex: 'You can schedule this script to run every morning.', exAr: 'يمكنك جدولة هذا السكريبت ليعمل كل صباح.'},
+    {term: 'attachment', mean: {ar: 'مرفق في الإيميل', en: 'A file attached to an email'}, ex: 'The email includes a PDF attachment.', exAr: 'الإيميل فيه مرفق PDF.'},
+    {term: 'traceback', mean: {ar: 'تتبع مسار الخطأ', en: 'Tracing the error\'s path'}, ex: 'The traceback shows exactly where the error happened.', exAr: 'الـ traceback يُظهر لك بالضبط أين حدث الخطأ.'},
+    {term: 'follow up', mean: {ar: 'يتابع', en: 'To check back later'}, ex: 'I will follow up with the client tomorrow.', exAr: 'سأتابع مع العميل غداً.'}
   ]);
   (function(){
     var w = wordOfWeekList[realWeekNum % wordOfWeekList.length];
     $('wowCard').innerHTML =
       '<div class="wow-row"><div>' +
-        '<div class="wow-eyebrow">🌟 ' + T('كلمة الأسبوع') + '</div>' +
+        '<div class="wow-eyebrow">🌟 ' + SITE.B('كلمة الأسبوع', 'Word of the week') + '</div>' +
         '<div style="display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-direction:row-reverse"><div class="wow-term">' + esc(w.term) + '</div>' + speakBtn(w.term) + '</div>' +
         '<div class="wow-mean">' + esc(w.mean) + '</div>' +
       '</div><div>' +
@@ -180,7 +237,7 @@
   function renderQuiz(){
     var tabs = $('quizTabs');
     tabs.innerHTML = '';
-    [['g',T('اختبار القواعد')],['x',T('مراجعة شاملة')],['all',T('كل الأسئلة')],['wrong',T('اللي غلطت فيها')]].forEach(function(t){
+    [['g',SITE.B('اختبار القواعد', 'Grammar quiz')],['x',SITE.B('مراجعة شاملة', 'Full review')],['all',SITE.B('كل الأسئلة', 'All questions')],['wrong',SITE.B('أسئلة أخطأت فيها', 'The ones I got wrong')]].forEach(function(t){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'cat-tab' + (quizTab === t[0] ? ' active' : '');
@@ -198,10 +255,10 @@
     var answered = qs.filter(function(x){ return state.quiz[x.id] !== undefined; }).length;
     var right = qs.filter(function(x){ return state.quiz[x.id] === x.q.a; }).length;
     var sc = $('quizScore');
-    sc.innerHTML = T('النتيجة:') + ' <b>' + right + ' / ' + qs.length + '</b> <span>(' + TF('جاوبت على {n}', {n:answered}) + ')</span>';
+    sc.innerHTML = SITE.B('النتيجة:', 'Score:') + ' <b>' + right + ' / ' + qs.length + '</b> <span>(' + TF(SITE.B('أجبت عن {n}', '{n} answered'), {n:answered}) + ')</span>';
     if(answered){
       var rb = document.createElement('button');
-      rb.type = 'button'; rb.className = 'ghost-btn'; rb.textContent = T('امسح الإجابات دي وابدأ من جديد');
+      rb.type = 'button'; rb.className = 'ghost-btn'; rb.textContent = SITE.B('احذف هذه الإجابات وابدأ من جديد', 'Clear these answers and start over');
       rb.addEventListener('click', function(){
         qs.forEach(function(x){ delete state.quiz[x.id]; });
         saveState(); renderQuiz(); updateTotals();
@@ -210,7 +267,7 @@
     }
     var list = $('quizList');
     list.innerHTML = '';
-    if(!qs.length){ list.innerHTML = '<p class="sub-note">' + T('مفيش أسئلة هنا دلوقتي.') + '</p>'; return; }
+    if(!qs.length){ list.innerHTML = '<p class="sub-note">' + SITE.B('لا توجد أسئلة هنا الآن.', 'No questions here right now.') + '</p>'; return; }
     qs.forEach(function(x){
       var ans = state.quiz[x.id];
       var card = document.createElement('div');
@@ -222,7 +279,7 @@
         h += '<button type="button" class="q-opt' + cls + '" data-q="' + x.id + '" data-o="' + oi + '">' + fmt(o) + '</button>';
       });
       h += '</div>';
-      if(ans !== undefined) h += '<div class="q-why">' + (ans === x.q.a ? '✓ ' + T('صح.') + ' ' : '✗ ' + T('الإجابة الصح متعلّمة بالأخضر.') + ' ') + fmt(x.q.why) + '</div>';
+      if(ans !== undefined) h += '<div class="q-why">' + (ans === x.q.a ? '✓ ' + SITE.B('صحيح.', 'Correct.') + ' ' : '✗ ' + SITE.B('الإجابة الصحيحة مظلَّلة بالأخضر.', 'The right answer is highlighted in green.') + ' ') + fmt(x.q.why) + '</div>';
       card.innerHTML = h;
       list.appendChild(card);
     });
@@ -245,9 +302,9 @@
   });
 
   // ================= readings =================
-  var LV = {1:[T('مبتدئ'),'l1'], 2:[T('متوسط'),'l2'], 3:[T('متقدم'),'l3']};
-  var rdCats = [T('الكل')].concat(Array.from(new Set(READINGS.map(function(r){ return r.cat; }))));
-  var activeRd = T('الكل');
+  var LV = {1:[SITE.B('مبتدئ', 'Beginner'),'l1'], 2:[SITE.B('متوسط', 'Intermediate'),'l2'], 3:[SITE.B('متقدم', 'Advanced'),'l3']};
+  var rdCats = [SITE.B('الكل', 'All')].concat(Array.from(new Set(READINGS.map(function(r){ return r.cat; }))));
+  var activeRd = SITE.B('الكل', 'All');
   function renderReadings(){
     var tabs = $('rdTabs');
     tabs.innerHTML = '';
@@ -261,19 +318,19 @@
     });
     var g = $('rdGrid');
     g.innerHTML = '';
-    READINGS.filter(function(r){ return activeRd === T('الكل') || r.cat === activeRd; }).forEach(function(r){
+    READINGS.filter(function(r){ return activeRd === SITE.B('الكل', 'All') || r.cat === activeRd; }).forEach(function(r){
       var d = document.createElement('details');
       d.className = 'ex-card';
       d.innerHTML =
         '<summary><div class="ex-top"><span class="ex-t">' + esc(r.t) + '</span><span class="ex-lvl ' + LV[r.lvl][1] + '">' + LV[r.lvl][0] + '</span></div>' +
-        '<div class="ex-use">' + esc(r.cat) + ' · ' + TF('{k} كلمات مهمة · {q} أسئلة', {k:r.kw.length, q:r.qs.length}) + '</div><div class="ex-more">' + T('افتح النص') + ' ⌄</div></summary>' +
+        '<div class="ex-use">' + esc(r.cat) + ' · ' + TF(SITE.B('{k} كلمات مهمة · {q} أسئلة', '{k} key words · {q} questions'), {k:r.kw.length, q:r.qs.length}) + '</div><div class="ex-more">' + SITE.B('افتح النص', 'Open the text') + ' ⌄</div></summary>' +
         '<div class="ex-body">' +
           '<div class="passage' + (r.code ? ' code' : '') + '">' + esc(r.text) + '</div>' +
-          (canSpeak && !r.code ? '<div><button type="button" class="cat-tab" data-say="' + esc(r.text.replace(/[#*`]/g, '')) + '">🔊 ' + T('اسمع النص') + '</button></div>' : '') +
-          '<h4 class="proj-h">' + T('الكلمات المهمة') + '</h4><div class="kw-list">' +
+          (canSpeak && !r.code ? '<div><button type="button" class="cat-tab" data-say="' + esc(r.text.replace(/[#*`]/g, '')) + '">🔊 ' + SITE.B('استمع إلى النص', 'Listen to the text') + '</button></div>' : '') +
+          '<h4 class="proj-h">' + SITE.B('الكلمات المهمة', 'Key words') + '</h4><div class="kw-list">' +
             r.kw.map(function(k){ return '<div class="kw"><b>' + esc(k[0]) + '</b> = ' + esc(k[1]) + '</div>'; }).join('') + '</div>' +
-          '<details class="ans"><summary>' + T('المعنى بالعربي') + '</summary><p class="tr">' + esc(r.tr) + '</p></details>' +
-          r.qs.map(function(q, i){ return '<details class="ans"><summary>' + TF('سؤال {n}', {n:i + 1}) + ': ' + esc(q[0]) + '</summary><p class="tr">' + esc(q[1]) + '</p></details>'; }).join('') +
+          '<details class="ans"><summary>' + SITE.B('المعنى بالعربية', 'What it means') + '</summary><p class="tr">' + esc(r.tr) + '</p></details>' +
+          r.qs.map(function(q, i){ return '<details class="ans"><summary>' + TF(SITE.B('سؤال {n}', 'Question {n}'), {n:i + 1}) + ': ' + esc(q[0]) + '</summary><p class="tr">' + esc(q[1]) + '</p></details>'; }).join('') +
         '</div>';
       g.appendChild(d);
     });
@@ -289,11 +346,11 @@
       '<div><div class="term">' + esc(v.term) + '</div><div class="mean">' + esc(v.mean) + '</div>' +
         (v.ex ? '<div class="tex">' + esc(v.ex) + '</div>' : '') + '</div>' +
       '<div class="acts">' + speakBtn(v.term) +
-      '<input type="checkbox" id="' + prefix + '_' + key + '" data-vocab="' + key + '"' + (state.vocab[key] ? ' checked' : '') + ' aria-label="' + esc(TF('حفظت {t}', {t:v.term})) + '"></div>';
+      '<input type="checkbox" id="' + prefix + '_' + key + '" data-vocab="' + key + '"' + (state.vocab[key] ? ' checked' : '') + ' aria-label="' + esc(TF(SITE.B('حفظت {t}', 'I know {t}'), {t:v.term})) + '"></div>';
     return card;
   }
-  var cats = [T('الكل')].concat(Array.from(new Set(VOCAB.map(function(v){ return v.cat; }))));
-  var activeCat = T('الكل');
+  var cats = [SITE.B('الكل', 'All')].concat(Array.from(new Set(VOCAB.map(function(v){ return v.cat; }))));
+  var activeCat = SITE.B('الكل', 'All');
   function renderCatTabs(){
     var el = $('catTabs');
     el.innerHTML = '';
@@ -311,7 +368,7 @@
     g.innerHTML = '';
     var q = ($('termSearch').value || '').trim().toLowerCase();
     VOCAB.filter(function(v){
-      if(activeCat !== T('الكل') && v.cat !== activeCat) return false;
+      if(activeCat !== SITE.B('الكل', 'All') && v.cat !== activeCat) return false;
       return !q || (v.term + ' ' + v.mean + ' ' + (v.ex || '')).toLowerCase().indexOf(q) !== -1;
     }).forEach(function(v){ g.appendChild(vocabCard(v, 'main')); });
     updateVocabProgress();
@@ -330,14 +387,14 @@
     var list = focusList();
     list.forEach(function(v){ g.appendChild(vocabCard(v, 'focus')); });
     $('focusLabel').textContent = focusDay
-      ? TF('الأسبوع {w} · اليوم {d}: {n} كلمة. بيتغيّروا مع اليوم اللي فاتحه في الرحلة.', {w:focusWeek, d:focusDay.d, n:list.length})
-      : T('افتح يوم في الرحلة وهتلاقي كلماته هنا.');
+      ? TF(SITE.B('الأسبوع {w} · اليوم {d}: {n} كلمة. تتغيّر مع اليوم المفتوح في الرحلة.', 'Week {w} · Day {d}: {n} words. They change with the day you have open in the journey.'), {w:focusWeek, d:focusDay.d, n:list.length})
+      : SITE.B('افتح يوماً في الرحلة لتجد كلماته هنا.', 'Open a day in the journey and its words will appear here.');
     if(flashOn) buildDeck();
   }
   function updateVocabProgress(){
     var known = VOCAB.filter(function(v){ return !!state.vocab[vocabKey(v.term)]; }).length;
     $('vocabFill').style.width = pct(known, VOCAB.length) + '%';
-    $('vocabTxt').textContent = TF('{k} من {n} كلمة محفوظة', {k:known, n:VOCAB.length});
+    $('vocabTxt').textContent = TF(SITE.B('{k} من {n} كلمة محفوظة', '{k} of {n} words memorized'), {k:known, n:VOCAB.length});
     $('vocabPct').textContent = pct(known, VOCAB.length) + '%';
   }
   function onVocabChange(e){
@@ -356,27 +413,26 @@
   var flashOn = false, deck = [], deckPos = 0, flipped = false, flashScope = 'focus';
   function buildDeck(){
     var src = flashScope === 'focus' ? focusList()
-      : VOCAB.filter(function(v){ return activeCat === T('الكل') || v.cat === activeCat; });
-    var unknown = src.filter(function(v){ return !state.vocab[vocabKey(v.term)]; });
-    deck = unknown.length ? unknown : src.slice();
+      : VOCAB.filter(function(v){ return activeCat === SITE.B('الكل', 'All') || v.cat === activeCat; });
+    deck = src.slice();
     deckPos = 0; flipped = false;
     renderFlash();
   }
   function curCard(){ return deck.length ? deck[deckPos % deck.length] : null; }
   function renderFlash(){
     var card = $('flashCard'), v = curCard();
-    if(!v){ card.innerHTML = '<div class="f-mean">' + T('مفيش كلمات هنا') + '</div>'; $('flashMeta').textContent = ''; return; }
+    if(!v){ card.innerHTML = '<div class="f-mean">' + SITE.B('لا توجد كلمات هنا', 'No words here') + '</div>'; $('flashMeta').textContent = ''; return; }
     card.innerHTML = '<div class="f-cat">' + esc(v.cat) + '</div><div class="f-term">' + esc(v.term) + '</div>' +
       (flipped
         ? '<div class="f-mean">' + esc(v.mean) + '</div>' + (v.ex ? '<div class="f-ex">' + esc(v.ex) + '</div>' : '')
-        : '<div class="f-hint">' + T('افتكر المعنى، وبعدين اضغط تقلب البطاقة') + '</div>');
-    var left = deck.filter(function(x){ return !state.vocab[vocabKey(x.term)]; }).length;
-    $('flashMeta').textContent = TF('بطاقة {i} من {n} · لسه {l} مش محفوظين', {i:(deckPos % deck.length) + 1, n:deck.length, l:left});
+        : '<div class="f-hint">' + SITE.B('تذكّر المعنى، ثم اضغط لقلب البطاقة', 'Recall the meaning, then click to flip the card') + '</div>');
+    var i = (deckPos % deck.length) + 1;
+    $('flashMeta').textContent = SITE.B('بطاقة ' + i + ' من ' + deck.length, 'Card ' + i + ' of ' + deck.length);
   }
   function renderModeRow(){
     var row = $('modeRow');
     row.innerHTML = '';
-    [['list',T('عرض القايمة')],['focus',T('بطاقات: كلمات اليوم')],['all',T('بطاقات: التصنيف المختار')]].forEach(function(m){
+    [['list',SITE.B('عرض القائمة', 'List view')],['focus',SITE.B('بطاقات: كلمات اليوم', 'Flashcards: today\'s words')],['all',SITE.B('بطاقات: التصنيف المختار', 'Flashcards: selected category')]].forEach(function(m){
       var on = (m[0] === 'list' && !flashOn) || (flashOn && flashScope === m[0]);
       var b = document.createElement('button');
       b.type = 'button';
@@ -402,20 +458,21 @@
   });
   $('flashSpeak').hidden = !canSpeak;
   $('flashSpeak').addEventListener('click', function(){ var v = curCard(); if(v) speak(flipped && v.ex ? v.ex : v.term); });
+  $('flashNext').textContent = SITE.B('التالي', 'Next');
+  $('flashKnow').textContent = SITE.B('أضفها إلى المراجعة 🔁', 'Add to review 🔁');
   $('flashKnow').addEventListener('click', function(){
     var v = curCard();
     if(!v) return;
-    var key = vocabKey(v.term);
-    state.vocab[key] = true;
-    markToday(); saveState();
-    document.querySelectorAll('input[data-vocab="' + key + '"]').forEach(function(cb){ cb.checked = true; });
-    updateVocabProgress(); updateTotals();
+    var added = SITE.addCard('e:' + v.term.toLowerCase());
+    SITE.toast(added ? SITE.B('أُضيفت إلى صفحة «مراجعتي».', 'Added to «My review».') : SITE.B('هي في مراجعتك من قبل.', 'It is already in your review.'));
     deckPos++; flipped = false; renderFlash();
   });
+  $('termsDesc').textContent = SITE.B('كل كلمة معها معناها بالعربية، وجملة إنجليزية توضّح استعمالها، وزر 🔊 يُسمعك نطقها. في البطاقات: انظر إلى الكلمة وتذكّر معناها ثم اقلب البطاقة، وزر «أضفها إلى المراجعة» يضعها في صفحة «مراجعتي» لتعود إليك في موعدها.',
+    'Every word comes with its meaning, an example sentence and a 🔊 button. In the flashcards: look at the word, recall the meaning, then flip; «Add to review» puts it in «My review» so it comes back on schedule.');
 
   // ================= phrases =================
-  var phCats = [T('الكل')].concat(Array.from(new Set(PHRASES.map(function(p){ return p.c; }))));
-  var activePh = T('الكل');
+  var phCats = [SITE.B('الكل', 'All')].concat(Array.from(new Set(PHRASES.map(function(p){ return p.c; }))));
+  var activePh = SITE.B('الكل', 'All');
   function renderPhrases(){
     var tabs = $('phTabs');
     tabs.innerHTML = '';
@@ -429,11 +486,11 @@
     });
     var g = $('phraseGrid');
     g.innerHTML = '';
-    PHRASES.filter(function(p){ return activePh === T('الكل') || p.c === activePh; }).forEach(function(ph){
+    PHRASES.filter(function(p){ return activePh === SITE.B('الكل', 'All') || p.c === activePh; }).forEach(function(ph){
       var card = document.createElement('div');
       card.className = 'phrase-card';
       card.innerHTML = '<div class="row"><div class="u">' + esc(ph.u) + '</div><div style="display:flex;gap:6px">' +
-        speakBtn(ph.p.replace(/_+/g, 'blank')) + '<button type="button" class="copy-btn">' + T('نسخ') + '</button></div></div>' +
+        speakBtn(ph.p.replace(/_+/g, 'blank')) + '<button type="button" class="copy-btn">' + SITE.B('نسخ', 'Copy') + '</button></div></div>' +
         '<div class="p" style="margin-top:8px">' + esc(ph.p) + '</div>';
       card.querySelector('.copy-btn').addEventListener('click', function(e){ copyText(ph.p, e.currentTarget); });
       g.appendChild(card);
@@ -441,9 +498,9 @@
   }
 
   // ================= grammar =================
-  var gTopic = T('الكل');
+  var gTopic = SITE.B('الكل', 'All');
   function renderGrammar(){
-    var ALL = T('الكل');
+    var ALL = SITE.B('الكل', 'All');
     var topics = [ALL].concat(Array.from(new Set(GRAMMAR.map(function(g){ return g.c; }))));
     var tabs = $('gTabs');
     if(tabs){
@@ -472,93 +529,6 @@
     });
   })();
 
-  // ================= library =================
-  var libCats = [T('الكل')].concat(Array.from(new Set(LIBRARY.map(function(b){ return b.c; }))));
-  var activeLib = T('الكل');
-  function libKey(b){ return 'l_' + b.url.replace(/[^a-z0-9]+/gi, '_').slice(-60); }
-  function renderLibTabs(){
-    var tabs = $('libTabs');
-    tabs.innerHTML = '';
-    libCats.forEach(function(c){
-      var n = c === T('الكل') ? LIBRARY.length
-        : LIBRARY.filter(function(b){ return b.c === c; }).length;
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-tab' + (c === activeLib ? ' active' : '');
-      b.innerHTML = esc(c) + ' <span class="cnt">' + n + '</span>';
-      b.addEventListener('click', function(){ activeLib = c; renderLibTabs(); renderLibrary(); });
-      tabs.appendChild(b);
-    });
-  }
-  // level filter: a range like "Beginner → intermediate" matches both ends; "All levels" matches everything
-  var LVRX = { b: /مبتدئ|beginner|A1|A2/i, i: /متوسط|intermediate|B1|B2/i, a: /متقدم|advanced|C1|C2/i };
-  function libFilterOk(b){
-    var lv = $('libLevel').value, st = $('libStatus').value, lg = $('libLang') ? $('libLang').value : '';
-    if(lv && !/كل المستويات|all levels/i.test(b.lvl) && !LVRX[lv].test(b.lvl)) return false;
-    if(st && (st === 'done') !== !!state.lib[libKey(b)]) return false;
-    if(lg && (lg === 'ar') !== (b.lang === T('عربي'))) return false;
-    return true;
-  }
-  function renderLibrary(){
-    var q = ($('libSearch').value || '').trim().toLowerCase();
-    var list = LIBRARY.filter(function(b){
-      if(activeLib !== T('الكل') && b.c !== activeLib) return false;
-      if(!libFilterOk(b)) return false;
-      return !q || [b.t, b.c, b.type, b.why, b.read].join(' ').toLowerCase().indexOf(q) !== -1;
-    });
-    var readN = LIBRARY.filter(function(b){ return state.lib[libKey(b)]; }).length;
-    $('libCount').textContent = TF('{n} مصدر ظاهر · استخدمت {r} من {t}', {n:list.length, r:readN, t:LIBRARY.length});
-    var g = $('libGrid');
-    g.innerHTML = '';
-    list.forEach(function(b){
-      var k = libKey(b), done = !!state.lib[k];
-      var card = document.createElement('div');
-      card.className = 'lib-card' + (done ? ' read' : '');
-      card.innerHTML =
-        '<div class="lib-top"><div class="lib-t"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.t) + ' ↗</a></div></div>' +
-        '<div class="lib-badges"><span class="badge free">' + esc(b.type) + '</span><span class="badge">' + esc(b.lvl) + '</span><span class="badge">' + esc(b.c) + '</span></div>' +
-        '<p class="lib-why">' + fmt(b.why) + '</p>' +
-        '<div class="lib-read"><b>' + T('استخدمه في:') + ' </b>' + fmt(b.read) + '</div>' +
-        '<div class="lib-url">' + esc(b.url.replace(/^https?:\/\//, '')) + '</div>' +
-        '<div class="task"><input type="checkbox" id="lib_' + k + '" data-lib="' + k + '"' + (done ? ' checked' : '') + '><label for="lib_' + k + '">' + T('جرّبته / قريت الجزء المطلوب') + '</label></div>';
-      g.appendChild(card);
-    });
-    if(!list.length) g.innerHTML = '<p class="sub-note">' + T('مفيش نتايج. جرّب كلمة تانية.') + '</p>';
-  }
-  $('libSearch').addEventListener('input', renderLibrary);
-  ['libLevel', 'libStatus', 'libLang'].forEach(function(id){ if($(id)) $(id).addEventListener('change', renderLibrary); });
-  $('libGrid').addEventListener('change', function(e){
-    if(!e.target.matches('input[data-lib]')) return;
-    state.lib[e.target.dataset.lib] = e.target.checked;
-    if(e.target.checked) markToday();
-    saveState();
-    renderLibrary();
-  });
-
-  // ================= errors =================
-  var errGroups = Array.from(new Set(ERRORS.map(function(er){ return er.g; })));
-  var activeErr = errGroups[0];
-  function renderErrors(){
-    var tabs = $('errTabs');
-    tabs.innerHTML = '';
-    errGroups.forEach(function(g){
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'cat-tab' + (g === activeErr ? ' active' : '');
-      b.innerHTML = esc(g) + ' <span class="cnt">' + ERRORS.filter(function(er){ return er.g === g; }).length + '</span>';
-      b.addEventListener('click', function(){ activeErr = g; renderErrors(); });
-      tabs.appendChild(b);
-    });
-    $('errList').innerHTML = ERRORS.filter(function(er){ return er.g === activeErr; }).map(function(er){
-      return '<div class="err-card"><div class="msg" style="white-space:pre-wrap">' + esc(er.msg) + '</div>' +
-        '<div class="meaning">' + fmt(er.meaning) + '</div>' +
-        '<div class="cause">' + T('السبب الشائع:') + ' ' + fmt(er.cause) + '</div>' +
-        (er.fix ? '<div class="cause">' + T('الحل:') + ' ' + fmt(er.fix) + '</div>' : '') +
-        '<div class="fix">' + T('الكلمة المهمة:') + ' <span class="mono">' + esc(er.kw) + '</span></div></div>';
-    }).join('');
-  }
-  renderErrors();
-
   // ================= references =================
   function renderRefs(){
     var n = 0;
@@ -567,7 +537,7 @@
         g[1].map(function(r){ n++;
           return '<li><a href="' + esc(r[2]) + '" target="_blank" rel="noopener">' + esc(r[0]) + '</a> — <span class="mono" style="font-size:13px">' + esc(r[1]) + '</span><span class="rs">' + esc(r[3]) + '</span></li>';
         }).join('') + '</ol></div>';
-    }).join('') + '<p class="sub-note">' + TF('المكتبة فيها {n} مصدر إضافي. أسماء المنصات والأدوات ملك أصحابها، والصفحة دي مش تابعة لأي جهة منهم.', {n:LIBRARY.length}) + '</p>';
+    }).join('') + '<p class="sub-note">' + TF(SITE.B('في المكتبة {n} مصدر إضافي. أسماء المنصات والأدوات ملك لأصحابها، وهذه الصفحة غير تابعة لأي جهة منها.', 'The library has {n} more resources. Platform and tool names belong to their owners, and this page isn\'t affiliated with any of them.'), {n:LIBRARY.length}) + '</p>';
   }
   renderRefs();
 
@@ -594,32 +564,56 @@
     links.forEach(function(a){ a.addEventListener('click', function(){ links.forEach(function(x){ x.classList.toggle('on', x === a); }); }); });
   }catch(e){}
 
-  function renderTracks(){
-    var grid = $('trackGrid');
-    grid.innerHTML = '';
-    TRACKS.forEach(function(tr){
-      var done = tr.skills.filter(function(_, i){ return state.skills['s_' + tr.id + '_' + i]; }).length;
-      var card = document.createElement('div');
-      card.className = 'track-card';
-      card.innerHTML =
-        '<div class="track-top"><span class="track-name">' + esc(tr.name) + '</span><span class="lvl ' + tr.lvl + '">' + LVL[tr.lvl] + '</span></div>' +
-        '<div class="mini-bar"><div class="mini-fill" style="width:' + pct(done, tr.skills.length) + '%"></div></div>' +
-        '<div class="skill-list">' + tr.skills.map(function(s, i){
-          var key = 's_' + tr.id + '_' + i;
-          return '<div class="task"><input type="checkbox" id="sk_' + key + '" data-skill="' + key + '"' + (state.skills[key] ? ' checked' : '') + '><label for="sk_' + key + '">' + esc(s) + '</label></div>';
-        }).join('') + '</div>';
-      grid.appendChild(card);
-    });
+  // ---------- days with a matching dialogue (work.html) or speaking situation (speak.html) ----------
+  // Links only: progress stays where it already is (the «done» store of those pages).
+  var PRACTICE_T = {
+    'a2:workday': ['تصف يوم عملك ومهامك', 'Talking about a typical workday'], 'a2:clarify': ['توضّح المعلومة', 'Clarifying information'],
+    'a2:ask-code': ['تطلب توضيحاً لكي تفهم الكود', 'Asking for clarification on code'], 'a2:project': ['تصف المشروع الذي تعمل عليه', 'Describing your current project'],
+    'a2:read-docs': ['تقرأ التوثيق وتفهمه', 'Reading documentation'], 'a2:analyze-docs': ['تحلّل توثيق API', 'Analyzing API documentation'],
+    'a2:doc-code': ['توثّق الكود في مشروع', 'Documenting code'], 'a2:accomplish': ['تشارك تقدّمك وإنجازاتك', 'Sharing progress and accomplishments'],
+    'a2:github-help': ['تساعد زميل على GitHub', 'Helping a coworker on GitHub'], 'a2:support': ['تقدّم الدعم الفني والإرشاد', 'Offering technical support'],
+    'a2:standup': ['تشارك تقدّمك في الـ stand-up', 'Sharing progress in the stand-up'], 'a2:intro-online': ['تعرّف بنفسك في اجتماع أونلاين', 'Introductions in an online meeting'],
+    'a2:background': ['تحكي عن دراستك وخبرتك', 'Educational and professional background'], 'a2:break-room': ['تبدأ حديثاً في الاستراحة', 'Conversation starters in the break room'],
+    'a2:hobbies': ['الهوايات والاهتمامات', 'Hobbies and interests'],
+    'b1:past-act': ['تحكي أنشطة قمت بها', 'Talking about past activities'], 'b1:future-plan': ['تخطط لأحداث قادمة', 'Planning future events'],
+    'b1:present-perfect': ['المضارع التام في العمل', 'The present perfect at work'], 'b1:agree-b1': ['تعبّر عن الموافقة', 'Expressing agreement'],
+    'b1:disagree': ['تعبّر عن الاعتراض', 'Expressing disagreement'], 'b1:feedback': ['تقدّم وتتلقى feedback', 'Sharing feedback'],
+    'b1:concerns': ['تعبّر عن مخاوفك', 'Expressing concerns'], 'b1:past-exp': ['تحكي تجارب حدثت سابقاً', 'Talking about past experiences'],
+    'b1:manage-conv': ['تدير محادثة أو اجتماعاً', 'Managing a conversation'], 'b1:compare': ['تقرر بناءً على المقارنات', 'Decisions based on comparisons'],
+    'b1:phrasal': ['Phrasal verbs في العمل', 'Phrasal verbs at work'], 'b1:speculate': ['التخمين والطلبات', 'Speculation and requests'],
+    's:help': ['تطلب المساعدة بشكل صحيح', 'Asking for help the right way'], 's:bug': ['تكتب bug report', 'Writing a bug report'],
+    's:email': ['إيميل تحديث للعميل', 'A status email to a client'], 's:standup': ['الـ Daily standup', 'The daily standup'],
+    's:review': ['تعليقات مراجعة الكود', 'Code review comments'], 's:estimate': ['تقدير الوقت والتأخير', 'Estimates and delays'],
+    's:demo': ['تعرض عملك (Demo)', 'Presenting your work (a demo)'], 's:interview': ['مقابلة عمل: عرّف نفسك', 'A job interview: tell me about yourself'],
+    's:disagree': ['تختلف بأدب', 'Disagreeing politely'], 's:client': ['مكالمة مع عميل', 'A call with a client']
+  };
+  // 'week:day' → the matching exercises
+  var PRACTICE = {
+    '1:4': 'a2:workday', '1:5': 'a2:clarify s:help', '2:4': 'a2:ask-code', '3:3': 'b1:past-act', '3:4': 'b1:future-plan', '3:5': 'a2:project',
+    '5:1': 'a2:read-docs', '5:2': 'a2:analyze-docs', '6:4': 'a2:doc-code', '7:2': 'b1:present-perfect', '7:5': 'a2:accomplish', '9:3': 'a2:github-help',
+    '11:1': 's:bug', '12:4': 's:email', '13:4': 's:help a2:support', '14:2': 'a2:standup s:standup', '14:3': 'a2:intro-online', '14:4': 'b1:agree-b1 b1:disagree',
+    '15:2': 's:review b1:feedback', '16:4': 's:estimate b1:concerns', '20:1': 's:demo', '20:4': 's:demo', '21:1': 'a2:background',
+    '21:3': 's:interview b1:past-exp', '23:3': 'a2:break-room a2:hobbies', '33:2': 'b1:manage-conv', '33:4': 'b1:compare', '34:3': 's:disagree',
+    '37:2': 's:client', '41:1': 'b1:phrasal', '42:1': 'b1:speculate'
+  };
+  function practiceLinks(week, d){
+    var refs = PRACTICE[week + ':' + d];
+    if(!refs) return '';
+    var done = SITE.get('done');
+    return '<div class="read-list">' + refs.split(' ').map(function(ref){
+      var x = ref.split(':'), talk = x[0] !== 's', id = x[1], t = PRACTICE_T[ref];
+      var key = (talk ? x[0] : 'situations') + ':' + id, ok = done[key] && !done[key].del;
+      var href = talk ? 'work.html#' + x[0] + '?m=' + id : 'speak.html#situations?m=' + id;
+      return '<div class="read-row practice-row"><a href="' + href + '">' + (talk ? '💬 ' : '🗣️ ') + esc(SITE.B(t[0], t[1])) + (ok ? ' ✓' : '') + ' ' + SITE.B('←', '→') + '</a><span>' +
+        esc(talk ? SITE.B('حوار من صفحة «إنجليزية العمل» مع اختبار قصير', 'A dialogue on the Work English page, with a short quiz')
+          : SITE.B('موقف من صفحة «تدريب الكلام»: جمل ونموذج وتمرين', 'A situation on the Speaking page: phrases, a sample and an exercise')) + '</span></div>';
+    }).join('') + '</div>';
   }
-  $('trackGrid').addEventListener('change', function(e){
-    if(!e.target.matches('input[data-skill]')) return;
-    state.skills[e.target.dataset.skill] = e.target.checked;
-    saveState(); renderTracks();
-  });
+  SITE.dayPractice = { table: PRACTICE, html: practiceLinks };
 
   // ================= boot =================
   JOURNEY.mount({
-    track:'english', el:$('journeyApp'), storeKey:'journey_english_v1', legacyKey:STORE_KEY,
+    track:'english', dayPractice: practiceLinks, el:$('journeyApp'), storeKey:'journey_english_v1', legacyKey:STORE_KEY,
     copy: copyText,
     wordActions: function(w){ return speakBtn(w.t); },
     onActivity: function(){ markToday(); saveState(); },
@@ -628,7 +622,7 @@
     onDay: function(w, day){ focusDay = day; focusWeek = w.n; renderFocus(); }
   });
   renderQuiz();
-  // the long lists are drawn when their section first opens (assets/js/site.js: whenOpen)
+  // the long lists are drawn when their section first opens (assets/js/shell.js: whenOpen)
   SITE.whenOpen('reading', renderReadings);
   renderModeRow();
   renderFocus();
@@ -637,11 +631,9 @@
   updateVocabProgress();
   SITE.whenOpen('phrases', renderPhrases);
   SITE.whenOpen('grammar', renderGrammar);
-  renderLibTabs();
-  SITE.whenOpen('library', renderLibrary);
-  renderTracks();
   updateTotals();
 
   // jump to #section links now that the page content exists
   try{ if(location.hash){ var target = document.getElementById(location.hash.slice(1)); if(target) target.scrollIntoView(); } }catch(e){}
+  });
 })();

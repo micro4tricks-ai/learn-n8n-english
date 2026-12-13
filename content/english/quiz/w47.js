@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['Automation tips and tricks for everyone', 'My talk about n8n, Python and other things', 'An introduction to some tools I like using'],
+    d1q1: ['in the first person “I am…”', 'as a copy of your full CV', 'in the future tense'],
+    d1q2: ['That’s completely wrong, Omar.', 'No, you clearly don’t understand it.', 'Let me talk for ten minutes and explain why.'],
+    d2q0: ['send a 2,000-line PR as a surprise', 'fork it and never tell anyone', 'merge it directly with no issue'],
+    d2q1: ['a serious bug that blocks the merge', 'a new feature you are asked to add', 'a final rejection of the PR'],
+    d2q2: ['You’re wrong, read my code again.', 'Whatever, do what you like.', 'It works on my machine, so no changes.'],
+    d3q0: ['3.0.0', '2.4.2', '3.4.1'],
+    d3q1: ['removing the feature at once with no notice', 'an old bug that nobody has fixed', 'a new release that adds a feature'],
+    d3q2: ['the project has only one bug', 'the project has only one user so far', 'there is one release a year'],
+    d4q0: ['writing about tech, AI, life and anything at all', 'a completely new topic every week', 'resharing news from big companies'],
+    d4q1: ['“Hello everyone, I hope you are all well”', 'a long disclaimer before anything else', 'a long list of hashtags'],
+    d4q2: ['a legal test of a contract before signing', 'a review you write in the client’s name', 'the technical report of the project'],
+    d5q0: ['a long message all about you', 'the same message pasted to 500 people', 'just “Can I ask you something?”'],
+    d5q1: ['someone pretending to be you online', 'a fake-email attack on the company', 'claiming skills you lack to get work'],
+    d5q2: ['do not reply to the invitation', 'say yes, then cancel on the last day', 'reply “No, I’m busy” and nothing else'],
+    t0: ['a business contract between two firms', 'the team’s daily meeting at work', 'a one-to-one job interview'],
+    t1: ['a musical note played at the start', 'a small comment on a PR', 'the final Q&A session of an event'],
+    t2: ['the main speaker who opens the event', 'the person who films the session', 'an audience member with a question'],
+    t3: ['a guide to donating money to the project', 'a user manual for customers', 'the history of the past releases'],
+    t4: ['Some changes I made to the code', 'fix stuff', 'Please merge this one, it is urgent'],
+    t5: ['your own copy of the project', 'the server you upload files to', 'the next release of the project'],
+    t6: ['2.5.0', '3.0.0', '3.4.1'],
+    t7: ['every user must change their code', 'the program runs in reverse', 'all the old features were removed'],
+    t8: ['a job in a government office', 'the type of licence the project uses', 'who pays the project’s costs'],
+    t9: ['summarising the week’s news from other sites', 'paid adverts for your product', 'being appointed manager of a team'],
+    t10: ['the number of followers you have', 'the number of page views alone', 'the number of posts you publish'],
+    t11: ['a fire in the server room', 'a very fast build that ends in seconds', 'one day’s tiredness that sleep fixes']
+  },
+  test: [
+    { q: B('تريد أول محاضرة في حياتك. من أين تبدأ؟', 'You want to give your first talk. Where do you start?'), o: [B('keynote في مؤتمر دولي كبير', 'a keynote at a large global conference'), B('meetup محلي', 'a local meetup'), B('تنتظر حتى يدعوك أحد', 'wait until someone invites you'), B('ورشة 3 أيام بمقابل مالي', 'a paid three-day workshop')], a: 1, why: B('ابدأ بـ meetup محلي قبل المؤتمرات الكبيرة. الـ keynote غالباً بدعوة.', 'Start at a local meetup before big conferences; keynotes are usually by invitation.') },
+    { q: B('في panel تريد البناء على كلام زميل. ماذا تقول؟', 'On a panel, you want to add to a colleague’s point. What do you say?'), o: ['Stop, it’s my turn now.', 'I disagree with everything.', 'Building on what Omar said, I’d add…', 'Can we change the subject?'], a: 2, why: B('«Building on what X said» تضيف من غير أن تقاطع أو تلغي كلامه.', '“Building on what X said” adds to a point without cancelling it.') },
+    { q: B('أيّ ملف تقرؤه قبل أن تساهم في مشروع open source؟', 'Which file should you read before contributing to an open-source project?'), o: ['CHANGELOG.old', 'package-lock.json', '.gitignore', 'CONTRIBUTING.md'], a: 3, why: B('فيه قواعد المساهمة، ومعه الـ code of conduct.', 'It holds the contribution rules; also read the code of conduct.') },
+    { q: B('رفض الـ maintainer اقتراحك بعد أن شرحت رأيك مرة. ماذا تفعل؟', 'The maintainer rejects your idea after you explain it once. What do you do?'), o: ['Thanks for considering it. I’ll follow your approach.', 'I’ll keep commenting until you change your mind.', 'This is why nobody likes your project.', 'I’ll ask my friends to vote against you.'], a: 0, why: B('اشرح رأيك مرة واحترم قرار الـ maintainer لأنه هو الذي سيصون الكود.', 'Explain once and respect the decision: the maintainer will maintain the code.') },
+    { q: B('الـ PR description الجيد يجب أن يحتوي على:', 'A good PR description includes:'), o: [B('اسمك وسنوات خبرتك فقط', 'only your name and years of experience'), B('ماذا ولماذا والـ issue وكيف اختبرت', 'what, why, the linked issue and how you tested'), B('كل الكود مكرراً مرة أخرى', 'all the code pasted again'), B('طلب merge مستعجل', 'an urgent request to merge')], a: 1, why: B('المراجع يحتاج إلى أن يعرف التغيير وسببه وطريقة اختباره.', 'The reviewer needs the change, the reason and the testing.') },
+    { q: B('غيّرت الـ API بطريقة ستعطل كود المستخدمين. ما رقم الإصدار بعد 2.4.1؟', 'You change the API in a way that breaks users’ code. What version follows 2.4.1?'), o: ['2.4.2', '2.5.0', '3.0.0', '2.4.10'], a: 2, why: B('breaking change = MAJOR.', 'A breaking change raises the MAJOR number.') },
+    { q: B('مشروع من غير أي license. ماذا يعني هذا غالباً؟', 'A project has no license at all. What does this usually mean?'), o: [B('يستطيع أي شخص استخدامه بحرية', 'anyone may use it freely'), B('متاح للاستخدام الشخصي مجاناً تلقائياً', 'personal use is automatically free'), B('الترخيص MIT تلقائيًا', 'it is MIT by default'), B('ليس للناس قانوناً حق استخدامه', 'people have no legal right to use it')], a: 3, why: B('من غير license لا يوجد إذن بالاستخدام (معلومة عامة لا استشارة قانونية).', 'Without a licence there is no permission to use it (general information, not legal advice).') },
+    { q: B('ستحذف `format: "short"` في v3.0. أيّ سطر release notes صحيح؟', 'You will remove `format: "short"` in v3.0. Which release note is right?'), o: ['`format: "short"` is deprecated and will be removed in v3.0. Use `style: "short"` instead.', 'Some things may change one day, so please be careful.', 'Removed it. Good luck.', 'Nothing to see here.'], a: 0, why: B('الـ deprecation الجيد فيه الإعلان والموعد والبديل.', 'A good deprecation names what, when and the alternative.') },
+    { q: B('أنت متأخر في الرد على issue. ما أنسب رد؟', 'You are late replying to an issue. What is the best reply?'), o: ['Read the docs before asking.', 'Sorry for the slow reply; I can reproduce it and plan a fix for v2.5.1.', 'I’m busy. Stop asking.', 'Fixed. (nothing was changed)'], a: 1, why: B('اعتذار قصير، وتأكيد المشكلة، وخطة واضحة.', 'A short apology, confirmation of the problem and a clear plan.') },
+    { q: B('تريد نشر case study فيها كلام العميل. ماذا يلزم؟', 'You want to publish a case study with a client’s quote. What do you need?'), o: [B('تأليف الكلام على لسانه', 'write the words yourself for them'), B('أي screenshot من المحادثة', 'any screenshot from the chat'), B('إذن العميل', 'the client’s permission'), B('موافقة متابعيك', 'your followers’ agreement')], a: 2, why: B('الـ testimonial يُنشر بإذن العميل.', 'A testimonial is published with the client’s permission.') },
+    { q: B('تقيس نجاح المحتوى. أيّها أدلّ على الـ engagement؟', 'You measure your content. Which shows engagement best?'), o: [B('عدد الإعجابات فقط', 'the number of likes only'), B('عدد المنشورات في الأسبوع', 'how many posts you wrote'), B('طول كل منشور', 'the length of each post'), B('الردود والرسائل وsaves', 'replies, messages and saves')], a: 3, why: B('هذه تدل على تفاعل حقيقي أكثر من الإعجابات.', 'These show real interaction more than likes do.') },
+    { q: B('أنت مرهق ولديك مشروع open source. أيّ رسالة صحية؟', 'You are exhausted and maintain a project. Which message is healthy?'), o: ['I’m stepping back for three months; Omar will review PRs meanwhile.', 'I will just disappear and see what happens.', 'I must reply to every issue tonight, whatever it takes.', 'The project is dead. Don’t ask why.'], a: 0, why: B('حدود واضحة ومدة وبديل، وهذا يحميك من الـ burnout.', 'Clear limits, a time frame and a stand-in protect you from burnout.') }
+  ]
+};

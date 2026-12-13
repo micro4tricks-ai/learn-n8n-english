@@ -1,0 +1,47 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['Who is going to be late?', 'Which room or app will we meet in?', 'How many hours will it last?'],
+    d1q1: ['a nice chat', 'a length of 45 minutes', 'a list of everyone who will attend the meeting'],
+    d1q2: ['to make the meeting longer', 'to replace the agenda', 'to have people read it aloud when the meeting starts'],
+    d2q0: ['discuss it now for twenty minutes', 'tell the person it is a bad idea', 'change the goal of the meeting'],
+    d2q1: ['turn off the internet and use paper', 'drop the topic for good', 'remove it from the minutes'],
+    d2q2: ['a long story to break the ice', 'no goal, so the talk can be free', 'the final decision before any discussion'],
+    d3q0: ['«Stop talking, you talk too much.»', '«Please be quiet now, Omar.»', '«Can we end the meeting here?»'],
+    d3q1: ['«Wrong! Listen to me.»', '«Wait. Now I talk.»', '«Finish quickly, please.»'],
+    d3q2: ['«What? Speak good English, please.»', '«Yes, yes, I understand everything.»', '«Repeat.»'],
+    d4q0: ['everyone is very excited', 'a 51% vote in favour', 'the manager decided alone'],
+    d4q1: ['where the attendees live', 'the agenda', 'who still has time to stay'],
+    d4q2: ['to hide decisions', 'to replace the agenda at the next meeting', 'to write down every word said'],
+    d5q0: ['a month later', 'before the meeting', 'only if someone asks'],
+    d5q1: ['every word said, in order', 'your opinion of each person', 'the whole discussion without the decisions'],
+    d5q2: ['let us start the meeting', 'let us take a break', 'let us postpone every decision'],
+    t0: ['the room', 'the people attending', 'the list split by minutes'],
+    t1: ['a calendar app', 'a break', 'the final deadline of the project'],
+    t2: ['after the meeting', 'aloud during the meeting', 'never'],
+    t3: ['topics banned from the meeting', 'the agenda', 'decisions that were rejected'],
+    t4: ['a rude command', 'a way to ask to leave', 'a request for someone to speak for you'],
+    t5: ['one person speaks', 'nobody speaks', 'everyone speaks at once'],
+    t6: ['ending the meeting', 'disagreeing', 'changing the subject'],
+    t7: ['«Hmm, maybe something, I don’t know.»', '«There are many databases in the world.»', '«Somebody should decide at some point.»'],
+    t8: ['leave the team', 'block the decision until all agree with you', 'agree silently without giving your view'],
+    t9: ['who arrived late and why', 'only the title', 'everything said in the meeting'],
+    t10: ['leave without a word', 'open a new topic', 'only thank people, with no summary'],
+    t11: ['a full transcript', 'a timer', 'the invitation sent before the meeting']
+  },
+  test: [
+    { q: B('تريد إبلاغ الفريق بموعد جديد ولا يوجد ما يُناقَش. الأفضل:', 'You need to tell the team a new date and there is nothing to discuss. Best choice:'), o: [B('اجتماع لمدة ساعة', 'a one-hour meeting'), B('رسالة مكتوبة', 'a written message'), B('round-robin', 'a round-robin'), B('اجتماع من غير agenda', 'a meeting with no agenda')], a: 1, why: B('ليس كل شيء يحتاج إلى اجتماع؛ رسالة تكفي.', 'Not everything needs a meeting; a message is enough.') },
+    { q: B('في agenda لاجتماع، كل بند يحتاج إلى:', 'In a meeting agenda, each item needs:'), o: [B('لون', 'a colour'), B('محضر مستقل', 'its own minutes'), B('وقت وصاحب', 'a time and an owner'), B('تصويت', 'a vote')], a: 2, why: B('timebox وشخص مسؤول عن البند.', 'A timebox and a person who leads it.') },
+    { q: B('أيّ دعوة اجتماع أوضح؟', 'Which meeting invitation is the clearest?'), o: [B('«Sync. Please join.»', '«Sync. Please join.»'), B('«Quick chat about stuff, maybe Thursday?»', '«Quick chat about stuff, maybe Thursday?»'), B('«Important meeting! Everyone must come!»', '«Important meeting! Everyone must come!»'), B('«Choose a queue: Thu 11:00, 45 min.»', '«Choose a queue: Thu 11:00, 45 min.»')], a: 3, why: B('فيها الهدف والموعد والمدة.', 'It gives the objective, time and length.') },
+    { q: B('من تدعو إلى الاجتماع؟', 'Who do you invite to the meeting?'), o: [B('من يجب أن يكونوا موجودين فقط', 'only the people who need to be there'), B('كل الشركة لكي لا ينزعج أحد', 'the whole company, so nobody is upset'), B('المديرين فقط حتى لو لم يكونوا معنيين', 'only managers, even if not involved'), B('أي شخص متفرغ', 'anyone who is free')], a: 0, why: B('هكذا لا يضيع وقت الناس.', 'This avoids wasting people’s time.') },
+    { q: B('انتهى وقت البند والنقاش ما زال مستمراً. يقول الميسّر:', 'The time for an item is over and people are still talking. The facilitator says:'), o: [B('«Shut up, time is finished.»', '«Shut up, time is finished.»'), B('«We’re out of time. Let’s take it offline.»', '«We’re out of time. Let’s take it offline.»'), B('«Continue, we have all day.»', '«Continue, we have all day.»'), B('«I am leaving now, bye.»', '«I am leaving now, bye.»')], a: 1, why: B('يحافظ على الوقت بأدب.', 'It protects the time politely.') },
+    { q: B('قاطعك شخص وأنت في منتصف فكرتك. تقول:', 'Someone cuts in while you are in the middle of a point. You say:'), o: [B('«You are very rude.»', '«You are very rude.»'), B('«OK, forget it.»', '«OK, forget it.»'), B('«If I could just finish my point…»', '«If I could just finish my point…»'), B('«Let’s wrap up.»', '«Let’s wrap up.»')], a: 2, why: B('طلب مهذب بأن تكمل.', 'A polite way to ask to finish.') },
+    { q: B('Mona صامتة وهي أكثر من يعرف الموضوع. ماذا تفعل؟', 'Mona is silent but knows the topic best. What do you do?'), o: [B('تتركها على راحتها ولا تسألها', 'leave her alone and never ask'), B('تقول «Why are you not talking?»', 'say «Why are you not talking?»'), B('تتحدث بالنيابة عنها', 'speak on her behalf'), B('تسألها باسمها بلطف', 'ask her kindly by name')], a: 3, why: B('السؤال بالاسم وبلطف يشجعها.', 'A kind question by name brings out her view.') },
+    { q: B('قال Omar «I still prefer Redis, but I’ll support this.» هذا:', 'Omar says «I still prefer Redis, but I’ll support this.» This is:'), o: [B('disagree and commit', 'disagree and commit'), B('strong objection', 'a strong objection'), B('going off topic', 'going off topic'), B('a recap', 'a recap')], a: 0, why: B('مختلف لكنه ملتزم بالقرار.', 'He disagrees but will back the decision.') },
+    { q: B('سمعت من شخص اعتراضاً قوياً. سؤال مفيد:', 'One person strongly objects. A useful question is:'), o: [B('«Why are you always against us?»', '«Why are you always against us?»'), B('«What would it take for you to agree?»', '«What would it take for you to agree?»'), B('«Can you please stop objecting?»', '«Can you please stop objecting?»'), B('«Can we just vote and ignore this?»', '«Can we just vote and ignore this?»')], a: 1, why: B('يفتح طريقاً للحل.', 'It opens the way to a solution.') },
+    { q: B('بند في المحضر: «Omar: load test by Wed». هذا:', 'A line in the minutes says «Omar: load test by Wed». This is:'), o: [B('قرار', 'a decision'), B('بند parking lot', 'a parking lot item'), B('action له صاحب وموعد', 'an action with an owner and date'), B('pre-read', 'a pre-read')], a: 2, why: B('من سيفعل ماذا ومتى.', 'It says who does what and by when.') },
+    { q: B('زميل يتكلم في اجتماع عبر الإنترنت ولا يوجد صوت. تقول بلطف:', 'A colleague is speaking online but there is no sound. You say kindly:'), o: [B('«You are silent person.»', '«You are silent person.»'), B('«Close your voice, please.»', '«Close your voice, please.»'), B('«Your sound is died.»', '«Your sound is died.»'), B('«You’re on mute.»', '«You’re on mute.»')], a: 3, why: B('هذه هي الجملة المعتادة.', 'That is the usual phrase.') },
+    { q: B('متى تحدد من سيكتب المحضر؟', 'When do you decide who takes the minutes?'), o: [B('في أول الاجتماع', 'at the start of the meeting'), B('بعد أسبوع', 'a week later'), B('بعد أن يغادر الجميع', 'after everyone has left'), B('عندما يسأل أحد عن المحضر', 'when someone asks for the minutes')], a: 0, why: B('لكي يسجل شخص ما من البداية.', 'So someone records from the beginning.') },
+    { q: B('هذه الجملة «Let’s move on to comparing them» تعمل على:', 'The sentence «Let’s move on to comparing them» is used to:'), o: [B('إنهاء الاجتماع', 'close the meeting'), B('الانتقال إلى البند التالي', 'move to the next item'), B('تأجيل الموضوع إلى اجتماع آخر', 'postpone the topic to another meeting'), B('الاعتراض على فكرة', 'object to an idea')], a: 1, why: B('هذه جملة انتقال بين البنود.', 'It is a transition between items.') }
+  ]
+};

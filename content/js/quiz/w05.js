@@ -1,0 +1,52 @@
+// JavaScript week 5 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['row.Order ID', 'row.OrderID', 'row["OrderID"]'],
+    d1q1: ['null', 'ReferenceError', '""'],
+    d1q2: ['true', 'TypeError', 'undefined'],
+    d1q3: ['{ "X": "X" }', '{ X: "name" }', '{ name: "name" }'],
+    d2q0: ['undefined', 'null', 'ReferenceError'],
+    d2q1: ['TypeError', '""', 'null'],
+    d2q2: [B('لكي يعمل الكود أسرع بكثير', 'so the code runs much faster'), B('لكي يُضاف أي حقل جديد إلى الشيت وحده', 'so any new field is added to the sheet'), B('لكي يقبل الشيت كائنات متداخلة', 'so the sheet can store nested objects')],
+    d2q3: [B('switch على المنتج', 'a switch on the product'), B('sort للمنتجات', 'a sort of the products'), B('لوب واحدة على الطلبات', 'one loop over orders')],
+    d3q0: ['["a", 1]', '{ a: 1 }', '[["a"], [1]]'],
+    d3q1: ['Object.keys', 'Object.assign', 'Object.values'],
+    d3q2: ['1', '[1, 2]', '3'],
+    d3q3: [B('تصبح 5', 'becomes 5'), B('تصبح undefined', 'becomes undefined'), B('TypeError', 'TypeError')],
+    d4q0: ["{'a': 1}", '{"a": 1,}', '{a: 1}'],
+    d4q1: ['"{\\"a\\":undefined}"', '"{\\"a\\":null}"', 'undefined'],
+    d4q2: [B('فيه فاصلة زائدة في آخره', 'it has a trailing comma'), B('استخدمت تنصيصاً مفرداً', 'it uses single quotes'), B('كان النص كائناً من الأصل', 'it was already an object')],
+    d4q3: [B('رقم', 'a number'), B('مصفوفة', 'an array'), B('رقم عشري', 'a decimal')],
+    d5q0: [B('يحذف البيانات الناقصة من كل مصدر', 'removes the incomplete data from each source'), B('يرتّب المصادر حسب الأولوية', 'sorts the sources by priority'), B('يحفظ البطاقة في ملف', 'saves the card to a file')],
+    d5q1: [B('تغلب دائماً أي قيمة', 'always beats every value'), B('تحذف الحقل من البطاقة', 'erases the field'), B('توقف عملية الدمج', 'stops the merge')],
+    d5q2: [B('لكي ترتّب المصادر بالاسم', 'to sort the sources by name'), B('لكي تُضبط الأولويات وحدها', 'so priorities set themselves'), B('لكي تغلب القيم الفارغة القيم المملوءة', 'so that empty values can beat filled ones')],
+    d5q3: [B('اشتغل التصدير دون أي رسالة خطأ', 'the export ran without any error'), B('الملف المصدَّر بحجم المصدر نفسه', 'the exported file matches the source size'), B('اشتغلت JSON.parse حتى لو تغيرت القيم', 'JSON.parse ran even if values changed')],
+    t0: ['undefined', '{ b: 1 }', 'TypeError'],
+    t1: ['row.Total (EGP)', 'row.total_egp', 'row.Total["EGP"]'],
+    t2: [B('يحذف الكائن كله', 'deletes the whole object'), B('يجعل قيمة x هي null', 'sets x to null'), B('يجعل o كله undefined', 'sets o to undefined')],
+    t3: ['TypeError', 'null', 'false'],
+    t4: ['3', '1', '4'],
+    t5: ['[["a", 1]]', '"a1"', '["a", 1]'],
+    t6: [B('قيمة a تغلب', 'a’s value wins'), B('TypeError', 'TypeError'), B('يُجمع الاثنان', 'both are added')],
+    t7: ['{ a: 1 }', 'null', 'undefined'],
+    t8: ['{}', 'NaN', '"2026-01-01"'],
+    t9: [B('اطبعه كما هو', 'print it as it is'), B('حوّل التوكن إلى رقم', 'turn the token into a number'), B('طبّق عليه JSON.parse', 'run JSON.parse on it')],
+    t10: [B('صدّق الـ total القادم', 'trust the incoming total'), B('خذ متوسط الاثنين', 'average the two totals'), B('احسبه من أول صنف', 'use the first item')],
+    t11: ['""', 'null', 'undefined']
+  },
+  test: [
+    { q: B('ماذا يطبع هذا الكود: `const o = { id: 7 }; o.city = "Giza"; console.log(JSON.stringify(o));`', 'What does this print: `const o = { id: 7 }; o.city = "Giza"; console.log(JSON.stringify(o));`'), o: ['{"id":7}', '{"city":"Giza"}', '{"id":7,"city":"Giza"}', '{id:7,city:"Giza"}'], a: 2, why: B('الخاصية الجديدة تُضاف إلى الكائن، وJSON.stringify تضع المفاتيح بين علامتي تنصيص.', 'The new property is added to the object, and JSON.stringify puts keys in double quotes.') },
+    { q: B('ماذا يطبع هذا الكود: `const key = "name"; const u = { name: "Hany" }; console.log(u[key], u.key);`', 'What does this print: `const key = "name"; const u = { name: "Hany" }; console.log(u[key], u.key);`'), o: ['Hany undefined', 'Hany Hany', 'undefined Hany', 'name undefined'], a: 0, why: B('الأقواس تستخدم قيمة المتغير key، لكن النقطة تبحث عن خاصية اسمها key.', 'Brackets use the value of the variable key, while the dot looks for a property literally called key.') },
+    { q: B('ماذا يطبع هذا الكود: `const d = { a: 1, b: 2 }; const u = { ...d, b: 5 }; console.log(u.a + u.b, d.b);`', 'What does this print: `const d = { a: 1, b: 2 }; const u = { ...d, b: 5 }; console.log(u.a + u.b, d.b);`'), o: ['3 2', '6 5', '8 2', '6 2'], a: 3, why: B('b الجديدة تغلب في النسخة: 1 + 5 = 6، والأصل d لا يتغير.', 'The later b wins in the copy: 1 + 5 = 6, and the original d is unchanged.') },
+    { q: B('ماذا يطبع هذا الكود: `const { city = "Cairo", name } = { name: "Sara" }; console.log(name, city);`', 'What does this print: `const { city = "Cairo", name } = { name: "Sara" }; console.log(name, city);`'), o: ['Sara undefined', 'Sara Cairo', 'Cairo Sara', 'undefined Cairo'], a: 1, why: B('التفكيك يأخذ بالاسم لا بالترتيب، وتعمل القيمة الافتراضية لأن city غير موجودة.', 'Destructuring matches by name, not order, and the default applies because city is missing.') },
+    { q: B('ماذا يطبع هذا الكود: `const s = JSON.stringify({ n: 1 }); console.log(typeof s, s.n);`', 'What does this print: `const s = JSON.stringify({ n: 1 }); console.log(typeof s, s.n);`'), o: ['object 1', 'string 1', 'string undefined', 'object undefined'], a: 2, why: B('الناتج نص لا كائن، والنص ليس له خاصية n.', 'The result is text, not an object, and a string has no property n.') },
+    { q: B('ماذا يطبع هذا الكود: `const c = {}; for (const x of ["a", "b", "a"]) { c[x] = (c[x] ?? 0) + 1; } console.log(c.a, c.b);`', 'What does this print: `const c = {}; for (const x of ["a", "b", "a"]) { c[x] = (c[x] ?? 0) + 1; } console.log(c.a, c.b);`'), o: ['1 1', '2 1', '3 1', 'NaN NaN'], a: 1, why: B('?? 0 تبدأ العدّ من صفر أول مرة، فتُعدّ a مرتين وb مرة.', '?? 0 starts each count at zero, so a is counted twice and b once.') },
+    { q: B('أكمل السطر لكي تحوّل النص القادم من الـ API إلى كائن: `const data = JSON.___(text);`', 'Complete the line to turn the API text into an object: `const data = JSON.___(text);`'), o: ['parse', 'stringify', 'decode', 'object'], a: 0, why: B('parse من نص إلى كائن، وstringify العكس.', 'parse goes from text to object, and stringify does the reverse.') },
+    { q: B('أكمل السطر لكي تمر على المفاتيح والقيم معاً: `for (const [k, v] of Object.___(order)) { console.log(k, v); }`', 'Complete the line to loop over keys and values together: `for (const [k, v] of Object.___(order)) { console.log(k, v); }`'), o: ['keys', 'values', 'fromEntries', 'entries'], a: 3, why: B('entries تُرجع أزواج [مفتاح, قيمة]؛ وfromEntries تفعل العكس.', 'entries returns [key, value] pairs, while fromEntries does the reverse.') },
+    { q: B('تقرأ `res.data.user.email` وأحياناً يتعطل السكربت بـ TypeError لأن user غير موجود. ماذا تكتب؟', 'You read `res.data.user.email` and the script sometimes crashes with a TypeError because user is missing. What do you write?'), o: ['res?.data.user.email', 'res.data?.user.email', 'res.data.user.email ?? ""', 'res.data.user?.email'], a: 3, why: B('?. يجب أن تأتي بعد user نفسه لأنه هو الناقص؛ و?? وحدها لا تمنع الـ TypeError.', 'The ?. must come right after user, since user is what is missing; ?? on its own does not prevent the TypeError.') },
+    { q: B('كتبت `const backup = order;` ثم غيّرت `order.total` فتغيرت النسخة الاحتياطية أيضاً. لماذا؟', 'You wrote `const backup = order;`, then changed `order.total`, and the backup changed too. Why?'), o: [B('الاسمان يشيران إلى الكائن نفسه، لا يوجد نسخ', 'both names point to the same object; nothing was copied'), B('const تجعل المتغيرين يتحدّثان معاً تلقائياً', 'const keeps the two variables synchronised automatically'), B('الخاصية total مشتركة بين كل الكائنات', 'the property total is shared by all objects'), B('يجب استخدام let لكي تكون النسخة منفصلة', 'let is needed for the copy to be separate')], a: 0, why: B('التعيين ينسخ المرجع فقط؛ استخدم { ...order } أو structuredClone.', 'Assignment copies only the reference; use { ...order } or structuredClone.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log(JSON.stringify(Object.keys({ b: 2, a: 1 })));`', 'What does this print: `console.log(JSON.stringify(Object.keys({ b: 2, a: 1 })));`'), o: ['["a","b"]', '["b","a"]', '[2,1]', '{"b":2,"a":1}'], a: 1, why: B('Object.keys تُرجع أسماء الخصائص بترتيب إضافتها، لا أبجدياً.', 'Object.keys returns property names in insertion order, not alphabetically.') },
+    { q: B('لديك سجل عميل فيه كلمة سر وتريد إرساله إلى نظام آخر. ما التصرف الصحيح؟', 'A customer record holds a password and you need to send it to another system. What is right?'), o: [B('ترسل الكائن كله لأن JSON يشفّر كلمات السر', 'send the whole object because JSON encrypts passwords'), B('تغيّر اسم الخاصية من password إلى pw', 'rename the property from password to pw'), B('تبني كائناً جديداً بالحقول المطلوبة فقط', 'build a new object with only the needed fields'), B('تحوّل السجل إلى نص بـ stringify مرتين', 'turn the record into text by calling stringify twice')], a: 2, why: B('اختيار الحقول المسموحة أكثر أماناً من محاولة إخفاء الباقي.', 'Picking the allowed fields is safer than trying to hide the rest.') }
+  ]
+};

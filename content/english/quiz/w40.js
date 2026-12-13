@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['We apologise for any inconvenience this may have caused you and your business.', 'These things happen with software, so please do not worry too much about it.', 'I understand.'],
+    d1q1: ['wait until it is fixed, then reply', 'say nothing until you know the whole cause', 'send a final fix time you are not sure of'],
+    d1q2: ['We can’t do that until next month.', 'As per our policy, this is not possible at the moment.', 'Unfortunately there is nothing we can do about this.'],
+    d2q0: ['Please calm down so we can talk properly.', 'That’s not my fault, the other system did it.', 'Why are you shouting at me about this?'],
+    d2q1: ['I’m sorry if you feel that way about it.', 'Mistakes happen to everyone, so let’s just move on.', 'We’re sorry for any inconvenience that may have been caused to you by this.'],
+    d2q2: ['reply at once while you are angry', 'forward it to the whole team', 'ignore it until the client calms down alone'],
+    d3q0: ['on the delivery day itself', 'after the delivery', 'when the client asks about the project'],
+    d3q1: ['in the very last line', 'in an attached file', 'after a long introduction that prepares them'],
+    d3q2: ['Nothing really went wrong this time.', 'It was your fault for not testing it.', 'Don’t worry at all, this delay will honestly not matter to you or your customers.'],
+    d4q0: ['No.', 'Maybe, let’s see how things go, I’m not sure.', 'I will try my best to do it, although I honestly already know that I can’t.'],
+    d4q1: ['only after problems happen', 'never, they stay unsaid', 'at the end, with the last invoice'],
+    d4q2: ['refuse to carry on', 'agree and keep quiet', 'do what you think is right without telling them'],
+    d5q0: ['casual and funny', 'emotional', 'warm, flexible and open to any reading'],
+    d5q1: ['defensive', 'cold and formal with no feeling', 'cheerful to lighten things up'],
+    d5q2: ['a bank account for projects', 'a list of single words only', 'fixed replies sent unchanged to anyone'],
+    t0: ['Tell me your budget first.', 'Hurry, I have another call soon.', 'OK, I will now explain our company and services.'],
+    t1: ['What is your budget?', 'Budget? Tell me the number, please.', 'Would you mind to tell me what is the budget that you have for it?'],
+    t2: ['a duty that must be done', 'a ban', 'something that will surely happen'],
+    t3: ['The client likes it.', 'The system looks good to everyone and works well.', 'The Provider does the best work possible.'],
+    t4: ['Fine, whatever you say.', 'No, never. That is my price.', 'OK, I will take thirty percent off the price for you today.'],
+    t5: ['it needs no reference', 'send it by WhatsApp only', 'leave the due date empty'],
+    t6: ['Final warning! Pay today.', 'Pay now or I will stop everything.', 'I am very disappointed that you did not pay.'],
+    t7: ['Please wait.', 'It will be fixed when it is fixed.', 'I will reply to you when I have some free time next week.'],
+    t8: ['Sorry if you feel upset about it.', 'Things happen, the system failed this time.', 'We sincerely apologise for any inconvenience this situation may have caused.'],
+    t9: ['late and vague', 'hidden until delivery day', 'with a long preamble and the news last'],
+    t10: ['a long, detailed excuse', 'silence', 'a "maybe" that leaves them hanging'],
+    t11: ['argue back just as hard', 'hang up the call', 'correct their tone before anything else']
+  },
+  test: [
+    { q: B('في رد الدعم، ما الشيء الناقص: «Thanks, I see it’s frustrating. Odoo rejected 12 invoices. I re-sent them.»؟', 'What is missing: "Thanks, I see it’s frustrating. Odoo rejected 12 invoices. I re-sent them."?'), o: [B('الخطوة القادمة وموعدها', 'the next step and its time'), B('التعاطف مع العميل', 'empathy for the client'), B('وصف ما حدث', 'what happened'), B('ما تم فعله', 'what was done')], a: 0, why: B('ينقصه «Next»: ماذا ستفعل ومتى.', 'It lacks "Next": what you will do and by when.') },
+    { q: B('قلت «سأرسل تحديثاً الساعة ٢» ولا جديد. ماذا تفعل؟', 'You promised an update at 2 pm and there is no news. What do you do?'), o: [B('تنتظر حتى يكون هناك جديد', 'Wait until there is news'), B('تقول إنها حُلّت', 'Say it is solved'), B('ترسل التحديث في موعده مع ذلك', 'Send the update on time anyway'), B('تنتظر أن يسأل العميل', 'Wait for the client to ask')], a: 2, why: B('follow through: التحديث في موعده حتى من غير جديد.', 'Follow through: send the update on time even with no news.') },
+    { q: B('تستخدم canned response لسؤال متكرر. ما الذي يجب أن تفعله؟', 'You use a canned response for a common question. What must you do?'), o: [B('ترسله كما هو من أجل السرعة', 'Send it as it is, to be fast'), B('تخصصه باسم العميل وتفصيلة من رسالته', 'Add their name and a detail from their message'), B('تكتبه بالحروف الكبيرة', 'Write it in capital letters'), B('تضيف «As per our policy» في أوله', 'Start it with "As per our policy"')], a: 1, why: B('القالب البارد يظهر، والتخصيص يُشعر العميل بأنه مهم.', 'A cold template shows; personal details make the client feel valued.') },
+    { q: B('أيّ جملة فيها take ownership؟', 'Which sentence takes ownership?'), o: ['The system failed again, unfortunately.', 'Maybe the update was not tested by anyone.', 'You should have told us about the codes.', 'I should have tested the tax codes first.'], a: 3, why: B('«I should have» = المسؤولية عليّ.', '"I should have" accepts the responsibility.') },
+    { q: B('عميل يشتم في رسالة. أيّ رد يضع حداً بهدوء؟', 'A client writes insults. Which reply sets a limit calmly?'), o: ['I want to help, and it is easier if we stay respectful.', 'Stop it. I will not work with rude people like you.', 'Fine, say whatever you want, I do not care.', 'You are right, I am useless. Very sorry again.'], a: 0, why: B('حد واضح مع الاستعداد للمساعدة.', 'A clear limit that still offers help.') },
+    { q: B('بعد مكالمة غاضبة اتفقتم على خطوات. ماذا تفعل؟', 'After an angry call you agreed on steps. What next?'), o: [B('تنسى الموضوع وتبدأ من جديد', 'Forget it and start fresh'), B('ترسل بريداً بالملخص والخطوات', 'Email a summary of the steps'), B('تنتظر أن يكتب العميل الملخص', 'Wait for the client to write it'), B('تحكي للفريق فقط', 'Tell your team only')], a: 1, why: B('الملخص المكتوب يثبّت الاتفاق.', 'A written summary fixes what was agreed.') },
+    { q: B('أيّ بداية مناسبة لإشعار تأخير؟', 'Which opening suits a delay notice?'), o: ['I hope you are well. Let me first tell you about our week.', 'Everything is perfect, apart from one tiny thing maybe.', 'I need to let you know it will be ready on the 23rd, not the 16th.', 'You will not be happy, but you cannot do anything.'], a: 2, why: B('الخبر في أول جملة وبالتاريخ.', 'The news and the date come in the first sentence.') },
+    { q: B('«Going forward, we will submit templates a week early.» ماذا تفعل بها؟', 'What does "Going forward, we will submit templates a week early." do?'), o: [B('تعتذر عما فات', 'apologises for the past'), B('تؤجل الحملة أسبوعاً', 'delays the campaign a week'), B('تلوم العميل', 'blames the client'), B('تقول ما الذي سيتغير بعد ذلك', 'says what will change from now on')], a: 3, why: B('going forward = من الآن فصاعداً.', '"Going forward" means from now on.') },
+    { q: B('أرسل العميل رسالة واتساب في ١١ ليلاً بفكرة جديدة، والحدود متفق عليها. كيف ترد؟', 'A client sends a new idea by WhatsApp at 11 pm, against your agreed hours. How do you reply?'), o: ['Thanks! I’ll look at it tomorrow and send an estimate.', 'Why are you messaging me at this hour?', 'OK, I’m starting on it right now.', 'I do not read messages like this.'], a: 0, why: B('لطيف ويحافظ على الحد.', 'Kind, and it keeps the boundary.') },
+    { q: B('في خلاف على حذف staging، أيّ جملة فيها common ground؟', 'In a disagreement about skipping staging, which line finds common ground?'), o: ['Skipping staging is a very bad idea, honestly.', 'We both want invoices never to break.', 'It is your money, so it is your problem.', 'I have more experience, so trust me.'], a: 1, why: B('تبدأ من هدف مشترك.', 'It starts from a shared goal.') },
+    { q: B('أيّ ترتيب صحيح لرحلة العميل؟', 'Which order fits the client journey?'), o: [B('فاتورة ← عقد ← مكالمة اكتشاف', 'invoice, contract, discovery call'), B('عقد ← عرض سعر ← مكالمة اكتشاف', 'contract, quote, discovery call'), B('مكالمة اكتشاف ← عرض سعر ← عقد', 'discovery call, quote, contract'), B('تذكير ← فاتورة ← عرض سعر', 'reminder, invoice, quote')], a: 2, why: B('الاكتشاف أولاً، وبعده السعر، وبعده العقد.', 'Discovery comes first, then the price, then the contract.') },
+    { q: B('وجدت جملة جيدة في بريد من عميل. ماذا تفعل بها؟', 'You see a good sentence in a client’s email. What do you do with it?'), o: [B('تنساها لأن استخدامها غش', 'Forget it, as reusing it is cheating'), B('تنسخ البريد كله وترسله إلى عميل آخر', 'Copy the whole email to another client'), B('تحفظها عن ظهر قلب ولا تغيّرها أبداً', 'Memorise it and never change it'), B('تضيفها إلى الـ phrase bank تحت موقفها', 'Add it to your phrase bank under its situation')], a: 3, why: B('بنك الجمل يُنظَّم بالموقف ويُعدَّل.', 'A phrase bank is sorted by situation and adapted.') }
+  ]
+};

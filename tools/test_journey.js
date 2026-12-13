@@ -12,6 +12,12 @@ assert.strictEqual(J.L(null), '');
 
 assert.strictEqual(J.rules.testId(1), 'w01-test');
 assert.strictEqual(J.rules.testId(12), 'w12-test');
+assert.strictEqual(J.drawTest(30, [], 1).length, 12);
+assert.strictEqual(new Set(J.drawTest(30, [], 1)).size, 12);
+assert.ok(J.drawTest(24, [{ qs: J.drawTest(24, [], 5) }], 9).every(i => !J.drawTest(24, [], 5).includes(i)));   // unseen first
+assert.strictEqual(J.rules.retryAt([{ score: 1, total: 12, at: 5 }]), 0);
+assert.strictEqual(J.rules.retryAt([{ score: 1, total: 12, at: 5 }, { score: 2, total: 12, at: 9 }]), 9 + J.rules.WAIT);
+assert.strictEqual(J.rules.retryAt([{ score: 12, total: 12, at: 5 }, { score: 2, total: 12, at: 9 }]), 0);
 assert.strictEqual(J.rules.weekPassed([{ score: 6, total: 10 }, { score: 7, total: 10 }]), true);
 assert.strictEqual(J.rules.weekPassed([{ score: 69, total: 100 }]), false);
 assert.strictEqual(J.rules.weekPassed([]), false);
@@ -70,6 +76,11 @@ assert.notDeepStrictEqual(a1, b1);
 assert.strictEqual(new Set(a1).size, 20);
 [1, 2, 3, 4].forEach(n => assert.strictEqual(a1.filter(id => id.startsWith('w0' + n)).length, 5));
 assert.strictEqual(J.drawExam('n8n', 12, 7).length, 48);
+// questions already met come last, so an exam is made of new ones while a week has enough of them
+{ const seen = J.seenQuestions({ answers: { qw01d1_0: 0 }, tests: { 'w01-test': [{ qs: [0, 1] }], 'm1-exam': [{ qs: ['w02t3'] }] } });
+  assert.deepStrictEqual(Object.keys(seen).sort(), ['w01d1q0', 'w01t0', 'w01t1', 'w02t3']);
+  const first = J.drawExam('n8n', 1, 42), all = {}; first.forEach(i => all[i] = 1);
+  assert.ok(J.drawExam('n8n', 1, 42, all).every(i => !all[i])); }
 assert.strictEqual(J.drawExam('n8n', 6, 7).length, 20);
 assert.deepStrictEqual(J.span('n8n'), { weeks: 48, months: 12, days: 288 });
 assert.strictEqual(J.question('n8n', 'w03t5').q, '3-t-5');

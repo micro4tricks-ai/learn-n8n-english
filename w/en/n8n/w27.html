@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 27: Reliability: retries, idempotency and dead-letter queues · n8n automation</title>
+<meta name="description" content="Build systems that keep working when the network drops or a service goes down: know the kinds of failure, retry wisely, never repeat actions, quarantine messages that break things, and stop calling a dead service until it recovers.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w27.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w27.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w27.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w27.html">
+<meta property="og:title" content="Week 27: Reliability: retries, idempotency and dead-letter queues · n8n automation">
+<meta property="og:description" content="Build systems that keep working when the network drops or a service goes down: know the kinds of failure, retry wisely, never repeat actions, quarantine messages that break things, and stop calling a dead service until it recovers.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w27.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w27.html" hreflang="ar" lang="ar">العربية</a></nav>
+<h1>Week 27: Reliability: retries, idempotency and dead-letter queues</h1>
+<p>Build systems that keep working when the network drops or a service goes down: know the kinds of failure, retry wisely, never repeat actions, quarantine messages that break things, and stop calling a dead service until it recovers.</p>
+<p><a class="link-btn" href="../../../n8n.html#journey?w=27">Start this week in the app</a></p>
+<section><h2>Day 1: Failure modes and timeouts</h2><p>Classify any failure and know the right response.</p><ul><li>Four families</li><li>Every request has a timeout</li><li>Cascading failure</li></ul></section>
+<section><h2>Day 2: Retrying wisely</h2><p>Retry with growing gaps and randomness, and respect a service asking you to wait.</p><ul><li>Exponential backoff</li><li>Jitter: a little randomness</li><li>Retry-After and a custom loop</li></ul></section>
+<section><h2>Day 3: Idempotency in practice</h2><p>Any step may repeat without causing its effect twice.</p><ul><li>Idempotency keys for APIs</li><li>A «done before» table</li><li>At least once, not exactly once</li></ul></section>
+<section><h2>Day 4: Quarantine and replay (DLQ)</h2><p>Messages that break things are isolated, and replayed safely after the fix.</p><ul><li>The poison message</li><li>The DLQ table</li><li>The replay tool</li></ul></section>
+<section><h2>Day 5: Circuit breakers and graceful degradation</h2><p>Stop hitting a dead service, and give the best service possible until it returns.</p><ul><li>The circuit breaker</li><li>Graceful degradation</li><li>Health checks and a status page</li></ul></section>
+<section><h2>Day 6: Week review and project</h2><p>A system that survives real failures.</p></section>
+<nav><a href="w26.html">Previous week</a> <a href="w28.html">Next week</a></nav>
+</main>
+</body>
+</html>

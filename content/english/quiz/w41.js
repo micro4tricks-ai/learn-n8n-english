@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['Let’s kick off it.', 'Let’s kick it on.', 'Let’s kick it of.'],
+    d1q1: ['cancel the project', 'go back to the older version', 'release to everyone at once untested'],
+    d1q2: ['start quickly', 'test it', 'shut it down today with no warning'],
+    d2q0: ['draw a line', 'agree', 'confirm it is the cause'],
+    d2q1: ['it is getting hot', 'it is finished', 'it has grown far more complex'],
+    d2q2: ['press', 'ignore', 'postpone'],
+    d3q0: ['cheap food', 'old bugs', 'the hardest and biggest tasks'],
+    d3q1: ['I don’t have the budget', 'I am not allowed', 'I do not have the skill for this kind of work'],
+    d3q2: ['hand the task over to Sara', 'keep calling Sara', 'take Sara off the emails'],
+    d4q0: ['works after a paid upgrade', 'still not unpacked', 'needs much setup before it works'],
+    d4q1: ['work on a farm', 'a haircut', 'putting off the main task out of boredom'],
+    d4q2: ['an off the shelf tool', 'a off-the-shelf tool', 'an off-the-shelfed tool'],
+    d5q0: ['I played a sport', 'I lost a file', 'I quit the whole project'],
+    d5q1: ['a discount', 'a contract', 'a small step that helps close it'],
+    d5q2: ['use as many idioms as you can', 'use sports idioms', 'write very long formal sentences'],
+    t0: ['Roll out it next week.', 'Out roll it next week.', 'Roll out them next week.'],
+    t1: ['log out', 'leave the job', 'sign for your salary'],
+    t2: ['lift something up', 'cancel it', 'finish it before its time'],
+    t3: ['cry', 'write down notes', 'create a new environment'],
+    t4: ['reset it to zero', 'ignore it', 'step back and view it all'],
+    t5: ['remove detail', 'cook food', 'approve it formally'],
+    t6: ['a large image file', 'a poster', 'all the small details'],
+    t7: ['drive in circles', 'refuse', 'close the topic for good'],
+    t8: ['the outer cover of the device', 'hidden bugs only', 'how the screen looks'],
+    t9: ['a security hole', 'a pet animal', 'a problem solved fast'],
+    t10: ['design rounded buttons', 'save money wisely', 'shorten meetings to save the team’s time'],
+    t11: ['It is just a minor update.', 'It is fun to use, like a game.', 'It only changes how it looks.']
+  },
+  test: [
+    { q: B('أيّ جملة فيها phrasal verb مفصول بشكل صحيح؟', 'Which sentence separates the phrasal verb correctly?'), o: ['We’ll kick off it on Monday.', 'We’ll the project kick off on Monday.', 'We’ll kick the project off on Monday.', 'We’ll kick on the project off Monday.'], a: 2, why: B('يمكن أن يأتي المفعول بين الفعل والـ particle.', 'The object can go between the verb and the particle.') },
+    { q: B('تقلصت الميزانية فستصغر المرحلة الثانية. أيّ فعل؟', 'The budget was cut, so phase two will get smaller. "We’ll have to ___ phase two."'), o: ['scale back', 'ramp up', 'roll out', 'sign off'], a: 0, why: B('scale back = تقليل الحجم أو الطموح.', '"Scale back" means reduce the size or ambition.') },
+    { q: B('ستأخذ إجازة وسيتولى زميلك طابور الدعم. ماذا تقول؟', 'You are going on leave and a colleague takes your support queue. What do you say?'), o: ['I’ll tear down the queue to Omar.', 'I’ll hand off the queue to Omar.', 'I’ll carry over the queue to Omar.', 'I’ll phase out the queue to Omar.'], a: 1, why: B('hand off = تسليم العمل لغيرك.', '"Hand off" means pass work to someone else.') },
+    { q: B('«We’ve ruled out the network.» ما معناها؟', 'What does "We’ve ruled out the network." mean?'), o: [B('الشبكة هي السبب', 'the network is the cause'), B('ما زلنا نفحص الشبكة', 'we are still checking the network'), B('أصلحنا الشبكة', 'we repaired the network'), B('الشبكة ليست هي السبب', 'the network is not the cause')], a: 3, why: B('rule out = استبعاد احتمال.', '"Rule out" means exclude a possibility.') },
+    { q: B('«I’ll get back to you by Thursday.» ما معناها؟', 'What does "I’ll get back to you by Thursday." mean?'), o: [B('سأعود إلى المكتب يوم الخميس', 'I will return to the office on Thursday'), B('سأرد عليك قبل يوم الخميس أو فيه', 'I will reply to you by Thursday'), B('سأعيد إليك المال يوم الخميس', 'I will repay you on Thursday'), B('سأكلمك بعد الخميس', 'I will call you after Thursday')], a: 1, why: B('get back to = الرد لاحقاً، و by = في موعد أقصاه.', '"Get back to" means reply later; "by" sets the latest time.') },
+    { q: B('«Sorry, I was out of the loop.» ما معناها؟', 'What does "Sorry, I was out of the loop." mean?'), o: [B('لم أكن أتابع المستجدات', 'I had not been kept informed'), B('الكود الخاص بي وقع في loop', 'my code was stuck in a loop'), B('تركت الشركة', 'I left the company'), B('لم أكن موافقاً على القرار', 'I did not agree with the decision')], a: 0, why: B('out of the loop = ليس على علم.', '"Out of the loop" means not informed.') },
+    { q: B('في اجتماع ظهر موضوع جانبي. أيّ جملة تؤجله؟', 'A side topic comes up in a meeting. Which line postpones it?'), o: ['Let’s drill down into it now.', 'Let’s kick it off right away.', 'Let’s park it and circle back later.', 'Let’s rule it out for good.'], a: 2, why: B('park it = أجّله، و circle back = ارجع إليه.', '"Park it" postpones; "circle back" returns to it.') },
+    { q: B('«Retries work out of the box.» ماذا تعني للمستخدم؟', 'What does "Retries work out of the box." mean for the user?'), o: [B('يجب أن يشتري إضافة', 'they must buy an add-on'), B('يجب أن يكتب كوداً للإعادة', 'they must write retry code'), B('يجب أن يفعّلها من الإعدادات', 'they must switch it on in settings'), B('لا يحتاج إلى ضبط شيء', 'they do not need to set anything up')], a: 3, why: B('تعمل من غير إعداد.', 'It works with no setup.') },
+    { q: B('تستخدم منتج شركتك بنفسك قبل العملاء. ما اسم هذا؟', 'You use your own company’s product before customers do. What is this called?'), o: ['yak shaving', 'dogfooding', 'cutting corners', 'doubling down'], a: 1, why: B('dogfooding = أن تستخدم منتجك.', 'Dogfooding is using your own product.') },
+    { q: B('«With the guide, new clients hit the ground running.» ما معناها؟', 'What does "With the guide, new clients hit the ground running." mean?'), o: [B('يبدؤون بقوة من أول يوم', 'they start strongly from day one'), B('يقعون في مشاكل كثيرة', 'they run into many problems'), B('يهربون من المشروع', 'they run away from the project'), B('ينتهون متأخرين', 'they finish late')], a: 0, why: B('hit the ground running = بداية قوية.', 'It means making a strong start at once.') },
+    { q: B('في documentation لقراء من بلدان مختلفة، أيّ جملة أوضح؟', 'In documentation for international readers, which sentence is clearest?'), o: ['This feature hits it out of the park.', 'This feature is a real slam dunk.', 'This feature saves 10 hours a week.', 'This feature knocks it off the charts.'], a: 2, why: B('معنى مباشر بأرقام من غير تعبيرات ثقافية.', 'A direct meaning with a number and no cultural idiom.') },
+    { q: B('رفض العميل لأنه لا يوجد دعم عربي، وهذا شرط عنده. ماذا تسمي غياب العربية؟', 'A client says no because Arabic support is missing, which they require. The missing Arabic was a ___.'), o: ['quick win', 'game changer', 'sweet spot', 'deal-breaker'], a: 3, why: B('deal-breaker = شرط لا اتفاق من دونه.', 'A deal-breaker ends the deal if it is not met.') }
+  ]
+};

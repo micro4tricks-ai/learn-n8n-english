@@ -1,0 +1,47 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['the full report with every detail', 'the appendix and its tables', 'only the title line of the report'],
+    d1q1: ['every example in the text', 'the long history of the project', 'all the technical detail exactly as written'],
+    d1q2: ['translate the text into Arabic', 'add details and examples', 'shorten it even if the meaning changes'],
+    d2q0: ['a whole book', 'only links, with no text', 'all the ideas of the week'],
+    d2q1: ['the full text', 'the two-line summary', 'the detailed notes taken during the talk'],
+    d2q2: ['sentences copied from the source', 'highlights only', 'a full word-for-word Arabic translation'],
+    d3q0: ['stop listening', 'write down the title of the last slide', 'wait, because the meeting is over'],
+    d3q1: [B('before class', 'before class'), B('back-end code', 'back-end code'), B('but', 'but')],
+    d3q2: ['every word said in the meeting', 'only the date and who attended', 'your personal opinion of each speaker'],
+    d4q0: [B('«always removes»', '«always removes»'), B('«will definitely reduce»', '«will definitely reduce»'), B('«has no effect on»', '«has no effect on»')],
+    d4q1: ['turning a noun into a verb', 'naming the people in the sentence', 'swapping a word for a synonym'],
+    d4q2: ['using synonyms', 'making sentences shorter', 'changing the sentence order'],
+    d5q0: ['the size of the note', 'who wrote the original source', 'the notes this note links out to'],
+    d5q1: ['deletes old notes', 'collects new articles without revisiting old ones', 'copies text from the source'],
+    d5q2: ['a picture', 'a full Arabic translation', 'the whole original source text'],
+    t0: ['logging tokens is optional', 'logging tokens is recommended', 'logging is discouraged but allowed with a reason'],
+    t1: ['is only an example', 'is the section title', 'explains background and is not binding'],
+    t2: ['first of two', 'last chapter', 'the latest version'],
+    t3: ['the issue is already fixed', 'the project is closed to contributors', 'there are enough PRs already'],
+    t4: ['a new feature', 'a security fix', 'a breaking change'],
+    t5: ['it is finally proven', 'it is false', 'we advise you to do this'],
+    t6: ['a 5% relative rise', '25 points up', 'a 20% relative rise and no points at all'],
+    t7: ['an archive of old reports', 'a reader with a whole free afternoon', 'a developer who needs every code detail'],
+    t8: ['only drawings', 'only quotes', 'one column for the full text'],
+    t9: ['a vote from the team', 'a link only', 'a long explanation of why'],
+    t10: [B('«may help» ← «can help»', '«may help» → «can help»'), B('«may help» ← «might help»', '«may help» → «might help»'), B('«may help» ← «could be useful»', '«may help» → «could be useful»')],
+    t11: ['a whole chapter copied', 'a random list', 'all the meeting notes']
+  },
+  test: [
+    { q: B('«The new cache cut page load from 3 s to 0.8 s.» هذا نوع ملخص:', '«The new cache cut page load from 3 s to 0.8 s.» This kind of summary is a:'), o: ['long summary with headings', 'one-liner', 'full executive summary', 'reading log'], a: 1, why: B('الفكرة كلها في جملة واحدة.', 'The whole idea is in one sentence, so it is a one-liner.') },
+    { q: B('تكتب ملخصاً لمدير. ما الشيء الذي تحذفه غالباً؟', 'You write a summary for a manager. What do you most likely omit?'), o: [B('القرار المطلوب منه', 'the decision you need from the manager'), B('الرقم الأساسي للنتيجة', 'the main result number'), B('المكتبات التي جرّبتها وتركتها', 'the libraries you tried and dropped'), B('حدود الحل', 'the limits of the solution')], a: 2, why: B('لا يحتاج القارئ إلى معرفة التاريخ والمحاولات.', 'The history of attempts is not needed by this reader.') },
+    { q: B('أقصر صياغة صحيحة لـ «In order to deploy, you need a token»:', 'The best shorter version of «In order to deploy, you need a token» is:'), o: [B('«For deploy, you need a token.»', '«For deploy, you need a token.»'), B('«In order for deploying, a token.»', '«In order for deploying, a token.»'), B('«Deploy need token.»', '«Deploy need token.»'), B('«To deploy, you need a token.»', '«To deploy, you need a token.»')], a: 3, why: B('يمكن أن نجعل «In order to» كلمة «To» من غير أن يتغير المعنى.', '«In order to» can become «To» with no change in meaning.') },
+    { q: B('في Cornell notes، كيف تراجع؟', 'How do you review with Cornell notes?'), o: [B('تغطي اليمين وتجيب عن أسئلة اليسار', 'cover the right side and answer the left-side questions'), B('تنسخ الصفحة كلها من جديد', 'copy the whole page again'), B('تقرأ العمود الأيمن بصوت عالٍ فقط', 'just read the right column aloud'), B('تغطي الملخص وتمسح الأسئلة', 'cover the summary and delete the questions')], a: 0, why: B('تختبر ذاكرتك بدلاً من القراءة فقط.', 'You test your memory instead of only rereading.') },
+    { q: B('أيّ عنوان أفضل لـ atomic note؟', 'Which is the best title for an atomic note?'), o: [B('«Notes from Tuesday»', '«Notes from Tuesday»'), B('«Retries need jitter to avoid bursts»', '«Retries need jitter to avoid bursts»'), B('«Everything about distributed systems»', '«Everything about distributed systems»'), B('«Retries»', '«Retries»')], a: 1, why: B('العنوان جملة تقول الفكرة الواحدة.', 'The title is a sentence that states the single idea.') },
+    { q: B('قال المتحدث «To sum up». المتوقع بعدها:', 'A speaker says «To sum up». What comes next?'), o: [B('موضوع جديد تماماً', 'a completely new topic'), B('مثال تفصيلي آخر', 'another detailed example'), B('خلاصة النقاط المهمة', 'a short version of the main points'), B('استراحة', 'a break')], a: 2, why: B('To sum up تمهّد للتلخيص.', '«To sum up» introduces a summary.') },
+    { q: B('في ملاحظاتك: `ship w/o tests`. معناها:', 'Your notes say `ship w/o tests`. It means:'), o: [B('ننشر مع الاختبارات', 'release with the tests'), B('ننشر بعد انتهاء الاختبارات', 'release after the tests finish'), B('ننشر الاختبارات نفسها للعميل', 'deliver the tests to the client'), B('ننشر من غير اختبارات', 'release without tests')], a: 3, why: B('w/o = without، و w/ = with.', '`w/o` means without; `w/` means with.') },
+    { q: B('انتهيت من اجتماع فيه قرارات. متى ترسل الملخص؟', 'A meeting with decisions has just ended. When do you send the summary?'), o: [B('في اليوم نفسه وتطلب تصحيحه إن نقص شيء', 'the same day, asking people to correct anything missing'), B('بعد أسبوع حين تتفرغ', 'a week later, when you have time'), B('فقط إذا طلبه أحد منك', 'only if somebody asks you for it'), B('قبل الاجتماع القادم بخمس دقائق', 'five minutes before the next meeting')], a: 0, why: B('الذاكرة تضعف بسرعة، وأي خطأ يُصلَح مبكراً.', 'Memory fades fast and mistakes get fixed early.') },
+    { q: B('حوّلت «We decided to delay» إلى «The decision to delay». هذا اسمه:', 'You change «We decided to delay» into «The decision to delay». This is:'), o: [B('synonym', 'synonym'), B('nominalisation', 'nominalisation'), B('plagiarism', 'plagiarism'), B('shift in meaning', 'shift in meaning')], a: 1, why: B('الفعل decided أصبح الاسم decision.', 'The verb «decided» became the noun «decision».') },
+    { q: B('الأصل: «Users often forget passwords.» أيّ إعادة صياغة تحافظ على المعنى؟', 'Original: «Users often forget passwords.» Which rewording keeps the meaning?'), o: [B('«Users always forget passwords.»', '«Users always forget passwords.»'), B('«Passwords are never remembered.»', '«Passwords are never remembered.»'), B('«Forgetting passwords is common.»', '«Forgetting passwords is common.»'), B('«A user once forgot a password.»', '«A user once forgot a password.»')], a: 2, why: B('often تعني أنه يحدث كثيراً، لا دائماً ولا مرة واحدة.', '«Often» means frequently: not always and not just once.') },
+    { q: B('لماذا «We investigated the failure» أفضل في بريد عادي من صيغة كلها أسماء؟', 'Why is «We investigated the failure» better in an everyday email than a noun-heavy version?'), o: [B('لأنها أكثر رسمية', 'because it is more formal'), B('لأن الأسماء خطأ نحوي', 'because nouns are grammatically wrong'), B('لأن «We» ممنوعة في التقارير', 'because «We» is not allowed in reports'), B('لأنها أوضح وأسهل في القراءة', 'because it is clearer and easier to read')], a: 3, why: B('كثرة الـ nominalisation تُثقل الكلام.', 'Too much nominalisation makes text heavy.') },
+    { q: B('كتبت ملاحظة ولا يوجد أي رابط بها. ما الخطر؟', 'You write a note and link it to nothing. What is the risk?'), o: [B('ستُنسى', 'it will be forgotten'), B('ستُحذف تلقائياً', 'it will be deleted automatically'), B('لن تستطيع إعطاءها tag', 'you will not be able to tag it'), B('ستُحسب plagiarism', 'it will count as plagiarism')], a: 0, why: B('الملاحظة المعزولة تُنسى.', 'An isolated note gets forgotten; links keep it alive.') },
+    { q: B('في مراجعة يوم الأحد، ماذا تفعل بالكلمات الجديدة؟', 'In your Sunday review, what do you do with new words?'), o: [B('تمسحها لكي تبقى الملاحظات نظيفة', 'delete them so the notes stay clean'), B('تحولها إلى بطاقات Anki', 'turn them into Anki cards'), B('تترجمها وتنساها', 'translate them once and forget them'), B('تضعها في ملف ولا تفتحه مرة أخرى', 'put them in a file you never open')], a: 1, why: B('البطاقات تجعلك تكررها فتثبت.', 'Cards let you repeat them until they stay.') }
+  ]
+};

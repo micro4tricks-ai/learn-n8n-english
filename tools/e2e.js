@@ -113,6 +113,8 @@ const log = (ok, what, extra) => { out.push((ok ? 'PASS ' : 'FAIL ') + what + (e
   if(openBtn){ await openBtn.click(); await page.waitForTimeout(3000); log(await page.$$eval('#workflow .wf-node', l => l.length) > 0, 'a template opens in the viewer'); }
 
   // ---- review
+  // cards come from studied weeks only: mark week 1 of n8n as studied first
+  await page.evaluate(() => localStorage.setItem('journey_n8n_v1', JSON.stringify({ done: { pw01d1_0: true }, answers: { qw01d1_0: 0 }, tests: {} })));
   await page.goto(BASE + 'review.html');
   await page.waitForTimeout(1200);
   await page.click('#today [data-show]');
@@ -173,7 +175,7 @@ const log = (ok, what, extra) => { out.push((ok ? 'PASS ' : 'FAIL ') + what + (e
 
   // ---- phone
   await page.setViewportSize({ width: 390, height: 844 });
-  for(const p of ['index', 'review', 'lab', 'prompts', 'python', 'js', 'tips', 'work']){
+  for(const p of ['index', 'review', 'lab', 'prompts', 'python', 'js', 'tips', 'work', 'errors', 'library']){
     await page.goto(BASE + p + '.html');
     await page.waitForTimeout(700);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

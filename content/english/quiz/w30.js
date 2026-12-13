@@ -1,0 +1,47 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['The user is able to export the report.', 'We will let you export the report later.', 'The report can be exported by the user.'],
+    d1q1: ['they mean exactly the same', 'tone is constant and voice changes with the situation', 'voice is only for spoken content'],
+    d1q2: ['funny, with a joke', 'blaming the user for the mistake', 'excited and cheerful like a welcome page'],
+    d2q0: ['greenlist', 'blocklist', 'greylist'],
+    d2q1: ['it is too long', 'nothing needs to change', 'it is wrong grammar and needs «to» after it'],
+    d2q2: ['it shows rich vocabulary and avoids boredom', 'it is required', 'it is fine if they are all synonyms'],
+    d3q0: ['Set Up The Database', 'SET UP THE DATABASE', 'Set up the Database'],
+    d3q1: ['"Save" in quotes', '`Save` in code font', '_Save_ in italics'],
+    d3q2: ['Install · Configuration · You start', 'Installing · Configure · Started', 'Install · To configure · Starting'],
+    d4q0: ['tutorial', 'explanation', 'reference'],
+    d4q1: ['tutorial', 'explanation', 'how-to guide'],
+    d4q2: ['how-to guide', 'reference', 'tutorial'],
+    d5q0: ['no review is needed any more', 'docs are written only after a release', 'docs are written once and never change'],
+    d5q1: ['compiles the code', 'hosts the documentation website', 'translates the docs into other languages'],
+    d5q2: ['fine', 'always better than no docs', 'exactly the same as having no docs'],
+    t0: ['The user will be able to change the port.', 'Simply change the obvious port.', 'We will be changing the port in `.env`.'],
+    t1: ['playful and light', 'vague, so the reader does not worry', 'excited'],
+    t2: ['boss/worker', 'main/helper server', 'owner/servant'],
+    t3: ['adds clarity', 'is required in every step', 'should be put in brackets'],
+    t4: ['translate the pages', 'count the words on each page', 'use many synonyms'],
+    t5: ['Install The CLI', 'Installing The CLI Tool', 'INSTALL the CLI'],
+    t6: ['**config.json** in bold', '"config.json" in quotes', '_config.json_ in italics'],
+    t7: ['reference', 'explanation', 'how-to guide'],
+    t8: ['tutorial', 'how-to guide', 'explanation'],
+    t9: ['docs live only in Word files', 'there are no docs, the code is enough', 'docs are generated with no review'],
+    t10: ['Docker', 'Postgres', 'ESLint'],
+    t11: ['delete all the docs', 'nobody edits it', 'add new pages and leave the old ones as they are']
+  },
+  test: [
+    { q: B('فريق من 5 يكتبون التوثيق وكل صفحة بأسلوب. أول حل:', 'Five people write the docs and every page sounds different. What is the first fix?'), o: [B('أن يكتب كل شيء شخص واحد فقط', 'let only one person write everything'), B('أن نختار style guide ونلتزم به', 'choose a style guide and follow it'), B('أن نترجم كل الصفحات', 'translate all the pages'), B('أن نقلل عدد الصفحات', 'reduce the number of pages')], a: 1, why: B('الـ style guide يوحّد الكتابة.', 'A style guide makes many writers sound like one.') },
+    { q: B('أيّ جملة بصيغة المضارع ومبنية للمعلوم؟', 'Which sentence uses the present tense and active voice?'), o: [B('«A token will be returned by the API.»', '«A token will be returned by the API.»'), B('«A token was being returned.»', '«A token was being returned.»'), B('«The API returns a token.»', '«The API returns a token.»'), B('«The API would have returned a token.»', '«The API would have returned a token.»')], a: 2, why: B('returns مضارع، والفاعل هو من يقوم بالفعل.', '«Returns» is present tense and the subject does the action.') },
+    { q: B('تكتب رسالة خطأ عند فشل الحفظ. أيّها أفضل؟', 'You write the error message for a failed save. Which is best?'), o: [B('«Oops! You broke it again!»', '«Oops! You broke it again!»'), B('«Error 500.»', '«Error 500.»'), B('«Something bad happened. Obviously retry.»', '«Something bad happened. Obviously retry.»'), B('«We couldn’t save. Check your connection.»', '«We couldn’t save. Check your connection.»')], a: 3, why: B('هادئة ومفيدة وتقول الخطوة القادمة.', 'It is calm, helpful and says what to do next.') },
+    { q: B('شخص غير معروف قام بـ sign in. تكتب:', 'An unknown person signs in. You write:'), o: [B('«When a user signs in, they see the dashboard.»', '«When a user signs in, they see the dashboard.»'), B('«When a user signs in, he sees the dashboard.»', '«When a user signs in, he sees the dashboard.»'), B('«When a user signs in, it sees the dashboard.»', '«When a user signs in, it sees the dashboard.»'), B('«When a user sign in, them see the dashboard.»', '«When a user sign in, them see the dashboard.»')], a: 0, why: B('they لشخص غير معروف.', 'Use «they» for an unknown person.') },
+    { q: B('تستخدم «idempotent» لأول مرة في صفحة للمبتدئين. ماذا تفعل؟', 'You use «idempotent» for the first time on a beginners’ page. What do you do?'), o: [B('تتركها لأن أي شخص يعرفها', 'leave it, because everyone knows it'), B('تعرّفها بجانبها أول مرة', 'define it where it first appears'), B('تكتب «obviously idempotent»', 'write «obviously idempotent»'), B('تستبدلها بكلمة مختلفة في كل مرة', 'use a different word for it each time')], a: 1, why: B('يُعرَّف الـ jargon أول ما يظهر.', 'Define jargon the first time it appears.') },
+    { q: B('«sign in» و«sign-in»: الصحيح:', 'Which use of «sign in» and «sign-in» is right?'), o: [B('«sign-in» فعل و«sign in» اسم', '«sign-in» is the verb and «sign in» is the noun'), B('كلاهما فعل', 'both are verbs'), B('«sign in» فعل و«sign-in» اسم', '«sign in» is the verb and «sign-in» is the noun'), B('كلاهما اسم', 'both are nouns')], a: 2, why: B('كما في الـ word list: sign in (verb), sign-in (noun).', 'As in the word list: sign in (verb), sign-in (noun).') },
+    { q: B('خطوات تثبيت يجب تنفيذها بالترتيب. تستخدم:', 'Installation steps must be done in order. You use:'), o: ['bullet points', 'one long paragraph', 'an unnumbered table', 'numbered steps'], a: 3, why: B('عندما يكون الترتيب مهماً نرقّم الخطوات.', 'Use numbered steps when order matters.') },
+    { q: B('أيّ عنوان يناسب صفحة مفهوم (لا مهمة)؟', 'Which heading suits a concept page (not a task page)?'), o: [B('«Execution data»', '«Execution data»'), B('«Delete execution data»', '«Delete execution data»'), B('«Execution Data And Its Settings»', '«Execution Data And Its Settings»'), B('«How to export execution data»', '«How to export execution data»')], a: 0, why: B('صفحة المفهوم عنوانها اسم، وبـ sentence case.', 'A concept heading uses a noun, in sentence case.') },
+    { q: B('صفحة تبدأ بـ «In this tutorial, you will build…» وفيها جدول بكل الـ parameters وتاريخ التصميم. ماذا تفعل؟', 'A page starts «In this tutorial, you will build…» and also lists every parameter and the design history. What do you do?'), o: [B('تتركها لأن كل شيء في مكان واحد', 'keep it, because everything is in one place'), B('تقسمها إلى صفحات حسب النوع', 'split it into pages by kind'), B('تحذف الجدول نهائياً', 'delete the table for good'), B('تغيّر العنوان إلى Reference', 'retitle it as Reference')], a: 1, why: B('خلط الأنواع يُربك القارئ.', 'Mixing kinds on one page loses the reader.') },
+    { q: B('شخص يعرف الأساسيات ويريد إضافة WhatsApp إلى بوت موجود. يحتاج:', 'A person who knows the basics wants to add WhatsApp to an existing bot. They need a:'), o: ['tutorial', 'reference', 'how-to guide', 'explanation'], a: 2, why: B('هدف محدد لشخص يعرف الأساسيات.', 'A specific goal for someone with the basics is a how-to guide.') },
+    { q: B('PR يضيف خيار retry. المفروض في docs as code:', 'A PR adds a retry option. In docs as code you should:'), o: [B('أن تحدّث التوثيق بعد الإصدار بشهر', 'update the docs a month after the release'), B('أن ترسل التغيير في بريد للفريق فقط', 'only email the change to the team'), B('أن تترك التوثيق للـ linter ليكتبه', 'leave the linter to write the docs'), B('أن تعدّل صفحة الـ reference في الـ PR نفسه', 'update the reference page in the same PR')], a: 3, why: B('الكود والتوثيق يتغيران معاً.', 'Code and docs change together.') },
+    { q: B('`docs/setup.md:12:1  Google.We` من Vale معناها:', 'Vale prints `docs/setup.md:12:1  Google.We`. It means:'), o: [B('السطر 12 فيه مخالفة لقاعدة من دليل الأسلوب', 'line 12 breaks a style-guide rule'), B('يوجد 12 رابطاً معطلاً', 'there are 12 broken links'), B('الملف يحتاج إلى 12 مراجعاً', 'the file needs 12 reviewers'), B('الكود في السطر 12 لا يعمل له compile', 'the code on line 12 does not compile')], a: 0, why: B('Vale يطبق قواعد الأسلوب ويذكر الملف والسطر.', 'Vale applies style rules and reports the file and line.') },
+    { q: B('لماذا نكتب «Applies to: v3.x» على الصفحة؟', 'Why write «Applies to: v3.x» on a page?'), o: [B('لكي لا تُعدَّل الصفحة مرة أخرى', 'so the page is never edited again'), B('لكي يعرف القارئ لأيّ إصدار هي', 'so the reader knows which release it covers'), B('لكي تصبح tutorial', 'so it becomes a tutorial'), B('لكي لا يفحصها Vale', 'so Vale does not check it')], a: 1, why: B('هذا جزء من الـ versioned docs.', 'Readers on other versions need to know it may not apply.') }
+  ]
+};

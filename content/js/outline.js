@@ -13,9 +13,9 @@ JOURNEY.outline({
   { n: 7, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'TypeScript والجودة', en: 'TypeScript and quality' } },
   { n: 8, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'الواجهات المتقدمة', en: 'Advanced front-end' } },
   { n: 9, level: { ar: 'محترف', en: 'Professional' }, title: { ar: 'الباك إند والبيانات', en: 'Back-end and data' } },
-  { n: 10, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الذكاء الاصطناعي والإضافات', en: 'AI and extensions' } },
-  { n: 11, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الأداء والمعمارية والأمان', en: 'Performance, architecture and security' } },
-  { n: 12, level: { ar: 'خبير', en: 'Expert' }, title: { ar: 'الخبير في الإنتاج', en: 'The expert in production' } }
+  { n: 10, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الذكاء الاصطناعي والإضافات', en: 'AI and extensions' } },
+  { n: 11, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الأداء والمعمارية والأمان', en: 'Performance, architecture and security' } },
+  { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الاحتراف في الإنتاج', en: 'Professional work in production' } }
  ],
  weeks: [
   { ar: 'البداية: جافاسكريبت في المتصفح وNode والمتغيرات والأنواع', en: 'Getting started: JavaScript in the browser and Node, variables and types' },
@@ -38,7 +38,7 @@ JOURNEY.outline({
   { ar: 'خوادم HTTP والـ Webhooks بـ Express', en: 'HTTP servers and webhooks with Express' },
   { ar: 'ملفات البيانات: CSV وExcel وPDF في Node', en: 'Data files in Node: CSV, Excel and PDF' },
   { ar: 'Regex ومعالجة النصوص ومشروع الشهر', en: 'Regex, text processing and the month project' },
-  { ar: 'جافاسكريبت في Code node بتاع n8n بعمق', en: 'JavaScript in the n8n Code node in depth' },
+  { ar: 'جافاسكريبت في Code node في n8n بعمق', en: 'JavaScript in the n8n Code node in depth' },
   { ar: 'أتمتة Google بـ Apps Script', en: 'Automating Google with Apps Script' },
   { ar: 'أتمتة المتصفح بـ Playwright', en: 'Browser automation with Playwright' },
   { ar: 'الـ Scraping بـ Node ومشروع الشهر', en: 'Scraping with Node and the month project' },
@@ -48,7 +48,7 @@ JOURNEY.outline({
   { ar: 'جودة الكود: ESLint وPrettier وسير عمل Git ومشروع الشهر', en: 'Code quality: ESLint, Prettier, Git workflows and the month project' },
   { ar: 'CSS المتقدم: المتغيرات والحركة والميزات الحديثة', en: 'Advanced CSS: variables, animation and modern features' },
   { ar: 'إمكانية الوصول والأداء في الواجهة', en: 'Accessibility and front-end performance' },
-  { ar: 'مكوّنات واجهة من غير Framework', en: 'UI components without a framework' },
+  { ar: 'مكوّنات واجهة دون Framework', en: 'UI components without a framework' },
   { ar: 'مقدمة React ومشروع الشهر', en: 'An introduction to React and the month project' },
   { ar: 'قواعد البيانات من Node: SQL وPostgres', en: 'Databases from Node: SQL and Postgres' },
   { ar: 'الصلاحيات والأمان في الـ APIs: JWT وOAuth', en: 'Auth and API security: JWT and OAuth' },

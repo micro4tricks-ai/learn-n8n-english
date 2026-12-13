@@ -10,7 +10,7 @@
  * Texts are {ar, en}; a plain string is used as is (code, English examples). See docs/ARCHITECTURE.md. */
 (function(){
   var S = window.SITE;
-  var list = [], types = {}, pending = [];
+  var list = [], types = {}, pending = [], ready = [];
   // more items or categories for a section defined in another file (any load order): SECTIONS.extend(page, id, { cats, items })
   function applyPending(){
     pending = pending.filter(function(e){
@@ -25,6 +25,8 @@
     add: function(sec){ list.push(sec); return sec; },
     extend: function(page, id, more){ pending.push({ page: page, id: id, more: more || {} }); },
     type: function(name, fn){ types[name] = fn; },
+    // runs when the page's sections are in place (a page script that fills them: n8n-app.js, english-app.js)
+    ready: function(fn){ ready.push(fn); },
     all: function(page){ applyPending(); return list.filter(function(s){ return !page || s.page === page; }).sort(function(a, b){ return (a.order || 0) - (b.order || 0); }); }
   };
   var B = S.B, L = S.L, esc = S.esc;
@@ -35,9 +37,10 @@
     var page = main.getAttribute('data-page'), secs = X.all(page), nav = document.getElementById('snav');
     var info = (S.pages || []).filter(function(p){ return p.id === page; })[0], head = document.getElementById('pageHead');
     if(info){
-      document.title = L(info.title) + ' · ' + B('رحلة المبرمج', 'Developer Journey');
+      // a page may name itself in full (`name`) and have a longer line under the heading (`sub`)
+      document.title = info.name ? L(info.name) : L(info.title) + ' · ' + B('رحلة المبرمج', 'Developer Journey');
       if(head) head.innerHTML = '<div><span class="brand-tag mono">learn/' + esc(page) + (info.tag ? ' ' + esc(info.tag) : '') + '</span>' +
-        '<h1>' + esc(info.icon || '') + ' ' + esc(L(info.h1 || info.title)) + '</h1>' + (info.desc ? '<p class="sub">' + esc(L(info.desc)) + '</p>' : '') + '</div>' +
+        '<h1>' + esc(info.icon || '') + ' ' + esc(L(info.h1 || info.title)) + '</h1>' + (info.sub || info.desc ? '<p class="sub">' + esc(L(info.sub || info.desc)) + '</p>' : '') + '</div>' +
         '<div class="stat-cards" id="pageStats"></div>';
     }
     if(nav) nav.innerHTML = secs.map(function(s){ return '<a href="#' + s.id + '">' + esc(L(s.nav || s.title)) + '</a>'; }).join('');
@@ -53,8 +56,9 @@
       // drawn on its first opening, unless marked eager (it listens to another section)
       if(fn){ if(s.eager) fn(body, s); else S.whenOpen(s.id, function(){ fn(body, s); }); } else body.innerHTML = '<p class="lock-note">Unknown section type: ' + esc(s.type) + '</p>';
     });
-    // one discussion per tool page
-    if(S.commentsHtml && info){ var talk = document.createElement('div'); talk.className = 'page-talk'; talk.innerHTML = S.commentsHtml('page-' + page, L(info.title)); main.appendChild(talk); }
+    // one discussion per tool page (`talk: false`: the page has its own, one per journey week)
+    if(S.commentsHtml && info && info.talk !== false){ var talk = document.createElement('div'); talk.className = 'page-talk'; talk.innerHTML = S.commentsHtml('page-' + page, L(info.title)); main.appendChild(talk); }
+    ready.forEach(function(fn){ fn(); });
   };
 
   // ---------- helpers shared by the types ----------
@@ -78,6 +82,13 @@
   X.lvl = lvl;
   function favKey(sec, it){ return sec.id + ':' + it.id; }
   function isFav(sec, it){ var f = S.get('fav')[favKey(sec, it)]; return !!(f && !f.del); }
+
+  // ---------- text: headed blocks of small markdown (policy, about, changelog) ----------
+  X.type('text', function(el, sec){
+    el.innerHTML = '<div class="prose">' + (sec.items || []).map(function(it){
+      return (it.h ? '<h3>' + esc(L(it.h)) + '</h3>' : '') + S.md(it.body);
+    }).join('') + '</div>';
+  });
 
   // ---------- cards ----------
   X.type('cards', function(el, sec){
@@ -121,7 +132,7 @@
           h += '<pre tabindex="0" class="md-code" dir="' + (it.rtl ? 'rtl' : 'ltr') + '"><code>' + esc(X.fill(code, v)) + '</code></pre>' +
             '<div class="jr-actions"><button type="button" class="copy-btn" data-copy>' + B('نسخ', 'Copy') + '</button>' +
             (sec.saveLabel ? '<button type="button" class="ghost-btn" data-save>' + esc(L(sec.saveLabel)) + '</button>' : '') +
-            (names.length ? '<span class="sub-note">' + esc(B('املا الخانات والبرومبت بيتملي لوحده قبل النسخ.', 'Fill the boxes and the text updates before you copy.')) + '</span>' : '') + '</div>';
+            (names.length ? '<span class="sub-note">' + esc(B('املأ الخانات ليمتلئ البرومبت تلقائياً قبل النسخ.', 'Fill the boxes and the text updates before you copy.')) + '</span>' : '') + '</div>';
         }
       }
       if(it.tip) h += '<div class="ex-tip">💡 ' + S.inline(it.tip) + '</div>';
@@ -134,8 +145,8 @@
       var items = (sec.items || []).filter(match);
       count.textContent = B(items.length + ' من ' + sec.items.length, items.length + ' of ' + sec.items.length);
       var rest = items.length - shown;
-      grid.innerHTML = items.length ? items.slice(0, shown).map(card).join('') : '<p class="sub-note">' + esc(tab === 'fav' ? B('لسه ما علّمتش على حاجة ⭐.', 'Nothing starred yet ⭐.') : B('مفيش نتايج.', 'No results.')) + '</p>';
-      if(rest > 0) grid.insertAdjacentHTML('beforeend', '<button type="button" class="ghost-btn more-cards" data-more>' + esc(B('اعرض كمان ' + Math.min(rest, PAGE) + ' (فاضل ' + rest + ')', 'Show ' + Math.min(rest, PAGE) + ' more (' + rest + ' left)')) + '</button>');
+      grid.innerHTML = items.length ? items.slice(0, shown).map(card).join('') : '<p class="sub-note">' + esc(tab === 'fav' ? B('لم تضع ⭐ على شيء بعد.', 'Nothing starred yet ⭐.') : B('لا توجد نتائج.', 'No results.')) + '</p>';
+      if(rest > 0) grid.insertAdjacentHTML('beforeend', '<button type="button" class="ghost-btn more-cards" data-more>' + esc(B('اعرض المزيد ' + Math.min(rest, PAGE) + ' (بقي ' + rest + ')', 'Show ' + Math.min(rest, PAGE) + ' more (' + rest + ' left)')) + '</button>');
     }
     function item(id){ return (sec.items || []).filter(function(x){ return x.id === id; })[0]; }
     el.addEventListener('click', function(e){
@@ -175,7 +186,7 @@
     function done(it){ var d = S.get('done')[sec.id + ':' + it.id]; return !!(d && !d.del); }
     function paint(){
       var n = (sec.items || []).filter(done).length;
-      el.innerHTML = '<p class="progress-txt">' + esc(B('خلّصت ' + n + ' من ' + sec.items.length, 'Done ' + n + ' of ' + sec.items.length)) + '</p>' +
+      el.innerHTML = '<p class="progress-txt">' + esc(B('أتممت ' + n + ' من ' + sec.items.length, 'Done ' + n + ' of ' + sec.items.length)) + '</p>' +
         '<div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(n / sec.items.length * 100) + '%"></div></div>' +
         '<div class="lesson-list">' + sec.items.map(function(it, i){
           var d = done(it);
@@ -185,7 +196,7 @@
             (it.example ? '<pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(L(it.example)) + '</code></pre>' : '') +
             (it['try'] ? '<div class="challenge"><b>' + esc(B('جرّب بنفسك:', 'Try it:')) + '</b> ' + S.md(it['try']) + '</div>' : '') +
             (it.links ? '<div class="md-links">' + it.links.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.t)) + ' ↗</a>'; }).join('') + '</div>' : '') +
-            '<label class="task"><input type="checkbox" data-done' + (d ? ' checked' : '') + '> ' + esc(sec.doneLabel ? L(sec.doneLabel) : B('خلّصت الدرس ده', 'I finished this lesson')) + '</label></details>';
+            '<label class="task"><input type="checkbox" data-done' + (d ? ' checked' : '') + '> ' + esc(sec.doneLabel ? L(sec.doneLabel) : B('أتممت هذا الدرس', 'I finished this lesson')) + '</label></details>';
         }).join('') + '</div>';
     }
     el.addEventListener('change', function(e){
@@ -205,36 +216,84 @@
   });
 
   // ---------- sheets ----------
+  // the track pages keep a section that points at their sheets
+  X.type('sheetlink', function(el, sec){
+    el.innerHTML = '<p><a class="link-btn" href="sheets.html#sheets?f=' + sec.track + '">📄 ' + esc(B('افتح الملخصات في صفحة واحدة للطباعة', 'Open the printable cheat sheets')) + '</a></p>';
+  });
+  // on n8n.html and english.html, plan.js writes these two sections itself: the links to the other journeys
+  // and to the cheat sheets. Both are marked `eager`, so their marks are there when plan.js runs.
+  function mark(el, attr, track){
+    var s = el.parentNode;
+    s.setAttribute(attr, track);
+    s.setAttribute('data-num', s.querySelector('h2 .n').textContent);
+  }
+  X.type('journeys', function(el, sec){ mark(el, 'data-journeys', sec.track); });
+  X.type('sheetsref', function(el, sec){ mark(el, 'data-sheets', sec.track); });
+  // … and one that points at a view shared by the four journeys (section: view 'errors' or 'library', track)
+  X.type('viewlink', function(el, sec){
+    el.innerHTML = '<p><a class="link-btn" data-view="' + esc(sec.view) + '"></a></p>';
+    S.viewLink(el.querySelector('a'), sec.view, sec.track);
+  });
+  var SHEET_TRACKS = [['all', 'الكل', 'All'], ['n8n', 'n8n', 'n8n'], ['python', 'بايثون', 'Python'], ['js', 'جافاسكريبت', 'JavaScript'], ['english', 'الإنجليزية', 'English'], ['tools', 'أدوات عامة', 'General tools']];
   X.type('sheets', function(el, sec){
+    var tracked = sec.items.some(function(s){ return s.track; }), f = 'all';
     var tab = sec.items[0] && sec.items[0].id;
+    function shown(){ return sec.items.filter(function(s){ return f === 'all' || s.track === f; }); }
+    function has(s, q){
+      return [L(s.t)].concat(s.groups.reduce(function(a, g){ return a.concat(g.rows.map(function(r){ return L(r[0]) + ' ' + L(r[1]); })); }, [])).join('\n').toLowerCase().indexOf(q) !== -1;
+    }
+    // #sheets?f=python picks a track, ?s=<id> opens one sheet, ?q=text opens the sheet that has the text
+    function pick(p){
+      if(p.f && SHEET_TRACKS.some(function(t){ return t[0] === p.f; })) f = p.f;
+      if(p.s){
+        var one = sec.items.filter(function(s){ return s.id === p.s; })[0];
+        if(one){ if(f !== 'all' && one.track !== f) f = 'all'; tab = one.id; }
+      }
+      if(p.q){
+        var q = String(p.q).toLowerCase(), hit = shown().filter(function(s){ return has(s, q); })[0] || sec.items.filter(function(s){ return has(s, q); })[0];
+        if(hit){ if(f !== 'all' && hit.track !== f) f = 'all'; tab = hit.id; }
+      }
+      if(!shown().some(function(s){ return s.id === tab; })) tab = shown()[0] && shown()[0].id;
+    }
     function paint(){
-      var sh = sec.items.filter(function(s){ return s.id === tab; })[0];
-      el.innerHTML = '<div class="cat-tabs no-print">' + sec.items.map(function(s){
+      el.innerHTML = (tracked ? '<div class="filter-row sheet-filter no-print" role="group" aria-label="' + esc(B('اختر الرحلة', 'Choose a track')) + '">' + SHEET_TRACKS.map(function(t){
+        return '<button type="button" class="cat-tab' + (t[0] === f ? ' active' : '') + '" data-track-filter="' + t[0] + '" aria-pressed="' + (t[0] === f) + '">' + esc(B(t[1], t[2])) + '</button>';
+      }).join('') + '</div>' : '') +
+        '<div class="cat-tabs no-print">' + shown().map(function(s){
         return '<button type="button" class="cat-tab' + (s.id === tab ? ' active' : '') + '" data-sheet="' + s.id + '">' + esc(L(s.t)) + '</button>';
       }).join('') + '</div>' +
-        '<div class="jr-actions no-print"><button type="button" class="link-btn" data-print>🖨 ' + B('اطبع الملخص ده', 'Print this sheet') + '</button>' +
+        '<div class="jr-actions no-print"><button type="button" class="link-btn" data-print>🖨 ' + B('اطبع هذا الملخص', 'Print this sheet') + '</button>' +
         '<button type="button" class="ghost-btn" data-printall>🖨 ' + B('اطبع كل الملخصات', 'Print every sheet') + '</button></div>' +
-        sec.items.map(function(s){ return sheet(s, s.id === tab); }).join('');
+        shown().map(function(s){ return sheet(s, s.id === tab); }).join('');
     }
     function sheet(s, on){
       return '<article class="sheet' + (on ? ' on' : '') + '" data-sheet-id="' + s.id + '"><header><h3>' + esc(L(s.t)) + '</h3>' +
         (s.sub ? '<p>' + S.inline(s.sub) + '</p>' : '') + '</header><div class="sheet-cols">' +
         s.groups.map(function(g){
           return '<div class="sheet-g"><h4>' + esc(L(g.t)) + '</h4><table>' + g.rows.map(function(r){
-            return '<tr><td class="c" dir="ltr">' + esc(L(r[0])) + '</td><td>' + S.inline(r[1]) + '</td></tr>';
+            return '<tr><td class="c" dir="ltr">' + esc(L(r[0])) + '</td><td>' + S.inline(r[1]) + '<button type="button" class="copy-mini no-print" data-copyrow aria-label="' + esc(B('انسخ', 'Copy')) + '" title="' + esc(B('انسخ', 'Copy')) + '">⧉</button></td></tr>';
           }).join('') + '</table></div>';
         }).join('') + '</div><footer>learn-n8n-english · ' + esc(L(s.t)) + '</footer></article>';
     }
     el.addEventListener('click', function(e){
       var b = e.target.closest('button');
       if(!b) return;
+      if(b.dataset.trackFilter){ f = b.dataset.trackFilter; pick({}); paint(); return; }
       if(b.dataset.sheet){ tab = b.dataset.sheet; paint(); return; }
+      if(b.hasAttribute('data-copyrow')){
+        var code = b.closest('tr').querySelector('td.c').textContent;
+        if(navigator.clipboard) navigator.clipboard.writeText(code).then(function(){ S.toast(B('تم النسخ.', 'Copied.')); });
+        return;
+      }
       if(b.hasAttribute('data-print') || b.hasAttribute('data-printall')){
         document.body.classList.add(b.hasAttribute('data-print') ? 'print-sheet' : 'print-sheets');
         window.print();
         document.body.classList.remove('print-sheet', 'print-sheets');
       }
     });
+    var start = S.hashParams();
+    pick(start.id === sec.id ? start.p : {});
     paint();
+    document.addEventListener('site:deeplink', function(e){ if(e.detail && e.detail.id === sec.id){ pick(e.detail.p || {}); paint(); } });
   });
 })();

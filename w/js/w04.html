@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 4: المصفوفات ومشروع الشهر · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تتحكم في المصفوفات: تنشئ وتقرأ وتضيف وتحذف وتبحث وترتّب وتقطع وتدمج، وتفهم الفرق بين النسخة والإشارة — وتسلّم مشروع الشهر الأول: أداة كاملة تقرأ البيانات وتنظّفها وتحسب وتُخرج تقريراً.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w04.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w04.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w04.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w04.html">
+<meta property="og:title" content="الأسبوع 4: المصفوفات ومشروع الشهر · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تتحكم في المصفوفات: تنشئ وتقرأ وتضيف وتحذف وتبحث وترتّب وتقطع وتدمج، وتفهم الفرق بين النسخة والإشارة — وتسلّم مشروع الشهر الأول: أداة كاملة تقرأ البيانات وتنظّفها وتحسب وتُخرج تقريراً.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w04.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w04.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 4: المصفوفات ومشروع الشهر</h1>
+<p>تتحكم في المصفوفات: تنشئ وتقرأ وتضيف وتحذف وتبحث وترتّب وتقطع وتدمج، وتفهم الفرق بين النسخة والإشارة — وتسلّم مشروع الشهر الأول: أداة كاملة تقرأ البيانات وتنظّفها وتحسب وتُخرج تقريراً.</p>
+<p><a class="link-btn" href="../../js.html#journey?w=4">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: المصفوفة: قائمة مرتبة</h2><p>تنشئ مصفوفات وتقرأ عناصرها وتغيّرها بالفهرس وتعرف طولها.</p><ul><li>تنشئ مصفوفة وتقرأ منها</li><li>const مع المصفوفة</li><li>تغيّر عنصراً وتعرف الطول</li><li>مصفوفة كائنات = جدول بيانات</li><li>مصفوفات داخل مصفوفات</li></ul></section>
+<section><h2>اليوم 2: تضيف وتحذف: push وpop وsplice</h2><p>تضيف عناصر وتحذفها من الآخر والأول والوسط، وتعرف أي methods تغيّر المصفوفة الأصلية.</p><ul><li>push وpop: من الآخر</li><li>unshift وshift: من الأول</li><li>splice: تحذف أو تضيف من الوسط</li><li>هل يغيّر الأصل أم يعيد جديداً؟</li><li>includes وindexOf وfind في المصفوفات</li></ul></section>
+<section><h2>اليوم 3: القطع والدمج والنسخ</h2><p>تقطع المصفوفات وتدمجها وتنسخها بأمان بـ slice وconcat والـ spread وdestructuring، وتفهم النسخة السطحية.</p><ul><li>slice: جزء دون تغيير الأصل</li><li>الـ spread: ... للنسخ والدمج</li><li>destructuring للمصفوفات</li><li>النسخة السطحية (shallow copy)</li><li>الإشارة: متغيران للمصفوفة نفسها</li></ul></section>
+<section><h2>اليوم 4: الترتيب والبحث والإحصاء</h2><p>ترتّب الأرقام والنصوص والكائنات بشكل صحيح، وتحسب إحصاءات بسيطة (المجموع، المتوسط، الوسيط، الأكبر والأصغر) من المصفوفات.</p><ul><li>فخ sort مع الأرقام</li><li>ترتيب الكائنات بأكثر من مفتاح</li><li>المجموع والمتوسط والأكبر</li><li>الوسيط ولماذا أصدق من المتوسط</li><li>احذف المكرر وعدّ التكرار</li></ul></section>
+<section><h2>اليوم 5: مشروع الشهر الأول: تقرير مبيعات من بيانات خام</h2><p>تجمع كل ما في الشهر في أداة واحدة: تقرأ جدولاً خاماً، وتحوّله إلى كائنات، وتنظّف، وتتحقق، وتحسب، وترتّب، وتُخرج تقريراً.</p><ul><li>الخطة: 6 خطوات</li><li>من جدول لكائنات</li><li>نظّف وتحقق في خطوة واحدة</li><li>احسب وجمّع ورتّب</li><li>التقرير النهائي</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الأول ومشروعه والاختبار</h2><p>تراجع الشهر كله، وتسلّم مشروع الشهر الأول، وتجتاز اختبار الأسبوع (وبعده امتحان الشهر).</p></section>
+<nav><a href="w03.html">الأسبوع السابق</a> <a href="w05.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

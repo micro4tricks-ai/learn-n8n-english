@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسبوع 11: CSV وExcel · بايثون للأتمتة والويب</title>
+<meta name="description" content="تقرأ وتكتب CSV بالعربي بشكل صحيح، وتعمل على ملفات Excel بـ openpyxl: تقرأ الشيتات، وتكتب تقارير منسّقة بعناوين وأرقام وألوان ومعادلات، وتدمج ملفات كثيرة في ملف واحد — أكثر أتمتة مطلوبة في أي شركة.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w11.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w11.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w11.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w11.html">
+<meta property="og:title" content="الأسبوع 11: CSV وExcel · بايثون للأتمتة والويب">
+<meta property="og:description" content="تقرأ وتكتب CSV بالعربي بشكل صحيح، وتعمل على ملفات Excel بـ openpyxl: تقرأ الشيتات، وتكتب تقارير منسّقة بعناوين وأرقام وألوان ومعادلات، وتدمج ملفات كثيرة في ملف واحد — أكثر أتمتة مطلوبة في أي شركة.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w11.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w11.html" hreflang="en" lang="en">English</a></nav>
+<h1>الأسبوع 11: CSV وExcel</h1>
+<p>تقرأ وتكتب CSV بالعربي بشكل صحيح، وتعمل على ملفات Excel بـ openpyxl: تقرأ الشيتات، وتكتب تقارير منسّقة بعناوين وأرقام وألوان ومعادلات، وتدمج ملفات كثيرة في ملف واحد — أكثر أتمتة مطلوبة في أي شركة.</p>
+<p><a class="link-btn" href="../../python.html#journey?w=11">ابدأ الأسبوع داخل التطبيق</a></p>
+<section><h2>اليوم 1: CSV بشكل صحيح</h2><p>تقرأ وتكتب CSV بموديول csv (لا split)، بـ DictReader وDictWriter، ويفتح العربي بشكل صحيح في Excel.</p><ul><li>csv.reader وDictReader</li><li>DictWriter</li><li>الفواصل والمشاكل الشائعة</li><li>CSV بفاصلة منقوطة: Sniffer</li></ul></section>
+<section><h2>اليوم 2: قراءة Excel بـ openpyxl</h2><p>تفتح ملف xlsx، وتختار الشيت، وتقرأ خلايا وصفوفاً، وتحوّل الشيت إلى قائمة dicts.</p><ul><li>ملف تجريبي من Python</li><li>الملف والشيت والخلية</li><li>المرور على الصفوف</li><li>حروف الأعمدة وأسماء الشيتات</li></ul></section>
+<section><h2>اليوم 3: كتابة تقارير Excel منسّقة</h2><p>تكتب تقرير Excel يبدو عملاً محترفاً: عناوين بخط عريض ولون، وعرض أعمدة مناسب، وأرقام بتنسيق نقود، وتجميد الصف الأول، وفلتر.</p><ul><li>الكتابة</li><li>التنسيق</li><li>بدون أن تُفسد ملف أحد</li><li>تقرير فيه صف إجمالي</li></ul></section>
+<section><h2>اليوم 4: معادلات وأرقام وتواريخ في Excel</h2><p>تضع معادلات Excel من Python، وتتعامل مع التواريخ والأرقام المخزنة كنص، وتعرف متى تحسب في Python ومتى في Excel.</p><ul><li>معادلات</li><li>التواريخ</li><li>أرقام مخزنة كنص</li><li>تواريخ Excel كأرقام</li></ul></section>
+<section><h2>اليوم 5: دمج وتقسيم ملفات Excel</h2><p>تدمج عشرات ملفات Excel (فروع أو شهور) في ملف واحد، وتقسّم ملفاً كبيراً إلى ملفات حسب عمود، وتنفّذ كل هذا بأمان وبلوج.</p><ul><li>دمج كل الملفات</li><li>تقسيم حسب عمود</li><li>pandas للعمل الأكبر (لمحة)</li><li>تقسيم ودمج الملفات بمفتاح</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني أداة تقارير Excel كاملة بالشكل الذي يطلبه مدير حقيقي، وتجتاز الاختبار.</p></section>
+<nav><a href="w10.html">الأسبوع السابق</a> <a href="w12.html">الأسبوع التالي</a></nav>
+</main>
+</body>
+</html>

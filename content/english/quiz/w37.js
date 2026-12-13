@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['So, what budget do you have for this project?', 'OK, let’s start. Tell me all your problems.', 'Good morning. I will now explain our whole company.'],
+    d1q1: ['Did you understand what I said to you?', 'You are OK with it, yes?', 'I will do it this way, so please follow me.'],
+    d1q2: ['Tell me about your team now, please.', 'I want to know everything about your team.', 'You must tell me about your team first.'],
+    d2q0: ['Could you tell me how many orders do you get?', 'Could you tell me how many orders are you getting?', 'Could you tell me how many do you get orders?'],
+    d2q1: ['Do you get a lot of orders every day, yes or no?', 'Is your current system slow?', 'You have a really big problem with your orders, don’t you agree with me?'],
+    d2q2: ['OK, let’s move to the next question on my list.', 'Don’t worry, that is completely normal.', 'Our system is very fast, so you will love it.'],
+    d3q0: ['Wait, stop there for a moment.', 'Can you hurry up, please?', 'Anyway, as I was saying.'],
+    d3q1: ['You said so many things, I am lost.', 'OK, noted. Let’s move on.', 'So I am right and the problem is what I said?'],
+    d3q2: ['Stop talking for a moment.', 'You listen to me now.', 'Excuse me, you are talking too much.'],
+    d4q0: ['We use a Redis queue in front of n8n.', 'Our platform has many webhooks and integrations.', 'The bot is built with the latest AI model.'],
+    d4q1: ['an exact, binding quote', 'a final invoice', 'the amount paid in advance'],
+    d4q2: ['We guarantee 100% automation.', 'It will definitely be perfect for you.', 'I promise you will never see an error.'],
+    d5q0: ['We’ll be in touch sometime soon.', 'So, I wait for your reply when you like.', 'OK, that is all from me. Goodbye and good luck.'],
+    d5q1: ['Are you the boss or not?', 'Can you decide right now?', 'May I talk to your manager instead of you, please?'],
+    d5q2: ['says only "any update?"', 'complains about the slow reply', 'pushes a discount that ends today'],
+    t0: ['a monthly sales report', 'a price list', 'agreeing a price after long talks'],
+    t1: ['What time is it in your country?', 'Can we hurry up, please?', 'Why did you join the call late today?'],
+    t2: ['Do you have invoices?', 'Is your invoicing OK?', 'You send all of your invoices by hand, am I right?'],
+    t3: ['Could you tell me when do you need it?', 'Could you tell me when are you needing it?', 'Could you tell me when need you it?'],
+    t4: ['OK, let’s go to the next topic.', 'I see. That is interesting.', 'Would you like to hear about our prices and packages now?'],
+    t5: ['Let me finish my point first.', 'No comment from me on that.', 'Sorry, say the whole thing again from the start.'],
+    t6: ['I think you are wrong about that.', 'Whatever you say, that is fine.', 'Did you understand your own problem well?'],
+    t7: ['because of', 'in spite of', 'instead of'],
+    t8: ['an exact final price', 'a discount on the price', 'the client’s maximum budget'],
+    t9: ['your CV in detail', 'your list of tools', 'your logo, slogan and the company’s brand colours'],
+    t10: ['"we’ll be in touch"', 'thank them and hang up', 'leave the client to write when free'],
+    t11: ['only the price with no introduction', 'a long history of your company and clients', 'every word said on the call, in full']
+  },
+  test: [
+    { q: B('أيّ ice-breaker مناسب مع عميل جديد؟', 'Which ice-breaker suits a new client?'), o: ['How old are you, if I may ask?', 'I saw you launched a new store. Congratulations!', 'Are you married? Do you have children?', 'How much money does your company make?'], a: 1, why: B('خفيف ومرتبط بالعمل وغير شخصي.', 'It is light, work-related and not personal.') },
+    { q: B('لماذا تقول جدول الأعمال في أول المكالمة؟', 'Why state the agenda at the start of a call?'), o: [B('لكي تطيل المكالمة', 'to make the call longer'), B('لكي لا يسأل العميل أي سؤال', 'so the client asks nothing'), B('لكي تبدو منظماً ويستطيع أن يضيف', 'to show order and let them add to it'), B('لكي تقول السعر مبكراً', 'to give the price early')], a: 2, why: B('تضع التوقعات وتعطي العميل فرصة ليضيف.', 'It sets expectations and lets the client add something.') },
+    { q: B('حوّل إلى سؤال غير مباشر: «Why did the last project fail?»', 'Which is a softer, correct version of "Why did the last project fail?"'), o: ['I’m curious why did the last project fail.', 'Tell me why failed your last project.', 'Could you tell me why did it fail?', 'I’m curious what made the last project difficult.'], a: 3, why: B('صيغة ألطف ومن غير did وبترتيب الجملة العادي.', 'It is softer and uses normal word order with no "did".') },
+    { q: B('قال العميل «Maybe fifteen hours a week». أيّ سؤال متابعة أفضل؟', 'The client says "Maybe fifteen hours a week." Which follow-up is best?'), o: ['And what happens when there’s a mistake?', 'Great, would you like to sign today?', 'Fifteen? That is far too long, isn’t it?', 'OK. What is your favourite tool?'], a: 0, why: B('يتعمق ويُظهر تكلفة المشكلة.', 'It goes deeper and finds what the problem costs.') },
+    { q: B('لم تفهم قصد العميل بـ «the old system». ماذا تقول؟', 'You do not know what the client means by "the old system". What do you say?'), o: ['What? I didn’t get anything.', 'Sorry, could you clarify what you mean by that?', 'Yes, yes, I know the old system.', 'You should explain things better.'], a: 1, why: B('سؤال توضيح مهذب أفضل من التخمين.', 'A polite clarifying question beats guessing.') },
+    { q: B('العميل يبحث عن كلمة ومرتبك. ماذا تفعل؟', 'The client is searching for a word. What do you do?'), o: [B('تكمل جملته بدلاً منه', 'finish the sentence for them'), B('تبدأ موضوعاً جديداً', 'start a new topic'), B('تنتظر وتتركه يكمل', 'wait and let them finish'), B('تقول له أن يرسلها بالبريد الإلكتروني', 'ask them to email it')], a: 2, why: B('لا تكمل جملة العميل.', 'Never finish the client’s sentence for them.') },
+    { q: B('أيّ جملة تربط الميزة بالفائدة بشكل صحيح؟', 'Which line links the feature to the benefit well?'), o: ['We use queue mode, and it is our newest feature.', 'We use queue mode. Queues are very popular now.', 'You should like queue mode because we like it.', 'We use a queue, which means you won’t lose orders.'], a: 3, why: B('which means تربط الميزة بالنتيجة للعميل.', '"Which means" connects the feature to the client’s result.') },
+    { q: B('أيّ جملة تربط العرض بأرقام العميل بحذر؟', 'Which line links the offer to the client’s numbers with care?'), o: ['Based on what you’ve told me, that’s roughly 55 hours.', 'You will save exactly 55 hours, not one less.', 'I have no idea how much time you might save.', 'Everyone saves hundreds of hours, so you will too.'], a: 0, why: B('roughly و based on توضحان أنه تقدير من كلامه.', '"Roughly" and "based on" show it is an estimate from their words.') },
+    { q: B('أيّ دليل (proof) أقوى؟', 'Which proof is strongest?'), o: ['We are the best company in this field.', 'A similar shop now sends invoices in two minutes.', 'We really promise you will be very happy.', 'Our team loves automation and works hard.'], a: 1, why: B('قصة عميل يشبهه بنتيجة محددة.', 'A story of a similar client with a clear result.') },
+    { q: B('تريد معرفة الجدول الزمني عند العميل. ماذا تقول؟', 'You want to know the client’s timeline. What do you ask?'), o: ['When will you pay us?', 'You need it tomorrow, no?', 'What timeline are you working towards?', 'How long is your working day?'], a: 2, why: B('سؤال مهذب ومفتوح عن الموعد.', 'A polite open question about timing.') },
+    { q: B('مرّت ٤ أيام من غير رد. أيّ رسالة مناسبة؟', 'Four days with no reply. Which message fits?'), o: ['Why haven’t you answered my email?', 'Just checking in. Any update? Any update?', 'This offer is cancelled because you were slow.', 'I thought this short case study might be useful.'], a: 3, why: B('nudge مهذب ومعه قيمة.', 'A gentle nudge that carries value.') },
+    { q: B('أرسلت ثلاث رسائل ولا رد. ماذا تكتب؟', 'Three messages and still no reply. What do you write?'), o: ['I’ll leave it here for now; glad to pick it up later.', 'I will keep writing every day until you answer.', 'It is rude not to reply to business emails.', 'Please confirm today or lose the whole offer.'], a: 0, why: B('تترك الباب مفتوحاً من غير ضغط.', 'It leaves the door open without pressure.') }
+  ]
+};

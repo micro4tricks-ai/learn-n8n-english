@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 36: Queues, background jobs and the month project · JavaScript and the web for automation</title>
+<meta name="description" content="Separate «received» from «done»: queues with workers, a database queue with safe claiming, retries, dead letters and idempotency, BullMQ and Redis, the outbox pattern, scheduled jobs and monitoring — and deliver the ninth month’s project.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w36.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w36.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w36.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w36.html">
+<meta property="og:title" content="Week 36: Queues, background jobs and the month project · JavaScript and the web for automation">
+<meta property="og:description" content="Separate «received» from «done»: queues with workers, a database queue with safe claiming, retries, dead letters and idempotency, BullMQ and Redis, the outbox pattern, scheduled jobs and monitoring — and deliver the ninth month’s project.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w36.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w36.html" hreflang="ar" lang="ar">العربية</a></nav>
+<h1>Week 36: Queues, background jobs and the month project</h1>
+<p>Separate «received» from «done»: queues with workers, a database queue with safe claiming, retries, dead letters and idempotency, BullMQ and Redis, the outbox pattern, scheduled jobs and monitoring — and deliver the ninth month’s project.</p>
+<p><a class="link-btn" href="../../../js.html#journey?w=36">Start this week in the app</a></p>
+<section><h2>Day 1: Why queues?</h2><p>Reply quickly and process calmly.</p><ul><li>The idea</li><li>An in-memory queue</li><li>When a queue?</li></ul></section>
+<section><h2>Day 2: A queue in the database</h2><p>A reliable queue with no extra services.</p><ul><li>A jobs table</li><li>SKIP LOCKED in Postgres</li><li>The worker loop</li></ul></section>
+<section><h2>Day 3: Retries, failure and duplicates</h2><p>Failed jobs retry smartly, and duplicates never run twice.</p><ul><li>Retry and dead letter</li><li>Idempotency</li><li>Watching dead letters</li></ul></section>
+<section><h2>Day 4: BullMQ and Redis</h2><p>A fast ready-made queue with many features.</p><ul><li>Queue and Worker</li><li>Scheduled and delayed jobs</li><li>Monitoring</li></ul></section>
+<section><h2>Day 5: Advanced patterns</h2><p>Guaranteed events, fan-out and safe shutdowns.</p><ul><li>The outbox pattern</li><li>Fan-out</li><li>Stopping and deploying</li></ul></section>
+<section><h2>Day 6: Month 9 review and project</h2><p>A complete back end at a professional level.</p></section>
+<nav><a href="w35.html">Previous week</a> <a href="w37.html">Next week</a></nav>
+</main>
+</body>
+</html>

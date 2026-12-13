@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 18: SQL and sqlite3 · Python for automation and the web</title>
+<meta name="description" content="Store your data in a real database instead of JSON files: write SQL (SELECT, WHERE, GROUP BY and JOIN), use sqlite3 from Python safely (parameters and transactions), design tables with keys, constraints and indexes, and move data from CSV into the database and back — the same skill you use with Post">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w18.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w18.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
+<meta property="og:title" content="Week 18: SQL and sqlite3 · Python for automation and the web">
+<meta property="og:description" content="Store your data in a real database instead of JSON files: write SQL (SELECT, WHERE, GROUP BY and JOIN), use sqlite3 from Python safely (parameters and transactions), design tables with keys, constraints and indexes, and move data from CSV into the database and back — the same skill you use with Post">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w18.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w18.html" hreflang="ar" lang="ar">العربية</a></nav>
+<h1>Week 18: SQL and sqlite3</h1>
+<p>Store your data in a real database instead of JSON files: write SQL (SELECT, WHERE, GROUP BY and JOIN), use sqlite3 from Python safely (parameters and transactions), design tables with keys, constraints and indexes, and move data from CSV into the database and back — the same skill you use with Postgres in n8n.</p>
+<p><a class="link-btn" href="../../../python.html#journey?w=18">Start this week in the app</a></p>
+<section><h2>Day 1: A first database and a first SELECT</h2><p>Understand tables, rows and columns, create a SQLite database from Python, and write CREATE, INSERT and SELECT with WHERE, ORDER BY and LIMIT.</p><ul><li>Why a database?</li><li>SELECT with conditions and order</li><li>fetchone, fetchall, UPDATE and DELETE</li></ul></section>
+<section><h2>Day 2: Python and SQL safely</h2><p>Pass values to SQL with parameters (not f-strings) to prevent SQL injection, use executemany, transactions, commit and rollback, and get rows back as dicts.</p><ul><li>Parameters and SQL injection</li><li>executemany and transactions</li><li>Rows as dicts</li></ul></section>
+<section><h2>Day 3: Aggregates and JOIN</h2><p>Summarise with COUNT, SUM, AVG, GROUP BY and HAVING, combine tables with JOIN and LEFT JOIN, write step-by-step queries with WITH (CTE), and handle dates in SQLite.</p><ul><li>GROUP BY and HAVING</li><li>JOIN and LEFT JOIN</li><li>WITH and dates</li></ul></section>
+<section><h2>Day 4: Designing tables</h2><p>Design tables properly: a primary key, foreign keys, constraints (NOT NULL, UNIQUE, CHECK), indexes for speed, splitting repeated data (normalisation), upserts and database upgrades.</p><ul><li>Keys and constraints</li><li>Normalisation and indexes</li><li>Upserts and upgrading the database</li></ul></section>
+<section><h2>Day 5: From files to the database and back, and beyond SQLite</h2><p>Move CSV and Excel into SQLite and produce reports from it, meet pandas with SQL and SQLAlchemy, and know when to move to Postgres (which n8n uses).</p><ul><li>CSV → SQLite → report</li><li>pandas with SQL (a preview)</li><li>SQLAlchemy and Postgres</li></ul></section>
+<section><h2>Day 6: Review, project and weekly test</h2><p>Move a real project from files to a well-designed database, and pass the test.</p></section>
+<nav><a href="w17.html">Previous week</a> <a href="w19.html">Next week</a></nav>
+</main>
+</body>
+</html>

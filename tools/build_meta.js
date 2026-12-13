@@ -29,7 +29,7 @@ pages.forEach(f => {
     '<meta name="twitter:card" content="summary_large_image">'
   ].concat(COURSES.includes(f) ? ['<script type="application/ld+json">' + JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Course', name: title, description: desc, url: url,
-    inLanguage: ['ar', 'en'], isAccessibleForFree: true, timeRequired: 'P48W', educationalLevel: 'Beginner to Expert',
+    inLanguage: ['ar', 'en'], isAccessibleForFree: true, timeRequired: 'P48W', educationalLevel: 'Beginner to Advanced',
     provider: { '@type': 'Person', name: 'Mahmoud Habashi', url: SITE },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', category: 'Free' },
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'PT2H' }
@@ -38,6 +38,7 @@ pages.forEach(f => {
   else html = html.replace(/(<meta name="description"[^>]*>\n)/, '$1' + block);
   fs.writeFileSync(p, html);
 });
+const weekPages = require('./build_pages')(SITE);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  pages.map(f => '  <url><loc>' + SITE + (f === 'index.html' ? '' : f) + '</loc></url>').join('\n') + '\n</urlset>\n');
-console.log('meta: ' + pages.length + ' pages + sitemap.xml');
+  pages.map(f => SITE + (f === 'index.html' ? '' : f)).concat(weekPages).map(u => '  <url><loc>' + u + '</loc></url>').join('\n') + '\n</urlset>\n');
+console.log('meta: ' + pages.length + ' pages + ' + weekPages.length + ' week pages + sitemap.xml');

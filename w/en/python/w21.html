@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 21: Building APIs with FastAPI and connecting n8n · Python for automation and the web</title>
+<meta name="description" content="Turn your tools (data cleaning, invoices, reports) into an API with FastAPI that n8n or any program can call: endpoints and parameters, automatic validation with Pydantic, automatic docs, key protection, a database and tests — Python does the heavy lifting and n8n orchestrates.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w21.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w21.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
+<meta property="og:title" content="Week 21: Building APIs with FastAPI and connecting n8n · Python for automation and the web">
+<meta property="og:description" content="Turn your tools (data cleaning, invoices, reports) into an API with FastAPI that n8n or any program can call: endpoints and parameters, automatic validation with Pydantic, automatic docs, key protection, a database and tests — Python does the heavy lifting and n8n orchestrates.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w21.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w21.html" hreflang="ar" lang="ar">العربية</a></nav>
+<h1>Week 21: Building APIs with FastAPI and connecting n8n</h1>
+<p>Turn your tools (data cleaning, invoices, reports) into an API with FastAPI that n8n or any program can call: endpoints and parameters, automatic validation with Pydantic, automatic docs, key protection, a database and tests — Python does the heavy lifting and n8n orchestrates.</p>
+<p><a class="link-btn" href="../../../python.html#journey?w=21">Start this week in the app</a></p>
+<section><h2>Day 1: A first API with FastAPI</h2><p>Create a FastAPI app with endpoints using path and query parameters, run it, and try it from the automatic docs page.</p><ul><li>Why an API?</li><li>Path and query</li><li>Running and the docs</li></ul></section>
+<section><h2>Day 2: Pydantic: data in and out</h2><p>Receive JSON in a POST with Pydantic models that validate by themselves (types, constraints and defaults), shape the response with response_model, and understand 422 errors.</p><ul><li>A model for the body</li><li>response_model and the response shape</li><li>Models are useful on their own</li></ul></section>
+<section><h2>Day 3: A real service: errors and security</h2><p>Return clear errors with HTTPException and the right status codes, protect the API with a header key through a dependency, open CORS only for the pages that need it, and organise the code with routers.</p><ul><li>HTTPException</li><li>An API key through a dependency</li><li>CORS and routers</li></ul></section>
+<section><h2>Day 4: n8n and FastAPI together</h2><p>Have n8n call your API (HTTP Request) and your API post to n8n (Webhook), receive signed webhooks, run background tasks, and prevent duplicates with an idempotency key.</p><ul><li>n8n → the API</li><li>The API → n8n, and signed webhooks</li><li>Do not repeat: idempotency</li></ul></section>
+<section><h2>Day 5: An API with a database and tests</h2><p>Build full CRUD on SQLite (week 18) with a connection dependency, understand when to use async def, and write tests with pytest and TestClient on a temporary database.</p><ul><li>CRUD on SQLite</li><li>When async def?</li><li>Tests with pytest</li></ul></section>
+<section><h2>Day 6: Review, project and weekly test</h2><p>Build a protected, tested Python tools service used by n8n, and pass the test.</p></section>
+<nav><a href="w20.html">Previous week</a> <a href="w22.html">Next week</a></nav>
+</main>
+</body>
+</html>

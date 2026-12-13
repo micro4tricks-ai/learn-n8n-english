@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 27: Concurrency: threads, processes and asyncio · Python for automation and the web</title>
+<meta name="description" content="Choose the right tool to speed up work: threads for waiting, processes for heavy computation, and asyncio for thousands of requests — with limits, timeouts, cancellation, producer/consumer queues, and no race conditions.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
+<meta property="og:title" content="Week 27: Concurrency: threads, processes and asyncio · Python for automation and the web">
+<meta property="og:description" content="Choose the right tool to speed up work: threads for waiting, processes for heavy computation, and asyncio for thousands of requests — with limits, timeouts, cancellation, producer/consumer queues, and no race conditions.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w27.html" hreflang="ar" lang="ar">العربية</a></nav>
+<h1>Week 27: Concurrency: threads, processes and asyncio</h1>
+<p>Choose the right tool to speed up work: threads for waiting, processes for heavy computation, and asyncio for thousands of requests — with limits, timeouts, cancellation, producer/consumer queues, and no race conditions.</p>
+<p><a class="link-btn" href="../../../python.html#journey?w=27">Start this week in the app</a></p>
+<section><h2>Day 1: Concurrency versus parallelism</h2><p>Know the kind of work before choosing the tool.</p><ul><li>Waiting or computing?</li><li>The GIL</li><li>Measure before choosing</li></ul></section>
+<section><h2>Day 2: Threads, safely</h2><p>Speed up waiting work with threads without corrupting data.</p><ul><li>as_completed</li><li>Race conditions</li><li>Share less</li></ul></section>
+<section><h2>Day 3: Processes for computation</h2><p>Use all the machine’s cores for heavy computation.</p><ul><li>ProcessPoolExecutor</li><li>Pickling and overhead</li><li>A real example: images in bulk</li></ul></section>
+<section><h2>Day 4: asyncio in depth</h2><p>Run hundreds of async tasks with limits, timeouts and controlled errors.</p><ul><li>TaskGroup</li><li>A limit and a timeout</li><li>Cancellation</li></ul></section>
+<section><h2>Day 5: Patterns: producer and consumer</h2><p>Build an async work line with a queue, workers and backpressure.</p><ul><li>asyncio.Queue</li><li>Backpressure</li><li>A fixed worker pool</li></ul></section>
+<section><h2>Day 6: Week review and project</h2><p>Automation scripts 10× faster with the right tool.</p></section>
+<nav><a href="w26.html">Previous week</a> <a href="w28.html">Next week</a></nav>
+</main>
+</body>
+</html>

@@ -7,7 +7,7 @@
 //   words: ['variable', …]            → the bank entry (English vocabulary / n8n glossary): meaning + example
 //   learn: ['g:Past simple للي حصل']  → an English grammar rule (heading, explanation, wrong → right)
 //   read:  ['lib:BBC Learning English', {lib:'…', what:{ar,en}}] → a library entry (its own note, or `what`)
-// English for bank entries comes from the page dictionaries (assets/js/<track>-en.js); a missing one stops the build.
+// English for bank entries comes from the {ar, en} pairs of the page data (tools/data.js); a missing one stops the build.
 //
 // The python and js tracks have no page data file: their words are written in the weeks and their library is
 // content/library/<track>.js (window.PY_DATA / window.JS_DATA).
@@ -16,8 +16,11 @@
 // extra hour from content/<track>/intensive/wNN.js — {days: [{learn, practice, code, words}, … ×5, {review}]} —
 // appended to each day and marked `deep` (shown as «⚡ ساعة التكثيف»). Days of weeks 1–12 default to 180 minutes.
 //
+// content/<track>/exercises/wNN.js (python, js, n8n): code exercises graded on the page, kept as week.exercises.
+//
 // usage: node tools/build_weeks.js english|n8n|python|js [--check]
 const fs = require('fs'), path = require('path'), vm = require('vm');
+const arabic = require('./data');
 const ROOT = path.resolve(__dirname, '..');
 const track = process.argv[2];
 const CODE = track === 'python' || track === 'js';   // tracks whose words and library live in content/
@@ -31,7 +34,9 @@ if (!CODE) vm.runInNewContext(js(track === 'english' ? 'english-data.js' : 'n8n-
 const dict = {};
 const ctx = { I18N_ADD: d => Object.assign(dict, d) };
 ctx.window = { I18N_ADD: ctx.I18N_ADD };
-['common-en.js'].concat(CODE ? [] : [track + '-en.js']).forEach(f => vm.runInNewContext(js(f), ctx));
+vm.runInNewContext(js('common-en.js'), ctx);
+// the data files keep {ar, en} pairs: ids and word lookups use the Arabic, the pairs give the English
+if (!CODE) { const k = track === 'english' ? 'EN_DATA' : 'N8N_DATA'; win[k] = arabic(win[k], dict); }
 
 const problems = [];
 function en(ar, where) {
@@ -73,6 +78,31 @@ function read(r, where) {
 }
 
 const pad = n => String(n).padStart(2, '0');
+const VERSIONS = require('../content/versions');
+const versioned = s => s.replace(/__([A-Z][A-Z_]*[A-Z])__/g, (m, k) => VERSIONS[k] || m);
+// content/<track>/exercises/wNN.js: an array of code exercises (see docs/CONTENT.md)
+function exercises(f) {
+  const file = path.join(ROOT, 'content', track, 'exercises', f), W = track + '/exercises/' + f;
+  if (!fs.existsSync(file)) return null;
+  if (track === 'english') { problems.push(W + ': the english track has no code exercises'); return null; }
+  const lost = fs.readFileSync(file, 'utf8').split('\n').findIndex(l => /(^|[^\\])\\[dwsbDWSB.]/.test(l));
+  if (lost !== -1) problems.push(W + ':' + (lost + 1) + ': write \\\\d (two backslashes) in a regex, a single one is lost');
+  delete require.cache[require.resolve(file)];
+  const list = require(file);
+  if (!Array.isArray(list) || !list.length) { problems.push(W + ': must export a list of exercises'); return null; }
+  const bi = x => x && x.ar && x.en && !AR.test(x.en.replace(/`[^`]*`/g, ''));
+  list.forEach((x, i) => {
+    const w = W + ' #' + (i + 1);
+    if (!bi(x.task)) problems.push(w + ': task needs ar and en');
+    if (typeof x.starter !== 'string' || typeof x.solution !== 'string' || !x.solution) problems.push(w + ': needs starter and solution code');
+    if (!Array.isArray(x.hints) || !x.hints.length || !x.hints.every(bi)) problems.push(w + ': needs hints with ar and en');
+    const c = x.check || {};
+    if ((typeof c.out === 'string') === (typeof c.test === 'string')) problems.push(w + ': check needs out or test (one of them)');
+    if (x.input && track === 'python') problems.push(w + ': input (n8n items) is for JavaScript');
+    if (x.stdin != null && track !== 'python') problems.push(w + ': stdin is for Python');
+  });
+  return list;
+}
 const srcDir = path.join(ROOT, 'content', track, 'src');
 const outDir = path.join(ROOT, 'content', track, 'weeks');
 const deepDir = path.join(ROOT, 'content', track, 'intensive');
@@ -106,6 +136,28 @@ for (const f of files) {
     deep = require(deepFile);
     if (n > 12) problems.push(track + '/intensive/' + f + ': only weeks 1–12 are intensive');
   }
+  // content/<track>/quiz/wNN.js: better wrong options and extra test questions (see docs/CONTENT.md)
+  const quizFile = path.join(ROOT, 'content', track, 'quiz', f);
+  let over = null;
+  if (fs.existsSync(quizFile)) { delete require.cache[require.resolve(quizFile)]; over = require(quizFile); }
+  const used = new Set();
+  // Replaces the wrong options only. The answer index and the right option stay, so saved progress stays valid.
+  function rewrite(list, prefix, where) {
+    return (list || []).map((q, j) => {
+      const wrong = over && over.options && over.options[prefix + j];
+      if (!wrong) return q;
+      used.add(prefix + j);
+      if (!Array.isArray(wrong) || wrong.length !== Math.max(3, q.o.length - 1)) { problems.push(where + ' ' + prefix + j + ': needs ' + Math.max(3, q.o.length - 1) + ' wrong options'); return q; }
+      const rest = wrong.slice();
+      const o = q.o.map((x, k) => k === q.a ? x : rest.shift()).concat(rest);
+      return Object.assign({}, q, { o });
+    });
+  }
+  function applyQuiz(d, i, where) {
+    if (!over) return;
+    if (d.quiz) d.quiz = rewrite(d.quiz, 'd' + (i + 1) + 'q', where);
+    if (d.test) d.test = rewrite(d.test, 't', where).concat(over.test || []);
+  }
   const mark = x => (x && typeof x === 'object' && !Array.isArray(x)) ? Object.assign({}, x, { deep: 1 }) : x;
   const days = src.days.map((d0, i) => {
     const w = W + ' day ' + (i + 1);
@@ -117,6 +169,7 @@ for (const f of files) {
       if (x.quiz) d.quiz = (d.quiz || []).concat(x.quiz);
       if (x.test) d.test = (d.test || []).concat(x.test);
     }
+    applyQuiz(d, i, w);
     const out = Object.assign({ d: i + 1 }, d, { minutes: d.minutes || (n <= 12 ? 180 : 120) });
     if (d.learn) out.learn = d.learn.map(l => learn(l, w));
     if (d.words) out.words = d.words.map(x => word(x, w));
@@ -128,10 +181,13 @@ for (const f of files) {
     });
     return out;
   });
+  Object.keys((over && over.options) || {}).forEach(k => { if (!used.has(k)) problems.push(track + '/quiz/' + f + ': no question ' + k); });
   const week = { track, n, month: src.month || Math.ceil(n / 4), level: src.level, title: src.title, goal: src.goal, days };
+  const ex = exercises(f);
+  if (ex) week.exercises = ex;
   if (!check) fs.writeFileSync(path.join(outDir, f),
     '// Week ' + n + ' — generated by tools/build_weeks.js from content/' + track + '/src/' + f + '. Edit the source, not this file.\n' +
-    'JOURNEY.week(' + JSON.stringify(week) + ');\n');
+    'JOURNEY.week(' + versioned(JSON.stringify(week)) + ');\n');
 }
 if (problems.length) { console.log(problems.join('\n')); process.exit(1); }
 // Words written inside the weeks (not taken from the bank) also go to the page's word bank.

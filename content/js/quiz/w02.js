@@ -1,0 +1,53 @@
+// JavaScript week 2 — quiz overrides: stronger wrong options and extra weekly-test questions.
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['"ell"', '"he"', '"ll"'],
+    d1q1: ['s[-1]', 's.last()', 's[s.length]'],
+    d1q2: [B('name يُنظَّف', 'name is cleaned'), B('يصبح name هو undefined', 'name is undefined'), B('تُحذف المسافات التي في البداية فقط', 'only the leading spaces are removed')],
+    d1q3: ['a - b', 'a > b', 'a.length - b.length'],
+    d2q0: ['"abc"', '"a-b-c"', '"a-bc"'],
+    d2q1: ['"xyz"', '"x y z"', '["x,y,z"]'],
+    d2q2: ['0', 'undefined', 'false'],
+    d2q3: ['"700"', '"7"', '"0007"'],
+    d3q0: ['2.5', '0', '4'],
+    d3q1: ['20', '24', '11'],
+    d3q2: [B('أن تقارن الكسور بـ ===', 'compare decimals with ==='), B('أن تحذف الكسور بـ Math.floor', 'floor away the decimals'), B('أن تخزّن المبلغ كنص', 'store amounts as text')],
+    d3q3: ['Math.floor(25 / 12) = 2', 'Math.round(25 / 12) = 2', 'Math.ceil(25 % 12) = 1'],
+    d4q0: ['10', 'null', 'false'],
+    d4q1: ['0', 'true', 'false'],
+    d4q2: ['false', 'undefined', 'TypeError'],
+    d4q3: ['TypeError', 'null', '""'],
+    d5q0: [B('تحذفه بصمت لكي يبدو التقرير نظيفاً', 'drop it silently so the report looks clean'), B('تملأ الناقص بقيمة افتراضية وتحسبه', 'fill the gaps with defaults and count it'), B('توقف البرنامج كله عند أول صف فيه مشكلة', 'stop the whole program at the first bad row')],
+    d5q1: ['true', 'undefined', '10'],
+    d5q2: ['email', 'getEmail', 'sendEmail'],
+    d5q3: [B('بعد أن ينتهي الكود', 'after the code is done'), B('في ذهنك وأنت تكتب', 'in your head as you code'), B('بعد أن تجرّب الكود', 'after trying the code')],
+    t0: ['"INV-"', '"-2026"', '"INV-2026"'],
+    t1: ['5', '4', '3'],
+    t2: ['3', '1', '"a,b"'],
+    t3: ['3.75', '4', '0'],
+    t4: ['0.30000000000000004', '"0.3"', '0.3'],
+    t5: [B('السعر بعد زيادة 20%', 'the price after 20% more'), B('20% من السعر', '20% of the price'), B('السعر ينقص 20 قرشاً', 'the price minus 20 piastres')],
+    t6: ['"x"', 'null', 'undefined'],
+    t7: ['""', 'false', 'null'],
+    t8: ['true', 'TypeError', 'undefined'],
+    t9: ['order.customer.phone!', 'order?customer.phone', 'order.customer.phone ?? ""'],
+    t10: ['"500"', '"5"', '"0005"'],
+    t11: ['2', '2.1', '2.5'],
+    t12: ['true', '2', 'undefined']
+  },
+  test: [
+    { q: B('ماذا يطبع هذا الكود: `const code = "EG-4521"; console.log(code.slice(-4), code.length);`', 'What does this print: `const code = "EG-4521"; console.log(code.slice(-4), code.length);`'), o: ['EG-4 7', '4521 7', '4521 6', '-452 7'], a: 1, why: B('slice(-4) تأخذ آخر 4 حروف، وlength تعدّ كل الحروف ومنها الشرطة فتكون 7.', 'slice(-4) takes the last four characters, and length counts every character including the dash, so 7.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log("  Sara ALI ".trim().toLowerCase());`', 'What does this print: `console.log("  Sara ALI ".trim().toLowerCase());`'), o: ['Sara ALI', 'saraali', 'Sara ali', 'sara ali'], a: 3, why: B('trim تحذف المسافات من الطرفين فقط، وtoLowerCase تصغّر كل الحروف؛ وتبقى المسافة التي في المنتصف.', 'trim removes only the outer spaces and toLowerCase lowers every letter; the middle space stays.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log("cat-cat".replaceAll("cat", "dog").split("-").join(" & "));`', 'What does this print: `console.log("cat-cat".replaceAll("cat", "dog").split("-").join(" & "));`'), o: ['dog & dog', 'dog & cat', 'dog-dog', 'cat & cat'], a: 0, why: B('replaceAll تغيّر الاثنتين، وsplit تقطّع عند الشرطة، وjoin تلصقهما بـ & .', 'replaceAll changes both, split cuts at the dash and join glues the pieces with & between them.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log(Math.round(2.5), Math.floor(2.9), Math.ceil(2.01));`', 'What does this print: `console.log(Math.round(2.5), Math.floor(2.9), Math.ceil(2.01));`'), o: ['2 2 3', '3 3 2', '3 2 3', '3 2 2'], a: 2, why: B('round تقرّب 2.5 إلى 3، وfloor دائماً للأسفل، وceil دائماً للأعلى حتى لو كان الكسر صغيراً.', 'round takes 2.5 up to 3, floor always goes down, and ceil always goes up even for a tiny fraction.') },
+    { q: B('أكمل السطر لكي تعرف هل في الإيميل @: `const ok = email.___("@");`', 'Complete the line to check whether the email contains @: `const ok = email.___("@");`'), o: ['has', 'includes', 'contains', 'search'], a: 1, why: B('includes تُرجع true أو false. search تُرجع موقع النص (رقم)، وhas وcontains ليست methods للنصوص.', 'includes returns true or false. search returns a position (a number), and has and contains are not string methods.') },
+    { q: B('أكمل السطر لكي يظهر رقم الطلب 42 هكذا "00042": `const id = String(42).___(5, "0");`', 'Complete the line so order 42 becomes "00042": `const id = String(42).___(5, "0");`'), o: ['padStart', 'padEnd', 'repeat', 'concat'], a: 0, why: B('padStart تملأ من البداية حتى الطول المطلوب؛ أما padEnd فكانت ستعطي 42000.', 'padStart fills from the beginning up to the target length; padEnd would give 42000.') },
+    { q: B('الكود `if (name.indexOf("Ali"))` يعتبر "Ali Hassan" كأنه لا يحتوي على Ali. لماذا؟', 'The code `if (name.indexOf("Ali"))` treats "Ali Hassan" as if it has no Ali. Why?'), o: [B('indexOf لا تعرف البحث في أسماء فيها مسافات', 'indexOf cannot search inside names that contain spaces'), B('يجب استخدام trim أولاً وإلا أرجعت indexOf القيمة false', 'you must trim first or indexOf returns false'), B('indexOf تُرجع true أو false فقط، وهنا أرجعت false', 'indexOf returns only true or false, and here it gave false'), B('الموقع 0 قيمته falsy، فلا يتحقق الشرط', 'position 0 is falsy, so the condition is not met')], a: 3, why: B('indexOf تُرجع رقم الموقع، وهو هنا 0، و0 falsy. استخدم includes أو قارن بـ !== -1.', 'indexOf returns a position, here 0, and 0 is falsy. Use includes, or compare with !== -1.') },
+    { q: B('فاتورة فيها خصم قد يكون 0 فعلاً. تريد قيمة افتراضية 10 فقط إذا كان الخصم غير موجود. ماذا تكتب؟', 'An invoice discount may really be 0. You want a default of 10 only when it is missing. What do you write?'), o: ['discount || 10', 'discount && 10', 'discount ?? 10', 'discount ? discount : 10'], a: 2, why: B('?? تستبدل null وundefined فقط، لكن || و? : تعتبر الصفر غير موجود.', '?? replaces only null and undefined, while || and ? : treat zero as missing.') },
+    { q: B('ماذا يطبع هذا الكود: `const name = "mona"; console.log(name[0].toUpperCase() + name.slice(1));`', 'What does this print: `const name = "mona"; console.log(name[0].toUpperCase() + name.slice(1));`'), o: ['MONA', 'Mona', 'Mmona', 'mona'], a: 1, why: B('name[0] هو أول حرف فنكبّره، وslice(1) باقي الكلمة من الحرف الثاني.', 'name[0] is the first letter, which gets upper-cased, and slice(1) is the rest of the word.') },
+    { q: B('ماذا يطبع هذا الكود: `const age = 17; console.log(age >= 18 ? "adult" : "minor");`', 'What does this print: `const age = 17; console.log(age >= 18 ? "adult" : "minor");`'), o: ['minor', 'adult', 'false', 'true'], a: 0, why: B('الشرط false فيُؤخذ الجزء الذي بعد النقطتين.', 'The condition is false, so the part after the colon is used.') },
+    { q: B('كتب عميل في خانة المبلغ "1,250" وأعطت `Number(input)` القيمة NaN. ما الإصلاح؟', 'A customer typed "1,250" in an amount box and `Number(input)` gave NaN. What is the fix?'), o: [B('Math.round(input) لكي تقرّب النص إلى رقم', 'Math.round(input) to round the text into a number'), B('input.trim() فقط، لأن المشكلة في المسافات', 'input.trim() only, because spaces are the problem'), B('Number(input.replaceAll(",", ""))', 'Number(input.replaceAll(",", ""))'), B('input.toFixed(2) قبل التحويل إلى رقم', 'input.toFixed(2) before converting to a number')], a: 2, why: B('الفاصلة تجعل النص رقماً غير صالح؛ احذفها أولاً ثم حوّل.', 'The comma makes the text an invalid number; remove it first, then convert.') },
+    { q: B('ماذا يطبع هذا الكود: `console.log(2 ** 3 + 10 % 3);`', 'What does this print: `console.log(2 ** 3 + 10 % 3);`'), o: ['7', '9', '12', '18'], a: 1, why: B('2 ** 3 = 8 و10 % 3 = 1، فالمجموع 9.', '2 ** 3 is 8 and 10 % 3 is 1, so the sum is 9.') }
+  ]
+};

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 8: Errors, debugging and logging · Python for automation and the web</title>
+<meta name="description" content="Catch expected errors with try/except without hiding real bugs, raise clear errors, find any bug with the debugger, and record what your script does with logging — so a script can run alone at night while you sleep easy.">
+<link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w08.html">
+<link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
+<link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w08.html">
+<link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
+<meta property="og:title" content="Week 8: Errors, debugging and logging · Python for automation and the web">
+<meta property="og:description" content="Catch expected errors with try/except without hiding real bugs, raise clear errors, find any bug with the debugger, and record what your script does with logging — so a script can run alone at night while you sleep easy.">
+<meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w08.html">
+<meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body>
+<main class="wrap static-week">
+<nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w08.html" hreflang="ar" lang="ar">العربية</a></nav>
+<h1>Week 8: Errors, debugging and logging</h1>
+<p>Catch expected errors with try/except without hiding real bugs, raise clear errors, find any bug with the debugger, and record what your script does with logging — so a script can run alone at night while you sleep easy.</p>
+<p><a class="link-btn" href="../../../python.html#journey?w=8">Start this week in the app</a></p>
+<section><h2>Day 1: try and except</h2><p>Catch specific errors and handle them, use else and finally, and never catch everything blindly.</p><ul><li>Catch the error you expect</li><li>Several excepts, else and finally</li><li>Do not catch everything</li><li>raise from: keep the original cause</li></ul></section>
+<section><h2>Day 2: raise and your own errors</h2><p>Raise clear errors from your functions, define your own error type, chain errors, and choose between «look before you leap» and «try and handle».</p><ul><li>raise with a clear message</li><li>Your own error type</li><li>raise from, and EAFP versus LBYL</li><li>Fail fast: check inputs early</li></ul></section>
+<section><h2>Day 3: Debugging: finding the bug</h2><p>Find any bug methodically: read the traceback, shrink the problem, use print wisely, breakpoint(), and the VS Code debugger.</p><ul><li>A method, not guessing</li><li>Smart printing and <code>{x=}</code></li><li>breakpoint() and the debugger</li><li>The smallest example that shows the bug</li></ul></section>
+<section><h2>Day 4: Logging instead of print</h2><p>Record what your script does with levels (DEBUG, INFO, WARNING, ERROR), in the terminal and in a file, with the time and place, and log errors in full.</p><ul><li>Why logging?</li><li>The levels</li><li>A log file and full errors</li><li>Log format and a rotating file</li></ul></section>
+<section><h2>Day 5: Robust scripts</h2><p>Write an automation script that survives failure: retries with growing waits, cleans up with with, exits with the right code, and handles Ctrl+C politely.</p><ul><li>Retries with exponential backoff</li><li>with: always clean up</li><li>Exit codes and Ctrl+C</li><li>A robust script: exit status and retries</li></ul></section>
+<section><h2>Day 6: Review, project and weekly test</h2><p>Turn a project into a script that runs alone without crashing and logs everything, pass the test, and open the month exam.</p></section>
+<nav><a href="w07.html">Previous week</a> <a href="w09.html">Next week</a></nav>
+</main>
+</body>
+</html>

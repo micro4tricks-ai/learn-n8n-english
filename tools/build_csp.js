@@ -19,14 +19,14 @@ pages.forEach(f => {
   const lab = f === 'lab.html';
   const policy = [
     "default-src 'self'",
-    ["script-src 'self'"].concat(inline, ['https://giscus.app'], goat ? ['https://gc.zgo.at'] : [], lab ? ["'wasm-unsafe-eval'"] : []).join(' '),
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://giscus.app",   // giscus adds its own stylesheet for the comment frame
-    "font-src 'self' https://fonts.gstatic.com",
+    ["script-src 'self'"].concat(inline, ['https://giscus.app'], lab ? ["'wasm-unsafe-eval'"] : []).join(' '),
+    "style-src 'self' 'unsafe-inline' https://giscus.app",   // giscus adds its own stylesheet for the comment frame
+    "font-src 'self'",
     "img-src 'self' data: blob: https:",
     "media-src 'self' blob: data:",
     // the learner's own n8n (the lab's «n8n on your computer» tests and «open in my n8n»): this computer or n8n Cloud
     ["connect-src 'self'"].concat(supa ? [supa, supa.replace('https:', 'wss:')] : [], ['https://api.n8n.io', 'https://giscus.app'], goat ? ['https://' + goat + '.goatcounter.com'] : [],
-      ['http://localhost:*', 'http://127.0.0.1:*', 'https://*.app.n8n.cloud']).join(' '),
+      lab ? ['http://localhost:*', 'http://127.0.0.1:*', 'https://*.app.n8n.cloud'] : []).join(' '),
     "frame-src 'self' https://giscus.app",
     "worker-src 'self'",
     "object-src 'none'",

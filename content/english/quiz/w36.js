@@ -1,0 +1,46 @@
+const B = (ar, en) => ({ ar, en });
+module.exports = {
+  options: {
+    d1q0: ['about 15 quick points', 'one point per slide with no link', 'everything you know on it'],
+    d1q1: ['a long title listing all the topics', 'a first slide with your name and job', 'a list of the tools you used'],
+    d1q2: ['your manager, to show you are working', 'the venue and the organisers only', 'yourself, to tell your whole career history'],
+    d2q0: ['«Traffic»', '«Information about the traffic»', '«Some more details on slide number four»'],
+    d2q1: ['the whole file in a small font', 'a screenshot of the whole IDE with menus', 'two full pages side by side to compare'],
+    d2q2: ['all of it on the slide', 'read word by word from paper', 'half on the slide, half learned by heart'],
+    d3q0: ['looks like you forgot', 'wastes talk time for nothing', 'makes people think you have finished'],
+    d3q1: ['speak far too slowly', 'take long pauses', 'hold eye contact too long'],
+    d3q2: ['say sorry for a full minute', 'walk off the stage', 'start the talk again to remember it'],
+    d4q0: ['fix the bug on stage', 'cancel the rest of the talk', 'say sorry and ask people to imagine the result'],
+    d4q1: ['answer it at once', 'ask them to wait till later', 'ask where they work and why they ask'],
+    d4q2: ['guess with confidence', 'change the topic', 'say the question does not matter here'],
+    d5q0: ['a smart background behind you', 'an expensive 4K camera', 'two big screens in front of you as you present'],
+    d5q1: ['the whole screen with notifications', 'only the camera, with no slides at all', 'the desktop and all open tabs'],
+    d5q2: ['only people who cannot hear, no one else', 'only the speaker', 'the platform to upload the video faster'],
+    t0: ['making meetings longer', 'putting off decisions', 'letting each person talk as long as they like'],
+    t1: ['a question about people’s health', 'the opening line of a meeting', 'a request to repeat what was said'],
+    t2: ['prepare, practise, present, questions', 'problem, cause, trial, solution', 'plan, report, result, publish'],
+    t3: ['a final refusal', 'a threat to stop work', 'a one-sided concession with nothing back'],
+    t4: ['summary, budget, idea', 'slides, background, images', 'situation, issue, improvement'],
+    t5: ['«Why are you so slow?»', '«Do you agree with me?»', '«Can you just do it my way?»'],
+    t6: ['the longest slide in the talk', 'the Q&A part at the end', 'a list of every point you will say, in order'],
+    t7: ['one single word', 'the slide number', 'a paragraph with all you will say'],
+    t8: ['shows that you are afraid', 'is a mistake to avoid', 'slows the talk with no benefit'],
+    t9: ['replaces the whole talk', 'goes with the CFP form', 'means you need not practise the demo'],
+    t10: ['guess an answer', 'act as if you did not hear', '«That is a bad question, next one please.»'],
+    t11: ['share the whole screen with no mic test', 'talk with no interaction until the end', 'look only at the slides and read them all the time']
+  },
+  test: [
+    { q: B('في story arc، ماذا يأتي بعد المشكلة؟', 'In a story arc, what comes after the problem?'), o: [B('الدرس المستفاد', 'the lesson'), B('المحاولات', 'the attempts'), B('النتيجة', 'the result'), B('الأسئلة', 'the questions')], a: 1, why: B('الترتيب: موقف، مشكلة، محاولات، حل، نتيجة، درس.', 'Situation, problem, attempts, solution, result, lesson.') },
+    { q: B('كم نقطة يجب أن تكون في الـ lightning talk (٥ دقائق)؟', 'How many points should a 5-minute lightning talk have?'), o: [B('ثلاث', 'three'), B('خمس', 'five'), B('واحدة', 'one'), B('سبع', 'seven')], a: 2, why: B('الوقت قصير، فنقطة واحدة بس.', 'The time is short, so one point.') },
+    { q: B('في ملخص CFP، أيّ جملة أنسب؟', 'Which line suits a CFP summary?'), o: ['«You will learn three ways to stop losing events.»', '«I have been a developer for many long years.»', '«Please accept my talk, it means a lot to me.»', '«I will decide the content after you accept me.»'], a: 0, why: B('تقول للجمهور بماذا سيخرج.', 'It tells the audience what they take away.') },
+    { q: B('لديك كود من ١٨ سطراً تريد عرضه. ما أفضل حل؟', 'You have 18 lines of code to show. What is best?'), o: [B('تصغّر الخط حتى يدخل كله', 'Shrink the font until it all fits'), B('تقرأه للناس سطراً سطراً', 'Read it aloud line by line'), B('تضعه في screenshot صغيرة', 'Put it as a small screenshot'), B('تبنيه خطوة بخطوة على عدة شرائح', 'Build it up over several slides')], a: 3, why: B('كل شريحة تبقى مقروءة وفيها السطر المهم.', 'Each slide stays readable and shows the key line.') },
+    { q: B('شريحة فيها ٨ bullet points. ما المشكلة الأساسية؟', 'A slide has 8 bullet points. What is the main problem?'), o: [B('الشكل ليس حديثاً', 'The style is old'), B('سيقرأ الناس ولن يستمعوا إليك', 'People will read and not listen'), B('سيصبح الملف ثقيلاً', 'The file will be heavy'), B('لن تجد وقتاً للأسئلة', 'There will be no time for Q&A')], a: 1, why: B('الجمهور لا يستطيع أن يقرأ ويسمع في الوقت نفسه جيداً.', 'People cannot read and listen well at once.') },
+    { q: B('كم كلمة في الدقيقة تقريباً هي سرعة الكلام الهادئة في العرض؟', 'A calm speaking pace in a talk is about how many words a minute?'), o: [B('حوالي ٦٠', 'about 60'), B('حوالي ٢٠٠', 'about 200'), B('حوالي ١٣٠', 'about 130'), B('حوالي ٢٥٠', 'about 250')], a: 2, why: B('حوالي ١٣٠ كلمة مع وقفات.', 'About 130 words a minute, with pauses.') },
+    { q: B('أنت قلق من عرض الغد. أيّ تحضير أنفع؟', 'You are nervous about tomorrow’s talk. Which preparation helps most?'), o: [B('تتدرب بصوت عالٍ ثلاث مرات', 'Rehearse aloud three times'), B('تضيف عشر شرائح أخرى', 'Add ten more slides'), B('تكتب النص كله على الشرائح', 'Write the full script on the slides'), B('تقرأ الشرائح في سرّك مرة', 'Read the slides silently once')], a: 0, why: B('التدريب بصوت عالٍ يقلل التوتر ويُظهر المشاكل.', 'Rehearsing aloud lowers nerves and shows problems.') },
+    { q: B('أيّ تحضير من خطة العرض التجريبي الآمن؟', 'Which is part of a safe demo plan?'), o: [B('تستخدم بيانات العملاء الحقيقية', 'use real customer data'), B('تعتمد على واي فاي المكان فقط', 'rely only on the venue Wi-Fi'), B('تفتح التبويبات أمام الناس واحداً واحداً', 'open the tabs one by one on stage'), B('تجهز بيانات ثابتة وإنترنت احتياطياً', 'prepare fixed data and a backup connection')], a: 3, why: B('البيانات الثابتة والإنترنت الاحتياطي يقللان المفاجآت.', 'Fixed data and backup internet remove surprises.') },
+    { q: B('سؤال بعيد عن موضوع العرض. بماذا ترد؟', 'A question is off topic. What do you say?'), o: ['«That is not my problem.»', '«Great question, let’s talk afterwards.»', '«No questions like that, please.»', '«Let me spend ten minutes on it now.»'], a: 1, why: B('تقدّر السؤال وتحافظ على الوقت.', 'You value the question and protect the time.') },
+    { q: B('في عرض عبر الإنترنت، إلى أين تنظر وأنت تقول جملة مهمة؟', 'Online, where do you look when you say a key sentence?'), o: [B('إلى صورتك على الشاشة', 'at your own picture'), B('إلى الـ chat', 'at the chat'), B('إلى الكاميرا', 'at the camera'), B('إلى الـ notes', 'at your notes')], a: 2, why: B('الكاميرا هي عين الجمهور.', 'The camera is the audience’s eyes.') },
+    { q: B('ما معنى الـ dry run؟', 'What is a dry run?'), o: [B('تجربة كاملة قبل العرض الحقيقي', 'a full practice before the real event'), B('عرض من غير أي شرائح', 'a talk with no slides'), B('تسجيل يُنشر فوراً', 'a recording published at once'), B('اختبار للمايك فقط', 'a test of the microphone only')], a: 0, why: B('تُجري العرض كله كأنه حقيقي.', 'You go through the whole thing as if it were real.') },
+    { q: B('لماذا تكتب timestamps في وصف الفيديو؟', 'Why add timestamps to a video description?'), o: [B('لكي يصبح الفيديو أقصر', 'to make the video shorter'), B('لكي يقفز الناس إلى الجزء الذي يريدونه', 'so viewers can jump to the part they want'), B('لكي تغني عن الـ captions', 'so captions are not needed'), B('لكي تخفي الأجزاء الضعيفة', 'to hide the weak parts')], a: 1, why: B('هذه هي الـ chapters: كل جزء بوقته.', 'These are chapters: each part with its time.') }
+  ]
+};
