@@ -342,11 +342,15 @@ function searchIndex(){
       check(res.length > 0, 'search «' + q + '» finds results');
       if(want && res.length) check([...res].some(li => li.getAttribute('data-u').startsWith(want)), 'search «' + q + '» links to ' + want);
     }
-    check(doc.querySelectorAll('.topbar .more-menu a').length >= 5, 'the More menu lists the tool pages');
+    const groupIds = [...doc.querySelectorAll('.topbar .more-menu')].map(d => d.getAttribute('data-group'));
+    check(groupIds.join() === 'journeys,practise,reference,mine', 'the top menu is split into four groups');
+    pages.filter(p => ['journeys', 'practise', 'reference', 'mine'].includes(p.group)).forEach(p =>
+      check(doc.querySelector('.topbar .more-menu a[href="' + p.href + '"]'), 'the top menu links to ' + p.href));
+    pages.filter(p => p.group).forEach(p => check(doc.querySelector('.site-foot .foot-group a[data-page="' + p.href + '"]'), 'the footer links to ' + p.href));
     check(doc.querySelector('.topbar .nav-toggle') && doc.querySelector('.topbar .search-mini'), 'phone menu button and search button');
     const sm = doc.querySelector('.topbar .set-menu');
     check(sm && sm.querySelector('[data-font="+"]') && sm.querySelector('[data-font="-"]') && sm.querySelector('[data-theme-toggle]') && sm.querySelector('.net-chip'), 'one settings menu with text size, light/dark and data used');
-    check(!doc.querySelector('.site-foot .net-chip') && !doc.querySelector('.more-list [data-tool="net"]'), 'the data meter is only in the settings menu');
+    check(!doc.querySelector('.site-foot .net-chip') && !doc.querySelector('.more-list [data-tool]'), 'the data meter is only in the settings menu');
     if(sm){ sm.open = true; sm.querySelector('[data-font="+"]').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); check(!sm.open && doc.activeElement === sm.querySelector('summary'), 'Esc closes the settings menu and returns focus to it'); }
     // the ☀️/🌙 button: a choice that differs from the system is stored, choosing the system again forgets it
     const th = doc.querySelector('[data-theme-toggle]');

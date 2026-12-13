@@ -163,7 +163,7 @@ Also on the page: worked texts, a vocabulary bank with audio, ready-made sentenc
 
 ## The tools
 
-Five pages that work with all four journeys (menu **More**):
+Pages that work with all four journeys (menus **Practise**, **Reference** and **My progress**):
 
 | Page | What you do there |
 |---|---|

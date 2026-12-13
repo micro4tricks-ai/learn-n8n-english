@@ -1301,3 +1301,25 @@ a.link-btn{display:inline-block;text-decoration:none;}
   /* keep the footer and later sections still while the sections and the deck load */
   main#page{min-height:100vh;}
   main[data-page="review"] > #today{min-height:640px;}
+
+/* ---------- menu, footer and home cards in groups ---------- */
+.set-item[hidden]{display:none;}
+.tools-group{font-size:16px;margin:18px 0 8px;}
+.tools-extra{margin:16px 0 0;font-size:14px;color:var(--muted);}
+.tools-extra a{color:var(--accent-ink);}
+.foot-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;width:100%;text-align:start;}
+.foot-group{display:flex;flex-direction:column;align-items:flex-start;gap:2px;}
+.foot-group b{font-family:'Cairo',sans-serif;font-size:13.5px;color:var(--muted);}
+.foot-links .foot-group a{border:0;background:none;padding:3px 0;}
+.foot-links .foot-group a[aria-current="page"]{background:none;text-decoration:underline;}
+@media (max-width:599px){
+  .foot-links{grid-template-columns:repeat(2,minmax(0,1fr));}
+  /* the menu under ☰: every group is a heading with its pages showing */
+  .topbar.nav-open .links{flex-direction:column;align-items:stretch;gap:6px;padding:12px;}
+  .topbar.nav-open .links > a{align-self:flex-start;}
+  .topbar .links .more-menu > summary span{display:none;}
+  .topbar .links .more-menu > summary{pointer-events:none;background:none;color:var(--muted);padding:2px 0;font-size:13px;text-align:start;}
+  .topbar .links .more-list{position:static;transform:none;display:flex;flex-wrap:wrap;gap:4px;min-width:0;border:0;box-shadow:none;background:none;padding:0;}
+  .topbar .links .more-list a{border:1px solid var(--border);padding:6px 10px;}
+  .topbar .links .set-menu,.topbar .links .lang-btn{align-self:flex-start;}
+}

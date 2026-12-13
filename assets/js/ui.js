@@ -298,17 +298,21 @@
       if(stepDay(k === "]" ? 1 : -1)) e.preventDefault();
     }
   });
-  // the keyboard shortcuts are also in the «More» menu
-  var list = document.querySelector('.more-list');
-  if(list){
-    var install = list.querySelector('.more-install');
-    [['⌨️', B('اختصارات الكيبورد', 'Keyboard shortcuts'), showKeys, 'keys']].forEach(function(x){
+  // the keyboard shortcuts and «install as an app» are settings, not pages: they sit in the settings menu
+  var setMenu = document.querySelector('.set-list');
+  if(setMenu){
+    var mk = function(cls, icon, label, act){
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'more-tool'; b.setAttribute('data-tool', x[3]);
-      b.innerHTML = '<span aria-hidden="true">' + x[0] + '</span> ' + esc(x[1]);
-      b.addEventListener('click', function(){ var m = b.closest('details'); if(m) m.open = false; x[2](); });
-      list.insertBefore(b, install);
-    });
+      b.type = 'button'; b.className = 'set-item ' + cls;
+      b.innerHTML = '<span aria-hidden="true">' + icon + '</span> ' + esc(label);
+      b.addEventListener('click', function(){ var m = b.closest('details'); if(m) m.open = false; act(b); });
+      setMenu.appendChild(b);
+      return b;
+    };
+    var keys = mk('set-keys', '⌨️', B('اختصارات الكيبورد', 'Keyboard shortcuts'), showKeys);
+    keys.setAttribute('data-tool', 'keys');
+    mk('set-install', '📲', B('ثبّت الموقع كتطبيق', 'Install as an app'), function(b){ if(S.install) S.install(b); })
+      .hidden = !(S.canInstall && S.canInstall());
   }
 
   // ---------- journey pages on a phone: a bar at the bottom with the four places you go to most ----------

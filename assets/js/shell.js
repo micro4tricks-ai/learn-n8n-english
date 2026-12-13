@@ -5,6 +5,10 @@
   var S = window.SITE;
   var LANG = window.LANG || 'ar';
   var PAGES = S.pages, here = S.here;
+  var GROUPS = window.SITE_GROUPS || [];
+  function item(p){
+    return '<a role="listitem" href="' + p.href + '"' + (p.href === here ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + p.icon + '</span> ' + S.esc(S.L(p.title)) + '</a>';
+  }
   var openSearch = S.openSearch;
   var installEvt = null;
 
@@ -13,40 +17,58 @@
     if(!links || !PAGES.length) return;
     var lang = links.querySelector('.lang-btn');
     Array.prototype.slice.call(links.querySelectorAll(':scope > a, :scope > .more-menu, :scope > .search-btn')).forEach(function(a){ a.remove(); });
-    PAGES.filter(function(p){ return p.nav === 'main'; }).forEach(function(p){
+    // the home page, then one dropdown per group (content/pages.js); on a phone the groups show open under ☰
+    PAGES.filter(function(p){ return p.group == null; }).forEach(function(p){
       var a = document.createElement('a');
       a.href = p.href;
       a.textContent = S.L(p.title);
       if(p.href === here) a.setAttribute('aria-current', 'page');
       links.insertBefore(a, lang);
     });
-    var more = PAGES.filter(function(p){ return p.nav === 'more'; });
-    if(more.length){
+    var menus = [];
+    GROUPS.forEach(function(g){
+      var list = PAGES.filter(function(p){ return p.group === g.id; });
+      if(g.top === false || !list.length) return;
       var d = document.createElement('details');
       d.className = 'more-menu';
-      var cur = more.some(function(p){ return p.href === here; });
-      d.innerHTML = '<summary' + (cur ? ' class="cur"' : '') + '>' + S.B('المزيد', 'More') + ' ▾</summary><div class="more-list" role="list">' +
-        more.map(function(p){
-          return '<a role="listitem" href="' + p.href + '"' + (p.href === here ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + p.icon + '</span> ' + S.esc(S.L(p.title)) + '</a>';
-        }).join('') + '<button type="button" class="more-install" hidden>📲 ' + S.B('ثبّت الموقع كتطبيق', 'Install as an app') + '</button></div>';
+      d.setAttribute('data-group', g.id);
+      var cur = list.some(function(p){ return p.href === here; });
+      d.innerHTML = '<summary' + (cur ? ' class="cur"' : '') + '>' + S.esc(S.L(g.title)) + '<span aria-hidden="true"> ▾</span></summary><div class="more-list" role="list">' +
+        list.map(function(p){ return item(p); }).join('') +
+        (g.id === 'mine' ? '<a role="listitem" href="review.html#backup"><span aria-hidden="true">💾</span> ' + S.esc(S.B('نسخة احتياطية', 'Backup')) + '</a>' : '') + '</div>';
       links.insertBefore(d, lang);
-      document.addEventListener('click', function(e){ if(d.open && !d.contains(e.target)) d.open = false; });
-      // keep the open menu inside the screen (on a phone the menu button can sit near either edge)
+      menus.push(d);
+    });
+    // phone: the groups are headings with their links always showing, no menu inside a menu
+    var phone = window.matchMedia ? window.matchMedia('(max-width:599px)') : null;
+    function layout(){ menus.forEach(function(d){ d.open = !!(phone && phone.matches); }); }
+    layout();
+    if(phone){
+      if(phone.addEventListener) phone.addEventListener('change', layout);
+      else if(phone.addListener) phone.addListener(layout);
+    }
+    menus.forEach(function(d){
+      var sum = d.querySelector('summary');
+      sum.addEventListener('click', function(e){ if(phone && phone.matches) e.preventDefault(); });
+      d.addEventListener('keydown', function(e){
+        if(e.key === 'Escape' && d.open && !(phone && phone.matches)){ d.open = false; sum.focus(); }
+      });
+      // one menu open at a time, kept inside the screen
       d.addEventListener('toggle', function(){
         var list = d.querySelector('.more-list');
         list.style.transform = '';
-        if(!d.open) return;
+        if(!d.open || (phone && phone.matches)) return;
+        menus.forEach(function(o){ if(o !== d) o.open = false; });
         var r = list.getBoundingClientRect(), w = document.documentElement.clientWidth, dx = 0;
         if(r.right > w - 8) dx = w - 8 - r.right;
         if(r.left + dx < 8) dx = 8 - r.left;
         if(dx) list.style.transform = 'translateX(' + Math.round(dx) + 'px)';
       });
-      d.querySelector('.more-install').addEventListener('click', function(){
-        if(!installEvt) return;
-        installEvt.prompt();
-        installEvt = null; this.hidden = true;
-      });
-    }
+    });
+    document.addEventListener('click', function(e){
+      if(phone && phone.matches) return;
+      menus.forEach(function(d){ if(d.open && !d.contains(e.target)) d.open = false; });
+    });
     var sb = document.createElement('button');
     sb.type = 'button';
     sb.className = 'search-btn';
@@ -81,16 +103,31 @@
   function buildFooter(){
     var f = document.querySelector('.site-foot .foot-links');
     if(!f || !PAGES.length) return;
-    f.innerHTML = PAGES.map(function(p){
+    function link(p){
       return '<a data-page="' + p.href + '"' + (p.href === here ? ' aria-current="page"' : '') + '>' + S.esc(S.L(p.title)) + '</a>';
-    }).join('') + '<a href="https://github.com/micro4tricks-ai/learn-n8n-english" target="_blank" rel="noopener">' + S.B('الكود على GitHub ↗', 'Code on GitHub ↗') + '</a>';
+    }
+    var home = PAGES.filter(function(p){ return p.group == null; }).map(link).join('');
+    f.innerHTML = GROUPS.map(function(g){
+      var html = PAGES.filter(function(p){ return p.group === g.id; }).map(link).join('');
+      if(g.id === 'mine') html += '<a href="review.html#backup">' + S.esc(S.B('نسخة احتياطية', 'Backup')) + '</a>';
+      if(g.id === 'journeys') html = home + html;
+      if(g.id === 'about') html += '<a href="https://github.com/micro4tricks-ai/learn-n8n-english" target="_blank" rel="noopener">' + S.B('الكود على GitHub ↗', 'Code on GitHub ↗') + '</a>';
+      return html ? '<div class="foot-group"><b>' + S.esc(S.L(g.title)) + '</b>' + html + '</div>' : '';
+    }).join('');
     f.querySelectorAll('[data-page]').forEach(function(a){ a.href = a.getAttribute('data-page'); });
   }
+  // «Install as an app» sits in the settings menu (ui.js builds it) and shows only when the browser offers it
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     installEvt = e;
-    var b = document.querySelector('.more-install'); if(b) b.hidden = false;
+    var b = document.querySelector('.set-install'); if(b) b.hidden = false;
   });
+  S.install = function(btn){
+    if(!installEvt) return;
+    installEvt.prompt();
+    installEvt = null; if(btn) btn.hidden = true;
+  };
+  S.canInstall = function(){ return !!installEvt; };
 
   // ---------- sections drawn when first opened ----------
   // A folded section (ui.js) costs nothing until it opens: S.whenOpen(id, draw) draws now when the section starts
