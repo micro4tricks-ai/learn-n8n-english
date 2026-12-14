@@ -196,7 +196,7 @@ module.exports = {
         W('team', 'فريق', 'the people you work with', 'My team has five people.'),
         W('task', 'مهمة', 'one piece of work to do', 'This task is small.'),
         W('test', 'تختبر', 'to check that something works', 'We test the app before Thursday.'),
-        W('today', 'اليوم', 'this day', 'Today I work at home.'),
+        W('today', 'اليوم', 'this day', 'I am at home today.'),
         W('usually', 'في العادة', 'on most days', 'I usually start at nine.'),
         W('finish', 'تُنهي', 'to come to the end of something', 'I finish work at five.')
       ],

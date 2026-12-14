@@ -72,7 +72,7 @@
     if(!py) py = worker();
     var mine = py;
     mine.onStatus = onStatus || null;
-    if(!mine.ready && onStatus) onStatus(B('يجري تحميل Python (نحو 10 ميغابايت، في أول مرة فقط)…', 'Loading Python (about 10 MB, first time only)…'));
+    if(!mine.ready && onStatus) onStatus(B('يجري تحميل Python (نحو 6 ميغابايت، وقد يتكرر التحميل كلما فتحت الصفحة)…', 'Loading Python (about 6 MB; it may download again each time you open the page)…'));
     return mine.readyP.then(function(){
       return new Promise(function(resolve){
         var done = false, t = null;

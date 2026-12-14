@@ -214,7 +214,7 @@
       '<ul class="net-list">' +
       '<li>' + esc(B('ملفات حُمّلت من الذاكرة المؤقتة (بدون إنترنت): ', 'Files loaded from the cache (no data): ')) + '<b dir="ltr">' + p.cached + '</b></li>' +
       (p.unknown ? '<li>' + esc(B('ملفات من مواقع أخرى لا تذكر حجمها (غير محسوبة): ', 'Files from other sites that do not share their size (not counted): ')) + '<b dir="ltr">' + p.unknown + '</b></li>' : '') +
-      '</ul><p class="sub-note">' + esc(B('الجلسة = هذا التبويب منذ فتحته. تحمّل أول زيارة الخطوط والصفحة، وبعدها تأتي أغلب الملفات من الذاكرة المؤقتة. تشغيل Python في أول مرة يحمّل نحو 10 ميغابايت (وpandas نحو 20). للتوفير: نزّل الموقع للعمل بدون إنترنت مرة واحدة من صفحة «مراجعتي».', 'A session is this tab since you opened it. The first visit loads the fonts and the page; after that most files come from the cache. Running Python the first time downloads about 10 MB (pandas about 20). To save data: download the site for offline use once from the «My review» page.')) + '</p>' +
+      '</ul><p class="sub-note">' + esc(B('الجلسة = هذا التبويب منذ فتحته. تحمّل أول زيارة الخطوط والصفحة، وبعدها تأتي أغلب الملفات من الذاكرة المؤقتة. تشغيل Python يحمّل نحو 6 ميغابايت (وأكثر مع pandas)، وقد يتكرر ذلك كلما فتحت الصفحة. للتوفير: نزّل صفحات الموقع للعمل بدون إنترنت من صفحة «مراجعتي» (ولا يشمل ذلك Python).', 'A session is this tab since you opened it. The first visit loads the fonts and the page; after that most files come from the cache. Running Python downloads about 6 MB (more with pandas), and may do so again each time you open the page. To save data: download the site pages for offline use from the «My review» page (this does not include Python).')) + '</p>' +
       '<div class="acct-row"><button type="button" class="ghost-btn" data-netreset>' + esc(B('صفّر العدّاد', 'Reset the meter')) + '</button></div>');
     d.querySelector('[data-netreset]').onclick = function(){ S.netReset(); S.closeDialog(d); paintChip(); S.toast(B('صُفّر العدّاد.', 'The meter is reset.')); };
   }
@@ -298,17 +298,21 @@
       if(stepDay(k === "]" ? 1 : -1)) e.preventDefault();
     }
   });
-  // the keyboard shortcuts are also in the «More» menu
-  var list = document.querySelector('.more-list');
-  if(list){
-    var install = list.querySelector('.more-install');
-    [['⌨️', B('اختصارات الكيبورد', 'Keyboard shortcuts'), showKeys, 'keys']].forEach(function(x){
+  // the keyboard shortcuts and «install as an app» are settings, not pages: they sit in the settings menu
+  var setMenu = document.querySelector('.set-list');
+  if(setMenu){
+    var mk = function(cls, icon, label, act){
       var b = document.createElement('button');
-      b.type = 'button'; b.className = 'more-tool'; b.setAttribute('data-tool', x[3]);
-      b.innerHTML = '<span aria-hidden="true">' + x[0] + '</span> ' + esc(x[1]);
-      b.addEventListener('click', function(){ var m = b.closest('details'); if(m) m.open = false; x[2](); });
-      list.insertBefore(b, install);
-    });
+      b.type = 'button'; b.className = 'set-item ' + cls;
+      b.innerHTML = '<span aria-hidden="true">' + icon + '</span> ' + esc(label);
+      b.addEventListener('click', function(){ var m = b.closest('details'); if(m) m.open = false; act(b); });
+      setMenu.appendChild(b);
+      return b;
+    };
+    var keys = mk('set-keys', '⌨️', B('اختصارات الكيبورد', 'Keyboard shortcuts'), showKeys);
+    keys.setAttribute('data-tool', 'keys');
+    mk('set-install', '📲', B('ثبّت الموقع كتطبيق', 'Install as an app'), function(b){ if(S.install) S.install(b); })
+      .hidden = !(S.canInstall && S.canInstall());
   }
 
   // ---------- journey pages on a phone: a bar at the bottom with the four places you go to most ----------

@@ -180,8 +180,8 @@ SECTIONS.add({
   title: { ar: 'Python في المتصفح', en: 'Python in the browser' },
   nav: { ar: 'Python', en: 'Python' },
   desc: {
-    ar: 'Python حقيقي (CPython عبر Pyodide) يعمل داخل المتصفح. يحمّل أول تشغيل نحو 10 ميغابايت مرة واحدة ثم يصبح سريعاً. المطلوب في كل تحدٍّ أن تطابق المخرجات الناتج المتوقع.',
-    en: 'Real Python (CPython through Pyodide) running in your browser. The first run downloads about 10 MB once, then it is quick. Each challenge passes when what you print matches the expected output.'
+    ar: 'Python حقيقي (CPython عبر Pyodide) يعمل داخل المتصفح. يحمّل أول تشغيل نحو 6 ميغابايت ثم يصبح سريعاً ما دامت الصفحة مفتوحة، وقد يتكرر التحميل إذا فتحتها من جديد. المطلوب في كل تحدٍّ أن تطابق المخرجات الناتج المتوقع.',
+    en: 'Real Python (CPython through Pyodide) running in your browser. The first run downloads about 6 MB, then it is quick while the page stays open; it may download again when you reopen it. Each challenge passes when what you print matches the expected output.'
   },
   items: [
     { id: 'p1', lvl: 'b', t: { ar: 'f-string', en: 'An f-string' }, task: { ar: 'اطبع `Hello, Sara!` باستخدام f-string والمتغير `name`.', en: 'Print `Hello, Sara!` using an f-string and the `name` variable.' },

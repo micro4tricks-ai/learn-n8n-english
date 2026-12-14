@@ -52,7 +52,7 @@ SECTIONS.add({
 `);
 }
 if(!entry){
-  pages = pages.replace(/\n\];\s*$/, `,\n  { id: '${id}', href: '${id}.html', nav: 'more', icon: '📌', title: { ar: ${JSON.stringify(ar)}, en: ${JSON.stringify(en)} },\n    desc: { ar: ${JSON.stringify(ar)}, en: ${JSON.stringify(en)} } }\n];\n`);
+  pages = pages.replace(/\n\];\s*$/, `,\n  { id: '${id}', href: '${id}.html', nav: 'more', group: 'reference', icon: '📌', title: { ar: ${JSON.stringify(ar)}, en: ${JSON.stringify(en)} },\n    desc: { ar: ${JSON.stringify(ar)}, en: ${JSON.stringify(en)} } }\n];\n`);
   fs.writeFileSync(pagesFile, pages);
 }
 console.log((entry ? 'rewrote ' : 'created ') + id + '.html' + (entry ? '' : ', content/sections/' + id + '.js and its menu entry') + '. Next: npm run build && npm test');

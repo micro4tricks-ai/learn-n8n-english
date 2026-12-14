@@ -45,7 +45,7 @@ module.exports = {
       ],
       practice: [
         B('اكتب 5 أزواج جمل: واحدة past simple بوقت، وواحدة present perfect دون وقت.', 'Write 5 pairs of sentences: one past simple with a time, one present perfect without.'),
-        B('صحّح: `I have fixed it yesterday.` و`Did you ever use Docker?` و`We released it already.`', 'Fix: `I have fixed it yesterday.`, `Did you ever use Docker?` and `We released it already.`'),
+        B('صحّح: `I have fixed it yesterday.` و`I have seen that error last week.` و`We have released it on Monday.`', 'Fix: `I have fixed it yesterday.`, `I have seen that error last week.` and `We have released it on Monday.`'),
         B('اكتب incident update من 5 جمل عن مشكلة حقيقية أو متخيّلة.', 'Write a 5-sentence incident update about a real or imagined problem.'),
         B('اقرأ postmortem حقيقياً منشوراً واستخرج 5 جمل present perfect و5 past simple.', 'Read a real published postmortem and pick out 5 present-perfect and 5 past-simple sentences.')
       ],
@@ -65,7 +65,7 @@ module.exports = {
         { h: B('منذ مدة وأنا… = have been + ing', 'For "I have been…"'),
           p: B('بالعربية «بقالي ساعتين بدوّر على الـ bug» = I\'ve been looking for the bug for two hours. ولا تقل I am looking since two hours.', 'The Arabic "baqali" idea = I\'ve been looking for the bug for two hours. Don\'t say "I am looking since two hours".'),
           ex: 'The server has been restarting every 10 minutes since this morning.\nWe\'ve been using this library for three years.' },
-        'g:since لا من'
+        'g:for لا from للمدة'
       ],
       practice: [
         B('اكتب 6 جمل «بقالي» عن أشياء تعمل عليها (I\'ve been learning…, I\'ve been working on…).', 'Write 6 sentences about things you have been doing (I\'ve been learning…, I\'ve been working on…).'),

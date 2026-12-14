@@ -43,7 +43,7 @@ Kept light on a phone:
 | File | Job |
 |---|---|
 | `assets/js/i18n.js` | Arabic/English switch. `T()`, `TF()`, `TDEEP()` translate Arabic source text through the dictionaries; `{ar, en}` values pick the language directly. `I18N.bi(s)` gives `{ar, en}` for a dictionary string. |
-| `content/pages.js` | **The list of pages.** The top menu, the «More» menu, the footer, the home page cards and the search all read it. |
+| `content/pages.js` | **The list of pages.** The top menu (one dropdown per group in `SITE_GROUPS`), the footer, the home page cards and the search all read it. |
 | `assets/js/site.js` | The base of the shell: frame guard, bilingual text and escaping helpers, small markdown, copy, script loading, deep link parameters (`#section?q=…`), events, file download, the page list. Everything of the shell is on `window.SITE`; the files below add to it and load right after it, in this order. |
 | `assets/js/store.js` | Safe writes to the browser, the synced stores, mistakes notebook, `SITE.addCard` (put a card in the review), activity, streak and heatmap. |
 | `assets/js/backup.js` | Backup export and import, and the reminder. |
