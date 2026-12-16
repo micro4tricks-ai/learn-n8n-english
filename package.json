@@ -19,7 +19,7 @@
     "test:n8n": "node tools/test_n8n_local.js"
   },
   "devDependencies": {
-    "acorn": "^8.18.0",
+    "acorn": "^8.19.0",
     "acorn-walk": "^8.3.5",
     "axe-core": "^4.13.0",
     "jsdom": "^30.1.1",
