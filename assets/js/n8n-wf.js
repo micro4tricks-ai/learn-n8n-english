@@ -32,6 +32,14 @@
       if(spec.set){
         n = { name: uniq(spec.name || 'Edit Fields'), type: 'n8n-nodes-base.set', typeVersion: 3.4 };
         n.parameters = { assignments: { assignments: spec.set.map(function(f, i){ return { id: nid(n.name + i), name: f[0], value: f[1], type: f[2] || 'string' }; }) }, options: {} };
+      }else if(spec.http){
+        // `full`: Never Error + Include Response Headers and Status
+        // an HTTP Request: {method, url, query: [[name, value]], body: [[name, value]] (sent as JSON), headers: [[name, value]]}
+        var h = spec.http, pairs = function(list){ return { parameters: list.map(function(p){ return { name: p[0], value: p[1] }; }) }; };
+        n = { name: uniq(spec.name || 'HTTP Request'), type: 'n8n-nodes-base.httpRequest', typeVersion: 4.2, parameters: { method: h.method || 'GET', url: h.url || '', options: h.full ? { response: { response: { fullResponse: true, neverError: true } } } : {} } };
+        if(h.query){ n.parameters.sendQuery = true; n.parameters.queryParameters = pairs(h.query); }
+        if(h.headers){ n.parameters.sendHeaders = true; n.parameters.headerParameters = pairs(h.headers); }
+        if(h.body){ n.parameters.sendBody = true; n.parameters.bodyParameters = pairs(h.body); }
       }else if(spec.code){
         n = { name: uniq(spec.name || 'Code'), type: 'n8n-nodes-base.code', typeVersion: 2, parameters: { mode: 'runOnceForEachItem', jsCode: spec.code } };
       }else if(spec.if){
@@ -70,6 +78,9 @@
     (function walk(list){
       list.forEach(function(s){
         if(s.set) out.push((s.name || 'Edit Fields') + ':\n' + s.set.map(function(f){ return '  ' + f[0] + ' (' + (f[2] || 'string') + ') = ' + f[1]; }).join('\n'));
+        if(s.http) out.push((s.name || 'HTTP Request') + ':\n  Method = ' + (s.http.method || 'GET') + '\n  URL = ' + s.http.url +
+          ['query', 'headers', 'body'].map(function(k){ return s.http[k] ? '\n  ' + { query: 'Send Query Parameters', headers: 'Send Headers', body: 'Send Body (JSON, Using Fields Below)' }[k] + ':' + s.http[k].map(function(p){ return '\n    ' + p[0] + ' = ' + p[1]; }).join('') : ''; }).join('') +
+          (s.http.full ? '\n  Options → Response: Never Error = ON, Include Response Headers and Status = ON' : ''));
         if(s.code) out.push((s.name || 'Code') + ' (Run Once for Each Item):\n' + s.code);
         if(s.if){ out.push('If: ' + s.if[0] + '  ' + s.if[1] + '  ' + s.if[2] + '  (' + s.if[3] + ')\n  true → ' + (s.yes.name || '') + ', false → ' + (s.no.name || '')); walk([s.yes, s.no]); }
       });

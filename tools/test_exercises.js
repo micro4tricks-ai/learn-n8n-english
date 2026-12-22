@@ -62,6 +62,11 @@ function runExpr(code, x){
   assert.strictEqual(X.jsonCheck({ expect: { a: [1, 2] } }, '{ "a": [1, 2] }').pass, true);
   assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, "{ 'a': 1 }").pass, false);          // not JSON
   assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, '{ "a": 2 }').pass, false);
+  assert.strictEqual(X.cmdCheck({ accept: ['cd ..'] }, '  PS C:\\Users\\Sara> cd   .. ').pass, true);
+  assert.strictEqual(X.cmdCheck({ accept: ['cd ..'] }, 'cd').pass, false);
+  assert.strictEqual(X.cmdCheck({ re: ['^git commit ', '-m ["\'].+["\']'] }, 'git commit -m "first"').pass, true);
+  assert.strictEqual(X.cmdCheck({ re: ['^git commit ', '-m ["\'].+["\']'] }, 'git commit').pass, false);
+  assert.strictEqual(X.cmdCheck({ accept: ['pwd'], re: [] }, '').pass, false);
   assert.strictEqual(runExpr('{{ $json.name }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, true);
   assert.strictEqual(runExpr('{{ $json.nam }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, false);
   assert.strictEqual(runExpr('Sara', { cases: [{ input: [{ name: 'Sara' }], expect: 'Sara' }, { input: [{ name: 'Ali' }], expect: 'Ali' }] }).pass, false);   // a fixed answer fails the second case
@@ -102,7 +107,8 @@ function runExpr(code, x){
         for(const [name, code] of [['solution', x.solution], ['starter', x.starter]]){
           let r;
           try{
-            if(kind === 'json') r = X.jsonCheck(x, code);
+            if(kind === 'cmd') r = X.cmdCheck(x, code || '');
+            else if(kind === 'json') r = X.jsonCheck(x, code);
             else if(kind === 'expr') r = runExpr(code, x);
             else {
               if(kind === 'py' && [code, (x.check || {}).test || ''].some(c => BANNED.test(c))) problems.push(where + ': imports a module the page can’t run');

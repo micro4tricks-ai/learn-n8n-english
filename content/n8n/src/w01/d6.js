@@ -31,6 +31,15 @@ module.exports = {
   ],
   solution: B('1. **Webhook**: Method `POST`، Path `order`، Respond **When Last Node Finishes**.\n2. **If** باسم `Qty is positive`: `{{ $json.body.qty }}` (Number) **is greater than** `0`.\n3. على مخرج **true**، **Edit Fields** باسم `Build order` بالحقول الأربعة التي في الكود أدناه.\n4. على مخرج **false**، **Edit Fields** باسم `Reject` فيها `error` = `qty must be positive`.\n5. **Publish**، ثم أرسل الطلبات الثلاثة إلى `/webhook/order`، ثم **Export JSON**.',
     '1. **Webhook**: Method `POST`, Path `order`, Respond **When Last Node Finishes**.\n2. An **If** named `Qty is positive`: `{{ $json.body.qty }}` (Number) **is greater than** `0`.\n3. On the **true** output, an **Edit Fields** named `Build order` with the four fields in the code below.\n4. On the **false** output, an **Edit Fields** named `Reject` with `error` = `qty must be positive`.\n5. **Publish**, send the three orders to `/webhook/order`, then **Export JSON**.'),
+  // the project checked on the learner's own n8n: the site sends these cases to POST /webhook/order
+  check: { id: 'w1proj', path: 'order', t: B('استقبال طلب', 'Order intake'),
+    sol: [{ if: ['={{ $json.body.qty }}', 'gt', 0, 'number'], name: 'Qty is positive',
+      yes: { name: 'Build order', set: [['name', '={{ $json.body.name }}', 'string'], ['email', '={{ $json.body.email.trim().toLowerCase() }}', 'string'], ['total', '={{ $json.body.price * $json.body.qty }}', 'number'], ['tier', '={{ $json.body.price * $json.body.qty > 1000 ? "VIP" : "normal" }}', 'string']] },
+      no: { name: 'Reject', set: [['error', 'qty must be positive', 'string']] } }],
+    cases: [[{ name: 'Sara', email: '  SARA@Shop.com ', price: 120, qty: 3 }, { name: 'Sara', email: 'sara@shop.com', total: 360, tier: 'normal' }],
+      [{ name: 'Omar', email: 'Omar@SHOP.com', price: 900, qty: 2 }, { name: 'Omar', email: 'omar@shop.com', total: 1800, tier: 'VIP' }],
+      [{ name: 'Lina', email: 'lina@shop.com', price: 500, qty: 2 }, { total: 1000, tier: 'normal' }],
+      [{ name: 'Ali', email: 'ali@shop.com', price: 50, qty: 0 }, { error: 'qty must be positive' }]] },
   solutionCode: 'Build order (Edit Fields):\n  name  (String) = {{ $json.body.name }}\n  email (String) = {{ $json.body.email.trim().toLowerCase() }}\n  total (Number) = {{ $json.body.price * $json.body.qty }}\n  tier  (String) = {{ $json.body.price * $json.body.qty > 1000 ? "VIP" : "normal" }}',
   test: [
     // ---- typed and order questions ----
