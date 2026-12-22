@@ -15,9 +15,21 @@ const secs = [];
 const ctx = { SECTIONS: { add: s => secs.push(s) } }; ctx.window = ctx;
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'content/sections/lab.js'), 'utf8'), ctx);
 const sec = secs.find(s => s.type === 'n8nlocal');
+// the journey's own drills on the learner's n8n (kind 'n8n' in the days of content/n8n/weeks) are checked the same way
+const labCount = sec.items.length;
+{
+  const dir = path.join(ROOT, 'content/n8n/weeks');
+  for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
+    vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), { JOURNEY: { week: w => w.days.forEach(d => (d.drills || []).forEach(x => { if(x.kind === 'n8n') sec.items.push(x); })) } });
+  }
+  const paths = sec.items.map(x => x.path);
+  paths.forEach((p, i) => { if(paths.indexOf(p) !== i) { console.log('duplicate webhook path: ' + p); process.exit(1); } });
+}
 const w = { SITE: { B: (a, b) => b, L: x => typeof x === 'object' ? x.en : x, esc: x => x, inline: x => x, get: () => ({}), setItem(){}, loadScript(){ return Promise.resolve(); } }, SECTIONS: { type(){}, lvl(){ return ''; } } };
 w.window = w;
-vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/js/lab.js'), 'utf8'), w);
+vm.createContext(w);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/n8n-wf.js'), 'utf8'), w);   // window.N8NWF, used by lab.js
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/lab.js'), 'utf8'), w);
 const LAB = w.LAB;
 
 let failed = 0;
@@ -93,7 +105,7 @@ sec.items.forEach((ex, i) => {
       if(all) fail(ex.id + ': the starter already passes every case');
     }
     if(failed && process.env.N8N_TEST_LOG) console.log(log.slice(-4000));
-    console.log(failed ? failed + ' n8n exercise problem(s)' : 'n8n exercises OK (' + sec.items.length + ' exercises, ' + sec.items.reduce((n, e) => n + e.cases.length, 0) + ' cases on a real n8n)');
+    console.log(failed ? failed + ' n8n exercise problem(s)' : 'n8n exercises OK (' + labCount + ' lab exercises and ' + (sec.items.length - labCount) + ' journey drills, ' + sec.items.reduce((n, e) => n + e.cases.length, 0) + ' cases on a real n8n)');
   }catch(e){ failed++; console.log(e.message); }
   finally{
     // N8N_KEEP=1 leaves this n8n running (with the solutions published) to try the lab page against it

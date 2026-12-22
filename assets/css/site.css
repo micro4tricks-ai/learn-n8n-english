@@ -194,7 +194,7 @@ a.link-btn{display:inline-block;text-decoration:none;}
 
 .lib-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px;}
 .lib-search{display:flex;align-items:center;gap:8px;flex:1 1 260px;font-size:14px;color:var(--muted);}
-.lib-search input,.lib-filter select,.acct-in,.pace-pick select,.proj-link input,.var-form input,.var-form textarea,.lab-in,.lab-code,
+.lib-search input,.lib-filter select,.acct-in,.pace-pick select,.proj-link input,.q-text,.ex-addr input,.var-form input,.var-form textarea,.lab-in,.lab-code,
 .voice-ctl select,.jr-run .run-in textarea,.jr-ex .ex-code{font-size:15px;color:var(--ink);background:var(--surface);border:1px solid var(--border);
   border-radius:var(--r-1);padding:7px 10px;min-width:0;}
 .lib-search input{flex:1;}
@@ -590,6 +590,41 @@ details.ans summary,.mk-all summary,.wf-paste summary,.talk summary,.jr-ex summa
 .jr-ex .ex-err{direction:ltr;text-align:left;margin:6px 0 0;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;word-break:break-word;}
 .jr-ex .ex-badge{font-size:13px;color:var(--accent-ink);}
 .jr-ex summary{margin-top:8px;}
+/* typed and order questions */
+.q-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.q-in .link-btn{margin:0;padding:6px 14px;font-size:13.5px;}
+.q-text{flex:1 1 220px;min-width:0;font-family:var(--mono);font-size:14px;text-align:start;}
+.q-text.right{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);}
+.q-text.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad);}
+.q-answer{font-size:14px;}
+.q-answer ol{margin:4px 0 0;padding-inline-start:22px;}
+.q-order{list-style:decimal;margin:0;padding-inline-start:24px;display:grid;gap:6px;}
+.q-order li{padding-inline-start:4px;}
+.q-order li > .q-step{display:inline-block;vertical-align:middle;width:calc(100% - 84px);font-size:14.5px;}
+.q-move{display:inline-flex;gap:4px;vertical-align:middle;}
+.q-move .ghost-btn{margin:0;padding:0;width:36px;height:32px;font-size:12px;line-height:1;}
+/* a graded drill inside a day: a plain block between rules, not a card */
+.drill{border-top:1px solid var(--border);padding:16px 0 12px;}
+.drill:first-of-type{border-top:0;padding-top:4px;}
+.drill h4{margin:0 0 6px;font-size:14px;font-weight:600;color:var(--muted);}
+.drill.passed h4{color:var(--accent-ink);}
+.jr-ex .ex-task p{margin:0 0 6px;}
+.ex-addr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;color:var(--muted);flex:1 1 260px;}
+.ex-addr input{flex:1 1 200px;min-width:0;font-family:var(--mono);font-size:13px;}
+/* under a practice task: what the learner should see; and the kit of a weekly project */
+.task{flex-wrap:wrap;}
+.task label{flex:1 1 0;min-width:0;}
+details.see{flex:0 0 100%;font-size:14px;margin:2px 0 4px;padding-inline-start:26px;}
+.challenge details.see{padding-inline-start:0;margin-top:10px;}
+details.see summary{cursor:pointer;color:var(--accent-ink);font-weight:500;font-size:13.5px;}
+details.see p{margin:6px 0 0;color:var(--muted);max-width:74ch;}
+details.see ul{margin:6px 0 0;padding-inline-start:20px;}
+details.see pre.code{margin-top:6px;}
+.done-if{margin:12px 0 0;}
+.trap{font-size:13.5px;margin:4px 0 0;color:var(--muted);border-inline-start:2px solid var(--accent-2);padding-inline-start:10px;}
+.trap b{color:var(--accent-2);font-weight:600;}
+.jr-full{font-size:11px;font-weight:500;color:var(--accent-ink);}
+.jr-std{margin:8px 0 0;}
 .run-frame{display:block;width:100%;height:280px;margin-top:8px;border:1px solid var(--border);border-radius:var(--r-1);background:#fff;}
 .run-images{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;}
 .run-images figure{margin:0;background:#fff;border:1px solid var(--border);border-radius:var(--r-1);padding:6px;max-width:100%;}

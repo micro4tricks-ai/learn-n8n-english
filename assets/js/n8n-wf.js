@@ -1,0 +1,80 @@
+/* The n8n practice workflows the site hands out: an exercise spec → an n8n workflow (Webhook → the nodes to finish),
+ * and the check of what the learner's n8n answered. Shared by the lab (lab.js) and the journey drills (journey.js);
+ * tools/test_n8n_local.js imports the same workflows into a real n8n. Works in the page and in node. */
+(function(root){
+  function canon(v){
+    if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+    return JSON.stringify(v);
+  }
+  // an id that looks like a uuid and is always the same for the same seed (n8n wants ids on nodes and webhooks)
+  function stableId(seed){
+    var out = '', x = 2166136261;
+    for(var r = 0; r < 4; r++){
+      for(var i = 0; i < seed.length; i++){ x ^= seed.charCodeAt(i) + r; x = Math.imul(x, 16777619); }
+      out += ('0000000' + (x >>> 0).toString(16)).slice(-8);
+    }
+    return out.slice(0, 8) + '-' + out.slice(8, 12) + '-4' + out.slice(13, 16) + '-a' + out.slice(17, 20) + '-' + out.slice(20, 32);
+  }
+  // the exercise as an n8n workflow: Webhook → the nodes of `start` (which = 'start') or `sol` (which = 'sol')
+  function exWorkflow(ex, which){
+    var nodes = [], conns = {}, x = 0, used = {};
+    function nid(name){ return stableId(ex.id + ':' + which + ':' + name); }
+    function uniq(name){ var n = name, i = 1; while(used[n]) n = name + ++i; used[n] = 1; return n; }
+    function link(from, to, out){
+      out = out || 0;
+      conns[from] = conns[from] || { main: [] };
+      while(conns[from].main.length <= out) conns[from].main.push([]);
+      conns[from].main[out].push({ node: to, type: 'main', index: 0 });
+    }
+    function make(spec, pos){
+      var n;
+      if(spec.set){
+        n = { name: uniq(spec.name || 'Edit Fields'), type: 'n8n-nodes-base.set', typeVersion: 3.4 };
+        n.parameters = { assignments: { assignments: spec.set.map(function(f, i){ return { id: nid(n.name + i), name: f[0], value: f[1], type: f[2] || 'string' }; }) }, options: {} };
+      }else if(spec.code){
+        n = { name: uniq(spec.name || 'Code'), type: 'n8n-nodes-base.code', typeVersion: 2, parameters: { mode: 'runOnceForEachItem', jsCode: spec.code } };
+      }else if(spec.if){
+        n = { name: uniq(spec.name || 'If'), type: 'n8n-nodes-base.if', typeVersion: 2.2 };
+        n.parameters = { conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'loose', version: 2 },
+          conditions: [{ id: nid(n.name + 'c'), leftValue: spec.if[0], rightValue: spec.if[2], operator: { type: spec.if[3] || 'number', operation: spec.if[1] } }], combinator: 'and' }, looseTypeValidation: true, options: {} };
+      }
+      n.id = nid(n.name); n.position = pos;
+      nodes.push(n);
+      return n;
+    }
+    nodes.push({ id: nid('Webhook'), name: 'Webhook', type: 'n8n-nodes-base.webhook', typeVersion: 2, position: [0, 0], webhookId: stableId('webhook:' + ex.path),
+      parameters: { httpMethod: 'POST', path: ex.path, responseMode: 'lastNode', options: {} } });
+    used.Webhook = 1;
+    var prev = 'Webhook';
+    (which === 'sol' ? ex.sol : ex.start).forEach(function(spec){
+      x += 260;
+      var n = make(spec, [x, 0]);
+      link(prev, n.name);
+      prev = n.name;
+      if(spec.if){
+        x += 260;
+        link(n.name, make(spec.yes, [x, -110]).name, 0);
+        link(n.name, make(spec.no, [x, 110]).name, 1);
+      }
+    });
+    return { name: 'Rehla ' + ex.id + ': ' + ex.t.en + (which === 'sol' ? ' (solution)' : ''), nodes: nodes, connections: conns, settings: { executionOrder: 'v1' }, pinData: {} };
+  }
+  // the answer holds every expected field with the same value
+  function answerOk(got, want){
+    return !!got && typeof got === 'object' && Object.keys(want).every(function(k){ return canon(got[k]) === canon(want[k]); });
+  }
+  // the solution as the learner would type it: the expressions or the code of each node
+  function solText(ex){
+    var out = [];
+    (function walk(list){
+      list.forEach(function(s){
+        if(s.set) out.push((s.name || 'Edit Fields') + ':\n' + s.set.map(function(f){ return '  ' + f[0] + ' (' + (f[2] || 'string') + ') = ' + f[1]; }).join('\n'));
+        if(s.code) out.push((s.name || 'Code') + ' (Run Once for Each Item):\n' + s.code);
+        if(s.if){ out.push('If: ' + s.if[0] + '  ' + s.if[1] + '  ' + s.if[2] + '  (' + s.if[3] + ')\n  true → ' + (s.yes.name || '') + ', false → ' + (s.no.name || '')); walk([s.yes, s.no]); }
+      });
+    })(ex.sol);
+    return out.join('\n\n');
+  }
+  root.N8NWF = { stableId: stableId, exWorkflow: exWorkflow, answerOk: answerOk, canon: canon, solText: solText };
+})(typeof window !== 'undefined' ? window : globalThis);

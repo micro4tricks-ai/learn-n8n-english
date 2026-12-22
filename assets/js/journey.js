@@ -12,6 +12,31 @@
     return x[window.LANG] || x.ar || x.en || '';
   };
 
+  // ---- question kinds ----
+  // A question is multiple choice ({o, a}: `a` is the index of the right option) unless it has `k`:
+  //   k: 'text'  — the learner types the answer; `accept` lists every right one. Case and repeated spaces are
+  //                ignored; cs: 1 keeps the case, sp: 0 ignores every space (for code).
+  //   k: 'order' — `o` holds the steps in the right order; the learner arranges a shuffled copy.
+  // An answer is the option index, the typed string, or the arrangement (original indexes, top to bottom).
+  J.norm = function(q, s){
+    s = String(s == null ? '' : s).replace(/[\u200e\u200f\u00a0]/g, ' ').replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u0660-\u0669]/g, function(d){ return String(d.charCodeAt(0) - 0x660); }).replace(/\s+/g, ' ').trim();
+    if(q && q.sp === 0) s = s.replace(/\s+/g, '');
+    return q && q.cs ? s : s.toLowerCase();
+  };
+  J.right = function(q, ans){
+    if(!q || ans == null) return false;
+    if(q.k === 'text') return typeof ans === 'string' && (q.accept || []).some(function(a){ return J.norm(q, a) === J.norm(q, ans); });
+    if(q.k === 'order') return Array.isArray(ans) && ans.length === q.o.length && ans.every(function(v, i){ return v === i; });
+    return ans === q.a;
+  };
+  // has the learner given an answer at all (a test is sent only when every question has one)
+  J.answered = function(q, ans){
+    if(q && q.k === 'text') return typeof ans === 'string' && ans.trim() !== '';
+    if(q && q.k === 'order') return Array.isArray(ans);
+    return ans != null;
+  };
+
   J.week = function(w){
     (w.days || []).forEach(function(d){ d.key = 'w' + pad(w.n) + 'd' + d.d; });
     J.weeks[w.track][w.n] = w;
@@ -35,6 +60,8 @@
     PASS: 0.7,
     // the weekly test draws TEST_N questions from the week's bank; SKIP is the score that passes a week without studying its days
     TEST_N: 12, SKIP: 0.85, WAIT: 30 * 60 * 1000,
+    // a week written to the full standard has a bank of 40 or more, and its test asks 15 of them
+    testN: function(size){ return size >= 40 ? 15 : J.rules.TEST_N; },
     // after two attempts that did not pass, the next one opens WAIT after the last
     retryAt: function(attempts, pass){
       attempts = attempts || [];
@@ -51,16 +78,22 @@
       return J.rules.weekPassed(tests[J.rules.testId(n - 1)]);
     },
     DAY_PASS: 0.6,
-    // A study day is done when every practice task is checked and at least 60% of its quiz is right.
+    // A study day is done when every practice task is checked, every graded drill is passed
+    // and at least 60% of its quiz is right.
     quizRight: function(day, answers){
       answers = answers || {};
-      return (day.quiz || []).filter(function(q, i){ return answers['q' + day.key + '_' + i] === q.a; }).length;
+      return (day.quiz || []).filter(function(q, i){ return J.right(q, answers['q' + day.key + '_' + i]); }).length;
+    },
+    drillKey: function(day, i){ return 'dr' + day.key + '_' + i; },
+    drillsDone: function(day, done){
+      done = done || {};
+      return (day.drills || []).filter(function(_, i){ return !!done[J.rules.drillKey(day, i)]; }).length;
     },
     dayDone: function(day, done, answers){
       done = done || {};
       var ok = (day.practice || []).every(function(_, i){ return !!done['p' + day.key + '_' + i]; });
       var n = (day.quiz || []).length;
-      return ok && J.rules.quizRight(day, answers) >= Math.ceil(n * J.rules.DAY_PASS);
+      return ok && J.rules.drillsDone(day, done) === (day.drills || []).length && J.rules.quizRight(day, answers) >= Math.ceil(n * J.rules.DAY_PASS);
     },
     // Exams: every month but the last has a monthly exam on its 4 weeks; the last month holds the final exam
     // on all the weeks (48 questions). `months` is the plan's length (12 by default).
@@ -152,7 +185,39 @@
   // A week may carry `exercises` (content/<track>/exercises): code the learner writes and «تحقّق» grades.
   // check: {out: 'expected output'} or {test: 'assertions run after the learner’s code'}. A pass is saved as
   // done['exwNN_<position>']; these keys count for no unlock rule. tools/test_exercises.js uses the same functions.
+  //
+  // A study day may carry `drills`: graded practice of several kinds, saved as done['dr<dayKey>_<position>'].
+  //   kind 'js' / 'py' — code, checked like a week exercise (`input` makes it the body of an n8n Code node)
+  //   kind 'expr'      — an n8n expression, evaluated on sample items (assets/js/lab-expr.js)
+  //   kind 'json'      — JSON the learner writes or repairs; it must parse to `expect`
+  //   kind 'n8n'       — a workflow the learner finishes in their own n8n; the site sends it `cases` and checks the replies
+  //   kind 'ping'      — passes when the learner's n8n answers (the check that the installation works)
+  function canonical(v){
+    if(Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+    if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + canonical(v[k]); }).join(',') + '}';
+    return JSON.stringify(v === undefined ? null : v);
+  }
   var X = J.exercise = {
+    canon: canonical,
+    // an expression drill: `cases` is [{input: [json…], expect}], or one input/expect on the drill itself;
+    // `match` (a regex source) stands in for expect when the value changes from day to day
+    exprCases: function(x){ return x.cases || [{ input: x.input || [{}], expect: x.expect, match: x.match }]; },
+    exprPass: function(c, value){ return c.match ? new RegExp(c.match).test(String(value)) : canonical(value) === canonical(c.expect); },
+    // got: one {v} or {e} per case, as the worker returns them → {pass, out, error}
+    exprResult: function(cases, got){
+      var bad = 0, lines = (got || []).map(function(g, i){
+        var ok = !g.e && X.exprPass(cases[i], g.v);
+        if(!ok) bad++;
+        return (ok ? '✓ ' : '✗ ') + (g.e ? g.e : JSON.stringify(g.v)) + (ok || g.e || cases[i].match ? '' : '   ≠   ' + JSON.stringify(cases[i].expect));
+      });
+      return { pass: !bad && lines.length === cases.length, out: lines.join('\n'), error: '' };
+    },
+    // a JSON drill: what the learner wrote must parse and equal `expect` (key order and spacing do not matter)
+    jsonCheck: function(x, text){
+      var v;
+      try{ v = JSON.parse(text); }catch(e){ return { ok: false, pass: false, out: '', error: e.message }; }
+      return { ok: true, pass: canonical(v) === canonical(x.expect), out: JSON.stringify(v, null, 2), error: '' };
+    },
     key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
     // Python: the assertions follow the code, and the mark is printed only if the run got to the end
     pySource: function(code, check, mark){ return code + '\n' + (check.test || '') + '\nprint("' + mark + '")\n'; },
@@ -278,6 +343,7 @@
   function N(){ return M.span.weeks; }        // weeks in the plan
   function LAST(){ return M.span.months; }    // the month of the final exam
   function isReady(n){ return (M.outline.ready || []).indexOf(n) !== -1; }
+  function isFull(n){ return (M.outline.full || []).indexOf(n) !== -1; }   // written to the full standard: graded drills, typed questions, a project kit
   function weekOpen(n){ return J.rules.weekUnlocked(M.track, n, M.progress); }
   function attempts(n){ return M.progress.tests[J.rules.testId(n)] || []; }
   function weekPassed(n){ return J.rules.weekPassed(attempts(n)); }
@@ -288,10 +354,10 @@
     if(day.d === 6){
       return { done: weekPassed(w.n), pct: Math.round(J.rules.best(attempts(w.n)) * 100) };
     }
-    var pt = (day.practice || []).length, qt = (day.quiz || []).length;
+    var pt = (day.practice || []).length, qt = (day.quiz || []).length, xt = (day.drills || []).length;
     var p = (day.practice || []).filter(function(_, i){ return M.progress.done['p' + day.key + '_' + i]; }).length;
-    var q = J.rules.quizRight(day, M.progress.answers);
-    return { done: studyDone(day), pct: pt + qt ? Math.round((p + q) / (pt + qt) * 100) : 0, p: p, pt: pt, q: q, qt: qt };
+    var q = J.rules.quizRight(day, M.progress.answers), x = J.rules.drillsDone(day, M.progress.done);
+    return { done: studyDone(day), pct: pt + qt + xt ? Math.round((p + q + x) / (pt + qt + xt) * 100) : 0, p: p, pt: pt, q: q, qt: qt, x: x, xt: xt };
   }
   // a deep link (#journey?w=5&d=2) asks for a day; it opens only if it is unlocked
   function pickDay(w){
@@ -336,7 +402,7 @@
         var open = weekOpen(n), passed = weekPassed(n), ready = isReady(n);
         var icon = passed ? ' ✓' : !open ? ' 🔒' : !ready ? ' ⏳' : '';
         h += '<button type="button" class="jr-week' + (n === M.selWeek ? ' sel' : '') + (passed ? ' done' : '') + (open ? '' : ' locked') + (ready ? '' : ' soon') + '" data-week="' + n + '"' +
-          (n === M.selWeek ? ' aria-current="true"' : '') + '><span class="jr-wn">' + TF('الأسبوع {n}', { n: n }) + icon + '</span><span class="jr-wt">' + esc(L(o.weeks[n - 1])) + '</span></button>';
+          (n === M.selWeek ? ' aria-current="true"' : '') + '><span class="jr-wn">' + TF('الأسبوع {n}', { n: n }) + icon + (isFull(n) ? ' <span class="jr-full">' + esc(B('مكتمل', 'complete')) + '</span>' : '') + '</span><span class="jr-wt">' + esc(L(o.weeks[n - 1])) + '</span></button>';
       }
       var eo = examOpen(m.n), ep = examPassed(m.n), eb = examAttempts(m.n).length ? Math.round(J.rules.best(examAttempts(m.n)) * 100) + '%' : '';
       h += '</div><button type="button" class="jr-exam' + (M.selExam === m.n ? ' sel' : '') + (ep ? ' done' : '') + (eo ? '' : ' locked') + '" data-exam="' + m.n + '"' +
@@ -347,7 +413,16 @@
   }
   function weekHead(n, extra){
     return '<div class="jr-whead"><div class="jr-eyebrow mono">' + TF('الشهر {m} · الأسبوع {n} من {t}', { m: Math.ceil(n / 4), n: n, t: N() }) + '</div>' +
-      '<h3>' + esc(L(M.outline.weeks[n - 1])) + '</h3>' + (extra || '') + '</div>';
+      '<h3>' + esc(L(M.outline.weeks[n - 1])) + '</h3>' + (extra || '') + stdNote(n) + '</div>';
+  }
+  // says honestly which kind of week this is: complete (graded drills, typed questions, a project kit) or still the lighter first version
+  function stdNote(n){
+    if(!(M.outline.full || []).length || !isReady(n) || !weekOpen(n)) return '';
+    var w = weekObj(n);
+    return isFull(n)
+      ? '<p class="sub-note jr-std">' + esc(B('أسبوع مكتمل: تمارين مصحَّحة آلياً، وأسئلة تكتب إجابتها، ومشروع له قائمة فحص وحل نموذجي.', 'A complete week: drills marked by the site, questions you type the answer to, and a project with a checklist and a worked solution.')) +
+        (w && w.checked ? ' ' + esc(B('روجعت معلوماته على التوثيق الرسمي في ' + w.checked + '.', 'Its facts were checked against the official docs on ' + w.checked + '.')) : '') + '</p>'
+      : '<p class="sub-note jr-std">' + esc(B('هذا الأسبوع ما زال بنسخته الأولى: شرح ومهام واختبار، دون تمارين مصحَّحة آلياً. يُطوَّر بالترتيب بعد الأسابيع المكتملة.', 'This week is still its first version: lessons, tasks and a test, without drills marked by the site. It is being upgraded in order, after the complete weeks.')) + '</p>';
   }
   var TRACK_NAME = { n8n: { ar: 'أتمتة n8n', en: 'n8n automation' }, english: { ar: 'الإنجليزية للمبرمجين', en: 'English for developers' }, python: { ar: 'بايثون للأتمتة والويب', en: 'Python for automation and the web' }, js: { ar: 'جافاسكريبت والويب للأتمتة', en: 'JavaScript and the web for automation' } };
   function examHead(m){
@@ -389,12 +464,7 @@
     qs.forEach(function(id, i){
       var q = J.question(M.track, id), wk = '<div class="jr-from mono">' + TF('من الأسبوع {n}', { n: Number(id.slice(1, 3)) }) + '</div>';
       if(!q) return;
-      if(res){ h += quizCard(q, i, 'e' + i, res.answers[i], 'je', id).replace('<div class="q-card">', '<div class="q-card">' + wk); return; }
-      h += '<div class="q-card">' + wk + '<div class="qn">Q' + (i + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">' +
-        optOrder(q, id).map(function(oi){ var o = q.o[oi];
-          var on = E.sel[i] === oi;
-          return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-je="' + i + '" data-o="' + oi + '" aria-pressed="' + on + '">' + qfmt(L(o)) + '</button>';
-        }).join('') + '</div></div>';
+      h += ask(q, { num: i + 1, attr: 'je', id: i, ans: res ? res.answers[i] : selOf(q, E.sel, i, id), final: !!res, seed: id, head: wk });
     });
     if(res){
       var ok = res.score / res.total >= J.rules.PASS;
@@ -407,7 +477,7 @@
       if(ok && M.track === 'english' && m % 3 === 0 && m < LAST()) h += '<p class="sub-note jr-cefr">' + esc(B('مرّت 3 أشهر: قِس مستواك الفعلي الآن باختبار خارجي مجاني، مثل ', 'Three months have passed: measure your real level now with a free external test, such as ')) +
         '<a href="https://www.efset.org/" target="_blank" rel="noopener">EF SET ↗</a>.</p>';
     }else{
-      var picked = qs.filter(function(_, i){ return E.sel[i] != null; }).length;
+      var picked = qs.filter(function(id, i){ return J.answered(J.question(M.track, id), E.sel[i]); }).length;
       h += '<div class="jr-actions"><button type="button" class="link-btn" data-jesubmit' + (picked === qs.length ? '' : ' disabled') + '>' + T('سلّم الاختبار') + '</button>' +
         '<span class="sub-note">' + TF('أجبت عن {a} من {n}', { a: picked, n: qs.length }) + '</span></div>';
     }
@@ -446,11 +516,11 @@
       return;
     }
     M.main.innerHTML = weekHead(n, '<p>' + esc(L(w.goal)) + '</p>') +
-      '<div class="day-tabs jr-days" id="jrTabs"></div><p class="lock-note" id="jrLock" hidden aria-live="polite"></p><div id="jrDay"></div>' + exHtml(w) +
+      '<div class="day-tabs jr-days" id="jrTabs"></div><p class="lock-note" id="jrLock" hidden aria-live="polite"></p><div id="jrDay"></div>' + exHtml(w, 'w') +
       (window.SITE && SITE.commentsHtml ? SITE.commentsHtml(M.track + '-week-' + pad(n), L(w.title)) : '');
     renderTabs(w);
     renderDay(w);
-    (w.exercises || []).forEach(function(_, i){ paintEx(w, i); });
+    (w.exercises || []).forEach(function(_, i){ paintEx(w, 'w', i); });
   }
   function renderTabs(w){
     var el = document.getElementById('jrTabs');
@@ -502,9 +572,18 @@
   function block(step, title, body){
     return '<div class="sp-block"><h4><span class="step">' + step + '</span> ' + title + '</h4>' + body + '</div>';
   }
-  function checkbox(id, label){
+  function checkbox(id, label, more){
     return '<div class="task"><input type="checkbox" id="jr_' + id + '" data-jdone="' + id + '"' + (M.progress.done[id] ? ' checked' : '') + '>' +
-      '<label for="jr_' + id + '">' + label + '</label></div>';
+      '<label for="jr_' + id + '">' + label + '</label>' + (more || '') + '</div>';
+  }
+  // under a practice task: what the learner should see when it is done right (see: a sentence, out: the exact output)
+  function seeHtml(t){
+    if(!t || (!t.see && !t.out)) return '';
+    return '<details class="see"><summary>' + esc(B('النتيجة المتوقعة', 'What you should see')) + '</summary>' + (t.see ? '<p>' + fmt(L(t.see)) + '</p>' : '') +
+      (t.out ? '<pre class="code" dir="ltr" tabindex="0">' + esc(L(t.out)) + '</pre>' : '') + '</details>';
+  }
+  function nextBtn(day){
+    return '<button type="button" class="link-btn jr-next" data-jnext>' + (day.d === 5 ? T('يوم الاختبار') : TF('اليوم {d}', { d: day.d + 1 })) + ' ' + T('←') + '</button>';
   }
   function headStats(day, st){
     var min = day.minutes || (M.selWeek <= 12 ? 180 : 120);
@@ -512,7 +591,7 @@
     var per = window.SITE && SITE.plan ? SITE.plan.goal() : 0, n = per ? Math.ceil(min / per) : 1;
     var split = n > 1 ? B(' · بسرعتك: ' + (n === 2 ? 'جلستان' : n + ' جلسات'), ' · ' + n + ' sessions at your pace') : '';
     return '' + B(min + ' دقيقة', min + ' min') + split + ' · ' +
-      B('التطبيق ' + st.p + ' من ' + st.pt + ' · الاختبار ' + st.q + ' من ' + st.qt, 'practice ' + st.p + '/' + st.pt + ' · quiz ' + st.q + '/' + st.qt);
+      B('التطبيق ' + st.p + ' من ' + st.pt + (st.xt ? ' · التمارين ' + st.x + ' من ' + st.xt : '') + ' · الاختبار ' + st.q + ' من ' + st.qt, 'practice ' + st.p + '/' + st.pt + (st.xt ? ' · drills ' + st.x + '/' + st.xt : '') + ' · quiz ' + st.q + '/' + st.qt);
   }
   function onPace(){
     var w = M && weekObj(M.selWeek), day = w && w.days[M.selDay - 1], el = document.querySelector('#jrDay .day-stats');
@@ -527,11 +606,15 @@
       '<div class="mono day-stats">' + headStats(day, st) + '</div></div>';
     h += runNote(day);
     h += block(++step, T('افهم: الشرح مع أمثلة'), '<div class="learn-grid">' + day.learn.map(function(l){
-      return '<div class="learn-card' + (l.deep ? ' deep' : '') + '"><div class="lh">' + deepTag(l) + esc(L(l.h)) + '</div><p class="lp">' + fmt(L(l.p)) + '</p>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') + '</div>';
+      return '<div class="learn-card' + (l.deep ? ' deep' : '') + '"><div class="lh">' + deepTag(l) + esc(L(l.h)) + '</div><p class="lp">' + fmt(L(l.p)) + '</p>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') +
+        (l.trap ? '<p class="trap"><b>' + esc(B('خطأ شائع:', 'A common mistake:')) + '</b> ' + fmt(L(l.trap)) + '</p>' : '') + '</div>';
     }).join('') + '</div>');
     h += block(++step, T('تمرّن بيدك'), '<div class="build-list">' + day.practice.map(function(t, i){
-      return checkbox('p' + day.key + '_' + i, deepTag(t) + fmt(L(t)));
+      return checkbox('p' + day.key + '_' + i, deepTag(t) + fmt(L(t)), seeHtml(t));
     }).join('') + '</div>');
+    if(day.drills && day.drills.length){
+      h += block(++step, esc(B('تمارين مصحَّحة', 'Graded drills')), '<p class="sub-note">' + esc(B('اكتب الحل واضغط «تحقّق»: الموقع يصحّحه فوراً. يجب اجتيازها كلها ليكتمل اليوم.', 'Write the answer and press «Check»: the site marks it at once. All of them must pass to finish the day.')) + '</p>' + exHtml(w, 'd'));
+    }
     if(day.code && day.code.length){
       h += block(++step, T('انسخ واستخدم'), '<div class="phrase-grid">' + day.code.map(function(c, i){
         return '<div class="phrase-card"><div class="row"><div class="u">' + deepTag(c) + esc(L(c.u)) + '</div><button type="button" class="copy-btn" data-jcopy="' + i + '">' + T('نسخ') + '</button></div>' +
@@ -554,14 +637,16 @@
     }
     var need = Math.ceil(day.quiz.length * J.rules.DAY_PASS);
     var answered = day.quiz.filter(function(_, i){ return M.progress.answers['q' + day.key + '_' + i] != null; }).length;
-    var qh = '<p class="sub-note">' + TF('تحتاج إلى {k} من {n} إجابة صحيحة، مع تعليم كل مهام «تمرّن بيدك»، ليُفتح اليوم التالي.', { k: need, n: day.quiz.length }) + '</p>';
+    var qh = '<p class="sub-note">' + TF('تحتاج إلى {k} من {n} إجابة صحيحة، مع تعليم كل مهام «تمرّن بيدك»، ليُفتح اليوم التالي.', { k: need, n: day.quiz.length }) +
+      (day.drills && day.drills.length ? ' ' + esc(B('ومع اجتياز التمارين المصحَّحة كلها.', 'And every graded drill passed.')) : '') + '</p>';
     qh += day.quiz.map(function(q, i){ return quizCard(q, i, 'q' + day.key + '_' + i, M.progress.answers['q' + day.key + '_' + i], 'jq'); }).join('');
     qh += '<div class="quiz-score">' + T('النتيجة:') + ' <b>' + st.q + ' / ' + st.qt + '</b>' +
       (answered ? ' <button type="button" class="ghost-btn" data-jreset>' + T('احذف الإجابات وأجب مرة أخرى') + '</button>' : '') + '</div>';
     h += block(++step, T('اختبار اليوم'), qh);
-    if(st.done) h += '<button type="button" class="link-btn jr-next" data-jnext>' + (day.d === 5 ? T('يوم الاختبار') : TF('اليوم {d}', { d: day.d + 1 })) + ' ' + T('←') + '</button>';
+    if(st.done) h += nextBtn(day);
     h += feedbackRow(w, day);
     box.innerHTML = h;
+    (day.drills || []).forEach(function(_, i){ paintEx(w, 'd', i); });
     if(M.opts.onDay) M.opts.onDay(w, day);
   }
   // was the day useful, and a way to report a mistake (a prefilled GitHub issue; nothing is sent by itself)
@@ -585,32 +670,84 @@
   }
   // options are shown in a stable shuffled order (most correct answers are written first in the sources)
   function optOrder(q, key){ return window.SITE && SITE.order ? SITE.order(q.o.length, M.track + ':' + key) : q.o.map(function(_, i){ return i; }); }
-  function quizCard(q, i, id, ans, kind, key){
-    var h = '<div class="q-card"><div class="qn">Q' + (i + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">';
-    optOrder(q, key || M.selWeek + ':' + id).forEach(function(oi){ var o = q.o[oi];
-      var cls = '';
-      if(ans != null){ if(oi === q.a) cls = ' right'; else if(oi === ans) cls = ' wrong'; }
-      h += '<button type="button" class="q-opt' + cls + '" data-' + kind + '="' + id + '" data-o="' + oi + '"' + (ans != null ? ' disabled' : '') + '>' + qfmt(L(o)) + '</button>';
-    });
-    h += '</div>';
-    if(ans != null) h += '<div class="q-why">' + (ans === q.a ? '✓ ' + T('صح.') + ' ' : '✗ ' + T('الإجابة الصحيحة مظلَّلة بالأخضر.') + ' ') + fmt(L(q.why)) + '</div>';
+  // One question card, for every kind of question.
+  //   o.num   the number shown; o.attr 'jq' (day quiz) | 'jt' (weekly test) | 'je' (exam); o.id its id for the handlers
+  //   o.ans   the answer: the final one when o.final, else what is picked or typed so far
+  //   o.final show right/wrong and the explanation; o.go a «Check» button (the day quiz marks each question at once)
+  //   o.seed  key of the stable shuffle; o.head html above the number
+  function ask(q, o){
+    var h = '<div class="q-card' + (q.k ? ' qk-' + q.k : '') + '">' + (o.head || '') + '<div class="qn">Q' + o.num + '</div><div class="qq">' + qfmt(L(q.q)) + '</div>';
+    var ref = o.attr + ':' + o.id, ok = o.final && J.right(q, o.ans);
+    if(q.k === 'text'){
+      h += '<div class="q-in"><input type="text" class="q-text' + (o.final ? (ok ? ' right' : ' wrong') : '') + '" dir="' + (q.dir || 'ltr') + '" autocomplete="off" autocapitalize="off" spellcheck="false" data-qin="' + ref + '" value="' + esc(o.ans == null ? '' : o.ans) + '"' +
+        ' aria-label="' + esc(B('إجابتك', 'Your answer')) + '"' + (o.final ? ' disabled' : '') + '>' +
+        (o.go && !o.final ? '<button type="button" class="link-btn" data-qgo="' + ref + '">' + esc(B('تحقّق', 'Check')) + '</button>' : '') + '</div>';
+      if(o.final && !ok) h += '<div class="q-answer">' + esc(B('الإجابة:', 'Answer:')) + ' <code dir="ltr">' + esc(q.accept[0]) + '</code></div>';
+    }else if(q.k === 'order'){
+      var arr = Array.isArray(o.ans) ? o.ans : orderStart(q, o.seed);
+      h += '<ol class="q-order">' + arr.map(function(oi, pos){
+        return '<li data-o="' + oi + '"><span class="q-step">' + qfmt(L(q.o[oi])) + '</span>' + (o.final ? '' : '<span class="q-move">' +
+          '<button type="button" class="ghost-btn" data-qmv="' + ref + '" data-p="' + pos + '" data-d="-1" aria-label="' + esc(B('إلى الأعلى', 'Move up')) + '"' + (pos ? '' : ' disabled') + '>▲</button>' +
+          '<button type="button" class="ghost-btn" data-qmv="' + ref + '" data-p="' + pos + '" data-d="1" aria-label="' + esc(B('إلى الأسفل', 'Move down')) + '"' + (pos < arr.length - 1 ? '' : ' disabled') + '>▼</button></span>') + '</li>';
+      }).join('') + '</ol>';
+      if(o.go && !o.final) h += '<div class="q-in"><button type="button" class="link-btn" data-qgo="' + ref + '">' + esc(B('تحقّق من الترتيب', 'Check the order')) + '</button></div>';
+      if(o.final && !ok) h += '<div class="q-answer">' + esc(B('الترتيب الصحيح:', 'The right order:')) + '<ol>' + q.o.map(function(x){ return '<li>' + qfmt(L(x)) + '</li>'; }).join('') + '</ol></div>';
+    }else{
+      h += '<div class="q-opts">';
+      optOrder(q, o.seed).forEach(function(oi){
+        var cls = '', on = !o.final && o.ans === oi;
+        if(o.final){ if(oi === q.a) cls = ' right'; else if(oi === o.ans) cls = ' wrong'; }
+        h += '<button type="button" class="q-opt' + cls + (on ? ' picked' : '') + '" data-' + o.attr + '="' + o.id + '" data-o="' + oi + '"' + (o.final ? ' disabled' : o.go ? '' : ' aria-pressed="' + on + '"') + '>' + qfmt(L(q.o[oi])) + '</button>';
+      });
+      h += '</div>';
+    }
+    if(o.final) h += '<div class="q-why">' + (ok ? '✓ ' + T('صح.') + ' ' : '✗ ' + (q.k ? '' : T('الإجابة الصحيحة مظلَّلة بالأخضر.') + ' ')) + fmt(L(q.why)) + '</div>';
     return h + '</div>';
+  }
+  // the first arrangement of an order question: shuffled the same way every time, and never already right
+  function orderStart(q, seed){
+    var arr = window.SITE && SITE.order ? SITE.order(q.o.length, M.track + ':' + seed) : q.o.map(function(_, i){ return i; });
+    if(arr.every(function(v, i){ return v === i; })) arr = arr.slice(1).concat(arr[0]);
+    return arr;
+  }
+  J.ask = { html: ask, orderStart: orderStart };
+  // in a test an order question starts answered: its first arrangement is the answer until the learner moves a step
+  function selOf(q, sel, key, seed){
+    if(q.k === 'order' && !Array.isArray(sel[key])) sel[key] = orderStart(q, seed);
+    return sel[key];
+  }
+  // where the answer of a question lives before it is final: the day quiz, the weekly test, or the exam
+  function pending(attr){ return attr === 'jq' ? M.pend : attr === 'je' ? (M.exam ? M.exam.sel : {}) : M.testSel; }
+  function questionAt(attr, id){
+    if(attr === 'je') return M.exam ? J.question(M.track, M.exam.qs[Number(id)]) : null;
+    var w = weekObj(M.selWeek), day = w && w.days[M.selDay - 1];
+    if(!day) return null;
+    return attr === 'jt' ? (day.test || [])[Number(id)] : (day.quiz || [])[Number(String(id).split('_').pop())];
+  }
+  function quizCard(q, i, id, ans, kind, key){
+    return ask(q, { num: i + 1, attr: kind, id: id, ans: ans == null ? M.pend[id] : ans, final: ans != null, go: kind === 'jq', seed: key || M.selWeek + ':' + id });
   }
   function skipAttempts(n){ return M.progress.tests['w' + pad(n) + '-skip'] || []; }
   // the same draw stays on screen until the attempt is sent
   function testDraw(w, day){
     var list = attempts(w.n).concat(skipAttempts(w.n)), key = M.track + ':' + w.n + ':' + list.length;
-    if(!M.draw || M.draw.key !== key) M.draw = { key: key, qs: J.drawTest(day.test.length, list, Date.now() % 2147483647) };
+    if(!M.draw || M.draw.key !== key) M.draw = { key: key, qs: J.drawTest(day.test.length, list, Date.now() % 2147483647, J.rules.testN(day.test.length)) };
     return M.draw.qs;
   }
   function projectBlock(w, day){
     var id = M.track + ':w' + pad(w.n), saved = window.SITE && SITE.get ? (SITE.get('links') || {})[id] : null, url = saved && !saved.del ? saved.u : '';
     if(!/^https?:\/\//i.test(url || '')) url = '';
-    var checks = [B('يعمل من البداية إلى النهاية على بيانات تجريبية', 'It runs from start to finish on test data'),
+    var own = day.doneIf && day.doneIf.length;
+    var checks = own ? day.doneIf.map(function(c){ return fmt(L(c)); }) : [B('يعمل من البداية إلى النهاية على بيانات تجريبية', 'It runs from start to finish on test data'),
       B('لا توجد كلمات سر أو مفاتيح داخل الملفات', 'No passwords or keys inside the files'),
       B('كتبت سطرين يشرحان ما يفعله وكيف أشغّله', 'I wrote two lines saying what it does and how to run it')];
-    return '<div class="challenge">' + fmt(L(day.project)) + '<div style="margin-top:10px">' +
-      checks.map(function(c, i){ return checkbox('chk' + i + 'projw' + pad(w.n), c); }).join('') + checkbox('projw' + pad(w.n), T('أتممت المشروع')) + '</div>' +
+    var kit = '';
+    if(day.data) kit += '<details class="see"><summary>' + esc(B('بيانات تجريبية جاهزة', 'Ready test data')) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc(L(day.data)) + '</pre></details>';
+    if(day.pitfalls && day.pitfalls.length) kit += '<details class="see"><summary>' + esc(B('أشهر الأخطاء في هذا المشروع', 'The usual mistakes in this project')) + '</summary><ul>' + day.pitfalls.map(function(x){ return '<li>' + fmt(L(x)) + '</li>'; }).join('') + '</ul></details>';
+    if(day.solution) kit += '<details class="see"><summary>' + esc(B('حل نموذجي (افتحه بعد أن تحاول)', 'A worked solution (open it after you try)')) + '</summary>' + taskHtml(day.solution) +
+      (day.solutionCode ? '<pre class="code" dir="ltr" tabindex="0">' + esc(L(day.solutionCode)) + '</pre>' : '') + '</details>';
+    return '<div class="challenge">' + fmt(L(day.project)) + (own ? '<p class="done-if"><b>' + esc(B('تم إذا:', 'Done when:')) + '</b></p>' : '') + '<div style="margin-top:10px">' +
+      checks.map(function(c, i){ return checkbox('chk' + i + 'projw' + pad(w.n), c); }).join('') + checkbox('projw' + pad(w.n), T('أتممت المشروع')) + '</div>' + kit +
       '<div class="proj-link"><label>' + esc(B('رابط المشروع (GitHub أو ملف)، اختياري:', 'Project link (GitHub or a file), optional:')) +
       ' <input type="url" dir="ltr" data-jlink="' + id + '" value="' + esc(url || '') + '" placeholder="https://"></label>' +
       (url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(B('افتح', 'Open')) + ' ↗</a>' : '') + '</div></div>';
@@ -640,12 +777,7 @@
       qs.forEach(function(qi, k){
         var q = day.test[qi];
         if(!q) return;
-        if(r){ th += quizCard(q, k, 't' + qi, r.answers[k], 'jt', w.n + ':t' + qi); return; }
-        th += '<div class="q-card"><div class="qn">Q' + (k + 1) + '</div><div class="qq">' + qfmt(L(q.q)) + '</div><div class="q-opts">' +
-          optOrder(q, w.n + ':t' + qi).map(function(oi){ var o = q.o[oi];
-            var on = M.testSel[qi] === oi;
-            return '<button type="button" class="q-opt' + (on ? ' picked' : '') + '" data-jt="' + qi + '" data-o="' + oi + '" aria-pressed="' + on + '">' + qfmt(L(o)) + '</button>';
-          }).join('') + '</div></div>';
+        th += ask(q, { num: k + 1, attr: 'jt', id: qi, ans: r ? r.answers[k] : selOf(q, M.testSel, qi, w.n + ':t' + qi), final: !!r, seed: w.n + ':t' + qi });
       });
       if(r){
         var ok = r.score / r.total >= need;
@@ -662,7 +794,7 @@
             (w.n === N() ? '' + T('الامتحان النهائي') : '' + TF('امتحان الشهر {n}', { n: w.n / 4 })) + '</button>' : '') +
           (ok && w.n < N() ? '<button type="button" class="link-btn" data-jweek="' + (w.n + 1) + '">' + TF('ابدأ الأسبوع {n}', { n: w.n + 1 }) + ' ' + T('←') + '</button>' : '') + '</div>';
       }else{
-        var picked = qs.filter(function(qi){ return M.testSel[qi] != null; }).length;
+        var picked = qs.filter(function(qi){ return J.answered(day.test[qi], M.testSel[qi]); }).length;
         th += '<div class="jr-actions"><button type="button" class="link-btn" data-jsubmit' + (picked === qs.length ? '' : ' disabled') + '>' + T('سلّم الاختبار') + '</button>' +
           '<span class="sub-note">' + TF('أجبت عن {a} من {n}', { a: picked, n: qs.length }) + '</span></div>';
       }
@@ -670,64 +802,113 @@
     h += block(skip ? 1 : 3, skip ? B('اختبار التخطّي', 'Skip test') : T('الاختبار الأسبوعي'), th);
     box.innerHTML = h;
   }
-  // ---- the week's code exercises ----
-  // What the learner typed, the hints opened and the failed attempts stay in memory while the page is open.
-  function exState(n, i){
-    var k = X.key(n, i);
-    return M.ex[k] || (M.ex[k] = { key: k, code: null, hints: 0, fails: 0, result: null, running: false });
+  // ---- graded work: the week's code exercises and each day's drills ----
+  // A slot is a list of exercises with its keys: the week's (`exercises`, shown under the week) or a day's (`drills`,
+  // shown inside the day). What the learner typed, the hints opened and the failed attempts stay in memory while
+  // the page is open; a pass is saved in progress.done.
+  function slotOf(w, s){
+    if(s === 'd'){
+      var day = w.days[M.selDay - 1] || {};
+      return { s: 'd', list: day.drills || [], key: function(i){ return J.rules.drillKey(day, i); }, dom: function(i){ return 'jrdr' + i; }, tag: w.n + ':' + day.d };
+    }
+    return { s: 'w', list: w.exercises || [], key: function(i){ return X.key(w.n, i); }, dom: function(i){ return 'jrex' + i; }, tag: String(w.n) };
   }
-  function exKind(){ return M.track === 'python' ? 'py' : 'js'; }
-  function exHtml(w){
-    var list = w.exercises || [];
-    if(!list.length || (exKind() === 'py' && !window.PYRUN)) return '';
-    return list.map(function(x, i){
-      var s = exState(w.n, i), code = s.code == null ? x.starter : s.code, id = 'jrex' + i;
-      return '<section class="sp-block jr-ex" id="' + id + '" data-n="' + w.n + '"><h4><span class="step">⌨</span> ' + esc(B('تمرين الأسبوع البرمجي', 'Code exercise of the week')) +
-        ' <span class="ex-badge"></span></h4><p class="ex-task" id="' + id + 't">' + fmt(L(x.task)) + '</p>' +
-        (x.stdin != null ? '<p class="sub-note">' + esc(B('المدخلات التي تصل إلى input()، سطر لكل مرة:', 'What input() receives, one line per call:')) + '</p><pre class="code" tabindex="0">' + esc(x.stdin) + '</pre>' : '') +
-        (x.input ? '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>' : '') +
-        '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off" data-i="' + i + '" aria-labelledby="' + id + 't" rows="' +
-          Math.min(22, Math.max(6, code.split('\n').length + 1)) + '">\n' + esc(code) + '</textarea>' +
-        '<div class="jr-run"><button type="button" class="link-btn" data-jx="check" data-i="' + i + '">' + esc(B('تحقّق', 'Check')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-jx="hint" data-i="' + i + '"></button>' +
-        '<button type="button" class="ghost-btn" data-jx="reset" data-i="' + i + '">' + esc(B('أعد الكود الأصلي', 'Restore the starting code')) + '</button></div>' +
-        '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' +
-        '<ol class="ex-hints"></ol><div class="ex-status" role="status"></div><pre class="run-out" hidden></pre><div class="ex-sol"></div></section>';
+  function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
+  function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
+  function exTitle(sl, x, i){
+    if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
+    return B('تمرين ' + (i + 1) + ' من ' + sl.list.length, 'Drill ' + (i + 1) + ' of ' + sl.list.length) + ' · ' + B(KIND[exKind(x)][0], KIND[exKind(x)][1]);
+  }
+  function taskHtml(t){ return window.SITE && SITE.md ? SITE.md(t) : '<p>' + fmt(L(t)) + '</p>'; }
+  function short(v){ var s = JSON.stringify(v); return s.length > 160 ? s.slice(0, 159) + '…' : s; }
+  function n8nBase(){ return window.SITE && SITE.n8n ? SITE.n8n.base() : 'http://localhost:5678'; }
+  var N8N_STEPS = {
+    ar: '1. اضغط **افتح Workflow البداية**: يُنسخ ويُفتح n8n في تبويب جديد. اضغط على اللوحة الفارغة ثم `Ctrl+V`.\n2. أكمل العقدة المطلوبة واحفظ (`Ctrl+S`).\n3. **تجربة سريعة:** اضغط **Execute workflow** في n8n (ينتظر الـ Webhook طلباً واحداً)، ثم **جرّب حالة** هنا. كرّر لكل حالة.\n4. **التصحيح الكامل:** انشر الـ Workflow (**Publish**)، ثم اضغط **صحّح كل الحالات** هنا.',
+    en: '1. Press **Open the starter workflow**: it is copied and n8n opens in a new tab. Click the empty canvas and press `Ctrl+V`.\n2. Finish the node the task asks for and save (`Ctrl+S`).\n3. **Quick try:** press **Execute workflow** in n8n (the webhook waits for one request), then **Try one case** here. Repeat for each case.\n4. **Full check:** publish the workflow (**Publish**), then press **Check every case** here.'
+  };
+  function exHtml(w, s){
+    var sl = slotOf(w, s);
+    return sl.list.map(function(x, i){
+      var kind = exKind(x);
+      if(kind === 'py' && !window.PYRUN) return '';
+      var st = exState(sl.key(i)), id = sl.dom(i), at = ' data-s="' + s + '" data-i="' + i + '"';
+      var btn = function(what, cls, label){ return '<button type="button" class="' + cls + '" data-jx="' + what + '"' + at + '>' + esc(label) + '</button>'; };
+      var head = '<section class="' + (s === 'd' ? 'drill' : 'sp-block') + ' jr-ex" id="' + id + '" data-tag="' + sl.tag + '" data-kind="' + kind + '">' +
+        '<h4>' + (s === 'd' ? '' : '<span class="step">⌨</span> ') + esc(exTitle(sl, x, i)) + ' <span class="ex-badge"></span></h4><div class="ex-task" id="' + id + 't">' + taskHtml(x.task) + '</div>';
+      var tail = '<ol class="ex-hints"></ol><div class="ex-status" role="status"></div><pre class="run-out" dir="ltr" hidden></pre><div class="ex-sol"></div></section>';
+      if(kind === 'ping'){
+        return head + '<div class="jr-run"><label class="ex-addr"><span>' + esc(B('عنوان n8n الخاص بك:', 'Your n8n address:')) + '</span> <input type="url" dir="ltr" autocomplete="off" spellcheck="false" value="' + esc(n8nBase()) + '" placeholder="http://localhost:5678"></label>' +
+          btn('ping', 'link-btn', B('اختبر الاتصال', 'Test the connection')) + '</div>' + tail;
+      }
+      if(kind === 'n8n'){
+        return head + '<p class="sub-note">' + esc(B('العنوان الذي يرسل إليه الموقع:', 'The address the site sends to:')) + ' <code dir="ltr">POST ' + esc(n8nBase() + '/webhook/' + x.path) + '</code></p>' +
+          '<div class="sql-wrap"><table class="num-table n8n-cases" dir="ltr"><tr><th>#</th><th>' + esc(B('البيانات المرسلة (body)', 'Sent (body)')) + '</th><th>' + esc(B('يجب أن يحتوي الرد على', 'The reply must hold')) + '</th></tr>' +
+          x.cases.map(function(c, k){ return '<tr data-case="' + k + '"><td>' + (k + 1) + '</td><td><code>' + esc(short(c[0])) + '</code></td><td><code>' + esc(short(c[1])) + '</code></td></tr>'; }).join('') + '</table></div>' +
+          '<details class="ans"><summary>' + esc(B('كيف أحل وأصحّح؟', 'How do I solve and check it?')) + '</summary><div class="md-body">' + taskHtml(N8N_STEPS) + '</div></details>' +
+          '<div class="jr-run">' + btn('start', 'link-btn', B('افتح Workflow البداية في n8n', 'Open the starter workflow in n8n')) + btn('one', 'ghost-btn', B('جرّب حالة (وضع Test)', 'Try one case (test mode)')) +
+          btn('all', 'ghost-btn', B('صحّح كل الحالات (بعد Publish)', 'Check every case (after Publish)')) + btn('hint', 'ghost-btn', '') + '</div>' + tail;
+      }
+      var code = st.code == null ? x.starter : st.code, extra = '';
+      if(x.stdin != null) extra += '<p class="sub-note">' + esc(B('المدخلات التي تصل إلى input()، سطر لكل مرة:', 'What input() receives, one line per call:')) + '</p><pre class="code" tabindex="0">' + esc(x.stdin) + '</pre>';
+      if(kind === 'expr') extra += '<p class="sub-note">' + esc(B('العناصر الداخلة ($json هو الأول):', 'The incoming items ($json is the first):')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(X.exprCases(x)[0].input.map(function(j){ return { json: j }; }), null, 1)) + '</pre>';
+      else if(x.input) extra += '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>';
+      var lines = code.split('\n').length, rows = kind === 'expr' ? Math.max(2, lines) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
+      return head + extra +
+        '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off"' + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
+        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + btn('reset', 'ghost-btn', B('أعد الكود الأصلي', 'Restore the starting code')) + '</div>' +
+        (kind === 'js' || kind === 'py' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
     }).join('');
   }
   // updates everything around the editor, which is never rebuilt while the learner types
-  function paintEx(w, i){
-    var box = document.getElementById('jrex' + i);
-    if(!box || Number(box.getAttribute('data-n')) !== w.n) return;
-    var x = w.exercises[i], s = exState(w.n, i), passed = !!M.progress.done[s.key], r = s.result;
+  function paintEx(w, s, i){
+    var sl = slotOf(w, s), box = document.getElementById(sl.dom(i));
+    if(!box || box.getAttribute('data-tag') !== sl.tag) return;
+    var x = sl.list[i], st = exState(sl.key(i)), passed = !!M.progress.done[st.key], r = st.result, kind = exKind(x);
     var q = function(sel){ return box.querySelector(sel); };
+    box.classList.toggle('passed', passed);
     q('.ex-badge').textContent = passed ? '✓ ' + B('اجتزته', 'Passed') : '';
-    q('[data-jx="check"]').disabled = s.running;
+    [].forEach.call(box.querySelectorAll('[data-jx="check"],[data-jx="ping"],[data-jx="one"],[data-jx="all"]'), function(b){ b.disabled = !!st.running; });
     var hints = x.hints || [], hint = q('[data-jx="hint"]');
-    hint.hidden = s.hints >= hints.length;
-    hint.textContent = B('تلميح', 'Hint') + ' (' + (s.hints + 1) + '/' + hints.length + ')';
-    q('.ex-hints').innerHTML = hints.slice(0, s.hints).map(function(h){ return '<li>' + fmt(L(h)) + '</li>'; }).join('');
-    var st = q('.ex-status'), out = q('.run-out'), h = '';
-    if(s.running) h = '<p class="sub-note">' + esc(s.running) + '</p>';
-    else if(r) h = '<div class="jr-result ' + (r.pass ? 'pass' : 'fail') + '"><b>' + esc(r.pass ? B('أحسنت، الحل صحيح.', 'Well done, that is correct.') : B('لم ينجح بعد.', 'Not yet.')) + '</b>' +
-      (!r.pass && r.error ? '<pre class="ex-err" dir="ltr">' + esc(r.error) + '</pre>' : '') +
-      (!r.pass && !r.error && x.check.out != null ? '<span> ' + esc(B('المخرجات المطلوبة:', 'The output should be:')) + '</span><pre class="ex-err" dir="ltr">' + esc(x.check.out) + '</pre>' : '') + '</div>';
-    st.innerHTML = h;
-    out.hidden = s.running || !r || !r.out;
-    out.textContent = r ? r.out : '';
+    if(hint){
+      hint.hidden = st.hints >= hints.length;
+      hint.textContent = B('تلميح', 'Hint') + ' (' + (st.hints + 1) + '/' + hints.length + ')';
+    }
+    q('.ex-hints').innerHTML = hints.slice(0, st.hints).map(function(h){ return '<li>' + fmt(L(h)) + '</li>'; }).join('');
+    var status = q('.ex-status'), out = q('.run-out'), h = '';
+    if(st.running) h = '<p class="sub-note">' + esc(st.running) + '</p>';
+    else if(r){
+      h = '<div class="jr-result ' + (r.pass ? 'pass' : 'fail') + '"><b>' + esc(r.note || (r.pass ? B('أحسنت، الحل صحيح.', 'Well done, that is correct.') : B('لم ينجح بعد.', 'Not yet.'))) + '</b>' +
+        (!r.pass && r.error ? '<pre class="ex-err" dir="ltr">' + esc(r.error) + '</pre>' : '') +
+        (!r.pass && !r.error && x.check && x.check.out != null ? '<span> ' + esc(B('المخرجات المطلوبة:', 'The output should be:')) + '</span><pre class="ex-err" dir="ltr">' + esc(x.check.out) + '</pre>' : '') +
+        (!r.pass && !r.error && kind === 'json' ? '<span> ' + esc(B('الـ JSON سليم، لكن محتواه ليس المطلوب. المطلوب:', 'The JSON is valid, but it does not hold what was asked. Wanted:')) + '</span><pre class="ex-err" dir="ltr">' + esc(JSON.stringify(x.expect, null, 2)) + '</pre>' : '') + '</div>';
+      // the connection could not be made at all: the learner may confirm the work by hand, so a blocked browser never stops the day
+      if(!r.pass && st.net && !passed) h += '<p class="sub-note">' + esc(B('تعذّر الربط من المتصفح؟ نفّذ التمرين في n8n وتأكد من النتيجة بنفسك، ثم: ', 'The browser cannot reach your n8n? Do the drill in n8n, confirm the result yourself, then: ')) +
+        '<button type="button" class="ghost-btn" data-jx="self" data-s="' + s + '" data-i="' + i + '">' + esc(B('نفّذته وتأكدت بنفسي', 'I did it and checked it myself')) + '</button></p>';
+    }
+    status.innerHTML = h;
+    out.hidden = !!st.running || !r || !r.out;
+    out.textContent = r ? r.out || '' : '';
+    if(r && r.cases) r.cases.forEach(function(ok, k){ var tr = q('[data-case="' + k + '"]'); if(tr && ok != null){ tr.classList.toggle('ok', ok); tr.classList.toggle('bad', !ok); } });
     var sol = q('.ex-sol');
-    if(passed || s.fails >= 3){
-      if(!sol.querySelector('details')) sol.innerHTML = '<details><summary>' + esc(B('الحل المقترح', 'A suggested solution')) + '</summary><pre class="code" tabindex="0">' + esc(x.solution) + '</pre></details>';
-    }else sol.innerHTML = s.fails ? '<p class="sub-note">' + esc(B('يظهر الحل المقترح بعد النجاح أو بعد ثلاث محاولات. محاولاتك: ' + s.fails, 'The suggested solution appears after a pass or three attempts. Your attempts: ' + s.fails)) + '</p>' : '';
+    if(kind === 'ping') return;
+    if(passed || st.fails >= 3){
+      if(!sol.querySelector('details')) sol.innerHTML = '<details><summary>' + esc(B('الحل المقترح', 'A suggested solution')) + '</summary>' +
+        (kind === 'n8n' ? '<div class="jr-run"><button type="button" class="ghost-btn" data-jx="sol" data-s="' + s + '" data-i="' + i + '">' + esc(B('افتح الحل في n8n', 'Open the solution in n8n')) + '</button></div>' : '') +
+        '<pre class="code" dir="ltr" tabindex="0">' + esc(kind === 'n8n' ? window.N8NWF.solText(x) : x.solution) + '</pre></details>';
+    }else sol.innerHTML = st.fails ? '<p class="sub-note">' + esc(B('يظهر الحل المقترح بعد النجاح أو بعد ثلاث محاولات. محاولاتك: ' + st.fails, 'The suggested solution appears after a pass or three attempts. Your attempts: ' + st.fails)) + '</p>' : '';
   }
-  function runExercise(x, code, onStatus){
-    if(exKind() === 'py'){
+  function loadAll(list){
+    var v = VERSION ? '?v=' + VERSION : '';
+    return list.reduce(function(p, src){ return p.then(function(){ return SITE.loadScript('assets/js/' + src + v); }); }, Promise.resolve());
+  }
+  // code → {ok, out, error} (JavaScript in a fresh worker inside the sandboxed runner frame, Python through Pyodide)
+  function runExercise(x, code, onStatus, kind){
+    if(kind === 'py'){
       var mark = '__done_' + Math.random().toString(36).slice(2) + '__';
       return window.PYRUN.run(X.pySource(code, x.check, mark), onStatus, x.stdin || '').then(function(r){ return X.pyResult(r, mark); });
     }
-    // JavaScript: a fresh worker in the sandboxed runner frame (sandbox.js), stopped after 5 seconds
-    var v = VERSION ? '?v=' + VERSION : '';
-    return (window.SANDBOX ? Promise.resolve() : SITE.loadScript('assets/js/sandbox.js' + v)).then(function(){
+    return loadAll(window.SANDBOX ? [] : ['sandbox.js']).then(function(){
       return new Promise(function(resolve){
         var src = 'var run = ' + X.runJs.toString() + ';\nonmessage = function(e){ run(e.data).then(function(r){ postMessage(r); }); };';
         var wk = window.SANDBOX.worker({ src: src }), done = false;
@@ -739,42 +920,177 @@
       });
     });
   }
-  function checkExercise(w, i){
-    var x = w.exercises[i], s = exState(w.n, i), box = document.getElementById('jrex' + i);
-    if(s.running || !box) return;
+  // an n8n expression on each case's items, in the sandboxed runner with the practice evaluator (lab-expr.js)
+  var LUXON = 'https://cdn.jsdelivr.net/npm/luxon@3.7.2/build/global/luxon.min.js';   // loaded inside the sandbox only, as in the lab
+  function runExpr(x, code){
+    var cases = X.exprCases(x), need = [];
+    if(!window.labExprInstall) need.push('lab-expr.js');
+    if(!window.SANDBOX) need.push('sandbox.js');
+    return loadAll(need).then(function(){
+      return new Promise(function(resolve){
+        var src = String(window.labExprInstall) + '\ntry{ importScripts(' + JSON.stringify(LUXON) + '); }catch(e){}\nlabExprInstall(self);\n' +
+          'function plain(v){ if(v && (v.isLuxonDateTime || (v.d instanceof Date && v.toFormat))) return String(v.toISO ? v.toISO() : v); return v === undefined ? null : JSON.parse(JSON.stringify(v)); }\n' +
+          'onmessage = function(e){ var out = []; e.data.cases.forEach(function(items){ try{ out.push({ v: plain(LAB_EXPR.evaluate(e.data.code, items, 0)) }); }catch(err){ out.push({ e: String(err && err.message || err) }); } }); postMessage(out); };';
+        var wk = window.SANDBOX.worker({ src: src }), done = false;
+        var end = function(r){ if(done) return; done = true; clearTimeout(timer); wk.terminate(); resolve(r); };
+        var timer = setTimeout(function(){ end({ pass: false, out: '', error: B('استغرق التعبير أكثر من 5 ثوانٍ فأوقفناه.', 'The expression took more than 5 seconds and was stopped.') }); }, 5000);
+        wk.onmessage = function(e){ end(X.exprResult(cases, e.data)); };
+        wk.onerror = function(e){ if(e.preventDefault) e.preventDefault(); end({ pass: false, out: '', error: e.message }); };
+        wk.postMessage({ code: code, cases: cases.map(function(c){ return c.input; }) });
+      });
+    });
+  }
+  function exPassed(w, s, st){
+    if(M.progress.done[st.key] !== true){ M.progress.done[st.key] = true; save(); }
+    else if(M.opts.onActivity) M.opts.onActivity();
+    if(s === 'd') afterDrill(w);
+  }
+  // a passed drill may finish the day: the tabs, the counters and the «next day» button follow
+  function afterDrill(w){
+    var day = w.days[M.selDay - 1];
+    renderTabs(w); renderSum(); renderSide();
+    var stat = dayStat(w, day), mono = document.querySelector('#jrDay .day-stats'), next = document.querySelector('#jrDay [data-jnext]');
+    if(mono) mono.textContent = headStats(day, stat);
+    if(stat.done && !next){
+      var fb = document.querySelector('#jrDay .day-feedback');
+      if(fb) fb.insertAdjacentHTML('beforebegin', nextBtn(day));
+    }
+  }
+  function checkExercise(w, s, i){
+    var sl = slotOf(w, s), x = sl.list[i], st = exState(sl.key(i)), box = document.getElementById(sl.dom(i)), kind = exKind(x);
+    if(st.running || !box) return;
     var code = box.querySelector('textarea').value;
-    s.code = code; s.running = B('يجري التحقق…', 'Checking…');
-    paintEx(w, i);
+    st.code = code; st.running = B('يجري التحقق…', 'Checking…');
+    paintEx(w, s, i);
     var finish = function(r){
-      s.running = false;
-      s.result = { pass: X.passed(x.check, r), out: String(r.out || '').replace(/\n+$/, ''), error: r.error || '' };
-      if(!s.result.pass) s.fails++;
-      else if(M.progress.done[s.key] !== true){ M.progress.done[s.key] = true; save(); }
-      else if(M.opts.onActivity) M.opts.onActivity();
-      paintEx(w, i);
+      st.running = false;
+      st.result = { pass: !!r.pass, out: String(r.out || '').replace(/\n+$/, ''), error: r.error || '' };
+      if(!st.result.pass) st.fails++; else exPassed(w, s, st);
+      paintEx(w, s, i);
     };
-    runExercise(x, code, function(msg){ s.running = msg; paintEx(w, i); }).then(finish, function(){
-      finish({ ok: false, error: B('تعذّر تشغيل الكود. تأكد من الاتصال وحاول مرة أخرى.', 'Could not run the code. Check your connection and try again.') });
+    var run = kind === 'json' ? Promise.resolve(X.jsonCheck(x, code)) : kind === 'expr' ? runExpr(x, code)
+      : runExercise(x, code, function(msg){ st.running = msg; paintEx(w, s, i); }, kind).then(function(r){ return { pass: X.passed(x.check, r), out: r.out, error: r.error }; });
+    run.then(finish, function(){
+      finish({ pass: false, error: B('تعذّر تشغيل الكود. تأكد من الاتصال وحاول مرة أخرى.', 'Could not run the code. Check your connection and try again.') });
+    });
+  }
+  // ---- drills on the learner's own n8n ----
+  // why a request failed, in words: n8n is down, or it is up but the webhook is not listening
+  function n8nExplain(x, r, test){
+    if(!r.net){
+      var m = r.data && typeof r.data === 'object' ? (r.data.message || '') + (r.data.hint ? '\n' + r.data.hint : '') : String(r.data || '');
+      return Promise.resolve(B('رد n8n بخطأ ', 'n8n answered with error ') + r.status + (m ? ':\n' + m : '') +
+        (r.status === 500 ? B('\nغالباً توقفت إحدى العقد: افتح Executions في n8n واقرأ الرسالة.', '\nA node probably failed: open Executions in n8n and read the message.') : '') +
+        (r.status === 404 ? (test ? B('\nالـ Webhook لا ينتظر طلباً: اضغط Execute workflow في n8n أولاً (كل ضغطة = حالة واحدة)، وتأكد من أن الـ path هو ', '\nThe webhook is not waiting for a request: press Execute workflow in n8n first (one press = one case), and check the path is ')
+          : B('\nهذا الـ Webhook غير مسجَّل: انشر الـ Workflow (Publish)، وتأكد من أن الـ path هو ', '\nThis webhook is not registered: publish the workflow, and check the path is ')) + x.path : ''));
+    }
+    if(r.timeout) return Promise.resolve(B('لم يرد n8n خلال 20 ثانية.', 'n8n did not answer within 20 seconds.'));
+    return SITE.n8n.ping().then(function(up){
+      if(!up) return B('تعذّر الوصول إلى n8n على ', 'Could not reach n8n at ') + n8nBase() + B('. تأكد من أنه يعمل ومن صحة العنوان، وإذا سألك المتصفح عن الوصول إلى جهازك أو شبكتك فاضغط Allow.', '. Check it is running and the address is right, and if the browser asks about reaching your computer or network, press Allow.');
+      return test ? B('n8n يعمل، لكن الـ Webhook لا ينتظر طلباً: اضغط Execute workflow في n8n أولاً (كل ضغطة = حالة واحدة)، وتأكد من أن الـ path هو ', 'n8n is running, but the webhook is not waiting for a request: press Execute workflow in n8n first (one press = one case), and check the path is ') + x.path
+        : B('n8n يعمل، لكن هذا الـ Webhook غير مسجَّل: انشر الـ Workflow (Publish)، وتأكد من أن الـ path هو ', 'n8n is running, but this webhook is not registered: publish the workflow, and check the path is ') + x.path;
+    });
+  }
+  function n8nCase(x, k, test){
+    var c = x.cases[k];
+    return SITE.n8n.call(x.path, c[0], test).then(function(r){
+      if(!r.ok) return n8nExplain(x, r, test).then(function(msg){ return { fatal: true, net: !!r.net && !r.timeout, msg: msg }; });
+      var ok = window.N8NWF.answerOk(r.data, c[1]);
+      return { ok: ok, msg: (ok ? '✓ ' : '✗ ') + '#' + (k + 1) + ' ' + short(c[0]) + '\n   ' + B('المتوقع: ', 'expected: ') + short(c[1]) + '\n   ' + B('رد n8n: ', 'n8n replied: ') + short(r.data) };
+    });
+  }
+  // what = 'one': the next case in test mode (/webhook-test/, one press of Execute workflow per case);
+  //        'all': every case against the published workflow
+  function checkN8n(w, s, i, what){
+    var sl = slotOf(w, s), x = sl.list[i], st = exState(sl.key(i));
+    if(st.running || !(window.SITE && SITE.n8n && window.N8NWF)) return;
+    st.running = B('يجري الإرسال إلى n8n…', 'Sending to your n8n…');
+    paintEx(w, s, i);
+    var marks = x.cases.map(function(_, k){ return st.tried[k] ? true : null; });
+    var end = function(res){
+      st.running = false;
+      st.net = !!res.net;
+      st.result = { pass: !!res.pass, note: res.note, out: res.out || '', error: res.error || '', cases: marks };
+      if(res.pass) exPassed(w, s, st); else if(res.count) st.fails++;
+      paintEx(w, s, i);
+    };
+    if(what === 'one'){
+      var k = 0; while(k < x.cases.length - 1 && st.tried[k]) k++;
+      n8nCase(x, k, true).then(function(r){
+        if(r.fatal) return end({ error: r.msg, net: r.net, note: B('لم تصل الحالة إلى n8n.', 'The case did not reach n8n.') });
+        marks[k] = r.ok;
+        if(!r.ok) return end({ out: r.msg, count: 1, note: B('الحالة ' + (k + 1) + ' غير صحيحة. عدّل، ثم اضغط Execute workflow مرة أخرى وجرّب.', 'Case ' + (k + 1) + ' is wrong. Fix it, press Execute workflow again and retry.') });
+        st.tried[k] = true;
+        var left = x.cases.filter(function(_, j){ return !st.tried[j]; }).length;
+        if(!left) return end({ pass: true, out: r.msg, note: B('أجاب n8n الخاص بك إجابة صحيحة عن كل الحالات.', 'Your n8n answered every case right.') });
+        st.running = false;
+        st.result = { pass: false, note: B('الحالة ' + (k + 1) + ' صحيحة ✓ اضغط Execute workflow في n8n مرة أخرى وجرّب الحالة التالية (بقي ' + left + ').', 'Case ' + (k + 1) + ' is right ✓ Press Execute workflow in n8n again and try the next case (' + left + ' left).'), out: r.msg, error: '', cases: marks };
+        paintEx(w, s, i);
+      });
+      return;
+    }
+    var lines = [], bad = 0, n = 0;
+    (function next(){
+      if(n >= x.cases.length){
+        return end(bad ? { out: lines.join('\n'), count: 1, note: B(bad + ' من ' + x.cases.length + ' حالات غير صحيحة. قارن رد n8n بالمتوقع أدناه.', bad + ' of ' + x.cases.length + ' cases are wrong. Compare the reply with the expected one below.') }
+          : { pass: true, out: lines.join('\n'), note: B('أجاب n8n الخاص بك إجابة صحيحة عن كل الحالات.', 'Your n8n answered every case right.') });
+      }
+      n8nCase(x, n, false).then(function(r){
+        if(r.fatal) return end({ error: r.msg, net: r.net, out: lines.join('\n'), note: B('لم يصل الطلب إلى n8n.', 'The request did not reach n8n.') });
+        marks[n] = r.ok; if(!r.ok) bad++;
+        lines.push(r.msg); n++; next();
+      });
+    })();
+  }
+  function checkPing(w, s, i){
+    var sl = slotOf(w, s), st = exState(sl.key(i)), box = document.getElementById(sl.dom(i));
+    if(st.running || !box || !(window.SITE && SITE.n8n)) return;
+    var input = box.querySelector('.ex-addr input');
+    if(input && !SITE.n8n.setBase(input.value)){
+      st.result = { pass: false, error: '', note: B('يجب أن يكون العنوان على جهازك (مثل http://localhost:5678) أو على n8n Cloud (مثل https://اسمك.app.n8n.cloud).', 'The address must be on your computer (like http://localhost:5678) or n8n Cloud (like https://yourname.app.n8n.cloud).') };
+      paintEx(w, s, i); return;
+    }
+    if(input) input.value = n8nBase();
+    st.running = B('يجري الاختبار…', 'Testing…');
+    paintEx(w, s, i);
+    SITE.n8n.ping().then(function(up){
+      st.running = false; st.net = !up;
+      st.result = { pass: up, out: '', error: '', note: up ? B('n8n يعمل على ', 'n8n is running at ') + n8nBase() : B('لا يوجد رد من ', 'No answer from ') + n8nBase() + B('. تأكد من أن n8n يعمل، وإذا سألك المتصفح عن الوصول إلى جهازك أو شبكتك فاضغط Allow.', '. Check n8n is running, and if the browser asks about reaching your computer or network, press Allow.') };
+      if(up) exPassed(w, s, st); else st.fails++;
+      paintEx(w, s, i);
     });
   }
   function onExClick(t){
-    var w = weekObj(M.selWeek), i = Number(t.getAttribute('data-i')), what = t.getAttribute('data-jx');
-    if(!w || !w.exercises || !w.exercises[i]) return;
-    var s = exState(w.n, i);
-    if(what === 'check') return checkExercise(w, i);
-    if(what === 'hint') s.hints++;
+    var w = weekObj(M.selWeek), s = t.getAttribute('data-s') || 'w', i = Number(t.getAttribute('data-i')), what = t.getAttribute('data-jx');
+    if(!w) return;
+    var sl = slotOf(w, s), x = sl.list[i];
+    if(!x) return;
+    var st = exState(sl.key(i));
+    if(what === 'check') return checkExercise(w, s, i);
+    if(what === 'ping') return checkPing(w, s, i);
+    if(what === 'one' || what === 'all') return checkN8n(w, s, i, what);
+    if(what === 'start' || what === 'sol'){ if(window.SITE && SITE.n8n && window.N8NWF) SITE.n8n.open(window.N8NWF.exWorkflow(x, what), t); return; }
+    if(what === 'self'){ st.result = { pass: true, out: '', error: '', note: B('سُجّل التمرين منجزاً بتأكيدك.', 'Marked as done on your word.') }; exPassed(w, s, st); paintEx(w, s, i); return; }
+    if(what === 'hint') st.hints++;
     if(what === 'reset'){
-      s.code = null; s.result = null;
-      document.getElementById('jrex' + i).querySelector('textarea').value = w.exercises[i].starter;
+      st.code = null; st.result = null;
+      document.getElementById(sl.dom(i)).querySelector('textarea').value = x.starter;
     }
-    paintEx(w, i);
+    paintEx(w, s, i);
   }
   // Tab indents and Enter keeps the indentation; Esc lets the next Tab leave the editor
   function onExKey(e){
     var a = e.target;
+    if(a.dataset && a.dataset.qin && e.key === 'Enter'){
+      var go = a.parentNode.querySelector('[data-qgo]');
+      if(go){ e.preventDefault(); go.click(); }
+      return;
+    }
     if(!a.classList || !a.classList.contains('ex-code')) return;
+    var box = a.closest('.jr-ex'), kind = box ? box.getAttribute('data-kind') : '';
+    if(kind === 'expr' || kind === 'json') return;   // short answers: Tab and Enter keep their usual meaning
     if(e.key === 'Escape'){ a.exLeave = true; return; }
-    var pad_ = exKind() === 'py' ? '    ' : '  ', add = null;
+    var pad_ = kind === 'py' ? '    ' : '  ', add = null;
     if(e.key === 'Tab' && !e.shiftKey && !a.exLeave && !e.ctrlKey && !e.altKey) add = pad_;
     else if(e.key === 'Enter' && !e.isComposing){
       var line = a.value.slice(0, a.selectionStart).split('\n').pop();
@@ -788,7 +1104,10 @@
   }
   function onExInput(e){
     var a = e.target;
-    if(a.classList && a.classList.contains('ex-code')) exState(M.selWeek, Number(a.getAttribute('data-i'))).code = a.value;
+    if(onQuizInput(e)) return;
+    if(!a.classList || !a.classList.contains('ex-code')) return;
+    var w = weekObj(M.selWeek);
+    if(w) exState(slotOf(w, a.getAttribute('data-s') || 'w').key(Number(a.getAttribute('data-i')))).code = a.value;
   }
   function renderAll(){ renderSum(); renderSide(); renderMain(); }
   function scrollToMain(){ try{ M.main.scrollIntoView({ behavior: 'smooth', block: 'start' }); }catch(e){} }
@@ -826,6 +1145,7 @@
     if(t.hasAttribute('data-jretry')){ renderMain(); return; }
     if(t.dataset.exam){ selectExam(Number(t.dataset.exam)); return; }
     if(t.dataset.jx){ onExClick(t); return; }
+    if(t.dataset.qmv){ moveStep(t); return; }
     if(M.selExam){ onExamClick(t); return; }
     var w = weekObj(M.selWeek);
     if(!w) return;
@@ -882,16 +1202,18 @@
       return;
     }
     if(t.dataset.jcopy != null){ if(M.opts.copy) M.opts.copy(L(day.code[Number(t.dataset.jcopy)].p), t); return; }
-    if(t.dataset.jq){
-      if(M.progress.answers[t.dataset.jq] != null) return;
-      M.progress.answers[t.dataset.jq] = Number(t.dataset.o);
-      var qi = Number(t.dataset.jq.split('_').pop());
-      if(day.quiz[qi] && Number(t.dataset.o) !== day.quiz[qi].a) wrong(t.dataset.jq.slice(1).replace('_', 'q'), day.quiz[qi], Number(t.dataset.o), { ar: 'الأسبوع {w} · اليوم {d}', en: 'Week {w} · Day {d}' }, { w: w.n, d: day.d });
-      save(); refreshDay(w);
+    if(t.dataset.jq){ answerDay(w, day, t.dataset.jq, Number(t.dataset.o)); return; }
+    if(t.dataset.qgo){
+      var ref = t.dataset.qgo.split(':'), box = t.closest('.q-card'), inp = box && box.querySelector('.q-text');
+      if(ref[0] !== 'jq') return;
+      if(inp) M.pend[ref[1]] = inp.value;
+      var qq = questionAt('jq', ref[1]);
+      if(qq && qq.k === 'order' && !Array.isArray(M.pend[ref[1]])) M.pend[ref[1]] = orderStart(qq, M.selWeek + ':' + ref[1]);
+      if(qq && J.answered(qq, M.pend[ref[1]])) answerDay(w, day, ref[1], M.pend[ref[1]]);
       return;
     }
     if(t.hasAttribute('data-jreset')){
-      day.quiz.forEach(function(_, i){ delete M.progress.answers['q' + day.key + '_' + i]; });
+      day.quiz.forEach(function(_, i){ delete M.progress.answers['q' + day.key + '_' + i]; delete M.pend['q' + day.key + '_' + i]; });
       save(); refreshDay(w);
       return;
     }
@@ -908,14 +1230,14 @@
     if(t.hasAttribute('data-jsubmit')){
       var skip = M.skip && !weekPassed(w.n), qs = testDraw(w, day);
       var answers = qs.map(function(qi){ return M.testSel[qi]; });
-      if(answers.some(function(a){ return a == null; })) return;
-      var score = qs.filter(function(qi, k){ return answers[k] === day.test[qi].a; }).length;
+      if(qs.some(function(qi, k){ return !J.answered(day.test[qi], answers[k]); })) return;
+      var score = qs.filter(function(qi, k){ return J.right(day.test[qi], answers[k]); }).length;
       var attempt = { score: score, total: qs.length, at: Date.now(), answers: answers, qs: qs };
       // a skip test counts as the weekly test only from 85%, so a lower one is logged apart and passes nothing
       var id = skip && score / qs.length < J.rules.SKIP ? 'w' + pad(w.n) + '-skip' : J.rules.testId(w.n);
       (M.progress.tests[id] || (M.progress.tests[id] = [])).push(attempt);
       M.testResult = attempt;
-      qs.forEach(function(qi, k){ var q = day.test[qi]; if(answers[k] !== q.a) wrong('w' + pad(w.n) + 't' + qi, q, answers[k], { ar: 'اختبار الأسبوع {w}', en: 'Week {w} test' }, { w: w.n }); });
+      qs.forEach(function(qi, k){ var q = day.test[qi]; if(!J.right(q, answers[k])) wrong('w' + pad(w.n) + 't' + qi, q, answers[k], { ar: 'اختبار الأسبوع {w}', en: 'Week {w} test' }, { w: w.n }); });
       save();
       if(M.opts.onAttempt) M.opts.onAttempt(id, attempt);
       emit('journey:attempt', { track: M.track, testId: id, attempt: attempt });
@@ -923,6 +1245,55 @@
       return;
     }
     if(t.hasAttribute('data-jretake')){ M.testSel = {}; M.testResult = null; renderDay(w); }
+  }
+  // a day-quiz answer is final at once: it is saved, and a wrong one goes to the mistakes notebook
+  function answerDay(w, day, id, value){
+    if(M.progress.answers[id] != null) return;
+    var qi = Number(id.split('_').pop()), q = day.quiz[qi];
+    if(!q) return;
+    M.progress.answers[id] = value;
+    delete M.pend[id];
+    if(!J.right(q, value)) wrong(id.slice(1).replace('_', 'q'), q, value, { ar: 'الأسبوع {w} · اليوم {d}', en: 'Week {w} · Day {d}' }, { w: w.n, d: day.d });
+    save(); refreshDay(w);
+  }
+  // ▲ / ▼ on a step of an order question
+  function moveStep(t){
+    var ref = t.dataset.qmv.split(':'), attr = ref[0], id = attr === 'jq' ? ref[1] : Number(ref[1]);
+    var q = questionAt(attr, ref[1]), sel = pending(attr), p = Number(t.dataset.p), d = Number(t.dataset.d);
+    if(!q || q.k !== 'order') return;
+    var seed = attr === 'je' ? M.exam.qs[id] : attr === 'jt' ? M.selWeek + ':t' + id : M.selWeek + ':' + id;
+    var arr = (Array.isArray(sel[id]) ? sel[id] : orderStart(q, seed)).slice(), to = p + d;
+    if(to < 0 || to >= arr.length) return;
+    var x = arr[p]; arr[p] = arr[to]; arr[to] = x;
+    sel[id] = arr;
+    if(attr === 'je') renderExam(); else renderDay(weekObj(M.selWeek));
+    // keep the keyboard on the step that moved
+    var again = M.el.querySelector('[data-qmv="' + t.dataset.qmv + '"][data-p="' + to + '"][data-d="' + d + '"]');
+    if(again && !again.disabled) again.focus();
+    else { again = M.el.querySelector('[data-qmv="' + t.dataset.qmv + '"][data-p="' + to + '"][data-d="' + (-d) + '"]'); if(again) again.focus(); }
+  }
+  // typing in a typed-answer question: kept as the pending answer; in a test it also updates «answered x of n»
+  function onQuizInput(e){
+    var ref = e.target.dataset && e.target.dataset.qin;
+    if(!ref) return false;
+    ref = ref.split(':');
+    pending(ref[0])[ref[0] === 'jq' ? ref[1] : Number(ref[1])] = e.target.value;
+    if(ref[0] !== 'jq') syncSubmit();
+    return true;
+  }
+  function syncSubmit(){
+    var btn = M.el.querySelector('[data-jsubmit],[data-jesubmit]');
+    if(!btn) return;
+    var n, total;
+    if(M.selExam && M.exam){ total = M.exam.qs.length; n = M.exam.qs.filter(function(id, i){ return J.answered(J.question(M.track, id), M.exam.sel[i]); }).length; }
+    else{
+      var w = weekObj(M.selWeek), day = w && w.days[M.selDay - 1];
+      if(!day || !day.test || !M.draw) return;
+      total = M.draw.qs.length; n = M.draw.qs.filter(function(qi){ return J.answered(day.test[qi], M.testSel[qi]); }).length;
+    }
+    btn.disabled = n !== total;
+    var note = btn.parentNode.querySelector('.sub-note');
+    if(note) note.textContent = TF('أجبت عن {a} من {n}', { a: n, n: total });
   }
   function onExamClick(t){
     var E = M.exam, m = M.selExam;
@@ -934,13 +1305,13 @@
     }
     if(t.hasAttribute('data-jesubmit')){
       var answers = E.qs.map(function(_, i){ return E.sel[i]; });
-      if(answers.some(function(a){ return a == null; })) return;
-      var score = E.qs.filter(function(id, i){ var q = J.question(M.track, id); return q && answers[i] === q.a; }).length;
+      if(E.qs.some(function(id, i){ return !J.answered(J.question(M.track, id), answers[i]); })) return;
+      var score = E.qs.filter(function(id, i){ return J.right(J.question(M.track, id), answers[i]); }).length;
       var attempt = { score: score, total: E.qs.length, at: Date.now(), answers: answers, qs: E.qs };
       var id = J.rules.examId(m, LAST());
       (M.progress.tests[id] || (M.progress.tests[id] = [])).push(attempt);
       E.result = attempt;
-      E.qs.forEach(function(qid, i){ var q = J.question(M.track, qid); if(q && answers[i] !== q.a) wrong(qid, q, answers[i], m === LAST() ? { ar: 'الامتحان النهائي', en: 'Final exam' } : { ar: 'امتحان الشهر {n}', en: 'Month {n} exam' }, { n: m }); });
+      E.qs.forEach(function(qid, i){ var q = J.question(M.track, qid); if(q && !J.right(q, answers[i])) wrong(qid, q, answers[i], m === LAST() ? { ar: 'الامتحان النهائي', en: 'Final exam' } : { ar: 'امتحان الشهر {n}', en: 'Month {n} exam' }, { n: m }); });
       save();
       if(M.opts.onAttempt) M.opts.onAttempt(id, attempt);
       emit('journey:attempt', { track: M.track, testId: id, attempt: attempt });
@@ -1007,7 +1378,7 @@
     p = normalize(p);
     var wasImported = p.imported;
     importLegacy(p, opts.legacyKey);
-    M = { track: opts.track, outline: outline, span: J.span(opts.track), key: opts.storeKey, progress: p, opts: opts, el: opts.el, testSel: {}, testResult: null, selExam: 0, exam: null, ex: {} };
+    M = { track: opts.track, outline: outline, span: J.span(opts.track), key: opts.storeKey, progress: p, opts: opts, el: opts.el, testSel: {}, testResult: null, selExam: 0, exam: null, ex: {}, pend: {} };
     if(!wasImported) storeLocal();
     opts.el.innerHTML =
       '<div class="jr-bar"><button type="button" class="link-btn jr-today" data-jtoday>▶ ' + T('تابع من حيث توقفت') + '</button>' +

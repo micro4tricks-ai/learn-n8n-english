@@ -339,70 +339,15 @@
   });
 
   // ======================= your own n8n =======================
-  // an id that looks like a uuid and is always the same for the same seed (n8n wants ids on nodes and webhooks)
-  function stableId(seed){
-    var out = '', x = 2166136261;
-    for(var r = 0; r < 4; r++){
-      for(var i = 0; i < seed.length; i++){ x ^= seed.charCodeAt(i) + r; x = Math.imul(x, 16777619); }
-      out += ('0000000' + (x >>> 0).toString(16)).slice(-8);
-    }
-    return out.slice(0, 8) + '-' + out.slice(8, 12) + '-4' + out.slice(13, 16) + '-a' + out.slice(17, 20) + '-' + out.slice(20, 32);
-  }
-  // the exercise as an n8n workflow: Webhook → the nodes of `start` (which = 'start') or `sol` (which = 'sol')
-  function exWorkflow(ex, which){
-    var nodes = [], conns = {}, x = 0, used = {};
-    function nid(name){ return stableId(ex.id + ':' + which + ':' + name); }
-    function uniq(name){ var n = name, i = 1; while(used[n]) n = name + ++i; used[n] = 1; return n; }
-    function link(from, to, out){
-      out = out || 0;
-      conns[from] = conns[from] || { main: [] };
-      while(conns[from].main.length <= out) conns[from].main.push([]);
-      conns[from].main[out].push({ node: to, type: 'main', index: 0 });
-    }
-    function make(spec, pos){
-      var n;
-      if(spec.set){
-        n = { name: uniq(spec.name || 'Edit Fields'), type: 'n8n-nodes-base.set', typeVersion: 3.4 };
-        n.parameters = { assignments: { assignments: spec.set.map(function(f, i){ return { id: nid(n.name + i), name: f[0], value: f[1], type: f[2] || 'string' }; }) }, options: {} };
-      }else if(spec.code){
-        n = { name: uniq(spec.name || 'Code'), type: 'n8n-nodes-base.code', typeVersion: 2, parameters: { mode: 'runOnceForEachItem', jsCode: spec.code } };
-      }else if(spec.if){
-        n = { name: uniq(spec.name || 'If'), type: 'n8n-nodes-base.if', typeVersion: 2.2 };
-        n.parameters = { conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'loose', version: 2 },
-          conditions: [{ id: nid(n.name + 'c'), leftValue: spec.if[0], rightValue: spec.if[2], operator: { type: spec.if[3] || 'number', operation: spec.if[1] } }], combinator: 'and' }, looseTypeValidation: true, options: {} };
-      }
-      n.id = nid(n.name); n.position = pos;
-      nodes.push(n);
-      return n;
-    }
-    nodes.push({ id: nid('Webhook'), name: 'Webhook', type: 'n8n-nodes-base.webhook', typeVersion: 2, position: [0, 0], webhookId: stableId('webhook:' + ex.path),
-      parameters: { httpMethod: 'POST', path: ex.path, responseMode: 'lastNode', options: {} } });
-    used.Webhook = 1;
-    var prev = 'Webhook';
-    (which === 'sol' ? ex.sol : ex.start).forEach(function(spec){
-      x += 260;
-      var n = make(spec, [x, 0]);
-      link(prev, n.name);
-      prev = n.name;
-      if(spec.if){
-        x += 260;
-        link(n.name, make(spec.yes, [x, -110]).name, 0);
-        link(n.name, make(spec.no, [x, 110]).name, 1);
-      }
-    });
-    return { name: 'Rehla ' + ex.id + ': ' + ex.t.en + (which === 'sol' ? ' (solution)' : ''), nodes: nodes, connections: conns, settings: { executionOrder: 'v1' }, pinData: {} };
-  }
-  // the answer holds every expected field with the same value
-  function answerOk(got, want){
-    return !!got && typeof got === 'object' && Object.keys(want).every(function(k){ return canon(got[k]) === canon(want[k]); });
-  }
+  // the practice workflows and their check live in n8n-wf.js (shared with the journey drills)
+  var exWorkflow = window.N8NWF.exWorkflow, answerOk = window.N8NWF.answerOk;
   X.type('n8nlocal', function(el, sec){
     var items = sec.items || [], cur = items[0], tried = {};   // tried[id][case] = true: cases passed one by one in test mode
     function solved(it){ var s = S.get('lab')['n8n-' + it.id]; return !!(s && !s.del && s.ok); }
     function short(v){ var s = JSON.stringify(v); return s.length > 160 ? s.slice(0, 159) + '…' : s; }
     var SETUP = {
-      ar: '- **أسرع طريقة:** ثبّت [Node.js](https://nodejs.org/) (الإصدار الذي يطلبه n8n، حالياً 24 أو أحدث)، وافتح الطرفية واكتب `npx n8n` وانتظر حتى يخبرك بأنه يعمل على `http://localhost:5678`.\n- **بـ Docker:** `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`\n- في أول مرة سيطلب منك إنشاء حساب المالك، وهذا الحساب على جهازك فقط.\n- إذا قال المتصفح إن الموقع يريد الوصول إلى أجهزة وتطبيقات على جهازك أو شبكتك، فاضغط **Allow**: هذا ما يسمح للموقع بالتواصل مع n8n الخاص بك. يسمح Chrome وEdge وFirefox بذلك، وقد يمنعه Safari أحياناً.\n- إن كنت تستخدم n8n Cloud فاكتب عنوانه هنا (مثل `https://اسمك.app.n8n.cloud`). لا يتصل الموقع إلا بـ n8n على جهازك أو n8n Cloud.',
-      en: '- **Quickest:** install [Node.js](https://nodejs.org/) (the version n8n asks for, currently 24 or newer), open a terminal, type `npx n8n` and wait until it says it is running on `http://localhost:5678`.\n- **With Docker:** `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`\n- The first time it asks you to create an owner account; that account lives on your computer only.\n- If the browser says the site wants to reach apps and devices on your computer or network, press **Allow**: that is what lets the site talk to your n8n. Chrome, Edge and Firefox allow it; Safari sometimes blocks it.\n- If you use n8n Cloud, type its address here (like `https://yourname.app.n8n.cloud`). The site only talks to an n8n on your computer or on n8n Cloud.'
+      ar: '- **أسرع طريقة:** ثبّت [Node.js](https://nodejs.org/) (إصدار بين 20.19 و24، وهو ما يطلبه n8n)، وافتح الطرفية واكتب `npx n8n` وانتظر حتى يخبرك بأنه يعمل على `http://localhost:5678`.\n- **بـ Docker:** `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`\n- في أول مرة سيطلب منك إنشاء حساب المالك، وهذا الحساب على جهازك فقط.\n- إذا قال المتصفح إن الموقع يريد الوصول إلى أجهزة وتطبيقات على جهازك أو شبكتك، فاضغط **Allow**: هذا ما يسمح للموقع بالتواصل مع n8n الخاص بك. يسمح Chrome وEdge وFirefox بذلك، وقد يمنعه Safari أحياناً.\n- إن كنت تستخدم n8n Cloud فاكتب عنوانه هنا (مثل `https://اسمك.app.n8n.cloud`). لا يتصل الموقع إلا بـ n8n على جهازك أو n8n Cloud.',
+      en: '- **Quickest:** install [Node.js](https://nodejs.org/) (a version between 20.19 and 24, which is what n8n asks for), open a terminal, type `npx n8n` and wait until it says it is running on `http://localhost:5678`.\n- **With Docker:** `docker run -it --rm --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n`\n- The first time it asks you to create an owner account; that account lives on your computer only.\n- If the browser says the site wants to reach apps and devices on your computer or network, press **Allow**: that is what lets the site talk to your n8n. Chrome, Edge and Firefox allow it; Safari sometimes blocks it.\n- If you use n8n Cloud, type its address here (like `https://yourname.app.n8n.cloud`). The site only talks to an n8n on your computer or on n8n Cloud.'
     };
     var STEPS = {
       ar: '1. اضغط **افتح Workflow البداية**: يُنسخ ويُفتح n8n. اضغط على اللوحة الفارغة ثم `Ctrl+V`.\n2. أكمل العقدة المطلوبة واحفظ (`Ctrl+S`).\n3. **تجربة سريعة:** اضغط **Execute workflow** في n8n (ينتظر الـ Webhook طلباً واحداً)، ثم **جرّب حالة** هنا. كرّر لكل حالة.\n4. **التصحيح الكامل:** فعّل الـ Workflow (زر **Publish** في n8n 2، أو **Active** في الإصدارات الأقدم) واضغط **صحّح كل الحالات**.',

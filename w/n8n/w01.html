@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 1: عقل n8n: البيانات والـ APIs والربط · أتمتة n8n</title>
-<meta name="description" content="أسبوع البداية: تفهم الـ items والـ Expressions، وتستدعي APIs، وتربط Sheets وTelegram وGmail، وتحوّل البيانات، وتجعل الـ Workflow يتحمّل الأخطاء.">
+<title>الأسبوع 1: من الصفر: أول Workflow · أتمتة n8n</title>
+<meta name="description" content="أسبوع البداية: تثبّت n8n، وتفهم البيانات (JSON والـ items)، وتكتب Expressions، وتجعل الـ Workflow يقرر بـ If، وتستقبل طلباً بـ Webhook وترد عليه.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w01.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w01.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w01.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w01.html">
-<meta property="og:title" content="الأسبوع 1: عقل n8n: البيانات والـ APIs والربط · أتمتة n8n">
-<meta property="og:description" content="أسبوع البداية: تفهم الـ items والـ Expressions، وتستدعي APIs، وتربط Sheets وTelegram وGmail، وتحوّل البيانات، وتجعل الـ Workflow يتحمّل الأخطاء.">
+<meta property="og:title" content="الأسبوع 1: من الصفر: أول Workflow · أتمتة n8n">
+<meta property="og:description" content="أسبوع البداية: تثبّت n8n، وتفهم البيانات (JSON والـ items)، وتكتب Expressions، وتجعل الـ Workflow يقرر بـ If، وتستقبل طلباً بـ Webhook وترد عليه.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w01.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w01.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 1: عقل n8n: البيانات والـ APIs والربط</h1>
-<p>أسبوع البداية: تفهم الـ items والـ Expressions، وتستدعي APIs، وتربط Sheets وTelegram وGmail، وتحوّل البيانات، وتجعل الـ Workflow يتحمّل الأخطاء.</p>
+<h1>الأسبوع 1: من الصفر: أول Workflow</h1>
+<p>أسبوع البداية: تثبّت n8n، وتفهم البيانات (JSON والـ items)، وتكتب Expressions، وتجعل الـ Workflow يقرر بـ If، وتستقبل طلباً بـ Webhook وترد عليه.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=1">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: عقل n8n: الـ Items وJSON والـ Expressions</h2><p>تفهم كيف تتحرك البيانات داخل n8n، وتكتب Expressions بلا تخمين، وتبني أول API صغيرة بـ Webhook.</p><ul><li>البيانات عبارة عن items</li><li>الـ Expression: قيمة تُحسب</li><li>Test URL مقابل Production URL</li><li>Pin Data: ثبّت وأكمل</li></ul></section>
-<section><h2>اليوم 2: APIs وHTTP والمنطق: IF وSwitch وMerge</h2><p>تخاطب أي API حتى لو لم تكن له نود جاهزة، وتفهم ردوده وأخطاءه، وتوجّه البيانات في مسارات حسب شروط.</p><ul><li>تشريح أي طلب HTTP</li><li>IF وFilter وSwitch وMerge</li><li>عائلات أكواد الحالة (status codes)</li></ul></section>
-<section><h2>اليوم 3: الربط بالخدمات: Sheets وTelegram وGmail والجدولة</h2><p>تربط n8n بالأدوات التي يدفع الناس لأتمتتها، وتشغّل الـ Workflow وحده حسب جدول أو مع أي حدث.</p><ul><li>أنواع الـ Triggers</li><li>عمليات Google Sheets</li><li>بوت تيليجرام والرسائل</li><li>الـ Credentials: مكان الأسرار</li></ul></section>
-<section><h2>اليوم 4: تحويل البيانات: Code node والتواريخ والدوال الجاهزة</h2><p>تحوّل أي بيانات إلى أي شكل: بالنودات الجاهزة عندما تكفي، وبـ JavaScript عندما لا تكفي، وتتعامل مع التواريخ بشكل صحيح.</p><ul><li>map وfilter وreduce</li><li>Aggregate وSplit Out وSummarize</li><li>التواريخ والتنظيف</li><li>وضعين للـ Code node</li></ul></section>
-<section><h2>اليوم 5: التحكم والموثوقية: Loops وSub-workflows والأخطاء</h2><p>تبني Workflow لا يتعطل: يحترم حدود الـ APIs، وينقسم إلى أجزاء يُعاد استخدامها، ويبلّغك عندما يفشل شيء.</p><ul><li>متى تحتاج Loop Over Items؟</li><li>Sub-workflows</li><li>عندما يفشل شيء</li><li>Retry on Fail وOn Error</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وخذ الاختبار الأسبوعي. الأسبوع 2 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: ثبّت n8n وشغّل أول Workflow</h2><p>تفهم ما هي الأتمتة وما هو n8n، وتشغّله على جهازك، وتبني أول Workflow من عقدتين وتشغّله بنفسك.</p><ul><li>ما هي الأتمتة؟</li><li>Workflow وNode وTrigger</li><li>ثلاث طرق لتشغيل n8n</li><li>اللوحة وزر التشغيل</li></ul></section>
+<section><h2>اليوم 2: البيانات: JSON والـ items</h2><p>تقرأ JSON وتكتبه بيدك دون أخطاء، وتفهم أن البيانات في n8n قائمة من items، وتقرأ خرج أي عقدة بطرقه الثلاث.</p><ul><li>JSON: مفتاح وقيمة</li><li>أنواع القيم الخمسة</li><li>القوائم والتداخل</li><li>البيانات في n8n قائمة من items</li></ul></section>
+<section><h2>اليوم 3: الـ Expressions: قيمة تُحسب</h2><p>تحوّل أي حقل من قيمة ثابتة إلى Expression، وتقرأ بيانات الـ item الحالي بـ <code>$json</code>، وتنظّف النصوص وتحسب الأرقام داخل الحقل.</p><ul><li>Fixed أم Expression</li><li><code>$json</code>: بيانات الـ item الحالي</li><li>داخل الأقواس: JavaScript</li><li>النتيجة أمامك قبل التشغيل</li></ul></section>
+<section><h2>اليوم 4: القرار: IF وFilter والشرط داخل الحقل</h2><p>تجعل الـ Workflow يتصرف حسب البيانات: تفرّعه بـ IF، وتُبقي ما يطابق الشرط بـ Filter، وتختار قيمة داخل الحقل بشرط في سطر.</p><ul><li>عقدة IF: فرعان</li><li>أكثر من شرط: AND وOR</li><li>Filter: أبقِ ما يطابق</li><li>الشرط داخل الحقل</li></ul></section>
+<section><h2>اليوم 5: Webhook وتثبيت البيانات والنشر</h2><p>تجعل الـ Workflow يستقبل بيانات من خارجه عبر رابط، وتثبّت بيانات تجريبية لتبني عليها، وتنشره ليعمل وحده، وتصدّره ملفاً.</p><ul><li>Webhook: رابط يبدأ التشغيل</li><li>رابطان: Test وProduction</li><li>الرد على من أرسل</li><li>ثبّت البيانات، ثم انشر وصدّر</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تجمع ما تعلمته في مشروع واحد يعمل، ثم تختبر نفسك.</p></section>
 <nav><a href="w02.html">الأسبوع التالي</a></nav>
 </main>
 </body>
