@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 3: الـ Triggers والجدولة · أتمتة n8n</title>
-<meta name="description" content="تختار الـ trigger المناسب لكل مهمة: جدول زمني، أو Webhook، أو trigger من تطبيق، أو نموذج، أو محادثة، وتضبط المواعيد والتوقيت، وتمنع التكرار في الـ polling.">
+<title>الأسبوع 3: الـ Triggers والجدولة: متى يبدأ الـ Workflow · أتمتة n8n</title>
+<meta name="description" content="تختار الـ Trigger المناسب لكل مهمة، وتكتب أي جدول بالـ cron وبتوقيتك الصحيح، وتمنع التكرار في الـ polling، وتحمي الـ Webhook وترد عليه برقم الحالة الصحيح، وتجمع البيانات بنموذج، وتقسم العمل إلى Sub-workflows.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w03.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w03.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w03.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w03.html">
-<meta property="og:title" content="الأسبوع 3: الـ Triggers والجدولة · أتمتة n8n">
-<meta property="og:description" content="تختار الـ trigger المناسب لكل مهمة: جدول زمني، أو Webhook، أو trigger من تطبيق، أو نموذج، أو محادثة، وتضبط المواعيد والتوقيت، وتمنع التكرار في الـ polling.">
+<meta property="og:title" content="الأسبوع 3: الـ Triggers والجدولة: متى يبدأ الـ Workflow · أتمتة n8n">
+<meta property="og:description" content="تختار الـ Trigger المناسب لكل مهمة، وتكتب أي جدول بالـ cron وبتوقيتك الصحيح، وتمنع التكرار في الـ polling، وتحمي الـ Webhook وترد عليه برقم الحالة الصحيح، وتجمع البيانات بنموذج، وتقسم العمل إلى Sub-workflows.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w03.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w03.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 3: الـ Triggers والجدولة</h1>
-<p>تختار الـ trigger المناسب لكل مهمة: جدول زمني، أو Webhook، أو trigger من تطبيق، أو نموذج، أو محادثة، وتضبط المواعيد والتوقيت، وتمنع التكرار في الـ polling.</p>
+<h1>الأسبوع 3: الـ Triggers والجدولة: متى يبدأ الـ Workflow</h1>
+<p>تختار الـ Trigger المناسب لكل مهمة، وتكتب أي جدول بالـ cron وبتوقيتك الصحيح، وتمنع التكرار في الـ polling، وتحمي الـ Webhook وترد عليه برقم الحالة الصحيح، وتجمع البيانات بنموذج، وتقسم العمل إلى Sub-workflows.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=3">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أنواع الـ triggers</h2><p>تعرف الفرق بين الـ triggers وتختار الأنسب، وتفهم معنى workflow active.</p><ul><li>4 عائلات</li><li>active (published)</li><li>اختر بشكل صحيح</li><li>اختر التريجر المناسب</li></ul></section>
-<section><h2>اليوم 2: Schedule Trigger والـ cron</h2><p>تضبط مواعيد دقيقة بالـ intervals والـ cron، وتفهم التوقيت والتوقيت الصيفي.</p><ul><li>interval أم cron</li><li>اقرأ الـ cron</li><li>التوقيت</li><li>الـ cron بالتفصيل</li></ul></section>
-<section><h2>اليوم 3: triggers التطبيقات والـ polling</h2><p>تستخدم app triggers والـ RSS، وتمنع معالجة العنصر نفسه مرتين.</p><ul><li>كيف يعمل الـ polling</li><li>منع التكرار</li><li>الفلترة المبكرة</li><li>منع التكرار في الـ polling</li></ul></section>
-<section><h2>اليوم 4: Webhook بعمق</h2><p>تضبط Webhook للإنتاج: الـ path، والـ method، والحماية، وطريقة الرد.</p><ul><li>إعدادات الـ Webhook</li><li>رد بسرعة</li><li>الـ URL في الإنتاج</li><li>الرد على الـ webhook</li></ul></section>
-<section><h2>اليوم 5: النماذج والمحادثة والـ sub-workflows</h2><p>تستقبل بيانات بـ n8n Form، وتبدأ workflow من محادثة، وتجعل workflow يشغّل workflow آخر.</p><ul><li>n8n Form Trigger</li><li>Chat Trigger</li><li>When Executed by Another Workflow</li><li>الـ workflow الذي يُستدعى (Execute Workflow Trigger)</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وخذ الاختبار الأسبوعي. الأسبوع 4 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: أنواع الـ Triggers وما يخرج منها</h2><p>تعرف عائلات الـ Triggers وتختار المناسب لكل مهمة، وتفهم الفرق بين تجربة الـ Workflow ونشره، وتقرأ الـ item الذي يخرجه الـ Trigger قبل أن تبني عليه.</p><ul><li>ما الـ Trigger؟</li><li>التجربة والنشر</li><li>ماذا يخرج الـ Trigger؟</li><li>Trigger مناسب لكل مهمة</li></ul></section>
+<section><h2>اليوم 2: Schedule Trigger والـ cron والتوقيت</h2><p>تضبط موعد التشغيل بالخيارات الجاهزة وبالـ cron، وتقرأ أي cron وتكتبه، وتضبط التوقيت حتى يصل تقرير الساعة 8 في الساعة 8 فعلاً.</p><ul><li>Trigger Interval: الخيارات الجاهزة</li><li>اقرأ الـ cron</li><li>أمثلة cron تحتاجها كثيراً</li><li>التوقيت (Timezone)</li><li>حين يفوت موعد</li></ul></section>
+<section><h2>اليوم 3: الـ Polling وRSS ومنع التكرار</h2><p>تفهم كيف يسأل n8n خدمة عن الجديد كل فترة، وتقرأ RSS بجدول زمني، وتستخدم Remove Duplicates حتى لا يُعالج الخبر نفسه أو الإيميل نفسه مرتين.</p><ul><li>كيف يعمل الـ polling</li><li>مصدر يعيد كل شيء: RSS</li><li>Remove Duplicates عبر التشغيلات</li><li>أرقام تزيد وتواريخ تتقدم</li><li>فلتر في المصدر</li></ul></section>
+<section><h2>اليوم 4: الـ Webhook بعمق: الحماية والرد</h2><p>تضبط Webhook يصلح لموقع حقيقي: الـ method والـ path، وحمايته بمفتاح في header، والتحقق من البيانات، والرد برقم الحالة والـ body المناسبين وفي الوقت المناسب.</p><ul><li>الـ Method والـ Path</li><li>احمِ الـ Webhook</li><li>متى يرد الـ Webhook؟</li><li>عقدة Respond to Webhook ورقم الحالة</li><li>الـ URL على خادم: WEBHOOK_URL</li></ul></section>
+<section><h2>اليوم 5: النماذج والمحادثة والـ Sub-workflows</h2><p>تجمع بيانات من الناس بنموذج من n8n دون كود، وتعرف شكل ما يخرج من Chat Trigger، وتقسم العمل المتكرر إلى Sub-workflow تستدعيه من أكثر من Workflow.</p><ul><li>n8n Form Trigger</li><li>ما يخرج من النموذج</li><li>ماذا يرى الشخص بعد الإرسال؟</li><li>Chat Trigger</li><li>Sub-workflow: Workflow يستدعي Workflow</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تجمع أنواع الـ Triggers في نظام طلبات صغير يعمل من ثلاثة أبواب، ثم تختبر نفسك.</p></section>
 <nav><a href="w02.html">الأسبوع السابق</a> <a href="w04.html">الأسبوع التالي</a></nav>
 </main>
 </body>

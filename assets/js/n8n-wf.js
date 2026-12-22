@@ -16,6 +16,8 @@
     }
     return out.slice(0, 8) + '-' + out.slice(8, 12) + '-4' + out.slice(13, 16) + '-a' + out.slice(17, 20) + '-' + out.slice(20, 32);
   }
+  // If operators that take no right value (`{if: [left, 'notEmpty', null, 'string']}`)
+  var UNARY = { empty: 1, notEmpty: 1, exists: 1, notExists: 1, 'true': 1, 'false': 1 };
   // the exercise as an n8n workflow: Webhook → the nodes of `start` (which = 'start') or `sol` (which = 'sol')
   function exWorkflow(ex, which){
     var nodes = [], conns = {}, x = 0, used = {};
@@ -45,7 +47,7 @@
       }else if(spec.if){
         n = { name: uniq(spec.name || 'If'), type: 'n8n-nodes-base.if', typeVersion: 2.2 };
         n.parameters = { conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'loose', version: 2 },
-          conditions: [{ id: nid(n.name + 'c'), leftValue: spec.if[0], rightValue: spec.if[2], operator: { type: spec.if[3] || 'number', operation: spec.if[1] } }], combinator: 'and' }, looseTypeValidation: true, options: {} };
+          conditions: [{ id: nid(n.name + 'c'), leftValue: spec.if[0], rightValue: UNARY[spec.if[1]] ? '' : spec.if[2], operator: Object.assign({ type: spec.if[3] || 'number', operation: spec.if[1] }, UNARY[spec.if[1]] ? { singleValue: true } : {}) }], combinator: 'and' }, looseTypeValidation: true, options: {} };
       }
       n.id = nid(n.name); n.position = pos;
       nodes.push(n);
@@ -82,7 +84,7 @@
           ['query', 'headers', 'body'].map(function(k){ return s.http[k] ? '\n  ' + { query: 'Send Query Parameters', headers: 'Send Headers', body: 'Send Body (JSON, Using Fields Below)' }[k] + ':' + s.http[k].map(function(p){ return '\n    ' + p[0] + ' = ' + p[1]; }).join('') : ''; }).join('') +
           (s.http.full ? '\n  Options → Response: Never Error = ON, Include Response Headers and Status = ON' : ''));
         if(s.code) out.push((s.name || 'Code') + ' (Run Once for Each Item):\n' + s.code);
-        if(s.if){ out.push('If: ' + s.if[0] + '  ' + s.if[1] + '  ' + s.if[2] + '  (' + s.if[3] + ')\n  true → ' + (s.yes.name || '') + ', false → ' + (s.no.name || '')); walk([s.yes, s.no]); }
+        if(s.if){ out.push('If: ' + s.if[0] + '  ' + s.if[1] + (UNARY[s.if[1]] ? '' : '  ' + s.if[2]) + '  (' + s.if[3] + ')\n  true → ' + (s.yes.name || '') + ', false → ' + (s.no.name || '')); walk([s.yes, s.no]); }
       });
     })(ex.sol);
     return out.join('\n\n');

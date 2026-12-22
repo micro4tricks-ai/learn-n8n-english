@@ -34,7 +34,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'expr', 'json', 'cmd', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
+const KINDS = { n8n: ['js', 'expr', 'json', 'cmd', 'cron', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
@@ -55,6 +55,12 @@ function drill(x, where, track){
     if(!lists.length || !lists.every(a => Array.isArray(a) && a.length && a.every(s => typeof s === 'string' && s))) problems.push(where + ': a command drill needs accept (commands) or re (regex sources)');
     (x.re || []).forEach(r => { try{ new RegExp(r); }catch(e){ problems.push(where + ': bad regex ' + r); } });
     if(x.out !== undefined && typeof x.out !== 'string') bi(x.out, where + ' out');
+    return;
+  }
+  if(kind === 'cron'){
+    const ok = t => typeof t === 'string' && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(t);
+    if(typeof x.solution !== 'string' || !x.solution) problems.push(where + ': needs solution');
+    if(!Array.isArray(x.fire) || !x.fire.length || !Array.isArray(x.skip) || x.skip.length < 2 || ![...x.fire, ...x.skip].every(ok)) problems.push(where + ': a cron drill needs fire (1+) and skip (2+) times as YYYY-MM-DD HH:MM');
     return;
   }
   if(typeof x.starter !== 'string' || typeof x.solution !== 'string' || !x.solution) problems.push(where + ': needs starter and solution');

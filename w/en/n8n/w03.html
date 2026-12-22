@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 3: Triggers and scheduling · n8n automation</title>
-<meta name="description" content="Choose the right trigger for each job — a schedule, a webhook, an app trigger, a form or a chat — set times and timezones correctly, and avoid duplicates when polling.">
+<title>Week 3: Triggers and scheduling: when a workflow starts · n8n automation</title>
+<meta name="description" content="Pick the right trigger for each job, write any schedule in cron and in your own timezone, avoid repeats when polling, protect a webhook and answer it with the right status code, collect data with a form, and split work into sub-workflows.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w03.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w03.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w03.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w03.html">
-<meta property="og:title" content="Week 3: Triggers and scheduling · n8n automation">
-<meta property="og:description" content="Choose the right trigger for each job — a schedule, a webhook, an app trigger, a form or a chat — set times and timezones correctly, and avoid duplicates when polling.">
+<meta property="og:title" content="Week 3: Triggers and scheduling: when a workflow starts · n8n automation">
+<meta property="og:description" content="Pick the right trigger for each job, write any schedule in cron and in your own timezone, avoid repeats when polling, protect a webhook and answer it with the right status code, collect data with a form, and split work into sub-workflows.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w03.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w03.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 3: Triggers and scheduling</h1>
-<p>Choose the right trigger for each job — a schedule, a webhook, an app trigger, a form or a chat — set times and timezones correctly, and avoid duplicates when polling.</p>
+<h1>Week 3: Triggers and scheduling: when a workflow starts</h1>
+<p>Pick the right trigger for each job, write any schedule in cron and in your own timezone, avoid repeats when polling, protect a webhook and answer it with the right status code, collect data with a form, and split work into sub-workflows.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=3">Start this week in the app</a></p>
-<section><h2>Day 1: Kinds of triggers</h2><p>Know the difference between triggers, choose the best one, and understand what an active workflow is.</p><ul><li>Four families</li><li>Active (published)</li><li>Choosing well</li><li>Choosing the right trigger</li></ul></section>
-<section><h2>Day 2: The Schedule Trigger and cron</h2><p>Set precise times with intervals and cron, and understand timezones and daylight saving time.</p><ul><li>Interval or cron</li><li>Reading cron</li><li>Timezones</li><li>Cron in detail</li></ul></section>
-<section><h2>Day 3: App triggers and polling</h2><p>Use app triggers and RSS, and avoid processing the same item twice.</p><ul><li>How polling works</li><li>Avoiding duplicates</li><li>Filter early</li><li>Avoiding duplicates when polling</li></ul></section>
-<section><h2>Day 4: Webhooks in depth</h2><p>Set up a production webhook: path, method, protection and how it responds.</p><ul><li>Webhook settings</li><li>Respond fast</li><li>The production URL</li><li>Replying to a webhook</li></ul></section>
-<section><h2>Day 5: Forms, chat and called workflows</h2><p>Collect data with an n8n form, start a workflow from a chat, and let one workflow call another.</p><ul><li>The n8n Form Trigger</li><li>The Chat Trigger</li><li>When Executed by Another Workflow</li><li>The called workflow (Execute Workflow Trigger)</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 4 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Kinds of triggers and what they output</h2><p>Know the families of triggers and pick the right one for each job, understand the difference between testing a workflow and publishing it, and read the item a trigger outputs before you build on it.</p><ul><li>What is a trigger?</li><li>Testing and publishing</li><li>What does a trigger output?</li><li>The right trigger for each job</li></ul></section>
+<section><h2>Day 2: The Schedule Trigger, cron and timezones</h2><p>Set a run time with the ready options and with cron, read and write any cron, and set the timezone so that the 8 o’clock report really arrives at 8.</p><ul><li>Trigger Interval: the ready options</li><li>Reading cron</li><li>Cron lines you will need often</li><li>The timezone</li><li>When a run is missed</li></ul></section>
+<section><h2>Day 3: Polling, RSS and avoiding duplicates</h2><p>Understand how n8n asks a service for news every so often, read RSS on a schedule, and use Remove Duplicates so the same article or email is never handled twice.</p><ul><li>How polling works</li><li>A source that returns everything: RSS</li><li>Remove Duplicates across runs</li><li>Numbers that grow and dates that move on</li><li>Filter at the source</li></ul></section>
+<section><h2>Day 4: Webhooks in depth: protection and the reply</h2><p>Set up a webhook fit for a real site: the method and path, protecting it with a key in a header, checking the data, and replying with the right status code and body at the right time.</p><ul><li>The method and the path</li><li>Protect the webhook</li><li>When does the webhook reply?</li><li>The Respond to Webhook node and the status code</li><li>The URL on a server: WEBHOOK_URL</li></ul></section>
+<section><h2>Day 5: Forms, chat and sub-workflows</h2><p>Collect data from people with an n8n form and no code, know the shape of what the Chat Trigger outputs, and split repeated work into a sub-workflow you call from more than one workflow.</p><ul><li>The n8n Form Trigger</li><li>What the form outputs</li><li>What does the person see after submitting?</li><li>The Chat Trigger</li><li>Sub-workflows: one workflow calling another</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Bring the kinds of triggers together in a small request system with three ways in, then test yourself.</p></section>
 <nav><a href="w02.html">Previous week</a> <a href="w04.html">Next week</a></nav>
 </main>
 </body>
