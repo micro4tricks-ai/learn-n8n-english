@@ -183,6 +183,9 @@ for (const f of files) {
   });
   Object.keys((over && over.options) || {}).forEach(k => { if (!used.has(k)) problems.push(track + '/quiz/' + f + ': no question ' + k); });
   const week = { track, n, month: src.month || Math.ceil(n / 4), level: src.level, title: src.title, goal: src.goal, days };
+  // std: 2 = written to the full standard of docs/CONTENT.md (graded drills, typed questions, a project kit); checked by tools/test_content.js
+  if (src.std) week.std = src.std;
+  if (src.checked) week.checked = src.checked;   // the date its facts were last checked against the official docs
   const ex = exercises(f);
   if (ex) week.exercises = ex;
   if (!check) fs.writeFileSync(path.join(outDir, f),
@@ -210,5 +213,11 @@ if (!check) {
 // ready = every week that has a file
 const ready = fs.readdirSync(outDir).filter(f => /^w\d\d\.js$/.test(f)).map(f => Number(f.slice(1, 3))).sort((a, b) => a - b);
 const outlineFile = path.join(ROOT, 'content', track, 'outline.js');
-if (!check) fs.writeFileSync(outlineFile, fs.readFileSync(outlineFile, 'utf8').replace(/ready: \[[^\]]*\]/, 'ready: [' + ready.join(', ') + ']'));
+// full = the weeks written to the full standard (std 2), shown as complete on the map
+const full = fs.readdirSync(outDir).filter(f => /^w\d\d\.js$/.test(f)).filter(f => /^JOURNEY\.week\(\{[^\n]*"std":2/m.test(fs.readFileSync(path.join(outDir, f), 'utf8'))).map(f => Number(f.slice(1, 3))).sort((a, b) => a - b);
+if (!check) {
+  let o = fs.readFileSync(outlineFile, 'utf8').replace(/ready: \[[^\]]*\]/, 'ready: [' + ready.join(', ') + ']');
+  o = /\n full: \[[^\]]*\],/.test(o) ? o.replace(/\n full: \[[^\]]*\],/, '\n full: [' + full.join(', ') + '],') : o.replace(/(\n ready: \[[^\]]*\],)/, '$1\n full: [' + full.join(', ') + '],');
+  fs.writeFileSync(outlineFile, o);
+}
 console.log(track + ': built ' + files.length + ' week(s); ready: ' + ready.join(', '));

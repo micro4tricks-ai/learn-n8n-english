@@ -3,6 +3,8 @@
 // does not pass, and the python and js journeys have an exercise every week.
 // JavaScript runs in a bare vm context, like the page's worker (no DOM, require or process); Python runs with the
 // local Python, so imports that Pyodide on the page can't serve are refused.
+// The graded drills inside the days (`drills`) are run the same way: code, n8n expressions (with the practice
+// evaluator of assets/js/lab-expr.js) and JSON. Drills on the learner's own n8n are run by tools/test_n8n_local.js.
 // usage: node tools/test_exercises.js   (PYTHON=path/to/python to pick one; Python is skipped when none is found)
 const assert = require('assert'), fs = require('fs'), path = require('path'), vm = require('vm'), { spawnSync } = require('child_process');
 const acorn = require('acorn');
@@ -29,6 +31,21 @@ function parses(code, py, x){
   try{ acorn.parse(x.input ? '(async function(){\n' + code + '\n})' : code, { ecmaVersion: 'latest', allowAwaitOutsideFunction: true }); return true; }catch(e){ return false; }
 }
 
+// n8n expressions run in their own realm, as in the page's worker
+const realm = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/lab-expr.js'), 'utf8') + '\nlabExprInstall(this);', realm);
+function runExpr(code, x){
+  const cases = X.exprCases(x);
+  const got = cases.map(c => {
+    try{
+      const items = vm.runInContext('JSON', realm).parse(JSON.stringify(c.input));   // as the worker gets them (structured clone)
+      const v = realm.LAB_EXPR.evaluate(code, items, 0);
+      return { v: v && v.toFormat ? String(v.toISO ? v.toISO() : v) : JSON.parse(JSON.stringify(v === undefined ? null : v)) };
+    }catch(e){ return { e: e.message }; }
+  });
+  return X.exprResult(cases, got);
+}
+
 (async () => {
   // the graders themselves: leaving early never passes
   const t = { check: { test: 'expect(1, 2)' } };
@@ -42,7 +59,14 @@ function parses(code, py, x){
     assert.strictEqual(runPy('print(1, end="")', { check: { out: '1' } }).out.trim(), '1');
   }
 
-  const problems = []; let count = 0, skipped = 0;
+  assert.strictEqual(X.jsonCheck({ expect: { a: [1, 2] } }, '{ "a": [1, 2] }').pass, true);
+  assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, "{ 'a': 1 }").pass, false);          // not JSON
+  assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, '{ "a": 2 }').pass, false);
+  assert.strictEqual(runExpr('{{ $json.name }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, true);
+  assert.strictEqual(runExpr('{{ $json.nam }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, false);
+  assert.strictEqual(runExpr('Sara', { cases: [{ input: [{ name: 'Sara' }], expect: 'Sara' }, { input: [{ name: 'Ali' }], expect: 'Ali' }] }).pass, false);   // a fixed answer fails the second case
+
+  const problems = []; let count = 0, skipped = 0, drills = 0, onN8n = 0;
   for(const track of ['python', 'js', 'n8n']){
     const dir = path.join(ROOT, 'content', track, 'weeks');
     for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
@@ -65,6 +89,35 @@ function parses(code, py, x){
       }
     }
   }
+  // ---- the drills of the days ----
+  for(const track of ['python', 'js', 'n8n']){
+    const dir = path.join(ROOT, 'content', track, 'weeks');
+    for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
+      let wk; vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), { JOURNEY: { week: w => { wk = w; } } });
+      for(const d of wk.days) for(const [i, x] of (d.drills || []).entries()){
+        const where = track + '/' + f + ' day ' + d.d + ' drill ' + (i + 1), kind = x.kind || (track === 'python' ? 'py' : 'js');
+        if(kind === 'n8n' || kind === 'ping'){ onN8n++; continue; }
+        if(kind === 'py' && !PY){ skipped++; continue; }
+        drills++;
+        for(const [name, code] of [['solution', x.solution], ['starter', x.starter]]){
+          let r;
+          try{
+            if(kind === 'json') r = X.jsonCheck(x, code);
+            else if(kind === 'expr') r = runExpr(code, x);
+            else {
+              if(kind === 'py' && [code, (x.check || {}).test || ''].some(c => BANNED.test(c))) problems.push(where + ': imports a module the page can’t run');
+              if(name === 'solution' && !parses(code, kind === 'py', x)){ problems.push(where + ': the solution does not parse'); continue; }
+              const out = kind === 'py' ? runPy(code, x) : await runJs(code, x);
+              r = { pass: X.passed(x.check, out), error: out.error, out: out.out };
+            }
+          }catch(e){ r = { pass: false, error: e.message }; }
+          if(name === 'solution' && !r.pass) problems.push(where + ': the solution fails: ' + (r.error || r.out));
+          if(name === 'starter' && r.pass) problems.push(where + ': the starter already passes');
+        }
+      }
+    }
+  }
   if(problems.length){ console.log(problems.join('\n')); process.exit(1); }
+  console.log('drills OK (' + drills + ' solved, their starters fail; ' + onN8n + ' on the learner’s n8n: npm run test:n8n)');
   console.log('exercises OK (' + count + ' solved, their starters fail' + (skipped ? '; ' + skipped + ' Python skipped: no Python 3.10+' : '') + ')');
 })();

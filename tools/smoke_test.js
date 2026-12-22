@@ -34,6 +34,29 @@ function run(file, lang) {
 }
 let failed = false;
 function check(ok, what) { if (!ok) { failed = true; console.log('  FAIL:', what); } }
+// Answers one question through the page, whatever its kind: an option, a typed answer, or steps moved into order.
+// attr: 'jq' (day quiz, marked at once) | 'jt' (weekly test); a wrong typed answer is a word no question accepts.
+function answerQ(doc, w, attr, id, q, right) {
+  const ref = attr + ':' + id;
+  if (q.k === 'text') {
+    const inp = doc.querySelector('#jrDay [data-qin="' + ref + '"]');
+    inp.value = right ? q.accept[0] : 'zz-wrong-zz';
+    inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+  } else if (q.k === 'order') {
+    // the steps start shuffled (never in order): move each one up to its place, as a learner would
+    for (let guard = 0; right && guard < 60; guard++) {
+      const now = [...doc.querySelectorAll('#jrDay [data-qmv="' + ref + '"][data-d="-1"]')].map(b => Number(b.closest('li').dataset.o));
+      const p = now.findIndex((v, i) => i > 0 && now[i - 1] > v);
+      if (p === -1) break;
+      doc.querySelector('#jrDay [data-qmv="' + ref + '"][data-d="-1"][data-p="' + p + '"]').click();
+    }
+  } else {
+    doc.querySelector('#jrDay .q-opt[data-' + attr + '="' + id + '"][data-o="' + (right ? q.a : (q.a + 1) % q.o.length) + '"]').click();
+    return;
+  }
+  if (attr === 'jq') doc.querySelector('#jrDay [data-qgo="' + ref + '"]').click();
+}
+const rightAnswer = q => q.k === 'text' ? q.accept[0] : q.k === 'order' ? q.o.map((_, i) => i) : q.a;
 // The 48-week (12-month) journey: map, locks, day view, and a full pass through week 1 and its weekly test.
 function journeyChecks(doc, w, where) {
   const J = w.JOURNEY;
@@ -51,17 +74,28 @@ function journeyChecks(doc, w, where) {
   for (const day of week.days.slice(0, 5)) {
     doc.querySelector('#jrTabs .day-tab[data-day="' + day.d + '"]').click();
     doc.querySelectorAll('#jrDay input[data-jdone^="p"]').forEach(cb => { cb.checked = true; cb.dispatchEvent(new w.Event('change', { bubbles: true })); });
-    day.quiz.forEach((q, i) => doc.querySelector('#jrDay .q-opt[data-jq="q' + day.key + '_' + i + '"][data-o="' + q.a + '"]').click());
+    day.quiz.forEach((q, i) => answerQ(doc, w, 'jq', 'q' + day.key + '_' + i, q, true));
+    if ((day.drills || []).length) {
+      // The drills run in the sandboxed runner or on the learner's n8n, which jsdom has not; their solutions are run by
+      // tools/test_exercises.js and tools/test_n8n_local.js. Here: they hold the day back, then count once passed.
+      check(doc.querySelectorAll('#jrDay .drill').length === day.drills.length, where + ': day ' + day.d + ' shows its ' + day.drills.length + ' drills');
+      check(!doc.querySelector('#jrDay [data-jnext]'), where + ': day ' + day.d + ' is not done before its drills');
+      const p = J.getProgress();
+      day.drills.forEach((_, i) => { p.done[J.rules.drillKey(day, i)] = true; });
+      J.setProgress(p);
+    }
     check(doc.querySelector('#jrDay [data-jnext]'), where + ': day ' + day.d + ' done');
   }
   doc.querySelector('#jrTabs .day-tab[data-day="6"]').click();
   check(!doc.querySelector('#jrTabs .day-tab[data-day="6"]').classList.contains('locked'), where + ': test day open');
   const test = week.days[5].test;
   // each attempt draws 12 from the week's bank; a failing one keeps week 2 locked
-  const drawn = () => [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt)))];
-  const answer = right => drawn().forEach(i => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + (right ? test[i].a : (test[i].a + 1) % test[i].o.length) + '"]').click());
+  const drawnIn = () => [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt))
+    .concat([...doc.querySelectorAll('#jrDay [data-qin^="jt:"]')].map(b => Number(b.dataset.qin.slice(3))), [...doc.querySelectorAll('#jrDay [data-qmv^="jt:"]')].map(b => Number(b.dataset.qmv.slice(3)))))];
+  const drawn = drawnIn;
+  const answer = right => drawn().forEach(i => answerQ(doc, w, 'jt', i, test[i], right));
   const first = drawn();
-  check(first.length === Math.min(12, test.length), where + ': the test draws ' + first.length + ' questions');
+  check(first.length === Math.min(J.rules.testN(test.length), test.length), where + ': the test draws ' + first.length + ' questions');
   answer(false);
   doc.querySelector('#jrDay [data-jsubmit]').click();
   check(doc.querySelector('.jr-result.fail'), where + ': low score fails');
@@ -87,7 +121,7 @@ function journeyChecks(doc, w, where) {
     if (skip) {
       skip.click();
       const bank = J.weeks[J.track()][2].days[5].test;
-      const go = right => [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt)))].forEach(i => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + (right ? bank[i].a : (bank[i].a + 1) % bank[i].o.length) + '"]').click());
+      const go = right => drawnIn().forEach(i => answerQ(doc, w, 'jt', i, bank[i], right));
       go(false); doc.querySelector('#jrDay [data-jsubmit]').click();
       doc.querySelector('#jrDay [data-jretake]').click(); go(false); doc.querySelector('#jrDay [data-jsubmit]').click();
       doc.querySelector('#jrDay [data-jretake]').click();
@@ -105,7 +139,8 @@ function allWeeksChecks(doc, w, where) {
   Object.values(J.weeks[track]).forEach(week => {
     week.days.forEach(day => {
       (day.practice || []).forEach((_, i) => { p.done['p' + day.key + '_' + i] = true; });
-      (day.quiz || []).forEach((q, i) => { p.answers['q' + day.key + '_' + i] = q.a; });
+      (day.quiz || []).forEach((q, i) => { p.answers['q' + day.key + '_' + i] = rightAnswer(q); });
+      (day.drills || []).forEach((_, i) => { p.done[J.rules.drillKey(day, i)] = true; });
     });
     p.tests['w' + String(week.n).padStart(2, '0') + '-test'] = [{ score: 1, total: 1, at: 1 }];
   });
@@ -131,10 +166,15 @@ function allWeeksChecks(doc, w, where) {
   if (loaded >= 24) {
     for (const [m, count] of [[1, 20], [6, 20]].concat(loaded === 48 ? [[12, 48]] : [])) {
       doc.querySelector('.jr-exam[data-exam="' + m + '"]').click();
-      const opts = doc.querySelectorAll('#journeyApp .q-opt[data-je]');
-      const qs = [...new Set([...opts].map(b => b.dataset.je))];
-      check(qs.length === count, where + ': exam ' + m + ' has ' + count + ' questions (got ' + qs.length + ')');
-      qs.forEach(i => doc.querySelectorAll('#journeyApp .q-opt[data-je="' + i + '"]')[0].click());
+      // an exam mixes the kinds: an option is picked, a typed answer is written, and steps to order already count as an answer
+      const cards = doc.querySelectorAll('#journeyApp .jr-main .q-card').length;
+      check(cards === count, where + ': exam ' + m + ' has ' + count + ' questions (got ' + cards + ')');
+      for (let i = 0; i < count; i++) {
+        const opt = doc.querySelector('#journeyApp .q-opt[data-je="' + i + '"]'), inp = doc.querySelector('#journeyApp [data-qin="je:' + i + '"]');
+        if (opt) opt.click();
+        else if (inp) { inp.value = 'an answer'; inp.dispatchEvent(new w.Event('input', { bubbles: true })); }
+        else check(doc.querySelector('#journeyApp [data-qmv="je:' + i + '"]'), where + ': exam ' + m + ' question ' + (i + 1) + ' can be answered');
+      }
       check(!doc.querySelector('[data-jesubmit]').disabled, where + ': exam ' + m + ' can be submitted');
       doc.querySelector('[data-jesubmit]').click();
       check(doc.querySelector('#journeyApp .jr-result'), where + ': exam ' + m + ' shows a result');

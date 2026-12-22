@@ -14,11 +14,68 @@ function bi(x, where, codeBlock){
   if(!x || !x.ar || !x.en){ problems.push(where + ': missing ar/en'); return; }
   if(!codeBlock && AR.test(noCode(x.en))) problems.push(where + ': Arabic left in en');
 }
+// a question: multiple choice, or k: 'text' (typed, with the accepted answers) or k: 'order' (steps in the right order)
 function question(x, where){
   bi(x.q, where + ' q'); bi(x.why, where + ' why');
+  if(x.k === 'text'){
+    if(!Array.isArray(x.accept) || !x.accept.length || !x.accept.every(a => typeof a === 'string' && a.trim())) problems.push(where + ': a typed question needs accept: [answers]');
+    else if(AR.test(x.accept.join(''))) problems.push(where + ': a typed answer must not need Arabic typing');
+    if(x.o || x.a != null) problems.push(where + ': a typed question has no options');
+    return;
+  }
+  if(x.k === 'order'){
+    if(!Array.isArray(x.o) || x.o.length < 3 || x.o.length > 7){ problems.push(where + ': an order question needs 3-7 steps'); return; }
+    x.o.forEach((o, i) => bi(o, where + ' step ' + i));
+    if(x.a != null) problems.push(where + ': an order question has no answer index (the steps are written in the right order)');
+    return;
+  }
+  if(x.k){ problems.push(where + ': unknown question kind ' + x.k); return; }
   if(!Array.isArray(x.o) || x.o.length < 2 || x.o.length > 5){ problems.push(where + ': needs 2-5 options'); return; }
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
+}
+const KINDS = { n8n: ['js', 'expr', 'json', 'n8n', 'ping'], js: ['js', 'json'], python: ['py', 'json'], english: [] };
+// a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
+function drill(x, where, track){
+  const kind = x.kind || (track === 'python' ? 'py' : 'js');
+  if(!KINDS[track].includes(kind)){ problems.push(where + ': kind ' + kind + ' is not offered in the ' + track + ' journey'); return; }
+  bi(x.task, where + ' task');
+  if(kind === 'ping') return;
+  if(!Array.isArray(x.hints) || !x.hints.length) problems.push(where + ': needs hints'); else x.hints.forEach((h, i) => bi(h, where + ' hint ' + i));
+  if(kind === 'n8n'){
+    if(!/^[a-z0-9-]+$/.test(x.path || '') || !x.id) problems.push(where + ': needs id and a path of a-z, 0-9 and -');
+    if(!x.t || !x.t.en) problems.push(where + ': needs t (the workflow name)');
+    if(!Array.isArray(x.start) || !Array.isArray(x.sol) || !Array.isArray(x.cases) || x.cases.length < 2) problems.push(where + ': needs start, sol and 2 or more cases');
+    else x.cases.forEach(c => { if(!c[0] || !c[1] || !Object.keys(c[1]).length) problems.push(where + ': a case is [body sent, fields the reply must hold]'); });
+    return;
+  }
+  if(typeof x.starter !== 'string' || typeof x.solution !== 'string' || !x.solution) problems.push(where + ': needs starter and solution');
+  if(kind === 'json'){ if(x.expect === undefined) problems.push(where + ': a JSON drill needs expect'); return; }
+  if(kind === 'expr'){
+    const cs = x.cases || [x];
+    if(!cs.every(c => Array.isArray(c.input) && (c.expect !== undefined || typeof c.match === 'string'))) problems.push(where + ': an expression drill needs input (items) and expect or match');
+    return;
+  }
+  const c = x.check || {};
+  if((typeof c.out === 'string') === (typeof c.test === 'string')) problems.push(where + ': check needs out or test (one of them)');
+}
+// The full standard (std: 2): what a week must hold to be shown as complete.
+const STD = { learn: 4, practice: 5, drills: 3, quiz: 6, typed: 2, why: 40, test: 40, testTyped: 8, doneIf: 5 };
+const plain = x => typeof x === 'string' ? x : (x && x.ar) || '';
+function fullDay(d, D, wk){
+  atLeast(d.learn, STD.learn, D + ' (std 2): learn'); atLeast(d.practice, STD.practice, D + ' (std 2): practice');
+  atLeast(d.drills, STD.drills, D + ' (std 2): drills'); atLeast(d.quiz, STD.quiz, D + ' (std 2): quiz');
+  (d.practice || []).forEach((p, j) => { if(!p.see && !p.out) problems.push(D + ' practice ' + j + ' (std 2): say what the learner should see (see or out)'); });
+  if((d.quiz || []).filter(q => q.k).length < STD.typed) problems.push(D + ' (std 2): ' + STD.typed + ' or more quiz questions must be typed or order questions');
+  (d.quiz || []).forEach((q, j) => { if(plain(q.why).length < STD.why) problems.push(D + ' quiz ' + j + ' (std 2): the explanation is too short to teach anything'); });
+}
+function fullTest(d, D){
+  atLeast(d.test, STD.test, D + ' (std 2): test bank');
+  if((d.test || []).filter(q => q.k).length < STD.testTyped) problems.push(D + ' (std 2): ' + STD.testTyped + ' or more test questions must be typed or order questions');
+  (d.test || []).forEach((q, j) => { if(plain(q.why).length < STD.why) problems.push(D + ' test ' + j + ' (std 2): the explanation is too short to teach anything'); });
+  atLeast(d.doneIf, STD.doneIf, D + ' (std 2): doneIf (the project checklist)');
+  if(!d.solution) problems.push(D + ' (std 2): the project needs a worked solution');
+  if(!Array.isArray(d.pitfalls) || d.pitfalls.length < 3) problems.push(D + ' (std 2): the project needs 3 usual mistakes (pitfalls)');
 }
 function atLeast(list, n, where){ if(!Array.isArray(list) || list.length < n) problems.push(where + ' < ' + n); }
 
@@ -37,6 +94,8 @@ for(const track of ['english', 'n8n', 'python', 'js']){
     if(!(wk.month >= 1 && wk.month <= 12)) problems.push(W + ': month must be 1-12');
     bi(wk.title, W + ' title'); bi(wk.goal, W + ' goal'); bi(wk.level, W + ' level');
     if(!Array.isArray(wk.days) || wk.days.length !== 6){ problems.push(W + ': needs 6 days'); continue; }
+    if(wk.std != null && wk.std !== 2) problems.push(W + ': std can only be 2');
+    if(wk.std === 2 && !/^\d{4}-\d\d-\d\d$/.test(wk.checked || '')) problems.push(W + ' (std 2): needs checked: the date its facts were checked against the official docs');
     wk.days.forEach((d, i) => {
       const D = W + ' day ' + (i + 1);
       if(d.d !== i + 1) problems.push(D + ': d must be ' + (i + 1));
@@ -45,7 +104,10 @@ for(const track of ['english', 'n8n', 'python', 'js']){
         atLeast(d.learn, 3, D + ': learn'); atLeast(d.practice, 3, D + ': practice');
         atLeast(d.words, 5, D + ': words'); atLeast(d.read, 1, D + ': read'); atLeast(d.quiz, 3, D + ': quiz');
         (d.learn || []).forEach((l, j) => { bi(l.h, D + ' learn ' + j + ' h'); bi(l.p, D + ' learn ' + j + ' p'); if(l.ex != null) bi(l.ex, D + ' learn ' + j + ' ex', true); });
-        (d.practice || []).forEach((p, j) => bi(p, D + ' practice ' + j));
+        (d.practice || []).forEach((p, j) => { bi(p, D + ' practice ' + j); if(p.see) bi(p.see, D + ' practice ' + j + ' see'); if(p.out != null) bi(p.out, D + ' practice ' + j + ' out', true); });
+        (d.learn || []).forEach((l, j) => { if(l.trap) bi(l.trap, D + ' learn ' + j + ' trap'); });
+        (d.drills || []).forEach((x, j) => drill(x, D + ' drill ' + (j + 1), track));
+        if(wk.std === 2) fullDay(d, D, wk);
         (d.code || []).forEach((c, j) => { bi(c.u, D + ' code ' + j); if(c.p == null) problems.push(D + ' code ' + j + ': no snippet'); else bi(c.p, D + ' code ' + j + ' snippet', true); });
         (d.words || []).forEach((w, j) => { if(!w.t) problems.push(D + ' word ' + j + ': no term'); bi(w.m, D + ' word ' + j); if(w.ex != null) bi(w.ex, D + ' word ' + j + ' ex', true); });
         (d.read || []).forEach((r, j) => {
@@ -62,6 +124,12 @@ for(const track of ['english', 'n8n', 'python', 'js']){
         bi(d.project, D + ' project');
         atLeast(d.test, 10, D + ': test');
         (d.test || []).forEach((x, j) => question(x, D + ' test ' + j));
+        (d.doneIf || []).forEach((x, j) => bi(x, D + ' doneIf ' + j));
+        (d.pitfalls || []).forEach((x, j) => bi(x, D + ' pitfall ' + j));
+        if(d.solution) bi(d.solution, D + ' solution');
+        if(d.data != null) bi(d.data, D + ' data', true);
+        if(d.solutionCode != null) bi(d.solutionCode, D + ' solutionCode', true);
+        if(wk.std === 2) fullTest(d, D);
       }
     });
   }

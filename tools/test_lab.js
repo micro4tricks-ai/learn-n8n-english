@@ -78,7 +78,9 @@ sec('js').items.forEach(it => {
   // ---- the workflow checker on the samples ----
   const w = { SITE: { B: (a, b) => b, L: x => typeof x === 'object' ? x.en : x, esc: x => x, inline: x => x, get: () => ({}), setItem(){}, loadScript(){ return Promise.resolve(); } }, SECTIONS: { type(){}, lvl(){ return ''; } } };
   w.window = w;
-  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/js/lab.js'), 'utf8'), w);
+  vm.createContext(w);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/n8n-wf.js'), 'utf8'), w);   // window.N8NWF, used by lab.js
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/lab.js'), 'utf8'), w);
   const samples = sec('workflow').samples;
   samples.forEach(smp => {
     const wf = w.LAB.parseWorkflow(JSON.stringify(smp.json));

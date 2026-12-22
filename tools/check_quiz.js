@@ -27,6 +27,11 @@ for (const t of tracks.length ? tracks : ['n8n', 'python', 'js', 'english']) {
     const long = { ar: 0, en: 0 };
     for (const [id, q] of qs) {
       const at = f.slice(0, 3) + ' ' + id;
+      if (q.k) {   // typed or order: only a repeated question can be wrong here
+        const k2 = txt(q.q, 'en') + '|' + q.k + '|' + JSON.stringify(q.accept || q.o) + '|' + txt(q.q, 'ar');
+        if (seen.has(k2)) { sum.dup++; lines.push(at + ' duplicate of ' + seen.get(k2)); } else seen.set(k2, at);
+        continue;
+      }
       if (q.o.length < 4) { sum.few++; lines.push(at + ' fewer than 4 options'); }
       for (const l of ['ar', 'en']) {
         const L = q.o.map(o => txt(o, l).length);

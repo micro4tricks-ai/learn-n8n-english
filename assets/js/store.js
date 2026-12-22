@@ -90,12 +90,14 @@
   };
 
   // ---------- mistakes notebook ----------
-  // q: {q, o[], a, why} with {ar, en} texts. Wrong answers from the journey, the exams and the quizzes land here;
+  // q: {q, o[], a, why} with {ar, en} texts (or a typed question {k: 'text', accept[]}, or {k: 'order', o[]}: see journey.js).
+  // Wrong answers from the journey, the exams and the quizzes land here;
   // answering one right twice in the review page clears it.
   S.mistake = function(track, id, q, chosen, from){
-    if(!q || !q.o) return;
+    if(!q || (!q.o && !q.accept)) return;
     var m = S.get('mistakes'), old = m[id] && !m[id].del ? m[id] : null;
     m[id] = { tr: track, q: q.q, o: q.o, a: q.a, why: q.why || '', chosen: chosen, from: from || '', n: (old ? old.n || 1 : 0) + 1, ok: 0, okDay: '', at: Date.now() };
+    if(q.k){ m[id].k = q.k; if(q.accept) m[id].accept = q.accept; if(q.cs) m[id].cs = 1; if(q.sp === 0) m[id].sp = 0; }
     S.put('mistakes', m);
   };
 

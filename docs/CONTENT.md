@@ -38,6 +38,44 @@ The build stops when a word is already taught in another week of the same track,
 
 Months 1–3 of the n8n, English and Python journeys also have an «intensive hour» per week in `content/<track>/intensive/wNN.js` (extra deep-dive examples, marked ⚡ on the page).
 
+## The full standard (`std: 2`)
+
+A week is shown as «complete» on the map when its source says `std: 2` and `checked: 'YYYY-MM-DD'` (the day its facts were
+checked against the official docs). `node tools/test_content.js` then refuses the week unless it holds all of this:
+
+| Where | Needs |
+|---|---|
+| each study day | 4+ `learn`, 5+ `practice` each with `see` (what the learner should see) or `out` (the exact output), 3+ `drills`, 6+ `quiz` of which 2+ are typed or order questions, every `why` a real sentence (40+ characters) |
+| day 6 | a test bank of 40+ (each attempt draws 15) with 8+ typed or order questions, `doneIf` (5+ checks of the project), `solution` (and `solutionCode`), `pitfalls` (3+ usual mistakes), optional `data` (test data to copy) |
+
+Weeks that are not there yet say so on the page. Upgrade them in order, from week 1. `content/n8n/src/w01.js` (its days are in
+`w01/`, helpers in `lib.js`) is the model.
+
+Extra fields: a `learn` item may carry `trap` (a common mistake). Wrong options must not be shorter than the right one as a
+habit: `node tools/check_quiz.js` reports it.
+
+### Question kinds (`quiz` and `test`)
+
+| Kind | Shape |
+|---|---|
+| multiple choice | `{ q, o: [4 options], a: index, why }` |
+| typed | `{ k: 'text', q, accept: ['every right answer'], why }`; case and repeated spaces are ignored, `cs: 1` keeps the case, `sp: 0` ignores every space (code). The answer must not need Arabic typing. |
+| order | `{ k: 'order', q, o: [3–7 steps in the right order], why }`; the page shuffles them |
+
+### Drills: graded practice inside a day (`drills`)
+
+Saved as `done['dr<dayKey>_<position>']`; a day is done only when all of them pass.
+
+| `kind` | Fields | Checked by |
+|---|---|---|
+| `js` / `py` | as a code exercise below (`input` = an n8n Code node body) | the page's runner |
+| `expr` | `starter`, `solution`, `cases: [{ input: [json…], expect }]` (or `match`: a regex) — two cases stop a fixed answer | the practice evaluator `assets/js/lab-expr.js` |
+| `json` | `starter`, `solution`, `expect` (the value it must parse to) | `JSON.parse` |
+| `n8n` | `id`, `path`, `t`, `start`, `sol`, `cases: [[body sent, fields the reply must hold]]` — the spec of `assets/js/n8n-wf.js` | the learner's own n8n; `npm run test:n8n` runs every solution on a real n8n |
+| `ping` | `task` only | passes when the learner's n8n answers |
+
+All kinds but `ping` need `task` and `hints`. `node tools/test_exercises.js` runs every solution (it must pass) and starter (it must not).
+
 ## Code exercises: `content/<track>/exercises/wNN.js` (python, js, n8n)
 
 Code the learner writes under the week and grades with «تحقّق». The file exports a list; the build copies it into the week as `exercises`.

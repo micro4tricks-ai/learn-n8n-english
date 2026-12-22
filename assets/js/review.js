@@ -212,7 +212,51 @@
 
   // ---------------- mistakes notebook ----------------
   X.type('mistakes', function(el){
-    var tab = 'all', cur = null, answered = null, sure = false;
+    var tab = 'all', cur = null, answered = null, sure = false, pend = null;
+    // typed and order questions (journey.js explains the kinds); a plain question compares the option index
+    var J = window.JOURNEY;
+    function right(q, ans){ return J && J.right ? J.right(q, ans) : ans === q.a; }
+    function firstOrder(q){
+      var arr = S.order(q.o.length, 'mk:' + (q.id || ''));
+      return arr.every(function(v, i){ return v === i; }) ? arr.slice(1).concat(arr[0]) : arr;
+    }
+    function body(q){
+      var done = answered != null;
+      if(q.k === 'text'){
+        return '<div class="q-in"><input type="text" class="q-text' + (done ? (right(q, answered) ? ' right' : ' wrong') : '') + '" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(done ? answered : '') + '"' +
+          ' aria-label="' + esc(B('إجابتك', 'Your answer')) + '"' + (done ? ' disabled' : '') + '>' + (done ? '' : '<button type="button" class="link-btn" data-go>' + esc(B('تحقّق', 'Check')) + '</button>') + '</div>' +
+          (done && !right(q, answered) ? '<div class="q-answer">' + esc(B('الإجابة:', 'Answer:')) + ' <code dir="ltr">' + esc(q.accept[0]) + '</code></div>' : '');
+      }
+      if(q.k === 'order'){
+        var arr = done ? answered : (pend || (pend = firstOrder(q)));
+        return '<ol class="q-order">' + arr.map(function(oi, p){
+          return '<li><span class="q-step">' + S.codeText(q.o[oi], fmt) + '</span>' + (done ? '' : '<span class="q-move">' +
+            '<button type="button" class="ghost-btn" data-mv="-1" data-p="' + p + '" aria-label="' + esc(B('إلى الأعلى', 'Move up')) + '"' + (p ? '' : ' disabled') + '>▲</button>' +
+            '<button type="button" class="ghost-btn" data-mv="1" data-p="' + p + '" aria-label="' + esc(B('إلى الأسفل', 'Move down')) + '"' + (p < arr.length - 1 ? '' : ' disabled') + '>▼</button></span>') + '</li>';
+        }).join('') + '</ol>' + (done ? '' : '<div class="q-in"><button type="button" class="link-btn" data-go>' + esc(B('تحقّق من الترتيب', 'Check the order')) + '</button></div>') +
+          (done && !right(q, answered) ? '<div class="q-answer">' + esc(B('الترتيب الصحيح:', 'The right order:')) + '<ol>' + q.o.map(function(x){ return '<li>' + S.codeText(x, fmt) + '</li>'; }).join('') + '</ol></div>' : '');
+      }
+      return '<div class="q-opts">' + S.order(q.o.length, q.id || JSON.stringify(q.q)).map(function(i){ var o = q.o[i];
+        var cls = '';
+        if(done){ if(i === q.a) cls = ' right'; else if(i === answered) cls = ' wrong'; }
+        return '<button type="button" class="q-opt' + cls + '" data-o="' + i + '"' + (done ? ' disabled' : '') + '>' + S.codeText(o, fmt) + '</button>';
+      }).join('') + '</div>';
+    }
+    // an answer is in: right twice on two different days clears the question, a wrong one starts it over
+    function settle(){
+      var m = S.get('mistakes'), x = m[cur.id];
+      if(x){
+        if(right(x, answered)){
+          // two right answers on two different days (two in one sitting is only short-term memory)
+          var today = S.today(), first = x.okDay || (x.ok ? S.today(new Date(x.at)) : '');
+          if(x.ok && first !== today){ S.removeItem('mistakes', cur.id); S.toast(B('أُزيل من الدفتر ✓', 'Cleared from the notebook ✓')); }
+          else { x.ok = 1; x.okDay = first || today; S.setItem('mistakes', cur.id, x); }
+        }
+        else { x.ok = 0; x.okDay = ''; x.n = (x.n || 1) + 1; S.setItem('mistakes', cur.id, x); }
+        cur = Object.assign({ id: cur.id }, x);
+      }
+      paint();
+    }
     function list(){
       return S.items('mistakes').filter(function(m){ return tab === 'all' || m.tr === tab; }).sort(function(a, b){ return (a.ok - b.ok) || (b.n - a.n) || (a.at - b.at); });
     }
@@ -221,7 +265,7 @@
       // interleave: don't ask the same source twice in a row when there is a choice
       var prevFrom = cur ? L(cur.from) : '';
       cur = l.filter(function(m){ return L(m.from) !== prevFrom; })[0] || l[0] || null;
-      answered = null;
+      answered = null; pend = null;
     }
     function paint(){
       var all = S.items('mistakes'), l = list();
@@ -236,15 +280,10 @@
       }
       var q = cur;
       h += '<div class="q-card mk-card"><div class="qn">' + esc(L(q.from)) + ' · ' + esc(B('أخطأت فيه ' + q.n + ' مرة', 'wrong ' + q.n + '×')) +
-        (q.ok ? ' · ' + esc(B('أصبت مرة، وبقيت مرة في يوم آخر', 'right once, once more on another day')) : '') + '</div><div class="qq">' + S.codeText(q.q, fmt) + '</div><div class="q-opts">' +
-        S.order(q.o.length, q.id || JSON.stringify(q.q)).map(function(i){ var o = q.o[i];
-          var cls = '';
-          if(answered != null){ if(i === q.a) cls = ' right'; else if(i === answered) cls = ' wrong'; }
-          return '<button type="button" class="q-opt' + cls + '" data-o="' + i + '"' + (answered != null ? ' disabled' : '') + '>' + S.codeText(o, fmt) + '</button>';
-        }).join('') + '</div>';
+        (q.ok ? ' · ' + esc(B('أصبت مرة، وبقيت مرة في يوم آخر', 'right once, once more on another day')) : '') + '</div><div class="qq">' + S.codeText(q.q, fmt) + '</div>' + body(q);
       if(answered != null){
-        var ok = answered === q.a;
-        h += '<div class="q-why">' + (ok ? '✓ ' + esc(B('صح.', 'Right.')) : '✗ ' + esc(B('الإجابة الصحيحة مظلَّلة بالأخضر.', 'The right answer is in green.'))) + ' ' + fmt(q.why) + '</div>' +
+        var ok = right(q, answered);
+        h += '<div class="q-why">' + (ok ? '✓ ' + esc(B('صح.', 'Right.')) : '✗ ' + (q.k ? '' : esc(B('الإجابة الصحيحة مظلَّلة بالأخضر.', 'The right answer is in green.')))) + ' ' + fmt(q.why) + '</div>' +
           '<div class="jr-actions"><button type="button" class="link-btn" data-next>' + esc(B('السؤال التالي', 'Next question')) + ' ' + (window.LANG === 'en' ? '→' : '←') + '</button>' + weekLink(q) + '</div>';
       }
       h += '</div>';
@@ -265,20 +304,16 @@
       var b = e.target.closest('button');
       if(!b) return;
       if(b.dataset.tab){ tab = b.dataset.tab; cur = null; pick(); paint(); return; }
-      if(b.dataset.o != null && cur && answered == null){
-        answered = Number(b.dataset.o);
-        var m = S.get('mistakes'), x = m[cur.id];
-        if(x){
-          if(answered === x.a){
-            // two right answers on two different days (two in one sitting is only short-term memory)
-            var today = S.today(), first = x.okDay || (x.ok ? S.today(new Date(x.at)) : '');
-            if(x.ok && first !== today){ S.removeItem('mistakes', cur.id); S.toast(B('أُزيل من الدفتر ✓', 'Cleared from the notebook ✓')); }
-            else { x.ok = 1; x.okDay = first || today; S.setItem('mistakes', cur.id, x); }
-          }
-          else { x.ok = 0; x.okDay = ''; x.n = (x.n || 1) + 1; S.setItem('mistakes', cur.id, x); }
-          cur = Object.assign({ id: cur.id }, x);
-        }
-        paint(); return;
+      if(b.dataset.o != null && cur && answered == null){ answered = Number(b.dataset.o); settle(); return; }
+      if(b.dataset.mv && cur && answered == null && pend){
+        var p = Number(b.dataset.p), to = p + Number(b.dataset.mv);
+        if(to >= 0 && to < pend.length){ var sw = pend[p]; pend[p] = pend[to]; pend[to] = sw; paint(); }
+        return;
+      }
+      if(b.hasAttribute('data-go') && cur && answered == null){
+        if(cur.k === 'order') answered = pend || firstOrder(cur);
+        else { var v = el.querySelector('.mk-card .q-text'); if(!v || !v.value.trim()) return; answered = v.value; }
+        settle(); return;
       }
       if(b.hasAttribute('data-next')){ pick(); paint(); return; }
       if(b.dataset.del){ S.removeItem('mistakes', b.dataset.del); if(cur && cur.id === b.dataset.del) pick(); paint(); el.querySelector('.mk-all').open = true; return; }

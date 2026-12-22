@@ -3,6 +3,7 @@
 JOURNEY.outline({
  track: 'n8n',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
+ full: [1],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الأساسيات', en: 'The basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الربط والبيانات', en: 'Integrations and data' } },
@@ -18,7 +19,7 @@ JOURNEY.outline({
   { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الاحتراف: البيع والقيادة', en: 'Going professional: selling and leading' } }
  ],
  weeks: [
-  { ar: 'عقل n8n: البيانات والـ APIs والربط', en: 'How n8n thinks: data, APIs and connections' },
+  { ar: 'من الصفر: أول Workflow', en: 'From zero: your first workflow' },
   { ar: 'الطرفية وGit وJSON لمن يعمل في الأتمتة', en: 'Terminal, Git and JSON for automators' },
   { ar: 'الـ Triggers والجدولة', en: 'Triggers and scheduling' },
   { ar: 'الـ Expressions بعمق ومشروع الشهر', en: 'Expressions in depth and the month project' },
