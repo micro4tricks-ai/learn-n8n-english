@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 4: الـ Expressions بعمق ومشروع الشهر · أتمتة n8n</title>
-<meta name="description" content="تكتب أي Expression بثقة: نصوص وشروط، وقراءة من أي node، وتواريخ بـ Luxon، ودوال n8n الجاهزة، وتصلح أخطاء الـ expressions، وتسلّم مشروع الشهر الأول.">
+<meta name="description" content="تكتب أي Expression بثقة: نصوص وأرقام وشروط، وقراءة من أي عقدة، وتواريخ بـ Luxon، ودوال n8n الجاهزة والقوائم، وحماية من القيم الفارغة، ثم تسلّم مشروع الشهر الأول.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w04.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w04.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w04.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w04.html">
 <meta property="og:title" content="الأسبوع 4: الـ Expressions بعمق ومشروع الشهر · أتمتة n8n">
-<meta property="og:description" content="تكتب أي Expression بثقة: نصوص وشروط، وقراءة من أي node، وتواريخ بـ Luxon، ودوال n8n الجاهزة، وتصلح أخطاء الـ expressions، وتسلّم مشروع الشهر الأول.">
+<meta property="og:description" content="تكتب أي Expression بثقة: نصوص وأرقام وشروط، وقراءة من أي عقدة، وتواريخ بـ Luxon، ودوال n8n الجاهزة والقوائم، وحماية من القيم الفارغة، ثم تسلّم مشروع الشهر الأول.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w04.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w04.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 4: الـ Expressions بعمق ومشروع الشهر</h1>
-<p>تكتب أي Expression بثقة: نصوص وشروط، وقراءة من أي node، وتواريخ بـ Luxon، ودوال n8n الجاهزة، وتصلح أخطاء الـ expressions، وتسلّم مشروع الشهر الأول.</p>
+<p>تكتب أي Expression بثقة: نصوص وأرقام وشروط، وقراءة من أي عقدة، وتواريخ بـ Luxon، ودوال n8n الجاهزة والقوائم، وحماية من القيم الفارغة، ثم تسلّم مشروع الشهر الأول.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=4">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: النصوص والشروط</h2><p>تستخدم JavaScript داخل {{ }} للنصوص والشروط والحسابات.</p><ul><li>الـ Expression = سطر واحد من JavaScript</li><li>النصوص</li><li>الـ expression editor</li><li>قيم افتراضية بـ ?? و?.</li></ul></section>
-<section><h2>اليوم 2: القراءة من أي node</h2><p>تقرأ بيانات من node ليست قبلك مباشرة، وتفهم item وfirst وall، ومعلومات التنفيذ.</p><ul><li>$(&quot;Node&quot;)</li><li>item أم first</li><li>معلومات التنفيذ</li><li><code>$(&quot;Node&quot;).first()</code> و<code>.all()</code> و<code>.item</code></li></ul></section>
-<section><h2>اليوم 3: التواريخ بـ Luxon</h2><p>تحسب وتنسّق وتقارن التواريخ بـ Luxon داخل الـ expressions.</p><ul><li>حساب التواريخ</li><li>التنسيق</li><li>الفرق بين تاريخين</li><li>Luxon: المدد والمقارنة</li></ul></section>
-<section><h2>اليوم 4: دوال n8n الجاهزة</h2><p>تستخدم دوال n8n الجاهزة للنصوص والأرقام والقوائم بدلاً من أن تكتب كوداً.</p><ul><li>دوال النصوص</li><li>دوال القوائم</li><li>JavaScript للقوائم</li><li>دوال n8n للـ arrays</li></ul></section>
-<section><h2>اليوم 5: إصلاح أخطاء الـ expressions</h2><p>تفهم أخطاء الـ expressions الشائعة وتحميها من القيم الفارغة والأنواع الخاطئة.</p><ul><li>أشهر الأخطاء</li><li>قيم افتراضية</li><li>الأنواع</li><li>اقرأ رسالة خطأ الـ expression</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر الأول والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وأدِّ الاختبار. الأسبوع 5 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: النصوص والأرقام والشروط في الـ Expression</h2><p>تكتب داخل <code>{{ }}</code> سطراً من JavaScript يبني نصاً، ويحسب رقماً ويقرّبه، ويختار قيمة بشرط، وتعرف متى يخرج الناتج نصاً ومتى يخرج رقماً.</p><ul><li>الـ Expression سطر JavaScript</li><li>بناء النصوص</li><li>الأرقام: النوع والتقريب</li><li>الشروط: <code>? :</code></li></ul></section>
+<section><h2>اليوم 2: القراءة من أي عقدة</h2><p>تقرأ بيانات من عقدة ليست قبلك مباشرة، وتعرف الفرق بين <code>item</code> و<code>first()</code> و<code>all()</code>، وتستخدم <code>$input</code> و<code>$workflow</code> و<code>$execution</code> في رسائلك.</p><ul><li><code>$json</code> هو العقدة السابقة فقط</li><li><code>item</code> و<code>first()</code> و<code>last()</code> و<code>all()</code></li><li><code>$input</code>: ما دخل هذه العقدة</li><li>أسماء العقد</li><li><code>$workflow</code> و<code>$execution</code></li></ul></section>
+<section><h2>اليوم 3: التواريخ بـ Luxon</h2><p>تقرأ تاريخاً نصياً وتحوّله إلى تاريخ تحسب به، وتضيف أياماً وتطرح، وتحسب الفرق بين تاريخين بالأيام، وتكتب التاريخ بالشكل الذي تريده وبالتوقيت الصحيح.</p><ul><li><code>$now</code> و<code>$today</code> وLuxon</li><li>من نص إلى تاريخ</li><li>أضف واطرح</li><li>الفرق بين تاريخين</li><li>الشكل والتوقيت</li></ul></section>
+<section><h2>اليوم 4: دوال n8n الجاهزة والقوائم</h2><p>تستخدم دوال n8n الجاهزة للنصوص والأرقام والقوائم بدل كتابة كود، وتصفّي القوائم وتحوّلها وتجمعها بـ <code>filter</code> و<code>map</code> و<code>join</code> و<code>find</code>، كلها داخل Expression واحدة.</p><ul><li>دوال n8n للنصوص</li><li>دوال n8n للقوائم والأرقام</li><li><code>filter</code> و<code>map</code> و<code>join</code></li><li><code>find</code> و<code>some</code> و<code>includes</code></li><li>متى تنتقل إلى عقدة؟</li></ul></section>
+<section><h2>اليوم 5: أخطاء الـ Expressions والقيم الفارغة</h2><p>تقرأ رسالة خطأ الـ Expression وتعرف سببها، وتحمي الـ Expression من الحقول الناقصة بـ <code>?.</code> و<code>??</code> و<code>$ifEmpty</code>، وتحوّل الأنواع قبل أن تحسب أو تكتب.</p><ul><li>أشهر خطأ: قراءة شيء غير موجود</li><li><code>?.</code> و<code>??</code>: لا تتوقف</li><li><code>$ifEmpty</code> للنصوص والقوائم الفارغة</li><li>الأنواع: رقم، نص، كائن</li><li>Fixed أم Expression؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الأول ومشروع الشهر</h2><p>تجمع ما تعلمته في أربعة أسابيع في مشروع واحد حقيقي: جدول، وWebhook، وتواريخ، وشروط، وExpressions محمية، ثم تختبر نفسك.</p></section>
 <nav><a href="w03.html">الأسبوع السابق</a> <a href="w05.html">الأسبوع التالي</a></nav>
 </main>
 </body>

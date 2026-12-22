@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 4: Expressions in depth and the month project · n8n automation</title>
-<meta name="description" content="Write any expression with confidence — strings and conditions, reading from any node, Luxon dates, n8n's built-in functions — fix expression errors, and deliver the first month's project.">
+<meta name="description" content="Write any expression with confidence: text, numbers and conditions, reading from any node, Luxon dates, n8n’s built-in functions and lists, guarding against empty values, then deliver the first month’s project.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w04.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w04.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w04.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w04.html">
 <meta property="og:title" content="Week 4: Expressions in depth and the month project · n8n automation">
-<meta property="og:description" content="Write any expression with confidence — strings and conditions, reading from any node, Luxon dates, n8n's built-in functions — fix expression errors, and deliver the first month's project.">
+<meta property="og:description" content="Write any expression with confidence: text, numbers and conditions, reading from any node, Luxon dates, n8n’s built-in functions and lists, guarding against empty values, then deliver the first month’s project.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w04.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w04.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 4: Expressions in depth and the month project</h1>
-<p>Write any expression with confidence — strings and conditions, reading from any node, Luxon dates, n8n's built-in functions — fix expression errors, and deliver the first month's project.</p>
+<p>Write any expression with confidence: text, numbers and conditions, reading from any node, Luxon dates, n8n’s built-in functions and lists, guarding against empty values, then deliver the first month’s project.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=4">Start this week in the app</a></p>
-<section><h2>Day 1: Strings and conditions</h2><p>Use JavaScript inside {{ }} for strings, conditions and calculations.</p><ul><li>An expression is one line of JavaScript</li><li>Strings</li><li>The expression editor</li><li>Defaults with ?? and ?.</li></ul></section>
-<section><h2>Day 2: Reading from any node</h2><p>Read data from a node that isn't directly before you, understand item, first and all, and use execution information.</p><ul><li>$(&quot;Node&quot;)</li><li>item or first</li><li>Execution information</li><li><code>$(&quot;Node&quot;).first()</code>, <code>.all()</code> and <code>.item</code></li></ul></section>
-<section><h2>Day 3: Dates with Luxon</h2><p>Calculate, format and compare dates with Luxon inside expressions.</p><ul><li>Date maths</li><li>Formatting</li><li>The difference between two dates</li><li>Luxon: durations and comparing</li></ul></section>
-<section><h2>Day 4: n8n's built-in functions</h2><p>Use n8n's built-in functions for text, numbers and arrays instead of writing code.</p><ul><li>Text functions</li><li>Array functions</li><li>JavaScript for arrays</li><li>n8n array helpers</li></ul></section>
-<section><h2>Day 5: Fixing expression errors</h2><p>Understand common expression errors and protect against empty values and wrong types.</p><ul><li>The most common errors</li><li>Default values</li><li>Types</li><li>Reading an expression error</li></ul></section>
-<section><h2>Day 6: Month 1 review and test</h2><p>Review the week and the whole month, hand in the month project, and take the test. Week 5 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Text, numbers and conditions in an expression</h2><p>Write inside <code>{{ }}</code> one line of JavaScript that builds text, calculates and rounds a number, and picks a value by a condition, and know when the result comes out as text and when as a number.</p><ul><li>An expression is one line of JavaScript</li><li>Building text</li><li>Numbers: type and rounding</li><li>Conditions: <code>? :</code></li></ul></section>
+<section><h2>Day 2: Reading from any node</h2><p>Read data from a node that is not straight before you, know the difference between <code>item</code>, <code>first()</code> and <code>all()</code>, and use <code>$input</code>, <code>$workflow</code> and <code>$execution</code> in your messages.</p><ul><li><code>$json</code> is only the previous node</li><li><code>item</code>, <code>first()</code>, <code>last()</code> and <code>all()</code></li><li><code>$input</code>: what entered this node</li><li>Node names</li><li><code>$workflow</code> and <code>$execution</code></li></ul></section>
+<section><h2>Day 3: Dates with Luxon</h2><p>Read a date written as text and turn it into a date you can calculate with, add and subtract days, compute the gap between two dates in days, and write a date in the shape you want and in the right timezone.</p><ul><li><code>$now</code>, <code>$today</code> and Luxon</li><li>From text to a date</li><li>Add and subtract</li><li>The gap between two dates</li><li>The shape and the timezone</li></ul></section>
+<section><h2>Day 4: n8n’s built-in functions and lists</h2><p>Use n8n’s ready functions for text, numbers and lists instead of writing code, and filter, transform and combine lists with <code>filter</code>, <code>map</code>, <code>join</code> and <code>find</code>, all inside one expression.</p><ul><li>n8n’s text functions</li><li>n8n’s list and number functions</li><li><code>filter</code>, <code>map</code> and <code>join</code></li><li><code>find</code>, <code>some</code> and <code>includes</code></li><li>When to move to a node</li></ul></section>
+<section><h2>Day 5: Expression errors and empty values</h2><p>Read an expression’s error message and know its cause, protect the expression against missing fields with <code>?.</code>, <code>??</code> and <code>$ifEmpty</code>, and convert types before you calculate or write.</p><ul><li>The most common error: reading something that is not there</li><li><code>?.</code> and <code>??</code>: do not stop</li><li><code>$ifEmpty</code> for empty text and lists</li><li>Types: number, text, object</li><li>Fixed or Expression?</li></ul></section>
+<section><h2>Day 6: Month 1 review and the month project</h2><p>Bring four weeks of learning together in one real project: a schedule, a webhook, dates, conditions and guarded expressions, then test yourself.</p></section>
 <nav><a href="w03.html">Previous week</a> <a href="w05.html">Next week</a></nav>
 </main>
 </body>
