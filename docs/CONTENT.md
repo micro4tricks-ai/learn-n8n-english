@@ -72,6 +72,7 @@ Saved as `done['dr<dayKey>_<position>']`; a day is done only when all of them pa
 | `expr` | `starter`, `solution`, `cases: [{ input: [json…], expect }]` (or `match`: a regex) — two cases stop a fixed answer | the practice evaluator `assets/js/lab-expr.js` |
 | `json` | `starter`, `solution`, `expect` (the value it must parse to) | `JSON.parse` |
 | `cmd` | `solution`, and `accept: [whole commands]` or `re: [regex sources that must all match]`; optional `out` (what the terminal would print, shown after a pass). Spaces are collapsed and a copied prompt sign is dropped | a string comparison in the page |
+| `cron` | `solution`, `fire: ["YYYY-MM-DD HH:MM"…]` (1+) and `skip: […]` (2+): the times it must and must not run. Five fields with `*`, lists, ranges, steps, the names MON… and JAN…, 7 = Sunday; both day fields restricted means either one fires, as in cron | a matcher in the page (`X.cronCheck`) |
 | `n8n` | `id`, `path`, `t`, `start`, `sol`, `cases: [[body sent, fields the reply must hold]]` — the spec of `assets/js/n8n-wf.js` | the learner's own n8n; `npm run test:n8n` runs every solution on a real n8n |
 | `ping` | `task` only | passes when the learner's n8n answers |
 

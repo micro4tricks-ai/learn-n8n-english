@@ -59,6 +59,18 @@ function runExpr(code, x){
     assert.strictEqual(runPy('print(1, end="")', { check: { out: '1' } }).out.trim(), '1');
   }
 
+  // cron: names, ranges, steps, lists, 7 = Sunday, and the cron rule for two restricted day fields
+  const CR = { fire: ['2026-12-21 09:00', '2026-12-25 09:00'], skip: ['2026-12-26 09:00', '2026-12-21 09:30', '2026-12-21 10:00'] };
+  assert.strictEqual(X.cronCheck(CR, '0 9 * * 1-5').pass, true);
+  assert.strictEqual(X.cronCheck(CR, '0 9 * * MON-FRI').pass, true);
+  assert.strictEqual(X.cronCheck(CR, '0 9 * * *').pass, false);
+  assert.strictEqual(X.cronCheck(CR, '0 9 * *').pass, false);
+  assert.strictEqual(X.cronCheck(CR, '0 25 * * 1').pass, false);
+  assert.strictEqual(X.cronCheck({ fire: ['2026-12-27 08:00'] }, '0 8 * * 7').pass, true);
+  assert.strictEqual(X.cronCheck({ fire: ['2026-12-21 10:45', '2026-12-21 10:00'], skip: ['2026-12-21 10:10'] }, '*/15 * * * *').pass, true);
+  assert.strictEqual(X.cronCheck({ fire: ['2027-01-01 08:00', '2026-12-28 08:00'], skip: ['2026-12-29 08:00'] }, '0 8 1 * 1').pass, true);
+  assert.strictEqual(X.cronCheck({ fire: ['2026-12-21 08:00', '2026-12-21 12:00'], skip: ['2026-12-21 10:00'] }, '0 8,12 * * *').pass, true);
+
   assert.strictEqual(X.jsonCheck({ expect: { a: [1, 2] } }, '{ "a": [1, 2] }').pass, true);
   assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, "{ 'a': 1 }").pass, false);          // not JSON
   assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, '{ "a": 2 }').pass, false);
@@ -108,6 +120,7 @@ function runExpr(code, x){
           let r;
           try{
             if(kind === 'cmd') r = X.cmdCheck(x, code || '');
+            else if(kind === 'cron') r = X.cronCheck(x, code || '');
             else if(kind === 'json') r = X.jsonCheck(x, code);
             else if(kind === 'expr') r = runExpr(code, x);
             else {

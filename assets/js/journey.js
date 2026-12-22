@@ -191,6 +191,7 @@
   //   kind 'expr'      — an n8n expression, evaluated on sample items (assets/js/lab-expr.js)
   //   kind 'json'      — JSON the learner writes or repairs; it must parse to `expect`
   //   kind 'cmd'       — a terminal command the learner types; it must be one of `accept`, or match every regex of `re`
+  //   kind 'cron'      — a cron expression (5 fields); it must fire at every time of `fire` and at none of `skip` ('YYYY-MM-DD HH:MM')
   //   kind 'n8n'       — a workflow the learner finishes in their own n8n; the site sends it `cases` and checks the replies
   //   kind 'ping'      — passes when the learner's n8n answers (the check that the installation works)
   function canonical(v){
@@ -225,6 +226,40 @@
       var t = X.cmdNorm(text), re = x.re || [];
       var pass = !!t && ((x.accept || []).some(function(a){ return X.cmdNorm(a) === t; }) || (re.length > 0 && re.every(function(r){ return new RegExp(r).test(t); })));
       return { ok: true, pass: pass, out: '', error: '' };
+    },
+    // a cron drill: minute hour day-of-month month day-of-week, with *, lists, ranges, steps and the names MON… JAN…
+    cronParse: function(text){
+      var f = String(text == null ? '' : text).trim().split(/\s+/), NAMES = [null, null, null, 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC', 'SUN MON TUE WED THU FRI SAT'];
+      var LO = [0, 0, 1, 1, 0], HI = [59, 23, 31, 12, 7];
+      if(f.length !== 5) return null;
+      var out = [];
+      for(var k = 0; k < 5; k++){
+        var set = {}, any = f[k] === '*' || f[k] === '?', parts = f[k].toUpperCase().split(',');
+        for(var p = 0; p < parts.length; p++){
+          var m = /^(\*|[0-9A-Z]+(?:-[0-9A-Z]+)?)(?:\/(\d+))?$/.exec(parts[p]);
+          if(!m) return null;
+          var num = function(v){ if(/^\d+$/.test(v)) return +v; var i = NAMES[k] ? NAMES[k].split(' ').indexOf(v) : -1; return i < 0 ? NaN : i + (k === 3 ? 1 : 0); };
+          var a, b, step = m[2] ? +m[2] : 1;
+          if(m[1] === '*'){ a = LO[k]; b = HI[k]; } else { var r = m[1].split('-'); a = num(r[0]); b = r[1] != null ? num(r[1]) : (m[2] ? HI[k] : a); }
+          if(isNaN(a) || isNaN(b) || a < LO[k] || b > HI[k] || a > b || !step) return null;
+          for(var v = a; v <= b; v += step) set[k === 4 && v === 7 ? 0 : v] = 1;
+        }
+        out.push({ any: any, set: set });
+      }
+      return out;
+    },
+    cronFires: function(c, when){
+      var m = /^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)$/.exec(when), d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+      var v = [+m[5], +m[4], +m[3], +m[2], d.getUTCDay()], ok = function(k){ return !!c[k].set[v[k]]; };
+      if(!ok(0) || !ok(1) || !ok(3)) return false;
+      return c[2].any || c[4].any ? ok(2) && ok(4) : ok(2) || ok(4);   // both days restricted: either one is enough, as in cron
+    },
+    cronCheck: function(x, text){
+      var c = X.cronParse(text), DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      if(!c) return { ok: false, pass: false, out: '', error: B('الـ cron يحتاج 5 خانات بينها مسافات: الدقيقة، الساعة، يوم الشهر، الشهر، يوم الأسبوع.', 'A cron needs 5 fields separated by spaces: minute, hour, day of month, month, day of week.') };
+      var bad = 0, line = function(t, want){ var got = X.cronFires(c, t), d = new Date(t.slice(0, 10) + 'T00:00:00Z'); if(got !== want) bad++; return (got === want ? '✓ ' : '✗ ') + t + ' ' + DAYS[d.getUTCDay()] + '  ' + (got ? 'runs' : '—') + (got === want ? '' : (want ? '   (must run)' : '   (must not run)')); };
+      var lines = (x.fire || []).map(function(t){ return line(t, true); }).concat((x.skip || []).map(function(t){ return line(t, false); }));
+      return { ok: true, pass: !bad, out: lines.join('\n'), error: '' };
     },
     key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
     // Python: the assertions follow the code, and the mark is printed only if the run got to the end
@@ -835,7 +870,7 @@
   };
   function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
   function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
-  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
   function exTitle(sl, x, i){
     if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
     if(sl.s === 'p') return B('صحّح مشروعك آلياً', 'Check your project automatically') + ' · ' + B(KIND.n8n[0], KIND.n8n[1]);
@@ -874,10 +909,10 @@
       if(x.stdin != null) extra += '<p class="sub-note">' + esc(B('المدخلات التي تصل إلى input()، سطر لكل مرة:', 'What input() receives, one line per call:')) + '</p><pre class="code" tabindex="0">' + esc(x.stdin) + '</pre>';
       if(kind === 'expr') extra += '<p class="sub-note">' + esc(B('العناصر الداخلة ($json هو الأول):', 'The incoming items ($json is the first):')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(X.exprCases(x)[0].input.map(function(j){ return { json: j }; }), null, 1)) + '</pre>';
       else if(x.input) extra += '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>';
-      var lines = code.split('\n').length, rows = kind === 'cmd' ? 1 : kind === 'expr' ? Math.max(2, lines) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
+      var lines = code.split('\n').length, rows = kind === 'cmd' || kind === 'cron' ? 1 : kind === 'expr' ? Math.max(2, lines) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
       return head + extra +
         '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off"' + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
-        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + (kind === 'cmd' ? '' : btn('reset', 'ghost-btn', B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
+        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' ? '' : btn('reset', 'ghost-btn', B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
         (kind === 'js' || kind === 'py' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
     }).join('');
   }
@@ -990,6 +1025,7 @@
       paintEx(w, s, i);
     };
     var run = kind === 'cmd' ? Promise.resolve({ pass: X.cmdCheck(x, code).pass, out: '', error: '' }).then(function(r){ if(r.pass && x.out) r.out = '> ' + X.cmdNorm(code) + '\n' + (typeof x.out === 'string' ? x.out : L(x.out)); return r; })
+      : kind === 'cron' ? Promise.resolve(X.cronCheck(x, code))
       : kind === 'json' ? Promise.resolve(X.jsonCheck(x, code)) : kind === 'expr' ? runExpr(x, code)
       : runExercise(x, code, function(msg){ st.running = msg; paintEx(w, s, i); }, kind).then(function(r){ return { pass: X.passed(x.check, r), out: r.out, error: r.error }; });
     run.then(finish, function(){
@@ -1110,7 +1146,7 @@
     }
     if(!a.classList || !a.classList.contains('ex-code')) return;
     var box = a.closest('.jr-ex'), kind = box ? box.getAttribute('data-kind') : '';
-    if(kind === 'cmd'){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); var ck = box.querySelector('[data-jx="check"]'); if(ck) ck.click(); } return; }   // one line: Enter runs it
+    if(kind === 'cmd' || kind === 'cron'){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); var ck = box.querySelector('[data-jx="check"]'); if(ck) ck.click(); } return; }   // one line: Enter runs it
     if(kind === 'expr' || kind === 'json') return;   // short answers: Tab and Enter keep their usual meaning
     if(e.key === 'Escape'){ a.exLeave = true; return; }
     var pad_ = kind === 'py' ? '    ' : '  ', add = null;
