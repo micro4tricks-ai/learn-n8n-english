@@ -3,8 +3,8 @@
 // row-level security in supabase/schema.sql keeps each account's data private.
 // Leave them empty to run the site without accounts (progress stays in the browser).
 window.JOURNEY_SUPABASE = {
-  url: 'https://ndlqwuzqkwbddtsfzyak.supabase.co',
-  anonKey: 'sb_publishable_l41O36eW3cjt325SEjA97Q_klghLE8K'
+  url: 'https://ilppscstjzmrxqkeybfi.supabase.co',
+  anonKey: 'sb_publishable_xe4izS0JyalD4iH0lItbqA_d4U_Gnce'
 };
 
 // Optional extras, off when empty:

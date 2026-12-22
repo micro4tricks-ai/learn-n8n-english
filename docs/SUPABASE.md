@@ -22,8 +22,8 @@ Signed-in users can delete their account and all its rows from «My account» (t
 
 ## The live project
 
-- Organization `developer-journey`, project ref `ndlqwuzqkwbddtsfzyak` (region eu-west-1, free plan). It is separate from the Muslim To-Do List project.
-- `schema.sql` was applied before the `delete_my_account` function was added: **run `supabase/schema.sql` again in the SQL editor**, or the delete button reports an error. Site URL and redirect URLs are set as below.
+- Organization `micro4tricks`, project `developer-journey`, ref `ilppscstjzmrxqkeybfi` (region eu-central-1, free plan), created 2026-12-22 with the whole of `supabase/schema.sql`. It replaces the first project (`ndlqwuzqkwbddtsfzyak`), which no longer exists: accounts made before that date sign in again with the same email, and the progress kept in the browser uploads by itself.
+- Site URL and redirect URLs must be set in the dashboard as below (step 3): sign-in emails point at `localhost` until they are.
 - The key in `config.js` is the **publishable** key (`sb_publishable_…`), which is safe in the browser.
 - Email templates can't be edited on the built-in sender, so the sign-in email has a **link** (no code). The dialog accepts a code too, for when custom SMTP with a `{{ .Token }}` template is added.
 
