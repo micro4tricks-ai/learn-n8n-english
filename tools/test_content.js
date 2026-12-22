@@ -34,7 +34,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'expr', 'json', 'n8n', 'ping'], js: ['js', 'json'], python: ['py', 'json'], english: [] };
+const KINDS = { n8n: ['js', 'expr', 'json', 'cmd', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
@@ -47,6 +47,14 @@ function drill(x, where, track){
     if(!x.t || !x.t.en) problems.push(where + ': needs t (the workflow name)');
     if(!Array.isArray(x.start) || !Array.isArray(x.sol) || !Array.isArray(x.cases) || x.cases.length < 2) problems.push(where + ': needs start, sol and 2 or more cases');
     else x.cases.forEach(c => { if(!c[0] || !c[1] || !Object.keys(c[1]).length) problems.push(where + ': a case is [body sent, fields the reply must hold]'); });
+    return;
+  }
+  if(kind === 'cmd'){
+    if(typeof x.solution !== 'string' || !x.solution) problems.push(where + ': needs solution');
+    const lists = [x.accept, x.re].filter(a => a !== undefined);
+    if(!lists.length || !lists.every(a => Array.isArray(a) && a.length && a.every(s => typeof s === 'string' && s))) problems.push(where + ': a command drill needs accept (commands) or re (regex sources)');
+    (x.re || []).forEach(r => { try{ new RegExp(r); }catch(e){ problems.push(where + ': bad regex ' + r); } });
+    if(x.out !== undefined && typeof x.out !== 'string') bi(x.out, where + ' out');
     return;
   }
   if(typeof x.starter !== 'string' || typeof x.solution !== 'string' || !x.solution) problems.push(where + ': needs starter and solution');
@@ -129,6 +137,12 @@ for(const track of ['english', 'n8n', 'python', 'js']){
         if(d.solution) bi(d.solution, D + ' solution');
         if(d.data != null) bi(d.data, D + ' data', true);
         if(d.solutionCode != null) bi(d.solutionCode, D + ' solutionCode', true);
+        if(d.check){   // the project checked on the learner's n8n: a reference solution and the cases the site sends
+          const c = d.check;
+          if(!/^[a-z0-9-]+$/.test(c.path || '') || !c.id || !c.t || !c.t.en) problems.push(D + ' check: needs id, t and a path of a-z, 0-9 and -');
+          if(c.start || !Array.isArray(c.sol) || !c.sol.length || !Array.isArray(c.cases) || c.cases.length < 2) problems.push(D + ' check: needs sol and 2 or more cases, and no start (the learner builds the project)');
+          else c.cases.forEach(k => { if(!k[0] || !k[1] || !Object.keys(k[1]).length) problems.push(D + ' check: a case is [body sent, fields the reply must hold]'); });
+        }
         if(wk.std === 2) fullTest(d, D);
       }
     });

@@ -71,8 +71,13 @@ Saved as `done['dr<dayKey>_<position>']`; a day is done only when all of them pa
 | `js` / `py` | as a code exercise below (`input` = an n8n Code node body) | the page's runner |
 | `expr` | `starter`, `solution`, `cases: [{ input: [json…], expect }]` (or `match`: a regex) — two cases stop a fixed answer | the practice evaluator `assets/js/lab-expr.js` |
 | `json` | `starter`, `solution`, `expect` (the value it must parse to) | `JSON.parse` |
+| `cmd` | `solution`, and `accept: [whole commands]` or `re: [regex sources that must all match]`; optional `out` (what the terminal would print, shown after a pass). Spaces are collapsed and a copied prompt sign is dropped | a string comparison in the page |
 | `n8n` | `id`, `path`, `t`, `start`, `sol`, `cases: [[body sent, fields the reply must hold]]` — the spec of `assets/js/n8n-wf.js` | the learner's own n8n; `npm run test:n8n` runs every solution on a real n8n |
 | `ping` | `task` only | passes when the learner's n8n answers |
+
+The node specs of an `n8n` drill (`start` and `sol` are lists of them, chained after the Webhook): `{ set: [[name, value, type]] }`, `{ code }`, `{ http: { method, url, query, body, headers, full } }` (`full`: Never Error + Include Response Headers and Status), and `{ if: [left, operation, right, type], yes: spec, no: spec }`.
+
+The project of a week may be checked the same way: day 6 carries `check: { id, path, t, sol, cases }` (no `start`: the learner builds it). The page shows the cases with «صحّح كل الحالات», saved as `done['pj<dayKey>']`; `npm run test:n8n` runs `sol` on a real n8n.
 
 All kinds but `ping` need `task` and `hints`. `node tools/test_exercises.js` runs every solution (it must pass) and starter (it must not).
 

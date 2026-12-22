@@ -190,6 +190,7 @@
   //   kind 'js' / 'py' — code, checked like a week exercise (`input` makes it the body of an n8n Code node)
   //   kind 'expr'      — an n8n expression, evaluated on sample items (assets/js/lab-expr.js)
   //   kind 'json'      — JSON the learner writes or repairs; it must parse to `expect`
+  //   kind 'cmd'       — a terminal command the learner types; it must be one of `accept`, or match every regex of `re`
   //   kind 'n8n'       — a workflow the learner finishes in their own n8n; the site sends it `cases` and checks the replies
   //   kind 'ping'      — passes when the learner's n8n answers (the check that the installation works)
   function canonical(v){
@@ -217,6 +218,13 @@
       var v;
       try{ v = JSON.parse(text); }catch(e){ return { ok: false, pass: false, out: '', error: e.message }; }
       return { ok: true, pass: canonical(v) === canonical(x.expect), out: JSON.stringify(v, null, 2), error: '' };
+    },
+    // a command drill: spaces are collapsed and a copied prompt sign is dropped; `accept` lists whole commands, `re` regex sources that must all match
+    cmdNorm: function(s){ return String(s == null ? '' : s).replace(/^\s*(PS [^>]*>|[$>])\s+/, '').trim().replace(/\s+/g, ' '); },
+    cmdCheck: function(x, text){
+      var t = X.cmdNorm(text), re = x.re || [];
+      var pass = !!t && ((x.accept || []).some(function(a){ return X.cmdNorm(a) === t; }) || (re.length > 0 && re.every(function(r){ return new RegExp(r).test(t); })));
+      return { ok: true, pass: pass, out: '', error: '' };
     },
     key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
     // Python: the assertions follow the code, and the mark is printed only if the run got to the end
@@ -647,6 +655,7 @@
     h += feedbackRow(w, day);
     box.innerHTML = h;
     (day.drills || []).forEach(function(_, i){ paintEx(w, 'd', i); });
+    if(day.check) paintEx(w, 'p', 0);
     if(M.opts.onDay) M.opts.onDay(w, day);
   }
   // was the day useful, and a way to report a mistake (a prefilled GitHub issue; nothing is sent by itself)
@@ -744,6 +753,7 @@
     var kit = '';
     if(day.data) kit += '<details class="see"><summary>' + esc(B('بيانات تجريبية جاهزة', 'Ready test data')) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc(L(day.data)) + '</pre></details>';
     if(day.pitfalls && day.pitfalls.length) kit += '<details class="see"><summary>' + esc(B('أشهر الأخطاء في هذا المشروع', 'The usual mistakes in this project')) + '</summary><ul>' + day.pitfalls.map(function(x){ return '<li>' + fmt(L(x)) + '</li>'; }).join('') + '</ul></details>';
+    if(day.check) kit += exHtml(w, 'p');
     if(day.solution) kit += '<details class="see"><summary>' + esc(B('حل نموذجي (افتحه بعد أن تحاول)', 'A worked solution (open it after you try)')) + '</summary>' + taskHtml(day.solution) +
       (day.solutionCode ? '<pre class="code" dir="ltr" tabindex="0">' + esc(L(day.solutionCode)) + '</pre>' : '') + '</details>';
     return '<div class="challenge">' + fmt(L(day.project)) + (own ? '<p class="done-if"><b>' + esc(B('تم إذا:', 'Done when:')) + '</b></p>' : '') + '<div style="margin-top:10px">' +
@@ -801,6 +811,7 @@
     }
     h += block(skip ? 1 : 3, skip ? B('اختبار التخطّي', 'Skip test') : T('الاختبار الأسبوعي'), th);
     box.innerHTML = h;
+    if(!skip && day.check) paintEx(w, 'p', 0);
   }
   // ---- graded work: the week's code exercises and each day's drills ----
   // A slot is a list of exercises with its keys: the week's (`exercises`, shown under the week) or a day's (`drills`,
@@ -811,13 +822,23 @@
       var day = w.days[M.selDay - 1] || {};
       return { s: 'd', list: day.drills || [], key: function(i){ return J.rules.drillKey(day, i); }, dom: function(i){ return 'jrdr' + i; }, tag: w.n + ':' + day.d };
     }
+    if(s === 'p'){   // the project of the week, checked on the learner's own n8n (day.check: {id, path, t, sol, cases})
+      var pd = w.days[M.selDay - 1] || {};
+      return { s: 'p', list: pd.check ? [Object.assign({ kind: 'n8n', task: PROJECT_TASK }, pd.check)] : [], key: function(){ return 'pj' + pd.key; }, dom: function(i){ return 'jrpj' + i; }, tag: w.n + ':p' };
+    }
     return { s: 'w', list: w.exercises || [], key: function(i){ return X.key(w.n, i); }, dom: function(i){ return 'jrex' + i; }, tag: String(w.n) };
   }
+  var PROJECT_TASK = { ar: 'بعد أن تبني المشروع وتنشره (**Publish**) اضغط **صحّح كل الحالات**: يرسل الموقع هذه الطلبات إلى n8n الخاص بك ويفحص كل رد.', en: 'Once the project is built and published (**Publish**), press **Check every case**: the site sends these requests to your own n8n and checks each reply.' };
+  var PROJECT_STEPS = {
+    ar: '1. ابنِ الـ Workflow بنفسك كما في وصف المشروع، والـ Webhook فيه يستقبل `POST` على الـ path المكتوب أعلاه.\n2. **تجربة سريعة:** اضغط **Execute workflow** في n8n، ثم **جرّب حالة** هنا. كرّر لكل حالة.\n3. **التصحيح الكامل:** انشر الـ Workflow (**Publish**)، ثم اضغط **صحّح كل الحالات**.',
+    en: '1. Build the workflow yourself as the project describes, with its webhook taking `POST` on the path shown above.\n2. **Quick try:** press **Execute workflow** in n8n, then **Try one case** here. Repeat for each case.\n3. **Full check:** publish the workflow (**Publish**), then press **Check every case**.'
+  };
   function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
   function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
-  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
   function exTitle(sl, x, i){
     if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
+    if(sl.s === 'p') return B('صحّح مشروعك آلياً', 'Check your project automatically') + ' · ' + B(KIND.n8n[0], KIND.n8n[1]);
     return B('تمرين ' + (i + 1) + ' من ' + sl.list.length, 'Drill ' + (i + 1) + ' of ' + sl.list.length) + ' · ' + B(KIND[exKind(x)][0], KIND[exKind(x)][1]);
   }
   function taskHtml(t){ return window.SITE && SITE.md ? SITE.md(t) : '<p>' + fmt(L(t)) + '</p>'; }
@@ -834,8 +855,8 @@
       if(kind === 'py' && !window.PYRUN) return '';
       var st = exState(sl.key(i)), id = sl.dom(i), at = ' data-s="' + s + '" data-i="' + i + '"';
       var btn = function(what, cls, label){ return '<button type="button" class="' + cls + '" data-jx="' + what + '"' + at + '>' + esc(label) + '</button>'; };
-      var head = '<section class="' + (s === 'd' ? 'drill' : 'sp-block') + ' jr-ex" id="' + id + '" data-tag="' + sl.tag + '" data-kind="' + kind + '">' +
-        '<h4>' + (s === 'd' ? '' : '<span class="step">⌨</span> ') + esc(exTitle(sl, x, i)) + ' <span class="ex-badge"></span></h4><div class="ex-task" id="' + id + 't">' + taskHtml(x.task) + '</div>';
+      var head = '<section class="' + (s === 'w' ? 'sp-block' : 'drill') + ' jr-ex" id="' + id + '" data-tag="' + sl.tag + '" data-kind="' + kind + '">' +
+        '<h4>' + (s === 'w' ? '<span class="step">⌨</span> ' : '') + esc(exTitle(sl, x, i)) + ' <span class="ex-badge"></span></h4><div class="ex-task" id="' + id + 't">' + taskHtml(x.task) + '</div>';
       var tail = '<ol class="ex-hints"></ol><div class="ex-status" role="status"></div><pre class="run-out" dir="ltr" hidden></pre><div class="ex-sol"></div></section>';
       if(kind === 'ping'){
         return head + '<div class="jr-run"><label class="ex-addr"><span>' + esc(B('عنوان n8n الخاص بك:', 'Your n8n address:')) + '</span> <input type="url" dir="ltr" autocomplete="off" spellcheck="false" value="' + esc(n8nBase()) + '" placeholder="http://localhost:5678"></label>' +
@@ -845,18 +866,18 @@
         return head + '<p class="sub-note">' + esc(B('العنوان الذي يرسل إليه الموقع:', 'The address the site sends to:')) + ' <code dir="ltr">POST ' + esc(n8nBase() + '/webhook/' + x.path) + '</code></p>' +
           '<div class="sql-wrap"><table class="num-table n8n-cases" dir="ltr"><tr><th>#</th><th>' + esc(B('البيانات المرسلة (body)', 'Sent (body)')) + '</th><th>' + esc(B('يجب أن يحتوي الرد على', 'The reply must hold')) + '</th></tr>' +
           x.cases.map(function(c, k){ return '<tr data-case="' + k + '"><td>' + (k + 1) + '</td><td><code>' + esc(short(c[0])) + '</code></td><td><code>' + esc(short(c[1])) + '</code></td></tr>'; }).join('') + '</table></div>' +
-          '<details class="ans"><summary>' + esc(B('كيف أحل وأصحّح؟', 'How do I solve and check it?')) + '</summary><div class="md-body">' + taskHtml(N8N_STEPS) + '</div></details>' +
-          '<div class="jr-run">' + btn('start', 'link-btn', B('افتح Workflow البداية في n8n', 'Open the starter workflow in n8n')) + btn('one', 'ghost-btn', B('جرّب حالة (وضع Test)', 'Try one case (test mode)')) +
+          '<details class="ans"><summary>' + esc(B('كيف أحل وأصحّح؟', 'How do I solve and check it?')) + '</summary><div class="md-body">' + taskHtml(x.start ? N8N_STEPS : PROJECT_STEPS) + '</div></details>' +
+          '<div class="jr-run">' + (x.start ? btn('start', 'link-btn', B('افتح Workflow البداية في n8n', 'Open the starter workflow in n8n')) : '') + btn('one', 'ghost-btn', B('جرّب حالة (وضع Test)', 'Try one case (test mode)')) +
           btn('all', 'ghost-btn', B('صحّح كل الحالات (بعد Publish)', 'Check every case (after Publish)')) + btn('hint', 'ghost-btn', '') + '</div>' + tail;
       }
-      var code = st.code == null ? x.starter : st.code, extra = '';
+      var code = st.code == null ? (x.starter || '') : st.code, extra = '';
       if(x.stdin != null) extra += '<p class="sub-note">' + esc(B('المدخلات التي تصل إلى input()، سطر لكل مرة:', 'What input() receives, one line per call:')) + '</p><pre class="code" tabindex="0">' + esc(x.stdin) + '</pre>';
       if(kind === 'expr') extra += '<p class="sub-note">' + esc(B('العناصر الداخلة ($json هو الأول):', 'The incoming items ($json is the first):')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(X.exprCases(x)[0].input.map(function(j){ return { json: j }; }), null, 1)) + '</pre>';
       else if(x.input) extra += '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>';
-      var lines = code.split('\n').length, rows = kind === 'expr' ? Math.max(2, lines) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
+      var lines = code.split('\n').length, rows = kind === 'cmd' ? 1 : kind === 'expr' ? Math.max(2, lines) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
       return head + extra +
         '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off"' + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
-        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + btn('reset', 'ghost-btn', B('أعد الكود الأصلي', 'Restore the starting code')) + '</div>' +
+        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + (kind === 'cmd' ? '' : btn('reset', 'ghost-btn', B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
         (kind === 'js' || kind === 'py' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
     }).join('');
   }
@@ -968,7 +989,8 @@
       if(!st.result.pass) st.fails++; else exPassed(w, s, st);
       paintEx(w, s, i);
     };
-    var run = kind === 'json' ? Promise.resolve(X.jsonCheck(x, code)) : kind === 'expr' ? runExpr(x, code)
+    var run = kind === 'cmd' ? Promise.resolve({ pass: X.cmdCheck(x, code).pass, out: '', error: '' }).then(function(r){ if(r.pass && x.out) r.out = '> ' + X.cmdNorm(code) + '\n' + (typeof x.out === 'string' ? x.out : L(x.out)); return r; })
+      : kind === 'json' ? Promise.resolve(X.jsonCheck(x, code)) : kind === 'expr' ? runExpr(x, code)
       : runExercise(x, code, function(msg){ st.running = msg; paintEx(w, s, i); }, kind).then(function(r){ return { pass: X.passed(x.check, r), out: r.out, error: r.error }; });
     run.then(finish, function(){
       finish({ pass: false, error: B('تعذّر تشغيل الكود. تأكد من الاتصال وحاول مرة أخرى.', 'Could not run the code. Check your connection and try again.') });
@@ -1088,6 +1110,7 @@
     }
     if(!a.classList || !a.classList.contains('ex-code')) return;
     var box = a.closest('.jr-ex'), kind = box ? box.getAttribute('data-kind') : '';
+    if(kind === 'cmd'){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); var ck = box.querySelector('[data-jx="check"]'); if(ck) ck.click(); } return; }   // one line: Enter runs it
     if(kind === 'expr' || kind === 'json') return;   // short answers: Tab and Enter keep their usual meaning
     if(e.key === 'Escape'){ a.exLeave = true; return; }
     var pad_ = kind === 'py' ? '    ' : '  ', add = null;

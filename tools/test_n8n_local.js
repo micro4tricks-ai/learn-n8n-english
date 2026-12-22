@@ -20,7 +20,7 @@ const labCount = sec.items.length;
 {
   const dir = path.join(ROOT, 'content/n8n/weeks');
   for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
-    vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), { JOURNEY: { week: w => w.days.forEach(d => (d.drills || []).forEach(x => { if(x.kind === 'n8n') sec.items.push(x); })) } });
+    vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), { JOURNEY: { week: w => w.days.forEach(d => { (d.drills || []).forEach(x => { if(x.kind === 'n8n') sec.items.push(x); }); if(d.check) sec.items.push(Object.assign({ start: [] }, d.check)); }) } });
   }
   const paths = sec.items.map(x => x.path);
   paths.forEach((p, i) => { if(paths.indexOf(p) !== i) { console.log('duplicate webhook path: ' + p); process.exit(1); } });

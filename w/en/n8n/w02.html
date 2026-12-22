@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 2: Terminal, Git and JSON for automators · n8n automation</title>
-<meta name="description" content="Work comfortably in the terminal (PowerShell or Bash), run and update n8n from it, keep your workflows in Git, read and write JSON without errors, and test APIs with curl.">
+<title>Week 2: Terminal, HTTP and Git: the automator’s tools · n8n automation</title>
+<meta name="description" content="Work from the terminal without fear, understand how one program talks to another over HTTP, call any API from n8n and from curl, and keep your work in Git.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w02.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w02.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
-<meta property="og:title" content="Week 2: Terminal, Git and JSON for automators · n8n automation">
-<meta property="og:description" content="Work comfortably in the terminal (PowerShell or Bash), run and update n8n from it, keep your workflows in Git, read and write JSON without errors, and test APIs with curl.">
+<meta property="og:title" content="Week 2: Terminal, HTTP and Git: the automator’s tools · n8n automation">
+<meta property="og:description" content="Work from the terminal without fear, understand how one program talks to another over HTTP, call any API from n8n and from curl, and keep your work in Git.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w02.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w02.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 2: Terminal, Git and JSON for automators</h1>
-<p>Work comfortably in the terminal (PowerShell or Bash), run and update n8n from it, keep your workflows in Git, read and write JSON without errors, and test APIs with curl.</p>
+<h1>Week 2: Terminal, HTTP and Git: the automator’s tools</h1>
+<p>Work from the terminal without fear, understand how one program talks to another over HTTP, call any API from n8n and from curl, and keep your work in Git.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=2">Start this week in the app</a></p>
-<section><h2>Day 1: The terminal: moving around and running things</h2><p>Move between folders, create and delete files, and run n8n and other commands safely.</p><ul><li>The basic commands</li><li>Running n8n from the terminal</li><li>Environment variables</li><li>n8n in Docker</li></ul></section>
-<section><h2>Day 2: JSON by hand</h2><p>Write valid JSON, find mistakes in it, understand objects vs. arrays, and see how n8n reads it.</p><ul><li>JSON rules</li><li>The four most common mistakes</li><li>JSON inside n8n</li><li>Common JSON mistakes</li></ul></section>
-<section><h2>Day 3: Git for workflows</h2><p>Create a repo for your workflows, save each workflow as a JSON file, and commit and push.</p><ul><li>Why Git with n8n</li><li>The basic cycle</li><li>Keep secrets out of Git</li><li>The n8n CLI: export and import</li></ul></section>
-<section><h2>Day 4: curl and testing APIs</h2><p>Send HTTP requests from the terminal with curl, and import a curl command into the HTTP Request node.</p><ul><li>curl in one line</li><li>Import cURL</li><li>Reading the response</li><li>Reading a curl response in detail</li></ul></section>
-<section><h2>Day 5: Organising your work</h2><p>Organise workflows with names, tags and sticky notes, and use templates and the canvas well.</p><ul><li>Naming</li><li>Tags and sticky notes</li><li>Templates</li><li>A naming system for projects</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 3 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: The terminal: move around and run things</h2><p>Open the terminal and know where you are, move between folders and create them, start n8n from it and stop it, and read what it prints.</p><ul><li>What the terminal is and why you need it</li><li>Where am I? <code>pwd</code>, <code>ls</code> and <code>cd</code></li><li>Creating a work folder: <code>mkdir</code></li><li>Starting a program and stopping it</li><li>Read the error message</li></ul></section>
+<section><h2>Day 2: APIs and HTTP: a request and a response</h2><p>Understand what happens when one program talks to another: read any URL part by part, know the four methods, explain the status number in a reply, and make your first request from n8n.</p><ul><li>An API: one program asking another</li><li>The parts of a URL</li><li>The method: the kind of request</li><li>The status code: did the request work?</li><li>Headers and the body</li></ul></section>
+<section><h2>Day 3: The HTTP Request node</h2><p>Use the HTTP Request node to talk to any API: read with GET and a query, send with POST and a JSON body, add headers, and handle an error response without the workflow stopping.</p><ul><li>One node for every API</li><li>The query: Send Query Parameters</li><li>The body: Send Body</li><li>Headers and access keys</li><li>When the server answers with an error</li></ul></section>
+<section><h2>Day 4: curl: test any API from the terminal</h2><p>Send GET and POST requests with curl and read the response and its status code, test your own webhook with it, and turn any curl command from API docs into a ready HTTP Request node with Import cURL.</p><ul><li>What curl is and why it matters to you</li><li>The four options that are enough</li><li>POST: the body from a file</li><li>Test your own webhook</li><li>Import cURL: from the docs to a node</li></ul></section>
+<section><h2>Day 5: Git: a history for every workflow</h2><p>Keep your workflow files in a Git repository: record every change as a commit with a message, see what changed between two versions, and keep secret files out.</p><ul><li>Why Git</li><li>Starting: your name, then <code>git init</code></li><li>The cycle: status, add, commit</li><li>Read the history and the difference</li><li>What never enters the repository</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Bring the terminal, HTTP, curl and Git together in one working project kept in a repository, then test yourself.</p></section>
 <nav><a href="w01.html">Previous week</a> <a href="w03.html">Next week</a></nav>
 </main>
 </body>

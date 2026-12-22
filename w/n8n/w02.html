@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 2: الطرفية وGit وJSON لمن يعمل في الأتمتة · أتمتة n8n</title>
-<meta name="description" content="تعمل من الطرفية بحرية (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرأ وتكتب JSON دون أخطاء، وتختبر APIs بـ curl.">
+<title>الأسبوع 2: الطرفية وHTTP وGit: أدوات من يعمل في الأتمتة · أتمتة n8n</title>
+<meta name="description" content="تعمل من الطرفية دون خوف، وتفهم كيف يكلّم برنامج برنامجاً آخر عبر HTTP، وتستدعي أي API من n8n ومن curl، وتحفظ عملك في Git.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w02.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
-<meta property="og:title" content="الأسبوع 2: الطرفية وGit وJSON لمن يعمل في الأتمتة · أتمتة n8n">
-<meta property="og:description" content="تعمل من الطرفية بحرية (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرأ وتكتب JSON دون أخطاء، وتختبر APIs بـ curl.">
+<meta property="og:title" content="الأسبوع 2: الطرفية وHTTP وGit: أدوات من يعمل في الأتمتة · أتمتة n8n">
+<meta property="og:description" content="تعمل من الطرفية دون خوف، وتفهم كيف يكلّم برنامج برنامجاً آخر عبر HTTP، وتستدعي أي API من n8n ومن curl، وتحفظ عملك في Git.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w02.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w02.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 2: الطرفية وGit وJSON لمن يعمل في الأتمتة</h1>
-<p>تعمل من الطرفية بحرية (PowerShell أو Bash)، وتشغّل n8n وتحدّثه منها، وتحفظ الـ workflows في Git، وتقرأ وتكتب JSON دون أخطاء، وتختبر APIs بـ curl.</p>
+<h1>الأسبوع 2: الطرفية وHTTP وGit: أدوات من يعمل في الأتمتة</h1>
+<p>تعمل من الطرفية دون خوف، وتفهم كيف يكلّم برنامج برنامجاً آخر عبر HTTP، وتستدعي أي API من n8n ومن curl، وتحفظ عملك في Git.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=2">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الطرفية: تنقّل وشغّل</h2><p>تتنقل بين المجلدات، وتنشئ الملفات وتحذفها، وتشغّل n8n والأوامر بأمان.</p><ul><li>الأوامر الأساسية</li><li>تشغيل n8n من الطرفية</li><li>متغيّرات البيئة</li><li>n8n في Docker</li></ul></section>
-<section><h2>اليوم 2: JSON بيدك</h2><p>تكتب JSON صحيحاً، وتجد الخطأ فيه، وتفهم الفرق بين object وarray، وكيف يراه n8n.</p><ul><li>قواعد JSON</li><li>أشهر 4 أخطاء</li><li>JSON داخل n8n</li><li>أخطاء JSON الشائعة</li></ul></section>
-<section><h2>اليوم 3: Git للـ workflows</h2><p>تنشئ repo للـ workflows الخاصة بك، وتحفظ كل workflow كملف JSON، وتنفّذ commit وpush.</p><ul><li>لماذا Git مع n8n</li><li>الدورة الأساسية</li><li>لا تضع أسراراً في Git</li><li>n8n CLI: تصدير واستيراد</li></ul></section>
-<section><h2>اليوم 4: curl واختبار الـ APIs</h2><p>ترسل طلبات HTTP من الطرفية بـ curl، وتستورد أمر curl في HTTP Request node.</p><ul><li>curl في سطر</li><li>Import cURL</li><li>اقرأ الرد</li><li>قراءة رد curl بالتفصيل</li></ul></section>
-<section><h2>اليوم 5: تنظيم عملك</h2><p>تنظّم الـ workflows بأسماء وtags وsticky notes، وتستخدم الـ templates والـ canvas بشكل صحيح.</p><ul><li>التسمية</li><li>tags وsticky notes</li><li>الـ templates</li><li>نظام تسمية للمشاريع</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وخذ الاختبار الأسبوعي. الأسبوع 3 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: الطرفية: تنقّل وشغّل</h2><p>تفتح الطرفية وتعرف أين أنت، وتتنقل بين المجلدات وتنشئها، وتشغّل n8n منها وتوقفه، وتقرأ ما يطبعه.</p><ul><li>ما الطرفية ولماذا تحتاجها</li><li>أين أنا؟ <code>pwd</code> و<code>ls</code> و<code>cd</code></li><li>إنشاء مجلد عمل: <code>mkdir</code></li><li>تشغيل برنامج وإيقافه</li><li>اقرأ رسالة الخطأ</li></ul></section>
+<section><h2>اليوم 2: الـ API وHTTP: طلب ورد</h2><p>تفهم ما يحدث حين يكلّم برنامج برنامجاً آخر: تقرأ أي URL جزءاً جزءاً، وتعرف الـ methods الأربع، وتفسّر رقم الحالة في الرد، وتنفّذ أول طلب من n8n.</p><ul><li>الـ API: برنامج يسأل برنامجاً</li><li>أجزاء الـ URL</li><li>الـ method: نوع الطلب</li><li>رقم الحالة: هل نجح الطلب؟</li><li>الـ headers والـ body</li></ul></section>
+<section><h2>اليوم 3: عقدة HTTP Request</h2><p>تستخدم عقدة HTTP Request لتكلّم أي API: تقرأ بـ GET مع query، وترسل بـ POST مع body من JSON، وتضيف headers، وتتعامل مع رد الخطأ دون أن يتوقف الـ Workflow.</p><ul><li>عقدة واحدة لكل الـ APIs</li><li>الـ query: Send Query Parameters</li><li>الـ body: Send Body</li><li>الـ headers ومفاتيح الدخول</li><li>حين يرد الخادم بخطأ</li></ul></section>
+<section><h2>اليوم 4: curl: اختبر أي API من الطرفية</h2><p>ترسل طلبات GET وPOST بـ curl وتقرأ الرد ورقم حالته، وتختبر الـ Webhook الخاص بك منه، وتحوّل أي أمر curl من وثائق API إلى عقدة HTTP Request جاهزة بـ Import cURL.</p><ul><li>ما هو curl ولماذا يهمك</li><li>الخيارات الأربعة التي تكفيك</li><li>POST: الـ body من ملف</li><li>اختبر الـ Webhook الخاص بك</li><li>Import cURL: من الوثائق إلى عقدة</li></ul></section>
+<section><h2>اليوم 5: Git: تاريخ لكل Workflow</h2><p>تحفظ ملفات الـ Workflows في مستودع Git: تسجّل كل تغيير بـ commit له رسالة، وترى ما تغيّر بين نسختين، وتمنع الملفات السرية من الدخول.</p><ul><li>لماذا Git</li><li>البداية: الاسم ثم <code>git init</code></li><li>الدورة: status ثم add ثم commit</li><li>اقرأ التاريخ والفرق</li><li>ما لا يدخل المستودع أبداً</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تجمع الطرفية وHTTP وcurl وGit في مشروع واحد يعمل ومحفوظ في مستودع، ثم تختبر نفسك.</p></section>
 <nav><a href="w01.html">الأسبوع السابق</a> <a href="w03.html">الأسبوع التالي</a></nav>
 </main>
 </body>
