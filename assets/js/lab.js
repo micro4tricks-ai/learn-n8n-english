@@ -240,8 +240,8 @@
         (creds.length ? '<p class="sub-note">' + esc(B('يستخدم Credentials: ', 'Uses credentials: ')) + '<span dir="ltr">' + esc(creds.join(', ')) + '</span></p>' : '') + '</div>' +
         '<div class="md-card"><h3>' + esc(B('الفحص', 'Checks')) + '</h3><ul class="wf-lint">' + ls.map(function(r){ return '<li class="' + r[0] + '">' + icons[r[0]] + ' ' + S.inline(r[1]) + '</li>'; }).join('') + '</ul>' +
         '<div class="jr-actions"><button type="button" class="ghost-btn" data-copyjson>' + esc(B('انسخ JSON للاستيراد في n8n', 'Copy JSON to import into n8n')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-ton8n>📤 ' + esc(B('افتحه في n8n الخاص بي', 'Open it in my n8n')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-tovs>💻 VS Code</button></div></div></div>';
+        '<button type="button" class="ghost-btn" data-ton8n>' + esc(B('افتحه في n8n الخاص بي', 'Open it in my n8n')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-tovs>VS Code</button></div></div></div>';
       bindPan(out.querySelector('.wf-svg'));
     }
     function setView(){ var s = out.querySelector('.wf-svg'); if(s) s.setAttribute('viewBox', view.join(' ')); }
@@ -411,7 +411,7 @@
     function paint(){
       var n = items.filter(solved).length, base = S.n8n.base();
       el.innerHTML =
-        '<div class="md-card n8n-setup"><h3>⚙️ ' + esc(B('شغّل n8n على جهازك واربطه بالموقع', 'Run n8n on your computer and connect it')) + '</h3>' +
+        '<div class="md-card n8n-setup"><h3>' + esc(B('شغّل n8n على جهازك واربطه بالموقع', 'Run n8n on your computer and connect it')) + '</h3>' +
         '<div class="md-body">' + S.md(SETUP) + '</div>' +
         '<form class="lib-tools n8n-url"><label class="lib-search"><span>' + esc(B('عنوان n8n الخاص بك:', 'Your n8n address:')) + '</span>' +
         '<input type="url" dir="ltr" autocomplete="off" spellcheck="false" value="' + esc(base) + '" placeholder="http://localhost:5678"></label>' +
@@ -426,13 +426,13 @@
         '<div class="sql-wrap"><table class="num-table n8n-cases" dir="ltr"><tr><th>#</th><th>' + esc(B('البيانات المرسلة (body)', 'Sent (body)')) + '</th><th>' + esc(B('يجب أن يحتوي الرد على', 'The reply must hold')) + '</th></tr>' +
         cur.cases.map(function(c, i){ return '<tr data-case="' + i + '"><td>' + (i + 1) + '</td><td><code>' + esc(short(c[0])) + '</code></td><td><code>' + esc(short(c[1])) + '</code></td></tr>'; }).join('') + '</table></div></div>' +
         '<details class="ans n8n-steps"><summary>' + esc(B('كيف أحل وأصحّح؟', 'How do I solve and check it?')) + '</summary><div class="md-body">' + S.md(STEPS) + '</div></details>' +
-        '<div class="jr-actions"><button type="button" class="link-btn" data-start>📋 ' + esc(B('افتح Workflow البداية في n8n', 'Open the starter workflow in n8n')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-one>🧪 ' + esc(B('جرّب حالة (وضع Test)', 'Try one case (test mode)')) + '</button>' +
+        '<div class="jr-actions"><button type="button" class="link-btn" data-start>' + esc(B('افتح Workflow البداية في n8n', 'Open the starter workflow in n8n')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-one>' + esc(B('جرّب حالة (وضع Test)', 'Try one case (test mode)')) + '</button>' +
         '<button type="button" class="ghost-btn" data-all>▶ ' + esc(B('صحّح كل الحالات (بعد Publish)', 'Check every case (after Publish)')) + '</button></div>' +
         '<div class="lab-result" aria-live="polite"></div><pre class="lab-out" dir="ltr" hidden></pre>' +
         '<details class="ans lab-sol"><summary>' + esc(B('اعرض الحل (بعد المحاولة)', 'Show the solution (after you try)')) + '</summary>' +
-        '<div class="jr-actions"><button type="button" class="ghost-btn" data-sol>📤 ' + esc(B('افتح الحل في n8n', 'Open the solution in n8n')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-solvs>💻 VS Code</button></div>' +
+        '<div class="jr-actions"><button type="button" class="ghost-btn" data-sol>' + esc(B('افتح الحل في n8n', 'Open the solution in n8n')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-solvs>VS Code</button></div>' +
         '<pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(solText(cur)) + '</code></pre></details>';
     }
     // the solution as the learner would type it: the expressions or the code of each node
@@ -619,7 +619,7 @@
         '<button type="button" class="ghost-btn" data-check>✓ ' + esc(B('تأكد من الحل', 'Check')) + '</button>' +
         '<button type="button" class="ghost-btn" data-reset>' + esc(B('ابدأ من الأول', 'Start over')) + '</button>' +
         (lang === 'sql' ? '<button type="button" class="ghost-btn" data-resetdb>' + esc(B('استعد البيانات', 'Reset data')) + '</button>' : '') +
-        (lang !== 'expr' ? '<button type="button" class="ghost-btn" data-tovs>💻 VS Code</button>' : '') + '</div>' +
+        (lang !== 'expr' ? '<button type="button" class="ghost-btn" data-tovs>VS Code</button>' : '') + '</div>' +
         '<p class="sub-note run-note">' + esc(B('يعمل الكود على جهازك داخل المتصفح، ولا يُرسل إلى خادم لتشغيله.', 'The code runs on your own device, inside your browser. It is not sent to a server to be run.')) +
           (lang === 'py' ? ' ' + esc(B('تشغيل Python يحمّل نحو 6 ميغابايت من الإنترنت، وقد يتكرر ذلك كلما فتحت الصفحة.', 'Running Python downloads about 6 MB, and may do so again each time you open the page.')) : '') +
           ' <a href="privacy.html">' + esc(B('التفاصيل', 'Details')) + '</a></p>' +

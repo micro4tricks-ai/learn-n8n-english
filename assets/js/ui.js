@@ -18,7 +18,7 @@
   document.querySelectorAll('.links .lang-btn').forEach(function(lb){
     var d = document.createElement('details');
     d.className = 'set-menu';
-    d.innerHTML = '<summary><span aria-hidden="true">⚙️</span> ' + SITE.B('الإعدادات', 'Settings') + '</summary><div class="set-list">' +
+    d.innerHTML = '<summary>' + SITE.B('الإعدادات', 'Settings') + '</summary><div class="set-list">' +
       '<div class="set-row"><span aria-hidden="true">' + T('حجم الخط') + '</span><span class="font-ctl" dir="ltr" role="group" aria-label="' + T('حجم الخط') + '">' +
       '<button type="button" data-font="-" aria-label="' + T('صغّر الخط') + '">A−</button>' +
       '<button type="button" data-font="+" aria-label="' + T('كبّر الخط') + '">A+</button></span></div>' +
@@ -203,7 +203,7 @@
   function paintChip(){
     if(!chip) return;
     var s = S.netSession();
-    chip.innerHTML = '📶 ' + esc(B('استهلاك الجلسة: ', 'Session data: ')) + '<span dir="ltr">' + esc(S.fmtBytes(s.bytes)) + '</span>';
+    chip.innerHTML = '' + esc(B('استهلاك الجلسة: ', 'Session data: ')) + '<span dir="ltr">' + esc(S.fmtBytes(s.bytes)) + '</span>';
   }
   function showNet(){
     var p = S.netPage(), s = S.netSession(), mins = Math.max(1, Math.round((Date.now() - s.start) / 60000));
@@ -321,9 +321,9 @@
     var bar = document.createElement('nav');
     bar.className = 'bottom-bar no-print';
     bar.setAttribute('aria-label', B('تنقّل سريع', 'Quick navigation'));
-    bar.innerHTML = [['#journey', '📅', B('اليوم', 'Today')], ['review.html', '🔁', B('مراجعتي', 'Review')], ['progress.html', '🏆', B('إنجازاتي', 'Progress')]].map(function(x){
-      return '<a href="' + x[0] + '"><span aria-hidden="true">' + x[1] + '</span>' + esc(x[2]) + '</a>';
-    }).join('') + '<button type="button" data-bsearch><span aria-hidden="true">🔍</span>' + esc(B('بحث', 'Search')) + '</button>';
+    bar.innerHTML = [['#journey', B('اليوم', 'Today')], ['review.html', B('مراجعتي', 'Review')], ['progress.html', B('إنجازاتي', 'Progress')]].map(function(x){
+      return '<a href="' + x[0] + '">' + esc(x[1]) + '</a>';
+    }).join('') + '<button type="button" data-bsearch>' + esc(B('بحث', 'Search')) + '</button>';
     bar.querySelector('[data-bsearch]').addEventListener('click', function(){ if(S.openSearch) S.openSearch(); });
     document.body.appendChild(bar);
     document.body.classList.add('has-bbar');

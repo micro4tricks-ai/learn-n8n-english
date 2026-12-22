@@ -15,7 +15,7 @@
       '<button type="button" class="cat-tab" id="flashPrev">' + B('السابق', 'Previous') + '</button><button type="button" class="cat-tab know" id="flashKnow"></button>' +
       '<button type="button" class="cat-tab" id="flashNext"></button><button type="button" class="cat-tab" id="flashShuffle">' + B('اخلط الترتيب', 'Shuffle') + '</button></div>' +
       '<div class="flash-meta" id="flashMeta"></div></div>' +
-      '<div id="listBox"><h3 class="sub-h">' + B('🎯 مصطلحات اليوم أو الأسبوع المفتوح', '🎯 Terms for the day or week you have open') + '</h3><p class="sub-note" id="focusLabel"></p>' +
+      '<div id="listBox"><h3 class="sub-h">' + B('مصطلحات اليوم أو الأسبوع المفتوح', 'Terms for the day or week you have open') + '</h3><p class="sub-note" id="focusLabel"></p>' +
       '<div class="vocab-grid" id="focusGrid" style="margin-bottom:22px;"></div></div>' +
       '<div class="progress-bar"><div class="progress-fill" id="vocabFill"></div></div><div class="progress-txt" id="vocabTxt"></div>' +
       '<div class="lib-tools" style="margin-top:12px;"><label class="lib-search" for="termSearch"><span>' + B('ابحث في المصطلحات:', 'Search terms:') + '</span>' +
@@ -266,7 +266,7 @@
         '<div class="ex-body"><div class="flow">' + flow + '</div>' +
         '<ol>' + x.steps.map(function(s){ return '<li>' + fmt(s) + '</li>'; }).join('') + '</ol>' +
         '<div class="phrase-card"><div class="row"><div class="u">' + SITE.B('الكود / الـ Expression المهم', 'The key code / expression') + '</div><button type="button" class="copy-btn">' + SITE.B('نسخ', 'Copy') + '</button></div><pre class="code" tabindex="0">' + esc(x.code) + '</pre></div>' +
-        '<div class="ex-tip">💡 ' + fmt(x.tip) + '</div></div>';
+        '<div class="ex-tip">' + fmt(x.tip) + '</div></div>';
       d.querySelector('.copy-btn').addEventListener('click', function(e){ copyText(x.code, e.currentTarget); });
       g.appendChild(d);
     });

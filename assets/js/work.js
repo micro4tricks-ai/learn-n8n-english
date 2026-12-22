@@ -86,7 +86,7 @@
       if(!m || body.childNodes.length) return;
       var lines = m.d || [];
       body.innerHTML = '<div class="md-body">' + S.md(m.body) + '</div>' +
-        '<h3 class="wk-h">💬 ' + esc(B('الحوار', 'The dialogue')) + '</h3>' +
+        '<h3 class="wk-h">' + esc(B('الحوار', 'The dialogue')) + '</h3>' +
         (S.canSpeak ? '<div class="jr-actions"><button type="button" class="ghost-btn" data-play>▶ ' + esc(B('استمع إلى الحوار كله', 'Play the whole dialogue')) + '</button>' +
           '<button type="button" class="ghost-btn" data-stop>■ ' + esc(B('أوقف', 'Stop')) + '</button></div>' : '') +
         // a chat: the first speaker on one side, everyone else on the other, each with their initial
@@ -95,10 +95,10 @@
           return '<li data-line="' + k + '" class="wk-' + side + '"><span class="wk-av" aria-hidden="true">' + esc(l[0].charAt(0)) + '</span>' +
             '<div class="wk-bubble"><b class="wk-who">' + esc(l[0]) + '</b> <span class="wk-en">' + esc(l[1]) + '</span> ' + speakBtn(l[1]) + arabicNote(l[2]) + '</div></li>';
         }).join('') + '</ol>' +
-        (m.ph && m.ph.length ? '<h3 class="wk-h">🧩 ' + esc(B('جمل تأخذها معك', 'Phrases to keep')) + '</h3><ul class="wk-phrases">' + m.ph.map(function(p){
+        (m.ph && m.ph.length ? '<h3 class="wk-h">' + esc(B('جمل تأخذها معك', 'Phrases to keep')) + '</h3><ul class="wk-phrases">' + m.ph.map(function(p){
           return '<li><span class="wk-en" dir="ltr">' + esc(p[0]) + '</span> ' + speakBtn(p[0]) + arabicNote(p[1]) + '</li>';
         }).join('') + '</ul>' : '') +
-        '<h3 class="wk-h">✅ ' + esc(B('اختبار الموديول', 'Module quiz')) + '</h3><p class="sub-note">' +
+        '<h3 class="wk-h">' + esc(B('اختبار الموديول', 'Module quiz')) + '</h3><p class="sub-note">' +
         esc(B('أجب عن الكل. إن حصلت على ' + Math.round(PASS * 100) + '% أو أكثر يُعلَّم الموديول مكتملاً.', 'Answer them all. ' + Math.round(PASS * 100) + '% or more marks the module as done.')) + '</p><div class="wk-quiz"></div>';
       var qs = questions(m);
       quiz(body.querySelector('.wk-quiz'), qs, function(score){
@@ -156,7 +156,7 @@
         var d = doneOf('work-exam:' + lv.id), n = bank(lv.id).length;
         return '<div class="md-card wk-exam"><h3>' + esc(L(lv.t)) + '</h3><p class="sub-note">' + esc(B(EXAM_N + ' سؤال عشوائي من ' + n + ' سؤال في الموديولات. النجاح ' + Math.round(PASS * 100) + '%.',
           EXAM_N + ' random questions out of the ' + n + ' in the modules. Pass mark ' + Math.round(PASS * 100) + '%.')) + '</p>' +
-          (d ? '<p class="wk-pass">🏅 ' + esc(B('اجتزت هذا الامتحان: ' + d.s + ' من ' + d.n + ' (' + d.day + ')', 'You passed this exam: ' + d.s + ' of ' + d.n + ' (' + d.day + ')')) + '</p>' : '') +
+          (d ? '<p class="wk-pass">' + esc(B('اجتزت هذا الامتحان: ' + d.s + ' من ' + d.n + ' (' + d.day + ')', 'You passed this exam: ' + d.s + ' of ' + d.n + ' (' + d.day + ')')) + '</p>' : '') +
           '<button type="button" class="link-btn" data-start="' + esc(lv.id) + '">' + esc(B(d ? 'أعد الامتحان' : 'ابدأ الامتحان', d ? 'Take it again' : 'Start the exam')) + '</button></div>';
       }).join('');
     }

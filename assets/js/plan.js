@@ -15,10 +15,10 @@
 
   var P = S.plan = {};
   P.TRACKS = [
-    { id: 'n8n', href: 'n8n.html', icon: '⚙️', t: ['رحلة n8n', 'The n8n journey'] },
-    { id: 'python', href: 'python.html', icon: '🐍', t: ['رحلة بايثون', 'The Python journey'] },
-    { id: 'js', href: 'js.html', icon: '🟨', t: ['رحلة جافاسكريبت', 'The JavaScript journey'] },
-    { id: 'english', href: 'english.html', icon: '🔤', t: ['إنجليزية المبرمج', 'English for developers'] }
+    { id: 'n8n', href: 'n8n.html', t: ['رحلة n8n', 'The n8n journey'] },
+    { id: 'python', href: 'python.html', t: ['رحلة بايثون', 'The Python journey'] },
+    { id: 'js', href: 'js.html', t: ['رحلة جافاسكريبت', 'The JavaScript journey'] },
+    { id: 'english', href: 'english.html', t: ['إنجليزية المبرمج', 'English for developers'] }
   ];
   P.track = function(id){ return P.TRACKS.filter(function(t){ return t.id === id; })[0]; };
 
@@ -107,7 +107,7 @@
       '<p>' + esc(B('اختر الساعة وأضف إلى تقويمك موعداً يتكرر كل يوم، وسيذكّرك التقويم بموعد المذاكرة على هاتفك.',
         'Pick a time and add an event that repeats every day to your calendar; the calendar then reminds you on your phone when it is time to study.')) + '</p>' +
       '<label for="remindAt">' + esc(B('الساعة', 'Time')) + '</label><input id="remindAt" class="acct-in" type="time" value="' + esc(t) + '" dir="ltr">' +
-      '<div class="acct-row"><a class="link-btn" data-gcal target="_blank" rel="noopener" href="' + esc(googleUrl(t)) + '">📅 ' + esc(B('أضفه إلى Google Calendar', 'Add to Google Calendar')) + '</a>' +
+      '<div class="acct-row"><a class="link-btn" data-gcal target="_blank" rel="noopener" href="' + esc(googleUrl(t)) + '">' + esc(B('أضفه إلى Google Calendar', 'Add to Google Calendar')) + '</a>' +
       ('<button type="button" class="ghost-btn" data-remind>⬇️ ' + esc(B('ملف لأي تقويم (.ics)', 'File for any calendar (.ics)')) + '</button>') + '</div>' +
       '<p class="sub-note">' + esc(B('مدته على قدر هدفك اليومي (' + P.goal() + ' دقيقة). يُفتح الملف في Outlook وتقويم iPhone وغيرهما. لإلغائه احذفه من التقويم.', 'It lasts as long as your daily goal (' + P.goal() + ' min). The file opens in Outlook, the iPhone calendar and others. To stop it, delete it from your calendar.')) + '</p>');
     var input = d.querySelector('#remindAt'), g = d.querySelector('[data-gcal]');
@@ -128,7 +128,7 @@
   // ---------- today's goal (a bar shown on the home and the journey pages) ----------
   function goalHtml(){
     var m = P.minutes(), g = P.goal(), pct = Math.min(100, Math.round(m / g * 100)), pace = P.pace();
-    return '<div class="goal-row"><span class="goal-t">🎯 ' + esc(B('هدف اليوم', "Today's goal")) + '</span>' +
+    return '<div class="goal-row"><span class="goal-t">' + esc(B('هدف اليوم', "Today's goal")) + '</span>' +
       '<span class="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + g + '" aria-valuenow="' + Math.min(m, g) + '" aria-label="' + esc(B('دقائق المذاكرة اليوم', 'Study minutes today')) + '"><span style="width:' + pct + '%"></span></span>' +
       '<span class="goal-n"><bdi dir="ltr">' + m + ' / ' + g + '</bdi> ' + esc(B('دقيقة', 'min')) + '</span>' + (m >= g ? '<span class="goal-ok">✓ ' + esc(B('حققت هدفك', 'Goal reached')) + '</span>' : '') + '</div>' +
       '<div class="goal-tools"><label class="pace-pick"><span>' + esc(B('سرعتك:', 'Your pace:')) + '</span><select data-pace>' + Object.keys(P.PACES).map(function(k){
@@ -136,8 +136,8 @@
       }).join('') + '</select></label>' +
       '<span class="sub-note goal-eta">' + esc(B('بهذه السرعة تنتهي الرحلة في نحو ' + P.arMonths(P.months()) + (P.sessions() > 1 ? '، ويستغرق اليوم الواحد من الرحلة نحو ' + P.sessions() + ' جلسة' : ''),
         'At this pace a journey takes about ' + P.months() + ' months' + (P.sessions() > 1 ? ', and one journey day takes about ' + P.sessions() + ' sessions' : ''))) + '</span>' +
-      '<button type="button" class="ghost-btn" data-remindme>📅 ' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button>' +
-      '<a class="ghost-btn" ' + S.pageAttrs('progress.html') + '>🏆 ' + esc(B('إنجازاتي', 'My achievements')) + '</a></div>';
+      '<button type="button" class="ghost-btn" data-remindme>' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button>' +
+      '<a class="ghost-btn" ' + S.pageAttrs('progress.html') + '>' + esc(B('إنجازاتي', 'My achievements')) + '</a></div>';
   }
   function paintGoal(){ document.querySelectorAll('.goal-box').forEach(function(b){ if(!b.contains(document.activeElement)) b.innerHTML = goalHtml(); }); }
   P.paintGoal = paintGoal;
@@ -178,7 +178,7 @@
       var st = J.stats ? J.stats() : { days: 0 }, fresh = !P.summary(id).started && !st.days;
       document.body.classList.toggle('fresh-start', fresh);
       if(fresh){
-        box.innerHTML = '<div class="first-day"><b>👋 ' + esc(B('أول مرة هنا؟ ابدأ بيومك الأول', 'New here? Start with your first day')) + '</b>' +
+        box.innerHTML = '<div class="first-day"><b>' + esc(B('أول مرة هنا؟ ابدأ بيومك الأول', 'New here? Start with your first day')) + '</b>' +
           '<p>' + esc(B('كل يوم فيه شرح قصير وتطبيق واختبار صغير. يستغرق اليوم الأول نحو 30 إلى 45 دقيقة، ويُحفظ تقدمك تلقائياً في المتصفح. اختر السرعة التي تناسبك، ويمكنك تغييرها في أي وقت.',
             'Every day has a short lesson, practice and a small quiz. The first day takes about 30 to 45 minutes, and your progress is saved in the browser by itself. Pick a pace that suits you; you can change it any time.')) + '</p>' +
           '<div class="pace-cards" role="radiogroup" aria-label="' + esc(B('السرعة', 'Pace')) + '">' + Object.keys(P.PACES).map(function(k){
@@ -191,7 +191,7 @@
           '<p class="sub-note">' + esc(B('خطّط لأسبوع راحة ومراجعة بعد كل 6 أسابيع. وعند نهاية الشهر 3 والشهر 6 محطتا خروج، لكل منهما شارة ومشروع مقترح.',
             'Plan a rest and review week after every 6 weeks. The ends of month 3 and month 6 are exit points, each with a badge and a suggested project.')) + '</p>' +
           '<div class="acct-row"><button type="button" class="link-btn" data-firstday>▶ ' + esc(B('ابدأ اليوم الأول', 'Start day one')) + '</button>' +
-          '<button type="button" class="ghost-btn" data-remindme>📅 ' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button></div></div>';
+          '<button type="button" class="ghost-btn" data-remindme>' + esc(B('ذكّرني كل يوم', 'Remind me daily')) + '</button></div></div>';
       }else box.innerHTML = '<div class="goal-box">' + goalHtml() + '</div>';
     }
     box.addEventListener('click', function(e){
@@ -213,7 +213,7 @@
     if(!S.heatmap) return '';
     var hm = S.heatmap(12);
     return '<div class="home-heat"><div class="home-heat-h"><b>' + esc(B('أيام مذاكرتك', 'Your study days')) + '</b><span>' +
-      esc(B('🔥 ' + S.streak() + ' يوم متتالي · ' + hm.studied + ' يوم في آخر 12 أسبوع', '🔥 ' + S.streak() + '-day streak · ' + hm.studied + ' days in the last 12 weeks')) + '</span>' +
+      esc(B('' + S.streak() + ' يوم متتالي · ' + hm.studied + ' يوم في آخر 12 أسبوع', '' + S.streak() + '-day streak · ' + hm.studied + ' days in the last 12 weeks')) + '</span>' +
       '<a href="review.html#stats">' + esc(B('كل الإحصائيات', 'All stats')) + '</a></div><div class="home-heat-map">' + hm.html + '</div></div>';
   }
   // where n8n.html and english.html had their «languages and skills» section: links to the other journeys
@@ -227,12 +227,12 @@
       english: ['لقراءة الأخطاء والتوثيق، والكتابة والكلام في العمل.', 'To read errors and documentation, and to write and speak at work.']
     };
     var title = B('رحلات أخرى', 'Other journeys');
-    sec.innerHTML = '<h2><span class="n">' + esc(sec.getAttribute('data-num')) + '</span> ' + esc(title) + '</h2>' +
+    sec.innerHTML = '<h2>' + esc(title) + '</h2>' +
       '<p class="section-desc">' + esc(B('كل لغة ومهارة لها رحلة كاملة يوماً بيوم. ابدأ ما تحتاج إليه حين تحتاج إليه.', 'Each language and skill has a full day-by-day journey. Start the one you need when you need it.')) + '</p>' +
       '<div class="track-grid">' + P.TRACKS.filter(function(t){ return t.id !== sec.getAttribute('data-journeys'); }).map(function(t){
-        return '<a class="track-card journey-link" href="' + t.href + '"><span class="track-name"><span aria-hidden="true">' + t.icon + '</span> ' + esc(B(t.t[0], t.t[1])) + '</span><p class="track-why">' + esc(B(why[t.id][0], why[t.id][1])) + '</p></a>';
+        return '<a class="track-card journey-link" href="' + t.href + '"><span class="track-name">' + esc(B(t.t[0], t.t[1])) + '</span><p class="track-why">' + esc(B(why[t.id][0], why[t.id][1])) + '</p></a>';
       }).join('') + '</div>' + (sec.getAttribute('data-journeys') === 'english' ?
-        '<p><a class="link-btn" href="' + sheetsHref('english') + '">📄 ' + esc(B('ملخصات الإنجليزية للطباعة', 'Printable English cheat sheets')) + '</a></p>' : '');
+        '<p><a class="link-btn" href="' + sheetsHref('english') + '">' + esc(B('ملخصات الإنجليزية للطباعة', 'Printable English cheat sheets')) + '</a></p>' : '');
     var link = document.querySelector('a[data-journeys-link]');
     if(link) link.textContent = title;
   }
@@ -243,15 +243,15 @@
   function sheetLinks(){
     var sec = document.querySelector('section[data-sheets]');
     if(!sec) return;
-    sec.innerHTML = '<h2><span class="n">' + esc(sec.getAttribute('data-num')) + '</span> ' + esc(B('مرجع سريع', 'Quick reference')) + '</h2>' +
+    sec.innerHTML = '<h2>' + esc(B('مرجع سريع', 'Quick reference')) + '</h2>' +
       '<p class="section-desc">' + esc(B('أكواد وأوامر جاهزة للنسخ لكل لغة، ودوال n8n ومتغيراته والتواريخ، مع باقي الملخصات في صفحة واحدة.', 'Ready snippets to copy for every language, n8n functions, variables and dates, with the other cheat sheets on one page.')) + '</p>' +
-      '<p><a class="link-btn" href="' + sheetsHref(sec.getAttribute('data-sheets')) + '">📄 ' + esc(B('افتح ملخصات n8n', 'Open the n8n cheat sheets')) + '</a></p>';
+      '<p><a class="link-btn" href="' + sheetsHref(sec.getAttribute('data-sheets')) + '">' + esc(B('افتح ملخصات n8n', 'Open the n8n cheat sheets')) + '</a></p>';
   }
   sheetLinks();
 
   // the suggested order of the four journeys, and why
   function pathBlock(){
-    var tools = document.querySelector('.tools-h');
+    var tools = document.querySelector('.how');
     if(!tools) return;
     var steps = [
       ['n8n.html', 'n8n', 'تبدأ بنتيجة عملية سريعة، وتفهم فكرة الأتمتة بأقل قدر من الكود.', 'A quick practical result: you learn what automation is with very little code.'],
@@ -280,7 +280,7 @@
     if(list.length){
       h += '<div class="resume-list">' + list.map(function(s, i){
         var t = P.track(s.id);
-        return '<a class="resume-card' + (i === 0 ? ' main' : '') + '" data-track="' + esc(s.id) + '" href="' + esc(P.resumeHref(s)) + '"><span class="ri" aria-hidden="true">' + t.icon + '</span>' +
+        return '<a class="resume-card' + (i === 0 ? ' main' : '') + '" data-track="' + esc(s.id) + '" href="' + esc(P.resumeHref(s)) + '">' +
           '<span class="rt"><b>' + esc(i === 0 ? B('تابع من حيث توقفت', 'Continue where you stopped') : B(t.t[0], t.t[1])) + '</b>' +
           '<span>' + esc((i === 0 ? B(t.t[0], t.t[1]) + ' · ' : '') + B('الأسبوع ' + s.week + ' · اليوم ' + s.day + ' · اجتزت ' + s.weeks + ' من 48 أسبوع', 'Week ' + s.week + ' · day ' + s.day + ' · ' + s.weeks + ' of 48 weeks passed')) + '</span></span>' +
           '<span class="go" aria-hidden="true">' + B('←', '→') + '</span></a>';
@@ -288,7 +288,7 @@
         '<p class="sub-note home-quiz-again"><button type="button" class="link-like" data-quiz>' + esc(B('تريد أن تبدأ رحلة أخرى؟ اعرف أيها يناسبك', 'Starting another journey? Find the one that fits you')) + '</button></p>';
     }else{
       h += '<div class="quiz-cta"><div><b>' + esc(B('لا تعرف من أين تبدأ؟', 'Not sure where to start?')) + '</b><span>' + esc(B('أجب عن 4 أسئلة (دقيقة واحدة) ونخبرك بأي رحلة تبدأ وبأي سرعة.', 'Answer 4 questions (one minute) and we tell you which journey to start and at what pace.')) + '</span></div>' +
-        '<button type="button" class="link-btn" data-quiz>🧭 ' + esc(B('ساعدني على الاختيار', 'Help me choose')) + '</button></div>';
+        '<button type="button" class="link-btn" data-quiz>' + esc(B('ساعدني على الاختيار', 'Help me choose')) + '</button></div>';
     }
     el.innerHTML = h;
     el.addEventListener('click', function(e){ if(e.target.closest('[data-quiz]')) quiz(); });
@@ -296,10 +296,10 @@
 
   var QUIZ = [
     { k: 'goal', q: ['ما الذي تريد الوصول إليه؟', 'What do you want to reach?'], o: [
-      ['n8n', '⚙️ أتمتة عملي وربط البرامج ببعضها بأقل قدر من الكود', '⚙️ Automate my work and connect apps with little code'],
-      ['python', '🐍 كتابة سكربتات وأدوات والعمل على الملفات والبيانات', '🐍 Write scripts and tools, and work with files and data'],
-      ['js', '🟨 إنشاء صفحات ونماذج وأتمتة المتصفح', '🟨 Build pages and forms, and automate the browser'],
-      ['english', '🔤 فهم إنجليزية العمل وكتابتها والتحدث بها', '🔤 Read, write and speak work English']] },
+      ['n8n', 'أتمتة عملي وربط البرامج ببعضها بأقل قدر من الكود', 'Automate my work and connect apps with little code'],
+      ['python', 'كتابة سكربتات وأدوات والعمل على الملفات والبيانات', 'Write scripts and tools, and work with files and data'],
+      ['js', 'إنشاء صفحات ونماذج وأتمتة المتصفح', 'Build pages and forms, and automate the browser'],
+      ['english', 'فهم إنجليزية العمل وكتابتها والتحدث بها', 'Read, write and speak work English']] },
     { k: 'code', q: ['ما خبرتك في البرمجة؟', 'Your coding experience?'], o: [
       ['0', 'لا خبرة بعد', 'None yet'], ['1', 'جربت بعض الأساسيات', 'I tried some basics'], ['2', 'أكتب الكود بارتياح', 'I write code comfortably']] },
     { k: 'en', q: ['ما مستواك في الإنجليزية؟', 'Your English?'], o: [
@@ -326,7 +326,7 @@
         if(ans.goal === 'english' && ans.code !== '0') tips.push(B('ركّز على أقسام قراءة الأخطاء والتوثيق، وجرّب «تدريب الكلام» مرتين في الأسبوع.', 'Focus on reading errors and documentation, and try «Speaking practice» twice a week.'));
         tips.push(B('راجع 10 دقائق كل يوم في «مراجعتي» كي لا تنسى ما تعلمته.', 'Review for 10 minutes a day in «My review» so you keep what you learned.'));
         d = S.dialog('quizDlg', B('رحلتك المقترحة', 'Your suggested journey'),
-          '<div class="quiz-res"><span class="ri" aria-hidden="true">' + t.icon + '</span><div><b>' + esc(B(t.t[0], t.t[1])) + '</b><span>' + esc(B('بسرعة «' + P.PACES[pace].t[0] + '» (' + P.PACES[pace].d[0] + '): حوالي ' + P.arMonths(P.months(pace)), 'At a «' + P.PACES[pace].t[1] + '» pace (' + P.PACES[pace].d[1] + '): about ' + P.months(pace) + ' months')) + '</span></div></div>' +
+          '<div class="quiz-res"><div><b>' + esc(B(t.t[0], t.t[1])) + '</b><span>' + esc(B('بسرعة «' + P.PACES[pace].t[0] + '» (' + P.PACES[pace].d[0] + '): حوالي ' + P.arMonths(P.months(pace)), 'At a «' + P.PACES[pace].t[1] + '» pace (' + P.PACES[pace].d[1] + '): about ' + P.months(pace) + ' months')) + '</span></div></div>' +
           '<ul class="quiz-tips">' + tips.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
           '<div class="acct-row"><a class="link-btn" data-qgo href="' + t.href + '#journey">▶ ' + esc(B('ابدأ ' + t.t[0], 'Start ' + t.t[1])) + '</a><button type="button" class="ghost-btn" data-qagain>' + esc(B('أجب مرة أخرى', 'Answer again')) + '</button></div>');
         put('site_quiz', { goal: ans.goal, code: ans.code, en: ans.en, time: ans.time, at: Date.now() });

@@ -67,8 +67,8 @@
       if(st.res){ var m = match(s.en, st.res.text); h += m.shown.map(function(w, i){ return '<span class="' + (m.marks[i] ? 'w-ok' : 'w-miss') + '">' + esc(w) + '</span>'; }).join(' '); }
       else h += esc(s.en);
       h += '</div>' + ar(s) +
-        '<div class="jr-actions"><button type="button" class="ghost-btn" data-say>🔊 ' + esc(B('استمع', 'Listen')) + '</button><button type="button" class="ghost-btn" data-slow>🐢 ' + esc(B('أبطأ', 'Slower')) + '</button>' +
-        (Rec ? '<button type="button" class="link-btn' + (st.listening ? ' rec-on' : '') + '" data-rec>' + (st.listening ? '⏺ ' + esc(B('أسمعك… اضغط عندما تنتهي', 'Listening… press when done')) : '🎙 ' + esc(B('قلها', 'Say it'))) + '</button>' : '') + '</div>';
+        '<div class="jr-actions"><button type="button" class="ghost-btn" data-say>' + esc(B('استمع', 'Listen')) + '</button><button type="button" class="ghost-btn" data-slow>' + esc(B('أبطأ', 'Slower')) + '</button>' +
+        (Rec ? '<button type="button" class="link-btn' + (st.listening ? ' rec-on' : '') + '" data-rec>' + (st.listening ? '' + esc(B('أسمعك… اضغط عندما تنتهي', 'Listening… press when done')) : '' + esc(B('قلها', 'Say it'))) + '</button>' : '') + '</div>';
       if(!Rec) h += '<p class="lock-note">' + esc(B('لا يدعم هذا المتصفح التعرّف على الكلام. افتح الصفحة على Chrome أو Edge أو Safari، أو استخدم الـ Shadowing أدناه وقارن بأذنك.', 'This browser does not support speech recognition. Open the page in Chrome, Edge or Safari, or use shadowing below and compare by ear.')) + '</p>';
       if(st.res){
         var mm = match(s.en, st.res.text);
@@ -136,9 +136,9 @@
       el.innerHTML = lvTabs(st) + '<div class="md-card sp-card"><div class="sp-sent" dir="ltr" lang="en">' + esc(s.en) + '</div>' + ar(s) +
         '<ol class="sp-steps"><li>' + esc(B('استمع إلى الجملة مرة وأنت تقرأ.', 'Listen once while you read.')) + '</li><li>' + esc(B('استمع إليها مرة أخرى وقلها معه في الوقت نفسه.', 'Listen again and say it along with the voice.')) + '</li><li>' + esc(B('سجّل نفسك وقارن بالأصل.', 'Record yourself and compare with the original.')) + '</li></ol>' +
         '<label class="lib-filter"><span>' + esc(B('السرعة:', 'Speed:')) + '</span><input type="range" min="0.6" max="1.2" step="0.1" value="' + st.rate + '" data-rate> <b dir="ltr">' + st.rate.toFixed(1) + '×</b></label>' +
-        '<div class="jr-actions"><button type="button" class="ghost-btn" data-play>🔊 ' + esc(B('استمع', 'Listen')) + '</button>' +
-        (canRec ? '<button type="button" class="link-btn' + (recording ? ' rec-on' : '') + '" data-record>' + (recording ? '⏹ ' + esc(B('أوقف التسجيل', 'Stop recording')) : '⏺ ' + esc(B('سجّل نفسك', 'Record yourself'))) + '</button>' : '') +
-        (recUrl ? '<button type="button" class="ghost-btn" data-mine>▶ ' + esc(B('استمع إلى تسجيلك', 'Play your recording')) + '</button><button type="button" class="ghost-btn" data-both>🔁 ' + esc(B('الأصل وبعده تسجيلك', 'Original, then yours')) + '</button>' : '') +
+        '<div class="jr-actions"><button type="button" class="ghost-btn" data-play>' + esc(B('استمع', 'Listen')) + '</button>' +
+        (canRec ? '<button type="button" class="link-btn' + (recording ? ' rec-on' : '') + '" data-record>' + (recording ? '' + esc(B('أوقف التسجيل', 'Stop recording')) : '' + esc(B('سجّل نفسك', 'Record yourself'))) + '</button>' : '') +
+        (recUrl ? '<button type="button" class="ghost-btn" data-mine>▶ ' + esc(B('استمع إلى تسجيلك', 'Play your recording')) + '</button><button type="button" class="ghost-btn" data-both>' + esc(B('الأصل وبعده تسجيلك', 'Original, then yours')) + '</button>' : '') +
         '<button type="button" class="ghost-btn" data-rep>✓ ' + esc(B('اجتزتها', 'Done one')) + ' (' + st.reps + ')</button></div>' +
         (canRec ? '' : '<p class="sub-note">' + esc(B('التسجيل غير مدعوم هنا، لكن يمكنك التدرّب بالـ Shadowing من دونه.', 'Recording is not supported here, but you can shadow without it.')) + '</p>') +
         '<p class="acct-msg" role="alert">' + esc(st.err || '') + '</p></div>' + nav(p, st);
@@ -181,8 +181,8 @@
     var st = { lv: 'b', i: 0, res: null, typed: '' };
     function paint(){
       var p = picker(sec.sentences, st), s = p.cur, b = best(s.id);
-      var h = lvTabs(st) + '<div class="md-card sp-card"><div class="jr-actions"><button type="button" class="link-btn" data-say>🔊 ' + esc(B('استمع', 'Listen')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-slow>🐢 ' + esc(B('أبطأ', 'Slower')) + '</button><button type="button" class="ghost-btn" data-hint>💡 ' + esc(B('تلميح', 'Hint')) + '</button></div>' +
+      var h = lvTabs(st) + '<div class="md-card sp-card"><div class="jr-actions"><button type="button" class="link-btn" data-say>' + esc(B('استمع', 'Listen')) + '</button>' +
+        '<button type="button" class="ghost-btn" data-slow>' + esc(B('أبطأ', 'Slower')) + '</button><button type="button" class="ghost-btn" data-hint>' + esc(B('تلميح', 'Hint')) + '</button></div>' +
         (st.hint ? '<p class="sp-hint" dir="ltr">' + esc(s.en.split(/\s+/).map(function(w){ return w.charAt(0) + w.slice(1).replace(/[a-z]/gi, '_'); }).join(' ')) + '</p>' : '') +
         '<label class="lab-lbl">' + esc(B('اكتب ما سمعته:', 'Type what you heard:')) + '<textarea class="lab-code" rows="2" dir="ltr" lang="en" spellcheck="false" autocapitalize="off">' + esc(st.typed) + '</textarea></label>' +
         '<div class="jr-actions"><button type="button" class="link-btn" data-check>✓ ' + esc(B('تأكد', 'Check')) + '</button></div>';

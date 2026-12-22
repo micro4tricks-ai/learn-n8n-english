@@ -39,8 +39,7 @@
     if(info){
       // a page may name itself in full (`name`) and have a longer line under the heading (`sub`)
       document.title = info.name ? L(info.name) : L(info.title) + ' · ' + B('رحلة المبرمج', 'Developer Journey');
-      if(head) head.innerHTML = '<div><span class="brand-tag mono">learn/' + esc(page) + (info.tag ? ' ' + esc(info.tag) : '') + '</span>' +
-        '<h1>' + esc(info.icon || '') + ' ' + esc(L(info.h1 || info.title)) + '</h1>' + (info.sub || info.desc ? '<p class="sub">' + esc(L(info.sub || info.desc)) + '</p>' : '') + '</div>' +
+      if(head) head.innerHTML = '<div><h1>' + esc(L(info.h1 || info.title)) + '</h1>' + (info.sub || info.desc ? '<p class="sub">' + esc(L(info.sub || info.desc)) + '</p>' : '') + '</div>' +
         '<div class="stat-cards" id="pageStats"></div>';
     }
     if(nav) nav.innerHTML = secs.map(function(s){ return '<a href="#' + s.id + '">' + esc(L(s.nav || s.title)) + '</a>'; }).join('');
@@ -48,7 +47,7 @@
       var el = document.createElement('section');
       el.id = s.id;
       if(i === 0 || s.open) el.setAttribute('data-open', '');
-      el.innerHTML = '<h2><span class="n">' + ('0' + (i + 1)).slice(-2) + '</span> ' + esc(L(s.title)) + '</h2>' +
+      el.innerHTML = '<h2>' + esc(L(s.title)) + '</h2>' +
         (s.desc ? '<div class="section-desc">' + S.md(s.desc) + '</div>' : '') + '<div class="sec-body"></div>';
       main.appendChild(el);
       var fn = types[s.type];
@@ -135,7 +134,7 @@
             (names.length ? '<span class="sub-note">' + esc(B('املأ الخانات ليمتلئ البرومبت تلقائياً قبل النسخ.', 'Fill the boxes and the text updates before you copy.')) + '</span>' : '') + '</div>';
         }
       }
-      if(it.tip) h += '<div class="ex-tip">💡 ' + S.inline(it.tip) + '</div>';
+      if(it.tip) h += '<div class="ex-tip">' + S.inline(it.tip) + '</div>';
       if(it.bad) h += '<details class="ans"><summary>' + esc(B('قارن: نسخة ضعيفة من نفس الطلب', 'Compare: a weak version of the same request')) + '</summary><pre tabindex="0" class="md-code weak" dir="ltr"><code>' + esc(L(it.bad)) + '</code></pre>' +
         (it.badWhy ? '<p class="sub-note">' + S.inline(it.badWhy) + '</p>' : '') + '</details>';
       if(it.links) h += '<div class="md-links">' + it.links.map(function(l){ return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.t)) + ' ↗</a>'; }).join('') + '</div>';
@@ -191,7 +190,7 @@
         '<div class="lesson-list">' + sec.items.map(function(it, i){
           var d = done(it);
           return '<details class="md-card lesson' + (d ? ' done' : '') + '" data-id="' + esc(it.id) + '"><summary><span class="ln">' + (i + 1) + '</span><span class="lt">' + esc(L(it.t)) + '</span>' +
-            (it.min ? '<span class="tag">⏱ ' + it.min + B(' دقيقة', ' min') + '</span>' : '') + (d ? '<span class="ok">✓</span>' : '') + '</summary>' +
+            (it.min ? '<span class="tag">' + it.min + B(' دقيقة', ' min') + '</span>' : '') + (d ? '<span class="ok">✓</span>' : '') + '</summary>' +
             '<div class="md-body">' + S.md(it.body) + '</div>' +
             (it.example ? '<pre tabindex="0" class="md-code" dir="ltr"><code>' + esc(L(it.example)) + '</code></pre>' : '') +
             (it['try'] ? '<div class="challenge"><b>' + esc(B('جرّب بنفسك:', 'Try it:')) + '</b> ' + S.md(it['try']) + '</div>' : '') +
@@ -218,14 +217,13 @@
   // ---------- sheets ----------
   // the track pages keep a section that points at their sheets
   X.type('sheetlink', function(el, sec){
-    el.innerHTML = '<p><a class="link-btn" href="sheets.html#sheets?f=' + sec.track + '">📄 ' + esc(B('افتح الملخصات في صفحة واحدة للطباعة', 'Open the printable cheat sheets')) + '</a></p>';
+    el.innerHTML = '<p><a class="link-btn" href="sheets.html#sheets?f=' + sec.track + '">' + esc(B('افتح الملخصات في صفحة واحدة للطباعة', 'Open the printable cheat sheets')) + '</a></p>';
   });
   // on n8n.html and english.html, plan.js writes these two sections itself: the links to the other journeys
   // and to the cheat sheets. Both are marked `eager`, so their marks are there when plan.js runs.
   function mark(el, attr, track){
     var s = el.parentNode;
     s.setAttribute(attr, track);
-    s.setAttribute('data-num', s.querySelector('h2 .n').textContent);
   }
   X.type('journeys', function(el, sec){ mark(el, 'data-journeys', sec.track); });
   X.type('sheetsref', function(el, sec){ mark(el, 'data-sheets', sec.track); });
@@ -262,8 +260,8 @@
         '<div class="cat-tabs no-print">' + shown().map(function(s){
         return '<button type="button" class="cat-tab' + (s.id === tab ? ' active' : '') + '" data-sheet="' + s.id + '">' + esc(L(s.t)) + '</button>';
       }).join('') + '</div>' +
-        '<div class="jr-actions no-print"><button type="button" class="link-btn" data-print>🖨 ' + B('اطبع هذا الملخص', 'Print this sheet') + '</button>' +
-        '<button type="button" class="ghost-btn" data-printall>🖨 ' + B('اطبع كل الملخصات', 'Print every sheet') + '</button></div>' +
+        '<div class="jr-actions no-print"><button type="button" class="link-btn" data-print>' + B('اطبع هذا الملخص', 'Print this sheet') + '</button>' +
+        '<button type="button" class="ghost-btn" data-printall>' + B('اطبع كل الملخصات', 'Print every sheet') + '</button></div>' +
         shown().map(function(s){ return sheet(s, s.id === tab); }).join('');
     }
     function sheet(s, on){

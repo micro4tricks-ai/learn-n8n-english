@@ -7,9 +7,10 @@
   var PAGES = S.pages, here = S.here;
   var GROUPS = window.SITE_GROUPS || [];
   function item(p){
-    return '<a role="listitem" href="' + p.href + '"' + (p.href === here ? ' aria-current="page"' : '') + '><span aria-hidden="true">' + p.icon + '</span> ' + S.esc(S.L(p.title)) + '</a>';
+    return '<a role="listitem" href="' + p.href + '"' + (p.href === here ? ' aria-current="page"' : '') + '>' + S.esc(S.L(p.title)) + '</a>';
   }
   var openSearch = S.openSearch;
+  var SEARCH_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>';
   var installEvt = null;
 
   function buildNav(){
@@ -35,7 +36,7 @@
       var cur = list.some(function(p){ return p.href === here; });
       d.innerHTML = '<summary' + (cur ? ' class="cur"' : '') + '>' + S.esc(S.L(g.title)) + '<span aria-hidden="true"> ▾</span></summary><div class="more-list" role="list">' +
         list.map(function(p){ return item(p); }).join('') +
-        (g.id === 'mine' ? '<a role="listitem" href="review.html#backup"><span aria-hidden="true">💾</span> ' + S.esc(S.B('نسخة احتياطية', 'Backup')) + '</a>' : '') + '</div>';
+        (g.id === 'mine' ? '<a role="listitem" href="review.html#backup">' + S.esc(S.B('نسخة احتياطية', 'Backup')) + '</a>' : '') + '</div>';
       links.insertBefore(d, lang);
       menus.push(d);
     });
@@ -74,7 +75,7 @@
     sb.className = 'search-btn';
     sb.setAttribute('aria-label', S.B('ابحث في الموقع كله', 'Search the whole site'));
     sb.title = S.B('ابحث في الموقع كله (Ctrl+K)', 'Search the whole site (Ctrl+K)');
-    sb.innerHTML = '<span aria-hidden="true">🔍</span><span class="search-lbl">' + S.B('ابحث', 'Search') + '</span><kbd dir="ltr">Ctrl K</kbd>';
+    sb.innerHTML = SEARCH_ICON + '<span class="search-lbl">' + S.B('ابحث', 'Search') + '</span><kbd dir="ltr">Ctrl K</kbd>';
     sb.addEventListener('click', openSearch);
     links.insertBefore(sb, links.firstChild);
     // phone: one row (name, search, ☰) and the rest of the menu folds under ☰
@@ -84,7 +85,7 @@
     var ms = document.createElement('button');
     ms.type = 'button'; ms.className = 'search-mini';
     ms.setAttribute('aria-label', S.B('ابحث في الموقع كله', 'Search the whole site'));
-    ms.innerHTML = '<span aria-hidden="true">🔍</span>';
+    ms.innerHTML = SEARCH_ICON;
     ms.addEventListener('click', openSearch);
     var nt = document.createElement('button');
     nt.type = 'button'; nt.className = 'nav-toggle';
@@ -154,7 +155,7 @@
 
   // ---------- a track page's pointer to a view that covers all four journeys (errors.html, library.html) ----------
   // An older link to the track page (#errors?q=…) keeps its words: the pointer passes them on.
-  var VIEWS = { errors: ['⚠️ رسائل الأخطاء وحلولها', '⚠️ Error messages and fixes'], library: ['📚 مكتبة المصادر', '📚 The resource library'] };
+  var VIEWS = { errors: ['رسائل الأخطاء وحلولها', 'Error messages and fixes'], library: ['مكتبة المصادر', 'The resource library'] };
   S.viewLink = function(a, view, track){
     function set(p){ a.href = view + '.html#' + view + '?f=' + track + (p && p.q ? '&q=' + encodeURIComponent(p.q) : ''); }
     var h = S.hashParams();
@@ -191,7 +192,7 @@
   S.commentsOn = function(){ var g = CFG.giscus; return !!(g && g.repoId && g.categoryId); };
   S.commentsHtml = function(term, title){
     if(!S.commentsOn()) return '';
-    return '<details class="talk" data-term="' + S.esc(term) + '"><summary>💬 ' + S.esc(S.B('النقاش والأسئلة', 'Discussion and questions')) + (title ? ': ' + S.esc(title) : '') + '</summary>' +
+    return '<details class="talk" data-term="' + S.esc(term) + '"><summary>' + S.esc(S.B('النقاش والأسئلة', 'Discussion and questions')) + (title ? ': ' + S.esc(title) : '') + '</summary>' +
       '<p class="sub-note">' + S.esc(S.B('اسأل أو شارك حلّك أو أبلغ عن خطأ. التعليقات بحساب GitHub، وتُحفظ كـ Discussions في مستودع الموقع.', 'Ask, share your solution or report a mistake. Comments use a GitHub account and are kept as Discussions in the site repository.')) + '</p><div class="talk-box"></div></details>';
   };
   document.addEventListener('toggle', function(e){

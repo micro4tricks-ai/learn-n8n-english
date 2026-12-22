@@ -129,7 +129,7 @@
       }
       if(!cur){
         var c = counts();
-        h += '<div class="srs-card done"><p class="srs-front">🎉 ' + esc(B('أتممت مراجعة اليوم', "You're done for today")) + '</p><p class="sub-note">' +
+        h += '<div class="srs-card done"><p class="srs-front">' + esc(B('أتممت مراجعة اليوم', "You're done for today")) + '</p><p class="sub-note">' +
           esc(B('تنتظرك غداً ' + c.tomorrow + ' بطاقة. يمكنك زيادة عدد البطاقات الجديدة من الأعلى إن أردت المتابعة.', c.tomorrow + ' cards are waiting tomorrow. Raise the new cards a day above to keep going.')) + '</p></div>';
         el.innerHTML = h; return;
       }
@@ -152,7 +152,7 @@
           }).join('') + '</div>';
       }
       h += '<div class="jr-actions srs-sus"><button type="button" class="ghost-btn" data-sus="known">✓ ' + esc(B('أعرفها جيداً، لا تعرضها', 'I know this well, don\'t show it again')) + '</button>' +
-        '<button type="button" class="ghost-btn" data-sus="hold">⏸ ' + esc(B('علّق البطاقة', 'Suspend')) + '</button></div>';
+        '<button type="button" class="ghost-btn" data-sus="hold">' + esc(B('علّق البطاقة', 'Suspend')) + '</button></div>';
       el.innerHTML = h + '</div>';
       var f = el.querySelector(shown ? '[data-rate="3"]' : '[data-show]');
       if(f && el._focus){ f.focus(); }
@@ -382,18 +382,18 @@
     function paint(){
       var sw = 'serviceWorker' in navigator, ctl = sw && navigator.serviceWorker.controller;
       el.innerHTML = '<div class="learn-grid bk-grid">' +
-        '<div class="md-card"><p class="sub-note" data-storage></p><h3>💾 ' + esc(B('نسخة احتياطية', 'Backup')) + '</h3><p>' + esc(B('ملف JSON فيه تقدّمك في كل الرحلات والاختبارات والمراجعة ودفتر الأخطاء والمعمل وبرومبتاتك.', 'A JSON file with your progress in every journey, tests, review, mistakes, lab and your prompts.')) + '</p>' +
+        '<div class="md-card"><p class="sub-note" data-storage></p><h3>' + esc(B('نسخة احتياطية', 'Backup')) + '</h3><p>' + esc(B('ملف JSON فيه تقدّمك في كل الرحلات والاختبارات والمراجعة ودفتر الأخطاء والمعمل وبرومبتاتك.', 'A JSON file with your progress in every journey, tests, review, mistakes, lab and your prompts.')) + '</p>' +
         '<div class="jr-actions"><button type="button" class="link-btn" data-export>' + esc(B('نزّل النسخة', 'Download backup')) + '</button>' +
         '<label class="ghost-btn file-btn">' + esc(B('استعد نسخة…', 'Restore a backup…')) + '<input type="file" accept="application/json,.json" data-import hidden></label></div>' +
         (pending ? '<p class="lock-note">' + esc(B('سيستبدل هذا الملف التقدّم المحفوظ على هذا المتصفح (' + pending.n + ' عنصر، أُنشئ ' + pending.at + ').', 'This file will replace the progress in this browser (' + pending.n + ' items, made ' + pending.at + ').')) +
           '</p><div class="jr-actions"><button type="button" class="link-btn" data-restore>' + esc(B('نعم، استعدها', 'Yes, restore it')) + '</button><button type="button" class="ghost-btn" data-cancel>' + esc(B('إلغاء', 'Cancel')) + '</button></div>' : '') +
         '<p class="acct-msg" role="alert">' + esc(msg) + '</p></div>' +
-        '<div class="md-card"><h3>📴 ' + esc(B('بدون إنترنت', 'Offline')) + '</h3><p>' + esc(!sw ? B('لا يدعم هذا المتصفح الاستخدام بدون إنترنت.', 'This browser does not support offline use.') :
+        '<div class="md-card"><h3>' + esc(B('بدون إنترنت', 'Offline')) + '</h3><p>' + esc(!sw ? B('لا يدعم هذا المتصفح الاستخدام بدون إنترنت.', 'This browser does not support offline use.') :
           ctl ? B('يعمل الموقع كتطبيق: الصفحات التي فتحتها من قبل متاحة بدون إنترنت. اضغط أدناه لتحمّل كل شيء مرة واحدة (الرحلات الأربع بأسابيعها الـ 192، والمراجعة، والبحث، والمعمل): نحو 5 ميغابايت، ويُفضَّل عبر Wi-Fi.', 'The site runs as an app: the pages you opened before work offline. Press below to download everything at once (all four journeys with their 192 weeks, review, search and the lab): about 5 MB, best on Wi-Fi.') :
           B('افتح الموقع مرة أخرى وأنت متصل ليتجهّز للاستخدام بدون إنترنت.', 'Open the site once more while online so it can get ready for offline use.')) + '</p>' +
         (ctl ? '<div class="jr-actions"><button type="button" class="link-btn" data-offline>' + esc(B('حمّل الموقع كله للمذاكرة بدون إنترنت', 'Download the whole site for offline study')) + '</button><span class="sub-note" data-offmsg aria-live="polite"></span></div>' : '') +
         '<p class="sub-note">' + esc(B('ويمكنك تثبيت الموقع على الهاتف أو الكمبيوتر من «الإعدادات» ⚙️ أو من قائمة المتصفح ← «إضافة إلى الشاشة الرئيسية».', 'You can also install the site on your phone or computer from the ⚙️ Settings menu or the browser menu → «Add to home screen».')) + '</p></div>' +
-        '<div class="md-card"><h3>☁️ ' + esc(B('الحساب', 'Account')) + '</h3><p>' + esc(B('إن سجّلت الدخول (زر «سجّل الدخول» في الأعلى)، تتزامن المراجعة ودفتر الأخطاء والمعمل وبرومبتاتك على الإنترنت مع الرحلات، وتتابع من أي جهاز.', 'When you sign in (the «Sign in» button above), your review, mistakes, lab and prompts sync online along with the journeys, so you can continue on any device.')) + '</p></div></div>';
+        '<div class="md-card"><h3>' + esc(B('الحساب', 'Account')) + '</h3><p>' + esc(B('إن سجّلت الدخول (زر «سجّل الدخول» في الأعلى)، تتزامن المراجعة ودفتر الأخطاء والمعمل وبرومبتاتك على الإنترنت مع الرحلات، وتتابع من أي جهاز.', 'When you sign in (the «Sign in» button above), your review, mistakes, lab and prompts sync online along with the journeys, so you can continue on any device.')) + '</p></div></div>';
       storageInfo();
     }
     // how full the browser's storage is, and whether it promised to keep it

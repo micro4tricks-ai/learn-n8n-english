@@ -122,7 +122,7 @@ npm run new:page -- tools-x "أدوات جديدة" "New tools"
 # → tools-x.html, content/sections/tools-x.js (one example section), and its entry in content/pages.js
 ```
 
-1. Edit `content/sections/tools-x.js` (and the `icon`/`desc` of its entry in `content/pages.js`).
+1. Edit `content/sections/tools-x.js` (and the `desc` of its entry in `content/pages.js`).
 2. `npm run build` (search index + offline list), then `npm test`.
 3. Add its checks to `tools/smoke_pages.js` (the `checks` object) if it has its own interactions.
 
