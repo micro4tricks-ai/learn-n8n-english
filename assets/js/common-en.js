@@ -219,5 +219,14 @@ window.I18N_ADD && I18N_ADD({
  "عربي": "Arabic",
  "n8n علامة تجارية لشركة n8n GmbH، وهذا الموقع مستقل لا يتبعها": "n8n is a trademark of n8n GmbH; this site is independent and not affiliated",
  "رحلة n8n: 48 أسبوعاً من الصفر حتى أول عمل، بدروس يومية واختبارات وأمثلة محلولة وبطاقات مصطلحات.": "The n8n journey: 48 weeks from zero to a first job, with daily lessons, tests, worked examples and term cards.",
- "إنجليزية تقنية للمبرمجين: 48 أسبوعاً من A2 نحو B2 العملي، بنصوص محلولة ومفردات بالنطق واختبارات ومكتبة.": "Technical English for developers: 48 weeks from A2 towards a practical B2, with worked texts, vocabulary with pronunciation, quizzes and a library."
+ "إنجليزية تقنية للمبرمجين: 48 أسبوعاً من A2 نحو B2 العملي، بنصوص محلولة ومفردات بالنطق واختبارات ومكتبة.": "Technical English for developers: 48 weeks from A2 towards a practical B2, with worked texts, vocabulary with pronunciation, quizzes and a library.",
+ "شكل يوم دراسة": "A study day",
+ "12 شهراً": "12 months",
+ "من الصفر لأول عمل": "Zero to first job",
+ "1–3 ساعات في اليوم": "1–3 hours a day",
+ "ابدأ رحلة n8n": "Start the n8n journey",
+ "ابدأ رحلة بايثون": "Start the Python journey",
+ "ابدأ رحلة جافاسكريبت": "Start the JavaScript journey",
+ "من A2 إلى B2 عملي": "A2 to practical B2",
+ "ابدأ رحلة الإنجليزية": "Start English"
 });

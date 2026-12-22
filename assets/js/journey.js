@@ -340,7 +340,7 @@
       }
       var eo = examOpen(m.n), ep = examPassed(m.n), eb = examAttempts(m.n).length ? Math.round(J.rules.best(examAttempts(m.n)) * 100) + '%' : '';
       h += '</div><button type="button" class="jr-exam' + (M.selExam === m.n ? ' sel' : '') + (ep ? ' done' : '') + (eo ? '' : ' locked') + '" data-exam="' + m.n + '"' +
-        (M.selExam === m.n ? ' aria-current="true"' : '') + '>' + (m.n === LAST() ? '🎓 ' + T('الامتحان النهائي') : '📝 ' + TF('امتحان الشهر {n}', { n: m.n })) +
+        (M.selExam === m.n ? ' aria-current="true"' : '') + '>' + (m.n === LAST() ? '' + T('الامتحان النهائي') : '' + TF('امتحان الشهر {n}', { n: m.n })) +
         ' <span>' + (ep ? '✓ ' + eb : eo ? eb : '🔒') + '</span></button></div>';
     });
     M.side.innerHTML = h;
@@ -401,10 +401,10 @@
       h += '<div class="jr-result ' + (ok ? 'pass' : 'fail') + '" role="status"><b>' + TF('درجتك: {s} من {t} ({p}%)', { s: res.score, t: res.total, p: Math.round(res.score / res.total * 100) }) + '</b> ' +
         (ok ? (m === LAST() ? T('نجحت في الامتحان النهائي 🎓 أتممت الرحلة كلها.') : T('نجحت في امتحان الشهر 🎉')) : T('ما زالت أقل من 70%. راجع الأسابيع التي جاءت منها الأسئلة الخاطئة، ثم جرّب مرة أخرى بأسئلة جديدة.')) + '</div>' +
         '<div class="jr-actions"><button type="button" class="ghost-btn" data-jeretake>' + T('امتحان جديد بأسئلة أخرى') + '</button></div>';
-      if(ok && (m === 3 || m === 6)) h += '<p class="sub-note jr-exit">🏁 ' + esc(B('هذه محطة خروج محترمة: من يتوقف هنا أتمّ جزءاً كاملاً. ', 'This is a respectable exit point: stopping here still leaves you with something whole. ')) +
+      if(ok && (m === 3 || m === 6)) h += '<p class="sub-note jr-exit">' + esc(B('هذه محطة خروج محترمة: من يتوقف هنا أتمّ جزءاً كاملاً. ', 'This is a respectable exit point: stopping here still leaves you with something whole. ')) +
         '<a href="progress.html#certs">' + esc(B('اطّلع على شارتك والمشروع المقترح', 'See your badge and the suggested project')) + '</a></p>';
       // English: every 3 months, an outside test says where you really are
-      if(ok && M.track === 'english' && m % 3 === 0 && m < LAST()) h += '<p class="sub-note jr-cefr">🧭 ' + esc(B('مرّت 3 أشهر: قِس مستواك الفعلي الآن باختبار خارجي مجاني، مثل ', 'Three months have passed: measure your real level now with a free external test, such as ')) +
+      if(ok && M.track === 'english' && m % 3 === 0 && m < LAST()) h += '<p class="sub-note jr-cefr">' + esc(B('مرّت 3 أشهر: قِس مستواك الفعلي الآن باختبار خارجي مجاني، مثل ', 'Three months have passed: measure your real level now with a free external test, such as ')) +
         '<a href="https://www.efset.org/" target="_blank" rel="noopener">EF SET ↗</a>.</p>';
     }else{
       var picked = qs.filter(function(_, i){ return E.sel[i] != null; }).length;
@@ -414,7 +414,7 @@
     if(m === LAST() && examPassed(m)){
       var at = list.filter(function(t){ return t.score / t.total >= J.rules.PASS; })[0];
       var tn = L(TRACK_NAME[M.track]), pct = Math.round(best * 100);
-      h += '<div class="jr-cert" id="jrCert"><div class="jr-cert-t">🎓 ' + B('إفادة إتمام ذاتي', 'Self-study completion record') + '</div>' +
+      h += '<div class="jr-cert" id="jrCert"><div class="jr-cert-t">' + B('إفادة إتمام ذاتي', 'Self-study completion record') + '</div>' +
         '<p>' + esc(B('أتممت رحلة «' + tn + '»: ' + N() + ' أسبوعاً و' + M.span.days + ' يوماً، و' + N() + ' اختباراً أسبوعياً، و' + (LAST() - 1) + ' امتحاناً شهرياً، والامتحان النهائي بأفضل درجة ' + pct + '%.',
           'Completed the «' + tn + '» journey: ' + N() + ' weeks and ' + M.span.days + ' days, ' + N() + ' weekly tests, ' + (LAST() - 1) + ' monthly exams, and the final exam with a best score of ' + pct + '%.')) + '</p>' +
         '<p class="mono">' + new Date(at ? at.at : Date.now()).toISOString().slice(0, 10) + ' · micro4tricks-ai.github.io/learn-n8n-english</p>' +
@@ -468,7 +468,7 @@
     if(!x.run || !M.opts.runCode) return '';
     var kind = x.run === 1 || x.run === true ? 'py' : String(x.run);
     return '<div class="jr-run"><button type="button" class="link-btn" data-jrun="' + esc(kind) + '"' + (x.html ? ' data-html="' + esc(x.html) + '"' : '') + '>▶ ' + T(kind === 'html' ? 'اعرض' : 'شغّل') + '</button>' +
-      '<button type="button" class="ghost-btn" data-jedit aria-pressed="false">✎ ' + T('عدّل الكود') + '</button>' + vsBtn(x) +
+      '<button type="button" class="ghost-btn" data-jedit aria-pressed="false">' + T('عدّل الكود') + '</button>' + vsBtn(x) +
       (x.stdin != null ? '<label class="run-in"><span>' + T('ما ستكتبه لـ input() (سطر لكل مرة):') + '</span><textarea rows="2" dir="ltr" spellcheck="false">' + esc(x.stdin) + '</textarea></label>' : '') +
       '</div><pre class="run-out" hidden aria-live="polite"></pre>';
   }
@@ -482,7 +482,7 @@
       ' <a href="privacy.html">' + esc(B('التفاصيل', 'Details')) + '</a></p>';
   }
   // content of the intensive hour (months 1–3, content/<track>/intensive)
-  function deepTag(x){ return x && x.deep ? '<span class="deep-tag">⚡ ' + T('ساعة التكثيف') + '</span> ' : ''; }
+  function deepTag(x){ return x && x.deep ? '<span class="deep-tag">' + T('ساعة التكثيف') + '</span> ' : ''; }
   // a Node.js example can't run in the page: say how to run it on your computer
   // «VS Code» opens the example (as edited on the page) in VS Code on the computer or vscode.dev: SITE.openInEditor
   var EXT = { css: 'css', html: 'html', js: 'js', jsx: 'jsx', ts: 'ts', sql: 'sql', py: 'py' };
@@ -495,7 +495,7 @@
     if(x.run || M.track === 'python') return 'py';
     return '';
   }
-  function vsBtn(x){ var e = extOf(x); return e ? '<button type="button" class="ghost-btn" data-jvs="' + e + '" title="' + T('افتح الكود في VS Code') + '">💻 VS Code</button>' : ''; }
+  function vsBtn(x){ var e = extOf(x); return e ? '<button type="button" class="ghost-btn" data-jvs="' + e + '" title="' + T('افتح الكود في VS Code') + '">VS Code</button>' : ''; }
   // an example without «Run» still gets its own bar for the VS Code button
   function vsBar(x){ return x && !x.run && extOf(x) ? '<div class="jr-run">' + vsBtn(x) + '</div>' : ''; }
   function nodeNote(x){ return x && x.node && !x.run ? '<p class="sub-note node-note">⬢ ' + T(x.ts ? 'مثال TypeScript: احفظه في ملف main.ts على جهازك وشغّله بـ node main.ts (Node 23.6 أو أحدث)' : 'مثال Node.js: احفظه في ملف main.mjs على جهازك وشغّله بـ node main.mjs') + '</p>' : ''; }
@@ -511,7 +511,7 @@
     // a day longer than the chosen daily time is split into sessions
     var per = window.SITE && SITE.plan ? SITE.plan.goal() : 0, n = per ? Math.ceil(min / per) : 1;
     var split = n > 1 ? B(' · بسرعتك: ' + (n === 2 ? 'جلستان' : n + ' جلسات'), ' · ' + n + ' sessions at your pace') : '';
-    return '⏱ ' + B(min + ' دقيقة', min + ' min') + split + ' · ' +
+    return '' + B(min + ' دقيقة', min + ' min') + split + ' · ' +
       B('التطبيق ' + st.p + ' من ' + st.pt + ' · الاختبار ' + st.q + ' من ' + st.qt, 'practice ' + st.p + '/' + st.pt + ' · quiz ' + st.q + '/' + st.qt);
   }
   function onPace(){
@@ -573,7 +573,7 @@
     var body = B('ما الخطأ؟ انسخ الجملة أو السؤال هنا:', 'What is wrong? Paste the sentence or question here:') + '\n\n\n---\n' + id;
     var btn = function(x, label){ return '<button type="button" class="ghost-btn" data-jvote="' + x + '" aria-pressed="' + (v === x) + '">' + label + '</button>'; };
     return '<div class="day-feedback"><span>' + esc(v ? B('شكراً على رأيك.', 'Thanks for the feedback.') : B('هل أفادك هذا اليوم؟', 'Was this day useful?')) + '</span>' +
-      btn('up', '👍 ' + esc(B('مفيد', 'Useful'))) + btn('down', '👎 ' + esc(B('غير مفيد', 'Not useful'))) +
+      btn('up', '' + esc(B('مفيد', 'Useful'))) + btn('down', '' + esc(B('غير مفيد', 'Not useful'))) +
       '<a href="' + esc(REPO + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body)) + '" target="_blank" rel="noopener">' + esc(B('أبلغ عن خطأ', 'Report a mistake')) + ' ↗</a></div>';
   }
   function shareBtn(text){ return '<button type="button" class="ghost-btn" data-jshare="' + esc(text) + '">↗ ' + esc(B('شارك', 'Share')) + '</button>'; }
@@ -654,12 +654,12 @@
             : skip ? esc(B('أقل من 85%. ادرس أيام الأسبوع، ثم ادخل الاختبار العادي.', 'Under 85%. Study the week’s days, then take the normal test.'))
             : esc(B('أقل من 70% حتى الآن. راجع الأسئلة التي أخطأت فيها ثم أعد الاختبار.', 'Under 70% so far. Go over what you missed, then retake the test.'))) + '</div>' +
           // advice only: a rest week every 6 weeks, the week numbers stay as they are
-          (ok && w.n % 6 === 0 && w.n < N() ? '<p class="sub-note jr-rest">🌿 ' + esc(B('أتممت ستة أسابيع جديدة. ننصحك بأسبوع راحة ومراجعة قبل المتابعة: راجع بطاقاتك ودفتر أخطائك، وأكمل مشروعاً ناقصاً. تقدّمك محفوظ ولن يضيع.',
+          (ok && w.n % 6 === 0 && w.n < N() ? '<p class="sub-note jr-rest">' + esc(B('أتممت ستة أسابيع جديدة. ننصحك بأسبوع راحة ومراجعة قبل المتابعة: راجع بطاقاتك ودفتر أخطائك، وأكمل مشروعاً ناقصاً. تقدّمك محفوظ ولن يضيع.',
             'Six more weeks done. Take a rest and review week before you go on: go over your cards and mistakes notebook, and finish a project you left open. Your progress stays.')) + '</p>' : '') +
           '<div class="jr-actions">' + (ok && skip ? '' : '<button type="button" class="ghost-btn" data-jretake>' + T('أعد الاختبار') + '</button>') +
           (ok ? shareBtn(B('أنهيت الأسبوع ' + w.n + ' في رحلة المبرمج 🎉', 'I passed week ' + w.n + ' of Developer Journey 🎉')) : '') +
           (ok && w.n % 4 === 0 && examOpen(w.n / 4) ? '<button type="button" class="ghost-btn" data-exam="' + (w.n / 4) + '">' +
-            (w.n === N() ? '🎓 ' + T('الامتحان النهائي') : '📝 ' + TF('امتحان الشهر {n}', { n: w.n / 4 })) + '</button>' : '') +
+            (w.n === N() ? '' + T('الامتحان النهائي') : '' + TF('امتحان الشهر {n}', { n: w.n / 4 })) + '</button>' : '') +
           (ok && w.n < N() ? '<button type="button" class="link-btn" data-jweek="' + (w.n + 1) + '">' + TF('ابدأ الأسبوع {n}', { n: w.n + 1 }) + ' ' + T('←') + '</button>' : '') + '</div>';
       }else{
         var picked = qs.filter(function(qi){ return M.testSel[qi] != null; }).length;
@@ -1011,7 +1011,7 @@
     if(!wasImported) storeLocal();
     opts.el.innerHTML =
       '<div class="jr-bar"><button type="button" class="link-btn jr-today" data-jtoday>▶ ' + T('تابع من حيث توقفت') + '</button>' +
-      '<span class="jr-sum"></span><button type="button" class="ghost-btn jr-side-btn" data-jside aria-expanded="false">☰ ' + TF('كل الأسابيع ({n})', { n: J.span(opts.track).weeks }) + '</button></div>' +
+      '<span class="jr-sum"></span><button type="button" class="ghost-btn jr-side-btn" data-jside aria-expanded="false">' + TF('كل الأسابيع ({n})', { n: J.span(opts.track).weeks }) + '</button></div>' +
       '<div class="jr-layout"><nav class="jr-side" aria-label="' + esc(T('أسابيع الرحلة')) + '"></nav><div class="jr-main"></div></div>';
     M.sum = opts.el.querySelector('.jr-sum');
     M.side = opts.el.querySelector('.jr-side');

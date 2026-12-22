@@ -20,7 +20,7 @@
     warned = true;
     var bar = document.createElement('div');
     bar.className = 'site-banner danger'; bar.id = 'storageWarn'; bar.setAttribute('role', 'alert');
-    bar.innerHTML = '<span>⚠️ ' + S.esc(S.B('تعذّر حفظ تقدمك على هذا الجهاز (المساحة ممتلئة أو التخزين محظور). نزّل نسخة احتياطية الآن.',
+    bar.innerHTML = '<span>' + S.esc(S.B('تعذّر حفظ تقدمك على هذا الجهاز (المساحة ممتلئة أو التخزين محظور). نزّل نسخة احتياطية الآن.',
       'Saving your progress on this device failed (storage is full or blocked). Download a backup now.')) + '</span>' +
       '<button type="button" class="link-btn" data-bk>' + S.esc(S.B('نزّل نسخة احتياطية', 'Download a backup')) + '</button>' +
       '<button type="button" class="ghost-btn" data-x aria-label="' + S.esc(S.B('إغلاق', 'Close')) + '">✕</button>';

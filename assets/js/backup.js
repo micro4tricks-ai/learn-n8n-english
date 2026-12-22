@@ -18,7 +18,7 @@
     if(!/(^|\/)(index\.html|review\.html)?$/.test(location.pathname) || !S.backupDue()) return;
     var bar = document.createElement('div');
     bar.className = 'site-banner'; bar.id = 'backupDue'; bar.setAttribute('role', 'status');
-    bar.innerHTML = '<span>💾 ' + S.esc(S.B('تقدمك محفوظ في هذا المتصفح فقط، وقد يمسحه المتصفح. خذ نسخة احتياطية.', 'Your progress lives only in this browser, which may clear it. Take a backup.')) + '</span>' +
+    bar.innerHTML = '<span>' + S.esc(S.B('تقدمك محفوظ في هذا المتصفح فقط، وقد يمسحه المتصفح. خذ نسخة احتياطية.', 'Your progress lives only in this browser, which may clear it. Take a backup.')) + '</span>' +
       '<button type="button" class="link-btn" data-bk>' + S.esc(S.B('نزّل نسخة احتياطية', 'Download a backup')) + '</button>' +
       '<button type="button" class="ghost-btn" data-x>' + S.esc(S.B('ذكّرني لاحقاً', 'Remind me later')) + '</button>';
     bar.addEventListener('click', function(e){

@@ -95,8 +95,8 @@
       '<p class="sub-note">' + S.esc(S.B('الملف: ', 'File: ')) + '<code>' + S.esc(name) + '</code></p>' +
       '<div class="vs-opts">' +
       // the claude.ai copy cannot reach the computer's VS Code: vscode.dev and the file only
-      ('<button type="button" class="link-btn" data-vs="app">💻 ' + S.esc(S.B('VS Code على جهازي', 'VS Code on my computer')) + '</button>') +
-      '<button type="button" class="ghost-btn" data-vs="web">🌐 ' + S.esc(S.B('vscode.dev في المتصفح', 'vscode.dev in the browser')) + '</button>' +
+      ('<button type="button" class="link-btn" data-vs="app">' + S.esc(S.B('VS Code على جهازي', 'VS Code on my computer')) + '</button>') +
+      '<button type="button" class="ghost-btn" data-vs="web">' + S.esc(S.B('vscode.dev في المتصفح', 'vscode.dev in the browser')) + '</button>' +
       '<button type="button" class="ghost-btn" data-vs="file">⬇️ ' + S.esc(S.B('نزّل الملف فقط', 'Just download the file')) + '</button></div>' +
       ('<label class="vs-dir"><span>' + S.esc(S.B('مكان مجلد التنزيلات على جهازك (مرة واحدة، ليجد VS Code الملف):', 'Where your downloads folder is (once, so VS Code can find the file):')) + '</span>' +
       '<input class="acct-in" dir="ltr" spellcheck="false" autocomplete="off" placeholder="C:\\Users\\you\\Downloads" value="' + S.esc(dir) + '"></label>' +

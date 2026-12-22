@@ -15,10 +15,10 @@
   X.type('terms', function(el){
     el.innerHTML = '<p class="section-desc" id="termsDesc"></p><div class="mode-row" id="modeRow"></div>' +
       '<div id="flashBox" class="flash-wrap" hidden><button type="button" class="flash" id="flashCard" aria-live="polite"></button><div class="flash-ctl">' +
-      '<button type="button" class="cat-tab" id="flashPrev">' + B('السابق', 'Previous') + '</button><button type="button" class="cat-tab" id="flashSpeak">' + B('🔊 انطق', '🔊 Say it') + '</button>' +
+      '<button type="button" class="cat-tab" id="flashPrev">' + B('السابق', 'Previous') + '</button><button type="button" class="cat-tab" id="flashSpeak">' + B('انطق', 'Say it') + '</button>' +
       '<button type="button" class="cat-tab know" id="flashKnow"></button><button type="button" class="cat-tab" id="flashNext"></button>' +
       '<button type="button" class="cat-tab" id="flashShuffle">' + B('اخلط الترتيب', 'Shuffle') + '</button></div><div class="flash-meta" id="flashMeta"></div></div>' +
-      '<div id="listBox"><h3 class="sub-h">' + B('🎯 كلمات اليوم المفتوح في الأسبوع المكثّف', '🎯 Words for the day you have open in the intensive week') + '</h3><p class="sub-note" id="focusLabel"></p>' +
+      '<div id="listBox"><h3 class="sub-h">' + B('كلمات اليوم المفتوح في الأسبوع المكثّف', 'Words for the day you have open in the intensive week') + '</h3><p class="sub-note" id="focusLabel"></p>' +
       '<div class="vocab-grid" id="focusGrid" style="margin-bottom:22px;"></div></div>' +
       '<div class="progress-bar"><div class="progress-fill" id="vocabFill"></div></div><div class="progress-txt" id="vocabTxt"></div>' +
       '<div class="lib-tools" style="margin-top:12px;"><label class="lib-search" for="termSearch"><span>' + B('ابحث:', 'Search:') + '</span>' +
@@ -43,7 +43,7 @@
     card('', 'quizPct', B('اختبارات القواعد', 'Grammar quizzes')) + card('', 'vocabPct', B('كلمات محفوظة', 'Words memorized'));
   var page = document.getElementById('page'), snav = document.getElementById('snav');
   snav.querySelector('a[href="#tracks"]').setAttribute('data-journeys-link', '');
-  snav.insertAdjacentHTML('beforeend', '<a href="work.html">' + B('💼 حوارات العمل A2 وB1', '💼 Workplace dialogues A2 and B1') + '</a>');
+  snav.insertAdjacentHTML('beforeend', '<a href="work.html">' + B('حوارات العمل A2 وB1', 'Workplace dialogues A2 and B1') + '</a>');
   page.insertAdjacentHTML('afterbegin', '<div class="wow-card" id="wowCard" style="margin-top:18px"></div>');
   var tip = document.createElement('section');
   tip.innerHTML = '<div class="tip">' + B('<b>نصيحة:</b> لا تحاول حفظ «الإنجليزية العامة» أولاً. ابدأ بالكلمة التقنية، وشاهدها في كود حقيقي أو في رسالة خطأ ظهرت لك فعلاً، ثم احفظها. الكلمة التي تراها في سياقها تثبت أسرع من كلمة وحدها في قائمة. وانطق كل كلمة بصوت عالٍ مرة على الأقل.',
@@ -177,7 +177,7 @@
     box.className = 'voice-ctl';
     box.innerHTML = '<label class="sr-only" for="voiceSel">' + esc(SITE.B('صوت النطق', 'Pronunciation voice')) + '</label>' +
       '<select id="voiceSel" title="' + esc(SITE.B('صوت النطق', 'Pronunciation voice')) + '"></select>' +
-      '<button type="button" class="stop-btn" id="stopSpeak" hidden>⏹ ' + esc(SITE.B('إيقاف الصوت', 'Stop audio')) + '</button>';
+      '<button type="button" class="stop-btn" id="stopSpeak" hidden>' + esc(SITE.B('إيقاف الصوت', 'Stop audio')) + '</button>';
     lb.parentNode.insertBefore(box, lb);
     $('voiceSel').addEventListener('change', function(){
       voiceName = this.value;
@@ -222,7 +222,7 @@
     var w = wordOfWeekList[realWeekNum % wordOfWeekList.length];
     $('wowCard').innerHTML =
       '<div class="wow-row"><div>' +
-        '<div class="wow-eyebrow">🌟 ' + SITE.B('كلمة الأسبوع', 'Word of the week') + '</div>' +
+        '<div class="wow-eyebrow">' + SITE.B('كلمة الأسبوع', 'Word of the week') + '</div>' +
         '<div style="display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-direction:row-reverse"><div class="wow-term">' + esc(w.term) + '</div>' + speakBtn(w.term) + '</div>' +
         '<div class="wow-mean">' + esc(w.mean) + '</div>' +
       '</div><div>' +
@@ -326,7 +326,7 @@
         '<div class="ex-use">' + esc(r.cat) + ' · ' + TF(SITE.B('{k} كلمات مهمة · {q} أسئلة', '{k} key words · {q} questions'), {k:r.kw.length, q:r.qs.length}) + '</div><div class="ex-more">' + SITE.B('افتح النص', 'Open the text') + ' ⌄</div></summary>' +
         '<div class="ex-body">' +
           '<div class="passage' + (r.code ? ' code' : '') + '">' + esc(r.text) + '</div>' +
-          (canSpeak && !r.code ? '<div><button type="button" class="cat-tab" data-say="' + esc(r.text.replace(/[#*`]/g, '')) + '">🔊 ' + SITE.B('استمع إلى النص', 'Listen to the text') + '</button></div>' : '') +
+          (canSpeak && !r.code ? '<div><button type="button" class="cat-tab" data-say="' + esc(r.text.replace(/[#*`]/g, '')) + '">' + SITE.B('استمع إلى النص', 'Listen to the text') + '</button></div>' : '') +
           '<h4 class="proj-h">' + SITE.B('الكلمات المهمة', 'Key words') + '</h4><div class="kw-list">' +
             r.kw.map(function(k){ return '<div class="kw"><b>' + esc(k[0]) + '</b> = ' + esc(k[1]) + '</div>'; }).join('') + '</div>' +
           '<details class="ans"><summary>' + SITE.B('المعنى بالعربية', 'What it means') + '</summary><p class="tr">' + esc(r.tr) + '</p></details>' +
@@ -604,7 +604,7 @@
       var x = ref.split(':'), talk = x[0] !== 's', id = x[1], t = PRACTICE_T[ref];
       var key = (talk ? x[0] : 'situations') + ':' + id, ok = done[key] && !done[key].del;
       var href = talk ? 'work.html#' + x[0] + '?m=' + id : 'speak.html#situations?m=' + id;
-      return '<div class="read-row practice-row"><a href="' + href + '">' + (talk ? '💬 ' : '🗣️ ') + esc(SITE.B(t[0], t[1])) + (ok ? ' ✓' : '') + ' ' + SITE.B('←', '→') + '</a><span>' +
+      return '<div class="read-row practice-row"><a href="' + href + '">' + (talk ? '' : '') + esc(SITE.B(t[0], t[1])) + (ok ? ' ✓' : '') + ' ' + SITE.B('←', '→') + '</a><span>' +
         esc(talk ? SITE.B('حوار من صفحة «إنجليزية العمل» مع اختبار قصير', 'A dialogue on the Work English page, with a short quiz')
           : SITE.B('موقف من صفحة «تدريب الكلام»: جمل ونموذج وتمرين', 'A situation on the Speaking page: phrases, a sample and an exercise')) + '</span></div>';
     }).join('') + '</div>';
