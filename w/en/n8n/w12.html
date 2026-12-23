@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 12: Errors and sub-workflows · n8n automation</title>
-<meta name="description" content="Build workflows that survive errors: choose each node's error behaviour, create a central error workflow, split work into reusable sub-workflows, debug executions, and keep failed items so you can replay them.">
+<meta name="description" content="Build workflows that survive errors: choose each node’s behaviour on failure, build a central error workflow, split work into sub-workflows with clear contracts, debug failed executions, and keep what failed so you can replay it.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w12.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w12.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w12.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w12.html">
 <meta property="og:title" content="Week 12: Errors and sub-workflows · n8n automation">
-<meta property="og:description" content="Build workflows that survive errors: choose each node's error behaviour, create a central error workflow, split work into reusable sub-workflows, debug executions, and keep failed items so you can replay them.">
+<meta property="og:description" content="Build workflows that survive errors: choose each node’s behaviour on failure, build a central error workflow, split work into sub-workflows with clear contracts, debug failed executions, and keep what failed so you can replay it.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w12.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w12.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 12: Errors and sub-workflows</h1>
-<p>Build workflows that survive errors: choose each node's error behaviour, create a central error workflow, split work into reusable sub-workflows, debug executions, and keep failed items so you can replay them.</p>
+<p>Build workflows that survive errors: choose each node’s behaviour on failure, build a central error workflow, split work into sub-workflows with clear contracts, debug failed executions, and keep what failed so you can replay it.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=12">Start this week in the app</a></p>
-<section><h2>Day 1: A node's behaviour on error</h2><p>Choose between Stop, Continue and the error output for each node.</p><ul><li>Three choices</li><li>Partial failure</li><li>When Stop is better</li><li>Expected or unexpected errors?</li></ul></section>
-<section><h2>Day 2: A central error workflow</h2><p>Build one workflow that receives every workflow's errors and sends a useful alert.</p><ul><li>The idea</li><li>A useful alert</li><li>Alert fatigue</li><li>A useful alert from the Error Trigger</li></ul></section>
-<section><h2>Day 3: Designing sub-workflows</h2><p>Split a big workflow into small reusable pieces with clear inputs and outputs.</p><ul><li>Why sub-workflows</li><li>Inputs and outputs</li><li>Wait or not</li><li>The sub-workflow contract</li></ul></section>
-<section><h2>Day 4: Debugging executions</h2><p>Find the cause of any failure from Executions, rerun it, and use the saving settings well.</p><ul><li>Reading an execution</li><li>Retry and Debug in editor</li><li>Saving settings</li><li>Custom execution data for searching</li></ul></section>
-<section><h2>Day 5: Reliability and replay</h2><p>Build a workflow where you can replay failures without duplicates, and test it with test data.</p><ul><li>A dead-letter store</li><li>Replaying without duplicates</li><li>Test data</li><li>Safe re-runs</li></ul></section>
-<section><h2>Day 6: Month 3 review and test</h2><p>Review the week and the whole month, hand in the month project, and take the test. Week 13 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: A node’s behaviour on error</h2><p>Choose for each node what happens when it fails: stopping the workflow, carrying on, or an output of its own for the error, and when to retry first. And know the shape of the data in each case.</p><ul><li>Three choices</li><li>Stop Workflow: when stopping is right</li><li>Continue: the item carries its error</li><li>The error output: the cleanest</li><li>Retry On Fail: before all of that</li></ul></section>
+<section><h2>Day 2: A central error workflow</h2><p>Build one workflow that receives the failures of all your other workflows and sends a useful alert: what failed, where, why, and the execution’s link. And fail an execution on purpose when the data is not valid.</p><ul><li>The Error Trigger</li><li>What reaches the Error Trigger</li><li>Tying the workflows to it</li><li>Stop and Error: failing on purpose</li><li>A useful alert, not noise</li></ul></section>
+<section><h2>Day 3: Designing sub-workflows</h2><p>Split a large workflow into parts called from more than one place: fix their inputs with a clear contract, call them in the right mode, give their reply one shape, and know their limits.</p><ul><li>Why, and when</li><li>The input: a clear contract</li><li>The call</li><li>The reply: always one shape</li><li>The limits: who may call, and where the error lands</li></ul></section>
+<section><h2>Day 4: Debugging executions</h2><p>Find the cause of any failure in a steady way: open the execution, pin down the node, the item and the input, try again with the same data in the editor, then re-run what failed.</p><ul><li>The executions list and what is saved</li><li>Reading an error: three questions</li><li>Debug in editor: the same data</li><li>Re-running what failed</li><li>Finding the execution</li></ul></section>
+<section><h2>Day 5: Reliability and replay</h2><p>Build a workflow that neither loses an order nor repeats one: it bears the same event arriving twice, keeps what failed with everything needed to replay it, and retries safely.</p><ul><li>The event arrives twice</li><li>The key: check before you act</li><li>What failed is not thrown away: the dead letter</li><li>The replay</li><li>The reliability checklist</li></ul></section>
+<section><h2>Day 6: Month 3 review and test</h2><p>Build an order intake that neither loses an order nor repeats one: it rejects the invalid with a clear reply, skips what arrived before, and handles the new, each case with the right HTTP code. Then test yourself.</p></section>
 <nav><a href="w11.html">Previous week</a> <a href="w13.html">Next week</a></nav>
 </main>
 </body>
