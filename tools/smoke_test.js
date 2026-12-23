@@ -197,7 +197,10 @@ function allWeeksChecks(doc, w, where) {
     doc.querySelector('.jr-week[data-week="6"]').click();
     doc.querySelector('#jrTabs .day-tab[data-day="6"]').click();
     const bank = J.weeks[track][6].days[5].test;
-    [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt)))].forEach(i => doc.querySelector('#jrDay .q-opt[data-jt="' + i + '"][data-o="' + bank[i].a + '"]').click());
+    // the drawn questions of every kind (options, typed, order), answered as a learner would
+    [...new Set([...doc.querySelectorAll('#jrDay [data-jt]')].map(b => Number(b.dataset.jt))
+      .concat([...doc.querySelectorAll('#jrDay [data-qin^="jt:"]')].map(b => Number(b.dataset.qin.slice(3))), [...doc.querySelectorAll('#jrDay [data-qmv^="jt:"]')].map(b => Number(b.dataset.qmv.slice(3)))))]
+      .forEach(i => answerQ(doc, w, 'jt', i, bank[i], true));
     const send = doc.querySelector('#jrDay [data-jsubmit]');
     if (send) { send.click(); check(doc.querySelector('.jr-rest'), where + ': rest week advised after week 6'); check(!AR.test(doc.querySelector('.jr-rest').textContent), where + ': rest advice is in English'); }
     else check(false, where + ': week 6 test can be taken');

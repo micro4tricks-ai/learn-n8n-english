@@ -46,7 +46,7 @@ function drill(x, where, track){
     if(!/^[a-z0-9-]+$/.test(x.path || '') || !x.id) problems.push(where + ': needs id and a path of a-z, 0-9 and -');
     if(!x.t || !x.t.en) problems.push(where + ': needs t (the workflow name)');
     if(!Array.isArray(x.start) || !Array.isArray(x.sol) || !Array.isArray(x.cases) || x.cases.length < 2) problems.push(where + ': needs start, sol and 2 or more cases');
-    else x.cases.forEach(c => { if(!c[0] || !c[1] || !Object.keys(c[1]).length) problems.push(where + ': a case is [body sent, fields the reply must hold]'); });
+    else x.cases.forEach(c => { if(!c[0] || !c[1] || !Object.keys(c[1]).length || (c[2] !== undefined && !(Number.isInteger(c[2]) && c[2] >= 200 && c[2] < 600))) problems.push(where + ': a case is [body sent, fields the reply must hold, optional status code]'); });
     return;
   }
   if(kind === 'cmd'){

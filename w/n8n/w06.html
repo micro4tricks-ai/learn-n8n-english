@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 6: الـ APIs والمصادقة: API keys وOAuth2 · أتمتة n8n</title>
-<meta name="description" content="تتصل بأي API ليست له node جاهزة: تقرأ التوثيق، وتختار المصادقة (key أو OAuth2)، وترسل كل أنواع الطلبات والـ bodies، وتتعامل مع الـ rate limits والأخطاء.">
+<meta name="description" content="تربط أي API ليس له عقدة جاهزة: تقرأ وثائقه، وتحفظ مفتاحه في credential من النوع الصحيح، وتفهم OAuth2، وتتعامل مع الأخطاء وحدود الطلبات، وترسل أي نوع body، وتجلب القوائم الطويلة صفحة بعد صفحة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w06.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w06.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w06.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w06.html">
 <meta property="og:title" content="الأسبوع 6: الـ APIs والمصادقة: API keys وOAuth2 · أتمتة n8n">
-<meta property="og:description" content="تتصل بأي API ليست له node جاهزة: تقرأ التوثيق، وتختار المصادقة (key أو OAuth2)، وترسل كل أنواع الطلبات والـ bodies، وتتعامل مع الـ rate limits والأخطاء.">
+<meta property="og:description" content="تربط أي API ليس له عقدة جاهزة: تقرأ وثائقه، وتحفظ مفتاحه في credential من النوع الصحيح، وتفهم OAuth2، وتتعامل مع الأخطاء وحدود الطلبات، وترسل أي نوع body، وتجلب القوائم الطويلة صفحة بعد صفحة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w06.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w06.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 6: الـ APIs والمصادقة: API keys وOAuth2</h1>
-<p>تتصل بأي API ليست له node جاهزة: تقرأ التوثيق، وتختار المصادقة (key أو OAuth2)، وترسل كل أنواع الطلبات والـ bodies، وتتعامل مع الـ rate limits والأخطاء.</p>
+<p>تربط أي API ليس له عقدة جاهزة: تقرأ وثائقه، وتحفظ مفتاحه في credential من النوع الصحيح، وتفهم OAuth2، وتتعامل مع الأخطاء وحدود الطلبات، وترسل أي نوع body، وتجلب القوائم الطويلة صفحة بعد صفحة.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=6">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: من التوثيق للطلب</h2><p>تحوّل صفحة API reference إلى HTTP Request يعمل خلال دقائق.</p><ul><li>4 أسئلة قبل أي API</li><li>REST باختصار</li><li>ابدأ في sandbox</li><li>الـ pagination</li></ul></section>
-<section><h2>اليوم 2: API keys في n8n</h2><p>تحفظ المفاتيح في credentials بشكل صحيح، وتعرف Predefined وGeneric، وHeader وQuery.</p><ul><li>Predefined أم Generic</li><li>Header أم Query</li><li>لا تكتب المفتاح في الـ node</li><li>مكان المفتاح: header أم query</li></ul></section>
-<section><h2>اليوم 3: OAuth2 في n8n</h2><p>تنشئ OAuth2 credential لخدمة مثل Google أو أي API، وتفهم كيف تتجدد الـ tokens.</p><ul><li>الخطوات</li><li>الـ tokens</li><li>consent screen والصلاحيات</li><li>الـ scopes في OAuth2</li></ul></section>
-<section><h2>اليوم 4: الأخطاء والـ rate limits</h2><p>تتعامل مع 429 و5xx والـ timeouts من غير أن يتوقف الـ workflow.</p><ul><li>اقرأ الخطأ</li><li>Retry وbackoff</li><li>Batching وTimeout</li><li>الـ batching من أجل حدود الطلبات</li></ul></section>
-<section><h2>اليوم 5: أنواع الـ body</h2><p>ترسل JSON وform-data وurlencoded وملفات، وتعرف ما يريده كل API.</p><ul><li>الأنواع</li><li>JSON في n8n</li><li>رفع ملف</li><li>رفع الملفات: multipart/form-data</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 7 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: من الوثائق إلى الطلب</h2><p>تفتح وثائق أي API وتستخرج منها ما يلزمك في دقائق: العنوان الأساسي، وطريقة الدخول، والـ endpoint، والحدود. وتستخدم الـ methods الخمسة لقراءة مورد وإنشائه وتعديله وحذفه.</p><ul><li>أربعة أسئلة قبل أي API</li><li>الموارد والمسارات</li><li>الـ methods الخمسة</li><li>جرّب في مكان آمن أولاً</li></ul></section>
+<section><h2>اليوم 2: مفاتيح الـ API في n8n</h2><p>تعرف الأماكن الأربعة التي يسافر فيها مفتاح API، وتنشئ له credential من النوع الصحيح في n8n، وتتأكد بنفسك أن المفتاح يصل، ولا تكتبه في عقدة أبداً.</p><ul><li>أين يسافر المفتاح؟</li><li>Generic Credential Type</li><li>Predefined Credential Type</li><li>لا مفتاح في العقدة</li></ul></section>
+<section><h2>اليوم 3: OAuth2 في n8n</h2><p>تفهم ما يحدث حين تضغط «Sign in with Google»: من يعطي الإذن، وما الـ token الذي يعود، ولماذا ينتهي وكيف يتجدد، وما الـ scopes. وتملأ credential من نوع OAuth2 API لأي خدمة من وثائقها.</p><ul><li>لماذا OAuth2؟</li><li>الخطوات: Authorization Code</li><li>access token وrefresh token</li><li>الـ scopes وصفحة الموافقة</li><li>credential من نوع OAuth2 API</li></ul></section>
+<section><h2>اليوم 4: الأخطاء وحدود الطلبات</h2><p>تقرأ رد الخطأ من أي API وتعرف هل الخطأ في طلبك أم مؤقت، وتعيد المحاولة فقط حين تفيد، وتحترم حد الطلبات بالـ Batching، وتمنع طلباً معلّقاً من إيقاف كل شيء.</p><ul><li>اقرأ الخطأ: الرقم ثم الـ body</li><li>Retry On Fail</li><li>On Error: لا توقف كل شيء</li><li>حد الطلبات: Batching</li><li>Timeout</li></ul></section>
+<section><h2>اليوم 5: أنواع الـ body والصفحات (Pagination)</h2><p>ترسل البيانات بالشكل الذي تطلبه الوثائق: JSON أو form أو ملف، وتُحضر قائمة طويلة صفحة بعد صفحة حتى آخرها دون أن تكتب حلقة بيدك.</p><ul><li>أنواع الـ body</li><li>JSON: حقول أم نص كامل</li><li>رفع ملف</li><li>الصفحات: لماذا وكيف</li><li>Pagination في HTTP Request</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تربط API ليس له عقدة من وثائقه حتى آخره: طلب بـ query، وصفحات، وقراءة headers الرد، وحماية من الأخطاء، ثم تختبر نفسك.</p></section>
 <nav><a href="w05.html">الأسبوع السابق</a> <a href="w07.html">الأسبوع التالي</a></nav>
 </main>
 </body>

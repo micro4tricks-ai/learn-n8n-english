@@ -44,6 +44,12 @@
         if(h.body){ n.parameters.sendBody = true; n.parameters.bodyParameters = pairs(h.body); }
       }else if(spec.code){
         n = { name: uniq(spec.name || 'Code'), type: 'n8n-nodes-base.code', typeVersion: 2, parameters: { mode: 'runOnceForEachItem', jsCode: spec.code } };
+      }else if(spec.respond){
+        // Respond to Webhook with a status code; its body is the first incoming item (the exercise sets `respond: true`)
+        n = { name: uniq(spec.name || 'Respond ' + spec.respond), type: 'n8n-nodes-base.respondToWebhook', typeVersion: 1.1, parameters: { respondWith: 'firstIncomingItem', options: { responseCode: spec.respond } } };
+      }else if(spec.hmac){
+        // HMAC-SHA256 (hex) of a value with a practice secret, written to `data`: {hmac: [value, secret]}
+        n = { name: uniq(spec.name || 'Crypto'), type: 'n8n-nodes-base.crypto', typeVersion: 1, parameters: { action: 'hmac', type: 'SHA256', value: spec.hmac[0], dataPropertyName: 'data', secret: spec.hmac[1], encoding: 'hex' } };
       }else if(spec.if){
         n = { name: uniq(spec.name || 'If'), type: 'n8n-nodes-base.if', typeVersion: 2.2 };
         n.parameters = { conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'loose', version: 2 },
@@ -54,20 +60,22 @@
       return n;
     }
     nodes.push({ id: nid('Webhook'), name: 'Webhook', type: 'n8n-nodes-base.webhook', typeVersion: 2, position: [0, 0], webhookId: stableId('webhook:' + ex.path),
-      parameters: { httpMethod: 'POST', path: ex.path, responseMode: 'lastNode', options: {} } });
+      parameters: { httpMethod: 'POST', path: ex.path, responseMode: ex.respond ? 'responseNode' : 'lastNode', options: {} } });
     used.Webhook = 1;
-    var prev = 'Webhook';
-    (which === 'sol' ? ex.sol : ex.start).forEach(function(spec){
-      x += 260;
-      var n = make(spec, [x, 0]);
-      link(prev, n.name);
-      prev = n.name;
-      if(spec.if){
+    // a chain of nodes after `prev`; an If opens two chains (`yes` and `no`: one node or a list, and they may hold an If)
+    function chain(prev, out, list, x, y, spread){
+      list.forEach(function(spec){
         x += 260;
-        link(n.name, make(spec.yes, [x, -110]).name, 0);
-        link(n.name, make(spec.no, [x, 110]).name, 1);
-      }
-    });
+        var n = make(spec, [x, y]);
+        link(prev, n.name, out);
+        prev = n.name; out = 0;
+        if(spec.if){
+          chain(n.name, 0, [].concat(spec.yes), x, y - spread, spread / 2);
+          chain(n.name, 1, [].concat(spec.no), x, y + spread, spread / 2);
+        }
+      });
+    }
+    chain('Webhook', 0, which === 'sol' ? ex.sol : ex.start, 0, 0, 110);
     return { name: 'Rehla ' + ex.id + ': ' + ex.t.en + (which === 'sol' ? ' (solution)' : ''), nodes: nodes, connections: conns, settings: { executionOrder: 'v1' }, pinData: {} };
   }
   // the answer holds every expected field with the same value
@@ -84,7 +92,9 @@
           ['query', 'headers', 'body'].map(function(k){ return s.http[k] ? '\n  ' + { query: 'Send Query Parameters', headers: 'Send Headers', body: 'Send Body (JSON, Using Fields Below)' }[k] + ':' + s.http[k].map(function(p){ return '\n    ' + p[0] + ' = ' + p[1]; }).join('') : ''; }).join('') +
           (s.http.full ? '\n  Options → Response: Never Error = ON, Include Response Headers and Status = ON' : ''));
         if(s.code) out.push((s.name || 'Code') + ' (Run Once for Each Item):\n' + s.code);
-        if(s.if){ out.push('If: ' + s.if[0] + '  ' + s.if[1] + (UNARY[s.if[1]] ? '' : '  ' + s.if[2]) + '  (' + s.if[3] + ')\n  true → ' + (s.yes.name || '') + ', false → ' + (s.no.name || '')); walk([s.yes, s.no]); }
+        if(s.respond) out.push((s.name || 'Respond ' + s.respond) + ' (Respond to Webhook):\n  Respond With = First Incoming Item\n  Options → Response Code = ' + s.respond);
+        if(s.hmac) out.push((s.name || 'Crypto') + ':\n  Action = Hmac, Type = SHA256, Encoding = HEX\n  Value = ' + s.hmac[0] + '\n  Property Name = data');
+        if(s.if){ var yes = [].concat(s.yes), no = [].concat(s.no); out.push((s.name || 'If') + ': ' + s.if[0] + '  ' + s.if[1] + (UNARY[s.if[1]] ? '' : '  ' + s.if[2]) + '  (' + s.if[3] + ')\n  true → ' + (yes[0].name || '') + ', false → ' + (no[0].name || '')); walk(yes.concat(no)); }
       });
     })(ex.sol);
     return out.join('\n\n');

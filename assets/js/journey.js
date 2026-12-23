@@ -900,7 +900,7 @@
       if(kind === 'n8n'){
         return head + '<p class="sub-note">' + esc(B('العنوان الذي يرسل إليه الموقع:', 'The address the site sends to:')) + ' <code dir="ltr">POST ' + esc(n8nBase() + '/webhook/' + x.path) + '</code></p>' +
           '<div class="sql-wrap"><table class="num-table n8n-cases" dir="ltr"><tr><th>#</th><th>' + esc(B('البيانات المرسلة (body)', 'Sent (body)')) + '</th><th>' + esc(B('يجب أن يحتوي الرد على', 'The reply must hold')) + '</th></tr>' +
-          x.cases.map(function(c, k){ return '<tr data-case="' + k + '"><td>' + (k + 1) + '</td><td><code>' + esc(short(c[0])) + '</code></td><td><code>' + esc(short(c[1])) + '</code></td></tr>'; }).join('') + '</table></div>' +
+          x.cases.map(function(c, k){ return '<tr data-case="' + k + '"><td>' + (k + 1) + '</td><td><code>' + esc(short(c[0])) + '</code></td><td><code>' + (c[2] ? c[2] + ' ' : '') + esc(short(c[1])) + '</code></td></tr>'; }).join('') + '</table></div>' +
           '<details class="ans"><summary>' + esc(B('كيف أحل وأصحّح؟', 'How do I solve and check it?')) + '</summary><div class="md-body">' + taskHtml(x.start ? N8N_STEPS : PROJECT_STEPS) + '</div></details>' +
           '<div class="jr-run">' + (x.start ? btn('start', 'link-btn', B('افتح Workflow البداية في n8n', 'Open the starter workflow in n8n')) : '') + btn('one', 'ghost-btn', B('جرّب حالة (وضع Test)', 'Try one case (test mode)')) +
           btn('all', 'ghost-btn', B('صحّح كل الحالات (بعد Publish)', 'Check every case (after Publish)')) + btn('hint', 'ghost-btn', '') + '</div>' + tail;
@@ -1052,9 +1052,11 @@
   function n8nCase(x, k, test){
     var c = x.cases[k];
     return SITE.n8n.call(x.path, c[0], test).then(function(r){
-      if(!r.ok) return n8nExplain(x, r, test).then(function(msg){ return { fatal: true, net: !!r.net && !r.timeout, msg: msg }; });
-      var ok = window.N8NWF.answerOk(r.data, c[1]);
-      return { ok: ok, msg: (ok ? '✓ ' : '✗ ') + '#' + (k + 1) + ' ' + short(c[0]) + '\n   ' + B('المتوقع: ', 'expected: ') + short(c[1]) + '\n   ' + B('رد n8n: ', 'n8n replied: ') + short(r.data) };
+      // a case may name the status code the webhook must answer with (c[2]): then an error status is an answer, not a failure
+      var want = c[2], code = want ? 'HTTP ' + want + ' ' : '';
+      if(!r.ok && !(want && r.status === want)) return n8nExplain(x, r, test).then(function(msg){ return { fatal: true, net: !!r.net && !r.timeout, msg: (want ? B('المتوقع: ', 'expected: ') + code + '\n' : '') + msg }; });
+      var ok = window.N8NWF.answerOk(r.data, c[1]) && (!want || r.status === want);
+      return { ok: ok, msg: (ok ? '✓ ' : '✗ ') + '#' + (k + 1) + ' ' + short(c[0]) + '\n   ' + B('المتوقع: ', 'expected: ') + code + short(c[1]) + '\n   ' + B('رد n8n: ', 'n8n replied: ') + (want ? 'HTTP ' + r.status + ' ' : '') + short(r.data) };
     });
   }
   // what = 'one': the next case in test mode (/webhook-test/, one press of Execute workflow per case);

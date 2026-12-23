@@ -59,6 +59,10 @@ function runExpr(code, x){
     assert.strictEqual(runPy('print(1, end="")', { check: { out: '1' } }).out.trim(), '1');
   }
 
+  // the practice evaluator follows n8n's own toTitleCase (the title-case package): capitals stay, small words stay small
+  assert.strictEqual(runExpr('{{ $json.t.toTitleCase() }}', { cases: [{ input: [{ t: 'OMAR nabil' }], expect: 'OMAR Nabil' }, { input: [{ t: 'the lord of the rings' }], expect: 'The Lord of the Rings' },
+    { input: [{ t: 'sara adel' }], expect: 'Sara Adel' }, { input: [{ t: 'SARA ADEL' }], expect: 'SARA ADEL' }] }).pass, true);
+
   // cron: names, ranges, steps, lists, 7 = Sunday, and the cron rule for two restricted day fields
   const CR = { fire: ['2026-12-21 09:00', '2026-12-25 09:00'], skip: ['2026-12-26 09:00', '2026-12-21 09:30', '2026-12-21 10:00'] };
   assert.strictEqual(X.cronCheck(CR, '0 9 * * 1-5').pass, true);

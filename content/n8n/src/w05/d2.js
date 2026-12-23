@@ -1,0 +1,103 @@
+// n8n week 5, day 2 — sending email with Gmail: HTML, attachments from binary data, and staying out of spam.
+const { B, L, P, W, Q, T, O, R } = require('../lib');
+const PDF = 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf';
+module.exports = {
+  title: B('Gmail: إرسال رسائل محترفة', 'Gmail: sending professional emails'),
+  goal: B('ترسل بـ Gmail رسالة HTML مبنية من البيانات، وترفق بها ملفاً جاء من عقدة أخرى، وتعرف ما الذي يُبقي رسائلك خارج البريد المزعج.',
+    'Send a Gmail message in HTML built from the data, attach a file that came from another node, and know what keeps your messages out of spam.'),
+  learn: [
+    L(B('عقدة Gmail: Send', 'The Gmail node: Send'),
+      B('عقدة **Gmail** تستخدم credential من نوع **Gmail OAuth2 API** بالمشروع نفسه الذي أنشأته أمس (Gmail API مفعّل). اختر **Resource**: Message و**Operation**: **Send**، ثم **To** و**Subject** و**Email Type** (Text أو HTML) و**Message**. وكلها تقبل Expressions. وفي **Options**: **Sender Name** (الاسم الذي يظهر للمستلم)، و**CC** و**BCC**، و**Send Replies To**، و**Append n8n Attribution**: أطفئه حتى لا يُضاف سطر عن n8n في آخر رسائل عملائك.',
+        'The **Gmail** node uses a **Gmail OAuth2 API** credential from the same project you created yesterday (with the Gmail API enabled). Choose **Resource**: Message and **Operation**: **Send**, then **To**, **Subject**, **Email Type** (Text or HTML) and **Message**. All of them accept expressions. Under **Options**: **Sender Name** (the name the recipient sees), **CC** and **BCC**, **Send Replies To**, and **Append n8n Attribution**: turn it off so no line about n8n is added to the end of your customers’ emails.'),
+      'Gmail → Message → Send\n  To:          {{ $json.email }}\n  Subject:     Order #{{ $json.id }} is ready\n  Email Type:  HTML\n  Message:     <p>Dear {{ $json.name }},</p> …\n  Options → Sender Name: Precise Shop\n          → Append n8n Attribution: OFF',
+      B('ترك Append n8n Attribution مفعّلاً. كل رسالة لعملائك تنتهي بسطر يقول إنها أُرسلت بـ n8n.', 'Leaving Append n8n Attribution on. Every email to your customers ends with a line saying it was sent with n8n.')),
+    L(B('رسالة HTML', 'An HTML email'),
+      B('مع **Email Type** يساوي HTML تكتب الرسالة بوسوم بسيطة: `<p>` فقرة، و`<b>` غامق، و`<a href="…">` رابط، و`<ul><li>` قائمة، و`<br>` سطر جديد. برامج البريد لا تفهم ملفات CSS، فإن احتجت لوناً فاكتبه داخل الوسم: `style="color:#0a7"`. وابنِ الأجزاء المتغيرة بالـ Expressions، مثل قائمة المنتجات بـ `map` و`join`.',
+        'With **Email Type** set to HTML you write the message with simple tags: `<p>` a paragraph, `<b>` bold, `<a href="…">` a link, `<ul><li>` a list, and `<br>` a new line. Email programs do not understand CSS files, so if you need a colour write it inside the tag: `style="color:#0a7"`. And build the changing parts with expressions, such as the list of products with `map` and `join`.'),
+      '<p>Dear {{ $json.name }},</p>\n<p>Your order <b>#{{ $json.id }}</b> is ready:</p>\n<ul>{{ $json.items.map(i => "<li>" + i + "</li>").join("") }}</ul>\n<p><a href="https://shop.example/orders/{{ $json.id }}">Track it</a></p>',
+      B('ترك Email Type على Text ثم كتابة HTML. يرى العميل الوسوم نفسها `<p>` و`<b>` بدل التنسيق.', 'Leaving Email Type on Text and then writing HTML. The customer sees the tags themselves, `<p>` and `<b>`, instead of the formatting.')),
+    L(B('المرفقات: البيانات الثنائية', 'Attachments: binary data'),
+      B('الملف في n8n ليس في `json` بل في جزء آخر من الـ item اسمه **binary**، وله اسم حقل (غالباً `data`). عقدة **HTTP Request** مع **Response Format** يساوي **File** تُحضر ملفاً إلى `data`، وكذلك عقدة **Read/Write Files from Disk** أو مرفق إيميل وارد. وفي Gmail: **Options** ← **Attachments** ← **Attachment Field Name** يساوي `data`. وإذا مرّ الـ item بـ Edit Fields قبل Gmail فقد يضيع الملف، فضع Gmail بعد العقدة التي أحضرته أو فعّل Include Other Input Fields.',
+        'A file in n8n is not in `json` but in another part of the item called **binary**, with a field name (usually `data`). An **HTTP Request** with **Response Format** set to **File** brings a file into `data`, as does the **Read/Write Files from Disk** node or an incoming email attachment. In Gmail: **Options** → **Attachments** → **Attachment Field Name** = `data`. If the item passes an Edit Fields before Gmail the file can be lost, so put Gmail after the node that fetched it, or turn on Include Other Input Fields.'),
+      'HTTP Request\n  URL: ' + PDF + '\n  Options → Response → Response Format: File\n→ binary.data  (dummy.pdf, 13 kB)\n\nGmail → Options → Attachments → Attachment Field Name: data',
+      B('كتابة رابط الملف في Attachment Field Name. الحقل يريد اسم الحقل الثنائي (`data`)، لا رابطاً ولا اسم ملف.', 'Typing the file’s link into Attachment Field Name. The field wants the name of the binary field (`data`), not a link or a file name.')),
+    L(B('خارج البريد المزعج', 'Out of spam'),
+      B('أرسل أولاً إلى نفسك. اجعل العنوان واضحاً بلا حروف كبيرة كلها ولا علامات تعجب كثيرة، وضع في الرسالة نصاً حقيقياً لا صورة وحدها، وروابط قليلة إلى نطاقات معروفة. حساب Gmail الشخصي يرسل نحو **500 رسالة في اليوم**، فلا تستخدمه لحملات كبيرة؛ هذه لخدمات بريد مخصصة. ولا ترسل لمن لم يطلب رسائلك.',
+        'Send to yourself first. Keep the subject clear, without all capitals or many exclamation marks, put real text in the message rather than an image alone, and few links to known domains. A personal Gmail account sends about **500 emails a day**, so do not use it for big campaigns; those need dedicated email services. And do not email people who did not ask for it.'),
+      B('سيئ:  «!!!عرض خاص لك فقط!!!» + صورة واحدة + 8 روابط\nجيد:  «طلبك رقم 1042 جاهز» + فقرتان + رابط واحد للتتبع', 'Bad:   “!!!SPECIAL OFFER JUST FOR YOU!!!” + one image + 8 links\nGood:  “Your order #1042 is ready” + two paragraphs + one tracking link'),
+      B('إرسال 2000 رسالة من حساب Gmail شخصي في حلقة. يتوقف الحساب عن الإرسال ليوم، وقد تُعلَّم رسائلك مزعجة بعد ذلك.', 'Sending 2,000 emails from a personal Gmail account in a loop. The account stops sending for a day, and your messages may be marked as spam afterwards.'))
+  ],
+  practice: [
+    P('في n8n أنشئ credential من نوع **Gmail OAuth2 API** بالـ Client ID والـ Secret نفسيهما من أمس، واضغط **Sign in with Google**.', 'In n8n create a **Gmail OAuth2 API** credential with the same Client ID and Secret as yesterday, and press **Sign in with Google**.',
+      'رسالة أن الحساب متصل، وإيميلك ظاهر في الـ credential.', 'A message that the account is connected, with your email shown in the credential.'),
+    P('في Workflow جديد `W5D2 - Email` أضف Manual Trigger ثم **Edit Fields** فيها `email` (إيميلك أنت)، و`name` يساوي `Sara`، و`id` يساوي 1042، و`items` (Array) يساوي `["pen","book"]`.', 'In a new workflow `W5D2 - Email` add a Manual Trigger, then an **Edit Fields** with `email` (your own email), `name` = `Sara`, `id` = 1042, and `items` (Array) = `["pen","book"]`.',
+      'item واحد بالحقول الأربعة.', 'One item with the four fields.'),
+    P('أضف **Gmail** (Send): To يساوي `{{ $json.email }}`، وSubject يساوي `Order #{{ $json.id }} is ready`، وEmail Type يساوي HTML، وMessage من «انسخ واستخدم». أطفئ Append n8n Attribution ونفّذ.', 'Add **Gmail** (Send): To `{{ $json.email }}`, Subject `Order #{{ $json.id }} is ready`, Email Type HTML, and the Message from “Copy and use”. Turn off Append n8n Attribution and run.',
+      'رسالة في بريدك عنوانها Order #1042 is ready، فيها اسم Sara غامقاً وقائمة فيها pen وbook، ولا سطر عن n8n في آخرها.', 'An email in your inbox titled Order #1042 is ready, with Sara’s name in bold and a list holding pen and book, and no n8n line at the end.'),
+    P('بدّل Email Type إلى Text ونفّذ مرة ثانية.', 'Switch Email Type to Text and run again.',
+      'الرسالة الثانية تعرض الوسوم `<p>` و`<b>` كما هي.', 'The second email shows the `<p>` and `<b>` tags as they are.'),
+    P('أرجعه HTML. أضف بين Manual Trigger وEdit Fields عقدة **HTTP Request** بالـ URL `' + PDF + '` ومن Options: **Response** ← **Response Format** يساوي **File**. نفّذها وافتح تبويب **Binary** في مخرجاتها.', 'Set it back to HTML. Between the Manual Trigger and Edit Fields add an **HTTP Request** with the URL `' + PDF + '` and, under Options, **Response** → **Response Format** = **File**. Run it and open the **Binary** tab of its output.',
+      'ملف باسم dummy.pdf في الحقل `data`، ويمكنك أن تعرضه أو تحمّله.', 'A file named dummy.pdf in the `data` field, which you can view or download.'),
+    P('فعّل في Edit Fields خيار **Include Other Input Fields** (حتى يمر الملف)، ثم في Gmail أضف **Attachments** بـ Attachment Field Name يساوي `data`. نفّذ.', 'In Edit Fields turn on **Include Other Input Fields** (so the file passes through), then in Gmail add **Attachments** with Attachment Field Name `data`. Run it.',
+      'رسالة ثالثة فيها مرفق dummy.pdf.', 'A third email with dummy.pdf attached.')
+  ],
+  code: [
+    { u: B('نص الرسالة (HTML)', 'The message body (HTML)'),
+      p: '<p>Dear <b>{{ $json.name }}</b>,</p>\n<p>Your order #{{ $json.id }} is ready:</p>\n<ul>{{ $json.items.map(i => "<li>" + i + "</li>").join("") }}</ul>\n<p>Thank you.</p>' }
+  ],
+  drills: [
+    { kind: 'n8n', id: 'w5d2a', path: 'w5d2-mail', t: B('عنوان الرسالة ونصها', 'The email subject and body'),
+      task: B('الموقع يرسل `name` و`id`. أكمل **Edit Fields** ليرد بـ `subject` بالشكل `Order #1042 is ready`، و`html` بالشكل `<p>Dear Sara,</p><p>Your order #1042 is ready.</p>` (دون مسافات بين الوسوم).', 'The site sends `name` and `id`. Finish **Edit Fields** so it replies with `subject` in the shape `Order #1042 is ready`, and `html` in the shape `<p>Dear Sara,</p><p>Your order #1042 is ready.</p>` (no spaces between the tags).'),
+      start: [{ set: [['subject', 'Order is ready', 'string'], ['html', '<p>Dear customer,</p>', 'string']] }],
+      sol: [{ set: [['subject', '=Order #{{ $json.body.id }} is ready', 'string'], ['html', '=<p>Dear {{ $json.body.name }},</p><p>Your order #{{ $json.body.id }} is ready.</p>', 'string']] }],
+      cases: [[{ name: 'Sara', id: 1042 }, { subject: 'Order #1042 is ready', html: '<p>Dear Sara,</p><p>Your order #1042 is ready.</p>' }], [{ name: 'Omar', id: 7 }, { subject: 'Order #7 is ready', html: '<p>Dear Omar,</p><p>Your order #7 is ready.</p>' }]],
+      hints: [B('النص الثابت والوسوم تُكتب كما هي، والقيم في `{{ }}`.', 'The fixed text and the tags are written as they are, the values in `{{ }}`.'), B('`<p>Dear {{ $json.body.name }},</p><p>Your order #{{ $json.body.id }} is ready.</p>`', '`<p>Dear {{ $json.body.name }},</p><p>Your order #{{ $json.body.id }} is ready.</p>`')] },
+    { kind: 'expr',
+      task: B('حوّل قائمة المنتجات إلى عناصر قائمة HTML متتالية: `<li>pen</li><li>book</li>`.', 'Turn the list of products into consecutive HTML list items: `<li>pen</li><li>book</li>`.'),
+      starter: '{{ $json.items.join("") }}', solution: "{{ $json.items.map(i => '<li>' + i + '</li>').join('') }}",
+      cases: [{ input: [{ items: ['pen', 'book'] }], expect: '<li>pen</li><li>book</li>' }, { input: [{ items: ['cup'] }], expect: '<li>cup</li>' }],
+      hints: [B('`map` تلف كل منتج بالوسمين.', '`map` wraps each product in the two tags.'), B("ثم `join('')` دون فاصل.", "Then `join('')` with no separator.")] },
+    { kind: 'expr',
+      task: B('قبل الإرسال تأكد: أرجِع `true` إذا كان `email` إيميلاً صحيح الشكل بعد حذف المسافات، و`false` في غير ذلك.', 'Before sending, check: return `true` when `email` is a well-formed email after removing spaces, and `false` otherwise.'),
+      starter: '{{ $json.email.includes("@") }}', solution: '{{ $json.email.trim().isEmail() }}',
+      cases: [{ input: [{ email: ' sara@shop.sa ' }], expect: true }, { input: [{ email: 'sara@shop' }], expect: false }, { input: [{ email: '@shop.sa' }], expect: false }],
+      hints: [B('`includes("@")` تقبل `@shop.sa` وهو ليس إيميلاً.', '`includes("@")` accepts `@shop.sa`, which is not an email.'), B('دالة n8n `isEmail()` بعد `trim()`.', 'n8n’s `isEmail()` after `trim()`.')] }
+  ],
+  words: [
+    W('Gmail node', 'عقدة ترسل الرسائل وتقرؤها وتضع عليها الوسوم في Gmail', 'A node that sends, reads and labels messages in Gmail', 'Gmail → Message → Send'),
+    W('Email Type', 'في Gmail: هل الرسالة نص عادي أم HTML', 'In Gmail: whether the message is plain text or HTML', 'Email Type: HTML'),
+    W('binary data', 'الملفات في الـ item، تُحفظ بعيداً عن json باسم حقل مثل data', 'The files in an item, kept apart from json under a field name such as data', 'binary.data: dummy.pdf'),
+    W('Attachment Field Name', 'اسم الحقل الثنائي الذي يرفقه Gmail', 'The name of the binary field Gmail attaches', 'Attachment Field Name: data'),
+    W('Append n8n Attribution', 'خيار يضيف سطراً عن n8n في آخر الرسالة', 'An option that adds a line about n8n at the end of the message', 'Options → Append n8n Attribution: OFF'),
+    W('spam folder', 'مجلد البريد المزعج الذي تذهب إليه الرسائل المشبوهة', 'The junk folder suspicious messages go to', 'Send to yourself first and check the spam folder.')],
+  read: [
+    R('n8n Docs: Gmail node', 'https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/', 'فقرة Message operations (10 دقائق).', 'The “Message operations” part (10 minutes).'),
+    R('n8n Docs: Binary data', 'https://docs.n8n.io/data/binary-data/', 'الصفحة كلها: أين يعيش الملف في الـ item.', 'The whole page: where a file lives in an item.')
+  ],
+  challenge: B('أرسل «فاتورة»: HTTP Request يُحضر ملف PDF، ثم Gmail برسالة HTML فيها جدول بسيط (`<table>`) لثلاثة منتجات ومجموعها، والملف مرفق، وSender Name باسم متجرك. أرسلها إلى نفسك وتأكد أنها لم تذهب إلى المزعج.',
+    'Send an “invoice”: an HTTP Request fetching a PDF, then Gmail with an HTML message holding a simple table (`<table>`) of three products and their total, the file attached, and Sender Name set to your shop’s name. Send it to yourself and check it did not land in spam.'),
+  quiz: [
+    T(B('ما اسم الحقل الثنائي الذي يضع فيه HTTP Request الملف عادة؟', 'What is the name of the binary field HTTP Request usually puts the file in?'),
+      ['data'], B('الاسم الافتراضي `data`، ويمكن تغييره بـ Put Output in Field. هذا ما تكتبه في Attachment Field Name.', 'The default name is `data`, changeable with Put Output in Field. That is what you type into Attachment Field Name.'), { cs: 1 }),
+    T(B('اكتب وسم HTML الذي يجعل الكلمة غامقة (الوسم الافتتاحي وحده).', 'Type the HTML tag that makes a word bold (the opening tag alone).'),
+      ['<b>', '<strong>'], B('`<b>` أو `<strong>` يجعلان النص غامقاً، ويُغلقان بـ `</b>` و`</strong>`.', '`<b>` or `<strong>` make text bold, closed with `</b>` and `</strong>`.')),
+    O(B('رتّب عقد «أرسل الملف مرفقاً في رسالة».', 'Put in order the nodes of “send the file attached to an email”.'),
+      ['Manual Trigger', B('HTTP Request (Response Format: File)', 'HTTP Request (Response Format: File)'), B('Edit Fields (Include Other Input Fields)', 'Edit Fields (Include Other Input Fields)'), B('Gmail (Attachments: data)', 'Gmail (Attachments: data)')],
+      B('الملف يجب أن يُحضر قبل الرسالة، ويمر عبر العقد التي بينهما دون أن يضيع، ثم يرفقه Gmail من حقله.', 'The file must be fetched before the email, pass through the nodes in between without being lost, then Gmail attaches it from its field.')),
+    Q(B('العميل يرى `<p>` و`<b>` في الرسالة. لماذا؟', 'The customer sees `<p>` and `<b>` in the email. Why?'),
+      [B('Email Type على Text', 'Email Type is on Text'), B('لأن Gmail لا يدعم HTML في الرسائل المرسلة من n8n أبداً', 'Because Gmail never supports HTML in messages sent from n8n'), B('لأن الوسوم بحروف صغيرة', 'Because the tags are lower case'), B('لأن الرسالة طويلة', 'Because the message is long')],
+      B('مع Text تُرسل الوسوم حروفاً عادية. اختر HTML ليقرأها برنامج البريد تنسيقاً.', 'With Text the tags are sent as plain characters. Choose HTML so the email program reads them as formatting.')),
+    Q(B('Gmail يقول إن الحقل الثنائي `data` غير موجود، مع أن HTTP Request أحضر الملف. الأرجح:', 'Gmail says the binary field `data` is missing, though the HTTP Request fetched the file. Most likely:'),
+      [B('Edit Fields بينهما لم يمرر الملف', 'An Edit Fields between them did not pass the file on'), B('أن Gmail لا يقبل ملفات PDF في المرفقات من أي مصدر', 'That Gmail accepts no PDF attachments from any source'), B('أن الملف كبير', 'That the file is big'), B('أن To فارغ', 'That To is empty')],
+      B('Edit Fields يُخرج ما فيه فقط. فعّل Include Other Input Fields، أو ضع Gmail بعد العقدة التي أحضرت الملف.', 'Edit Fields outputs only what it holds. Turn on Include Other Input Fields, or put Gmail after the node that fetched the file.')),
+    Q(B('تريد إرسال 3000 رسالة تسويق. ما الصحيح؟', 'You want to send 3,000 marketing emails. What is right?'),
+      [B('خدمة بريد مخصصة، لا حساب Gmail شخصي', 'A dedicated email service, not a personal Gmail account'), B('حلقة في n8n ترسلها كلها من حساب Gmail شخصي في دقيقة واحدة', 'A loop in n8n sending them all from a personal Gmail account in one minute'), B('Gmail بـ BCC لكل الناس في رسالة واحدة', 'Gmail with everyone in BCC in one message'), B('لا يمكن', 'It is impossible')],
+      B('حساب Gmail الشخصي محدود بنحو 500 رسالة يومياً، والإرسال الكبير منه يوقفه ويضر سمعته. الحملات لها خدمات بريد مخصصة.', 'A personal Gmail account is limited to about 500 emails a day, and bulk sending stops it and hurts its reputation. Campaigns have dedicated email services.')),
+    Q(B('كيف تمنع سطر «أُرسلت بـ n8n» في آخر رسائلك؟', 'How do you stop the “sent with n8n” line at the end of your emails?'),
+      [B('Options ← Append n8n Attribution: OFF', 'Options → Append n8n Attribution: OFF'), B('بكتابة نص أطول في Message حتى يختفي السطر تلقائياً', 'By writing a longer Message so the line disappears by itself'), B('بـ Email Type: Text', 'With Email Type: Text'), B('بحذف الـ credential', 'By deleting the credential')],
+      B('الخيار مفعّل افتراضياً في عقد الإرسال. أطفئه في كل عقدة ترسل إلى عملاء.', 'The option is on by default in sending nodes. Turn it off in every node that sends to customers.')),
+    Q(B('لماذا تكتب اللون داخل الوسم `style="…"` لا في ملف CSS؟', 'Why write a colour inside the tag with `style="…"` rather than in a CSS file?'),
+      [B('برامج البريد لا تقرأ ملفات CSS', 'Email programs do not read CSS files'), B('لأن n8n يحذف كل ملفات CSS من الرسائل قبل إرسالها بالخطأ', 'Because n8n wrongly deletes every CSS file from messages before sending'), B('لأن الألوان ممنوعة', 'Because colours are forbidden'), B('لا فرق', 'No difference')],
+      B('برامج البريد محدودة، والأسلم أن يكون التنسيق داخل الوسوم نفسها، وبسيطاً.', 'Email programs are limited; the safest is formatting inside the tags themselves, kept simple.'))
+  ]
+};

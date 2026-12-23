@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 5: Google Sheets, Gmail and Telegram in depth · n8n automation</title>
-<meta name="description" content="Use the three tools most clients ask for like a pro: read, write and update Google Sheets without duplicates, send HTML emails with attachments and read incoming mail, and build a Telegram bot with buttons and commands.">
+<meta name="description" content="Connect a Google account and a Telegram bot to the n8n on your computer, use Google Sheets as a small database without duplicates, send HTML emails with attachments and read incoming mail, and build a bot that sends messages and asks for your approval with a button.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w05.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w05.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w05.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w05.html">
 <meta property="og:title" content="Week 5: Google Sheets, Gmail and Telegram in depth · n8n automation">
-<meta property="og:description" content="Use the three tools most clients ask for like a pro: read, write and update Google Sheets without duplicates, send HTML emails with attachments and read incoming mail, and build a Telegram bot with buttons and commands.">
+<meta property="og:description" content="Connect a Google account and a Telegram bot to the n8n on your computer, use Google Sheets as a small database without duplicates, send HTML emails with attachments and read incoming mail, and build a bot that sends messages and asks for your approval with a button.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w05.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w05.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 5: Google Sheets, Gmail and Telegram in depth</h1>
-<p>Use the three tools most clients ask for like a pro: read, write and update Google Sheets without duplicates, send HTML emails with attachments and read incoming mail, and build a Telegram bot with buttons and commands.</p>
+<p>Connect a Google account and a Telegram bot to the n8n on your computer, use Google Sheets as a small database without duplicates, send HTML emails with attachments and read incoming mail, and build a bot that sends messages and asks for your approval with a button.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=5">Start this week in the app</a></p>
-<section><h2>Day 1: Google Sheets as a small database</h2><p>Design a sheet that works for automation, read it with filters and write to it correctly.</p><ul><li>The right sheet shape</li><li>Reading with filters</li><li>Update, Append or Upsert</li><li>Append or Update: the row key</li></ul></section>
-<section><h2>Day 2: Gmail: sending like a pro</h2><p>Send formatted HTML emails with attachments to several recipients without landing in spam.</p><ul><li>HTML in email</li><li>Attachments</li><li>Staying out of spam</li><li>HTML emails from a template</li></ul></section>
-<section><h2>Day 3: Gmail: reading incoming mail</h2><p>Read incoming emails, extract data and attachments from them, and mark them with labels.</p><ul><li>Gmail Trigger and search</li><li>Incoming attachments</li><li>Labels after processing</li><li>Advanced Gmail search</li></ul></section>
-<section><h2>Day 4: The Telegram bot</h2><p>Build a Telegram bot that receives commands and replies with formatted messages.</p><ul><li>Creating the bot with BotFather</li><li>Commands</li><li>Formatting</li><li>Bot commands and routing</li></ul></section>
-<section><h2>Day 5: Telegram: buttons and files</h2><p>Add inline buttons, handle presses, and send photos and files.</p><ul><li>Inline keyboards</li><li>Human approval</li><li>Files and photos</li><li>Callbacks from Telegram buttons</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 6 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Connecting Google, and Google Sheets as a small database</h2><p>Create a Google credential on the n8n on your computer, design a sheet fit to be a database, read from it with a filter, add a row, and update an existing row without duplicating it.</p><ul><li>Connecting Google to the n8n on your computer</li><li>The right shape for a sheet</li><li>Reading: Get Row(s) and the filter</li><li>Writing: Append, Update, or both</li></ul></section>
+<section><h2>Day 2: Gmail: sending professional emails</h2><p>Send a Gmail message in HTML built from the data, attach a file that came from another node, and know what keeps your messages out of spam.</p><ul><li>The Gmail node: Send</li><li>An HTML email</li><li>Attachments: binary data</li><li>Out of spam</li></ul></section>
+<section><h2>Day 3: Gmail: reading incoming mail</h2><p>Start a workflow on every new email matching a search, read the sender, subject and text from the Gmail Trigger output, keep the attachments, and mark the message after handling it so it is never handled twice.</p><ul><li>The Gmail Trigger and search</li><li>The message shape: Simplify</li><li>Incoming attachments</li><li>Mark what you handled</li></ul></section>
+<section><h2>Day 4: The Telegram bot</h2><p>Create a bot with BotFather and connect it to n8n, find the chat id, send yourself formatted messages, and understand why receiving messages needs a public HTTPS address and how to try it from your computer.</p><ul><li>BotFather and the token</li><li>The chat id</li><li>Send Message and formatting</li><li>Receiving messages: the Telegram Trigger and HTTPS</li><li>Commands: /start and /order</li></ul></section>
+<section><h2>Day 5: Telegram: buttons, approval and files</h2><p>Add buttons under a bot message, pause a workflow until a person approves or rejects with one tap, send photos and files, and know which way works on your computer and which needs a public address.</p><ul><li>Buttons under a message: the inline keyboard</li><li>When a button is tapped: the callback query</li><li>Human approval: Send and Wait for Response</li><li>Sending photos and files</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Bring Google Sheets, Gmail and Telegram together in a small support system that runs every day, then test yourself.</p></section>
 <nav><a href="w04.html">Previous week</a> <a href="w06.html">Next week</a></nav>
 </main>
 </body>

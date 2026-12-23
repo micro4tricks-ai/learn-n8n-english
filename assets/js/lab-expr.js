@@ -20,7 +20,18 @@ function labExprInstall(root){
   });
   def(S, 'extractUrl', function(){ var m = this.match(/https?:\/\/[^\s"'<>]+/); return m ? m[0] : undefined; });
   def(S, 'removeTags', function(){ return this.replace(/<[^>]*>/g, ''); });
-  def(S, 'toTitleCase', function(){ return this.toLowerCase().replace(/(^|\s)\S/g, function(c){ return c.toUpperCase(); }); });
+  // as n8n does it (the title-case package): the first letter of each word, words that already hold a capital stay as
+  // they are, and small words (of, the, and…) stay small unless first or last
+  def(S, 'toTitleCase', function(){
+    var input = String(this), SMALL = /\b(?:an?d?|a[st]|because|but|by|en|for|i[fn]|neither|nor|o[fnr]|only|over|per|so|some|tha[tn]|the|to|up|upon|vs?\.?|versus|via|when|with|without|yet)\b/i;
+    return input.replace(/[^\s:\u2013\u2014-]+|./g, function(token, index){
+      var end = index + token.length;
+      if(/.(?=[A-Z]|\..)/.test(token)) return token;
+      if(SMALL.test(token) && index !== 0 && end !== input.length) return token;
+      if(input.charAt(end) === ':' && !/\s/.test(input.charAt(end + 1))) return token;
+      return token.replace(/[A-Za-z0-9\u00C0-\u00FF]/, function(c){ return c.toUpperCase(); });
+    });
+  });
   def(S, 'toSentenceCase', function(){ var s = this.toLowerCase(); return s.charAt(0).toUpperCase() + s.slice(1); });
   def(S, 'toSnakeCase', function(){ return this.trim().replace(/([a-z])([A-Z])/g, '$1_$2').replace(/[\s-]+/g, '_').toLowerCase(); });
   def(S, 'toNumber', function(){ return Number(this); });
