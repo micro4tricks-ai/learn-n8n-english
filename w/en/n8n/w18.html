@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 18: Agents and tools · n8n automation</title>
-<meta name="description" content="Build an AI Agent that decides which tool to use: describe the tools well, give it memory, connect your own workflows as tools, protect it from prompt injection and risky actions, and put it in a chat or on Telegram.">
+<meta name="description" content="Build AI agents you can rely on: understand the agent loop and its cost, write tools with a clear contract and a small result, manage memory and sessions, protect it from planted instructions with narrow powers and human approval, and put it in front of people with a handover to a person.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w18.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w18.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w18.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w18.html">
 <meta property="og:title" content="Week 18: Agents and tools · n8n automation">
-<meta property="og:description" content="Build an AI Agent that decides which tool to use: describe the tools well, give it memory, connect your own workflows as tools, protect it from prompt injection and risky actions, and put it in a chat or on Telegram.">
+<meta property="og:description" content="Build AI agents you can rely on: understand the agent loop and its cost, write tools with a clear contract and a small result, manage memory and sessions, protect it from planted instructions with narrow powers and human approval, and put it in front of people with a handover to a person.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w18.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w18.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 18: Agents and tools</h1>
-<p>Build an AI Agent that decides which tool to use: describe the tools well, give it memory, connect your own workflows as tools, protect it from prompt injection and risky actions, and put it in a chat or on Telegram.</p>
+<p>Build AI agents you can rely on: understand the agent loop and its cost, write tools with a clear contract and a small result, manage memory and sessions, protect it from planted instructions with narrow powers and human approval, and put it in front of people with a handover to a person.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=18">Start this week in the app</a></p>
-<section><h2>Day 1: What an agent is</h2><p>Understand chain vs. agent, and build your first AI Agent with a tool.</p><ul><li>Chain vs. agent</li><li>Root node and sub-nodes</li><li>The tool description</li></ul></section>
-<section><h2>Day 2: Tools</h2><p>Connect ready tools and your own workflows as tools, letting the model fill inputs with $fromAI.</p><ul><li>The HTTP Request Tool</li><li>$fromAI()</li><li>A workflow as a tool</li></ul></section>
-<section><h2>Day 3: Memory</h2><p>Give the agent conversation memory, and separate each user by session.</p><ul><li>Why memory</li><li>Session ID</li><li>Kinds of memory</li></ul></section>
-<section><h2>Day 4: Safety and control</h2><p>Protect the agent from prompt injection, limit its permissions, and require approval before risky actions.</p><ul><li>Prompt injection</li><li>Least privilege</li><li>Approval before action</li></ul></section>
-<section><h2>Day 5: Chat interfaces</h2><p>Put the agent in a public chat, a widget or Telegram, and hand over to a human when needed.</p><ul><li>The public chat</li><li>Telegram as the interface</li><li>Handoff to a human</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 19 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: What an agent is</h2><p>Tell a chain from an agent, understand the loop an agent turns in, build a first AI Agent with a tool, and know that a tool’s description is what decides its use.</p><ul><li>A chain or an agent?</li><li>The loop: model, tool, model</li><li>The agent in n8n: a root node and sub-nodes</li><li>The description decides, and the limits stop</li></ul></section>
+<section><h2>Day 2: Tools</h2><p>Build tools an agent uses rightly: a name, a description and an input schema, a small honest result; turn a workflow into a tool, and let the model fill an input with <code>$fromAI</code>.</p><ul><li>A tool is a contract: a name, a description and inputs</li><li>A small and honest result</li><li>A workflow as a tool</li><li><code>$fromAI</code>: an input the model fills</li></ul></section>
+<section><h2>Day 3: Memory</h2><p>Give the agent a conversation memory, separate each user with a session id, know the memory’s price and limits, and when you need memory surviving a restart.</p><ul><li>A model remembers nothing</li><li>The Simple Memory and its window</li><li>The session id: a conversation per user</li><li>Memory that stays, and what is not kept</li></ul></section>
+<section><h2>Day 4: Safety and control</h2><p>Protect the agent from planted instructions, give its tools the least power that suffices, ask for a person’s approval before what cannot be undone, and test it with attacks before publishing.</p><ul><li>Three doors for an injection</li><li>A sentence in the prompt is no protection</li><li>The least power that suffices</li><li>Approval before what cannot be undone, and testing with attacks</li></ul></section>
+<section><h2>Day 5: Chat interfaces</h2><p>Put the agent in front of people: a chat page from n8n, knowing what “public” means, serving several channels with one agent, and handing the conversation to a person at the right time.</p><ul><li>The Chat Trigger and its ready page</li><li>“Public” means public</li><li>One agent behind many channels</li><li>Handing over to a person</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build the layer standing between the agent and your business: it validates every tool call, takes the identity from the session, returns a small result, and holds what needs approval. Then test yourself.</p></section>
 <nav><a href="w17.html">Previous week</a> <a href="w19.html">Next week</a></nav>
 </main>
 </body>
