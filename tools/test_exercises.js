@@ -74,6 +74,26 @@ function runExpr(code, x){
   assert.strictEqual(X.cronCheck({ fire: ['2026-12-21 10:45', '2026-12-21 10:00'], skip: ['2026-12-21 10:10'] }, '*/15 * * * *').pass, true);
   assert.strictEqual(X.cronCheck({ fire: ['2027-01-01 08:00', '2026-12-28 08:00'], skip: ['2026-12-29 08:00'] }, '0 8 1 * 1').pass, true);
   assert.strictEqual(X.cronCheck({ fire: ['2026-12-21 08:00', '2026-12-21 12:00'], skip: ['2026-12-21 10:00'] }, '0 8,12 * * *').pass, true);
+  // the sql checker: the same rows as the solution, in order only when the solution orders them
+  {
+    const SQL = await require('sql.js')();
+    const Q = { schema: ['CREATE TABLE t (id INTEGER, name TEXT);', "INSERT INTO t VALUES (1, 'a'), (2, 'b'), (3, 'c');"], solution: 'SELECT name FROM t WHERE id > 1' };
+    assert.strictEqual(X.sqlCheck(SQL, Q, 'SELECT name FROM t WHERE id >= 2 ORDER BY id DESC').pass, true);
+    assert.strictEqual(X.sqlCheck(SQL, Q, 'SELECT name FROM t').pass, false);
+    assert.strictEqual(X.sqlCheck(SQL, Q, 'SELECT id, name FROM t WHERE id > 1').pass, false);
+    assert.ok(X.sqlCheck(SQL, Q, 'SELEC name FROM t').error);
+    assert.strictEqual(X.sqlCheck(SQL, Q, '').pass, false);
+    const O = Object.assign({}, Q, { solution: 'SELECT name FROM t ORDER BY id DESC' });
+    assert.strictEqual(X.sqlCheck(SQL, O, 'SELECT name FROM t ORDER BY id DESC').pass, true);
+    assert.strictEqual(X.sqlCheck(SQL, O, 'SELECT name FROM t ORDER BY id').pass, false);
+    const V = Object.assign({}, Q, { solution: "UPDATE t SET name = 'z' WHERE id = 1", verify: 'SELECT id, name FROM t ORDER BY id' });
+    assert.strictEqual(X.sqlCheck(SQL, V, "UPDATE t SET name = 'z' WHERE id < 2").pass, true);
+    assert.strictEqual(X.sqlCheck(SQL, V, "UPDATE t SET name = 'z'").pass, false);
+    // `after`: rows a constraint must refuse are tried after the learner's CREATE TABLE, then `verify` counts what got in
+    const C = { schema: ['CREATE TABLE seed (x INTEGER);'], solution: 'CREATE TABLE p (sku TEXT PRIMARY KEY, price NUMERIC NOT NULL CHECK (price > 0));', after: ["INSERT INTO p VALUES ('a', 5);", "INSERT INTO p VALUES ('a', 6);", "INSERT INTO p VALUES ('b', -1);"], verify: 'SELECT sku FROM p ORDER BY sku' };
+    assert.strictEqual(X.sqlCheck(SQL, C, 'CREATE TABLE p (sku TEXT PRIMARY KEY, price NUMERIC NOT NULL CHECK (price > 0));').pass, true);
+    assert.strictEqual(X.sqlCheck(SQL, C, 'CREATE TABLE p (sku TEXT, price NUMERIC);').pass, false);
+  }
 
   assert.strictEqual(X.jsonCheck({ expect: { a: [1, 2] } }, '{ "a": [1, 2] }').pass, true);
   assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, "{ 'a': 1 }").pass, false);          // not JSON
@@ -87,7 +107,7 @@ function runExpr(code, x){
   assert.strictEqual(runExpr('{{ $json.nam }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, false);
   assert.strictEqual(runExpr('Sara', { cases: [{ input: [{ name: 'Sara' }], expect: 'Sara' }, { input: [{ name: 'Ali' }], expect: 'Ali' }] }).pass, false);   // a fixed answer fails the second case
 
-  const problems = []; let count = 0, skipped = 0, drills = 0, onN8n = 0;
+  const problems = []; let count = 0, skipped = 0, drills = 0, onN8n = 0, SQL = null;
   for(const track of ['python', 'js', 'n8n']){
     const dir = path.join(ROOT, 'content', track, 'weeks');
     for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
@@ -125,6 +145,7 @@ function runExpr(code, x){
           try{
             if(kind === 'cmd') r = X.cmdCheck(x, code || '');
             else if(kind === 'cron') r = X.cronCheck(x, code || '');
+            else if(kind === 'sql'){ SQL = SQL || await require('sql.js')(); r = X.sqlCheck(SQL, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution returns no rows' }; }
             else if(kind === 'json') r = X.jsonCheck(x, code);
             else if(kind === 'expr') r = runExpr(code, x);
             else {

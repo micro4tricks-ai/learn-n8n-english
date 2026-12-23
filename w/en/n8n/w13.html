@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 13: SQL and Postgres · n8n automation</title>
-<meta name="description" content="Move data from Sheets to a real database: write SQL (SELECT, JOIN, GROUP BY), design tables properly, use the Postgres node safely without SQL injection, and connect to a hosted database.">
+<meta name="description" content="Move data from sheets into a real database: write SQL (SELECT, JOIN and GROUP BY), design tables with the right constraints, use the Postgres node with no SQL injection, and protect the data with transactions and backups.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w13.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w13.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w13.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w13.html">
 <meta property="og:title" content="Week 13: SQL and Postgres · n8n automation">
-<meta property="og:description" content="Move data from Sheets to a real database: write SQL (SELECT, JOIN, GROUP BY), design tables properly, use the Postgres node safely without SQL injection, and connect to a hosted database.">
+<meta property="og:description" content="Move data from sheets into a real database: write SQL (SELECT, JOIN and GROUP BY), design tables with the right constraints, use the Postgres node with no SQL injection, and protect the data with transactions and backups.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w13.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w13.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 13: SQL and Postgres</h1>
-<p>Move data from Sheets to a real database: write SQL (SELECT, JOIN, GROUP BY), design tables properly, use the Postgres node safely without SQL injection, and connect to a hosted database.</p>
+<p>Move data from sheets into a real database: write SQL (SELECT, JOIN and GROUP BY), design tables with the right constraints, use the Postgres node with no SQL injection, and protect the data with transactions and backups.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=13">Start this week in the app</a></p>
-<section><h2>Day 1: SQL basics</h2><p>Create a table and read from it with conditions, ordering and limits.</p><ul><li>Why a database</li><li>CREATE and SELECT</li><li>Ordering and limits</li></ul></section>
-<section><h2>Day 2: JOIN and GROUP BY</h2><p>Link tables together and summarise with numbers.</p><ul><li>Relations</li><li>JOIN</li><li>GROUP BY</li></ul></section>
-<section><h2>Day 3: The Postgres node, safely</h2><p>Read and write Postgres from n8n with the ready operations or parameterised SQL.</p><ul><li>Ready operations</li><li>SQL injection</li><li>RETURNING</li></ul></section>
-<section><h2>Day 4: Designing tables</h2><p>Design clean tables with the right types and constraints so data stays sound.</p><ul><li>Types</li><li>Constraints</li><li>Indexes</li></ul></section>
-<section><h2>Day 5: Hosted databases and backups</h2><p>Connect n8n to a hosted Postgres, use transactions, and take backups.</p><ul><li>Hosted Postgres</li><li>Transactions</li><li>Backups and migrations</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 14 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: SQL basics</h2><p>Read from a table with conditions, ordering and a limit, and add, change and delete a row safely. And know why a database rather than a sheet once the data grows.</p><ul><li>Table, row and column</li><li>SELECT and WHERE</li><li>Ordering and the limit</li><li>INSERT: a new row</li><li>UPDATE and DELETE: the condition first</li></ul></section>
+<section><h2>Day 2: JOIN and GROUP BY</h2><p>Link two tables by a key to read from both at once, know the difference between JOIN and LEFT JOIN, and summarise rows with counts, sums and averages per group.</p><ul><li>The key that links</li><li>JOIN: rows from two tables</li><li>LEFT JOIN: even those with no match</li><li>Summarising: COUNT, SUM and GROUP BY</li><li>HAVING, and the order of the statement</li></ul></section>
+<section><h2>Day 3: The Postgres node, safely</h2><p>Connect n8n to a Postgres database, read and write with the ready operations, write your own SQL when you need it, and always pass values through Query Parameters so that SQL injection cannot get in.</p><ul><li>Connecting to the database</li><li>The ready operations</li><li>Execute Query and Query Parameters</li><li>SQL injection</li><li>Several rows: Query Batching</li></ul></section>
+<section><h2>Day 4: Designing tables</h2><p>Design tables that protect their own data: the right type for each column, constraints refusing a mistake at writing time, relations between the tables, and each fact in one place.</p><ul><li>The right type for each column</li><li>Constraints: the table refuses the mistake</li><li>Relations: the foreign key</li><li>Each fact in one place</li><li>Indexes and changing a table</li></ul></section>
+<section><h2>Day 5: A hosted database, transactions and backups</h2><p>Read the connection details and secure them, make several statements succeed together or fail together, write an insert that does not repeat, and take a backup you know works.</p><ul><li>The connection string</li><li>A user with the least privileges</li><li>Transactions: all or nothing</li><li>The upsert in SQL</li><li>Backups</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build an orders database of three tables, and a node turning each order into safe SQL statements run in one transaction, repeating nothing when the order arrives twice. Then test yourself.</p></section>
 <nav><a href="w12.html">Previous week</a> <a href="w14.html">Next week</a></nav>
 </main>
 </body>

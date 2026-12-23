@@ -192,6 +192,10 @@
   //   kind 'json'      — JSON the learner writes or repairs; it must parse to `expect`
   //   kind 'cmd'       — a terminal command the learner types; it must be one of `accept`, or match every regex of `re`
   //   kind 'cron'      — a cron expression (5 fields); it must fire at every time of `fire` and at none of `skip` ('YYYY-MM-DD HH:MM')
+  //   kind 'sql'       — a query run on a fresh in-memory database built from `schema` (sql.js, which is SQLite); its last result
+  //                      must hold the rows of the solution's (in order when the solution has ORDER BY, or as `ordered` says);
+  //                      `verify` is a SELECT run after both, for the drills that change data (INSERT, UPDATE, DELETE);
+  //                      `after` holds statements run before `verify`, each allowed to fail (rows a constraint must refuse)
   //   kind 'n8n'       — a workflow the learner finishes in their own n8n; the site sends it `cases` and checks the replies
   //   kind 'ping'      — passes when the learner's n8n answers (the check that the installation works)
   function canonical(v){
@@ -260,6 +264,28 @@
       var bad = 0, line = function(t, want){ var got = X.cronFires(c, t), d = new Date(t.slice(0, 10) + 'T00:00:00Z'); if(got !== want) bad++; return (got === want ? '✓ ' : '✗ ') + t + ' ' + DAYS[d.getUTCDay()] + '  ' + (got ? 'runs' : '—') + (got === want ? '' : (want ? '   (must run)' : '   (must not run)')); };
       var lines = (x.fire || []).map(function(t){ return line(t, true); }).concat((x.skip || []).map(function(t){ return line(t, false); }));
       return { ok: true, pass: !bad, out: lines.join('\n'), error: '' };
+    },
+    // SQL: `SQL` is the sql.js module (the page loads it; the tests use the npm package)
+    sqlRows: function(r){ return r ? r.values.map(function(v){ return JSON.stringify(v.map(function(c){ return typeof c === 'number' ? Math.round(c * 100) / 100 : c; })); }) : []; },
+    sqlText: function(r){
+      if(!r) return B('(لا صفوف)', '(no rows)');
+      return r.columns.join(' | ') + '\n' + r.values.slice(0, 30).map(function(v){ return v.map(function(c){ return c === null ? 'NULL' : c; }).join(' | '); }).join('\n') + (r.values.length > 30 ? '\n…' : '');
+    },
+    sqlCheck: function(SQL, x, code){
+      if(!String(code || '').trim()) return { pass: false, out: '', error: B('اكتب الاستعلام أولاً.', 'Write the query first.') };
+      var run = function(q){
+        var db = new SQL.Database();
+        try{ db.run((x.schema || []).join('\n')); var r = db.exec(q); (x.after || []).forEach(function(s){ try{ db.run(s); }catch(e){} }); if(x.verify) r = db.exec(x.verify); return { r: r[r.length - 1] || null }; }
+        catch(e){ return { e: String(e && e.message || e) }; }
+        finally{ db.close(); }
+      };
+      var mine = run(code), want = run(x.solution);
+      if(mine.e) return { pass: false, out: '', error: mine.e };
+      if(want.e) return { pass: false, out: '', error: 'solution: ' + want.e };
+      var ordered = x.ordered != null ? !!x.ordered : /order\s+by/i.test(x.solution), a = X.sqlRows(mine.r), b = X.sqlRows(want.r);
+      if(!ordered){ a.sort(); b.sort(); }
+      var same = !mine.r === !want.r && (!mine.r || (mine.r.columns.length === want.r.columns.length && a.length === b.length && a.every(function(row, i){ return row === b[i]; })));
+      return { pass: same, out: X.sqlText(mine.r) + (same ? '' : '\n\n' + B('المتوقع:', 'Expected:') + '\n' + X.sqlText(want.r)), error: '' };
     },
     key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
     // Python: the assertions follow the code, and the mark is printed only if the run got to the end
@@ -870,7 +896,7 @@
   };
   function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
   function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
-  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
   function exTitle(sl, x, i){
     if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
     if(sl.s === 'p') return B('صحّح مشروعك آلياً', 'Check your project automatically') + ' · ' + B(KIND.n8n[0], KIND.n8n[1]);
@@ -908,8 +934,9 @@
       var code = st.code == null ? (x.starter || '') : st.code, extra = '';
       if(x.stdin != null) extra += '<p class="sub-note">' + esc(B('المدخلات التي تصل إلى input()، سطر لكل مرة:', 'What input() receives, one line per call:')) + '</p><pre class="code" tabindex="0">' + esc(x.stdin) + '</pre>';
       if(kind === 'expr') extra += '<p class="sub-note">' + esc(B('العناصر الداخلة ($json هو الأول):', 'The incoming items ($json is the first):')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(X.exprCases(x)[0].input.map(function(j){ return { json: j }; }), null, 1)) + '</pre>';
+      else if(kind === 'sql') extra += '<details class="ans"><summary>' + esc(B('الجداول', 'The tables')) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc((x.schema || []).filter(function(s){ return /^\s*CREATE/i.test(s); }).join('\n')) + '</pre></details>';
       else if(x.input) extra += '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>';
-      var lines = code.split('\n').length, rows = kind === 'cmd' || kind === 'cron' ? 1 : kind === 'expr' ? Math.max(2, lines) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
+      var lines = code.split('\n').length, rows = kind === 'cmd' || kind === 'cron' ? 1 : kind === 'expr' ? Math.max(2, lines) : kind === 'sql' ? Math.max(3, lines + 1) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
       return head + extra +
         '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off"' + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
         '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' ? '' : btn('reset', 'ghost-btn', B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
@@ -957,6 +984,13 @@
   function loadAll(list){
     var v = VERSION ? '?v=' + VERSION : '';
     return list.reduce(function(p, src){ return p.then(function(){ return SITE.loadScript('assets/js/' + src + v); }); }, Promise.resolve());
+  }
+  // sql.js (SQLite in WebAssembly), served by the site itself as in the lab; the page's CSP must allow 'wasm-unsafe-eval'
+  var SQLP = null;
+  function sqlLib(){
+    var v = VERSION ? '?v=' + VERSION : '', dir = 'assets/js/vendor/sqljs/';
+    if(!SQLP) SQLP = SITE.loadScript(dir + 'sql-wasm.js' + v).then(function(){ return window.initSqlJs({ locateFile: function(f){ return dir + f + v; } }); });
+    return SQLP;
   }
   // code → {ok, out, error} (JavaScript in a fresh worker inside the sandboxed runner frame, Python through Pyodide)
   function runExercise(x, code, onStatus, kind){
@@ -1026,6 +1060,7 @@
     };
     var run = kind === 'cmd' ? Promise.resolve({ pass: X.cmdCheck(x, code).pass, out: '', error: '' }).then(function(r){ if(r.pass && x.out) r.out = '> ' + X.cmdNorm(code) + '\n' + (typeof x.out === 'string' ? x.out : L(x.out)); return r; })
       : kind === 'cron' ? Promise.resolve(X.cronCheck(x, code))
+      : kind === 'sql' ? sqlLib().then(function(SQL){ return X.sqlCheck(SQL, x, code); })
       : kind === 'json' ? Promise.resolve(X.jsonCheck(x, code)) : kind === 'expr' ? runExpr(x, code)
       : runExercise(x, code, function(msg){ st.running = msg; paintEx(w, s, i); }, kind).then(function(r){ return { pass: X.passed(x.check, r), out: r.out, error: r.error }; });
     run.then(finish, function(){
