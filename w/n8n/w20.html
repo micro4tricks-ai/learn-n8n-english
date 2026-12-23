@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 20: MCP ومشروع AI كامل · أتمتة n8n</title>
-<meta name="description" content="تستخدم MCP لربط الـ agents بأدوات من أي مكان، وتجعل n8n نفسه MCP server لأدواتك، وتنظّم أكثر من agent، وتسلّم مشروع AI كاملاً مع التكلفة والمراقبة وخطة بديلة.">
+<title>الأسبوع 20: الـ MCP ومشروع AI كامل · أتمتة n8n</title>
+<meta name="description" content="تربط مساعداتك بالعالم بمعيار واحد: تفهم رسائل MCP، وتستخدم خوادم خارجية بأدوات مختارة، وتعرض Workflows أدواتٍ بخادم محمي، وتعرف متى يلزم أكثر من agent، وتسلّم مشروعاً بنطاق مكتوب وسجل تكلفة وخطة تعطل.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w20.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w20.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w20.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w20.html">
-<meta property="og:title" content="الأسبوع 20: MCP ومشروع AI كامل · أتمتة n8n">
-<meta property="og:description" content="تستخدم MCP لربط الـ agents بأدوات من أي مكان، وتجعل n8n نفسه MCP server لأدواتك، وتنظّم أكثر من agent، وتسلّم مشروع AI كاملاً مع التكلفة والمراقبة وخطة بديلة.">
+<meta property="og:title" content="الأسبوع 20: الـ MCP ومشروع AI كامل · أتمتة n8n">
+<meta property="og:description" content="تربط مساعداتك بالعالم بمعيار واحد: تفهم رسائل MCP، وتستخدم خوادم خارجية بأدوات مختارة، وتعرض Workflows أدواتٍ بخادم محمي، وتعرف متى يلزم أكثر من agent، وتسلّم مشروعاً بنطاق مكتوب وسجل تكلفة وخطة تعطل.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w20.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w20.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 20: MCP ومشروع AI كامل</h1>
-<p>تستخدم MCP لربط الـ agents بأدوات من أي مكان، وتجعل n8n نفسه MCP server لأدواتك، وتنظّم أكثر من agent، وتسلّم مشروع AI كاملاً مع التكلفة والمراقبة وخطة بديلة.</p>
+<h1>الأسبوع 20: الـ MCP ومشروع AI كامل</h1>
+<p>تربط مساعداتك بالعالم بمعيار واحد: تفهم رسائل MCP، وتستخدم خوادم خارجية بأدوات مختارة، وتعرض Workflows أدواتٍ بخادم محمي، وتعرف متى يلزم أكثر من agent، وتسلّم مشروعاً بنطاق مكتوب وسجل تكلفة وخطة تعطل.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=20">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: ما معنى MCP</h2><p>تفهم Model Context Protocol ودوره في ربط الـ AI بالأدوات.</p><ul><li>الفكرة</li><li>server وclient</li><li>الاتصال</li></ul></section>
-<section><h2>اليوم 2: n8n كـ MCP client</h2><p>تربط AI Agent في n8n بـ MCP server خارجي وتستخدم أدواته.</p><ul><li>MCP Client Tool</li><li>اختر الأدوات</li><li>هل تثق في الـ server؟</li></ul></section>
-<section><h2>اليوم 3: n8n كـ MCP server</h2><p>تعرض workflows الخاصة بك كأدوات MCP يستخدمها أي AI client.</p><ul><li>MCP Server Trigger</li><li>من يستخدمه</li><li>الحماية</li></ul></section>
-<section><h2>اليوم 4: أكتر من agent</h2><p>تنظّم المهام المعقدة بـ orchestrator وagents متخصصة، وتعرف متى يكون الـ workflow الثابت أفضل.</p><ul><li>orchestrator وsub-agents</li><li>ثابت أم agentic</li><li>hybrid</li></ul></section>
-<section><h2>اليوم 5: تسليم مشروع AI</h2><p>تسلّم مشروع AI جاهزاً للإنتاج: نطاق واضح، وتكلفة مراقَبة، ونموذج بديل، وقياس رضا المستخدمين.</p><ul><li>النطاق والتوقعات</li><li>التكلفة والمراقبة</li><li>بديل وتحسين</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر الخامس والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وأدِّ الاختبار. يُفتح الأسبوع 21 عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: ما هو MCP</h2><p>تفهم Model Context Protocol: لماذا وُجد، ومن الخادم ومن العميل، وكيف تنتقل الرسائل، وما الرسائل الأربع التي يقوم عليها كل شيء.</p><ul><li>الفكرة: معيار واحد بدل وصلة لكل زوج</li><li>خادم وعميل، ومن يقرر</li><li>النقل: طلبات HTTP عادية</li><li>أربع رسائل تكفي</li></ul></section>
+<section><h2>اليوم 2: n8n كـ MCP client</h2><p>تصل agent في n8n بخادم MCP خارجي، وتختار الأدوات التي يراها النموذج، وتقرر كم تثق بخادم لم تكتبه، وتستدعي أداة MCP دون agent حين تعرف ما تريد.</p><ul><li>MCP Client Tool: خادم كامل كأداة</li><li>اختر ما يراه النموذج</li><li>هل تثق بالخادم؟</li><li>أداة MCP دون agent</li></ul></section>
+<section><h2>اليوم 3: n8n كـ MCP server</h2><p>تعرض Workflows أدواتٍ بمعيار MCP ليستخدمها أي مساعد، وتكتب أدوات تصلح لنموذج لا تعرفه، وتحمي العنوان بمفتاح وصلاحيات ضيقة.</p><ul><li>MCP Server Trigger</li><li>من يتصل، وماذا يرى</li><li>ما تعيده الأداة لنموذج غريب</li><li>الحماية: عنوان يستدعيه أي أحد</li></ul></section>
+<section><h2>اليوم 4: أكثر من agent</h2><p>تعرف متى يضيق agent واحد، وتنظّم العمل بمنسّق ووكلاء متخصصين، وتعرف متى يكون موجّه ثابت أفضل منهم جميعاً، وتضع للنظام المتداخل حدوده.</p><ul><li>متى يضيق agent واحد؟</li><li>منسّق ووكلاء متخصصون</li><li>الموجّه الثابت: غالباً هو الجواب</li><li>حدود النظام المتداخل</li></ul></section>
+<section><h2>اليوم 5: تسليم مشروع AI</h2><p>تسلّم مشروع ذكاء اصطناعي يُعتمد عليه: نطاق مكتوب بحدوده، وسجل لكل طلب بتكلفته وتنبيهاته، وخطة لما يحدث حين يتعطل النموذج، ودورة تحسين بعد التسليم.</p><ul><li>النطاق والتوقعات: اكتب ما لا يفعله</li><li>سجل لكل طلب: التكلفة والمراقبة</li><li>حين يتعطل النموذج</li><li>بعد التسليم: دورة تحسين</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الخامس والاختبار</h2><p>تراجع شهر الذكاء الاصطناعي كله، وتبني خادم MCP مصغّراً من عقد عادية لترى البروتوكول من داخله، ثم تختبر نفسك. الأسبوع 21 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w19.html">الأسبوع السابق</a> <a href="w21.html">الأسبوع التالي</a></nav>
 </main>
 </body>
