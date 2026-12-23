@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const AR = /[؀-ۿ]/;
 const problems = []; let count = 0;
+let usesSql = false;        // set when a week of the n8n journey holds an sql drill (sql.js needs WebAssembly on its page)
 let onLearnerN8n = false;   // set when a week holds a drill or a project check that runs on the learner's own n8n
 const seenUrl = {};
 
@@ -35,7 +36,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'expr', 'json', 'cmd', 'cron', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
+const KINDS = { n8n: ['js', 'expr', 'json', 'cmd', 'cron', 'sql', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
@@ -57,6 +58,14 @@ function drill(x, where, track){
     if(!lists.length || !lists.every(a => Array.isArray(a) && a.length && a.every(s => typeof s === 'string' && s))) problems.push(where + ': a command drill needs accept (commands) or re (regex sources)');
     (x.re || []).forEach(r => { try{ new RegExp(r); }catch(e){ problems.push(where + ': bad regex ' + r); } });
     if(x.out !== undefined && typeof x.out !== 'string') bi(x.out, where + ' out');
+    return;
+  }
+  if(kind === 'sql'){
+    usesSql = true;
+    if(typeof x.solution !== 'string' || !x.solution.trim() || typeof x.starter !== 'string') problems.push(where + ': needs starter and solution');
+    if(!Array.isArray(x.schema) || !x.schema.length || !x.schema.every(s => typeof s === 'string' && s.trim()) || !x.schema.some(s => /^\s*CREATE\s+TABLE/i.test(s))) problems.push(where + ': an sql drill needs schema (statements, with a CREATE TABLE)');
+    if(x.verify !== undefined && !/^\s*SELECT/i.test(x.verify)) problems.push(where + ': verify is a SELECT');
+    if(x.after !== undefined && !(Array.isArray(x.after) && x.after.every(s => typeof s === 'string' && s.trim()) && x.verify)) problems.push(where + ': after is a list of statements, and needs verify');
     return;
   }
   if(kind === 'cron'){
@@ -164,6 +173,12 @@ if(onLearnerN8n){
   const csp = (html.match(/Content-Security-Policy" content="([^"]*)"/) || [])[1] || '';
   const connect = csp.split(';').find(p => p.trim().startsWith('connect-src')) || '';
   ['http://localhost:*', 'http://127.0.0.1:*'].forEach(o => { if(!connect.split(' ').includes(o)) problems.push('n8n.html: its policy (tools/build_csp.js) does not allow ' + o + ', so the browser blocks every check on the learner’s n8n'); });
+}
+// the sql drills run sql.js (WebAssembly) on the n8n journey page: its policy must allow it, and the files must be there
+if(usesSql){
+  const csp = (fs.readFileSync(path.join(ROOT, 'n8n.html'), 'utf8').match(/Content-Security-Policy" content="([^"]*)"/) || [])[1] || '';
+  if(!(csp.split(';').find(p => p.trim().startsWith('script-src')) || '').split(' ').includes("'wasm-unsafe-eval'")) problems.push('n8n.html: its policy (tools/build_csp.js) does not allow WebAssembly, so the sql drills cannot run');
+  ['sql-wasm.js', 'sql-wasm.wasm'].forEach(n => { if(!fs.existsSync(path.join(ROOT, 'assets/js/vendor/sqljs', n))) problems.push('assets/js/vendor/sqljs/' + n + ' is missing (the sql drills need it)'); });
 }
 if(problems.length){ console.log(problems.join('\n')); process.exit(1); }
 console.log('content OK (' + count + ' weeks)');

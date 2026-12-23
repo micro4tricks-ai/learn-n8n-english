@@ -21,7 +21,7 @@ pages.forEach(f => {
   const ownN8n = lab || f === 'n8n.html';
   const policy = [
     "default-src 'self'",
-    ["script-src 'self'"].concat(inline, ['https://giscus.app'], lab ? ["'wasm-unsafe-eval'"] : []).join(' '),
+    ["script-src 'self'"].concat(inline, ['https://giscus.app'], lab || f === 'n8n.html' ? ["'wasm-unsafe-eval'"] : []).join(' '),
     "style-src 'self' 'unsafe-inline' https://giscus.app",   // giscus adds its own stylesheet for the comment frame
     "font-src 'self'",
     "img-src 'self' data: blob: https:",

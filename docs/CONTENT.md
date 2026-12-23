@@ -88,6 +88,8 @@ Error specs (week 12): any node spec takes `onError: 'continue'` (On Error = Con
 
 The project of a week may be checked the same way: day 6 carries `check: { id, path, t, sol, cases }` (no `start`: the learner builds it). The page shows the cases with «صحّح كل الحالات», saved as `done['pj<dayKey>']`; `npm run test:n8n` runs `sol` on a real n8n.
 
+`sql` (n8n journey): `schema` (a list of SQL statements building the practice database, with a CREATE TABLE), `starter`, `solution`; optional `verify` (a SELECT run after the learner's statement, for INSERT / UPDATE / CREATE TABLE drills), `after` (statements run before `verify`, each allowed to fail: the rows a constraint must refuse) and `ordered` (compare the rows in order; by default only when the solution has ORDER BY). It runs on sql.js (SQLite) in the page, on a fresh database per check, so teach the SQL that reads the same in Postgres. The page needs `'wasm-unsafe-eval'` in its policy (tools/build_csp.js gives it to n8n.html; tools/test_content.js checks it).
+
 All kinds but `ping` need `task` and `hints`. `node tools/test_exercises.js` runs every solution (it must pass) and starter (it must not).
 
 ## Code exercises: `content/<track>/exercises/wNN.js` (python, js, n8n)
