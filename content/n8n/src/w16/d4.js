@@ -123,6 +123,6 @@ module.exports = {
   read: [
     R('FastAPI: First steps', 'https://fastapi.tiangolo.com/tutorial/first-steps/', 'أول تطبيق وتشغيله وصفحة `/docs`.', 'A first application, running it, and the `/docs` page.'),
     R('FastAPI: Request body', 'https://fastapi.tiangolo.com/tutorial/body/', 'الـ model والتحقق من الجسم.', 'The model and validating the body.'),
-    R('Uvicorn: Settings', 'https://www.uvicorn.org/settings/', 'خيارات التشغيل: المنفذ والعنوان و`--reload`.', 'The run options: the port, the address and `--reload`.')
+    R('Uvicorn: Settings', 'https://uvicorn.dev/settings/', 'خيارات التشغيل: المنفذ والعنوان و`--reload`.', 'The run options: the port, the address and `--reload`.')
   ]
 };

@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 17: LLMs and prompts · n8n automation</title>
-<meta name="description" content="Use language models in n8n properly: understand tokens, cost and settings, write clear prompts with examples, get JSON in a guaranteed shape, classify and summarise, and measure quality before you deliver.">
+<meta name="description" content="Use language models in n8n the way a professional does: understand tokens and cost, write clear prompts with examples, enforce a fixed shape on the output and validate it, classify and summarise, and measure quality with figures before you deliver.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w17.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w17.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w17.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w17.html">
 <meta property="og:title" content="Week 17: LLMs and prompts · n8n automation">
-<meta property="og:description" content="Use language models in n8n properly: understand tokens, cost and settings, write clear prompts with examples, get JSON in a guaranteed shape, classify and summarise, and measure quality before you deliver.">
+<meta property="og:description" content="Use language models in n8n the way a professional does: understand tokens and cost, write clear prompts with examples, enforce a fixed shape on the output and validate it, classify and summarise, and measure quality with figures before you deliver.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w17.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w17.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 17: LLMs and prompts</h1>
-<p>Use language models in n8n properly: understand tokens, cost and settings, write clear prompts with examples, get JSON in a guaranteed shape, classify and summarise, and measure quality before you deliver.</p>
+<p>Use language models in n8n the way a professional does: understand tokens and cost, write clear prompts with examples, enforce a fixed shape on the output and validate it, classify and summarise, and measure quality with figures before you deliver.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=17">Start this week in the app</a></p>
-<section><h2>Day 1: How an LLM works</h2><p>Understand tokens, the context window and temperature, and choose a suitable model.</p><ul><li>Tokens</li><li>The context window</li><li>Temperature and choosing a model</li></ul></section>
-<section><h2>Day 2: Writing a good prompt</h2><p>Write clear prompts: role, task, context, rules, examples and output format.</p><ul><li>Prompt structure</li><li>Examples (few-shot)</li><li>Prompt templates</li></ul></section>
-<section><h2>Day 3: Structured output</h2><p>Make the model return JSON in a fixed shape you can use in the rest of the workflow.</p><ul><li>Output Parser</li><li>Information Extractor</li><li>When the shape breaks</li></ul></section>
-<section><h2>Day 4: Classification and summarisation</h2><p>Classify messages and summarise long texts with the ready nodes.</p><ul><li>Text Classifier</li><li>Summarisation</li><li>Keywords first, AI second</li></ul></section>
-<section><h2>Day 5: Quality and cost</h2><p>Measure AI quality with a test set, and reduce mistakes and cost before delivery.</p><ul><li>Hallucination</li><li>An evaluation set</li><li>Cost</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 18 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: How an LLM works</h2><p>Understand what a language model truly does, count tokens and cost, know the limits of the context window, set the temperature, and build a first chain in n8n.</p><ul><li>A model completing text, not a knowledge base</li><li>Tokens: the unit of counting and cost</li><li>The context window: everything must fit</li><li>Temperature and choosing a model</li></ul></section>
+<section><h2>Day 2: Writing a good prompt</h2><p>Write a clear prompt from known parts, put the rules in a system message, add examples, separate the customer’s data from your instructions, and keep the prompt as a file with versions.</p><ul><li>The parts of a prompt</li><li>The system message: what does not change</li><li>Examples (few-shot)</li><li>Separate the data from the instructions</li><li>A prompt is a file with versions</li></ul></section>
+<section><h2>Day 3: Structured output</h2><p>Make the model return JSON in a fixed shape the next node reads: with an output parser and a real schema, optional fields that are not invented, and a clear road for when the shape breaks.</p><ul><li>Free text breaks the workflow</li><li>The Structured Output Parser</li><li>Optional fields: a real schema</li><li>The Information Extractor, and when the shape breaks</li></ul></section>
+<section><h2>Day 4: Classification and summarisation</h2><p>Classify messages with the Text Classifier node, writing descriptions that tell the classes apart, use keywords before the model, and summarise a long text for a set purpose.</p><ul><li>The Text Classifier: an output per category</li><li>The description does the classifying</li><li>Keywords first, the model second</li><li>Summarising: for whom, and why?</li></ul></section>
+<section><h2>Day 5: Quality and cost</h2><p>Measure the quality of what you built with figures, not an impression: an evaluation set, a share of right answers, where the mistakes are, and what the new version broke. Then cut the cost without cutting the quality.</p><ul><li>Where a model invents, and how to fence it</li><li>The evaluation set</li><li>Read the results: which mistakes, and what broke</li><li>Cost: where the tokens go</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build the part that does not trust the model: it reads the raw reply, validates every field, and decides between an automatic action and a human review with the reason. Then test yourself.</p></section>
 <nav><a href="w16.html">Previous week</a> <a href="w18.html">Next week</a></nav>
 </main>
 </body>
