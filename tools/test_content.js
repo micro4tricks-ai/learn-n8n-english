@@ -36,7 +36,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'expr', 'json', 'cmd', 'cron', 'sql', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
+const KINDS = { n8n: ['js', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
@@ -58,6 +58,11 @@ function drill(x, where, track){
     if(!lists.length || !lists.every(a => Array.isArray(a) && a.length && a.every(s => typeof s === 'string' && s))) problems.push(where + ': a command drill needs accept (commands) or re (regex sources)');
     (x.re || []).forEach(r => { try{ new RegExp(r); }catch(e){ problems.push(where + ': bad regex ' + r); } });
     if(x.out !== undefined && typeof x.out !== 'string') bi(x.out, where + ' out');
+    return;
+  }
+  if(kind === 'css'){
+    if(typeof x.solution !== 'string' || !x.solution.trim() || typeof x.starter !== 'string') problems.push(where + ': needs starter and solution');
+    if(typeof x.html !== 'string' || !/<\w/.test(x.html)) problems.push(where + ': a css drill needs html (the snippet searched)');
     return;
   }
   if(kind === 'sql'){

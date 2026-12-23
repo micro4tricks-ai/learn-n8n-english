@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 15: الـ Scraping وHTML · أتمتة n8n</title>
-<meta name="description" content="تقرأ صفحات الويب بـ n8n بشكل محترم وقانوني: تفهم HTML، وتستخرج البيانات بـ CSS selectors، وتجد الـ API المخفي في المواقع الديناميكية، وتراقب تغيّر الأسعار والصفحات.">
+<meta name="description" content="تقرأ صفحات الويب بـ n8n باحترام وبما يسمح به أصحابها: تفهم HTML، وتستخرج البيانات بـ CSS selectors، وتجد الـ API المخفي في المواقع الديناميكية، وتبني مراقباً لا ينبّه إلا عند تغير حقيقي.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w15.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w15.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w15.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w15.html">
 <meta property="og:title" content="الأسبوع 15: الـ Scraping وHTML · أتمتة n8n">
-<meta property="og:description" content="تقرأ صفحات الويب بـ n8n بشكل محترم وقانوني: تفهم HTML، وتستخرج البيانات بـ CSS selectors، وتجد الـ API المخفي في المواقع الديناميكية، وتراقب تغيّر الأسعار والصفحات.">
+<meta property="og:description" content="تقرأ صفحات الويب بـ n8n باحترام وبما يسمح به أصحابها: تفهم HTML، وتستخرج البيانات بـ CSS selectors، وتجد الـ API المخفي في المواقع الديناميكية، وتبني مراقباً لا ينبّه إلا عند تغير حقيقي.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w15.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w15.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 15: الـ Scraping وHTML</h1>
-<p>تقرأ صفحات الويب بـ n8n بشكل محترم وقانوني: تفهم HTML، وتستخرج البيانات بـ CSS selectors، وتجد الـ API المخفي في المواقع الديناميكية، وتراقب تغيّر الأسعار والصفحات.</p>
+<p>تقرأ صفحات الويب بـ n8n باحترام وبما يسمح به أصحابها: تفهم HTML، وتستخرج البيانات بـ CSS selectors، وتجد الـ API المخفي في المواقع الديناميكية، وتبني مراقباً لا ينبّه إلا عند تغير حقيقي.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=15">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: HTML بسرعة</h2><p>تقرأ بنية صفحة HTML وتجد العنصر الذي تحتاج إليه بـ DevTools.</p><ul><li>العناصر والخصائص</li><li>Inspect</li><li>class وid</li></ul></section>
-<section><h2>اليوم 2: CSS selectors وHTML node</h2><p>تستخرج قائمة بيانات من صفحة بـ HTML node وselectors.</p><ul><li>الـ selectors</li><li>HTML node: Extract HTML Content</li><li>من arrays إلى items</li></ul></section>
-<section><h2>اليوم 3: الأخلاق والقانون</h2><p>تنفّذ scraping بشكل محترم: تقرأ robots.txt والشروط، ولا تضغط على الموقع، ولا تأخذ بيانات شخصية.</p><ul><li>قبل ما تبدأ</li><li>لا تضغط</li><li>البيانات الشخصية</li></ul></section>
-<section><h2>اليوم 4: المواقع الديناميكية</h2><p>تتعامل مع مواقع تحمّل بياناتها بـ JavaScript: تجد الـ API المخفي، أو تستخدم متصفحاً.</p><ul><li>الصفحة فارغة؟</li><li>الـ API المخفي</li><li>متصفح headless</li></ul></section>
-<section><h2>اليوم 5: مراقبة الصفحات والأسعار</h2><p>تراقب تغيّر صفحة أو سعر وتبلّغ فقط عندما يحدث تغيير حقيقي.</p><ul><li>اكتشاف التغيير</li><li>hash للمحتوى</li><li>التنبيه الذكي</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 16 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: HTML بسرعة</h2><p>تقرأ بنية أي صفحة ويب: العناصر والخصائص وتداخلها، وتجد بـ DevTools العنصر الذي تحتاجه وتعرف بماذا يتميز، وتفرّق بين مصدر الصفحة وما يعرضه المتصفح.</p><ul><li>عناصر وخصائص</li><li>الشجرة: عنصر داخل عنصر</li><li>id وclass</li><li>الروابط: نسبية ومطلقة</li><li>DevTools، ومصدر الصفحة</li></ul></section>
+<section><h2>اليوم 2: CSS selectors وعقدة HTML</h2><p>تكتب selector يختار ما تريده بالضبط: بالعلاقة، وبالخاصية، وبالموضع. وتستخرج بعقدة HTML النص والخصائص والقوائم، وتقرأ جدولاً من الصفوف على مرحلتين.</p><ul><li>بالعلاقة: داخل، وابن مباشر</li><li>بالخاصية</li><li>بالموضع، والنفي</li><li>عقدة HTML</li><li>الصفوف: على مرحلتين</li></ul></section>
+<section><h2>اليوم 3: الأخلاق والقانون</h2><p>تقرر قبل أي scraping: هل يوجد طريق أفضل؟ وهل يسمح الموقع؟ وهل في البيانات ما يخص أشخاصاً؟ ثم تقرأ الموقع دون أن تثقل عليه، وباسمك.</p><ul><li>اسأل أولاً: هل يوجد API؟</li><li>robots.txt</li><li>الشروط، والبيانات الشخصية</li><li>لا تثقل على الموقع</li><li>قل من أنت</li></ul></section>
+<section><h2>اليوم 4: المواقع الديناميكية</h2><p>تعرف لماذا تعود الصفحة فارغة من بعض المواقع، وتجد مصدر بياناتها الحقيقي: API يرد بـ JSON، أو JSON مضمّن في الصفحة. وتعرف متى لا يكفي ذلك.</p><ul><li>ثابتة أم ديناميكية؟</li><li>الـ API المخفي</li><li>JSON مضمّن في الصفحة</li><li>صفحات الـ API</li><li>حين تحتاج متصفحاً</li></ul></section>
+<section><h2>اليوم 5: مراقبة الصفحات والأسعار</h2><p>تبني مراقباً يقرأ صفحة بجدول، ويتذكر آخر قيمة، وينبّه حين يتغير شيء له معنى فقط، ويعرف أن الصفحة نفسها تغيّرت حين تتغير.</p><ul><li>من نص إلى رقم</li><li>تذكّر آخر قيمة</li><li>التغير الحقيقي فقط</li><li>حين تتغير الصفحة نفسها</li><li>جدول مهذب</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تبني مراقب أسعار يقرأ صفحة منتجات على مرحلتين، ويحوّل الأسعار إلى أرقام، ويقارنها بآخر ما رآه، ويفرّق بين تغير وجديد ومختفٍ وغير مقروء. ثم تختبر نفسك.</p></section>
 <nav><a href="w14.html">الأسبوع السابق</a> <a href="w16.html">الأسبوع التالي</a></nav>
 </main>
 </body>
