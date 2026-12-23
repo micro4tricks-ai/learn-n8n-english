@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 20: MCP and a complete AI project · n8n automation</title>
-<meta name="description" content="Use MCP to connect agents to tools from anywhere, make n8n itself an MCP server for your tools, coordinate several agents, and deliver a complete AI project with cost tracking, monitoring and a fallback plan.">
+<meta name="description" content="Connect your assistants to the world by one standard: understand MCP’s messages, use outside servers with chosen tools, offer workflows as tools through a protected server, know when more than one agent is needed, and hand over a project with a written scope, a cost log and an outage plan.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w20.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w20.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w20.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w20.html">
 <meta property="og:title" content="Week 20: MCP and a complete AI project · n8n automation">
-<meta property="og:description" content="Use MCP to connect agents to tools from anywhere, make n8n itself an MCP server for your tools, coordinate several agents, and deliver a complete AI project with cost tracking, monitoring and a fallback plan.">
+<meta property="og:description" content="Connect your assistants to the world by one standard: understand MCP’s messages, use outside servers with chosen tools, offer workflows as tools through a protected server, know when more than one agent is needed, and hand over a project with a written scope, a cost log and an outage plan.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w20.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w20.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 20: MCP and a complete AI project</h1>
-<p>Use MCP to connect agents to tools from anywhere, make n8n itself an MCP server for your tools, coordinate several agents, and deliver a complete AI project with cost tracking, monitoring and a fallback plan.</p>
+<p>Connect your assistants to the world by one standard: understand MCP’s messages, use outside servers with chosen tools, offer workflows as tools through a protected server, know when more than one agent is needed, and hand over a project with a written scope, a cost log and an outage plan.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=20">Start this week in the app</a></p>
-<section><h2>Day 1: What MCP is</h2><p>Understand the Model Context Protocol and its role in connecting AI to tools.</p><ul><li>The idea</li><li>Server and client</li><li>Transport</li></ul></section>
-<section><h2>Day 2: n8n as an MCP client</h2><p>Connect an n8n AI Agent to an external MCP server and use its tools.</p><ul><li>The MCP Client Tool</li><li>Choosing tools</li><li>Trust the server?</li></ul></section>
-<section><h2>Day 3: n8n as an MCP server</h2><p>Expose your workflows as MCP tools any AI client can use.</p><ul><li>The MCP Server Trigger</li><li>Who uses it</li><li>Protection</li></ul></section>
-<section><h2>Day 4: Several agents</h2><p>Organise complex tasks with an orchestrator and specialised agents, and know when a fixed workflow is better.</p><ul><li>Orchestrator and sub-agents</li><li>Deterministic or agentic</li><li>Hybrid</li></ul></section>
-<section><h2>Day 5: Delivering an AI project</h2><p>Deliver a production-ready AI project: a clear scope, tracked cost, a fallback model and a measure of user satisfaction.</p><ul><li>Scope and expectations</li><li>Cost and monitoring</li><li>Fallback and improvement</li></ul></section>
-<section><h2>Day 6: Month 5 review and test</h2><p>Review the week and the whole month, hand in the month project, and take the test. Week 21 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: What MCP is</h2><p>Understand the Model Context Protocol: why it exists, who is the server and who the client, how the messages travel, and the four messages everything rests on.</p><ul><li>The idea: one standard in place of a link per pair</li><li>A server and a client, and who decides</li><li>The transport: ordinary HTTP requests</li><li>Four messages suffice</li></ul></section>
+<section><h2>Day 2: n8n as an MCP client</h2><p>Wire an agent in n8n to an outside MCP server, choose the tools the model sees, decide how far to trust a server you did not write, and call an MCP tool with no agent when you know what you want.</p><ul><li>The MCP Client Tool: a whole server as a tool</li><li>Choose what the model sees</li><li>Do you trust the server?</li><li>An MCP tool with no agent</li></ul></section>
+<section><h2>Day 3: n8n as an MCP server</h2><p>Offer workflows as tools by the MCP standard for any assistant to use, write tools fit for a model you do not know, and protect the address with a key and narrow powers.</p><ul><li>The MCP Server Trigger</li><li>Who connects, and what they see</li><li>What a tool returns to a strange model</li><li>Protection: an address anyone can call</li></ul></section>
+<section><h2>Day 4: Several agents</h2><p>Know when one agent becomes too small, organise the work with an orchestrator and specialised agents, know when a fixed router beats them all, and set a nested system its limits.</p><ul><li>When does one agent become too small?</li><li>An orchestrator and specialised agents</li><li>The fixed router: often the answer</li><li>The limits of a nested system</li></ul></section>
+<section><h2>Day 5: Delivering an AI project</h2><p>Hand over an AI project one can rely on: a written scope with its limits, a log of every request with its cost and alerts, a plan for when the model breaks down, and an improvement cycle after the handover.</p><ul><li>Scope and expectations: write what it does not do</li><li>A log for every request: cost and monitoring</li><li>When the model breaks down</li><li>After the handover: an improvement cycle</li></ul></section>
+<section><h2>Day 6: Month 5 review and test</h2><p>Review the whole AI month, build a small MCP server from ordinary nodes to see the protocol from the inside, then test yourself. Week 21 opens at 70% or more.</p></section>
 <nav><a href="w19.html">Previous week</a> <a href="w21.html">Next week</a></nav>
 </main>
 </body>
