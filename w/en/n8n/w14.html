@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 14: Files: CSV, Excel and PDF · n8n automation</title>
-<meta name="description" content="Handle any file you receive: read and write CSV and Excel without encoding or date problems, extract text from PDFs (even scanned ones), generate PDFs from HTML, and store files in Drive, S3 or FTP.">
+<meta name="description" content="Handle any file that reaches you: read and write CSV and Excel without trouble over delimiters, encoding and dates, extract text from a PDF and spot a scanned one, make a document safely, and keep files in their lasting place.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w14.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w14.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w14.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w14.html">
 <meta property="og:title" content="Week 14: Files: CSV, Excel and PDF · n8n automation">
-<meta property="og:description" content="Handle any file you receive: read and write CSV and Excel without encoding or date problems, extract text from PDFs (even scanned ones), generate PDFs from HTML, and store files in Drive, S3 or FTP.">
+<meta property="og:description" content="Handle any file that reaches you: read and write CSV and Excel without trouble over delimiters, encoding and dates, extract text from a PDF and spot a scanned one, make a document safely, and keep files in their lasting place.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w14.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w14.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 14: Files: CSV, Excel and PDF</h1>
-<p>Handle any file you receive: read and write CSV and Excel without encoding or date problems, extract text from PDFs (even scanned ones), generate PDFs from HTML, and store files in Drive, S3 or FTP.</p>
+<p>Handle any file that reaches you: read and write CSV and Excel without trouble over delimiters, encoding and dates, extract text from a PDF and spot a scanned one, make a document safely, and keep files in their lasting place.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=14">Start this week in the app</a></p>
-<section><h2>Day 1: Files in n8n</h2><p>Understand how n8n holds files, and read and write from disk.</p><ul><li>Binary = a file</li><li>The disk</li><li>Memory</li></ul></section>
-<section><h2>Day 2: CSV without trouble</h2><p>Read and write CSV correctly: delimiter, encoding, quotes and safety.</p><ul><li>Delimiter and encoding</li><li>Quotes and commas inside values</li><li>CSV injection</li></ul></section>
-<section><h2>Day 3: Excel</h2><p>Read and write XLSX: sheets, dates and columns.</p><ul><li>Reading XLSX</li><li>Dates in Excel</li><li>Writing XLSX</li></ul></section>
-<section><h2>Day 4: PDF</h2><p>Extract text from PDFs, handle scanned ones, and generate PDFs from HTML.</p><ul><li>Text from a PDF</li><li>Scanned PDFs</li><li>Making PDFs</li></ul></section>
-<section><h2>Day 5: Cloud storage</h2><p>Upload, download and organise files in Google Drive, S3 and FTP.</p><ul><li>Google Drive</li><li>S3 and object storage</li><li>FTP and SFTP</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 15 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Files in n8n</h2><p>Understand where a file lives inside an item, what it carries with it, where files come from, why the fields vanish after converting to a file, and how to handle large files.</p><ul><li>json and binary</li><li>What a file carries</li><li>Where files come from</li><li>The file stays, and the fields go</li><li>Large files</li></ul></section>
+<section><h2>Day 2: CSV without trouble</h2><p>Read and write CSV so the data leaves as it came in: the right delimiter, clean headers, Arabic intact in Excel, numbers as numbers and not text, and no cell running a formula.</p><ul><li>The delimiter and the headers</li><li>The BOM and Arabic</li><li>Every value is text</li><li>Empty cells and spaces</li><li>Writing: quotes and formula injection</li></ul></section>
+<section><h2>Day 3: Excel</h2><p>Read and write XLSX files: pick the right sheet, turn Excel’s dates from numbers into dates, and know what XLSX keeps that CSV does not, and what breaks reading in a sheet a person made.</p><ul><li>XLSX keeps the types</li><li>Sheets and headers</li><li>Dates are numbers</li><li>Writing an Excel file</li><li>What breaks the reading</li></ul></section>
+<section><h2>Day 4: PDF</h2><p>Extract text from a PDF and know what the node returns, tell apart a scanned file with no text in it, pull fields out of the text with patterns, and make a document without opening a hole.</p><ul><li>Extract From PDF</li><li>The scanned file: no text in it</li><li>From text to fields</li><li>Making a document: HTML first</li><li>Outside values are escaped</li></ul></section>
+<section><h2>Day 5: Cloud storage</h2><p>Upload files to their lasting home and download them from it: Google Drive, S3 and FTP. And name and organise so that you find any file a year on, never write over a file, and open nothing that must not be opened.</p><ul><li>n8n is not a store</li><li>Google Drive: by ID, not by name</li><li>S3: a bucket and a key</li><li>FTP: an inbox folder and a done folder</li><li>Naming, structure and sharing</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build an importer reading a CSV file the way people send it: semicolons, a BOM, untidy headers, empty cells, and decimal commas. It accepts the valid and rejects the rest with a clear reason. Then test yourself.</p></section>
 <nav><a href="w13.html">Previous week</a> <a href="w15.html">Next week</a></nav>
 </main>
 </body>

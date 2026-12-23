@@ -69,6 +69,15 @@
       }else if(spec.aggregate){
         // Aggregate, All Item Data (Into a Single List): every item into the field `aggregate`
         n = { name: uniq(spec.name || 'Aggregate'), type: 'n8n-nodes-base.aggregate', typeVersion: 1, parameters: { aggregate: 'aggregateAllItemData', destinationFieldName: spec.aggregate, options: {} } };
+      }else if(spec.toFile){
+        // Convert to File: toFile is the operation ('csv', 'xlsx', 'toJson', 'toText' …), `source` the text field of 'toText',
+        // `options` the node's own options (delimiter, headerRow, fileName …); the file lands in the binary field `data`
+        n = { name: uniq(spec.name || 'Convert to File'), type: 'n8n-nodes-base.convertToFile', typeVersion: 1.1,
+          parameters: Object.assign({ operation: spec.toFile, binaryPropertyName: 'data', options: spec.options || {} }, spec.source ? { sourceProperty: spec.source } : {}) };
+      }else if(spec.fromFile){
+        // Extract from File: fromFile is the operation ('csv', 'xlsx', 'fromJson', 'text' …), read from the binary field `data`
+        n = { name: uniq(spec.name || 'Extract from File'), type: 'n8n-nodes-base.extractFromFile', typeVersion: 1,
+          parameters: Object.assign({ operation: spec.fromFile, binaryPropertyName: 'data', options: spec.options || {} }, spec.fromFile === 'text' ? { destinationKey: spec.into || 'data' } : {}) };
       }else if(spec.stop){
         // Stop and Error with a message: the execution fails here
         n = { name: uniq(spec.name || 'Stop and Error'), type: 'n8n-nodes-base.stopAndError', typeVersion: 1, parameters: { errorMessage: spec.stop } };
@@ -147,6 +156,10 @@
         if(s.code) out.push((s.name || 'Code') + (s.all ? ' (Run Once for All Items):\n' : ' (Run Once for Each Item):\n') + s.code);
         if(s.respond) out.push((s.name || 'Respond ' + s.respond) + ' (Respond to Webhook):\n  Respond With = First Incoming Item\n  Options → Response Code = ' + s.respond);
         if(s.hmac) out.push((s.name || 'Crypto') + ':\n  Action = Hmac, Type = SHA256, Encoding = HEX\n  Value = ' + s.hmac[0] + '\n  Property Name = data');
+        var FILE = { csv: 'CSV', xlsx: 'XLSX', xls: 'XLS', ods: 'ODS', html: 'HTML', toJson: 'JSON', fromJson: 'JSON', toText: 'Text File', text: 'Text File', pdf: 'PDF', xml: 'XML' };
+        var opts = function(o){ return Object.keys(o || {}).map(function(k){ return '\n  Options → ' + k + ' = ' + JSON.stringify(o[k]); }).join(''); };
+        if(s.toFile) out.push((s.name || 'Convert to File') + ':\n  Operation = Convert to ' + (FILE[s.toFile] || s.toFile) + (s.source ? '\n  Text Input Field = ' + s.source : '') + opts(s.options));
+        if(s.fromFile) out.push((s.name || 'Extract from File') + ':\n  Operation = Extract From ' + (FILE[s.fromFile] || s.fromFile) + opts(s.options));
         if(s.stop) out.push((s.name || 'Stop and Error') + ':\n  Error Message = ' + s.stop);
         if(s.onError || s.retry) out.push((s.name || 'the node') + ' → Settings:' + (s.retry ? '\n  Retry On Fail = ON, Max. Tries = ' + s.retry[0] + ', Wait Between Tries (ms) = ' + s.retry[1] : '') +
           (s.onError ? '\n  On Error = ' + (s.onError === 'errorOutput' ? 'Continue (using error output)' + (s.error ? '\n  error output → ' + ([].concat(s.error)[0].name || '') : '') : 'Continue') : ''));
