@@ -17,6 +17,8 @@ pages.forEach(f => {
   // the SQL playground runs sql.js (WebAssembly, served from this site) on the page itself. Pyodide and luxon come
   // from jsDelivr, but only inside run.html's sandbox, which has no policy of its own and no access to this site.
   const lab = f === 'lab.html';
+  // the pages that talk to the learner's own n8n: the lab, and the n8n journey (its drills and project checks)
+  const ownN8n = lab || f === 'n8n.html';
   const policy = [
     "default-src 'self'",
     ["script-src 'self'"].concat(inline, ['https://giscus.app'], lab ? ["'wasm-unsafe-eval'"] : []).join(' '),
@@ -24,9 +26,9 @@ pages.forEach(f => {
     "font-src 'self'",
     "img-src 'self' data: blob: https:",
     "media-src 'self' blob: data:",
-    // the learner's own n8n (the lab's «n8n on your computer» tests and «open in my n8n»): this computer or n8n Cloud
+    // the learner's own n8n (the «n8n on your computer» tests and drills, and «open in my n8n»): this computer or n8n Cloud
     ["connect-src 'self'"].concat(supa ? [supa, supa.replace('https:', 'wss:')] : [], ['https://api.n8n.io', 'https://giscus.app'], goat ? ['https://' + goat + '.goatcounter.com'] : [],
-      lab ? ['http://localhost:*', 'http://127.0.0.1:*', 'https://*.app.n8n.cloud'] : []).join(' '),
+      ownN8n ? ['http://localhost:*', 'http://127.0.0.1:*', 'https://*.app.n8n.cloud'] : []).join(' '),
     "frame-src 'self' https://giscus.app",
     "worker-src 'self'",
     "object-src 'none'",

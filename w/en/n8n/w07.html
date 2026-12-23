@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 7: Webhooks and building small APIs · n8n automation</title>
-<meta name="description" content="Build a small API with n8n with clear routes, validate input and return understandable errors, secure it with a key or a signature, receive webhooks from real services without duplicates, and document it.">
+<meta name="description" content="Build a small API with n8n with clear routes, validate input and answer with understandable errors and the right status codes, protect it with a key or a signature, receive webhooks from services without duplicates, and test and document it.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w07.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w07.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w07.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w07.html">
 <meta property="og:title" content="Week 7: Webhooks and building small APIs · n8n automation">
-<meta property="og:description" content="Build a small API with n8n with clear routes, validate input and return understandable errors, secure it with a key or a signature, receive webhooks from real services without duplicates, and document it.">
+<meta property="og:description" content="Build a small API with n8n with clear routes, validate input and answer with understandable errors and the right status codes, protect it with a key or a signature, receive webhooks from services without duplicates, and test and document it.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w07.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w07.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 7: Webhooks and building small APIs</h1>
-<p>Build a small API with n8n with clear routes, validate input and return understandable errors, secure it with a key or a signature, receive webhooks from real services without duplicates, and document it.</p>
+<p>Build a small API with n8n with clear routes, validate input and answer with understandable errors and the right status codes, protect it with a key or a signature, receive webhooks from services without duplicates, and test and document it.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=7">Start this week in the app</a></p>
-<section><h2>Day 1: Designing a small API</h2><p>Create endpoints with sensible paths and methods, and receive path and query parameters.</p><ul><li>One route per job</li><li>Path and query</li><li>A consistent JSON response</li><li>Paths with parameters</li></ul></section>
-<section><h2>Day 2: Validation and errors</h2><p>Check every input before doing anything, and return 400 or 422 with a clear message.</p><ul><li>Check first</li><li>400 or 422</li><li>Collect all the errors</li><li>A consistent error format</li></ul></section>
-<section><h2>Day 3: Securing a webhook</h2><p>Secure the API with a key, a JWT or an HMAC signature, and limit it to known sources.</p><ul><li>Three levels</li><li>Verifying a signature</li><li>Extra protection</li><li>HMAC signatures for webhooks</li></ul></section>
-<section><h2>Day 4: Receiving webhooks from services</h2><p>Receive events from services (payments, GitHub, forms), sort their types, and avoid processing the same event twice.</p><ul><li>Event types</li><li>Services retry</li><li>The delivery log</li><li>Idempotency: the same event twice</li></ul></section>
-<section><h2>Day 5: Testing and documenting the API</h2><p>Build a test set for the API and document it so anyone can use it without asking you.</p><ul><li>A test set</li><li>API documentation</li><li>CORS</li><li>Documenting the API with examples</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 8 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Designing a small API</h2><p>Design a small API before building it: a clear route for each job, the place of each piece of information (path, query or body), and one shape for every reply that whoever uses it understands.</p><ul><li>One route per job</li><li>Where does each piece of information go?</li><li>One shape for every reply</li><li>More than one method on one webhook</li></ul></section>
+<section><h2>Day 2: Validating input and clear errors</h2><p>Check everything that reaches the API before doing anything with it, gather every mistake into one reply the sender understands, and answer with the right status code from the Respond to Webhook node.</p><ul><li>Check first, then act</li><li>Gather every mistake</li><li>Which status code?</li><li>Respond to Webhook on every branch</li><li>Do not pass along what you do not know</li></ul></section>
+<section><h2>Day 3: Securing a webhook: the key and the signature</h2><p>Pick the right level of protection for each webhook, verify an HMAC signature as Stripe and GitHub do, stop an old request being replayed, and use the node’s extra protection options.</p><ul><li>Three levels</li><li>How does a signature work?</li><li>The Crypto node</li><li>Do not accept an old request</li><li>Extra protection in the node</li></ul></section>
+<section><h2>Day 4: Receiving webhooks from services</h2><p>Receive webhooks from a real service the way it really sends them: events of different types at one address, resending when you are slow, and repeated or out-of-order events. And handle each event once and log what arrived.</p><ul><li>One address, many event types</li><li>Services resend</li><li>Handle each event once</li><li>Order is not guaranteed</li><li>The delivery log</li></ul></section>
+<section><h2>Day 5: Testing and documenting the API</h2><p>Write a set of tests you re-run after every change, read the status code with one command, write docs any developer can start from without asking you, and understand why a browser blocks some requests (CORS).</p><ul><li>A test set</li><li>The status code with one command</li><li>Docs someone else can start from</li><li>CORS: why does the browser block the request?</li><li>Watch what you published</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build a small, complete bookings API: clear routes, validation, the right status codes, protection, tests and docs. Then test yourself.</p></section>
 <nav><a href="w06.html">Previous week</a> <a href="w08.html">Next week</a></nav>
 </main>
 </body>

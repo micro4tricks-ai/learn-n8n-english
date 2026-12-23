@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 8: تحويل البيانات وأساسيات JavaScript · أتمتة n8n</title>
-<meta name="description" content="تحوّل البيانات من شكل إلى آخر بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript التي ستحتاج إليها في Code node.">
+<meta name="description" content="تعيد تشكيل البيانات بين أي نظامين: Edit Fields بعمق، وMerge بكل أوضاعها، وأساسيات JavaScript التي تحتاجها في عقدة Code، ومقارنة قائمتين وتنظيفهما، وجداول المطابقة بين الأنظمة، ثم تسلّم مشروع الشهر الثاني.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w08.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <meta property="og:title" content="الأسبوع 8: تحويل البيانات وأساسيات JavaScript · أتمتة n8n">
-<meta property="og:description" content="تحوّل البيانات من شكل إلى آخر بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript التي ستحتاج إليها في Code node.">
+<meta property="og:description" content="تعيد تشكيل البيانات بين أي نظامين: Edit Fields بعمق، وMerge بكل أوضاعها، وأساسيات JavaScript التي تحتاجها في عقدة Code، ومقارنة قائمتين وتنظيفهما، وجداول المطابقة بين الأنظمة، ثم تسلّم مشروع الشهر الثاني.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w08.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 8: تحويل البيانات وأساسيات JavaScript</h1>
-<p>تحوّل البيانات من شكل إلى آخر بين أي نظامين: Edit Fields بعمق، وكل أوضاع Merge، ومقارنة مجموعتين، وجداول تحويل القيم، وأساسيات JavaScript التي ستحتاج إليها في Code node.</p>
+<p>تعيد تشكيل البيانات بين أي نظامين: Edit Fields بعمق، وMerge بكل أوضاعها، وأساسيات JavaScript التي تحتاجها في عقدة Code، ومقارنة قائمتين وتنظيفهما، وجداول المطابقة بين الأنظمة، ثم تسلّم مشروع الشهر الثاني.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=8">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Edit Fields بعمق</h2><p>تبني الشكل الذي يريده النظام الآخر بالضبط بـ Edit Fields من غير كود.</p><ul><li>Keep Only Set أم Include</li><li>dot notation</li><li>الأنواع</li><li>Dot notation وحقول متداخلة</li></ul></section>
-<section><h2>اليوم 2: Merge بكل أوضاعه</h2><p>تختار وضع Merge الصحيح: تلصق، أو تطابق، أو بالترتيب، أو SQL، أو تختار فرعاً.</p><ul><li>الأوضاع</li><li>Keep Matches أم الكل</li><li>Choose Branch للانتظار</li><li>Merge بالـ SQL</li></ul></section>
-<section><h2>اليوم 3: أساسيات JavaScript لـ n8n</h2><p>تكتب JavaScript بسيط سليم: متغيّرات، وobjects، وarrays، وشروط، ودوال.</p><ul><li>const وlet</li><li>objects وdestructuring</li><li>الشروط والدوال</li><li>Destructuring وspread</li></ul></section>
-<section><h2>اليوم 4: مقارنة البيانات وتنظيفها</h2><p>تقارن مجموعتين وتعرف الجديد والمتغيّر والمحذوف، وتنظّف التكرار والقيم الخاطئة.</p><ul><li>Compare Datasets</li><li>التنظيف</li><li>Limit وSort في النهاية</li><li>Compare Datasets: ما الذي تغيّر؟</li></ul></section>
-<section><h2>اليوم 5: جداول التحويل بين الأنظمة</h2><p>تحوّل القيم بين نظامين (حالات، عملات، وحدات) بجدول تحويل بدلاً من IF كثيرة.</p><ul><li>lookup object</li><li>جدول في Sheet</li><li>الأرقام والعملات</li><li>جدول ربط القيم (lookup table)</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر التاني والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وأدِّ الاختبار. الأسبوع 9 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: Edit Fields بعمق</h2><p>تتحكم في شكل الـ item الخارج من Edit Fields بالضبط: ما يبقى من الحقول القديمة وما يُحذف، وكيف تبني كائناً متداخلاً بالنقطة، وكيف تضبط الأنواع، ومتى تكتب الناتج كله بـ JSON.</p><ul><li>ما الذي يبقى؟ Include Other Input Fields</li><li>النقطة تبني كائناً متداخلاً</li><li>الأنواع</li><li>Mode: JSON</li></ul></section>
+<section><h2>اليوم 2: Merge بكل أوضاعها</h2><p>تجمع بيانات من فرعين في فرع واحد بالطريقة الصحيحة: تضع القائمتين تحت بعض، أو تطابق كل طلب بعميله، وتعرف كم item سيخرج من كل وضع قبل أن تنفّذ.</p><ul><li>لماذا Merge؟</li><li>Append: تحت بعض</li><li>Combine بالحقول المتطابقة</li><li>Position وAll Possible Combinations</li><li>Choose Branch وتعارض الحقول</li></ul></section>
+<section><h2>اليوم 3: أساسيات JavaScript لعقدة Code</h2><p>تكتب في عقدة Code كوداً قصيراً تفهم كل سطر فيه: ما الذي يدخل وما الذي يجب أن يعود، والمتغيرات، والكائنات، والقوائم بـ map وfilter وreduce، والشروط.</p><ul><li>عقدة Code: ما يدخل وما يعود</li><li>const وlet</li><li>الكائنات: القراءة والتفكيك والنسخ</li><li>القوائم: map وfilter وreduce</li><li>الشروط والأخطاء</li></ul></section>
+<section><h2>اليوم 4: مقارنة البيانات وتنظيفها</h2><p>تقارن قائمتين من نظامين وتعرف ما الجديد وما تغيّر وما حُذف، وتنظف البيانات قبل المقارنة حتى لا يخدعك فرق في مسافة أو حرف كبير، وتحذف المكرر، وترتّب وتلخّص.</p><ul><li>Compare Datasets: أربعة مخارج</li><li>نظّف قبل أن تقارن</li><li>حذف المكرر داخل القائمة</li><li>Sort وLimit</li><li>Summarize: التجميع</li></ul></section>
+<section><h2>اليوم 5: جداول المطابقة بين الأنظمة</h2><p>تترجم البيانات من لغة نظام إلى لغة نظام آخر: الحالات والأكواد بجدول مطابقة، والقيم غير المعروفة دون تخمين، والمبالغ دون أخطاء الكسور، والأرقام التعريفية بين النظامين.</p><ul><li>كل نظام له كلماته</li><li>القيمة غير المعروفة: لا تخمّن</li><li>جدول في Google Sheets</li><li>المبالغ: الوحدة الصغرى</li><li>الأرقام التعريفية بين النظامين</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الثاني ومشروع الشهر</h2><p>تجمع الشهر كله في مزامنة بين نظامين: تستقبل طلباً من المتجر، وتترجمه إلى لغة المحاسبة بأمان، وتعلّم ما يحتاج مراجعة، ثم تختبر نفسك.</p></section>
 <nav><a href="w07.html">الأسبوع السابق</a> <a href="w09.html">الأسبوع التالي</a></nav>
 </main>
 </body>

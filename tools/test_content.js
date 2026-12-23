@@ -4,6 +4,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
 const AR = /[؀-ۿ]/;
 const problems = []; let count = 0;
+let onLearnerN8n = false;   // set when a week holds a drill or a project check that runs on the learner's own n8n
 const seenUrl = {};
 
 // A content string is either {ar, en} (both filled, en without Arabic) or a plain string without Arabic.
@@ -40,13 +41,14 @@ function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
   if(!KINDS[track].includes(kind)){ problems.push(where + ': kind ' + kind + ' is not offered in the ' + track + ' journey'); return; }
   bi(x.task, where + ' task');
+  if(kind === 'ping' || kind === 'n8n') onLearnerN8n = true;
   if(kind === 'ping') return;
   if(!Array.isArray(x.hints) || !x.hints.length) problems.push(where + ': needs hints'); else x.hints.forEach((h, i) => bi(h, where + ' hint ' + i));
   if(kind === 'n8n'){
     if(!/^[a-z0-9-]+$/.test(x.path || '') || !x.id) problems.push(where + ': needs id and a path of a-z, 0-9 and -');
     if(!x.t || !x.t.en) problems.push(where + ': needs t (the workflow name)');
     if(!Array.isArray(x.start) || !Array.isArray(x.sol) || !Array.isArray(x.cases) || x.cases.length < 2) problems.push(where + ': needs start, sol and 2 or more cases');
-    else x.cases.forEach(c => { if(!c[0] || !c[1] || !Object.keys(c[1]).length) problems.push(where + ': a case is [body sent, fields the reply must hold]'); });
+    else x.cases.forEach(c => { if(!c[0] || !c[1] || !Object.keys(c[1]).length || (c[2] !== undefined && !(Number.isInteger(c[2]) && c[2] >= 200 && c[2] < 600))) problems.push(where + ': a case is [body sent, fields the reply must hold, optional status code]'); });
     return;
   }
   if(kind === 'cmd'){
@@ -145,6 +147,7 @@ for(const track of ['english', 'n8n', 'python', 'js']){
         if(d.solutionCode != null) bi(d.solutionCode, D + ' solutionCode', true);
         if(d.check){   // the project checked on the learner's n8n: a reference solution and the cases the site sends
           const c = d.check;
+          onLearnerN8n = true;
           if(!/^[a-z0-9-]+$/.test(c.path || '') || !c.id || !c.t || !c.t.en) problems.push(D + ' check: needs id, t and a path of a-z, 0-9 and -');
           if(c.start || !Array.isArray(c.sol) || !c.sol.length || !Array.isArray(c.cases) || c.cases.length < 2) problems.push(D + ' check: needs sol and 2 or more cases, and no start (the learner builds the project)');
           else c.cases.forEach(k => { if(!k[0] || !k[1] || !Object.keys(k[1]).length) problems.push(D + ' check: a case is [body sent, fields the reply must hold]'); });
@@ -153,6 +156,14 @@ for(const track of ['english', 'n8n', 'python', 'js']){
       }
     });
   }
+}
+// the drills on the learner's own n8n are called from the n8n journey page: its policy must let the browser reach it
+// (jsdom does not enforce a Content-Security-Policy, so no other test would notice a blocked request)
+if(onLearnerN8n){
+  const html = fs.readFileSync(path.join(ROOT, 'n8n.html'), 'utf8');
+  const csp = (html.match(/Content-Security-Policy" content="([^"]*)"/) || [])[1] || '';
+  const connect = csp.split(';').find(p => p.trim().startsWith('connect-src')) || '';
+  ['http://localhost:*', 'http://127.0.0.1:*'].forEach(o => { if(!connect.split(' ').includes(o)) problems.push('n8n.html: its policy (tools/build_csp.js) does not allow ' + o + ', so the browser blocks every check on the learner’s n8n'); });
 }
 if(problems.length){ console.log(problems.join('\n')); process.exit(1); }
 console.log('content OK (' + count + ' weeks)');

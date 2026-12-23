@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 5: Google Sheets وGmail وTelegram بعمق · أتمتة n8n</title>
-<meta name="description" content="تستخدم باحتراف الأدوات الثلاث التي يطلبها أغلب العملاء: تقرأ وتكتب وتحدّث في Sheets من غير تكرار، وترسل إيميلات HTML بمرفقات وتقرأ الوارد، وتنشئ بوت Telegram بأزرار وأوامر.">
+<meta name="description" content="تربط حساب Google وبوت Telegram بـ n8n في حاسوبك، وتستخدم Google Sheets قاعدة بيانات صغيرة دون تكرار، وترسل رسائل HTML بمرفقات وتقرأ البريد الوارد، وتبني بوتاً يرسل ويطلب موافقتك بزر.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w05.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w05.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w05.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w05.html">
 <meta property="og:title" content="الأسبوع 5: Google Sheets وGmail وTelegram بعمق · أتمتة n8n">
-<meta property="og:description" content="تستخدم باحتراف الأدوات الثلاث التي يطلبها أغلب العملاء: تقرأ وتكتب وتحدّث في Sheets من غير تكرار، وترسل إيميلات HTML بمرفقات وتقرأ الوارد، وتنشئ بوت Telegram بأزرار وأوامر.">
+<meta property="og:description" content="تربط حساب Google وبوت Telegram بـ n8n في حاسوبك، وتستخدم Google Sheets قاعدة بيانات صغيرة دون تكرار، وترسل رسائل HTML بمرفقات وتقرأ البريد الوارد، وتبني بوتاً يرسل ويطلب موافقتك بزر.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w05.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w05.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 5: Google Sheets وGmail وTelegram بعمق</h1>
-<p>تستخدم باحتراف الأدوات الثلاث التي يطلبها أغلب العملاء: تقرأ وتكتب وتحدّث في Sheets من غير تكرار، وترسل إيميلات HTML بمرفقات وتقرأ الوارد، وتنشئ بوت Telegram بأزرار وأوامر.</p>
+<p>تربط حساب Google وبوت Telegram بـ n8n في حاسوبك، وتستخدم Google Sheets قاعدة بيانات صغيرة دون تكرار، وترسل رسائل HTML بمرفقات وتقرأ البريد الوارد، وتبني بوتاً يرسل ويطلب موافقتك بزر.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=5">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Google Sheets كقاعدة بيانات صغيرة</h2><p>تصمم شيت يصلح للأتمتة وتقرأ منه بفلاتر وتكتب فيه بشكل صحيح.</p><ul><li>شكل الشيت الصحيح</li><li>القراءة بفلتر</li><li>Update أم Append أم Upsert</li><li>Append or Update: مفتاح الصف</li></ul></section>
-<section><h2>اليوم 2: Gmail: إرسال احترافي</h2><p>ترسل إيميلات HTML منسقة، بمرفقات، ولأكثر من مستلم، من غير أن تقع في السبام.</p><ul><li>HTML في الإيميل</li><li>المرفقات</li><li>لا تُعدّ سبام</li><li>إيميلات HTML بقالب</li></ul></section>
-<section><h2>اليوم 3: Gmail: قراءة الوارد</h2><p>تقرأ الإيميلات الواردة، وتستخرج منها بيانات ومرفقات، وتعلّمها بـ labels.</p><ul><li>Gmail Trigger والبحث</li><li>المرفقات الواردة</li><li>labels بعد المعالجة</li><li>بحث Gmail المتقدم</li></ul></section>
-<section><h2>اليوم 4: بوت Telegram</h2><p>تنشئ بوت Telegram يستقبل أوامر ويرد برسائل منسقة.</p><ul><li>البوت من BotFather</li><li>الأوامر</li><li>التنسيق</li><li>أوامر البوت والرد حسب الأمر</li></ul></section>
-<section><h2>اليوم 5: Telegram: أزرار وملفات</h2><p>تضيف أزرار inline وترد على الضغط عليها، وترسل صوراً وملفات.</p><ul><li>Inline keyboard</li><li>موافقة بشرية</li><li>الملفات والصور</li><li>callback من أزرار Telegram</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 6 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: ربط Google وGoogle Sheets كقاعدة بيانات صغيرة</h2><p>تنشئ credential لـ Google على n8n في حاسوبك، وتصمم جدولاً يصلح قاعدة بيانات، وتقرأ منه بفلتر، وتضيف صفاً، وتحدّث صفاً موجوداً دون أن تكرره.</p><ul><li>ربط Google بـ n8n على حاسوبك</li><li>شكل الجدول الصحيح</li><li>القراءة: Get Row(s) والفلتر</li><li>الكتابة: Append أم Update أم الاثنان</li></ul></section>
+<section><h2>اليوم 2: Gmail: إرسال رسائل محترفة</h2><p>ترسل بـ Gmail رسالة HTML مبنية من البيانات، وترفق بها ملفاً جاء من عقدة أخرى، وتعرف ما الذي يُبقي رسائلك خارج البريد المزعج.</p><ul><li>عقدة Gmail: Send</li><li>رسالة HTML</li><li>المرفقات: البيانات الثنائية</li><li>خارج البريد المزعج</li></ul></section>
+<section><h2>اليوم 3: Gmail: قراءة البريد الوارد</h2><p>تبدأ Workflow مع كل إيميل جديد يطابق بحثاً، وتقرأ المرسل والعنوان والنص من مخرجات Gmail Trigger، وتحفظ المرفقات، وتعلّم الرسالة بعد معالجتها حتى لا تعالجها مرتين.</p><ul><li>Gmail Trigger والبحث</li><li>شكل الرسالة: Simplify</li><li>المرفقات الواردة</li><li>علّم ما عالجته</li></ul></section>
+<section><h2>اليوم 4: بوت Telegram</h2><p>تنشئ بوتاً من BotFather وتربطه بـ n8n، وتعرف رقم المحادثة، وترسل إليك رسائل منسقة، وتفهم لماذا يحتاج استقبال الرسائل عنواناً عاماً بـ HTTPS وكيف تجرّبه من حاسوبك.</p><ul><li>BotFather والـ token</li><li>رقم المحادثة (Chat ID)</li><li>Send Message والتنسيق</li><li>استقبال الرسائل: Telegram Trigger وHTTPS</li><li>الأوامر: /start و/order</li></ul></section>
+<section><h2>اليوم 5: Telegram: الأزرار والموافقة والملفات</h2><p>تضيف أزراراً تحت رسالة البوت، وتوقف الـ Workflow حتى يوافق شخص أو يرفض بضغطة زر، وترسل صوراً وملفات، وتعرف أي طريقة تعمل على حاسوبك وأيها تحتاج عنواناً عاماً.</p><ul><li>أزرار تحت الرسالة: Inline Keyboard</li><li>حين يُضغط الزر: Callback Query</li><li>موافقة إنسان: Send and Wait for Response</li><li>إرسال الصور والملفات</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تجمع Google Sheets وGmail وTelegram في نظام دعم صغير يعمل كل يوم، ثم تختبر نفسك.</p></section>
 <nav><a href="w04.html">الأسبوع السابق</a> <a href="w06.html">الأسبوع التالي</a></nav>
 </main>
 </body>

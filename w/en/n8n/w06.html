@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 6: APIs and authentication: API keys and OAuth2 · n8n automation</title>
-<meta name="description" content="Connect any API that has no ready node: read the docs, choose the authentication (a key or OAuth2), send every kind of request and body, and handle rate limits and errors.">
+<meta name="description" content="Connect any API that has no ready node: read its docs, keep its key in the right kind of credential, understand OAuth2, handle errors and rate limits, send any kind of body, and fetch long lists page after page.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w06.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w06.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w06.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w06.html">
 <meta property="og:title" content="Week 6: APIs and authentication: API keys and OAuth2 · n8n automation">
-<meta property="og:description" content="Connect any API that has no ready node: read the docs, choose the authentication (a key or OAuth2), send every kind of request and body, and handle rate limits and errors.">
+<meta property="og:description" content="Connect any API that has no ready node: read its docs, keep its key in the right kind of credential, understand OAuth2, handle errors and rate limits, send any kind of body, and fetch long lists page after page.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w06.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w06.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 6: APIs and authentication: API keys and OAuth2</h1>
-<p>Connect any API that has no ready node: read the docs, choose the authentication (a key or OAuth2), send every kind of request and body, and handle rate limits and errors.</p>
+<p>Connect any API that has no ready node: read its docs, keep its key in the right kind of credential, understand OAuth2, handle errors and rate limits, send any kind of body, and fetch long lists page after page.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=6">Start this week in the app</a></p>
-<section><h2>Day 1: From the docs to the request</h2><p>Turn an API reference page into a working HTTP Request in minutes.</p><ul><li>Four questions before any API</li><li>REST in short</li><li>Start in a sandbox</li><li>Pagination</li></ul></section>
-<section><h2>Day 2: API keys in n8n</h2><p>Store keys in credentials properly, and know predefined vs. generic, and header vs. query auth.</p><ul><li>Predefined or generic</li><li>Header or query</li><li>Never type the key into the node</li><li>Where the key goes: header or query</li></ul></section>
-<section><h2>Day 3: OAuth2 in n8n</h2><p>Create an OAuth2 credential for a service such as Google or any API, and understand how tokens renew.</p><ul><li>The steps</li><li>Tokens</li><li>The consent screen and scopes</li><li>Scopes in OAuth2</li></ul></section>
-<section><h2>Day 4: Errors and rate limits</h2><p>Handle 429s, 5xx errors and timeouts without the workflow failing.</p><ul><li>Read the error</li><li>Retry and backoff</li><li>Batching and timeout</li><li>Batching for rate limits</li></ul></section>
-<section><h2>Day 5: Body types</h2><p>Send JSON, form-data, urlencoded and files, and know which one each API expects.</p><ul><li>The types</li><li>JSON in n8n</li><li>Uploading a file</li><li>Uploading files: multipart/form-data</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 7 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: From the docs to the request</h2><p>Open any API’s docs and pull out what you need in minutes: the base URL, the authentication, the endpoint and the limits. And use the five methods to read, create, change and delete a resource.</p><ul><li>Four questions before any API</li><li>Resources and paths</li><li>The five methods</li><li>Try in a safe place first</li></ul></section>
+<section><h2>Day 2: API keys in n8n</h2><p>Know the four places an API key travels in, create the right kind of credential for it in n8n, confirm for yourself that the key arrives, and never type it into a node.</p><ul><li>Where does the key travel?</li><li>Generic Credential Type</li><li>Predefined Credential Type</li><li>No key in the node</li></ul></section>
+<section><h2>Day 3: OAuth2 in n8n</h2><p>Understand what happens when you press “Sign in with Google”: who grants permission, which token comes back, why it expires and how it renews, and what scopes are. And fill in an OAuth2 API credential for any service from its docs.</p><ul><li>Why OAuth2?</li><li>The steps: Authorization Code</li><li>The access token and the refresh token</li><li>Scopes and the consent screen</li><li>The OAuth2 API credential</li></ul></section>
+<section><h2>Day 4: Errors and rate limits</h2><p>Read any API’s error response and tell whether the mistake is in your request or temporary, retry only when it helps, respect the rate limit with batching, and stop one hanging request from holding everything up.</p><ul><li>Read the error: the number, then the body</li><li>Retry On Fail</li><li>On Error: do not stop everything</li><li>The rate limit: batching</li><li>Timeout</li></ul></section>
+<section><h2>Day 5: Body types and pagination</h2><p>Send data in the form the docs ask for: JSON, a form or a file, and fetch a long list page after page to its end without writing a loop by hand.</p><ul><li>Body types</li><li>JSON: fields or the whole text</li><li>Uploading a file</li><li>Pagination: why and how</li><li>Pagination in the HTTP Request</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Connect an API that has no node, from its docs to the end: a request with a query, pages, reading the response headers, and guarding against errors, then test yourself.</p></section>
 <nav><a href="w05.html">Previous week</a> <a href="w07.html">Next week</a></nav>
 </main>
 </body>

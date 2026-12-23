@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 7: الـ Webhooks وبناء APIs صغيرة · أتمتة n8n</title>
-<meta name="description" content="تبني API صغيراً بـ n8n بمسارات واضحة، وتتحقق من المدخلات وترجع أخطاء مفهومة، وتؤمّنه بمفتاح أو توقيع، وتستقبل webhooks من خدمات حقيقية من غير تكرار، وتوثّقه.">
+<meta name="description" content="تبني API صغيراً بـ n8n بمسارات واضحة، وتتحقق من المدخلات وترد بأخطاء مفهومة وأرقام حالة صحيحة، وتحميه بمفتاح أو توقيع، وتستقبل webhooks من الخدمات دون تكرار، وتختبره وتوثّقه.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w07.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w07.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w07.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w07.html">
 <meta property="og:title" content="الأسبوع 7: الـ Webhooks وبناء APIs صغيرة · أتمتة n8n">
-<meta property="og:description" content="تبني API صغيراً بـ n8n بمسارات واضحة، وتتحقق من المدخلات وترجع أخطاء مفهومة، وتؤمّنه بمفتاح أو توقيع، وتستقبل webhooks من خدمات حقيقية من غير تكرار، وتوثّقه.">
+<meta property="og:description" content="تبني API صغيراً بـ n8n بمسارات واضحة، وتتحقق من المدخلات وترد بأخطاء مفهومة وأرقام حالة صحيحة، وتحميه بمفتاح أو توقيع، وتستقبل webhooks من الخدمات دون تكرار، وتختبره وتوثّقه.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w07.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w07.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 7: الـ Webhooks وبناء APIs صغيرة</h1>
-<p>تبني API صغيراً بـ n8n بمسارات واضحة، وتتحقق من المدخلات وترجع أخطاء مفهومة، وتؤمّنه بمفتاح أو توقيع، وتستقبل webhooks من خدمات حقيقية من غير تكرار، وتوثّقه.</p>
+<p>تبني API صغيراً بـ n8n بمسارات واضحة، وتتحقق من المدخلات وترد بأخطاء مفهومة وأرقام حالة صحيحة، وتحميه بمفتاح أو توقيع، وتستقبل webhooks من الخدمات دون تكرار، وتختبره وتوثّقه.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=7">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: تصميم API صغير</h2><p>تنشئ endpoints بمسارات وmethods منطقية، وتستقبل path وquery parameters.</p><ul><li>مسار لكل وظيفة</li><li>path وquery</li><li>رد JSON ثابت الشكل</li><li>مسارات بمتغيّرات</li></ul></section>
-<section><h2>اليوم 2: التحقق والأخطاء</h2><p>تتحقق من كل مدخل قبل أن تفعل أي شيء، وترجع 400 أو 422 برسالة واضحة.</p><ul><li>تحقق أولاً</li><li>400 أم 422</li><li>اجمع كل الأخطاء</li><li>شكل ثابت للأخطاء</li></ul></section>
-<section><h2>اليوم 3: تأمين الـ webhook</h2><p>تؤمّن الـ API بمفتاح أو JWT أو توقيع HMAC، وتقصره على مصادر معينة.</p><ul><li>3 مستويات</li><li>التحقق من التوقيع</li><li>حماية إضافية</li><li>توقيع HMAC للـ webhooks</li></ul></section>
-<section><h2>اليوم 4: استقبال webhooks من خدمات</h2><p>تستقبل أحداثاً من خدمات (دفع، GitHub، فورمز)، وتفرز أنواعها، وتمنع معالجة نفس الحدث مرتين.</p><ul><li>event types</li><li>الخدمة تعيد الإرسال</li><li>delivery log</li><li>الـ idempotency: الحدث نفسه مرتين</li></ul></section>
-<section><h2>اليوم 5: اختبار وتوثيق الـ API</h2><p>تنشئ مجموعة اختبارات للـ API وتوثقه لكي يستخدمه أي شخص من غير أن يسألك.</p><ul><li>مجموعة اختبارات</li><li>توثيق الـ API</li><li>CORS</li><li>توثيق الـ API بمثال</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 8 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: تصميم API صغير</h2><p>تصمم API صغيراً قبل أن تبنيه: مسار واضح لكل مهمة، ومكان كل معلومة (المسار أم الـ query أم الـ body)، وشكل واحد لكل الردود يفهمه من يستخدمه.</p><ul><li>مسار لكل مهمة</li><li>أين توضع كل معلومة؟</li><li>شكل واحد لكل الردود</li><li>أكثر من method في Webhook واحد</li></ul></section>
+<section><h2>اليوم 2: التحقق من المدخلات والأخطاء الواضحة</h2><p>تتحقق من كل ما يصل إلى الـ API قبل أن تفعل به شيئاً، وتجمع كل الأخطاء في رد واحد يفهمه من أرسل الطلب، وترد برقم الحالة الصحيح من عقدة Respond to Webhook.</p><ul><li>تحقق أولاً، ثم اعمل</li><li>اجمع كل الأخطاء</li><li>أي رقم حالة؟</li><li>Respond to Webhook على كل فرع</li><li>لا تمرر ما لا تعرفه</li></ul></section>
+<section><h2>اليوم 3: حماية الـ Webhook: المفتاح والتوقيع</h2><p>تختار مستوى الحماية المناسب لكل Webhook، وتتحقق من توقيع HMAC كما تفعل Stripe وGitHub، وتمنع إعادة إرسال طلب قديم، وتستخدم خيارات الحماية الإضافية في العقدة.</p><ul><li>ثلاثة مستويات</li><li>كيف يعمل التوقيع؟</li><li>عقدة Crypto</li><li>لا تقبل طلباً قديماً</li><li>حماية إضافية في العقدة</li></ul></section>
+<section><h2>اليوم 4: استقبال Webhooks من الخدمات</h2><p>تستقبل webhooks من خدمة حقيقية كما ترسلها فعلاً: أحداث بأنواع مختلفة على عنوان واحد، وإعادة إرسال عند التأخر، وأحداث مكررة أو بترتيب مقلوب. وتعالج كل حدث مرة واحدة وتسجّل ما وصل.</p><ul><li>حدث واحد، أنواع كثيرة</li><li>الخدمات تعيد الإرسال</li><li>عالج كل حدث مرة واحدة</li><li>الترتيب غير مضمون</li><li>سجل التسليم</li></ul></section>
+<section><h2>اليوم 5: اختبار الـ API وتوثيقه</h2><p>تكتب مجموعة اختبارات تعيد تشغيلها بعد كل تعديل، وتقرأ رقم الحالة بأمر واحد، وتكتب وثائق يبدأ منها أي مبرمج دون أن يسألك، وتفهم لماذا يمنع المتصفح بعض الطلبات (CORS).</p><ul><li>مجموعة اختبارات</li><li>رقم الحالة بأمر واحد</li><li>وثائق يبدأ منها غيرك</li><li>CORS: لماذا يمنع المتصفح الطلب؟</li><li>راقب ما نشرته</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تبني API حجوزات صغيراً كاملاً: مسارات واضحة، وتحقق، وأرقام حالة صحيحة، وحماية، واختبارات، ووثائق. ثم تختبر نفسك.</p></section>
 <nav><a href="w06.html">الأسبوع السابق</a> <a href="w08.html">الأسبوع التالي</a></nav>
 </main>
 </body>
