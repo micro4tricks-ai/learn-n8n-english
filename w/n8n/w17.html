@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 17: الـ LLMs والـ Prompts · أتمتة n8n</title>
-<meta name="description" content="تستخدم نماذج اللغة في n8n بشكل صحيح: تفهم الـ tokens والتكلفة والإعدادات، وتكتب prompts واضحة بأمثلة، وتخرج JSON مضمون الشكل، وتصنّف وتلخّص، وتقيس الجودة قبل أن تسلّم.">
+<meta name="description" content="تستخدم نماذج اللغة في n8n كما يستخدمها محترف: تفهم الـ tokens والتكلفة، وتكتب prompts واضحة بأمثلة، وتفرض على المخرج شكلاً ثابتاً وتتحقق منه، وتصنّف وتلخّص، وتقيس الجودة بأرقام قبل أن تسلّم.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w17.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w17.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w17.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w17.html">
 <meta property="og:title" content="الأسبوع 17: الـ LLMs والـ Prompts · أتمتة n8n">
-<meta property="og:description" content="تستخدم نماذج اللغة في n8n بشكل صحيح: تفهم الـ tokens والتكلفة والإعدادات، وتكتب prompts واضحة بأمثلة، وتخرج JSON مضمون الشكل، وتصنّف وتلخّص، وتقيس الجودة قبل أن تسلّم.">
+<meta property="og:description" content="تستخدم نماذج اللغة في n8n كما يستخدمها محترف: تفهم الـ tokens والتكلفة، وتكتب prompts واضحة بأمثلة، وتفرض على المخرج شكلاً ثابتاً وتتحقق منه، وتصنّف وتلخّص، وتقيس الجودة بأرقام قبل أن تسلّم.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w17.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w17.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 17: الـ LLMs والـ Prompts</h1>
-<p>تستخدم نماذج اللغة في n8n بشكل صحيح: تفهم الـ tokens والتكلفة والإعدادات، وتكتب prompts واضحة بأمثلة، وتخرج JSON مضمون الشكل، وتصنّف وتلخّص، وتقيس الجودة قبل أن تسلّم.</p>
+<p>تستخدم نماذج اللغة في n8n كما يستخدمها محترف: تفهم الـ tokens والتكلفة، وتكتب prompts واضحة بأمثلة، وتفرض على المخرج شكلاً ثابتاً وتتحقق منه، وتصنّف وتلخّص، وتقيس الجودة بأرقام قبل أن تسلّم.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=17">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: كيف يعمل الـ LLM</h2><p>تفهم الـ tokens والـ context window والـ temperature، وتختار موديل مناسب.</p><ul><li>الـ tokens</li><li>context window</li><li>temperature واختيار الموديل</li></ul></section>
-<section><h2>اليوم 2: كتابة prompt جيد</h2><p>تكتب prompts واضحة: دور، ومهمة، وسياق، وقواعد، وأمثلة، وشكل الرد.</p><ul><li>هيكل الـ prompt</li><li>الأمثلة (few-shot)</li><li>قالب الـ prompt</li></ul></section>
-<section><h2>اليوم 3: مخرجات منظمة</h2><p>تجعل الموديل يرجع JSON بشكل ثابت تقدر أن تستخدمه في باقي الـ workflow.</p><ul><li>Output Parser</li><li>Information Extractor</li><li>عندما يفسد الشكل</li></ul></section>
-<section><h2>اليوم 4: التصنيف والتلخيص</h2><p>تصنّف الرسائل وتلخّص النصوص الطويلة بالـ nodes الجاهزة.</p><ul><li>Text Classifier</li><li>التلخيص</li><li>keywords أولاً، والـ AI بعدها</li></ul></section>
-<section><h2>اليوم 5: الجودة والتكلفة</h2><p>تقيس جودة الـ AI بمجموعة اختبار، وتقلّل الأخطاء والتكلفة قبل التسليم.</p><ul><li>الهلوسة</li><li>مجموعة تقييم</li><li>التكلفة</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 18 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: كيف يعمل الـ LLM</h2><p>تفهم ما يفعله نموذج اللغة فعلاً، وتحسب الـ tokens والتكلفة، وتعرف حدود الـ context window، وتضبط الـ temperature، وتبني أول chain في n8n.</p><ul><li>نموذج يكمل النص، لا قاعدة معرفة</li><li>الـ tokens: وحدة الحساب والتكلفة</li><li>الـ context window: كل شيء يجب أن يدخل</li><li>الـ temperature واختيار النموذج</li></ul></section>
+<section><h2>اليوم 2: كتابة prompt جيد</h2><p>تكتب prompt واضحاً من أجزاء معروفة، وتضع القواعد في system message، وتضيف أمثلة، وتفصل بيانات العميل عن تعليماتك، وتحفظ الـ prompt كملف له إصدارات.</p><ul><li>أجزاء الـ prompt</li><li>الـ system message: ما لا يتغير</li><li>الأمثلة (few-shot)</li><li>افصل البيانات عن التعليمات</li><li>الـ prompt ملف له إصدارات</li></ul></section>
+<section><h2>اليوم 3: Structured output</h2><p>تجعل النموذج يعيد JSON بشكل ثابت تقرؤه العقدة التالية: بـ output parser وschema حقيقي، وحقول اختيارية لا تُختلَق، وطريق واضح حين ينكسر الشكل.</p><ul><li>النص الحر يكسر الـ Workflow</li><li>Structured Output Parser</li><li>الحقول الاختيارية: schema حقيقي</li><li>Information Extractor، وحين ينكسر الشكل</li></ul></section>
+<section><h2>اليوم 4: التصنيف والتلخيص</h2><p>تصنّف الرسائل بعقدة Text Classifier وتكتب أوصافاً تفرّق بين الفئات، وتستخدم الكلمات المفتاحية قبل النموذج، وتلخّص نصاً طويلاً لغرض محدد.</p><ul><li>Text Classifier: مخرج لكل فئة</li><li>الوصف هو الذي يصنّف</li><li>الكلمات المفتاحية أولاً، والنموذج ثانياً</li><li>التلخيص: لمن ولماذا؟</li></ul></section>
+<section><h2>اليوم 5: الجودة والتكلفة</h2><p>تقيس جودة ما بنيته بأرقام لا بانطباع: مجموعة تقييم، ونسبة صواب، وأين الأخطاء، وما الذي كسره الإصدار الجديد. ثم تخفض التكلفة دون أن تخفض الجودة.</p><ul><li>أين يختلق النموذج، وكيف تسيّجه</li><li>مجموعة التقييم</li><li>اقرأ النتائج: أي الأخطاء، وما الذي انكسر</li><li>التكلفة: أين تذهب الـ tokens</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تبني الجزء الذي لا يثق بالنموذج: يقرأ رده الخام، ويتحقق من كل حقل، ويقرر بين إجراء تلقائي ومراجعة بشرية مع السبب. ثم تختبر نفسك.</p></section>
 <nav><a href="w16.html">الأسبوع السابق</a> <a href="w18.html">الأسبوع التالي</a></nav>
 </main>
 </body>
