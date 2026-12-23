@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 9: Code node وJavaScript المتوسط · أتمتة n8n</title>
-<meta name="description" content="تكتب Code node نظيفاً: تقرأ الـ items وترجعها بالشكل الصحيح، وتستخدم دوال الـ arrays المتقدمة، وتستدعي APIs بـ await، وتتعامل مع الملفات والتواريخ، وتعرف متى لا تكتب كوداً.">
+<meta name="description" content="تكتب عقد Code نظيفة: تقرأ الـ items وتعيدها بالشكل الصحيح، وتجمّع وترتّب بدوال القوائم، وتستدعي APIs بـ await، وتتعامل مع الملفات والتواريخ، وتعرف متى لا تكتب كوداً.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w09.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w09.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w09.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w09.html">
 <meta property="og:title" content="الأسبوع 9: Code node وJavaScript المتوسط · أتمتة n8n">
-<meta property="og:description" content="تكتب Code node نظيفاً: تقرأ الـ items وترجعها بالشكل الصحيح، وتستخدم دوال الـ arrays المتقدمة، وتستدعي APIs بـ await، وتتعامل مع الملفات والتواريخ، وتعرف متى لا تكتب كوداً.">
+<meta property="og:description" content="تكتب عقد Code نظيفة: تقرأ الـ items وتعيدها بالشكل الصحيح، وتجمّع وترتّب بدوال القوائم، وتستدعي APIs بـ await، وتتعامل مع الملفات والتواريخ، وتعرف متى لا تكتب كوداً.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w09.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w09.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 9: Code node وJavaScript المتوسط</h1>
-<p>تكتب Code node نظيفاً: تقرأ الـ items وترجعها بالشكل الصحيح، وتستخدم دوال الـ arrays المتقدمة، وتستدعي APIs بـ await، وتتعامل مع الملفات والتواريخ، وتعرف متى لا تكتب كوداً.</p>
+<p>تكتب عقد Code نظيفة: تقرأ الـ items وتعيدها بالشكل الصحيح، وتجمّع وترتّب بدوال القوائم، وتستدعي APIs بـ await، وتتعامل مع الملفات والتواريخ، وتعرف متى لا تكتب كوداً.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=9">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: هيكل Code node</h2><p>تقرأ المدخلات وترجع items بشكل صحيح، وتنفّذ debug بـ console.log.</p><ul><li>المدخل والمخرج</li><li>item واحد</li><li>debug</li><li>شكل الإرجاع الصحيح</li></ul></section>
-<section><h2>اليوم 2: دوال الـ arrays المتقدمة</h2><p>تجمّع وترتّب وتدوّر وتعدّ بـ reduce وsort وfind وsome/every.</p><ul><li>reduce للتجميع</li><li>sort بـ comparator</li><li>find وsome وevery وObject.entries</li><li>flatMap وفرد القوائم المتداخلة</li></ul></section>
-<section><h2>اليوم 3: async وAPIs داخل الكود</h2><p>تستدعي APIs من Code node بـ await، وتنفّذ طلبات متوازية بحذر، وتلتقط الأخطاء.</p><ul><li>this.helpers.httpRequest</li><li>Promise.all بحذر</li><li>try / catch</li><li>طلبات HTTP من الكود بأمان</li></ul></section>
-<section><h2>اليوم 4: الملفات والتواريخ في الكود</h2><p>تقرأ وتكتب binary في Code node، وتستخدم Luxon وDate بشكل صحيح.</p><ul><li>قراءة binary</li><li>كتابة binary</li><li>التواريخ في الكود</li><li>قراءة ملف CSV في الكود</li></ul></section>
-<section><h2>اليوم 5: كود نظيف ومتى لا تكتب كوداً</h2><p>تكتب Code node مقروءاً، وتعرف متى تكون الـ nodes العادية أفضل.</p><ul><li>كود مقروء</li><li>متى node ومتى كود</li><li>pure functions</li><li>كود تسهل قراءته بعد شهر</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 10 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: عقدة Code بعمق</h2><p>تقرأ في الكود من أي عقدة، وتحوّل item واحداً إلى عدة items والعكس دون أن تكسر الربط بينها، وتجد الخطأ في كودك بسرعة، وتعرف ما لا تستطيعه عقدة Code.</p><ul><li>القراءة من أي عقدة</li><li>من واحد إلى كثير، ومن كثير إلى واحد</li><li>الربط بين الـ items: pairedItem</li><li>كيف تجد الخطأ؟</li><li>ما لا تستطيعه عقدة Code</li></ul></section>
+<section><h2>اليوم 2: دوال القوائم المتقدمة</h2><p>تجمّع القائمة في مجموعات وتحسب لكل مجموعة، وترتّب بأي قاعدة تريدها، وتبحث وتتحقق، وتتخلص من التكرار، كلها في سطور قليلة مقروءة.</p><ul><li>التجميع: كائن يكبر</li><li>من كائن إلى items: Object.entries</li><li>الترتيب بقاعدتك</li><li>ابحث وتحقق</li><li>Set وMap: دون تكرار، وبحث سريع</li></ul></section>
+<section><h2>اليوم 3: الكود غير المتزامن والـ APIs</h2><p>تستدعي API من داخل عقدة Code وتنتظر رده بـ <code>await</code>، وتتعامل مع الخطأ دون أن يتوقف كل شيء، وتختار بين إرسال الطلبات واحداً بعد واحد أو كلها معاً، وتعرف متى تكون عقدة HTTP Request أنسب.</p><ul><li>await: انتظر الجواب</li><li>this.helpers.httpRequest</li><li>الأخطاء: try / catch</li><li>واحداً بعد واحد أم كلها معاً؟</li><li>متى تستخدم عقدة HTTP Request بدل الكود؟</li></ul></section>
+<section><h2>اليوم 4: الملفات والتواريخ في الكود</h2><p>تبني ملف CSV صحيحاً من البيانات وتخرجه ملفاً حقيقياً من عقدة Code، وتقرأ ملفاً وصل إليها، وتستخدم Luxon داخل الكود لحساب الأسابيع والشهور.</p><ul><li>الملف في الـ item: json وbinary</li><li>ابنِ CSV صحيحاً</li><li>من نص إلى ملف: prepareBinaryData</li><li>من ملف إلى نص: getBinaryDataBuffer</li><li>Luxon في الكود</li></ul></section>
+<section><h2>اليوم 5: الكود النظيف ومتى لا تكتب كوداً</h2><p>تكتب كوداً تفهمه أنت بعد ثلاثة أشهر ويفهمه زميلك في دقيقة: أسماء واضحة، ودوال صغيرة تُختبر وحدها، وحالات خاصة في أول الكود. وتعرف متى تكون العقدة الجاهزة أفضل من أي كود.</p><ul><li>الأسماء والثوابت</li><li>دوال صغيرة نقية</li><li>الحالات الخاصة أولاً</li><li>عقدة أم كود؟</li><li>لا تكرر نفسك</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تكتب عقدة Code واحدة نظيفة تبني تقريراً أسبوعياً كاملاً من قائمة مبيعات، ثم تختبر نفسك.</p></section>
 <nav><a href="w08.html">الأسبوع السابق</a> <a href="w10.html">الأسبوع التالي</a></nav>
 </main>
 </body>

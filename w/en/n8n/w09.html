@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 9: The Code node and intermediate JavaScript · n8n automation</title>
-<meta name="description" content="Write clean Code nodes: read items and return them in the right shape, use advanced array methods, call APIs with await, handle files and dates, and know when not to write code.">
+<meta name="description" content="Write clean Code nodes: read items and return them in the right shape, group and sort with array methods, call APIs with await, handle files and dates, and know when not to write code.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w09.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w09.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w09.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w09.html">
 <meta property="og:title" content="Week 9: The Code node and intermediate JavaScript · n8n automation">
-<meta property="og:description" content="Write clean Code nodes: read items and return them in the right shape, use advanced array methods, call APIs with await, handle files and dates, and know when not to write code.">
+<meta property="og:description" content="Write clean Code nodes: read items and return them in the right shape, group and sort with array methods, call APIs with await, handle files and dates, and know when not to write code.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w09.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w09.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 9: The Code node and intermediate JavaScript</h1>
-<p>Write clean Code nodes: read items and return them in the right shape, use advanced array methods, call APIs with await, handle files and dates, and know when not to write code.</p>
+<p>Write clean Code nodes: read items and return them in the right shape, group and sort with array methods, call APIs with await, handle files and dates, and know when not to write code.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=9">Start this week in the app</a></p>
-<section><h2>Day 1: The shape of a Code node</h2><p>Read the input and return items correctly, and debug with console.log.</p><ul><li>Input and output</li><li>One item</li><li>Debugging</li><li>The right return shape</li></ul></section>
-<section><h2>Day 2: Advanced array methods</h2><p>Group, sort, search and count with reduce, sort, find and some/every.</p><ul><li>reduce for grouping</li><li>sort with a comparator</li><li>find, some, every and Object.entries</li><li>flatMap and flattening nested lists</li></ul></section>
-<section><h2>Day 3: async and APIs in code</h2><p>Call APIs from a Code node with await, run parallel requests carefully, and catch errors.</p><ul><li>this.helpers.httpRequest</li><li>Promise.all, carefully</li><li>try / catch</li><li>HTTP requests from code, safely</li></ul></section>
-<section><h2>Day 4: Files and dates in code</h2><p>Read and write binary data in a Code node, and use Luxon and Date correctly.</p><ul><li>Reading binary</li><li>Writing binary</li><li>Dates in code</li><li>Reading a CSV file in code</li></ul></section>
-<section><h2>Day 5: Clean code and when not to code</h2><p>Write readable Code nodes, and know when regular nodes are better.</p><ul><li>Readable code</li><li>Node or code</li><li>Pure functions</li><li>Code you can read in a month</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 10 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: The Code node in depth</h2><p>Read from any node in code, turn one item into several and back without breaking the link between them, find a mistake in your code quickly, and know what the Code node cannot do.</p><ul><li>Reading from any node</li><li>One to many, and many to one</li><li>The link between items: pairedItem</li><li>How do you find the mistake?</li><li>What the Code node cannot do</li></ul></section>
+<section><h2>Day 2: Advanced array methods</h2><p>Gather a list into groups and compute per group, sort by any rule you want, search and check, and get rid of repeats, all in a few readable lines.</p><ul><li>Grouping: an object that grows</li><li>From an object to items: Object.entries</li><li>Sorting by your rule</li><li>Search and check</li><li>Set and Map: no repeats, and quick lookup</li></ul></section>
+<section><h2>Day 3: Async code and APIs</h2><p>Call an API from inside the Code node and wait for its answer with <code>await</code>, handle an error without everything stopping, choose between sending requests one after another or all at once, and know when the HTTP Request node is the better fit.</p><ul><li>await: wait for the answer</li><li>this.helpers.httpRequest</li><li>Errors: try / catch</li><li>One after another, or all at once?</li><li>When to use the HTTP Request node instead of code</li></ul></section>
+<section><h2>Day 4: Files and dates in code</h2><p>Build a correct CSV from the data and output it as a real file from the Code node, read a file that reached it, and use Luxon inside code to work out weeks and months.</p><ul><li>A file in an item: json and binary</li><li>Build a correct CSV</li><li>From text to a file: prepareBinaryData</li><li>From a file to text: getBinaryDataBuffer</li><li>Luxon in code</li></ul></section>
+<section><h2>Day 5: Clean code, and when not to code</h2><p>Write code you understand three months later and a colleague understands in a minute: clear names, small functions tested by themselves, special cases at the top. And know when a ready-made node beats any code.</p><ul><li>Names and constants</li><li>Small pure functions</li><li>Special cases first</li><li>A node or code?</li><li>Do not repeat yourself</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Write one clean Code node building a full weekly report from a list of sales, then test yourself.</p></section>
 <nav><a href="w08.html">Previous week</a> <a href="w10.html">Next week</a></nav>
 </main>
 </body>
