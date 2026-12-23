@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 8: Data transformation and JavaScript basics · n8n automation</title>
-<meta name="description" content="Reshape data between any two systems: Edit Fields in depth, every Merge mode, comparing two datasets, value-mapping tables, and the JavaScript basics you'll need in the Code node.">
+<meta name="description" content="Reshape data between any two systems: Edit Fields in depth, Merge in every mode, the JavaScript basics you need in the Code node, comparing and cleaning two lists, mapping tables between systems, then deliver the second month’s project.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w08.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w08.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w08.html">
 <meta property="og:title" content="Week 8: Data transformation and JavaScript basics · n8n automation">
-<meta property="og:description" content="Reshape data between any two systems: Edit Fields in depth, every Merge mode, comparing two datasets, value-mapping tables, and the JavaScript basics you'll need in the Code node.">
+<meta property="og:description" content="Reshape data between any two systems: Edit Fields in depth, Merge in every mode, the JavaScript basics you need in the Code node, comparing and cleaning two lists, mapping tables between systems, then deliver the second month’s project.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w08.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w08.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 8: Data transformation and JavaScript basics</h1>
-<p>Reshape data between any two systems: Edit Fields in depth, every Merge mode, comparing two datasets, value-mapping tables, and the JavaScript basics you'll need in the Code node.</p>
+<p>Reshape data between any two systems: Edit Fields in depth, Merge in every mode, the JavaScript basics you need in the Code node, comparing and cleaning two lists, mapping tables between systems, then deliver the second month’s project.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=8">Start this week in the app</a></p>
-<section><h2>Day 1: Edit Fields in depth</h2><p>Build exactly the shape the other system expects with Edit Fields, no code.</p><ul><li>Keep only set, or include</li><li>Dot notation</li><li>Types</li><li>Dot notation and nested fields</li></ul></section>
-<section><h2>Day 2: Merge in every mode</h2><p>Choose the right Merge mode: append, match, by position, SQL, or choose a branch.</p><ul><li>The modes</li><li>Keep matches or everything</li><li>Choose Branch for waiting</li><li>Merge with SQL</li></ul></section>
-<section><h2>Day 3: JavaScript basics for n8n</h2><p>Write simple, correct JavaScript: variables, objects, arrays, conditions and functions.</p><ul><li>const and let</li><li>Objects and destructuring</li><li>Conditions and functions</li><li>Destructuring and spread</li></ul></section>
-<section><h2>Day 4: Comparing and cleaning data</h2><p>Compare two datasets to find new, changed and removed items, and clean duplicates and bad values.</p><ul><li>Compare Datasets</li><li>Cleaning</li><li>Limit and Sort at the end</li><li>Compare Datasets: what changed?</li></ul></section>
-<section><h2>Day 5: Mapping tables between systems</h2><p>Translate values between two systems (statuses, currencies, units) with a mapping table instead of many IFs.</p><ul><li>A lookup object</li><li>A table in a sheet</li><li>Numbers and currencies</li><li>A lookup table for values</li></ul></section>
-<section><h2>Day 6: Month 2 review and test</h2><p>Review the week and the whole month, hand in the month project, and take the test. Week 9 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Edit Fields in depth</h2><p>Control exactly the shape of the item leaving Edit Fields: which old fields stay and which go, how to build a nested object with a dot, how to set the types, and when to write the whole output as JSON.</p><ul><li>What stays? Include Other Input Fields</li><li>A dot builds a nested object</li><li>Types</li><li>Mode: JSON</li></ul></section>
+<section><h2>Day 2: Merge in every mode</h2><p>Bring data from two branches into one the right way: stack the two lists, or match each order with its customer, and know how many items each mode will output before you run it.</p><ul><li>Why Merge?</li><li>Append: one under the other</li><li>Combine by matching fields</li><li>Position and All Possible Combinations</li><li>Choose Branch and clashing fields</li></ul></section>
+<section><h2>Day 3: JavaScript basics for the Code node</h2><p>Write short code in the Code node whose every line you understand: what comes in and what must be returned, variables, objects, lists with map, filter and reduce, and conditions.</p><ul><li>The Code node: what comes in and what goes back</li><li>const and let</li><li>Objects: reading, destructuring and copying</li><li>Lists: map, filter and reduce</li><li>Conditions and errors</li></ul></section>
+<section><h2>Day 4: Comparing and cleaning data</h2><p>Compare two lists from two systems and tell what is new, what changed and what was removed, clean the data before comparing so a stray space or capital does not fool you, remove duplicates, and sort and summarise.</p><ul><li>Compare Datasets: four outputs</li><li>Clean before you compare</li><li>Removing duplicates inside a list</li><li>Sort and Limit</li><li>Summarize: grouping</li></ul></section>
+<section><h2>Day 5: Mapping tables between systems</h2><p>Translate data from one system’s language into another’s: statuses and codes with a mapping table, unknown values without guessing, amounts without fraction errors, and the ids between the two systems.</p><ul><li>Every system has its own words</li><li>The unknown value: do not guess</li><li>A table in Google Sheets</li><li>Amounts: the minor unit</li><li>Ids between the two systems</li></ul></section>
+<section><h2>Day 6: Month 2 review and the month project</h2><p>Bring the whole month together in a sync between two systems: receive an order from the shop, translate it safely into the accounts’ language, flag what needs review, then test yourself.</p></section>
 <nav><a href="w07.html">Previous week</a> <a href="w09.html">Next week</a></nav>
 </main>
 </body>

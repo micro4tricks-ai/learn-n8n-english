@@ -45,7 +45,11 @@ const env = Object.assign({}, process.env, {
   N8N_USER_FOLDER: dir, N8N_PORT: String(PORT), N8N_DIAGNOSTICS_ENABLED: 'false', N8N_VERSION_NOTIFICATIONS_ENABLED: 'false',
   N8N_PERSONALIZATION_ENABLED: 'false', N8N_SECURE_COOKIE: 'false', N8N_LOG_LEVEL: 'warn', GENERIC_TIMEZONE: 'UTC'
 });
-const run = args => cp.execSync('"' + BIN + '" ' + args, { env, stdio: 'pipe', encoding: 'utf8', shell: true });
+// one n8n CLI command; a failure says which command it was, how it ended and what it printed
+const run = args => {
+  try{ return cp.execSync('"' + BIN + '" ' + args, { env, stdio: 'pipe', encoding: 'utf8', shell: true }); }
+  catch(e){ e.message = 'n8n ' + args + ' → exit ' + e.status + (e.signal ? ', signal ' + e.signal : '') + '\n' + (e.stdout || '') + (e.stderr || ''); throw e; }
+};
 
 // ---- the workflows: solutions under their path, starters under <path>-start ----
 const ids = [];
@@ -65,9 +69,9 @@ sec.items.forEach((ex, i) => {
 (async () => {
   try{
     run('import:workflow --separate --input="' + wfDir + '"');
-    ids.forEach(id => run('publish:workflow --id=' + id));
+    ids.forEach(id => { try{ run('publish:workflow --id=' + id); }catch(e){ console.log('  retrying after: ' + e.message.split('\n')[0]); run('publish:workflow --id=' + id); } });
   }catch(e){
-    console.log((e.stdout || '') + (e.stderr || '') || e.message);
+    console.log(e.message);
     console.log('n8n CLI failed (set N8N_BIN to the n8n command)');
     process.exit(1);
   }

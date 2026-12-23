@@ -80,6 +80,8 @@ The node specs of an `n8n` drill (`start` and `sol` are lists of them, chained a
 
 More specs: `{ if: [left, op, right, type], yes, no }` where `yes` and `no` are one spec or a list (a chain, which may hold another If); `{ respond: 201 }` — a Respond to Webhook node answering with that status code and the first incoming item (the drill then needs `respond: true`, which sets the Webhook to «Using 'Respond to Webhook' Node»); `{ hmac: [value, secret] }` — a Crypto node (HMAC-SHA256, hex) writing to `data`. A case may carry the status code the reply must have: `[body, reply fields, 422]`; without one the reply must be a success. `N8N_ONLY='^(w5|w6)' npm run test:n8n` checks only the drills whose id matches.
 
+Also: `{ set: […], keep: true | { except: 'a, b' } | { only: 'a, b' } }` turns on Include Other Input Fields; `{ code, all: true }` is a Code node in Run Once for All Items; `{ merge: 'append' | { by: 'field' | ['input 1 field', 'input 2 field'], join: 'enrichInput1' }, side: [specs] }` is a Merge whose input 1 is the chain so far and whose input 2 is the `side` chain, which also starts at the Webhook.
+
 The project of a week may be checked the same way: day 6 carries `check: { id, path, t, sol, cases }` (no `start`: the learner builds it). The page shows the cases with «صحّح كل الحالات», saved as `done['pj<dayKey>']`; `npm run test:n8n` runs `sol` on a real n8n.
 
 All kinds but `ping` need `task` and `hints`. `node tools/test_exercises.js` runs every solution (it must pass) and starter (it must not).

@@ -23,17 +23,19 @@
     var nodes = [], conns = {}, x = 0, used = {};
     function nid(name){ return stableId(ex.id + ':' + which + ':' + name); }
     function uniq(name){ var n = name, i = 1; while(used[n]) n = name + ++i; used[n] = 1; return n; }
-    function link(from, to, out){
+    function link(from, to, out, inp){
       out = out || 0;
       conns[from] = conns[from] || { main: [] };
       while(conns[from].main.length <= out) conns[from].main.push([]);
-      conns[from].main[out].push({ node: to, type: 'main', index: 0 });
+      conns[from].main[out].push({ node: to, type: 'main', index: inp || 0 });
     }
     function make(spec, pos){
       var n;
       if(spec.set){
         n = { name: uniq(spec.name || 'Edit Fields'), type: 'n8n-nodes-base.set', typeVersion: 3.4 };
         n.parameters = { assignments: { assignments: spec.set.map(function(f, i){ return { id: nid(n.name + i), name: f[0], value: f[1], type: f[2] || 'string' }; }) }, options: {} };
+        // keep: true (all the input fields), {except: 'a, b'} or {only: 'a, b'} — Include Other Input Fields
+        if(spec.keep){ n.parameters.includeOtherFields = true; n.parameters.include = spec.keep === true ? 'all' : spec.keep.except ? 'except' : 'selected'; if(spec.keep.except) n.parameters.excludeFields = spec.keep.except; if(spec.keep.only) n.parameters.includeFields = spec.keep.only; }
       }else if(spec.http){
         // `full`: Never Error + Include Response Headers and Status
         // an HTTP Request: {method, url, query: [[name, value]], body: [[name, value]] (sent as JSON), headers: [[name, value]]}
@@ -43,7 +45,14 @@
         if(h.headers){ n.parameters.sendHeaders = true; n.parameters.headerParameters = pairs(h.headers); }
         if(h.body){ n.parameters.sendBody = true; n.parameters.bodyParameters = pairs(h.body); }
       }else if(spec.code){
-        n = { name: uniq(spec.name || 'Code'), type: 'n8n-nodes-base.code', typeVersion: 2, parameters: { mode: 'runOnceForEachItem', jsCode: spec.code } };
+        n = { name: uniq(spec.name || 'Code'), type: 'n8n-nodes-base.code', typeVersion: 2, parameters: { mode: spec.all ? 'runOnceForAllItems' : 'runOnceForEachItem', jsCode: spec.code } };
+      }else if(spec.merge){
+        // a Merge of the chain so far (input 1) with a side chain that also starts at the Webhook (input 2: `side`, a list of specs)
+        // merge: 'append' or {by: 'field' | ['input 1 field', 'input 2 field'], join: 'keepMatches' | 'enrichInput1' | …}
+        var mg = spec.merge;
+        n = { name: uniq(spec.name || 'Merge'), type: 'n8n-nodes-base.merge', typeVersion: 3.2 };
+        n.parameters = mg === 'append' ? { mode: 'append' } : Object.assign({ mode: 'combine', combineBy: 'combineByFields', joinMode: mg.join || 'keepMatches', options: {} },
+          Array.isArray(mg.by) ? { advanced: true, mergeByFields: { values: [{ field1: mg.by[0], field2: mg.by[1] }] } } : { fieldsToMatchString: mg.by });
       }else if(spec.respond){
         // Respond to Webhook with a status code; its body is the first incoming item (the exercise sets `respond: true`)
         n = { name: uniq(spec.name || 'Respond ' + spec.respond), type: 'n8n-nodes-base.respondToWebhook', typeVersion: 1.1, parameters: { respondWith: 'firstIncomingItem', options: { responseCode: spec.respond } } };
@@ -66,14 +75,17 @@
     function chain(prev, out, list, x, y, spread){
       list.forEach(function(spec){
         x += 260;
+        var side = spec.merge && spec.side ? chain('Webhook', 0, spec.side, x - 520, y + spread, spread / 2) : null;
         var n = make(spec, [x, y]);
         link(prev, n.name, out);
+        if(side) link(side, n.name, 0, 1);
         prev = n.name; out = 0;
         if(spec.if){
           chain(n.name, 0, [].concat(spec.yes), x, y - spread, spread / 2);
           chain(n.name, 1, [].concat(spec.no), x, y + spread, spread / 2);
         }
       });
+      return prev;
     }
     chain('Webhook', 0, which === 'sol' ? ex.sol : ex.start, 0, 0, 110);
     return { name: 'Rehla ' + ex.id + ': ' + ex.t.en + (which === 'sol' ? ' (solution)' : ''), nodes: nodes, connections: conns, settings: { executionOrder: 'v1' }, pinData: {} };
@@ -87,11 +99,13 @@
     var out = [];
     (function walk(list){
       list.forEach(function(s){
-        if(s.set) out.push((s.name || 'Edit Fields') + ':\n' + s.set.map(function(f){ return '  ' + f[0] + ' (' + (f[2] || 'string') + ') = ' + f[1]; }).join('\n'));
+        if(s.set) out.push((s.name || 'Edit Fields') + ':\n' + s.set.map(function(f){ return '  ' + f[0] + ' (' + (f[2] || 'string') + ') = ' + f[1]; }).join('\n') +
+          (s.keep ? '\n  Include Other Input Fields = ON, Input Fields to Include = ' + (s.keep === true ? 'All' : s.keep.except ? 'All Except: ' + s.keep.except : 'Selected: ' + s.keep.only) : ''));
+        if(s.merge){ walk(s.side || []); out.push((s.name || 'Merge') + ':\n' + (s.merge === 'append' ? '  Mode = Append' : '  Mode = Combine\n  Combine By = Matching Fields\n  Fields to Match = ' + [].concat(s.merge.by).join(' / ') + '\n  Output Type = ' + ({ keepMatches: 'Keep Matches', keepNonMatches: 'Keep Non-Matches', keepEverything: 'Keep Everything', enrichInput1: 'Enrich Input 1', enrichInput2: 'Enrich Input 2' })[s.merge.join || 'keepMatches'])); }
         if(s.http) out.push((s.name || 'HTTP Request') + ':\n  Method = ' + (s.http.method || 'GET') + '\n  URL = ' + s.http.url +
           ['query', 'headers', 'body'].map(function(k){ return s.http[k] ? '\n  ' + { query: 'Send Query Parameters', headers: 'Send Headers', body: 'Send Body (JSON, Using Fields Below)' }[k] + ':' + s.http[k].map(function(p){ return '\n    ' + p[0] + ' = ' + p[1]; }).join('') : ''; }).join('') +
           (s.http.full ? '\n  Options → Response: Never Error = ON, Include Response Headers and Status = ON' : ''));
-        if(s.code) out.push((s.name || 'Code') + ' (Run Once for Each Item):\n' + s.code);
+        if(s.code) out.push((s.name || 'Code') + (s.all ? ' (Run Once for All Items):\n' : ' (Run Once for Each Item):\n') + s.code);
         if(s.respond) out.push((s.name || 'Respond ' + s.respond) + ' (Respond to Webhook):\n  Respond With = First Incoming Item\n  Options → Response Code = ' + s.respond);
         if(s.hmac) out.push((s.name || 'Crypto') + ':\n  Action = Hmac, Type = SHA256, Encoding = HEX\n  Value = ' + s.hmac[0] + '\n  Property Name = data');
         if(s.if){ var yes = [].concat(s.yes), no = [].concat(s.no); out.push((s.name || 'If') + ': ' + s.if[0] + '  ' + s.if[1] + (UNARY[s.if[1]] ? '' : '  ' + s.if[2]) + '  (' + s.if[3] + ')\n  true → ' + (yes[0].name || '') + ', false → ' + (no[0].name || '')); walk(yes.concat(no)); }
