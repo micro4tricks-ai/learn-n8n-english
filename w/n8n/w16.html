@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 16: Python والـ Pagination والشغل الكبير · أتمتة n8n</title>
-<meta name="description" content="تستخدم Python إلى جانب n8n: أساسيات اللغة، وPython في Code node، وسكربتات وخدمة FastAPI صغيرة يستدعيها n8n، وتحضر آلاف السجلات بـ pagination، وتقسّم العمل الكبير من غير أن تنهار الذاكرة.">
+<meta name="description" content="تستخدم Python إلى جانب n8n: تقرأ اللغة وتكتب دوالاً تتحمل الخطأ، وتبني خدمة FastAPI صغيرة يستدعيها n8n، وتحضر آلاف السجلات دفعات مع نقطة استئناف، دون أن تنهار الذاكرة أو يضيع العمل.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w16.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w16.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w16.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w16.html">
 <meta property="og:title" content="الأسبوع 16: Python والـ Pagination والشغل الكبير · أتمتة n8n">
-<meta property="og:description" content="تستخدم Python إلى جانب n8n: أساسيات اللغة، وPython في Code node، وسكربتات وخدمة FastAPI صغيرة يستدعيها n8n، وتحضر آلاف السجلات بـ pagination، وتقسّم العمل الكبير من غير أن تنهار الذاكرة.">
+<meta property="og:description" content="تستخدم Python إلى جانب n8n: تقرأ اللغة وتكتب دوالاً تتحمل الخطأ، وتبني خدمة FastAPI صغيرة يستدعيها n8n، وتحضر آلاف السجلات دفعات مع نقطة استئناف، دون أن تنهار الذاكرة أو يضيع العمل.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w16.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w16.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 16: Python والـ Pagination والشغل الكبير</h1>
-<p>تستخدم Python إلى جانب n8n: أساسيات اللغة، وPython في Code node، وسكربتات وخدمة FastAPI صغيرة يستدعيها n8n، وتحضر آلاف السجلات بـ pagination، وتقسّم العمل الكبير من غير أن تنهار الذاكرة.</p>
+<p>تستخدم Python إلى جانب n8n: تقرأ اللغة وتكتب دوالاً تتحمل الخطأ، وتبني خدمة FastAPI صغيرة يستدعيها n8n، وتحضر آلاف السجلات دفعات مع نقطة استئناف، دون أن تنهار الذاكرة أو يضيع العمل.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=16">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Python لمن يعمل في الأتمتة</h2><p>تكتب Python بسيطاً: متغيّرات وأنواع وقوائم وقواميس وf-strings.</p><ul><li>الأساسيات</li><li>list وdict</li><li>JSON في Python</li></ul></section>
-<section><h2>اليوم 2: الدوال والأخطاء في Python</h2><p>تكتب دوال وتلتقط الأخطاء لكي لا ينهار السكربت.</p><ul><li>الدوال</li><li>try / except</li><li>الـ exceptions الشائعة</li></ul></section>
-<section><h2>اليوم 3: Python مع n8n</h2><p>تشغّل Python في Code node، وتعرف متى تحتاج إلى سكربت أو خدمة خارجية.</p><ul><li>Python في Code node</li><li>سكربت خارجي</li><li>المكتبات</li></ul></section>
-<section><h2>اليوم 4: خدمة FastAPI صغيرة</h2><p>تنشئ API بـ Python، ويستدعيه n8n للعمل الثقيل أو المكتبات الخاصة.</p><ul><li>FastAPI في 10 أسطر</li><li>الـ logging</li><li>الشروط والتكرار</li></ul></section>
-<section><h2>اليوم 5: الـ pagination والشغل الكبير</h2><p>تحضر آلاف السجلات من API، وتقسّم العمل الكبير حتى لا ينهار n8n.</p><ul><li>أنواع الـ pagination</li><li>Pagination في HTTP Request</li><li>العمل الكبير</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر الرابع والاختبار</h2><p>راجع الأسبوع والشهر كله، وسلّم مشروع الشهر، وأدِّ الاختبار. الأسبوع 17 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: Python لمن يعمل في الأتمتة</h2><p>تقرأ وتكتب Python بسيطاً وأنت تعرف JavaScript: المتغيرات والأنواع، والمسافات التي تحدد البلوك، وlist وdict، وf-strings، وتحويل JSON.</p><ul><li>لماذا Python وأنت تعرف JavaScript؟</li><li>المسافات هي الأقواس</li><li>list وdict: الـ array والـ object</li><li>النصوص وJSON</li></ul></section>
+<section><h2>اليوم 2: الدوال والأخطاء في Python</h2><p>تكتب دوالاً صغيرة واضحة، وتمسك الخطأ الذي تتوقعه باسمه، وترفع خطأً مفهوماً حين تكون البيانات غير صالحة، وتقرأ رسالة الخطأ من آخرها.</p><ul><li>def وreturn</li><li>try / except: امسك ما تتوقعه باسمه</li><li>raise: عقد المدخلات</li><li>اقرأ الـ traceback من آخره</li></ul></section>
+<section><h2>اليوم 3: Python مع n8n</h2><p>تعرف الطرق الثلاث لتشغيل Python مع n8n وأيها يعمل فعلاً، ومتى تحتاج Python أصلاً، وتجهّز بيئة نظيفة، وتكتب سكربتاً يأخذ JSON ويُرجع JSON.</p><ul><li>ثلاث طرق، وواحدة تعتمد عليها</li><li>متى تحتاج Python أصلاً؟</li><li>البيئة: venv وpip وrequirements.txt</li><li>العقد: JSON يدخل وJSON يخرج</li></ul></section>
+<section><h2>اليوم 4: خدمة FastAPI صغيرة</h2><p>تبني API صغيراً بـ Python فيه فحص صحة وendpoint يتحقق من مدخلاته، وتستدعيه من n8n، وتقرأ ردوده وأخطاءه، وتعرف ما ينقصه قبل الإنتاج.</p><ul><li>خدمة في عشرين سطراً</li><li>الـ model هو عقد المدخلات</li><li>الاستدعاء من n8n</li><li>مفتاح، وما ينقص قبل الإنتاج</li></ul></section>
+<section><h2>اليوم 5: الـ Pagination والشغل الكبير</h2><p>تحضر آلاف السجلات دون أن تنهار الذاكرة أو يضيع العمل: توقف الـ pagination بيقين، وتحفظ نقطة تستأنف منها، وتقسّم العمل دفعات.</p><ul><li>كيف يموت العمل الكبير</li><li>أوقف الـ pagination بيقين</li><li>الـ checkpoint: استأنف من حيث توقفت</li><li>الدفعات: Loop وsub-workflow وgenerator</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الرابع والاختبار</h2><p>تراجع الأسبوع والشهر كله، وتبني مستورداً يحمّل البيانات دفعات ويستأنف من الـ checkpoint ويرفض الفاسد بسبب مفهوم، ثم تختبر نفسك. الأسبوع 17 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w15.html">الأسبوع السابق</a> <a href="w17.html">الأسبوع التالي</a></nav>
 </main>
 </body>
