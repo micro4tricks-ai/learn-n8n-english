@@ -82,6 +82,8 @@ More specs: `{ if: [left, op, right, type], yes, no }` where `yes` and `no` are 
 
 Also: `{ set: […], keep: true | { except: 'a, b' } | { only: 'a, b' } }` turns on Include Other Input Fields; `{ code, all: true }` is a Code node in Run Once for All Items; `{ merge: 'append' | { by: 'field' | ['input 1 field', 'input 2 field'], join: 'enrichInput1' }, side: [specs] }` is a Merge whose input 1 is the chain so far and whose input 2 is the `side` chain, which also starts at the Webhook.
 
+Branching specs (week 11): an If takes one condition or a list of them, `{ if: [[left, op, right, type], […]], any: true }` (AND, or OR with `any`); `{ switch: [[left, op, right, type, 'output name'], [[cond], [cond], 'output name']], outs: [spec or chain per rule], fallback: spec }` is a Switch in Rules mode (a rule may hold several conditions, all of which must hold; `fallback` turns on Fallback Output = Extra Output); `join: spec | [chain]` on an If or a Switch brings every branch back into one node (the same input; a Merge takes each branch on its own input); `{ splitOut: 'body.lines' }` and `{ aggregate: 'lines' }` (All Item Data into that field) split a list and gather it again; `merge: 'position'` is Combine By Position.
+
 The project of a week may be checked the same way: day 6 carries `check: { id, path, t, sol, cases }` (no `start`: the learner builds it). The page shows the cases with «صحّح كل الحالات», saved as `done['pj<dayKey>']`; `npm run test:n8n` runs `sol` on a real n8n.
 
 All kinds but `ping` need `task` and `hints`. `node tools/test_exercises.js` runs every solution (it must pass) and starter (it must not).

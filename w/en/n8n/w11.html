@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 11: Branching, merging and looping · n8n automation</title>
-<meta name="description" content="Control a workflow's path with confidence: compound conditions, branches that run in a known order, loops only when you need them, waiting for an event or a time, and fan-out/fan-in patterns.">
+<meta name="description" content="Control a workflow’s path with confidence: compound conditions, branches whose order you know and can gather, loops that end, waiting for a time or a person, and fan-out and fan-in patterns.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w11.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w11.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w11.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w11.html">
 <meta property="og:title" content="Week 11: Branching, merging and looping · n8n automation">
-<meta property="og:description" content="Control a workflow's path with confidence: compound conditions, branches that run in a known order, loops only when you need them, waiting for an event or a time, and fan-out/fan-in patterns.">
+<meta property="og:description" content="Control a workflow’s path with confidence: compound conditions, branches whose order you know and can gather, loops that end, waiting for a time or a person, and fan-out and fan-in patterns.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w11.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w11.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 11: Branching, merging and looping</h1>
-<p>Control a workflow's path with confidence: compound conditions, branches that run in a known order, loops only when you need them, waiting for an event or a time, and fan-out/fan-in patterns.</p>
+<p>Control a workflow’s path with confidence: compound conditions, branches whose order you know and can gather, loops that end, waiting for a time or a person, and fan-out and fan-in patterns.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=11">Start this week in the app</a></p>
-<section><h2>Day 1: IF and Switch in depth</h2><p>Write compound conditions and choose between IF, Switch and Filter.</p><ul><li>AND and OR</li><li>Types in comparisons</li><li>IF, Switch or Filter</li><li>Switch by rules or by expression</li></ul></section>
-<section><h2>Day 2: How n8n runs branches</h2><p>Understand the order branches run in, empty branches, and how to bring them back together.</p><ul><li>One branch after another</li><li>Empty branches</li><li>No Operation</li><li>Branches that do not run</li></ul></section>
-<section><h2>Day 3: Looping</h2><p>Know when n8n repeats on its own, when you need Loop Over Items, and how to avoid infinite loops.</p><ul><li>Usually you don't need a loop</li><li>Loop Over Items outputs</li><li>Beware of infinite loops</li><li>Loop Over Items with an exit condition</li></ul></section>
-<section><h2>Day 4: Waiting</h2><p>Pause a workflow for a time, until a date, or until an event happens (a webhook or a form).</p><ul><li>Kinds of Wait</li><li>The resume URL</li><li>Long waits</li><li>Wait until someone answers</li></ul></section>
-<section><h2>Day 5: Fan-out and fan-in patterns</h2><p>Spread work over paths and bring it back into one result, and gather items into one item.</p><ul><li>Fan-out</li><li>Fan-in</li><li>Item linking</li><li>Parallel branches and their order</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 12 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: If and Switch in depth</h2><p>Write compound conditions with AND and OR, know why a comparison fails because of the type or the letter case, choose between Filter, If and Switch, and use Switch in both of its modes.</p><ul><li>AND and OR</li><li>The type in a comparison</li><li>Letter case and spaces</li><li>Filter, If or Switch</li><li>Switch in its two modes</li></ul></section>
+<section><h2>Day 2: How n8n runs branches</h2><p>Know in what order branches run, what happens to a branch nothing reached, how to join branches again without nodes repeating or stopping, and how to read a node’s data from another branch.</p><ul><li>One branch after another</li><li>The branch nothing reached</li><li>Joining branches: one input</li><li>Joining branches: Merge</li><li>Data from another branch</li></ul></section>
+<section><h2>Day 3: Looping</h2><p>Know that n8n loops by itself for every item, when you truly need Loop Over Items, how to build a loop that waits for a condition, and how to make sure every loop has an end.</p><ul><li>The loop you do not build</li><li>Loop Over Items: batches</li><li>A loop until a condition holds</li><li>Looping inside code</li><li>Every loop has an end</li></ul></section>
+<section><h2>Day 4: Waiting</h2><p>Use the Wait node in its four ways: a duration, a set time, a call from outside, and a form. Build an approval that waits for a person and has a deadline, postpone to working hours in the right time zone, and space out requests and retries.</p><ul><li>The Wait node and its four ways</li><li>Waiting for a person: an approval with a deadline</li><li>Waiting for a time: the time zone</li><li>Spacing out requests</li><li>Waiting between retries</li></ul></section>
+<section><h2>Day 5: Fan-out and fan-in patterns</h2><p>Build the four patterns that recur in every large workflow: fanning out into independent jobs, splitting a list then gathering it, joining two sources by a key, and one reply from several branches.</p><ul><li>Fanning out into independent jobs</li><li>Splitting a list, then gathering it</li><li>Joining two sources: by key, not by position</li><li>One reply from several branches</li><li>Carry the key with you</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build an order router with one Switch of ordered rules, an output for the unknown, and every branch gathered into one reply, then test yourself.</p></section>
 <nav><a href="w10.html">Previous week</a> <a href="w12.html">Next week</a></nav>
 </main>
 </body>

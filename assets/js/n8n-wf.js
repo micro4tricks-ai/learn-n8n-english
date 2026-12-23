@@ -29,6 +29,16 @@
       while(conns[from].main.length <= out) conns[from].main.push([]);
       conns[from].main[out].push({ node: to, type: 'main', index: inp || 0 });
     }
+    // the conditions of an If or of a Switch rule: one condition [left, operation, right, type] or a list of them,
+    // joined with AND (or with OR: `any`)
+    function filter(seed, list, any){
+      if(!Array.isArray(list[0])) list = [list];
+      return { options: { caseSensitive: true, leftValue: '', typeValidation: 'loose', version: 2 },
+        conditions: list.map(function(c, i){ return { id: nid(seed + 'c' + (i || '')), leftValue: c[0], rightValue: UNARY[c[1]] ? '' : c[2], operator: Object.assign({ type: c[3] || 'number', operation: c[1] }, UNARY[c[1]] ? { singleValue: true } : {}) }; }),
+        combinator: any ? 'or' : 'and' };
+    }
+    // a Switch rule: [left, operation, right, type, output name], or [[condition], [condition], …, output name] (all must hold)
+    function rule(r){ return Array.isArray(r[0]) ? { when: r.filter(Array.isArray), name: typeof r[r.length - 1] === 'string' ? r[r.length - 1] : '' } : { when: r.slice(0, 4), name: r[4] || '' }; }
     function make(spec, pos){
       var n;
       if(spec.set){
@@ -51,8 +61,14 @@
         // merge: 'append' or {by: 'field' | ['input 1 field', 'input 2 field'], join: 'keepMatches' | 'enrichInput1' | …}
         var mg = spec.merge;
         n = { name: uniq(spec.name || 'Merge'), type: 'n8n-nodes-base.merge', typeVersion: 3.2 };
-        n.parameters = mg === 'append' ? { mode: 'append' } : Object.assign({ mode: 'combine', combineBy: 'combineByFields', joinMode: mg.join || 'keepMatches', options: {} },
+        n.parameters = mg === 'append' ? { mode: 'append' } : mg === 'position' ? { mode: 'combine', combineBy: 'combineByPosition', options: {} } : Object.assign({ mode: 'combine', combineBy: 'combineByFields', joinMode: mg.join || 'keepMatches', options: {} },
           Array.isArray(mg.by) ? { advanced: true, mergeByFields: { values: [{ field1: mg.by[0], field2: mg.by[1] }] } } : { fieldsToMatchString: mg.by });
+      }else if(spec.splitOut){
+        // Split Out: a list field → one item per element
+        n = { name: uniq(spec.name || 'Split Out'), type: 'n8n-nodes-base.splitOut', typeVersion: 1, parameters: { fieldToSplitOut: spec.splitOut, options: {} } };
+      }else if(spec.aggregate){
+        // Aggregate, All Item Data (Into a Single List): every item into the field `aggregate`
+        n = { name: uniq(spec.name || 'Aggregate'), type: 'n8n-nodes-base.aggregate', typeVersion: 1, parameters: { aggregate: 'aggregateAllItemData', destinationFieldName: spec.aggregate, options: {} } };
       }else if(spec.respond){
         // Respond to Webhook with a status code; its body is the first incoming item (the exercise sets `respond: true`)
         n = { name: uniq(spec.name || 'Respond ' + spec.respond), type: 'n8n-nodes-base.respondToWebhook', typeVersion: 1.1, parameters: { respondWith: 'firstIncomingItem', options: { responseCode: spec.respond } } };
@@ -61,8 +77,13 @@
         n = { name: uniq(spec.name || 'Crypto'), type: 'n8n-nodes-base.crypto', typeVersion: 1, parameters: { action: 'hmac', type: 'SHA256', value: spec.hmac[0], dataPropertyName: 'data', secret: spec.hmac[1], encoding: 'hex' } };
       }else if(spec.if){
         n = { name: uniq(spec.name || 'If'), type: 'n8n-nodes-base.if', typeVersion: 2.2 };
-        n.parameters = { conditions: { options: { caseSensitive: true, leftValue: '', typeValidation: 'loose', version: 2 },
-          conditions: [{ id: nid(n.name + 'c'), leftValue: spec.if[0], rightValue: UNARY[spec.if[1]] ? '' : spec.if[2], operator: Object.assign({ type: spec.if[3] || 'number', operation: spec.if[1] }, UNARY[spec.if[1]] ? { singleValue: true } : {}) }], combinator: 'and' }, looseTypeValidation: true, options: {} };
+        n.parameters = { conditions: filter(n.name, spec.if, spec.any), looseTypeValidation: true, options: {} };
+      }else if(spec.switch){
+        // a Switch in Rules mode: switch: [[left, operation, right, type, output name], …]; `outs`: the chain of each rule,
+        // `fallback`: the chain of the extra output (Fallback Output = Extra Output)
+        n = { name: uniq(spec.name || 'Switch'), type: 'n8n-nodes-base.switch', typeVersion: 3.2 };
+        n.parameters = { rules: { values: spec.switch.map(function(r, i){ var name = rule(r).name; return Object.assign({ conditions: filter(n.name + i, rule(r).when) }, name ? { renameOutput: true, outputKey: name } : {}); }) },
+          options: spec.fallback ? { fallbackOutput: 'extra' } : {} };
       }
       n.id = nid(n.name); n.position = pos;
       nodes.push(n);
@@ -80,9 +101,17 @@
         link(prev, n.name, out);
         if(side) link(side, n.name, 0, 1);
         prev = n.name; out = 0;
-        if(spec.if){
-          chain(n.name, 0, [].concat(spec.yes), x, y - spread, spread / 2);
-          chain(n.name, 1, [].concat(spec.no), x, y + spread, spread / 2);
+        if(spec.if || spec.switch){
+          var outs = spec.if ? [spec.yes, spec.no] : spec.outs.concat(spec.fallback ? [spec.fallback] : []);
+          var ends = outs.map(function(o, i){ return chain(n.name, i, [].concat(o), x, y + (i - (outs.length - 1) / 2) * 2 * spread, spread / 2); });
+          // `join`: the branches come back together in one node (the same input; a Merge takes each branch on its own input)
+          if(spec.join){
+            var jl = [].concat(spec.join), widest = Math.max.apply(null, outs.map(function(o){ return [].concat(o).length; }));
+            x += 260 * (widest + 1);
+            var j = make(jl[0], [x, y]);
+            ends.forEach(function(e, i){ link(e, j.name, 0, jl[0].merge ? i : 0); });
+            prev = chain(j.name, 0, jl.slice(1), x, y, spread);
+          }
         }
       });
       return prev;
@@ -101,14 +130,27 @@
       list.forEach(function(s){
         if(s.set) out.push((s.name || 'Edit Fields') + ':\n' + s.set.map(function(f){ return '  ' + f[0] + ' (' + (f[2] || 'string') + ') = ' + f[1]; }).join('\n') +
           (s.keep ? '\n  Include Other Input Fields = ON, Input Fields to Include = ' + (s.keep === true ? 'All' : s.keep.except ? 'All Except: ' + s.keep.except : 'Selected: ' + s.keep.only) : ''));
-        if(s.merge){ walk(s.side || []); out.push((s.name || 'Merge') + ':\n' + (s.merge === 'append' ? '  Mode = Append' : '  Mode = Combine\n  Combine By = Matching Fields\n  Fields to Match = ' + [].concat(s.merge.by).join(' / ') + '\n  Output Type = ' + ({ keepMatches: 'Keep Matches', keepNonMatches: 'Keep Non-Matches', keepEverything: 'Keep Everything', enrichInput1: 'Enrich Input 1', enrichInput2: 'Enrich Input 2' })[s.merge.join || 'keepMatches'])); }
+        if(s.merge){ walk(s.side || []); out.push((s.name || 'Merge') + ':\n' + (s.merge === 'append' ? '  Mode = Append' : s.merge === 'position' ? '  Mode = Combine\n  Combine By = Position' : '  Mode = Combine\n  Combine By = Matching Fields\n  Fields to Match = ' + [].concat(s.merge.by).join(' / ') + '\n  Output Type = ' + ({ keepMatches: 'Keep Matches', keepNonMatches: 'Keep Non-Matches', keepEverything: 'Keep Everything', enrichInput1: 'Enrich Input 1', enrichInput2: 'Enrich Input 2' })[s.merge.join || 'keepMatches'])); }
+        if(s.splitOut) out.push((s.name || 'Split Out') + ':\n  Fields To Split Out = ' + s.splitOut);
+        if(s.aggregate) out.push((s.name || 'Aggregate') + ':\n  Aggregate = All Item Data (Into a Single List)\n  Put Output in Field = ' + s.aggregate);
         if(s.http) out.push((s.name || 'HTTP Request') + ':\n  Method = ' + (s.http.method || 'GET') + '\n  URL = ' + s.http.url +
           ['query', 'headers', 'body'].map(function(k){ return s.http[k] ? '\n  ' + { query: 'Send Query Parameters', headers: 'Send Headers', body: 'Send Body (JSON, Using Fields Below)' }[k] + ':' + s.http[k].map(function(p){ return '\n    ' + p[0] + ' = ' + p[1]; }).join('') : ''; }).join('') +
           (s.http.full ? '\n  Options → Response: Never Error = ON, Include Response Headers and Status = ON' : ''));
         if(s.code) out.push((s.name || 'Code') + (s.all ? ' (Run Once for All Items):\n' : ' (Run Once for Each Item):\n') + s.code);
         if(s.respond) out.push((s.name || 'Respond ' + s.respond) + ' (Respond to Webhook):\n  Respond With = First Incoming Item\n  Options → Response Code = ' + s.respond);
         if(s.hmac) out.push((s.name || 'Crypto') + ':\n  Action = Hmac, Type = SHA256, Encoding = HEX\n  Value = ' + s.hmac[0] + '\n  Property Name = data');
-        if(s.if){ var yes = [].concat(s.yes), no = [].concat(s.no); out.push((s.name || 'If') + ': ' + s.if[0] + '  ' + s.if[1] + (UNARY[s.if[1]] ? '' : '  ' + s.if[2]) + '  (' + s.if[3] + ')\n  true → ' + (yes[0].name || '') + ', false → ' + (no[0].name || '')); walk(yes.concat(no)); }
+        var cond = function(c){ return c[0] + '  ' + c[1] + (UNARY[c[1]] ? '' : '  ' + c[2]) + '  (' + c[3] + ')'; };
+        var joined = function(){ if(s.join){ var jl = [].concat(s.join); out.push('→ ' + (jl[0].name || 'the next node') + ': ' + (jl[0].merge ? 'each branch into its own input' : 'every branch into the same input')); walk(jl); } };
+        if(s.if){
+          var yes = [].concat(s.yes), no = [].concat(s.no), many = Array.isArray(s.if[0]);
+          out.push((s.name || 'If') + ': ' + (many ? s.if.map(cond).join(s.any ? '\n  OR  ' : '\n  AND  ') : cond(s.if)) + '\n  true → ' + (yes[0].name || '') + ', false → ' + (no[0].name || ''));
+          walk(yes.concat(no)); joined();
+        }
+        if(s.switch){
+          out.push((s.name || 'Switch') + ' (Mode = Rules):\n' + s.switch.map(function(r, i){ return '  ' + (i + 1) + '. ' + (Array.isArray(r[0]) ? r.filter(Array.isArray).map(cond).join('  AND  ') : cond(r)) + '  → ' + ([].concat(s.outs[i])[0].name || ''); }).join('\n') +
+            (s.fallback ? '\n  Options → Fallback Output = Extra Output  → ' + ([].concat(s.fallback)[0].name || '') : ''));
+          walk(s.outs.reduce(function(all, o){ return all.concat(o); }, []).concat(s.fallback || [])); joined();
+        }
       });
     })(ex.sol);
     return out.join('\n\n');
