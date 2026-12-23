@@ -69,6 +69,9 @@
       }else if(spec.aggregate){
         // Aggregate, All Item Data (Into a Single List): every item into the field `aggregate`
         n = { name: uniq(spec.name || 'Aggregate'), type: 'n8n-nodes-base.aggregate', typeVersion: 1, parameters: { aggregate: 'aggregateAllItemData', destinationFieldName: spec.aggregate, options: {} } };
+      }else if(spec.stop){
+        // Stop and Error with a message: the execution fails here
+        n = { name: uniq(spec.name || 'Stop and Error'), type: 'n8n-nodes-base.stopAndError', typeVersion: 1, parameters: { errorMessage: spec.stop } };
       }else if(spec.respond){
         // Respond to Webhook with a status code; its body is the first incoming item (the exercise sets `respond: true`)
         n = { name: uniq(spec.name || 'Respond ' + spec.respond), type: 'n8n-nodes-base.respondToWebhook', typeVersion: 1.1, parameters: { respondWith: 'firstIncomingItem', options: { responseCode: spec.respond } } };
@@ -85,6 +88,10 @@
         n.parameters = { rules: { values: spec.switch.map(function(r, i){ var name = rule(r).name; return Object.assign({ conditions: filter(n.name + i, rule(r).when) }, name ? { renameOutput: true, outputKey: name } : {}); }) },
           options: spec.fallback ? { fallbackOutput: 'extra' } : {} };
       }
+      // the node's Settings: On Error (`onError: 'continue'`, or 'errorOutput' with an `error` chain on the second output)
+      // and Retry On Fail (`retry: [max tries, wait between tries in ms]`)
+      if(spec.onError) n.onError = spec.onError === 'errorOutput' ? 'continueErrorOutput' : 'continueRegularOutput';
+      if(spec.retry){ n.retryOnFail = true; n.maxTries = spec.retry[0]; n.waitBetweenTries = spec.retry[1]; }
       n.id = nid(n.name); n.position = pos;
       nodes.push(n);
       return n;
@@ -101,6 +108,7 @@
         link(prev, n.name, out);
         if(side) link(side, n.name, 0, 1);
         prev = n.name; out = 0;
+        if(spec.error) chain(n.name, 1, [].concat(spec.error), x, y + 2 * spread, spread / 2);
         if(spec.if || spec.switch){
           var outs = spec.if ? [spec.yes, spec.no] : spec.outs.concat(spec.fallback ? [spec.fallback] : []);
           var ends = outs.map(function(o, i){ return chain(n.name, i, [].concat(o), x, y + (i - (outs.length - 1) / 2) * 2 * spread, spread / 2); });
@@ -139,6 +147,10 @@
         if(s.code) out.push((s.name || 'Code') + (s.all ? ' (Run Once for All Items):\n' : ' (Run Once for Each Item):\n') + s.code);
         if(s.respond) out.push((s.name || 'Respond ' + s.respond) + ' (Respond to Webhook):\n  Respond With = First Incoming Item\n  Options → Response Code = ' + s.respond);
         if(s.hmac) out.push((s.name || 'Crypto') + ':\n  Action = Hmac, Type = SHA256, Encoding = HEX\n  Value = ' + s.hmac[0] + '\n  Property Name = data');
+        if(s.stop) out.push((s.name || 'Stop and Error') + ':\n  Error Message = ' + s.stop);
+        if(s.onError || s.retry) out.push((s.name || 'the node') + ' → Settings:' + (s.retry ? '\n  Retry On Fail = ON, Max. Tries = ' + s.retry[0] + ', Wait Between Tries (ms) = ' + s.retry[1] : '') +
+          (s.onError ? '\n  On Error = ' + (s.onError === 'errorOutput' ? 'Continue (using error output)' + (s.error ? '\n  error output → ' + ([].concat(s.error)[0].name || '') : '') : 'Continue') : ''));
+        if(s.error) walk([].concat(s.error));
         var cond = function(c){ return c[0] + '  ' + c[1] + (UNARY[c[1]] ? '' : '  ' + c[2]) + '  (' + c[3] + ')'; };
         var joined = function(){ if(s.join){ var jl = [].concat(s.join); out.push('→ ' + (jl[0].name || 'the next node') + ': ' + (jl[0].merge ? 'each branch into its own input' : 'every branch into the same input')); walk(jl); } };
         if(s.if){

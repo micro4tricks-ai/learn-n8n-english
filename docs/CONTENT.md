@@ -84,6 +84,8 @@ Also: `{ set: […], keep: true | { except: 'a, b' } | { only: 'a, b' } }` turns
 
 Branching specs (week 11): an If takes one condition or a list of them, `{ if: [[left, op, right, type], […]], any: true }` (AND, or OR with `any`); `{ switch: [[left, op, right, type, 'output name'], [[cond], [cond], 'output name']], outs: [spec or chain per rule], fallback: spec }` is a Switch in Rules mode (a rule may hold several conditions, all of which must hold; `fallback` turns on Fallback Output = Extra Output); `join: spec | [chain]` on an If or a Switch brings every branch back into one node (the same input; a Merge takes each branch on its own input); `{ splitOut: 'body.lines' }` and `{ aggregate: 'lines' }` (All Item Data into that field) split a list and gather it again; `merge: 'position'` is Combine By Position.
 
+Error specs (week 12): any node spec takes `onError: 'continue'` (On Error = Continue) or `onError: 'errorOutput'` with `error: spec | [chain]` wired to the node's second output, and `retry: [max tries, wait in ms]` (Retry On Fail); `{ stop: 'message' }` is a Stop and Error node (the webhook then answers 500 `{"message":"Error in workflow"}`, so such a case names its status: `[body, { message: 'Error in workflow' }, 500]`).
+
 The project of a week may be checked the same way: day 6 carries `check: { id, path, t, sol, cases }` (no `start`: the learner builds it). The page shows the cases with «صحّح كل الحالات», saved as `done['pj<dayKey>']`; `npm run test:n8n` runs `sol` on a real n8n.
 
 All kinds but `ping` need `task` and `hints`. `node tools/test_exercises.js` runs every solution (it must pass) and starter (it must not).
