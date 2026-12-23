@@ -82,6 +82,10 @@
         // Extract from File: fromFile is the operation ('csv', 'xlsx', 'fromJson', 'text' …), read from the binary field `data`
         n = { name: uniq(spec.name || 'Extract from File'), type: 'n8n-nodes-base.extractFromFile', typeVersion: 1,
           parameters: Object.assign({ operation: spec.fromFile, binaryPropertyName: 'data', options: spec.options || {} }, spec.fromFile === 'text' ? { destinationKey: spec.into || 'data' } : {}) };
+      }else if(spec.loop){
+        // Loop Over Items: batches of `loop` items go through the `body` chain (second output) and come back; the chain
+        // goes on from the done output with what the body returned for every batch
+        n = { name: uniq(spec.name || 'Loop Over Items'), type: 'n8n-nodes-base.splitInBatches', typeVersion: 3, parameters: { batchSize: spec.loop, options: {} } };
       }else if(spec.stop){
         // Stop and Error with a message: the execution fails here
         n = { name: uniq(spec.name || 'Stop and Error'), type: 'n8n-nodes-base.stopAndError', typeVersion: 1, parameters: { errorMessage: spec.stop } };
@@ -122,6 +126,7 @@
         if(side) link(side, n.name, 0, 1);
         prev = n.name; out = 0;
         if(spec.error) chain(n.name, 1, [].concat(spec.error), x, y + 2 * spread, spread / 2);
+        if(spec.loop) link(chain(n.name, 1, [].concat(spec.body), x, y + 2 * spread, spread / 2), n.name);
         if(spec.if || spec.switch){
           var outs = spec.if ? [spec.yes, spec.no] : spec.outs.concat(spec.fallback ? [spec.fallback] : []);
           var ends = outs.map(function(o, i){ return chain(n.name, i, [].concat(o), x, y + (i - (outs.length - 1) / 2) * 2 * spread, spread / 2); });
@@ -165,6 +170,7 @@
         if(s.extractHtml) out.push((s.name || 'HTML') + ':\n  Operation = Extract HTML Content\n  Source Data = JSON, JSON Property = ' + s.extractHtml + s.values.map(function(v){ return '\n  ' + v[0] + ': CSS Selector = ' + v[1] + ', Return Value = ' + ({ text: 'Text', html: 'HTML', attribute: 'Attribute (' + v[3] + ')', value: 'Value' })[v[2] || 'text'] + (v[4] ? ', Return Array = ON' : ''); }).join(''));
         if(s.toFile) out.push((s.name || 'Convert to File') + ':\n  Operation = Convert to ' + (FILE[s.toFile] || s.toFile) + (s.source ? '\n  Text Input Field = ' + s.source : '') + opts(s.options));
         if(s.fromFile) out.push((s.name || 'Extract from File') + ':\n  Operation = Extract From ' + (FILE[s.fromFile] || s.fromFile) + opts(s.options));
+        if(s.loop){ out.push((s.name || 'Loop Over Items') + ':\n  Batch Size = ' + s.loop + '\n  loop output → ' + ([].concat(s.body)[0].name || '') + ' … → back into ' + (s.name || 'Loop Over Items') + '\n  done output → the next node'); walk([].concat(s.body)); }
         if(s.stop) out.push((s.name || 'Stop and Error') + ':\n  Error Message = ' + s.stop);
         if(s.onError || s.retry) out.push((s.name || 'the node') + ' → Settings:' + (s.retry ? '\n  Retry On Fail = ON, Max. Tries = ' + s.retry[0] + ', Wait Between Tries (ms) = ' + s.retry[1] : '') +
           (s.onError ? '\n  On Error = ' + (s.onError === 'errorOutput' ? 'Continue (using error output)' + (s.error ? '\n  error output → ' + ([].concat(s.error)[0].name || '') : '') : 'Continue') : ''));
