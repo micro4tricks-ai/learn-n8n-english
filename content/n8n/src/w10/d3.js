@@ -1,0 +1,127 @@
+// n8n week 10, day 3 — cleaning and replacing: replace with groups and functions, white space, Arabic text
+// (diacritics, letter forms, digits) and slugs. Starters and typed code use \u escapes, so no Arabic typing is needed.
+const { B, L, P, W, Q, T, O, R } = require('../lib');
+// the normalising chain taught in the lesson (search form): diacritics and tatweel out, alef forms → alef, ى → ي, ة → ه
+const NORM = ".replace(/[\\u064B-\\u0652\\u0670\\u0640]/g, '').replace(/[\\u0622\\u0623\\u0625]/g, '\\u0627').replace(/\\u0649/g, '\\u064A').replace(/\\u0629/g, '\\u0647')";
+const DIGITS = ".replace(/[\\u0660-\\u0669]/g, d => d.charCodeAt(0) - 0x0660)";
+const CLEAN_START = "const text = $json.body.text;\n\nreturn { json: { clean: text.trim() } };";
+const CLEAN_SOL = "const text = $json.body.text;\n\nconst clean = text\n  .replace(/[\\u0660-\\u0669]/g, digit => digit.charCodeAt(0) - 0x0660)   // Arabic digits → 0-9\n  .replace(/[\\u064B-\\u0652\\u0670\\u0640]/g, '')                          // diacritics and tatweel\n  .replace(/\\s+/g, ' ')                                                   // runs of white space\n  .trim();\n\nreturn { json: { clean } };";
+module.exports = {
+  title: B('التنظيف والاستبدال', 'Cleaning and replacing'),
+  goal: B('تنظف أي نص قبل أن تبحث فيه أو تقارنه: المسافات الزائدة، وإعادة ترتيب أجزاء النص، والنص العربي بتشكيله وأشكال حروفه وأرقامه، وتحوّل عنواناً إلى رابط.',
+    'Clean any text before you search or compare it: stray white space, re-ordering parts of the text, Arabic text with its diacritics, letter forms and digits, and turning a title into a link.'),
+  learn: [
+    L(B('replace بنمط', 'replace with a pattern'),
+      B('`نص.replace(نمط, بديل)` تستبدل ما طابق. مع الـ flag `g` تستبدل **كل** المطابقات. وفي البديل تشير إلى المجموعات: `$1` و`$2` ما التقطته المجموعة الأولى والثانية، و`$&` المطابقة كلها. بهذا تعيد ترتيب أجزاء النص دون كود. والبديل قد يكون **دالة** تستقبل المطابقة وتُرجع ما يحل محلها، وهذا أقوى شكل: تحسب البديل لكل مطابقة.',
+        '`text.replace(pattern, replacement)` substitutes what matched. With the `g` flag it substitutes **every** match. In the replacement you refer to the groups: `$1` and `$2` are what the first and second group captured, and `$&` is the whole match. That re-orders parts of a text with no code. And the replacement may be a **function** receiving the match and returning what takes its place, the most powerful form: you compute the replacement for each match.'),
+      '"2026-12-23".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$3/$2/$1")     →  "23/12/2026"\n"price 20 and 7".replace(/\\d+/g, n => n * 2)                    →  "price 40 and 14"\n"sara adel".replace(/\\b\\w/g, c => c.toUpperCase())              →  "Sara Adel"',
+      B('كتابة `$1` والنمط بلا قوسين. لا توجد مجموعة أولى، فيُكتب `$1` حرفياً في الناتج.', 'Writing `$1` when the pattern has no parentheses. There is no first group, so `$1` is written literally into the result.')),
+    L(B('المسافات', 'White space'),
+      B('النص القادم من الناس فيه مسافات مكررة وأسطر فارغة ومسافات في الطرفين، وكلها تفسد المقارنة والبحث. ثلاث حركات تكفي: `replace(/\\s+/g, " ")` تجعل كل سلسلة مسافات وأسطر مسافة واحدة، و`trim()` تحذف ما في الطرفين، و`replace(/\\s/g, "")` تحذف كل المسافات (لأرقام الهواتف والأكواد). و`\\s` تشمل المسافة والتاب والسطر الجديد.',
+        'Text coming from people has repeated spaces, empty lines and spaces at both ends, all of which spoil comparing and searching. Three moves are enough: `replace(/\\s+/g, " ")` turns every run of spaces and new lines into one space, `trim()` removes what is at the ends, and `replace(/\\s/g, "")` removes every space (for phone numbers and codes). And `\\s` covers the space, the tab and the new line.'),
+      '"  Sara   Adel \\n  Riyadh "\n  .replace(/\\s+/g, " ").trim()      →  "Sara Adel Riyadh"\n\n"ORD - 10 42".replace(/\\s/g, "")    →  "ORD-1042"',
+      B('`trim()` وحدها لتنظيف اسم. المسافتان في الوسط تبقيان، فلا يطابق `Sara  Adel` الاسم `Sara Adel`.', '`trim()` alone to clean a name. The two spaces in the middle stay, so `Sara  Adel` does not match the name `Sara Adel`.')),
+    L(B('النص العربي: التشكيل والتطويل', 'Arabic text: diacritics and tatweel'),
+      B('الكلمة العربية نفسها تُكتب بأشكال: بتشكيل (`مُحَمَّد`) ودونه (`محمد`)، وبتطويل للزينة (`محـــمد`). والحاسوب يراها نصوصاً **مختلفة**. قبل البحث أو المقارنة احذف التشكيل والتطويل. التشكيل حروف في المدى `\\u064B` إلى `\\u0652` (ومعها `\\u0670`)، والتطويل `\\u0640`. تكتب المدى في صنف بأرقام الحروف (`\\u`) فلا تحتاج لوحة مفاتيح عربية، ولا يفسده ترميز الملف.',
+        'The same Arabic word is written in several ways: with diacritics (`مُحَمَّد`) and without (`محمد`), and with a decorative tatweel (`محـــمد`). The computer sees them as **different** texts. Before searching or comparing, remove the diacritics and the tatweel. The diacritics are characters in the range `\\u064B` to `\\u0652` (plus `\\u0670`), and the tatweel is `\\u0640`. You write the range in a class by character numbers (`\\u`), so you need no Arabic keyboard and no file encoding can spoil it.'),
+      'text.replace(/[\\u064B-\\u0652\\u0670\\u0640]/g, "")\n\nمُحَمَّد        →  محمد\nمحـــمد         →  محمد',
+      B('البحث عن عميل اسمه `محمد` في جدول فيه `مُحمّد`. لا يجده، فيُنشأ العميل مرة ثانية.', 'Looking for a customer named `محمد` in a sheet holding `مُحمّد`. It is not found, so the customer is created a second time.')),
+    L(B('أشكال الحروف والأرقام', 'Letter forms and digits'),
+      B('للبحث فقط، وحّد الحروف التي يخلطها الناس: الألف بأشكالها `أ` و`إ` و`آ` تصير `ا`، و`ى` تصير `ي`، و`ة` تصير `ه`. هذا **شكل للبحث** تحفظه في عمود جانبي: لا تكتبه مكان الاسم الأصلي، فـ `فاطمه` ليست الكتابة الصحيحة لـ `فاطمة`. والأرقام العربية (`٠` إلى `٩`، من `\\u0660` إلى `\\u0669`) حوّلها إلى إنجليزية قبل أي `\\d` أو `Number()`: `\\d` لا تطابقها. والدالة في `replace` تفعل ذلك بطرح رقم أول حرف.',
+        'For searching only, unify the letters people mix up: alef in its forms `أ`, `إ` and `آ` becomes `ا`, `ى` becomes `ي`, and `ة` becomes `ه`. This is a **search form** you keep in a side column: do not write it over the original name, because `فاطمه` is not the right spelling of `فاطمة`. And Arabic digits (`٠` to `٩`, from `\\u0660` to `\\u0669`) should be turned into English ones before any `\\d` or `Number()`: `\\d` does not match them. A function in `replace` does it by subtracting the first character’s number.'),
+      'أحمد / إحمد / آحمد     →  احمد          (search form only)\nفاطمة                  →  فاطمه         (search form only)\n\n"١٢٥٠".replace(/[\\u0660-\\u0669]/g, d => d.charCodeAt(0) - 0x0660)   →  "1250"\n/\\d+/.test("١٢٥٠")     →  false',
+      B('`Number("١٢٥٠")` على مبلغ كتبه العميل بأرقام عربية. الناتج NaN، والفاتورة بلا مبلغ.', '`Number("١٢٥٠")` on an amount the customer typed in Arabic digits. The result is NaN, and the invoice has no amount.')),
+    L(B('من عنوان إلى رابط: slug', 'From a title to a link: the slug'),
+      B('الـ **slug** نص يصلح جزءاً من رابط أو اسم ملف: حروف صغيرة وأرقام وشرطات فقط. الخطوات: حروف صغيرة، ثم كل ما ليس حرفاً أو رقماً يصير شرطة واحدة `replace(/[^a-z0-9]+/g, "-")`، ثم تحذف الشرطة من الطرفين `replace(/^-|-$/g, "")`. و`+` بعد الصنف هي ما يجعل سلسلة رموز ومسافات شرطة واحدة لا عدة شرطات. ولعناوين عربية أضف مدى الحروف العربية إلى الصنف: `[^a-z0-9\\u0621-\\u064A]`.',
+        'A **slug** is text fit to be part of a link or a file name: small letters, digits and dashes only. The steps: lower case, then everything that is not a letter or digit becomes one dash with `replace(/[^a-z0-9]+/g, "-")`, then you remove the dash at both ends with `replace(/^-|-$/g, "")`. The `+` after the class is what turns a run of symbols and spaces into one dash, not several. For Arabic titles add the Arabic letters’ range to the class: `[^a-z0-9\\u0621-\\u064A]`.'),
+      '"  Hello, World! (2026) "\n  .toLowerCase()\n  .replace(/[^a-z0-9]+/g, "-")\n  .replace(/^-|-$/g, "")              →  "hello-world-2026"',
+      B('`replace(/ /g, "-")` فقط. تبقى الفواصل وعلامات التعجب في الرابط، ومسافتان متتاليتان تصيران شرطتين.', 'Only `replace(/ /g, "-")`. Commas and exclamation marks stay in the link, and two spaces in a row become two dashes.'))
+  ],
+  practice: [
+    P('في Workflow جديد `W10D3 - Clean` أضف Manual Trigger ثم Edit Fields فيها `date` يساوي `2026-12-23` و`name` يساوي `  sara    adel  `. ثم Edit Fields ثانية: `date_local` يساوي `{{ $json.date.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$3/$2/$1") }}` و`name_clean` يساوي `{{ $json.name.replace(/\\s+/g, " ").trim() }}`. نفّذ.', 'In a new workflow `W10D3 - Clean` add a Manual Trigger, then an Edit Fields with `date` = `2026-12-23` and `name` = `  sara    adel  `. Then a second Edit Fields: `date_local` = `{{ $json.date.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$3/$2/$1") }}` and `name_clean` = `{{ $json.name.replace(/\\s+/g, " ").trim() }}`. Run it.',
+      '`date_local` يساوي 23/12/2026 و`name_clean` يساوي sara adel بمسافة واحدة.', '`date_local` is 23/12/2026 and `name_clean` is sara adel with one space.', '{ "date_local": "23/12/2026", "name_clean": "sara adel" }'),
+    P('أضف `name_title` يساوي `{{ $json.name.replace(/\\s+/g, " ").trim().replace(/\\b\\w/g, c => c.toUpperCase()) }}`.', 'Add `name_title` = `{{ $json.name.replace(/\\s+/g, " ").trim().replace(/\\b\\w/g, c => c.toUpperCase()) }}`.',
+      'Sara Adel: الدالة حوّلت أول حرف من كل كلمة.', 'Sara Adel: the function capitalised the first letter of each word.'),
+    P('أضف إلى العقدة الأولى `ar` بالنص الأول من «انسخ واستخدم» (اسم بتشكيل وتطويل). ثم في الثانية: `ar_clean` يساوي `{{ $json.ar.replace(/[\\u064B-\\u0652\\u0670\\u0640]/g, "") }}`. نفّذ.', 'Add to the first node `ar` set to the first text from “Copy and use” (a name with diacritics and tatweel). Then in the second: `ar_clean` = `{{ $json.ar.replace(/[\\u064B-\\u0652\\u0670\\u0640]/g, "") }}`. Run it.',
+      'الاسم دون تشكيل ولا تطويل.', 'The name without diacritics or tatweel.', 'محمد العتيبي'),
+    P('أضف `amount_text` بالنص الثاني (مبلغ بأرقام عربية)، ثم `amount` (Number) يساوي `{{ Number($json.amount_text.replace(/[\\u0660-\\u0669]/g, d => d.charCodeAt(0) - 0x0660)) }}`. نفّذ، ثم احذف الـ replace وانظر.', 'Add `amount_text` set to the second text (an amount in Arabic digits), then `amount` (Number) = `{{ Number($json.amount_text.replace(/[\\u0660-\\u0669]/g, d => d.charCodeAt(0) - 0x0660)) }}`. Run it, then remove the replace and look.',
+      'مع التحويل: 1250. ودونه: خطأ أو فارغ، لأن `Number` لا تفهم الأرقام العربية.', 'With the conversion: 1250. Without it: an error or empty, because `Number` does not understand Arabic digits.', '1250'),
+    P('أضف `search` يساوي الـ Expression الثالثة من «انسخ واستخدم» (شكل البحث) على اسم فيه `أ` و`ة`.', 'Add `search` set to the third expression from “Copy and use” (the search form) on a name holding `أ` and `ة`.',
+      'الألف صارت `ا` والتاء المربوطة `ه`. هذا للبحث فقط، والاسم الأصلي يبقى في حقله.', 'The alef became `ا` and the taa marbuta `ه`. This is for searching only, and the original name stays in its own field.'),
+    P('أضف `title` يساوي `  Hello, World! (2026) ` و`slug` يساوي `{{ $json.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }}`.', 'Add `title` = `  Hello, World! (2026) ` and `slug` = `{{ $json.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }}`.',
+      '`slug` يساوي hello-world-2026.', '`slug` is hello-world-2026.', 'hello-world-2026')
+  ],
+  code: [
+    { u: B('اسم بتشكيل وتطويل', 'A name with diacritics and tatweel'), p: 'مُحَمَّد العُتَيـــبي' },
+    { u: B('مبلغ بأرقام عربية', 'An amount in Arabic digits'), p: '١٢٥٠' },
+    { u: B('شكل البحث (للمقارنة فقط)', 'The search form (for comparing only)'), p: '{{ $json.name' + NORM + ' }}' }
+  ],
+  drills: [
+    { kind: 'expr',
+      task: B('حوّل التاريخ من `2026-12-23` إلى `23/12/2026` بـ `replace` والمجموعات.', 'Turn the date from `2026-12-23` into `23/12/2026` with `replace` and groups.'),
+      starter: '{{ $json.date.replace(/-/g, "/") }}', solution: '{{ $json.date.replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$3/$2/$1") }}',
+      cases: [{ input: [{ date: '2026-12-23' }], expect: '23/12/2026' }, { input: [{ date: '2027-01-05' }], expect: '05/01/2027' }],
+      hints: [B('ثلاث مجموعات: السنة، والشهر، واليوم.', 'Three groups: the year, the month and the day.'), B('البديل: `"$3/$2/$1"`.', 'The replacement: `"$3/$2/$1"`.')] },
+    { kind: 'expr',
+      task: B('نظّف الاسم: كل سلسلة مسافات تصير مسافة واحدة، ودون مسافات في الطرفين.', 'Clean the name: every run of spaces becomes one space, with no spaces at the ends.'),
+      starter: '{{ $json.name.trim() }}', solution: '{{ $json.name.replace(/\\s+/g, " ").trim() }}',
+      cases: [{ input: [{ name: '  Sara    Adel  ' }], expect: 'Sara Adel' }, { input: [{ name: 'Omar\n  Nabil ' }], expect: 'Omar Nabil' }],
+      hints: [B('`\\s+` سلسلة مسافات أو أسطر.', '`\\s+` is a run of spaces or new lines.'), B('`.replace(/\\s+/g, " ").trim()`', '`.replace(/\\s+/g, " ").trim()`')] },
+    { kind: 'expr',
+      task: B('`amount` مبلغ كتبه العميل بأرقام عربية (`\\u0660` إلى `\\u0669`). أرجِعه **رقماً**.', '`amount` is an amount the customer typed in Arabic digits (`\\u0660` to `\\u0669`). Return it **as a number**.'),
+      starter: '{{ Number($json.amount) }}', solution: '{{ Number($json.amount' + DIGITS + ') }}',
+      cases: [{ input: [{ amount: '١٢٥٠' }], expect: 1250 }, { input: [{ amount: '٧٥' }], expect: 75 }, { input: [{ amount: '300' }], expect: 300 }],
+      hints: [B('`Number` لا تفهم الأرقام العربية. حوّلها أولاً بـ `replace` ودالة.', '`Number` does not understand Arabic digits. Convert them first with `replace` and a function.'), B('`.replace(/[\\u0660-\\u0669]/g, d => d.charCodeAt(0) - 0x0660)`', '`.replace(/[\\u0660-\\u0669]/g, d => d.charCodeAt(0) - 0x0660)`')] },
+    { kind: 'expr',
+      task: B('احذف التشكيل والتطويل من `name` (المدى `\\u064B` إلى `\\u0652`، و`\\u0670`، و`\\u0640`).', 'Remove the diacritics and tatweel from `name` (the range `\\u064B` to `\\u0652`, plus `\\u0670` and `\\u0640`).'),
+      starter: '{{ $json.name.trim() }}', solution: '{{ $json.name.replace(/[\\u064B-\\u0652\\u0670\\u0640]/g, "") }}',
+      cases: [{ input: [{ name: 'مُحَمَّد' }], expect: 'محمد' }, { input: [{ name: 'محـــمد' }], expect: 'محمد' }, { input: [{ name: 'سارة' }], expect: 'سارة' }],
+      hints: [B('صنف فيه المدى والحرفان: `[\\u064B-\\u0652\\u0670\\u0640]`.', 'A class holding the range and the two characters: `[\\u064B-\\u0652\\u0670\\u0640]`.'), B('`replace(/[…]/g, "")` بنص فارغ بديلاً.', '`replace(/[…]/g, "")` with empty text as the replacement.')] },
+    { kind: 'expr',
+      task: B('حوّل `title` إلى slug: حروف صغيرة، وكل ما ليس حرفاً إنجليزياً أو رقماً يصير شرطة واحدة، ودون شرطة في الطرفين.', 'Turn `title` into a slug: lower case, everything that is not an English letter or digit becoming one dash, with no dash at the ends.'),
+      starter: '{{ $json.title.toLowerCase().replace(/ /g, "-") }}', solution: '{{ $json.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }}',
+      cases: [{ input: [{ title: '  Hello, World! (2026) ' }], expect: 'hello-world-2026' }, { input: [{ title: 'n8n & APIs: a guide' }], expect: 'n8n-apis-a-guide' }],
+      hints: [B('`[^a-z0-9]+` سلسلة من أي شيء ليس حرفاً أو رقماً.', '`[^a-z0-9]+` is a run of anything that is not a letter or digit.'), B('ثم `.replace(/^-|-$/g, "")` للطرفين.', 'Then `.replace(/^-|-$/g, "")` for the ends.')] },
+    { kind: 'n8n', id: 'w10d3a', path: 'w10d3-clean', t: B('نظّف رسالة العميل', 'Clean the customer’s message'),
+      task: B('الموقع يرسل `text` كما كتبه العميل: مسافات زائدة، وأرقام عربية، وتشكيل أو تطويل. أكمل عقدة **Code** لترد بـ `clean`: الأرقام العربية إنجليزية، ودون تشكيل ولا تطويل، وكل سلسلة مسافات مسافة واحدة، ودون مسافات في الطرفين.', 'The site sends `text` as the customer typed it: stray spaces, Arabic digits, and diacritics or tatweel. Finish the **Code** node so it replies with `clean`: Arabic digits as English ones, no diacritics or tatweel, every run of spaces one space, and no spaces at the ends.'),
+      start: [{ name: 'Clean', code: CLEAN_START }], sol: [{ name: 'Clean', code: CLEAN_SOL }],
+      cases: [[{ text: '  طلب   رقم ١٠٤٢  ' }, { clean: 'طلب رقم 1042' }], [{ text: 'مُحَمَّد العُتَيـــبي' }, { clean: 'محمد العتيبي' }], [{ text: ' Order   1042 \n late ' }, { clean: 'Order 1042 late' }]],
+      hints: [B('ثلاث `replace` متتالية ثم `trim()`.', 'Three `replace` calls in a row, then `trim()`.'), B('الأرقام: `/[\\u0660-\\u0669]/g` مع دالة. والتشكيل: `/[\\u064B-\\u0652\\u0670\\u0640]/g`. والمسافات: `/\\s+/g`.', 'The digits: `/[\\u0660-\\u0669]/g` with a function. The diacritics: `/[\\u064B-\\u0652\\u0670\\u0640]/g`. The spaces: `/\\s+/g`.')] }
+  ],
+  words: [
+    W('backreference', 'إشارة في البديل إلى ما التقطته مجموعة، مثل $1', 'A reference in the replacement to what a group captured, such as $1', '"$3/$2/$1"'),
+    W('normalization', 'تحويل أشكال الكتابة المختلفة إلى شكل واحد', 'Turning different ways of writing into one form', 'أ إ آ → ا'),
+    W('diacritics', 'علامات التشكيل فوق الحروف وتحتها', 'The marks above and below letters', 'مُحَمَّد → محمد'),
+    W('tatweel', 'شرطة تمد الكلمة العربية للزينة', 'A stroke stretching an Arabic word for decoration', 'محـــمد'),
+    W('slug', 'نص من حروف صغيرة وأرقام وشرطات يصلح في رابط', 'Text of small letters, digits and dashes fit for a link', 'hello-world-2026')],
+  read: [
+    R('MDN: String.prototype.replace()', 'https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/replace', 'فقرتا Specifying a string as the replacement وSpecifying a function as the replacement (15 دقيقة).', 'The “Specifying a string as the replacement” and “Specifying a function as the replacement” parts (15 minutes).'),
+    R('Unicode: Arabic block', 'https://www.unicode.org/charts/PDF/U0600.pdf', 'الجدول: أرقام الحروف والتشكيل والأرقام العربية.', 'The chart: the numbers of the letters, the diacritics and the Arabic digits.')
+  ],
+  challenge: B('اكتب «منظف أسماء العملاء» في عقدة Code واحدة: يأخذ اسماً كما كُتب، ويُرجع ثلاثة حقول: `display` (مسافات نظيفة فقط، والاسم كما هو)، و`search` (شكل البحث: دون تشكيل وتطويل، وألف موحدة، وى إلى ي، وة إلى ه، وحروف صغيرة للإنجليزية)، و`same_as` يقارن به اسمين. جرّبه على عشرة أزواج أسماء من عندك.',
+    'Write a “customer name cleaner” in one Code node: it takes a name as typed and returns three fields: `display` (only tidy spaces, the name as it is), `search` (the search form: no diacritics or tatweel, unified alef, `ى` to `ي`, `ة` to `ه`, and lower case for English), and `same_as` comparing two names with it. Try it on ten pairs of names of your own.'),
+  quiz: [
+    T(B('ما ناتج `"2026-12-23".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$2/$1")`؟', 'What does `"2026-12-23".replace(/(\\d{4})-(\\d{2})-(\\d{2})/, "$2/$1")` give?'),
+      ['12/2026'], B('`$2` الشهر و`$1` السنة. المطابقة كلها استُبدلت، فاليوم اختفى لأنه ليس في البديل.', '`$2` is the month and `$1` the year. The whole match was replaced, so the day is gone because it is not in the replacement.')),
+    T(B('اكتب النمط (بين شرطتين مع الـ flag) الذي يطابق كل سلسلة مسافات.', 'Type the pattern (between slashes, with the flag) matching every run of white space.'),
+      ['/\\s+/g'], B('`\\s` مسافة أو تاب أو سطر، و`+` سلسلة منها، و`g` كل السلاسل.', '`\\s` is a space, tab or new line, `+` a run of them, and `g` every run.'), { sp: 0, cs: 1 }),
+    O(B('رتّب تنظيف مبلغ كتبه العميل بأرقام عربية ومسافات.', 'Put in order cleaning an amount the customer typed with Arabic digits and spaces.'),
+      [B('حوّل الأرقام العربية إلى إنجليزية', 'Turn the Arabic digits into English ones'), B('احذف المسافات وفاصلة الآلاف', 'Remove the spaces and the thousands separator'), B('`Number()`', '`Number()`'), B('تأكد أنه ليس NaN', 'Check it is not NaN')],
+      B('`Number` لا تفهم الأرقام العربية ولا الفواصل، فالتحويل والتنظيف قبلها، والتحقق بعدها.', '`Number` understands neither Arabic digits nor separators, so converting and cleaning come before it, and checking after.')),
+    Q(B('`/\\d+/.test("١٢٥٠")` تعطي false. لماذا؟', '`/\\d+/.test("١٢٥٠")` gives false. Why?'),
+      [B('`\\d` تطابق 0 إلى 9 فقط، لا الأرقام العربية', '`\\d` matches only 0 to 9, not Arabic digits'), B('لأن النص أقصر من خمسة حروف فلا تعمل معه test', 'Because the text is under five characters, so test does not work on it'), B('خطأ في n8n', 'A bug in n8n'), B('لأن النمط يحتاج g', 'Because the pattern needs g')],
+      B('حوّل `[\\u0660-\\u0669]` إلى أرقام إنجليزية قبل أي `\\d` أو `Number`.', 'Turn `[\\u0660-\\u0669]` into English digits before any `\\d` or `Number`.')),
+    Q(B('لماذا تحفظ «شكل البحث» في عمود جانبي لا مكان الاسم؟', 'Why keep the “search form” in a side column rather than over the name?'),
+      [B('لأنه ليس الكتابة الصحيحة للاسم', 'Because it is not the right spelling of the name'), B('لأن الجداول لا تقبل الحروف العربية في العمود الأول', 'Because sheets do not accept Arabic letters in the first column'), B('لأنه أطول', 'Because it is longer'), B('لا سبب', 'No reason')],
+      B('`فاطمه` و`احمد` للمقارنة فقط. العميل يرى اسمه كما كتبه.', '`فاطمه` and `احمد` are for comparing only. The customer sees their name as they wrote it.')),
+    Q(B('ما البديل الذي يستقبل المطابقة ويحسب ما يحل محلها؟', 'Which replacement receives the match and computes what takes its place?'),
+      [B('دالة', 'A function'), B('`$1`', '`$1`'), B('نص فارغ', 'Empty text'), B('الـ flag `i`', 'The `i` flag')],
+      B('`replace(/\\d+/g, n => n * 2)`: تُستدعى الدالة لكل مطابقة.', '`replace(/\\d+/g, n => n * 2)`: the function is called for each match.')),
+    Q(B('`"a  b".replace(/ /g, "-")` تعطي `a--b`. كيف تجعلها شرطة واحدة؟', '`"a  b".replace(/ /g, "-")` gives `a--b`. How do you make it one dash?'),
+      ['`/ +/g`', '`/ /`', '`/ /i`', '`/^ /g`'],
+      B('`+` تجعل سلسلة المسافات مطابقة واحدة، فتُستبدل بشرطة واحدة.', '`+` makes the run of spaces one match, replaced by one dash.')),
+    Q(B('لماذا تكتب الحروف العربية في النمط بـ `\\u0660` بدل الحرف نفسه؟', 'Why write Arabic characters in a pattern as `\\u0660` rather than the character itself?'),
+      [B('لا تحتاج لوحة مفاتيح عربية ولا يفسدها ترميز الملف', 'You need no Arabic keyboard and no file encoding can spoil it'), B('لأن JavaScript ترفض أي حرف عربي داخل الأنماط', 'Because JavaScript refuses any Arabic character inside patterns'), B('لأنها أسرع', 'Because it is faster'), B('لا فرق', 'No difference')],
+      B('الحرف نفسه يعمل أيضاً، لكن الرقم واضح ولا يتغير بالنسخ واللصق بين الأنظمة.', 'The character itself works too, but the number is clear and survives copying and pasting between systems.'))
+  ]
+};

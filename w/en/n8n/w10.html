@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 10: Regex and cleaning text · n8n automation</title>
-<meta name="description" content="Use regex to extract numbers, emails and dates from free text, validate input, clean and standardise text (Arabic and English), and split long messages into structured data.">
+<meta name="description" content="Read and write regex patterns: extract order numbers and amounts with them, clean Arabic and English text, validate the shape, and route and classify messages inside n8n.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w10.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w10.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w10.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w10.html">
 <meta property="og:title" content="Week 10: Regex and cleaning text · n8n automation">
-<meta property="og:description" content="Use regex to extract numbers, emails and dates from free text, validate input, clean and standardise text (Arabic and English), and split long messages into structured data.">
+<meta property="og:description" content="Read and write regex patterns: extract order numbers and amounts with them, clean Arabic and English text, validate the shape, and route and classify messages inside n8n.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w10.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w10.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 10: Regex and cleaning text</h1>
-<p>Use regex to extract numbers, emails and dates from free text, validate input, clean and standardise text (Arabic and English), and split long messages into structured data.</p>
+<p>Read and write regex patterns: extract order numbers and amounts with them, clean Arabic and English text, validate the shape, and route and classify messages inside n8n.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=10">Start this week in the app</a></p>
-<section><h2>Day 1: Regex basics</h2><p>Read and write simple patterns: character classes, repetition, start and end.</p><ul><li>Special characters</li><li>Repetition</li><li>Anchors and flags</li><li>Greedy and lazy in regex</li></ul></section>
-<section><h2>Day 2: Extracting with regex</h2><p>Pull specific parts out of text with capture groups, and every match with g.</p><ul><li>Capture groups</li><li>Named groups</li><li>All matches</li><li>Lookahead and lookbehind</li></ul></section>
-<section><h2>Day 3: Cleaning and replacing</h2><p>Clean text: extra spaces, symbols, emoji, Arabic diacritics — and make slugs.</p><ul><li>replace with regex</li><li>Arabic text</li><li>Slugs</li><li>Cleaning Arabic text</li></ul></section>
-<section><h2>Day 4: Validating with regex</h2><p>Validate emails, phones and codes with regex and test, and know regex's limits.</p><ul><li>test()</li><li>\b and greedy/lazy</li><li>Don't use regex for everything</li><li>Egyptian mobile numbers</li></ul></section>
-<section><h2>Day 5: Text processing in n8n</h2><p>Split long text into items, classify messages by keywords, and build text from templates.</p><ul><li>From text to items</li><li>Keyword classification</li><li>Text templates</li><li>Ready tools before regex</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 11 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Regex basics</h2><p>Read and write any simple regex pattern: characters and classes, repetition, the start and the end, and flags, and know where to use it in n8n.</p><ul><li>What is a regex?</li><li>Classes: any character of a set</li><li>Repetition</li><li>The start and the end</li><li>Flags, and where to write regex in n8n</li></ul></section>
+<section><h2>Day 2: Extracting with regex</h2><p>Pull exactly the parts you want out of free text: the order number, the amount, the date, with named groups; find every match rather than only the first; and have nothing stop when what you look for is not there.</p><ul><li>Capture groups</li><li>Named groups</li><li>Every match: matchAll</li><li>When there is no match</li><li>What is captured is always text</li></ul></section>
+<section><h2>Day 3: Cleaning and replacing</h2><p>Clean any text before you search or compare it: stray white space, re-ordering parts of the text, Arabic text with its diacritics, letter forms and digits, and turning a title into a link.</p><ul><li>replace with a pattern</li><li>White space</li><li>Arabic text: diacritics and tatweel</li><li>Letter forms and digits</li><li>From a title to a link: the slug</li></ul></section>
+<section><h2>Day 4: Validating with regex</h2><p>Check that a whole text has the required shape: a phone number, an order code, a status from a list. And avoid the well-known traps: alternatives without parentheses, word boundaries, and the greedy pattern. And know what is not a job for regex.</p><ul><li>Validating: the whole text</li><li>Alternatives: use the parentheses</li><li>Word boundaries, and Arabic</li><li>Greedy and lazy</li><li>Not everything is for regex</li></ul></section>
+<section><h2>Day 5: Text processing in n8n</h2><p>Use what you learned inside n8n itself: the ready functions before regex, regex in If and Switch for routing, a rule table in Code for classifying, splitting text into lines, and reply templates.</p><ul><li>The ready functions first</li><li>Routing: If and Switch with regex</li><li>A rule table in Code</li><li>From text to lines and items</li><li>Reply templates</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build an inbox classifier that extracts the email and the order number and classifies the message in Arabic and English, then test yourself.</p></section>
 <nav><a href="w09.html">Previous week</a> <a href="w11.html">Next week</a></nav>
 </main>
 </body>
