@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 19: RAG and vector databases · n8n automation</title>
-<meta name="description" content="Build an assistant that answers only from your client's documents, not from imagination: split documents, turn them into embeddings stored in a vector store, retrieve the right parts, answer with sources, keep the data fresh and measure quality.">
+<meta name="description" content="Make the model answer from your own documents: store the documents as chunks with their vectors and sources, search by meaning and read the scores, block the answer when no chunk is near, return the source with every answer, and keep the knowledge updated and measured with figures.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w19.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w19.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w19.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w19.html">
 <meta property="og:title" content="Week 19: RAG and vector databases · n8n automation">
-<meta property="og:description" content="Build an assistant that answers only from your client's documents, not from imagination: split documents, turn them into embeddings stored in a vector store, retrieve the right parts, answer with sources, keep the data fresh and measure quality.">
+<meta property="og:description" content="Make the model answer from your own documents: store the documents as chunks with their vectors and sources, search by meaning and read the scores, block the answer when no chunk is near, return the source with every answer, and keep the knowledge updated and measured with figures.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w19.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w19.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 19: RAG and vector databases</h1>
-<p>Build an assistant that answers only from your client's documents, not from imagination: split documents, turn them into embeddings stored in a vector store, retrieve the right parts, answer with sources, keep the data fresh and measure quality.</p>
+<p>Make the model answer from your own documents: store the documents as chunks with their vectors and sources, search by meaning and read the scores, block the answer when no chunk is near, return the source with every answer, and keep the knowledge updated and measured with figures.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=19">Start this week in the app</a></p>
-<section><h2>Day 1: The idea of RAG</h2><p>Understand how RAG makes the model answer from your data.</p><ul><li>Why RAG</li><li>Embeddings</li><li>Semantic search</li></ul></section>
-<section><h2>Day 2: Ingesting documents</h2><p>Split documents into chunks with metadata and store them.</p><ul><li>Splitting</li><li>Metadata</li><li>The ingestion flow</li></ul></section>
-<section><h2>Day 3: Vector stores</h2><p>Choose a suitable vector store for testing and for production.</p><ul><li>For testing</li><li>For production</li><li>The same embeddings</li></ul></section>
-<section><h2>Day 4: Retrieval and answering</h2><p>Retrieve the best chunks and give an answer based on them, with sources.</p><ul><li>An agent with a search tool</li><li>A grounded answer</li><li>Quality</li></ul></section>
-<section><h2>Day 5: Keeping it fresh and evaluating</h2><p>Update the data when documents change, and measure search and answer quality.</p><ul><li>Stale data</li><li>Reindexing</li><li>Evaluation</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 20 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: The idea of RAG</h2><p>Understand how a model answers from your own documents: what an embedding is, how searching by meaning works and what its scores mean, and what the two flows of RAG are in n8n.</p><ul><li>Why RAG?</li><li>An embedding: meaning as numbers</li><li>Searching by meaning, and its scores</li><li>Two flows in n8n: storing, then asking</li></ul></section>
+<section><h2>Day 2: Ingesting documents</h2><p>Cut documents into chunks of a fitting size, attach to each chunk what identifies its source, and build the storing flow in n8n.</p><ul><li>Why cut?</li><li>Size and overlap, in figures</li><li>The metadata: where did this chunk come from?</li><li>The whole storing flow</li></ul></section>
+<section><h2>Day 3: Vector stores</h2><p>Choose the vector store fitting trying things out and fitting production, stick to one embedding model, and know the operations a store must give you: adding, searching with a filter, replacing and deleting.</p><ul><li>For trying: the Simple Vector Store</li><li>For production: a store that lasts and is managed</li><li>One embedding model, and one dimension</li><li>What a store must give you</li></ul></section>
+<section><h2>Day 4: Retrieval and answering</h2><p>Build the asking flow: choose between an agent that searches and a fixed flow retrieving then answering, write a prompt sticking to the chunks, block the answer when no chunk is near, and return the source with every answer.</p><ul><li>Two designs: an agent that searches, or retrieve then answer</li><li>The grounded prompt, and how it fails</li><li>The score gate: your code decides before the model</li><li>Sources: an answer that can be reviewed</li></ul></section>
+<section><h2>Day 5: Keeping it fresh and evaluating</h2><p>Keep the knowledge right when documents change, measure the search by itself and then the answers, and know from the figures where to fix: in the documents, the cutting, the line or the prompt.</p><ul><li>Knowledge goes stale</li><li>Re-ingest only what changed</li><li>Measure the search by itself</li><li>Measure the answers: four outcomes</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build the code surrounding the model in a RAG answer: a score gate before it, a source check after it, and a fixed reply when there is no answer. Then test yourself.</p></section>
 <nav><a href="w18.html">Previous week</a> <a href="w20.html">Next week</a></nav>
 </main>
 </body>
