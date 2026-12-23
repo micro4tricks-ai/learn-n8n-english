@@ -12,6 +12,7 @@ global.window = { LANG: 'en' };
 require('../assets/js/journey.js');
 const X = window.JOURNEY.exercise;
 const ROOT = path.resolve(__dirname, '..');
+const parseHtml = html => new (require('jsdom').JSDOM)(html).window.document;   // a document for the css drills
 const PY = process.env.PYTHON || ['python', 'python3', 'py'].find(c => { const r = spawnSync(c, ['-c', 'import sys; print(sys.version_info >= (3, 10))'], { encoding: 'utf8' }); return r.stdout && r.stdout.trim() === 'True'; });
 const BANNED = /^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(threading|multiprocessing|concurrent|subprocess|socket|asyncio|requests|urllib\.request|http\.client|pandas|numpy|bs4|openpyxl|pytest|fastapi|pydantic)\b/m;
 
@@ -89,6 +90,15 @@ function runExpr(code, x){
     const V = Object.assign({}, Q, { solution: "UPDATE t SET name = 'z' WHERE id = 1", verify: 'SELECT id, name FROM t ORDER BY id' });
     assert.strictEqual(X.sqlCheck(SQL, V, "UPDATE t SET name = 'z' WHERE id < 2").pass, true);
     assert.strictEqual(X.sqlCheck(SQL, V, "UPDATE t SET name = 'z'").pass, false);
+    // the css checker: the same elements as the solution's selector, by text or by an attribute, in order
+    const H = { html: '<ul><li class="p"><a href="/a">Pen</a> <b>20</b></li><li class="p out"><a href="/b">Pad</a> <b>7</b></li><li>Note</li></ul>', solution: 'li.p a' };
+    assert.strictEqual(X.cssCheck(parseHtml, H, '.p > a').pass, true);
+    assert.strictEqual(X.cssCheck(parseHtml, H, 'a').pass, true);
+    assert.strictEqual(X.cssCheck(parseHtml, H, 'li').pass, false);
+    assert.strictEqual(X.cssCheck(parseHtml, H, 'li.out a').pass, false);
+    assert.ok(X.cssCheck(parseHtml, H, 'li[').error);
+    assert.strictEqual(X.cssCheck(parseHtml, H, '').pass, false);
+    assert.strictEqual(X.cssCheck(parseHtml, Object.assign({ attr: 'href' }, H), 'a').out.split('\n')[0], '1. /a');
     // `after`: rows a constraint must refuse are tried after the learner's CREATE TABLE, then `verify` counts what got in
     const C = { schema: ['CREATE TABLE seed (x INTEGER);'], solution: 'CREATE TABLE p (sku TEXT PRIMARY KEY, price NUMERIC NOT NULL CHECK (price > 0));', after: ["INSERT INTO p VALUES ('a', 5);", "INSERT INTO p VALUES ('a', 6);", "INSERT INTO p VALUES ('b', -1);"], verify: 'SELECT sku FROM p ORDER BY sku' };
     assert.strictEqual(X.sqlCheck(SQL, C, 'CREATE TABLE p (sku TEXT PRIMARY KEY, price NUMERIC NOT NULL CHECK (price > 0));').pass, true);
@@ -145,6 +155,7 @@ function runExpr(code, x){
           try{
             if(kind === 'cmd') r = X.cmdCheck(x, code || '');
             else if(kind === 'cron') r = X.cronCheck(x, code || '');
+            else if(kind === 'css'){ r = X.cssCheck(parseHtml, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution picks no element' }; }
             else if(kind === 'sql'){ SQL = SQL || await require('sql.js')(); r = X.sqlCheck(SQL, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution returns no rows' }; }
             else if(kind === 'json') r = X.jsonCheck(x, code);
             else if(kind === 'expr') r = runExpr(code, x);

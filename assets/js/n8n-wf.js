@@ -69,6 +69,10 @@
       }else if(spec.aggregate){
         // Aggregate, All Item Data (Into a Single List): every item into the field `aggregate`
         n = { name: uniq(spec.name || 'Aggregate'), type: 'n8n-nodes-base.aggregate', typeVersion: 1, parameters: { aggregate: 'aggregateAllItemData', destinationFieldName: spec.aggregate, options: {} } };
+      }else if(spec.extractHtml){
+        // HTML → Extract HTML Content from a JSON field: values = [[key, css selector, 'text' | 'html' | 'attribute' | 'value', attribute, return array]]
+        n = { name: uniq(spec.name || 'HTML'), type: 'n8n-nodes-base.html', typeVersion: 1.2, parameters: { operation: 'extractHtmlContent', sourceData: 'json', dataPropertyName: spec.extractHtml,
+          extractionValues: { values: spec.values.map(function(v){ return Object.assign({ key: v[0], cssSelector: v[1], returnValue: v[2] || 'text' }, v[2] === 'attribute' ? { attribute: v[3] } : {}, v[4] ? { returnArray: true } : {}); }) }, options: spec.options || {} } };
       }else if(spec.toFile){
         // Convert to File: toFile is the operation ('csv', 'xlsx', 'toJson', 'toText' …), `source` the text field of 'toText',
         // `options` the node's own options (delimiter, headerRow, fileName …); the file lands in the binary field `data`
@@ -158,6 +162,7 @@
         if(s.hmac) out.push((s.name || 'Crypto') + ':\n  Action = Hmac, Type = SHA256, Encoding = HEX\n  Value = ' + s.hmac[0] + '\n  Property Name = data');
         var FILE = { csv: 'CSV', xlsx: 'XLSX', xls: 'XLS', ods: 'ODS', html: 'HTML', toJson: 'JSON', fromJson: 'JSON', toText: 'Text File', text: 'Text File', pdf: 'PDF', xml: 'XML' };
         var opts = function(o){ return Object.keys(o || {}).map(function(k){ return '\n  Options → ' + k + ' = ' + JSON.stringify(o[k]); }).join(''); };
+        if(s.extractHtml) out.push((s.name || 'HTML') + ':\n  Operation = Extract HTML Content\n  Source Data = JSON, JSON Property = ' + s.extractHtml + s.values.map(function(v){ return '\n  ' + v[0] + ': CSS Selector = ' + v[1] + ', Return Value = ' + ({ text: 'Text', html: 'HTML', attribute: 'Attribute (' + v[3] + ')', value: 'Value' })[v[2] || 'text'] + (v[4] ? ', Return Array = ON' : ''); }).join(''));
         if(s.toFile) out.push((s.name || 'Convert to File') + ':\n  Operation = Convert to ' + (FILE[s.toFile] || s.toFile) + (s.source ? '\n  Text Input Field = ' + s.source : '') + opts(s.options));
         if(s.fromFile) out.push((s.name || 'Extract from File') + ':\n  Operation = Extract From ' + (FILE[s.fromFile] || s.fromFile) + opts(s.options));
         if(s.stop) out.push((s.name || 'Stop and Error') + ':\n  Error Message = ' + s.stop);

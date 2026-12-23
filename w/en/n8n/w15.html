@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 15: Scraping and HTML · n8n automation</title>
-<meta name="description" content="Read web pages with n8n respectfully and legally: understand HTML, extract data with CSS selectors, find the hidden API behind dynamic sites, and monitor prices and page changes.">
+<meta name="description" content="Read web pages with n8n respectfully and within what their owners allow: understand HTML, extract data with CSS selectors, find the hidden API of dynamic sites, and build a monitor alerting only on a real change.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w15.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w15.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w15.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w15.html">
 <meta property="og:title" content="Week 15: Scraping and HTML · n8n automation">
-<meta property="og:description" content="Read web pages with n8n respectfully and legally: understand HTML, extract data with CSS selectors, find the hidden API behind dynamic sites, and monitor prices and page changes.">
+<meta property="og:description" content="Read web pages with n8n respectfully and within what their owners allow: understand HTML, extract data with CSS selectors, find the hidden API of dynamic sites, and build a monitor alerting only on a real change.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w15.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w15.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 15: Scraping and HTML</h1>
-<p>Read web pages with n8n respectfully and legally: understand HTML, extract data with CSS selectors, find the hidden API behind dynamic sites, and monitor prices and page changes.</p>
+<p>Read web pages with n8n respectfully and within what their owners allow: understand HTML, extract data with CSS selectors, find the hidden API of dynamic sites, and build a monitor alerting only on a real change.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=15">Start this week in the app</a></p>
-<section><h2>Day 1: HTML in a hurry</h2><p>Read the structure of an HTML page and find the element you need with DevTools.</p><ul><li>Elements and attributes</li><li>Inspect</li><li>class and id</li></ul></section>
-<section><h2>Day 2: CSS selectors and the HTML node</h2><p>Extract a list of data from a page with the HTML node and selectors.</p><ul><li>Selectors</li><li>HTML node: Extract HTML Content</li><li>From arrays to items</li></ul></section>
-<section><h2>Day 3: Ethics and legality</h2><p>Scrape respectfully: check robots.txt and the terms, don't overload the site, and don't take personal data.</p><ul><li>Before you start</li><li>Be gentle</li><li>Personal data</li></ul></section>
-<section><h2>Day 4: Dynamic sites</h2><p>Handle sites that load their data with JavaScript: find the hidden API, or use a browser.</p><ul><li>An empty page?</li><li>The hidden API</li><li>A headless browser</li></ul></section>
-<section><h2>Day 5: Monitoring pages and prices</h2><p>Watch a page or price and alert only on a real change.</p><ul><li>Detecting change</li><li>Hashing content</li><li>Smart alerts</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 16 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: HTML in a hurry</h2><p>Read the structure of any web page: elements, attributes and their nesting, find with DevTools the element you need and what sets it apart, and tell the page’s source from what the browser shows.</p><ul><li>Elements and attributes</li><li>The tree: an element inside an element</li><li>id and class</li><li>Links: relative and absolute</li><li>DevTools, and the page source</li></ul></section>
+<section><h2>Day 2: CSS selectors and the HTML node</h2><p>Write a selector picking exactly what you want: by relation, by attribute, and by position. And with the HTML node extract text, attributes and lists, reading a table of rows in two passes.</p><ul><li>By relation: inside, and direct child</li><li>By attribute</li><li>By position, and negation</li><li>The HTML node</li><li>Rows: in two passes</li></ul></section>
+<section><h2>Day 3: Ethics and legality</h2><p>Decide before any scraping: is there a better road? Does the site allow it? Does the data concern people? Then read the site without loading it, and under your own name.</p><ul><li>Ask first: is there an API?</li><li>robots.txt</li><li>The terms, and personal data</li><li>Do not load the site</li><li>Say who you are</li></ul></section>
+<section><h2>Day 4: Dynamic sites</h2><p>Know why the page comes back empty from some sites, and find the true source of their data: an API replying with JSON, or JSON embedded in the page. And know when that is not enough.</p><ul><li>Static or dynamic?</li><li>The hidden API</li><li>JSON embedded in the page</li><li>The pages of an API</li><li>When a browser is needed</li></ul></section>
+<section><h2>Day 5: Monitoring pages and prices</h2><p>Build a monitor reading a page on a schedule, remembering the last value, alerting only when something meaningful changes, and knowing the page itself changed when it does.</p><ul><li>From text to a number</li><li>Remembering the last value</li><li>Real change only</li><li>When the page itself changes</li><li>A polite schedule</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Build a price monitor reading a product page in two passes, turning the prices into numbers, comparing them with what it last saw, and telling a change from a new, a vanished and an unreadable one. Then test yourself.</p></section>
 <nav><a href="w14.html">Previous week</a> <a href="w16.html">Next week</a></nav>
 </main>
 </body>
