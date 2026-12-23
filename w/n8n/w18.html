@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 18: الـ Agents والأدوات · أتمتة n8n</title>
-<meta name="description" content="تبني AI Agent يقرر أي أداة يستخدم: تصف له الأدوات بشكل صحيح، وتعطيه ذاكرة، وتربطه بالـ workflows الخاصة بك كأدوات، وتحميه من الـ prompt injection والأفعال الخطيرة، وتضعه في شات أو Telegram.">
+<title>الأسبوع 18: الـ Agents والـ Tools · أتمتة n8n</title>
+<meta name="description" content="تبني AI agents تعتمد عليها: تفهم حلقة الـ agent وتكلفتها، وتكتب أدوات لها عقد واضح ونتيجة صغيرة، وتدير الذاكرة والجلسات، وتحميه من التعليمات المدسوسة بصلاحيات ضيقة وموافقة بشرية، وتضعه أمام الناس مع تحويل لإنسان.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w18.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w18.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w18.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w18.html">
-<meta property="og:title" content="الأسبوع 18: الـ Agents والأدوات · أتمتة n8n">
-<meta property="og:description" content="تبني AI Agent يقرر أي أداة يستخدم: تصف له الأدوات بشكل صحيح، وتعطيه ذاكرة، وتربطه بالـ workflows الخاصة بك كأدوات، وتحميه من الـ prompt injection والأفعال الخطيرة، وتضعه في شات أو Telegram.">
+<meta property="og:title" content="الأسبوع 18: الـ Agents والـ Tools · أتمتة n8n">
+<meta property="og:description" content="تبني AI agents تعتمد عليها: تفهم حلقة الـ agent وتكلفتها، وتكتب أدوات لها عقد واضح ونتيجة صغيرة، وتدير الذاكرة والجلسات، وتحميه من التعليمات المدسوسة بصلاحيات ضيقة وموافقة بشرية، وتضعه أمام الناس مع تحويل لإنسان.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w18.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w18.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 18: الـ Agents والأدوات</h1>
-<p>تبني AI Agent يقرر أي أداة يستخدم: تصف له الأدوات بشكل صحيح، وتعطيه ذاكرة، وتربطه بالـ workflows الخاصة بك كأدوات، وتحميه من الـ prompt injection والأفعال الخطيرة، وتضعه في شات أو Telegram.</p>
+<h1>الأسبوع 18: الـ Agents والـ Tools</h1>
+<p>تبني AI agents تعتمد عليها: تفهم حلقة الـ agent وتكلفتها، وتكتب أدوات لها عقد واضح ونتيجة صغيرة، وتدير الذاكرة والجلسات، وتحميه من التعليمات المدسوسة بصلاحيات ضيقة وموافقة بشرية، وتضعه أمام الناس مع تحويل لإنسان.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=18">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: ما معنى agent</h2><p>تفهم الفرق بين chain وagent، وتبني أول AI Agent بأداة.</p><ul><li>chain مقابل agent</li><li>root node وsub-nodes</li><li>وصف الأداة</li></ul></section>
-<section><h2>اليوم 2: الأدوات</h2><p>تربط أدوات جاهزة والـ workflows الخاصة بك كأدوات، وتجعل الموديل يملأ المدخلات بـ $fromAI.</p><ul><li>HTTP Request Tool</li><li>$fromAI()</li><li>workflow كأداة</li></ul></section>
-<section><h2>اليوم 3: الذاكرة</h2><p>تعطي الـ agent ذاكرة للمحادثة، وتفصل كل مستخدم بـ session.</p><ul><li>لماذا الذاكرة</li><li>session ID</li><li>أنواع الذاكرة</li></ul></section>
-<section><h2>اليوم 4: الأمان والتحكم</h2><p>تحمي الـ agent من الـ prompt injection، وتحدد صلاحياته، وتطلب موافقة قبل الأفعال الخطيرة.</p><ul><li>prompt injection</li><li>أقل صلاحيات</li><li>موافقة قبل الفعل</li></ul></section>
-<section><h2>اليوم 5: واجهات الشات</h2><p>تضع الـ agent في شات عام أو ويدجت أو Telegram، وتحوّل إلى إنسان عند اللزوم.</p><ul><li>الشات العام</li><li>Telegram كواجهة</li><li>التحويل لإنسان</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 19 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: ما هو الـ agent</h2><p>تفرّق بين chain وagent، وتفهم الحلقة التي يدور فيها الـ agent، وتبني أول AI Agent بأداة، وتعرف أن وصف الأداة هو ما يقرر استخدامها.</p><ul><li>chain أم agent؟</li><li>الحلقة: نموذج، أداة، نموذج</li><li>الـ agent في n8n: عقدة جذر وعقد فرعية</li><li>الوصف يقرر، والحدود توقف</li></ul></section>
+<section><h2>اليوم 2: الأدوات</h2><p>تبني أدوات يستخدمها الـ agent صحيحاً: اسم ووصف وschema للمدخلات، ونتيجة صغيرة صادقة، وتحوّل Workflow إلى أداة، وتدع النموذج يملأ مدخلاً بـ <code>$fromAI</code>.</p><ul><li>الأداة عقد: اسم ووصف ومدخلات</li><li>نتيجة صغيرة وصادقة</li><li>Workflow كأداة</li><li><code>$fromAI</code>: مدخل يملؤه النموذج</li></ul></section>
+<section><h2>اليوم 3: الذاكرة</h2><p>تعطي الـ agent ذاكرة محادثة، وتفصل كل مستخدم بـ session id، وتعرف ثمن الذاكرة وحدودها، ومتى تحتاج ذاكرة تبقى بعد إعادة التشغيل.</p><ul><li>النموذج لا يتذكر شيئاً</li><li>Simple Memory ونافذتها</li><li>الـ session id: محادثة لكل مستخدم</li><li>ذاكرة تبقى، وما لا يُحفظ</li></ul></section>
+<section><h2>اليوم 4: الأمان والتحكم</h2><p>تحمي الـ agent من التعليمات المدسوسة، وتعطي أدواته أقل صلاحية تكفي، وتطلب موافقة إنسان قبل ما لا رجعة فيه، وتختبره بهجمات قبل النشر.</p><ul><li>ثلاثة أبواب للحقن</li><li>جملة في الـ prompt ليست حماية</li><li>أقل صلاحية تكفي</li><li>موافقة قبل ما لا رجعة فيه، واختبار بالهجمات</li></ul></section>
+<section><h2>اليوم 5: واجهات المحادثة</h2><p>تضع الـ agent أمام الناس: صفحة محادثة من n8n، وتعرف ما يعنيه «عام»، وتخدم أكثر من قناة بـ agent واحد، وتحوّل المحادثة إلى إنسان في الوقت المناسب.</p><ul><li>Chat Trigger وصفحته الجاهزة</li><li>«عام» تعني عاماً</li><li>agent واحد خلف قنوات كثيرة</li><li>التحويل إلى إنسان</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تبني الطبقة التي تقف بين الـ agent وعملك: تتحقق من كل طلب أداة، وتأخذ الهوية من الجلسة، وتعيد نتيجة صغيرة، وتوقف ما يحتاج موافقة. ثم تختبر نفسك.</p></section>
 <nav><a href="w17.html">الأسبوع السابق</a> <a href="w19.html">الأسبوع التالي</a></nav>
 </main>
 </body>
