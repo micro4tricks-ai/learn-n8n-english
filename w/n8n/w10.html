@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 10: Regex وتنظيف النصوص · أتمتة n8n</title>
-<meta name="description" content="تستخدم الـ regex لكي تستخرج أرقاماً وإيميلات وتواريخ من نص حر، وتتحقق من المدخلات، وتنظّف وتوحّد النصوص (عربية وإنجليزية)، وتقسّم رسائل طويلة إلى بيانات منظمة.">
+<meta name="description" content="تقرأ وتكتب أنماط Regex: تستخرج بها أرقام الطلبات والمبالغ، وتنظف النص العربي والإنجليزي، وتتحقق من الشكل، وتوجّه الرسائل وتصنّفها داخل n8n.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w10.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w10.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w10.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w10.html">
 <meta property="og:title" content="الأسبوع 10: Regex وتنظيف النصوص · أتمتة n8n">
-<meta property="og:description" content="تستخدم الـ regex لكي تستخرج أرقاماً وإيميلات وتواريخ من نص حر، وتتحقق من المدخلات، وتنظّف وتوحّد النصوص (عربية وإنجليزية)، وتقسّم رسائل طويلة إلى بيانات منظمة.">
+<meta property="og:description" content="تقرأ وتكتب أنماط Regex: تستخرج بها أرقام الطلبات والمبالغ، وتنظف النص العربي والإنجليزي، وتتحقق من الشكل، وتوجّه الرسائل وتصنّفها داخل n8n.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w10.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w10.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 10: Regex وتنظيف النصوص</h1>
-<p>تستخدم الـ regex لكي تستخرج أرقاماً وإيميلات وتواريخ من نص حر، وتتحقق من المدخلات، وتنظّف وتوحّد النصوص (عربية وإنجليزية)، وتقسّم رسائل طويلة إلى بيانات منظمة.</p>
+<p>تقرأ وتكتب أنماط Regex: تستخرج بها أرقام الطلبات والمبالغ، وتنظف النص العربي والإنجليزي، وتتحقق من الشكل، وتوجّه الرسائل وتصنّفها داخل n8n.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=10">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أساسيات الـ regex</h2><p>تقرأ وتكتب patterns بسيطة: فئات الحروف والتكرار والبداية والنهاية.</p><ul><li>الحروف الخاصة</li><li>التكرار</li><li>البداية والنهاية والـ flags</li><li>الطمع والكسل في الـ regex</li></ul></section>
-<section><h2>اليوم 2: الاستخراج بالـ regex</h2><p>تستخرج أجزاء معينة من نص بـ capture groups، وكل النتائج بـ g.</p><ul><li>capture groups</li><li>named groups</li><li>كل النتائج</li><li>Lookahead وlookbehind</li></ul></section>
-<section><h2>اليوم 3: التنظيف والاستبدال</h2><p>تنظّف النصوص: مسافات زائدة، رموز، إيموجي، تشكيل عربي، وتنشئ slug.</p><ul><li>replace بالـ regex</li><li>العربي</li><li>slug</li><li>تنظيف النص العربي</li></ul></section>
-<section><h2>اليوم 4: التحقق بالـ regex</h2><p>تتحقق من الإيميلات وأرقام الهاتف والأكواد بـ regex وtest، وتعرف حدود الـ regex.</p><ul><li>test()</li><li>\b وgreedy/lazy</li><li>لا تستخدم regex لكل شيء</li><li>أرقام الهاتف المحمول المصرية</li></ul></section>
-<section><h2>اليوم 5: معالجة النصوص في n8n</h2><p>تقسّم نصاً طويلاً إلى items، وتصنّف الرسائل بالكلمات، وتبني نصوصاً من قوالب.</p><ul><li>من نص إلى items</li><li>التصنيف بالكلمات</li><li>قوالب النصوص</li><li>الأدوات الجاهزة قبل الـ regex</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 11 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: أساسيات Regex</h2><p>تقرأ أي نمط Regex بسيط وتكتبه: الحروف والأصناف، والتكرار، والبداية والنهاية، والـ flags، وتعرف أين تستخدمه في n8n.</p><ul><li>ما الـ Regex؟</li><li>الأصناف: أي حرف من مجموعة</li><li>التكرار</li><li>البداية والنهاية</li><li>الـ flags، وأين تكتب Regex في n8n</li></ul></section>
+<section><h2>اليوم 2: الاستخراج بـ Regex</h2><p>تستخرج من نص حر الأجزاء التي تريدها بالضبط: رقم الطلب، والمبلغ، والتاريخ، بمجموعات لها أسماء، وتجد كل المطابقات لا الأولى فقط، ولا يتوقف شيء حين لا يوجد ما تبحث عنه.</p><ul><li>مجموعات الالتقاط</li><li>مجموعات بأسماء</li><li>كل المطابقات: matchAll</li><li>حين لا توجد مطابقة</li><li>ما يُلتقط نص دائماً</li></ul></section>
+<section><h2>اليوم 3: التنظيف والاستبدال</h2><p>تنظف أي نص قبل أن تبحث فيه أو تقارنه: المسافات الزائدة، وإعادة ترتيب أجزاء النص، والنص العربي بتشكيله وأشكال حروفه وأرقامه، وتحوّل عنواناً إلى رابط.</p><ul><li>replace بنمط</li><li>المسافات</li><li>النص العربي: التشكيل والتطويل</li><li>أشكال الحروف والأرقام</li><li>من عنوان إلى رابط: slug</li></ul></section>
+<section><h2>اليوم 4: التحقق بـ Regex</h2><p>تتحقق من أن نصاً كله على الشكل المطلوب: رقم هاتف، وكود طلب، وحالة من قائمة. وتتجنب الفخاخ المعروفة: البدائل دون أقواس، وحدود الكلمات، والنمط الطمّاع. وتعرف ما ليس عمل Regex.</p><ul><li>التحقق: النص كله</li><li>البدائل: ضع الأقواس</li><li>حدود الكلمات، والعربية</li><li>الطمّاع والقنوع</li><li>ليس كل شيء لـ Regex</li></ul></section>
+<section><h2>اليوم 5: معالجة النصوص في n8n</h2><p>تستخدم ما تعلمته داخل n8n نفسه: الدوال الجاهزة قبل Regex، وRegex في If وSwitch للتوجيه، وجدول قواعد في Code للتصنيف، وتقسيم النص إلى سطور، وقوالب الرد.</p><ul><li>الدوال الجاهزة أولاً</li><li>التوجيه: If وSwitch بـ Regex</li><li>جدول قواعد في Code</li><li>من نص إلى سطور وitems</li><li>قوالب الرد</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تبني مصنّف بريد وارد يستخرج الإيميل ورقم الطلب ويصنّف الرسالة بالعربية والإنجليزية، ثم تختبر نفسك.</p></section>
 <nav><a href="w09.html">الأسبوع السابق</a> <a href="w11.html">الأسبوع التالي</a></nav>
 </main>
 </body>
