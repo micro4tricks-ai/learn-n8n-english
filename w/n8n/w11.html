@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 11: التفرع والدمج والتكرار · أتمتة n8n</title>
-<meta name="description" content="تتحكم في مسار الـ workflow بثقة: شروط مركبة، وفروع تُنفَّذ بترتيب معروف، وتكرار عند الحاجة فقط، وانتظار لحدث أو موعد، وأنماط fan-out/fan-in.">
+<meta name="description" content="تتحكم في مسار الـ Workflow بثقة: شروط مركبة، وفروع تعرف ترتيبها وكيف تجمعها، وتكرار له نهاية، وانتظار لموعد أو لإنسان، وأنماط التفريع والجمع.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w11.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w11.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w11.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w11.html">
 <meta property="og:title" content="الأسبوع 11: التفرع والدمج والتكرار · أتمتة n8n">
-<meta property="og:description" content="تتحكم في مسار الـ workflow بثقة: شروط مركبة، وفروع تُنفَّذ بترتيب معروف، وتكرار عند الحاجة فقط، وانتظار لحدث أو موعد، وأنماط fan-out/fan-in.">
+<meta property="og:description" content="تتحكم في مسار الـ Workflow بثقة: شروط مركبة، وفروع تعرف ترتيبها وكيف تجمعها، وتكرار له نهاية، وانتظار لموعد أو لإنسان، وأنماط التفريع والجمع.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w11.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w11.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 11: التفرع والدمج والتكرار</h1>
-<p>تتحكم في مسار الـ workflow بثقة: شروط مركبة، وفروع تُنفَّذ بترتيب معروف، وتكرار عند الحاجة فقط، وانتظار لحدث أو موعد، وأنماط fan-out/fan-in.</p>
+<p>تتحكم في مسار الـ Workflow بثقة: شروط مركبة، وفروع تعرف ترتيبها وكيف تجمعها، وتكرار له نهاية، وانتظار لموعد أو لإنسان، وأنماط التفريع والجمع.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=11">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: IF وSwitch بعمق</h2><p>تكتب شروطاً مركبة وتختار بين IF وSwitch وFilter.</p><ul><li>AND وOR</li><li>الأنواع في المقارنة</li><li>IF أم Switch أم Filter</li><li>Switch بقواعد أم بـ expression</li></ul></section>
-<section><h2>اليوم 2: كيف يشغّل n8n الفروع</h2><p>تفهم ترتيب تنفيذ الفروع، والفروع الفارغة، وكيف تجمعها مرة أخرى.</p><ul><li>فرع بعد فرع</li><li>الفرع الفارغ</li><li>No Operation</li><li>الفروع التي لا تعمل</li></ul></section>
-<section><h2>اليوم 3: التكرار</h2><p>تعرف متى يكرر n8n وحده، ومتى تحتاج إلى Loop Over Items، وتتجنب الـ infinite loops.</p><ul><li>غالباً لا تحتاج إلى loop</li><li>مخارج Loop Over Items</li><li>احذر الـ infinite loop</li><li>Loop Over Items مع شرط خروج</li></ul></section>
-<section><h2>اليوم 4: الانتظار</h2><p>توقف الـ workflow لمدة، أو حتى موعد، أو حتى يحدث حدث (webhook أو فورم).</p><ul><li>أنواع Wait</li><li>resume URL</li><li>الانتظار الطويل</li><li>Wait حتى يرد أحد</li></ul></section>
-<section><h2>اليوم 5: أنماط fan-out وfan-in</h2><p>تفرّق العمل على مسارات وترجعه في نتيجة واحدة، وتجمّع items في item واحد.</p><ul><li>fan-out</li><li>fan-in</li><li>item linking</li><li>فروع متوازية وترتيبها</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. الأسبوع 12 يُفتح عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: If وSwitch بعمق</h2><p>تكتب شروطاً مركبة بـ AND وOR، وتعرف لماذا تفشل مقارنة بسبب النوع أو حالة الحروف، وتختار بين Filter وIf وSwitch، وتستخدم Switch بوضعيه.</p><ul><li>AND وOR</li><li>النوع في المقارنة</li><li>حالة الحروف والمسافات</li><li>Filter أم If أم Switch</li><li>Switch بوضعيه</li></ul></section>
+<section><h2>اليوم 2: كيف يشغّل n8n الفروع</h2><p>تعرف بأي ترتيب تعمل الفروع، وماذا يحدث لفرع لم يصله شيء، وكيف تجمع الفروع من جديد دون أن تتكرر العقد أو تتوقف، وكيف تقرأ بيانات عقدة من فرع آخر.</p><ul><li>فرع بعد فرع</li><li>الفرع الذي لم يصله شيء</li><li>جمع الفروع: مدخل واحد</li><li>جمع الفروع: Merge</li><li>بيانات من فرع آخر</li></ul></section>
+<section><h2>اليوم 3: التكرار</h2><p>تعرف أن n8n يكرر وحده لكل item، ومتى تحتاج Loop Over Items فعلاً، وكيف تبني تكراراً ينتظر شرطاً، وكيف تضمن أن أي تكرار له نهاية.</p><ul><li>التكرار الذي لا تبنيه</li><li>Loop Over Items: دفعات</li><li>تكرار حتى يتحقق شرط</li><li>التكرار داخل الكود</li><li>كل تكرار له نهاية</li></ul></section>
+<section><h2>اليوم 4: الانتظار</h2><p>تستخدم عقدة Wait بطرقها الأربع: مدة، وموعد، ونداء من الخارج، ونموذج. وتبني موافقة تنتظر إنساناً ولها مهلة، وتؤجل إلى ساعات العمل بالمنطقة الزمنية الصحيحة، وتباعد بين الطلبات والمحاولات.</p><ul><li>عقدة Wait وطرقها الأربع</li><li>انتظار إنسان: موافقة لها مهلة</li><li>انتظار موعد: المنطقة الزمنية</li><li>المباعدة بين الطلبات</li><li>الانتظار بين المحاولات</li></ul></section>
+<section><h2>اليوم 5: أنماط التفريع والجمع</h2><p>تبني الأنماط الأربعة التي تتكرر في كل Workflow كبير: تفريع إلى أعمال مستقلة، وتفكيك قائمة ثم جمعها، ودمج مصدرين بمفتاح، ورد واحد من عدة فروع.</p><ul><li>التفريع إلى أعمال مستقلة</li><li>تفكيك قائمة ثم جمعها</li><li>دمج مصدرين: بالمفتاح لا بالموضع</li><li>رد واحد من عدة فروع</li><li>احمل المفتاح معك</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تبني موجّه طلبات بـ Switch واحدة مرتبة القواعد، ومخرج للمجهول، وجمع لكل الفروع في رد واحد، ثم تختبر نفسك.</p></section>
 <nav><a href="w10.html">الأسبوع السابق</a> <a href="w12.html">الأسبوع التالي</a></nav>
 </main>
 </body>
