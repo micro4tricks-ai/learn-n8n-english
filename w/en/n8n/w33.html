@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 33: Multi-agent systems and memory · n8n automation</title>
-<meta name="description" content="Build a team of agents: a supervisor routing to specialists, each with its own tools and instructions, with short- and long-term memory, controlled cost, and every step logged.">
+<meta name="description" content="Build agent systems knowing when to split them and when not: the simplest shape that works, memory sized to the need, specialists with cards and contracts, a cost you compute and limit, and monitoring seeing what the green execution hides.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w33.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w33.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w33.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w33.html">
 <meta property="og:title" content="Week 33: Multi-agent systems and memory · n8n automation">
-<meta property="og:description" content="Build a team of agents: a supervisor routing to specialists, each with its own tools and instructions, with short- and long-term memory, controlled cost, and every step logged.">
+<meta property="og:description" content="Build agent systems knowing when to split them and when not: the simplest shape that works, memory sized to the need, specialists with cards and contracts, a cost you compute and limit, and monitoring seeing what the green execution hides.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w33.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w33.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 33: Multi-agent systems and memory</h1>
-<p>Build a team of agents: a supervisor routing to specialists, each with its own tools and instructions, with short- and long-term memory, controlled cost, and every step logged.</p>
+<p>Build agent systems knowing when to split them and when not: the simplest shape that works, memory sized to the need, specialists with cards and contracts, a cost you compute and limit, and monitoring seeing what the green execution hides.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=33">Start this week in the app</a></p>
-<section><h2>Day 1: When several agents?</h2><p>Know the limits of one agent and split correctly.</p><ul><li>Limits of one agent</li><li>Supervisor and specialists</li><li>Start with the simplest thing</li></ul></section>
-<section><h2>Day 2: Kinds of memory</h2><p>The agent remembers only what it needs, in the right place.</p><ul><li>Short-term memory: the conversation</li><li>Long-term memory: facts</li><li>Summary memory and pruning</li></ul></section>
-<section><h2>Day 3: Designing specialists</h2><p>Each specialist agent is clear, bounded and easy to test.</p><ul><li>The agent card</li><li>Structured output between agents</li><li>Different permissions</li></ul></section>
-<section><h2>Day 4: Cost and speed</h2><p>An agent team with reasonable cost and speed.</p><ul><li>Model routing</li><li>Step and time limits</li><li>Measure before improving</li></ul></section>
-<section><h2>Day 5: Observing agents</h2><p>Know what the agent did and why in any conversation.</p><ul><li>Intermediate steps</li><li>Agent failure patterns</li><li>Reviewing conversations</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>An agent team with memory, monitoring and controlled cost.</p></section>
+<section><h2>Day 1: When several agents?</h2><p>Know when one agent suffices and when you split: the tool definitions’ price in numbers, three shapes measured on the same questions, and a ladder to choose the simplest thing that works by.</p><ul><li>A tool’s price: what n8n does not show</li><li>Three shapes, the same questions</li><li>What is lost between two agents</li><li>The ladder: the simplest thing that works</li></ul></section>
+<section><h2>Day 2: Kinds of memory</h2><p>Give the agent the memory it needs and no more: a conversation window with its price, memory surviving a restart, facts from your tables, and knowing that the information being in the request does not guarantee its use.</p><ul><li>The window: how much it remembers, and how much you pay</li><li>Memory that stays: the database, and the session key</li><li>Facts: what you know is not left to the conversation</li><li>In the request, not used. And what is not kept</li></ul></section>
+<section><h2>Day 3: Designing specialists</h2><p>Design each specialist agent with a card: one role, what it knows and what it does not, inputs with a schema, an output that is not lost, and limits tried alone before joining it.</p><ul><li>The card: what it knows, and what it does not</li><li>The input: what is handed to the specialist</li><li>The output: what the orchestrator cannot lose</li><li>Limits for each specialist, and a test before joining</li></ul></section>
+<section><h2>Day 4: Cost and speed</h2><p>Compute what one message really costs, know where the time goes, use the levers lowering both, and set limits stopping the run before the invoice does.</p><ul><li>The equation: calls times tokens</li><li>Where the time goes</li><li>The levers: from the cheapest to the dearest</li><li>Limits stopping before the invoice</li></ul></section>
+<section><h2>Day 5: Observing agents</h2><p>See what the agent really does: what the green execution hides, where each trace lives in n8n, a trace table code checks, and few numbers watched every day.</p><ul><li>Green does not mean it answered</li><li>Where each trace lives</li><li>The trace table, and checks code writes</li><li>The day’s numbers, and what is alerted on</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of agents and memory, and build “the agent desk”: a message comes in, how it is handled being decided before any model is asked. Then test yourself. Week 34 opens at 70% or more.</p></section>
 <nav><a href="w32.html">Previous week</a> <a href="w34.html">Next week</a></nav>
 </main>
 </body>
