@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 21: Docker and a VPS · n8n automation</title>
-<meta name="description" content="Run n8n in production on your own server: choose between Cloud and self-hosted, understand Docker and docker compose, prepare a secure VPS, and publish n8n on a domain with HTTPS.">
+<meta name="description" content="Run n8n for production on a server you own: decide between Cloud and self-hosted with written reasons, run it in Docker with a fixed version and kept data, join it with Postgres in one compose file, prepare a secure server, and put it behind HTTPS, verifying from outside.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w21.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w21.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w21.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w21.html">
 <meta property="og:title" content="Week 21: Docker and a VPS · n8n automation">
-<meta property="og:description" content="Run n8n in production on your own server: choose between Cloud and self-hosted, understand Docker and docker compose, prepare a secure VPS, and publish n8n on a domain with HTTPS.">
+<meta property="og:description" content="Run n8n for production on a server you own: decide between Cloud and self-hosted with written reasons, run it in Docker with a fixed version and kept data, join it with Postgres in one compose file, prepare a secure server, and put it behind HTTPS, verifying from outside.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w21.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w21.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 21: Docker and a VPS</h1>
-<p>Run n8n in production on your own server: choose between Cloud and self-hosted, understand Docker and docker compose, prepare a secure VPS, and publish n8n on a domain with HTTPS.</p>
+<p>Run n8n for production on a server you own: decide between Cloud and self-hosted with written reasons, run it in Docker with a fixed version and kept data, join it with Postgres in one compose file, prepare a secure server, and put it behind HTTPS, verifying from outside.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=21">Start this week in the app</a></p>
-<section><h2>Day 1: Cloud or self-hosted</h2><p>Choose the right hosting for the client and size the server.</p><ul><li>The comparison</li><li>The licence</li><li>Server size</li></ul></section>
-<section><h2>Day 2: Docker basics</h2><p>Understand images, containers and volumes, and run n8n in Docker.</p><ul><li>Image and container</li><li>Volumes</li><li>docker run</li></ul></section>
-<section><h2>Day 3: docker compose</h2><p>Run n8n and Postgres together with one compose file.</p><ul><li>Why compose</li><li>YAML</li><li>.env and restart</li></ul></section>
-<section><h2>Day 4: Preparing the VPS</h2><p>Prepare a secure Linux server: SSH with a key, a non-root user, a firewall and a domain.</p><ul><li>SSH with a key</li><li>User and firewall</li><li>The domain</li></ul></section>
-<section><h2>Day 5: Reverse proxy and HTTPS</h2><p>Publish n8n on a domain with automatic HTTPS using Caddy, and set n8n's variables.</p><ul><li>The reverse proxy</li><li>Automatic HTTPS</li><li>n8n variables</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 22 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Cloud or self-hosted</h2><p>Choose how n8n runs in production with written reasons, know what you take on when you own the server, and size it from a measurement, not from a guess.</p><ul><li>Two ways of running n8n</li><li>What you take on when you own the server</li><li>The server’s size: measure, do not guess</li><li>Why your computer is no server, and how to decide</li></ul></section>
+<section><h2>Day 2: Docker basics</h2><p>Run n8n in a container with a fixed version, a local port and a volume keeping its data, read its log, and know what is lost and what stays when you delete it.</p><ul><li>An image and a container</li><li>docker run: the options and the ports</li><li>The volume: what stays after the container is deleted</li><li>Inside the container: exec and environment variables</li></ul></section>
+<section><h2>Day 3: docker compose</h2><p>Write one compose file running n8n and Postgres together, put the secrets in <code>.env</code> outside Git, and know by trial what stays after <code>down</code> and what <code>down -v</code> deletes.</p><ul><li>One file instead of long commands</li><li>n8n with Postgres</li><li>The secrets: <code>.env</code> outside Git</li><li>up, down, and coming back after a failure</li></ul></section>
+<section><h2>Day 4: Preparing the VPS</h2><p>Prepare a new Linux server for production: logging in with an SSH key, not a password, a user who is not root, a firewall opening three ports only, and a domain pointing at it.</p><ul><li>The new server and the first login</li><li>An SSH key instead of a password</li><li>A user who is not root, and closing the password</li><li>The firewall, Docker and the domain</li></ul></section>
+<section><h2>Day 5: A reverse proxy and HTTPS</h2><p>Put Caddy in front of n8n as the only public door, over HTTPS, set n8n’s variables so it knows its real address, and verify from outside that n8n is reached through it only.</p><ul><li>One public door</li><li>Caddy and a two-line file</li><li>n8n must know its address</li><li>Verifying from outside</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of Docker and the server, build a “pre-flight check” refusing the settings the lessons warned about, then test yourself. Week 22 opens at 70% or more.</p></section>
 <nav><a href="w20.html">Previous week</a> <a href="w22.html">Next week</a></nav>
 </main>
 </body>
