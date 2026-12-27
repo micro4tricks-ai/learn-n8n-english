@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 25: Design patterns and workflow architecture · n8n automation</title>
-<meta name="description" content="Stop building one giant workflow and design systems from small, clear parts: ready patterns, sub-workflows as services, settings in one place, queues between parts, and architecture documentation.">
+<meta name="description" content="Stop building one giant workflow and design a system of small, clear parts: named patterns, services behind contracts, settings in one place and state in a store fitting it, a queue between what must not wait, and a written map and decisions.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w25.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w25.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w25.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w25.html">
 <meta property="og:title" content="Week 25: Design patterns and workflow architecture · n8n automation">
-<meta property="og:description" content="Stop building one giant workflow and design systems from small, clear parts: ready patterns, sub-workflows as services, settings in one place, queues between parts, and architecture documentation.">
+<meta property="og:description" content="Stop building one giant workflow and design a system of small, clear parts: named patterns, services behind contracts, settings in one place and state in a store fitting it, a queue between what must not wait, and a written map and decisions.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w25.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w25.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 25: Design patterns and workflow architecture</h1>
-<p>Stop building one giant workflow and design systems from small, clear parts: ready patterns, sub-workflows as services, settings in one place, queues between parts, and architecture documentation.</p>
+<p>Stop building one giant workflow and design a system of small, clear parts: named patterns, services behind contracts, settings in one place and state in a store fitting it, a queue between what must not wait, and a written map and decisions.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=25">Start this week in the app</a></p>
-<section><h2>Day 1: The core patterns</h2><p>Know 5 patterns that repeat in every automation system and pick the right one.</p><ul><li>The pipeline</li><li>The router</li><li>Orchestrator and workers</li></ul></section>
-<section><h2>Day 2: Sub-workflows as services</h2><p>Build a library of sub-workflows callable from anywhere with a clear contract.</p><ul><li>A small service = a sub-workflow</li><li>Defined inputs</li><li>Versions without breaking</li></ul></section>
-<section><h2>Day 3: Configuration and state</h2><p>Move fixed values out of nodes and keep state between runs correctly.</p><ul><li>Settings in one place</li><li>State between runs</li><li>Feature flags</li></ul></section>
-<section><h2>Day 4: Queues and decoupling</h2><p>Receive quickly and process at your own pace, without losing anything if a part goes down.</p><ul><li>Receive → queue → process</li><li>A simple table-based queue</li><li>When you need a queue</li></ul></section>
-<section><h2>Day 5: Documenting the architecture</h2><p>Anyone (or you in 6 months) understands the system in 10 minutes.</p><ul><li>The system diagram</li><li>A page per workflow</li><li>Decision records (ADR)</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Combine patterns, services, settings, queues and documentation in one system.</p></section>
+<section><h2>Day 1: The core patterns</h2><p>Name the shapes you built in six months, knowing when each is used: a guard and a router at the entry, a pipeline and enrichment for data, and fan-out, fan-in and an orchestrator for size.</p><ul><li>Why the giant workflow fails</li><li>The entry patterns: the guard and the router</li><li>The data patterns: the pipeline and enrichment</li><li>The scale patterns: fan-out and fan-in, and the orchestrator</li></ul></section>
+<section><h2>Day 2: Sub-workflows as services</h2><p>Build a small workflow others call as a service is called: one job, an inputs contract, a fixed reply shape, a failure the caller knows what to do with, and a change not breaking whoever depends on it.</p><ul><li>A service: one job behind a contract</li><li>What really crosses the border</li><li>The reply and failure</li><li>Changing a service others depend on</li></ul></section>
+<section><h2>Day 3: Configuration and state</h2><p>Put every setting in one place, validating it before use, know where state is kept between executions and when it is lost, and change a setting without opening twenty nodes.</p><ul><li>Three kinds of values</li><li>Settings in one place</li><li>State: what survives between executions</li><li>On-off switches, and changing a setting safely</li></ul></section>
+<section><h2>Day 4: Queues and decoupling</h2><p>Split two parts so neither waits for the other: a queue between them you build as a table, two consumers not taking the same job, a stuck job returning to the line, and knowing what a queue asks of you in return.</p><ul><li>Why a part does not wait for the next one</li><li>The queue as a table</li><li>Two consumers not taking the same job</li><li>What a queue asks of you</li></ul></section>
+<section><h2>Day 5: Documenting the architecture</h2><p>Write a one-page map of your system that someone who did not build it understands, name every workflow by what it does, record why each big decision was taken, and make the documentation change with the system, not after it.</p><ul><li>The system’s map on one page</li><li>Names that say the job</li><li>Why the decision was taken</li><li>Documentation that does not rot</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of patterns and architecture, build “the order pipeline” with independent stages handing one envelope from one to the next, then test yourself. Week 26 opens at 70% or more.</p></section>
 <nav><a href="w24.html">Previous week</a> <a href="w26.html">Next week</a></nav>
 </main>
 </body>
