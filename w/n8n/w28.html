@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 28: الاختبار والإصدارات والبيئات ومشروع الشهر · أتمتة n8n</title>
-<meta name="description" content="تغيّر في نظام يعمل من دون خوف: اختبارات آلية للـ workflows، وكل تغيير في Git، وبيئة تجربة منفصلة عن الإنتاج، وخطة نشر ورجوع.">
+<title>الأسبوع 28: الاختبار والنسخ والبيئات، ومشروع الشهر · أتمتة n8n</title>
+<meta name="description" content="تغيّر نظاماً يعمل دون خوف: اختبارات آلية تقول ما انكسر، وكل تغيير في Git بسبب مكتوب، وبيئة تجربة تشبه الإنتاج، ونشر بقائمة وتحقق، ورجوع في دقيقة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w28.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w28.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w28.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w28.html">
-<meta property="og:title" content="الأسبوع 28: الاختبار والإصدارات والبيئات ومشروع الشهر · أتمتة n8n">
-<meta property="og:description" content="تغيّر في نظام يعمل من دون خوف: اختبارات آلية للـ workflows، وكل تغيير في Git، وبيئة تجربة منفصلة عن الإنتاج، وخطة نشر ورجوع.">
+<meta property="og:title" content="الأسبوع 28: الاختبار والنسخ والبيئات، ومشروع الشهر · أتمتة n8n">
+<meta property="og:description" content="تغيّر نظاماً يعمل دون خوف: اختبارات آلية تقول ما انكسر، وكل تغيير في Git بسبب مكتوب، وبيئة تجربة تشبه الإنتاج، ونشر بقائمة وتحقق، ورجوع في دقيقة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w28.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w28.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 28: الاختبار والإصدارات والبيئات ومشروع الشهر</h1>
-<p>تغيّر في نظام يعمل من دون خوف: اختبارات آلية للـ workflows، وكل تغيير في Git، وبيئة تجربة منفصلة عن الإنتاج، وخطة نشر ورجوع.</p>
+<h1>الأسبوع 28: الاختبار والنسخ والبيئات، ومشروع الشهر</h1>
+<p>تغيّر نظاماً يعمل دون خوف: اختبارات آلية تقول ما انكسر، وكل تغيير في Git بسبب مكتوب، وبيئة تجربة تشبه الإنتاج، ونشر بقائمة وتحقق، ورجوع في دقيقة.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=28">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: اختبار الـ workflows</h2><p>تعرف أن الـ workflow ما زال يعمل بشكل صحيح بعد أي تعديل، من دون أن تجرّب بيدك.</p><ul><li>fixtures: بيانات اختبار ثابتة</li><li>الـ sub-workflows يسهل اختبارها</li><li>test runner workflow</li></ul></section>
-<section><h2>اليوم 2: بيانات تجريبية وخدمات وهمية</h2><p>تختبر من دون أن ترسل بريداً حقيقياً أو تلمس بيانات العملاء.</p><ul><li>وضع التجربة (dry run)</li><li>خدمات وهمية</li><li>بيانات وهمية واقعية</li></ul></section>
-<section><h2>اليوم 3: الإصدارات في Git</h2><p>كل تغيير مسجَّل ومفهوم، ويمكنك الرجوع إلى أي نسخة.</p><ul><li>سجل الـ workflow وGit</li><li>diff مقروء</li><li>tags للإصدارات</li></ul></section>
-<section><h2>اليوم 4: البيئات: تطوير وتجربة وإنتاج</h2><p>تجرّب في مكان آمن وتنقل إلى الإنتاج بخطوات واضحة.</p><ul><li>3 بيئات</li><li>الترقية من بيئة لبيئة</li><li>تطابق البيئات</li></ul></section>
-<section><h2>اليوم 5: النشر والرجوع</h2><p>تنشر بخطة، وتعرف كيف ترجع في دقيقة إذا تعطّل شيء.</p><ul><li>checklist قبل النشر</li><li>بعد النشر: smoke test والمراقبة</li><li>خطة الرجوع</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر السابع ومشروعه</h2><p>تجمع معمارية الشهر كله في نظام إنتاج حقيقي.</p></section>
+<section><h2>اليوم 1: اختبار الـ Workflows</h2><p>تعرف بعد أي تعديل أن الـ Workflow ما زال يعمل، دون أن تجرّبه بيدك: تكتب حالات اختبار تصطاد الأخطاء فعلاً، وتبني مشغّلاً يشغّلها كلها في ثانية ويقول لك ما انكسر.</p><ul><li>ما الاختبار، ولماذا آلي</li><li>الحالات: ما الذي يصطاد الخطأ</li><li>مشغّل اختبارات في n8n</li><li>اختبار يُوثق به</li></ul></section>
+<section><h2>اليوم 2: بيانات تجريبية وخدمات وهمية</h2><p>تختبر دون أن ترسل إيميلاً حقيقياً أو تمس بيانات عميل: تصنع بيانات اختبار آمنة، وتبني خدمة وهمية تجيب كالحقيقية وتتعطل حين تطلب، وتجعل الـ Workflow يعرف أيهما يستدعي دون أن تعدّله.</p><ul><li>لماذا لا تختبر على الحقيقي</li><li>بيانات الاختبار، والبيانات المثبّتة</li><li>خدمة وهمية تبنيها Workflow</li><li>كيف يعرف الـ Workflow أيهما يستدعي</li></ul></section>
+<section><h2>اليوم 3: النسخ في Git</h2><p>كل تغيير مسجَّل ومفهوم، وترجع إلى أي نسخة: تعرف ما يدخل المستودع وما لا يدخله، وتصدّر بشكل يُقرأ فرقه، وتستخدم الفروع والوسوم والتراجع، وتعرف الفرق بين نسخ n8n ونسخ Git.</p><ul><li>ما الذي يدخل المستودع</li><li>تصدير يُقرأ فرقه</li><li>الفروع والوسوم والتراجع</li><li>نسخ n8n ونسخ Git</li></ul></section>
+<section><h2>اليوم 4: البيئات: تطوير وتجربة وإنتاج</h2><p>تجرّب في مكان آمن وتنقل إلى الإنتاج بخطوات واضحة: تعرف لماذا أكثر من بيئة، وما الذي يجب أن يتطابق بينها وما الذي يجب أن يختلف، وتبني بيئتين على جهاز واحد، وترقّي الملف نفسه من واحدة إلى التي بعدها.</p><ul><li>لماذا أكثر من بيئة</li><li>ما يتطابق وما يختلف</li><li>بيئتان على جهاز واحد</li><li>الترقية: الملف نفسه، من بيئة إلى التي بعدها</li></ul></section>
+<section><h2>اليوم 5: النشر والرجوع</h2><p>تنشر بخطة لا بذاكرة، وترجع في دقيقة إن انكسر شيء: تعرف ما يحدث فعلاً في ثواني النشر، وتتحقق بسؤال الـ Workflow نفسه لا بالافتراض، وتجهّز طريق الرجوع قبل أن تحتاجه.</p><ul><li>خطة النشر: قائمة لا ذاكرة</li><li>ما يحدث فعلاً في ثواني النشر</li><li>التحقق: اسأل الـ Workflow نفسه</li><li>الرجوع في دقيقة</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر السابع والاختبار</h2><p>تراجع أسبوع الاختبار والنسخ والبيئات، وتبني مشروع الشهر السابع «بوابة النشر»: تُسأل قبل النشر هل يخرج الوسم، وبعده هل يبقى أم يُرجع عنه. ثم تختبر نفسك. الأسبوع 29 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w27.html">الأسبوع السابق</a> <a href="w29.html">الأسبوع التالي</a></nav>
 </main>
 </body>
