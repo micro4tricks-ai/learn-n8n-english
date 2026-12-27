@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 31: WhatsApp, email and messaging at scale · n8n automation</title>
-<meta name="description" content="Send thousands of messages without being blocked or landing in spam: approved WhatsApp templates, sending in batches, email authentication (SPF/DKIM/DMARC), incoming messages and their statuses, and consent and unsubscribing.">
+<meta name="description" content="Send thousands of messages with no ban and no nuisance: WhatsApp’s official rules, sending in batches from a queue, authenticated mail whose bounces are read, incoming messages and statuses that are followed, and consent and unsubscribing that are respected.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w31.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w31.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w31.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w31.html">
 <meta property="og:title" content="Week 31: WhatsApp, email and messaging at scale · n8n automation">
-<meta property="og:description" content="Send thousands of messages without being blocked or landing in spam: approved WhatsApp templates, sending in batches, email authentication (SPF/DKIM/DMARC), incoming messages and their statuses, and consent and unsubscribing.">
+<meta property="og:description" content="Send thousands of messages with no ban and no nuisance: WhatsApp’s official rules, sending in batches from a queue, authenticated mail whose bounces are read, incoming messages and statuses that are followed, and consent and unsubscribing that are respected.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w31.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w31.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 31: WhatsApp, email and messaging at scale</h1>
-<p>Send thousands of messages without being blocked or landing in spam: approved WhatsApp templates, sending in batches, email authentication (SPF/DKIM/DMARC), incoming messages and their statuses, and consent and unsubscribing.</p>
+<p>Send thousands of messages with no ban and no nuisance: WhatsApp’s official rules, sending in batches from a queue, authenticated mail whose bounces are read, incoming messages and statuses that are followed, and consent and unsubscribing that are respected.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=31">Start this week in the app</a></p>
-<section><h2>Day 1: The WhatsApp Business Cloud API</h2><p>Understand WhatsApp’s official rules before sending your first message.</p><ul><li>The basic setup</li><li>Templates and the 24-hour window</li><li>Number quality and limits</li></ul></section>
-<section><h2>Day 2: Bulk sending safely</h2><p>Reach thousands of people in orderly batches without annoying them.</p><ul><li>The sending queue</li><li>Personalising with variables</li><li>Quiet hours</li></ul></section>
-<section><h2>Day 3: Email that arrives</h2><p>Your emails reach the inbox, not spam.</p><ul><li>SPF, DKIM and DMARC</li><li>The right sending service</li><li>Bounces and one-click unsubscribe</li></ul></section>
-<section><h2>Day 4: Incoming messages and statuses</h2><p>Reply to customers systematically, and know what happened to every message.</p><ul><li>The messages and statuses webhook</li><li>Conversation state</li><li>Handing over to a person</li></ul></section>
-<section><h2>Day 5: Consent, the law and unsubscribing</h2><p>Message only people who agreed, and respect anyone who wants to stop.</p><ul><li>The consent record</li><li>Stop words and the suppression list</li><li>Frequency caps and the law</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A respectful, safe messaging platform at scale.</p></section>
+<section><h2>Day 1: The WhatsApp Business Cloud API</h2><p>Understand WhatsApp’s official rules before sending your first message: the official road, permission, the 24-hour window, templates, and what n8n’s nodes offer.</p><ul><li>The official road, and what we did not try</li><li>Three rules before the first message</li><li>n8n’s two nodes: what they give</li><li>The number and the text: what spoils a right message</li></ul></section>
+<section><h2>Day 2: Bulk sending safely</h2><p>Reach thousands of people in orderly batches with no repeating: the campaign being rows in a queue, the sending being batches with a pause between them, two workers not taking the same message, and every result being read.</p><ul><li>A campaign is rows, not a loop</li><li>Batches with a pause between them</li><li>Two workers, and no message twice</li><li>Read what came back: a success may hide a refusal</li></ul></section>
+<section><h2>Day 3: Email that arrives</h2><p>Your emails reach the inbox, not spam: you know what n8n really sends, read SPF, DKIM and DMARC, act on every bounce, and know the Send Email node’s limits.</p><ul><li>What really leaves n8n</li><li>SPF, DKIM and DMARC: who may send in your name?</li><li>Bounces: which refusal is retried, and which is buried</li><li>What the Send Email node does not do</li></ul></section>
+<section><h2>Day 4: Incoming messages and statuses</h2><p>Reply to customers systematically, and know what happened to every message: statuses not going backwards, one entry for everything incoming, the word “stop” before everything, and honest campaign numbers.</p><ul><li>A message’s statuses: forward only</li><li>One entry for everything incoming</li><li>Routing: “stop” first</li><li>The campaign’s numbers: what they say and what they do not</li></ul></section>
+<section><h2>Day 5: Consent, the law and unsubscribing</h2><p>Message only people who agreed, and respect anyone who wants to stop: consent kept with its proof, one suppression list before every send, a signed unsubscribe link, quiet hours, and a frequency cap.</p><ul><li>Consent is a record, not a tick box</li><li>The suppression list: one, and before every send</li><li>The unsubscribe link: one press, and signed</li><li>Time and frequency: quiet hours and the week’s cap</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of messaging, and build “the message desk”: a sending request comes in, has its address normalised, passes the gate, has its kind chosen, and has one decision taken on it. Then test yourself. Week 32 opens at 70% or more.</p></section>
 <nav><a href="w30.html">Previous week</a> <a href="w32.html">Next week</a></nav>
 </main>
 </body>
