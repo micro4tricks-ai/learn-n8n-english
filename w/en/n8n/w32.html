@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 32: Documents, OCR and the month project · n8n automation</title>
-<meta name="description" content="Turn piles of paper and PDFs into data: receive documents, classify them, read scanned ones, extract fields with a vision model, have a person review what is uncertain, and generate, sign and archive new documents.">
+<meta name="description" content="Turn piles of paper and PDFs into data that is trusted: receive documents and stop their duplicates, tell the text one from the scanned, extract the fields with a model rules verify, have a person review what you do not trust, and generate and archive your own documents.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w32.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w32.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w32.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w32.html">
 <meta property="og:title" content="Week 32: Documents, OCR and the month project · n8n automation">
-<meta property="og:description" content="Turn piles of paper and PDFs into data: receive documents, classify them, read scanned ones, extract fields with a vision model, have a person review what is uncertain, and generate, sign and archive new documents.">
+<meta property="og:description" content="Turn piles of paper and PDFs into data that is trusted: receive documents and stop their duplicates, tell the text one from the scanned, extract the fields with a model rules verify, have a person review what you do not trust, and generate and archive your own documents.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w32.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w32.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 32: Documents, OCR and the month project</h1>
-<p>Turn piles of paper and PDFs into data: receive documents, classify them, read scanned ones, extract fields with a vision model, have a person review what is uncertain, and generate, sign and archive new documents.</p>
+<p>Turn piles of paper and PDFs into data that is trusted: receive documents and stop their duplicates, tell the text one from the scanned, extract the fields with a model rules verify, have a person review what you do not trust, and generate and archive your own documents.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=32">Start this week in the app</a></p>
-<section><h2>Day 1: The document pipeline</h2><p>Design a fixed path for any document from arrival to storage.</p><ul><li>Six steps</li><li>Classify first</li><li>Always keep the original</li></ul></section>
-<section><h2>Day 2: Text PDF or scanned?</h2><p>Read both, and know when you need OCR.</p><ul><li>The difference</li><li>OCR options</li><li>Image quality</li></ul></section>
-<section><h2>Day 3: Extraction with a vision model</h2><p>Get accurate fields in a fixed shape and check them with rules.</p><ul><li>A schema per type</li><li>Validation rules</li><li>A confidence score</li></ul></section>
-<section><h2>Day 4: Human review</h2><p>A person quickly reviews what is uncertain, and their corrections improve the system.</p><ul><li>The review queue</li><li>Corrections = learning data</li><li>The audit trail</li></ul></section>
-<section><h2>Day 5: Generating and signing documents</h2><p>Create contract and invoice PDFs from templates, get them e-signed, and archive them.</p><ul><li>HTML template → PDF</li><li>E-signatures</li><li>How long to keep</li></ul></section>
-<section><h2>Day 6: Month 8 review and project</h2><p>Real business systems: sales, commerce, messaging and documents.</p></section>
+<section><h2>Day 1: The document pipeline</h2><p>Design a fixed path for any document from arrival to storage: intake with conditions, a fingerprint of the bytes, two keys against duplicates, and a status moving once.</p><ul><li>One path for every document</li><li>Intake: what really arrives</li><li>The fingerprint, and a node eating the file</li><li>Two keys against duplicates</li></ul></section>
+<section><h2>Day 2: Text PDF or scanned?</h2><p>Read both, and know when you need OCR: what the reading node gives for each kind, how you detect a scanned page, and what makes reading fail.</p><ul><li>Two kinds under one extension</li><li>The scanned one gives no error: it gives nothing</li><li>OCR: what it is, and what we did not try</li><li>What makes reading fail: four cases we measured</li></ul></section>
+<section><h2>Day 3: Extraction with a model</h2><p>Get accurate fields in a fixed shape and check them with rules: a contract for the fields, a model that copies and does not compute, rules checking every answer, and an empty text never reaching the model.</p><ul><li>A contract for the fields, and a model that copies</li><li>The rules check the model</li><li>The empty text: the model invents</li><li>Vision models, and what we did not try</li></ul></section>
+<section><h2>Day 4: Human review</h2><p>A person quickly reviews what is uncertain, and their corrections improve the system: what goes to them and why, what they see in the task, a path waiting for their decision, and corrections kept as data.</p><ul><li>What goes to a person</li><li>The task: what the reviewer sees</li><li>A path waiting for a person’s decision</li><li>A correction is data: where the system is weak</li></ul></section>
+<section><h2>Day 5: Generating and signing documents</h2><p>Create contracts and invoices from templates, know what turning them into a PDF and signing them needs, and archive them: a template filled safely, a file with a fingerprint, and an archive answering ten years later.</p><ul><li>The template is filled, the values escaped</li><li>From HTML to a file, and to a PDF</li><li>The fingerprint and the signature: two things</li><li>The archive: a name, a fingerprint, and a span</li></ul></section>
+<section><h2>Day 6: Month 8 review and project</h2><p>Review the four business systems: sales, commerce, messaging and documents. Build “the paid-order desk” joining them in one entry. Then test yourself. Week 33 opens at 70% or more.</p></section>
 <nav><a href="w31.html">Previous week</a> <a href="w33.html">Next week</a></nav>
 </main>
 </body>
