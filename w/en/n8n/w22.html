@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 22: Security and backups · n8n automation</title>
-<meta name="description" content="Secure a client's n8n server as if it held bank data: users and permissions, secrets, dangerous nodes, backups whose restore has been tested, updates without disasters, and privacy.">
+<meta name="description" content="Secure an n8n instance you own and prove it can be brought back: close its doors and read its security report, manage keys with the least power and rotate them without downtime, take a full copy and really restore it, update with a real way back, and keep the least needed of people’s data.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w22.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w22.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w22.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w22.html">
 <meta property="og:title" content="Week 22: Security and backups · n8n automation">
-<meta property="og:description" content="Secure a client's n8n server as if it held bank data: users and permissions, secrets, dangerous nodes, backups whose restore has been tested, updates without disasters, and privacy.">
+<meta property="og:description" content="Secure an n8n instance you own and prove it can be brought back: close its doors and read its security report, manage keys with the least power and rotate them without downtime, take a full copy and really restore it, update with a real way back, and keep the least needed of people’s data.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w22.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w22.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 22: Security and backups</h1>
-<p>Secure a client's n8n server as if it held bank data: users and permissions, secrets, dangerous nodes, backups whose restore has been tested, updates without disasters, and privacy.</p>
+<p>Secure an n8n instance you own and prove it can be brought back: close its doors and read its security report, manage keys with the least power and rotate them without downtime, take a full copy and really restore it, update with a real way back, and keep the least needed of people’s data.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=22">Start this week in the app</a></p>
-<section><h2>Day 1: Securing n8n itself</h2><p>Lock down the risky parts of n8n and set up users.</p><ul><li>Users</li><li>Dangerous nodes</li><li>The security audit</li></ul></section>
-<section><h2>Day 2: Secrets and credentials</h2><p>Manage secrets properly: limited sharing, regular rotation and least-privilege keys.</p><ul><li>Sharing credentials</li><li>Least-privilege keys</li><li>Rotation and leaks</li></ul></section>
-<section><h2>Day 3: Backups</h2><p>Make complete backups and actually test the restore.</p><ul><li>What to back up</li><li>Exporting workflows</li><li>The 3-2-1 rule</li></ul></section>
-<section><h2>Day 4: Updates</h2><p>Update n8n safely: read the release notes, test on staging, and be able to roll back.</p><ul><li>Read before you update</li><li>Pin the version</li><li>Staging and rollback</li></ul></section>
-<section><h2>Day 5: Privacy and data retention</h2><p>Handle personal data responsibly: don't keep more than needed, delete old data, and protect logs.</p><ul><li>Personal data</li><li>Executions contain data</li><li>Logs and alerts</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 23 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Securing n8n itself</h2><p>Know an n8n instance’s doors and close the ones not needed: an account per person, an <code>n8n audit</code> report you read and act on, dangerous nodes switched off, and Webhooks accepting no request without a key.</p><ul><li>The instance’s four doors</li><li><code>n8n audit</code>: a report you read and act on</li><li>The dangerous nodes and the environment variables</li><li>The Webhooks and the public API</li></ul></section>
+<section><h2>Day 2: Secrets and credentials</h2><p>Know how n8n keeps a credential and what an export reveals, give every key the least power that is enough, and rotate a key without the service stopping.</p><ul><li>How n8n keeps a credential</li><li>An export: encrypted or in the clear</li><li>The least power that is enough</li><li>Rotating a key without downtime</li></ul></section>
+<section><h2>Day 3: Backups</h2><p>Take a full copy of an n8n instance (the database, the key and the settings files), really restore it somewhere else, and set a schedule and a copy off the server.</p><ul><li>Three things are the whole instance</li><li>The database copy: pg_dump</li><li>Restoring: a copy never tried is no copy</li><li>The schedule and the copy off the server</li></ul></section>
+<section><h2>Day 4: Updates</h2><p>Update n8n with no surprises: read what changed, try on a copy of production’s data, take a copy before upgrading, and know the real way back.</p><ul><li>Why update, and what to read before</li><li>Try on a copy of production first</li><li>The upgrade itself</li><li>The real way back</li></ul></section>
+<section><h2>Day 5: Privacy and keeping data</h2><p>Know where personal data rests in an n8n instance, make a workflow take and keep the least needed, set how long executions stay, and answer a deletion request with written steps.</p><ul><li>Where data rests</li><li>What an execution stores</li><li>Take less, keep less, for a shorter time</li><li>A deletion request</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of security and backups, build the “backup watcher” alerting you before you need a copy and find none, then test yourself. Week 23 opens at 70% or more.</p></section>
 <nav><a href="w21.html">Previous week</a> <a href="w23.html">Next week</a></nav>
 </main>
 </body>
