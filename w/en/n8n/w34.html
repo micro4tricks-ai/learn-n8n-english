@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 34: AI evaluation and guardrails · n8n automation</title>
-<meta name="description" content="Prove with numbers that your AI system works, know if a change broke it, and put guardrails before and after the model that block dangerous inputs and wrong replies.">
+<meta name="description" content="Replace “it seems to work” with a measurement: a set of cases, metrics whose limits you know, and a calibrated judge by a model. Then put a gate before the model and a gate after it, knowing by measurement what each catches and what slips past it.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w34.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w34.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w34.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w34.html">
 <meta property="og:title" content="Week 34: AI evaluation and guardrails · n8n automation">
-<meta property="og:description" content="Prove with numbers that your AI system works, know if a change broke it, and put guardrails before and after the model that block dangerous inputs and wrong replies.">
+<meta property="og:description" content="Replace “it seems to work” with a measurement: a set of cases, metrics whose limits you know, and a calibrated judge by a model. Then put a gate before the model and a gate after it, knowing by measurement what each catches and what slips past it.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w34.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w34.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 34: AI evaluation and guardrails</h1>
-<p>Prove with numbers that your AI system works, know if a change broke it, and put guardrails before and after the model that block dangerous inputs and wrong replies.</p>
+<p>Replace “it seems to work” with a measurement: a set of cases, metrics whose limits you know, and a calibrated judge by a model. Then put a gate before the model and a gate after it, knowing by measurement what each catches and what slips past it.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=34">Start this week in the app</a></p>
-<section><h2>Day 1: Why evaluate?</h2><p>Build a test set and metrics for an AI system.</p><ul><li>«Looks good» is not evaluation</li><li>The metric depends on the task</li><li>The baseline</li></ul></section>
-<section><h2>Day 2: Evaluation inside n8n</h2><p>Run evaluations in n8n itself and compare versions.</p><ul><li>An evaluation workflow</li><li>Run the evaluation on every change</li><li>Comparing models</li></ul></section>
-<section><h2>Day 3: A model as judge (LLM-as-judge)</h2><p>Score free-text replies with a trustworthy judge model.</p><ul><li>A clear rubric</li><li>Calibrating the judge</li><li>Judge pitfalls</li></ul></section>
-<section><h2>Day 4: Guardrails before the model</h2><p>Filter dangerous and sensitive inputs before they reach the model.</p><ul><li>Personal data</li><li>Prompt injection and jailbreaks</li><li>Topic and length limits</li></ul></section>
-<section><h2>Day 5: Guardrails after the model</h2><p>A reply reaches the customer only if it is correct and safe.</p><ul><li>Checking the format</li><li>Policy checks</li><li>Groundedness</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A measured and protected AI system.</p></section>
+<section><h2>Day 1: Why evaluate?</h2><p>Replace “it seems to work” with a measurement: a fixed set of cases, a definition of what “right” means that code can check, and comparing two runs revealing what broke.</p><ul><li>“It seems to work” is no measurement</li><li>The set of cases</li><li>What is “right”? Three metrics we measured</li><li>Two runs: what was fixed and what broke</li></ul></section>
+<section><h2>Day 2: Evaluation inside n8n</h2><p>Build the evaluation into the workflow itself: a trigger running it on the set of cases, metrics written as numbers on each case, and a guard preventing the evaluation from touching the real world.</p><ul><li>A second trigger for the same workflow</li><li>The evaluation does not touch the world</li><li>The metrics: fields on the item</li><li>The set inside n8n, and what did not work with us</li></ul></section>
+<section><h2>Day 3: A model as judge (LLM-as-judge)</h2><p>Use a model to judge a model’s answers, knowing its limits: what our judge got right and wrong, its biases we measured, and how you calibrate it against people’s judgments before trusting it.</p><ul><li>A judge by a model: what it is, and what it costs</li><li>What our judge got right, and what it got wrong</li><li>Biases we measured</li><li>Calibration: a judge measured against people’s judgments</li></ul></section>
+<section><h2>Day 4: Guardrails before the model</h2><p>Stop what must not reach the model: know what the Guardrails node catches and what slips past it by measurement, build an input gate in code, and know that the guardrail alone is not the defence.</p><ul><li>Three things that do not enter</li><li>Sanitize: what was masked, and what slipped</li><li>Classify: keywords, then a model guarding a model</li><li>The guardrail is not the defence: five layers</li></ul></section>
+<section><h2>Day 5: Guardrails after the model</h2><p>Check what leaves before the customer sees it: every number and date having a source, no promise nobody made, no instructions and no data leaking, and a fixed answer when the answer is stopped.</p><ul><li>The last door before the customer</li><li>Every number has a source</li><li>Promises and leaks: what is not said</li><li>When the answer is stopped</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of evaluation and guardrails, and build “the guard desk”: a gate before the model and a gate after it, with one decision between them. Then test yourself. Week 35 opens at 70% or more.</p></section>
 <nav><a href="w33.html">Previous week</a> <a href="w35.html">Next week</a></nav>
 </main>
 </body>
