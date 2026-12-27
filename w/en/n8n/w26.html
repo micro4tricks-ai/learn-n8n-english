@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 26: Advanced data: binary, merging and aggregation · n8n automation</title>
-<meta name="description" content="Handle files (binary) confidently and convert them, merge sources with complex conditions, and group and summarise thousands of rows without running out of memory.">
+<title>Week 26: Advanced data: files, merging and aggregation · n8n automation</title>
+<meta name="description" content="Deal with data as it comes in reality: files losing their types, keys not matching, sums hiding what fell, and tables bigger than memory. At every border you count what went in and what came out, stating what you left out.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w26.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w26.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w26.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w26.html">
-<meta property="og:title" content="Week 26: Advanced data: binary, merging and aggregation · n8n automation">
-<meta property="og:description" content="Handle files (binary) confidently and convert them, merge sources with complex conditions, and group and summarise thousands of rows without running out of memory.">
+<meta property="og:title" content="Week 26: Advanced data: files, merging and aggregation · n8n automation">
+<meta property="og:description" content="Deal with data as it comes in reality: files losing their types, keys not matching, sums hiding what fell, and tables bigger than memory. At every border you count what went in and what came out, stating what you left out.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w26.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w26.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 26: Advanced data: binary, merging and aggregation</h1>
-<p>Handle files (binary) confidently and convert them, merge sources with complex conditions, and group and summarise thousands of rows without running out of memory.</p>
+<h1>Week 26: Advanced data: files, merging and aggregation</h1>
+<p>Deal with data as it comes in reality: files losing their types, keys not matching, sums hiding what fell, and tables bigger than memory. At every border you count what went in and what came out, stating what you left out.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=26">Start this week in the app</a></p>
-<section><h2>Day 1: Binary data from the inside</h2><p>Understand how n8n stores files and control them.</p><ul><li>An item = json + binary</li><li>The property name must match</li><li>Memory or disk</li></ul></section>
-<section><h2>Day 2: Converting files</h2><p>Read CSV, Excel and PDF into items, and turn items back into files.</p><ul><li>Extract From File</li><li>Convert to File</li><li>Binary in a Code node</li></ul></section>
-<section><h2>Day 3: Advanced Merge</h2><p>Merge two sources on several keys and know what to do with non-matches.</p><ul><li>Output types when combining by matching fields</li><li>More than one key</li><li>Duplicates in matching</li></ul></section>
-<section><h2>Day 4: Aggregating and summarising</h2><p>Turn thousands of rows into clear numbers with nodes, no code.</p><ul><li>Summarize = Group By</li><li>Aggregate: everything in one item</li><li>A report without code</li></ul></section>
-<section><h2>Day 5: Big data without running out of memory</h2><p>Process tens of thousands of rows safely.</p><ul><li>Why memory runs out</li><li>Batches in sub-workflows</li><li>Lighten the execution log</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A complete data system: incoming files, merging, summarising and outgoing files.</p></section>
+<section><h2>Day 1: Binary data from the inside</h2><p>Know what a file on an item really is, where its bytes live, read them in code the right way, and work out what files cost in disk and memory.</p><ul><li>A file on an item: a description, not the content</li><li>Where the bytes live</li><li>Reading the bytes in code</li><li>What files cost</li></ul></section>
+<section><h2>Day 2: Converting files</h2><p>Turn data into a file and bring it back from it without losing anything you do not know of: know what is lost on the way, set CSV’s details, and give the values their types back, validating them.</p><ul><li>There and back: what is lost on the way</li><li>CSV’s details</li><li>Other forms of file</li><li>Giving the types back, and validating</li></ul></section>
+<section><h2>Day 3: Advanced Merge</h2><p>Choose the merge mode from one question, know by the numbers what each kind of join keeps and drops, prevent a key that silently does not match or multiplies rows, and write the merge as SQL when that becomes clearer.</p><ul><li>One question chooses the mode</li><li>Joining by a key: what stays and what falls</li><li>The key that does not match, and the key that multiplies</li><li>Merging with SQL, and when not to merge in n8n</li></ul></section>
+<section><h2>Day 4: Aggregating and summarising</h2><p>Turn many items into a few numbers that can be relied on: use Summarize knowing where it fools you, gather items into a list when needed, and build a summary saying what it left out.</p><ul><li>From many items to a few numbers</li><li>Summarize: what it gives and where it fools</li><li>Gathering items into a list, and removing repeats</li><li>A summary that can be relied on</li></ul></section>
+<section><h2>Day 5: Big data without running out of memory</h2><p>Process a million rows without n8n falling: know by the numbers what fills memory, carry less, split the work into pieces returning a summary, and set a ceiling and a plan for every big job.</p><ul><li>What fills memory</li><li>Carry less</li><li>Pieces: a Loop does not free memory, a sub-workflow does</li><li>A ceiling and a plan for every big job</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of advanced data, and build “the sales rollup”: a guard, then a join by a unified key, then an aggregation by city reconciling its numbers before handing them on, then test yourself. Week 27 opens at 70% or more.</p></section>
 <nav><a href="w25.html">Previous week</a> <a href="w27.html">Next week</a></nav>
 </main>
 </body>

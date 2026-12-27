@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 26: بيانات متقدمة: الملفات والدمج والتجميع · أتمتة n8n</title>
-<meta name="description" content="تتعامل بثقة مع الملفات (binary) وتحوّلها، وتدمج المصادر بشروط معقدة، وتجمّع وتلخّص آلاف الصفوف من دون أن تنفد الذاكرة.">
+<meta name="description" content="تتعامل مع البيانات كما تأتي في الحقيقة: ملفات تفقد أنواعها، ومفاتيح لا تتطابق، ومجاميع تُخفي ما سقط، وجداول أكبر من الذاكرة. وعند كل حد تعدّ ما دخل وما خرج، وتذكر ما استبعدته.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w26.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w26.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w26.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w26.html">
 <meta property="og:title" content="الأسبوع 26: بيانات متقدمة: الملفات والدمج والتجميع · أتمتة n8n">
-<meta property="og:description" content="تتعامل بثقة مع الملفات (binary) وتحوّلها، وتدمج المصادر بشروط معقدة، وتجمّع وتلخّص آلاف الصفوف من دون أن تنفد الذاكرة.">
+<meta property="og:description" content="تتعامل مع البيانات كما تأتي في الحقيقة: ملفات تفقد أنواعها، ومفاتيح لا تتطابق، ومجاميع تُخفي ما سقط، وجداول أكبر من الذاكرة. وعند كل حد تعدّ ما دخل وما خرج، وتذكر ما استبعدته.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w26.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w26.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 26: بيانات متقدمة: الملفات والدمج والتجميع</h1>
-<p>تتعامل بثقة مع الملفات (binary) وتحوّلها، وتدمج المصادر بشروط معقدة، وتجمّع وتلخّص آلاف الصفوف من دون أن تنفد الذاكرة.</p>
+<p>تتعامل مع البيانات كما تأتي في الحقيقة: ملفات تفقد أنواعها، ومفاتيح لا تتطابق، ومجاميع تُخفي ما سقط، وجداول أكبر من الذاكرة. وعند كل حد تعدّ ما دخل وما خرج، وتذكر ما استبعدته.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=26">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ binary من الداخل</h2><p>تفهم كيف يخزّن n8n الملفات وتتحكم فيها.</p><ul><li>العنصر = json + binary</li><li>اسم الخاصية يجب أن يطابق</li><li>الذاكرة أم القرص</li></ul></section>
-<section><h2>اليوم 2: تحويل الملفات</h2><p>تقرأ CSV وExcel وPDF إلى عناصر، وتحوّل العناصر إلى ملفات.</p><ul><li>Extract From File</li><li>Convert to File</li><li>binary في Code node</li></ul></section>
-<section><h2>اليوم 3: Merge المتقدم</h2><p>تدمج مصدرين بمفاتيح متعددة وتعرف ماذا تفعل بما ليس له مقابل.</p><ul><li>أنواع الخرج في Combine by matching fields</li><li>أكثر من مفتاح</li><li>التكرار في المطابقة</li></ul></section>
-<section><h2>اليوم 4: التجميع والتلخيص</h2><p>تحوّل آلاف الصفوف إلى أرقام مفهومة بنودز من دون كود.</p><ul><li>Summarize = Group By</li><li>Aggregate: الكل في عنصر واحد</li><li>تقرير من دون كود</li></ul></section>
-<section><h2>اليوم 5: بيانات كبيرة من دون أن تنفد الذاكرة</h2><p>تعالج عشرات الآلاف من الصفوف بأمان.</p><ul><li>لماذا تنفد الذاكرة</li><li>دفعات في sub-workflows</li><li>خفّف سجل التنفيذ</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>نظام بيانات كامل: ملفات داخلة، ودمج، وتلخيص، وملفات خارجة.</p></section>
+<section><h2>اليوم 1: الـ binary من الداخل</h2><p>تعرف ما هو الملف على الـ item فعلاً، وأين تسكن بايتاته، وتقرؤها في الكود بالطريقة الصحيحة، وتحسب ما تكلّفه الملفات من قرص وذاكرة.</p><ul><li>الملف على الـ item: وصف، لا محتوى</li><li>أين تسكن البايتات</li><li>قراءة البايتات في الكود</li><li>ما تكلّفه الملفات</li></ul></section>
+<section><h2>اليوم 2: تحويل الملفات</h2><p>تحوّل البيانات إلى ملف وتعيدها منه دون أن تفقد شيئاً لا تعرفه: تعرف ما يضيع في الطريق، وتضبط تفاصيل CSV، وتعيد للقيم أنواعها وتتحقق منها.</p><ul><li>الذهاب والعودة: ما يضيع في الطريق</li><li>تفاصيل CSV</li><li>أشكال أخرى من الملفات</li><li>إعادة الأنواع والتحقق</li></ul></section>
+<section><h2>اليوم 3: Merge المتقدم</h2><p>تختار وضع الدمج من سؤال واحد، وتعرف بالأرقام ما يُبقيه كل نوع ربط وما يُسقطه، وتمنع مفتاحاً لا يطابق بصمت أو يضاعف الصفوف، وتكتب الدمج SQL حين يصير أوضح.</p><ul><li>سؤال واحد يختار الوضع</li><li>الربط بمفتاح: ما يبقى وما يسقط</li><li>المفتاح الذي لا يطابق، والمفتاح الذي يضاعف</li><li>الدمج بـ SQL، ومتى لا تدمج في n8n</li></ul></section>
+<section><h2>اليوم 4: التجميع والتلخيص</h2><p>تحوّل عناصر كثيرة إلى أرقام قليلة يُعتمد عليها: تستخدم Summarize وتعرف أين يخدعك، وتجمع العناصر في قائمة حين يلزم، وتبني ملخصاً يقول ما استبعده.</p><ul><li>من عناصر كثيرة إلى أرقام قليلة</li><li>Summarize: ما تعطيه وأين تخدع</li><li>جمع العناصر في قائمة، وحذف المكرر</li><li>ملخص يُعتمد عليه</li></ul></section>
+<section><h2>اليوم 5: بيانات كبيرة دون أن تمتلئ الذاكرة</h2><p>تعالج مليون صف دون أن يسقط n8n: تعرف بالأرقام ما الذي يملأ الذاكرة، وتحمل أقل، وتقسّم العمل إلى قطع تعيد ملخصاً، وتضع لكل عمل كبير سقفاً وخطة.</p><ul><li>ما الذي يملأ الذاكرة</li><li>احمل أقل</li><li>القطع: Loop لا يحرر الذاكرة، والـ sub-workflow يحررها</li><li>سقف وخطة لكل عمل كبير</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تراجع أسبوع البيانات المتقدمة، وتبني «ملخص المبيعات»: حارس، ثم ربط بمفتاح موحّد، ثم تجميع بالمدينة يطابق أرقامه قبل أن يسلّمها، ثم تختبر نفسك. الأسبوع 27 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w25.html">الأسبوع السابق</a> <a href="w27.html">الأسبوع التالي</a></nav>
 </main>
 </body>
