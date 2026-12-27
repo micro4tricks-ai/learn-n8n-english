@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 23: التوسّع والمراقبة والـ nodes المخصّصة · أتمتة n8n</title>
-<meta name="description" content="تشغّل n8n تحت حِمل كبير: queue mode مع workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، وحين لا يوجد node للخدمة، تبني node بنفسك.">
+<title>الأسبوع 23: Queue mode والمراقبة والـ Custom nodes · أتمتة n8n</title>
+<meta name="description" content="تشغّل n8n تحت حِمل حقيقي وتعرف حاله دائماً: تفصل الاستقبال عن التنفيذ بـ workers حين يلزم، وتراقب بفحص ونبضة وتنبيه يُعمل به، وتتحكم في النسخة بالـ API، وتعرف متى يستحق الأمر node خاصاً، وتحسّن الأداء والتكلفة من قياس.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w23.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
-<meta property="og:title" content="الأسبوع 23: التوسّع والمراقبة والـ nodes المخصّصة · أتمتة n8n">
-<meta property="og:description" content="تشغّل n8n تحت حِمل كبير: queue mode مع workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، وحين لا يوجد node للخدمة، تبني node بنفسك.">
+<meta property="og:title" content="الأسبوع 23: Queue mode والمراقبة والـ Custom nodes · أتمتة n8n">
+<meta property="og:description" content="تشغّل n8n تحت حِمل حقيقي وتعرف حاله دائماً: تفصل الاستقبال عن التنفيذ بـ workers حين يلزم، وتراقب بفحص ونبضة وتنبيه يُعمل به، وتتحكم في النسخة بالـ API، وتعرف متى يستحق الأمر node خاصاً، وتحسّن الأداء والتكلفة من قياس.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w23.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 23: التوسّع والمراقبة والـ nodes المخصّصة</h1>
-<p>تشغّل n8n تحت حِمل كبير: queue mode مع workers، ومراقبة وتنبيهات، والتحكم فيه بالـ API، وحين لا يوجد node للخدمة، تبني node بنفسك.</p>
+<h1>الأسبوع 23: Queue mode والمراقبة والـ Custom nodes</h1>
+<p>تشغّل n8n تحت حِمل حقيقي وتعرف حاله دائماً: تفصل الاستقبال عن التنفيذ بـ workers حين يلزم، وتراقب بفحص ونبضة وتنبيه يُعمل به، وتتحكم في النسخة بالـ API، وتعرف متى يستحق الأمر node خاصاً، وتحسّن الأداء والتكلفة من قياس.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=23">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: queue mode والـ workers</h2><p>تفهم متى لا يكفي n8n واحد، وتشغّل main + Redis + workers.</p><ul><li>المشكلة</li><li>الحل: queue mode</li><li>التوسّع</li></ul></section>
-<section><h2>اليوم 2: المراقبة والتنبيهات</h2><p>تعرف حالة الخادم قبل أن يخبرك العميل.</p><ul><li>healthcheck</li><li>المقاييس</li><li>الـ logs</li></ul></section>
-<section><h2>اليوم 3: n8n API والـ CLI</h2><p>تتحكم في n8n بالكود: تجلب وتعدّل الـ workflows والتنفيذات من الخارج.</p><ul><li>الـ public API</li><li>استخدامات حقيقية</li><li>الـ CLI</li></ul></section>
-<section><h2>اليوم 4: بناء node مخصّص</h2><p>تبني community node بـ TypeScript لخدمة ليس لها node.</p><ul><li>متى تبني node؟</li><li>الشكل</li><li>التجربة والنشر</li></ul></section>
-<section><h2>اليوم 5: الأداء والتكلفة</h2><p>تجعل الـ workflows أسرع وأرخص: ذاكرة، وbatches، وطلبات أقل، وتكلفة AI.</p><ul><li>الذاكرة</li><li>الطلبات</li><li>تكلفة الـ AI</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>راجع الأيام الخمسة، وسلّم مشروع الأسبوع، وأدِّ الاختبار الأسبوعي. يُفتح الأسبوع 24 عندما تحصل على 70% أو أكثر.</p></section>
+<section><h2>اليوم 1: queue mode والـ workers</h2><p>تعرف متى لا يكفي n8n واحد، وتشغّل main وworker وبينهما Redis، وترى بعينك ما يحدث حين يغيب الـ worker، وتحدد عدد الـ workers من قياس.</p><ul><li>متى لا يكفي n8n واحد</li><li>main وworker وRedis</li><li>حين يغيب الـ worker</li><li>كم worker، وكم مهمة معاً</li></ul></section>
+<section><h2>اليوم 2: المراقبة والتنبيهات</h2><p>تعرف أن النظام توقف قبل أن يخبرك العميل: فحص من الخارج، وأرقام تقرؤها، ونبضة تثبت أن السلسلة كلها تعمل، وتنبيه يقول ماذا تفعل.</p><ul><li>أربعة أسئلة يسألها المراقب</li><li>الأرقام: <code>/metrics</code></li><li>النبضة: دليل أن السلسلة كلها تعمل</li><li>تنبيه يستطيع إنسان أن يعمل به</li></ul></section>
+<section><h2>اليوم 3: n8n API والـ CLI</h2><p>تتحكم في نسخة n8n من خارج المحرر: مفتاح بصلاحيات محددة، وقراءة الـ Workflows والتنفيذات، وإيقاف Workflow وتشغيله بطلب، وتعرف متى يكون الـ CLI هو الأداة.</p><ul><li>طريقان للتحكم من الخارج</li><li>مفتاح بصلاحيات</li><li>القراءة: الـ Workflows والتنفيذات</li><li>التغيير: إيقاف وتشغيل، وحدود ما تفعله آلياً</li></ul></section>
+<section><h2>اليوم 4: بناء node مخصّص</h2><p>تعرف متى يستحق الأمر node خاصاً بك ومتى يكفي HTTP Request، وتقرأ وصف node حقيقياً وتفهم أجزاءه، وتعرف طريق البناء، وتزن خطر تثبيت nodes الآخرين.</p><ul><li>متى تبني node، ومتى لا</li><li>مم تتكون الـ node: من أوصاف n8n الحقيقية</li><li>طريق البناء</li><li>nodes الآخرين: كود غريب بمفاتيحك</li></ul></section>
+<section><h2>اليوم 5: الأداء والتكلفة</h2><p>تجعل الـ Workflow أسرع وأرخص بقياس لا بتخمين: تعرف أين يذهب الوقت، وأي شكل للعقد يكلّف أضعافاً، ومتى تقسّم إلى دفعات، وكم يكلّف التنفيذ الواحد.</p><ul><li>قِس أولاً: أين يذهب الوقت</li><li>ثمن العمل لكل item</li><li>الذاكرة والدفعات</li><li>كم يكلّف التنفيذ</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تراجع أسبوع التوسّع والمراقبة والـ API والأداء، وتبني «تقرير التشغيل» الذي يجمع أرقام النسخة ويقول هل تحتاج انتباهك الآن، ثم تختبر نفسك. الأسبوع 24 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w22.html">الأسبوع السابق</a> <a href="w24.html">الأسبوع التالي</a></nav>
 </main>
 </body>

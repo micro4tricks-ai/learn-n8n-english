@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 23: Scaling, monitoring and custom nodes · n8n automation</title>
-<meta name="description" content="Run n8n under heavy load: queue mode with workers, monitoring and alerts, controlling it through its API, and building your own node when a service has none.">
+<title>Week 23: Queue mode, monitoring and custom nodes · n8n automation</title>
+<meta name="description" content="Run n8n under a real load, always knowing its state: split receiving from executing with workers when needed, monitor with a check, a heartbeat and an alert that is acted on, control the instance with the API, know when a node of your own is worth it, and improve performance and cost from a measurem">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w23.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w23.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w23.html">
-<meta property="og:title" content="Week 23: Scaling, monitoring and custom nodes · n8n automation">
-<meta property="og:description" content="Run n8n under heavy load: queue mode with workers, monitoring and alerts, controlling it through its API, and building your own node when a service has none.">
+<meta property="og:title" content="Week 23: Queue mode, monitoring and custom nodes · n8n automation">
+<meta property="og:description" content="Run n8n under a real load, always knowing its state: split receiving from executing with workers when needed, monitor with a check, a heartbeat and an alert that is acted on, control the instance with the API, know when a node of your own is worth it, and improve performance and cost from a measurem">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w23.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w23.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 23: Scaling, monitoring and custom nodes</h1>
-<p>Run n8n under heavy load: queue mode with workers, monitoring and alerts, controlling it through its API, and building your own node when a service has none.</p>
+<h1>Week 23: Queue mode, monitoring and custom nodes</h1>
+<p>Run n8n under a real load, always knowing its state: split receiving from executing with workers when needed, monitor with a check, a heartbeat and an alert that is acted on, control the instance with the API, know when a node of your own is worth it, and improve performance and cost from a measurement.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=23">Start this week in the app</a></p>
-<section><h2>Day 1: Queue mode and workers</h2><p>Understand when a single n8n isn't enough, and run main + Redis + workers.</p><ul><li>The problem</li><li>The fix: queue mode</li><li>Scaling</li></ul></section>
-<section><h2>Day 2: Monitoring and alerts</h2><p>Know how the server is doing before the client tells you.</p><ul><li>Healthcheck</li><li>Metrics</li><li>Logs</li></ul></section>
-<section><h2>Day 3: The n8n API and CLI</h2><p>Control n8n with code: fetch and change workflows and executions from outside.</p><ul><li>The public API</li><li>Real uses</li><li>The CLI</li></ul></section>
-<section><h2>Day 4: Building a custom node</h2><p>Build a community node in TypeScript for a service that has no node.</p><ul><li>When to build a node?</li><li>The structure</li><li>Testing and publishing</li></ul></section>
-<section><h2>Day 5: Performance and cost</h2><p>Make workflows faster and cheaper: memory, batches, fewer requests and AI cost.</p><ul><li>Memory</li><li>Requests</li><li>AI cost</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Review the five days, hand in the weekly project, and take the weekly test. Week 24 opens when you score 70% or more.</p></section>
+<section><h2>Day 1: Queue mode and workers</h2><p>Know when one n8n is not enough, run a main and a worker with Redis between them, see with your own eyes what happens when the worker is away, and set the number of workers from a measurement.</p><ul><li>When one n8n is not enough</li><li>A main, a worker and Redis</li><li>When the worker is away</li><li>How many workers, and how many jobs at once</li></ul></section>
+<section><h2>Day 2: Monitoring and alerts</h2><p>Know the system stopped before the client tells you: a check from outside, numbers you read, a heartbeat proving the whole chain works, and an alert saying what to do.</p><ul><li>Four questions a watcher asks</li><li>The numbers: <code>/metrics</code></li><li>The heartbeat: proof the whole chain works</li><li>An alert a person can act on</li></ul></section>
+<section><h2>Day 3: The n8n API and CLI</h2><p>Control an n8n instance from outside the editor: a key with set scopes, reading workflows and executions, switching a workflow off and on by a request, and knowing when the CLI is the tool.</p><ul><li>Two roads for controlling from outside</li><li>A key with scopes</li><li>Reading: workflows and executions</li><li>Changing: off and on, and the limits of what you automate</li></ul></section>
+<section><h2>Day 4: Building a custom node</h2><p>Know when a node of your own is worth it and when an HTTP Request is enough, read a real node description and understand its parts, know the road of building, and weigh the risk of installing other people’s nodes.</p><ul><li>When to build a node, and when not</li><li>What a node is made of: from n8n’s real descriptions</li><li>The road of building</li><li>Other people’s nodes: stranger code with your keys</li></ul></section>
+<section><h2>Day 5: Performance and cost</h2><p>Make a workflow faster and cheaper by measuring, not guessing: know where the time goes, which shape of nodes costs many times over, when to split into batches, and what one execution costs.</p><ul><li>Measure first: where the time goes</li><li>The price of work per item</li><li>Memory and batches</li><li>What an execution costs</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of scaling, monitoring, the API and performance, build the “operations report” gathering the instance’s numbers and saying whether it needs your attention now, then test yourself. Week 24 opens at 70% or more.</p></section>
 <nav><a href="w22.html">Previous week</a> <a href="w24.html">Next week</a></nav>
 </main>
 </body>
