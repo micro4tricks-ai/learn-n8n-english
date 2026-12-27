@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 30: E-commerce, payments and webhook signatures · n8n automation</title>
-<meta name="description" content="Automate a shop from order to delivery: order events, payment confirmed on the server, verifying every webhook signature, stock and shipping, refunds and daily reconciliation.">
+<meta name="description" content="Build behind a shop a system trusted with money and goods: an order moving through guarded states, a payment verified, matched and recorded once, a signature checked over the raw bytes, stock not sold twice, and refunds with a daily reconciliation.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w30.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w30.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w30.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w30.html">
 <meta property="og:title" content="Week 30: E-commerce, payments and webhook signatures · n8n automation">
-<meta property="og:description" content="Automate a shop from order to delivery: order events, payment confirmed on the server, verifying every webhook signature, stock and shipping, refunds and daily reconciliation.">
+<meta property="og:description" content="Build behind a shop a system trusted with money and goods: an order moving through guarded states, a payment verified, matched and recorded once, a signature checked over the raw bytes, stock not sold twice, and refunds with a daily reconciliation.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w30.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w30.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 30: E-commerce, payments and webhook signatures</h1>
-<p>Automate a shop from order to delivery: order events, payment confirmed on the server, verifying every webhook signature, stock and shipping, refunds and daily reconciliation.</p>
+<p>Build behind a shop a system trusted with money and goods: an order moving through guarded states, a payment verified, matched and recorded once, a signature checked over the raw bytes, stock not sold twice, and refunds with a daily reconciliation.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=30">Start this week in the app</a></p>
-<section><h2>Day 1: The order lifecycle</h2><p>Know the order events and build the right actions on each.</p><ul><li>The core events</li><li>The shape of order data</li><li>Status in your own place</li></ul></section>
-<section><h2>Day 2: Payments: confirming on the server</h2><p>Never trust the browser that a payment happened.</p><ul><li>A «thank you» page is not proof of payment</li><li>Sessions and intents</li><li>The smallest currency unit</li></ul></section>
-<section><h2>Day 3: Verifying webhook signatures</h2><p>Reject any webhook that did not really come from the service or was altered.</p><ul><li>How the signature works</li><li>In n8n: raw body and Crypto</li><li>A time window against replays</li></ul></section>
-<section><h2>Day 4: Stock and shipping</h2><p>Stock is right everywhere, and the customer knows where their order is.</p><ul><li>Inventory sync</li><li>Low-stock alerts</li><li>Couriers and tracking numbers</li></ul></section>
-<section><h2>Day 5: Refunds and reconciliation</h2><p>Every pound in or out matches an order.</p><ul><li>The refund flow</li><li>Daily reconciliation</li><li>Disputes and payouts</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A safe automated shop from order to reconciliation.</p></section>
+<section><h2>Day 1: The order lifecycle</h2><p>Know the order’s events and build the right action on each: an order is a state machine, its events repeating and arriving out of their order, each move happening once and setting off what is after it.</p><ul><li>An order is a state machine</li><li>Where order events come from</li><li>Events that repeat, and arrive out of their order</li><li>What each move sets off</li></ul></section>
+<section><h2>Day 2: Payments: confirming on the server</h2><p>Do not believe the browser that a payment happened: take the news from the provider’s server, match the amount, the currency and the order with what you have before believing, record the payment once, and know what your system never touches.</p><ul><li>The browser proves nothing</li><li>Match before you believe</li><li>Once only</li><li>What your system never touches</li></ul></section>
+<section><h2>Day 3: Verifying webhook signatures</h2><p>Refuse any webhook that did not really come from the service or was altered on the way: know what a signature is, compute it over the raw bytes, not what was rewritten, prevent an old resend, and read each provider’s scheme from its documentation.</p><ul><li>Why a webhook needs a signature</li><li>The raw bytes, not what was rewritten</li><li>Time, replay, and the comparison</li><li>Each provider has its scheme</li></ul></section>
+<section><h2>Day 4: Stock and shipping</h2><p>Stock is right everywhere, and the customer knows where their order is: deduct with a statement not selling what you do not have, reserve before deducting, give the stock number one owner, and follow the shipment to the door.</p><ul><li>A number many want at the same moment</li><li>Reserve, then deduct, then return what was not paid</li><li>More than one place selling</li><li>Shipping: from the warehouse to the door</li></ul></section>
+<section><h2>Day 5: Refunds and reconciliation</h2><p>Every riyal in or out matches an order: refund under a guard neither passing what was paid nor repeating, know a refund is a chain, not one event, reconcile every day what you have with what the provider has, and name every gap.</p><ul><li>A refund: money going out</li><li>A refund is a chain, not an event</li><li>The daily reconciliation</li><li>A line for every riyal</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of commerce and payments, and build “the payment desk”: a payment event comes in, is verified, matched with our order, and has one decision taken on it. Then test yourself. Week 31 opens at 70% or more.</p></section>
 <nav><a href="w29.html">Previous week</a> <a href="w31.html">Next week</a></nav>
 </main>
 </body>
