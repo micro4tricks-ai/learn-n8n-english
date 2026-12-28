@@ -42,6 +42,7 @@ assert.strictEqual(mdAr('مثال: Run `npm test` first. (مهم)'), '<p>مثا�
 assert.strictEqual(mdAr('✗ Your welcome. ✓ You are welcome. تُكتب كل يوم'), '<p>✗ <bdi dir="ltr">Your welcome.</bdi> ✓ <bdi dir="ltr">You are welcome.</bdi> تُكتب كل يوم</p>');
 assert.strictEqual(mdAr('أكمل: ___ a good tool, but ___ price is high. (its)'), '<p>أكمل: <bdi dir="ltr">___ a good tool, but ___ price is high.</bdi> (its)</p>');
 assert.strictEqual(mdAr('أكمل: I am ___'), '<p>أكمل: <bdi dir="ltr">I am ___</bdi></p>');
+assert.strictEqual(mdAr('✗ It slows all phones. → أقوى من الأصل'), '<p>✗ <bdi dir="ltr">It slows all phones.</bdi> → أقوى من الأصل</p>');
 assert.strictEqual(mdAr('افتح: README. ثم اقرأ'), '<p>افتح: README. ثم اقرأ</p>');
 assert.strictEqual(md('ok: It works well.'), '<p>ok: It works well.</p>');
 
