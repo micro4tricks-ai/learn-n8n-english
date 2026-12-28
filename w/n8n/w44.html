@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 44: نظرة عامة على Kubernetes والتوسّع ومشروع الشهر · أتمتة n8n</title>
-<meta name="description" content="تأخذ نظرة عامة على n8n فوق Kubernetes: المفاهيم الأساسية، وشكل نشر queue mode، والأسرار والإعدادات، وتوسيع الـ workers مع الطابور، وGitOps — وتعرف متى يكون Kubernetes مبالغة. هذا مدخل لا إتقان: تشغيل cluster في الإنتاج تخصص مستقل. وتسلّم مشروع الشهر الحادي عشر.">
+<meta name="description" content="تقرر بصدق هل تحتاج Kubernetes، وتقرأ ملفات نشر n8n عليه وتفهم كل سطر، وتعرف بالأرقام متى يفيد التوسّع الآلي ومتى يضر، وتشخّص الأعطال من الدليل. ثم تجمع الشهر كله في مراجعة واحدة: هل نسلّم هذه المنصة؟">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w44.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w44.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w44.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w44.html">
 <meta property="og:title" content="الأسبوع 44: نظرة عامة على Kubernetes والتوسّع ومشروع الشهر · أتمتة n8n">
-<meta property="og:description" content="تأخذ نظرة عامة على n8n فوق Kubernetes: المفاهيم الأساسية، وشكل نشر queue mode، والأسرار والإعدادات، وتوسيع الـ workers مع الطابور، وGitOps — وتعرف متى يكون Kubernetes مبالغة. هذا مدخل لا إتقان: تشغيل cluster في الإنتاج تخصص مستقل. وتسلّم مشروع الشهر الحادي عشر.">
+<meta property="og:description" content="تقرر بصدق هل تحتاج Kubernetes، وتقرأ ملفات نشر n8n عليه وتفهم كل سطر، وتعرف بالأرقام متى يفيد التوسّع الآلي ومتى يضر، وتشخّص الأعطال من الدليل. ثم تجمع الشهر كله في مراجعة واحدة: هل نسلّم هذه المنصة؟">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w44.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w44.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 44: نظرة عامة على Kubernetes والتوسّع ومشروع الشهر</h1>
-<p>تأخذ نظرة عامة على n8n فوق Kubernetes: المفاهيم الأساسية، وشكل نشر queue mode، والأسرار والإعدادات، وتوسيع الـ workers مع الطابور، وGitOps — وتعرف متى يكون Kubernetes مبالغة. هذا مدخل لا إتقان: تشغيل cluster في الإنتاج تخصص مستقل. وتسلّم مشروع الشهر الحادي عشر.</p>
+<p>تقرر بصدق هل تحتاج Kubernetes، وتقرأ ملفات نشر n8n عليه وتفهم كل سطر، وتعرف بالأرقام متى يفيد التوسّع الآلي ومتى يضر، وتشخّص الأعطال من الدليل. ثم تجمع الشهر كله في مراجعة واحدة: هل نسلّم هذه المنصة؟</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=44">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Kubernetes لماذا ومتى</h2><p>تفهم الأساسيات وتقرر بصراحة.</p><ul><li>المفاهيم</li><li>متى يستحق؟</li><li>managed Kubernetes</li></ul></section>
-<section><h2>اليوم 2: نشر n8n</h2><p>queue mode كامل على Kubernetes.</p><ul><li>الإعدادات والأسرار</li><li>الـ deployments</li><li>Helm والـ ingress</li></ul></section>
-<section><h2>اليوم 3: التوسّع الآلي</h2><p>عدد الـ workers يتبع حجم العمل وحده.</p><ul><li>HPA ولماذا لا يكفي</li><li>KEDA على Redis</li><li>السيرفرات أيضاً</li></ul></section>
-<section><h2>اليوم 4: GitOps والتحديثات</h2><p>كل تغيير في الـ cluster يمر عبر Git ومراجعة.</p><ul><li>GitOps</li><li>rolling update</li><li>عملاء كثيرون</li></ul></section>
-<section><h2>اليوم 5: التشغيل اليومي</h2><p>cluster يُراقَب ويُصلَح بهدوء.</p><ul><li>أوامر الطوارئ</li><li>مشاكل شائعة</li><li>المراقبة على Kubernetes</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر الحادي عشر ومشروعه</h2><p>صورة كاملة للمؤسسات: الأمان والخصوصية والاستمرارية والتوسّع.</p></section>
+<section><h2>اليوم 1: Kubernetes: لماذا ومتى</h2><p>تشرح ما يفعله Kubernetes بكلماتك، وتعرف أسماءه الخمسة التي ستقابلها كل يوم، وتقرر بصدق: هل تحتاجه نسختك، أم يكفيها ملف compose واحد؟</p><ul><li>الحالة المطلوبة</li><li>خمسة أسماء تكفي للبداية</li><li>متى يستحق؟</li><li>المُدار، والإصدارات، وما يبقى عليك</li></ul></section>
+<section><h2>اليوم 2: نشر n8n</h2><p>تقرأ ملفات نشر n8n بوضع الطوابير وتفهم كل سطر: الإعدادات والأسرار، والأجزاء الأربعة، وفحوص الصحة، والذاكرة، والحزمة الرسمية التي تكتب هذا كله عنك.</p><ul><li>الإعدادات والأسرار</li><li>أجزاء n8n الأربعة</li><li>هل هو حيّ؟ هل هو جاهز؟</li><li>الذاكرة، والحزمة الرسمية</li></ul></section>
+<section><h2>اليوم 3: التوسّع الآلي</h2><p>تجعل عدد العمّال يتبع طول الطابور، وتعرف بالأرقام متى يساعد ذلك ومتى يضر، وتخفض العدد بلا أن تقتل عملاً جارياً، وتضع سقفاً يحمي قاعدة البيانات والفاتورة.</p><ul><li>HPA: من المعالج إلى العدد</li><li>KEDA: من الطابور إلى العدد</li><li>الصعود: ماذا قسنا</li><li>النزول، والسقف</li></ul></section>
+<section><h2>اليوم 4: GitOps والتحديثات</h2><p>تجعل كل تغيير في العنقود يمر من Git ومراجعة، وتفهم كيف يُستبدل القديم بالجديد خطوة خطوة، وأين ينتهي زر الرجوع، وكيف تفصل عميلاً عن عميل.</p><ul><li>Git هو المرجع</li><li>التحديث المتدرج</li><li>زر الرجوع وأين ينتهي</li><li>عملاء كثيرون في عنقود واحد</li></ul></section>
+<section><h2>اليوم 5: التشغيل اليومي</h2><p>تشخّص Pod لا يعمل بأربعة أوامر وبترتيب ثابت، وتفرّق بين الحالات التي تتشابه، ولا تخدعك أرقام الخروج، وتعرف ما تراجعه كل يوم وكل ثلاثة أشهر.</p><ul><li>أربعة أوامر بترتيب</li><li>أربع حالات ومعناها</li><li>الرقم 137 لا يكفي</li><li>ما تراقبه، وما في التقويم</li></ul></section>
+<section><h2>اليوم 6: مراجعة الشهر الحادي عشر ومشروعه</h2><p>تراجع شهر «المنصة»: الأمن، والخصوصية، والاستعادة، والتوسّع. وتبني «مراجعة المنصة»: تقرأ خمس عشرة حقيقة وتقول: توقف، أو أصلح، أو سلّم. ثم تختبر نفسك. الأسبوع 45 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w43.html">الأسبوع السابق</a> <a href="w45.html">الأسبوع التالي</a></nav>
 </main>
 </body>
