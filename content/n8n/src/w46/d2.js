@@ -19,7 +19,8 @@ const isTime = text => typeof text === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{
 const good = desk !== null && typeof desk === 'object' && Array.isArray(desk.days) && desk.days.length > 0
   && desk.days.every(day => Number.isInteger(day) && day >= 0 && day <= 6)
   && Number.isInteger(desk.from) && Number.isInteger(desk.to) && desk.from >= 0 && desk.from < desk.to && desk.to <= 24;
-if (!isTime(at) || typeof hours !== 'number' || !(hours > 0) || !good) return { json: { ok: false, why: 'unreadable' } };
+// a loop whose length comes from outside needs a ceiling: 1e12 hours would never come back
+if (!isTime(at) || typeof hours !== 'number' || !(hours > 0 && hours <= 1000) || !good) return { json: { ok: false, why: 'unreadable' } };
 
 const closed = Array.isArray(desk.holidays) ? desk.holidays : [];
 if (closed.length > 300) return { json: { ok: false, why: 'unreadable' } };
@@ -83,7 +84,7 @@ module.exports = {
   ],
   drills: [
     { kind: 'n8n', id: 'w46d2a', path: 'w46d2-due', t: B('متى يجب أن نرد؟', 'When must we reply?'),
-      task: B('الـ Webhook يستقبل `at` (وقت وصول البلاغ بتوقيت العميل المحلي، مثل `2026-12-24T16:00`)، و`hours` (ساعات **عمل**)، و`desk`: `{ days, from, to, holidays }` (`days` أيام الأسبوع، والأحد 0، و`from` و`to` ساعتان صحيحتان، و`holidays` تواريخ اختيارية). عدّل **Code** ليرد `ok: true` و`due` بالصيغة نفسها: الوقت الذي تنتهي عنده الساعات، محسوبة أثناء الدوام فقط. بلاغ قبل الدوام يبدأ عند فتحه، وبعده أو في عطلة: يبدأ يوم العمل التالي. وقيمة خاطئة: `ok: false` و`why` يساوي `unreadable`.', 'The Webhook receives `at` (the report’s arrival in the client’s local time, like `2026-12-24T16:00`), `hours` (**working** hours), and `desk`: `{ days, from, to, holidays }` (`days` the weekdays, Sunday being 0, `from` and `to` two whole hours, `holidays` optional dates). Change the **Code** node to reply `ok: true` and `due` in the same form: the time the hours end at, counted while the desk is open only. A report before the desk opens begins at its opening, after it or on a day off: it begins the next working day. A wrong value: `ok: false`, `why` equal to `unreadable`.'),
+      task: B('الـ Webhook يستقبل `at` (وقت وصول البلاغ بتوقيت العميل المحلي، مثل `2026-12-24T16:00`)، و`hours` (ساعات **عمل**، أكثر من صفر و1000 على الأكثر)، و`desk`: `{ days, from, to, holidays }` (`days` أيام الأسبوع، والأحد 0، و`from` و`to` ساعتان صحيحتان، و`holidays` تواريخ اختيارية). عدّل **Code** ليرد `ok: true` و`due` بالصيغة نفسها: الوقت الذي تنتهي عنده الساعات، محسوبة أثناء الدوام فقط. بلاغ قبل الدوام يبدأ عند فتحه، وبعده أو في عطلة: يبدأ يوم العمل التالي. وقيمة خاطئة: `ok: false` و`why` يساوي `unreadable`.', 'The Webhook receives `at` (the report’s arrival in the client’s local time, like `2026-12-24T16:00`), `hours` (**working** hours, more than zero and 1000 at most), and `desk`: `{ days, from, to, holidays }` (`days` the weekdays, Sunday being 0, `from` and `to` two whole hours, `holidays` optional dates). Change the **Code** node to reply `ok: true` and `due` in the same form: the time the hours end at, counted while the desk is open only. A report before the desk opens begins at its opening, after it or on a day off: it begins the next working day. A wrong value: `ok: false`, `why` equal to `unreadable`.'),
       start: [{ code: DU_START }],
       sol: [{ code: DU_SOL }],
       cases: [
@@ -98,9 +99,10 @@ module.exports = {
         [{ at: '2026-12-27T09:00', hours: 24, desk: SUN }, { ok: true, due: '2026-12-29T17:00' }],
         [{ at: '2026-12-24 16:00', hours: 4, desk: SUN }, { ok: false, why: 'unreadable' }],
         [{ at: '2026-12-24T16:00', hours: 4, desk: { days: [], from: 9, to: 17 } }, { ok: false, why: 'unreadable' }],
-        [{ at: '2026-12-24T16:00', hours: 0, desk: SUN }, { ok: false, why: 'unreadable' }]
+        [{ at: '2026-12-24T16:00', hours: 0, desk: SUN }, { ok: false, why: 'unreadable' }],
+        [{ at: '2026-12-24T16:00', hours: 1e12, desk: SUN }, { ok: false, why: 'unreadable' }]
       ],
-      hints: [B('البداية تجمع الساعات على مدار اليوم: فالموعد يقع في ليلة الخميس.', 'The starter adds the hours around the clock: so the time falls on Thursday night.'), B('حلقة: إن كان اليوم مغلقاً أو انتهى دوامه فاقفز إلى منتصف الليل التالي. وإلا خذ ما تستطيع من اليوم واطرحه.', 'A loop: when the day is closed or its desk ended jump to the next midnight. Otherwise take what you can of the day and subtract it.')] },
+      hints: [B('البداية تجمع الساعات على مدار اليوم: فالموعد يقع في ليلة الخميس.', 'The starter adds the hours around the clock: so the time falls on Thursday night.'), B('الحد 1000 يحمي النسخة: حلقة طولها من طلب خارجي قد لا تنتهي. ثم: إن كان اليوم مغلقاً أو انتهى دوامه فاقفز إلى منتصف الليل التالي. وإلا خذ ما تستطيع من اليوم واطرحه.', 'The ceiling of 1000 protects the instance: a loop whose length comes from an outside request may never end. Then: when the day is closed or its desk ended jump to the next midnight. Otherwise take what you can of the day and subtract it.')] },
     { kind: 'js',
       task: B('اكتب `gradeReport(report)`: درجة البلاغ من أثره. فيه `stopped` (العمل متوقف)، و`atRisk` (بيانات أو مال في خطر)، و`otherWay` (يوجد بديل)، و`partly` (يعمل ناقصاً)، و`clientSays` (الدرجة التي اقترحها العميل، أو `null`). المحسوبة: 1 إن كان `atRisk`، أو كان `stopped` بلا `otherWay`. و2 إن كان `stopped` ومعه بديل، أو `partly`. وإلا 3. تُرجع `{ grade, agree }`: `grade` الأعلى أهمية (الرقم الأصغر) بين المحسوبة وما قاله العميل، و`agree` هل تساويا (وtrue إن لم يقل شيئاً).', 'Write `gradeReport(report)`: the report’s grade from its effect. It holds `stopped` (the work is stopped), `atRisk` (data or money in danger), `otherWay` (another way exists), `partly` (works in part), and `clientSays` (the grade the client suggested, or `null`). The computed: 1 when `atRisk`, or `stopped` without `otherWay`. 2 when `stopped` with another way, or `partly`. Otherwise 3. It returns `{ grade, agree }`: `grade` the more serious (the smaller number) of the computed and what the client said, `agree` whether they are equal (true when they said nothing).'),
       starter: 'function gradeReport(report) {\n  return { grade: report.clientSays || 1, agree: true };\n}\n',

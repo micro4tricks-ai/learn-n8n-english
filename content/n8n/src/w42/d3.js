@@ -29,7 +29,8 @@ const DAY = 86400000;
 if (typeof received !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(received)) return bad;
 const start = new Date(received + 'T00:00:00Z');
 if (Number.isNaN(start.getTime()) || iso(start) !== received) return bad;
-if (rule === null || typeof rule !== 'object' || !Number.isInteger(rule.n) || rule.n < 1) return bad;
+// n comes from outside and drives a loop below: without a ceiling a huge number would stop the instance
+if (rule === null || typeof rule !== 'object' || !Number.isInteger(rule.n) || rule.n < 1 || rule.n > 1000) return bad;
 
 let due;
 if (rule.unit === 'days') {
@@ -95,7 +96,7 @@ module.exports = {
   ],
   drills: [
     { kind: 'n8n', id: 'w42d3a', path: 'w42d3-due', t: B('متى الموعد؟', 'When is it due?'),
-      task: B('الـ Webhook يستقبل `received` (تاريخ الوصول: `YYYY-MM-DD`)، و`rule`: `{ unit, n }` (المدة كما قرأتها من النص)، و`weekend` (أرقام أيام العطلة الأسبوعية: 0 الأحد إلى 6 السبت)، و`holidays` (تواريخ). عدّل **Code** ليعيد `ok: true` و`due` (تاريخ `YYYY-MM-DD`، بتوقيت UTC). `unit` يساوي `days`: `n` يوماً بعد الوصول. و`months`: رقم اليوم نفسه بعد `n` شهراً، أو آخر يوم في ذلك الشهر إن غاب. و`workingDays`: اليوم الذي يكتمل فيه `n` يوم عمل بعد يوم الوصول: واليوم في `weekend` أو `holidays` لا يُعدّ. وتاريخ غير صحيح، أو `n` ليس عدداً صحيحاً موجباً، أو وحدة غير معروفة، أو عطلة تشمل الأيام السبعة: `ok: false` و`why` يساوي `unreadable`.', 'The Webhook receives `received` (the arrival date: `YYYY-MM-DD`), `rule`: `{ unit, n }` (the period as you read it from the text), `weekend` (the weekly rest days’ numbers: 0 Sunday to 6 Saturday), and `holidays` (dates). Change the **Code** node so it returns `ok: true` and `due` (a `YYYY-MM-DD` date, in UTC). `unit` equal to `days`: `n` days after arrival. `months`: the same day number `n` months later, or that month’s last day when absent. `workingDays`: the day on which `n` working days after the arrival day complete: a day in `weekend` or `holidays` not counting. A wrong date, or `n` no positive integer, or an unknown unit, or a weekend covering the seven days: `ok: false`, `why` equal to `unreadable`.'),
+      task: B('الـ Webhook يستقبل `received` (تاريخ الوصول: `YYYY-MM-DD`)، و`rule`: `{ unit, n }` (المدة كما قرأتها من النص)، و`weekend` (أرقام أيام العطلة الأسبوعية: 0 الأحد إلى 6 السبت)، و`holidays` (تواريخ). عدّل **Code** ليعيد `ok: true` و`due` (تاريخ `YYYY-MM-DD`، بتوقيت UTC). `unit` يساوي `days`: `n` يوماً بعد الوصول. و`months`: رقم اليوم نفسه بعد `n` شهراً، أو آخر يوم في ذلك الشهر إن غاب. و`workingDays`: اليوم الذي يكتمل فيه `n` يوم عمل بعد يوم الوصول: واليوم في `weekend` أو `holidays` لا يُعدّ. وتاريخ غير صحيح، أو `n` ليس عدداً صحيحاً من 1 إلى 1000، أو وحدة غير معروفة، أو عطلة تشمل الأيام السبعة: `ok: false` و`why` يساوي `unreadable`.', 'The Webhook receives `received` (the arrival date: `YYYY-MM-DD`), `rule`: `{ unit, n }` (the period as you read it from the text), `weekend` (the weekly rest days’ numbers: 0 Sunday to 6 Saturday), and `holidays` (dates). Change the **Code** node so it returns `ok: true` and `due` (a `YYYY-MM-DD` date, in UTC). `unit` equal to `days`: `n` days after arrival. `months`: the same day number `n` months later, or that month’s last day when absent. `workingDays`: the day on which `n` working days after the arrival day complete: a day in `weekend` or `holidays` not counting. A wrong date, or `n` no integer from 1 to 1000, or an unknown unit, or a weekend covering the seven days: `ok: false`, `why` equal to `unreadable`.'),
       start: [{ code: DU_START }],
       sol: [{ code: DU_SOL }],
       cases: [
@@ -110,7 +111,8 @@ module.exports = {
         [{ received: '01/12/2026', rule: { unit: 'days', n: 30 } }, { ok: false, why: 'unreadable' }],
         [{ received: '2026-02-30', rule: { unit: 'days', n: 30 } }, { ok: false, why: 'unreadable' }],
         [{ received: '2026-12-01', rule: { unit: 'weeks', n: 2 } }, { ok: false, why: 'unreadable' }],
-        [{ received: '2026-12-01', rule: { unit: 'workingDays', n: 0 }, weekend: [5, 6] }, { ok: false, why: 'unreadable' }]
+        [{ received: '2026-12-01', rule: { unit: 'workingDays', n: 0 }, weekend: [5, 6] }, { ok: false, why: 'unreadable' }],
+        [{ received: '2026-12-01', rule: { unit: 'workingDays', n: 1000000000 }, weekend: [5, 6] }, { ok: false, why: 'unreadable' }]
       ],
       hints: [B('`new Date(received + \'T00:00:00Z\')`، ودوال `getUTC…`: فلا يغيّر توقيت الخادم اليوم. و`Date.UTC(year, month + 1, 0)` آخر يوم في الشهر.', '`new Date(received + \'T00:00:00Z\')`, with the `getUTC…` functions: so the server’s time zone does not change the day. `Date.UTC(year, month + 1, 0)` being the month’s last day.'), B('أيام العمل: حلقة تتقدم يوماً، وتنقص العدّاد فقط إن لم يكن اليوم عطلة.', 'Working days: a loop advancing a day, lowering the counter only when the day is no rest day.')] },
     { kind: 'js',
