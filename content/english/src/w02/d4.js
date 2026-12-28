@@ -1,0 +1,96 @@
+const { B, L, P, W, Q, T, O, R, SAY, FIX, WRITE, FREE, RU, SP } = require('../lib');
+module.exports = {
+  title: B('السؤال بالإنجليزية', 'Asking questions'),
+  goal: B('تسأل سؤالاً صحيح الترتيب بكل كلمات السؤال، وتجيب جواباً قصيراً، وتعرف نبرة كل نوع.', 'Ask a correct question with every question word, give a short answer, and know the tune of each kind.'),
+  learn: [
+    L(B('السؤال يبدأ بفعل مساعد', 'A question starts with a helping verb'),
+      B('العربية تكتفي بـ «هل» أو بالنبرة. الإنجليزية تغيّر الترتيب. انظر إلى فعل الجملة:\n- فيها is أو are؟ **انقلها إلى الأول**: The app is ready → **Is** the app ready?\n- فيها can؟ انقلها أيضاً: **Can** you see it?\n- فيها فعل آخر؟ **أضف** Do أو Does: You use Git → **Do** you use Git?', 'In a question the word order changes. Look at the verb of the sentence:\n- Is there an is or are? **Move it to the front**: The app is ready → **Is** the app ready?\n- Is there a can? Move it too: **Can** you see it?\n- Another verb? **Add** Do or Does: You use Git → **Do** you use Git?'),
+      'Is the server down?\nCan you open the page?\nDoes it send emails?',
+      B('لا تجمع الطريقتين: "Do you are ready?" خطأ. الصحيح Are you ready?', 'Do not mix the two ways: "Do you are ready?" is wrong. The correct question is Are you ready?')),
+    L(B('كلمات السؤال تأتي قبل كل شيء', 'Question words come before everything'),
+      B('- **What** ماذا، **Where** أين، **When** متى، **Why** لماذا\n- **Who** من، **Which** أيّ من مجموعة محدودة\n- **How** كيف، **How long** كم من الوقت، **How often** كم مرة\n\nوبعدها الترتيب نفسه: كلمة السؤال + المساعد + الفاعل + الفعل.', '- **What**, **Where**, **When**, **Why**\n- **Who** for people, **Which** to choose from a small group\n- **How** for the way, **How long** for time, **How often** for the number of times\n\nAfter them the order is the same: question word + helping verb + subject + verb.'),
+      'Where is the log file?\nWhy does the page load slowly?\nHow often do you save?',
+      B('أكثر خطأ: نسيان المساعد. "Why the page is slow?" و "Where you work?" خطأ. الصحيح: Why is the page slow? و Where do you work?', 'The most common mistake is the order: "Why the page is slow?" and "Where you work?" are wrong. Say: Why is the page slow? Where do you work?')),
+    L(B('عندما يكون السؤال عن الفاعل نفسه', 'When the question is about the subject'),
+      B('إذا سألت **من** أو **ماذا** يفعل الشيء، فلا تضف do:\n- **Who** works on this? (نسأل عن الفاعل)\n- Who **do** you work with? (نسأل عن غيره)\n\nوالفعل هنا يأخذ s: Who **knows** the answer?', 'When you ask **who** or **what** does the action, do not add do:\n- **Who** works on this? (we ask about the subject)\n- Who **do** you work with? (we ask about another person)\n\nThe verb takes an s here: Who **knows** the answer?'),
+      'Who has the password?\nWhat happens after I click Save?',
+      B('"Who does know?" ليست السؤال العادي. قل: Who knows?', '"Who does know?" is not the normal question. Say: Who knows?')),
+    L(B('الجواب القصير يعيد المساعد', 'A short answer repeats the helping verb'),
+      B('كلمة Yes وحدها قد تبدو جافة. أعد المساعد نفسه:\n- **Does** it work? Yes, it **does**.\n- **Is** it ready? No, it **isn\'t**.\n- **Can** you see it? Yes, I **can**.\n\nوإذا لم تعرف: **I\'m not sure. Let me check.**', 'Yes alone can sound cold. Repeat the same helping verb:\n- **Does** it work? Yes, it **does**.\n- **Is** it ready? No, it **isn\'t**.\n- **Can** you see it? Yes, I **can**.\n\nIf you do not know: **I\'m not sure. Let me check.**'),
+      'A: Is the report ready?\nB: I\'m not sure. Let me check.',
+      B('لا اختصار في الجواب القصير المثبت: Yes, it is. وليس Yes, it\'s.', "Do not use the short form in a yes answer: Yes, it is. Not: Yes, it's.")),
+    L(B('نبرة السؤال', 'The tune of a question'),
+      B('- سؤال نعم أو لا: الصوت **يرتفع** في الآخر غالباً ↗\n- سؤال بكلمة سؤال: الصوت **ينخفض** في الآخر غالباً ↘\n\nهذه هي العادة، وستسمع غيرها. ابدأ بها لأنها واضحة للجميع.', '- a yes or no question: your voice usually goes **up** at the end ↗\n- a question with a question word: your voice usually goes **down** ↘\n\nThis is the usual tune, and you will hear others. Start with it, because it is clear to everyone.'),
+      'Is the server running? ↗\nWhere is the log file? ↘',
+      B('إذا لم تسمع جيداً فقل Sorry? بصوت مرتفع في الآخر. وإذا انخفض صوتك فُهمت اعتذاراً.', 'If you did not hear, say Sorry? and go up. If your voice goes down, people hear an apology.'))
+  ],
+  practice: [
+    P('حوّل إلى أسئلة: The app is ready. / You use Git. / She can see the page. / It works on phones.', 'Make questions: The app is ready. / You use Git. / She can see the page. / It works on phones.',
+      'Is the app ready? / Do you use Git? / Can she see the page? / Does it work on phones?', 'Is the app ready? / Do you use Git? / Can she see the page? / Does it work on phones?'),
+    P('اسأل عن الجزء الذي بين القوسين: The logs are (in this folder). / I save (every hour). / The page is slow (because of the photos).', 'Ask about the part in brackets: The logs are (in this folder). / I save (every hour). / The page is slow (because of the photos).',
+      'Where are the logs? / How often do you save? / Why is the page slow?', 'Where are the logs? / How often do you save? / Why is the page slow?'),
+    P('اكتب 7 أسئلة عن مشروع أو تطبيق، سؤالاً لكل كلمة: What, Where, When, Why, Who, Which, How.', 'Write 7 questions about a project or an app, one for each word: What, Where, When, Why, Who, Which, How.',
+      'بعد كل كلمة سؤال تجد is أو are أو do أو does أو can، إلا مع Who عندما تسأل عن الفاعل.', 'After each question word there is an is, are, do, does or can, except with Who when it is the subject.'),
+    P('أجب عن أسئلتك السبعة، وأجب عن اثنين منها بـ I\'m not sure.', "Answer your seven questions. Answer two of them with I'm not sure.",
+      'أجوبة قصيرة صادقة، مثل: I\'m not sure. Let me ask the team.', "Short, honest answers, like: I'm not sure. Let me ask the team."),
+    P('صحّح: Where you are? / Do she work here? / Why the button is red? / Do you are busy?', 'Correct: Where you are? / Do she work here? / Why the button is red? / Do you are busy?',
+      'Where are you? / Does she work here? / Why is the button red? / Are you busy?', 'Where are you? / Does she work here? / Why is the button red? / Are you busy?'),
+    P('سجّل 3 أسئلة نعم/لا و3 أسئلة بكلمات السؤال. اسمع: أين يرتفع صوتك؟', 'Record 3 yes or no questions and 3 with question words. Listen: where does your voice go up?',
+      'يرتفع في الثلاثة الأولى وينخفض في الثلاثة الأخيرة.', 'It goes up in the first three and down in the last three.')
+  ],
+  code: [
+    { u: B('سؤال بكلمة سؤال', 'With a question word'), p: 'Where is the ___?\nWhy does the ___ ___?\nHow often do you ___?' },
+    { u: B('لا تعرف الجواب', 'You do not know the answer'), p: "I'm not sure. Let me check." }
+  ],
+  words: [
+    W('question mark', 'علامة الاستفهام', 'the mark ? at the end of a question', 'Do not forget the question mark.'),
+    W("How's it going?", 'كيف حالك؟ (غير رسمي)', 'a friendly way to ask how a person is', "Hi Omar, how's it going?"),
+    W('Nice to meet you', 'تشرفت بمعرفتك', 'what you say when you meet a person for the first time', 'Hello Mona, nice to meet you.'),
+    W('excuse me', 'لو سمحت', 'words to start a question politely', 'Excuse me, is this your laptop?'),
+    W("I'm not sure", 'لست متأكداً', 'what you say when you do not know exactly', "I'm not sure. Let me check."),
+    W('it depends', 'حسب الحال', 'the answer is different in different cases', 'How long does it take? It depends on the file.'),
+    W('intonation', 'ارتفاع الصوت وانخفاضه في الكلام', 'how your voice goes up and down', 'Good intonation makes a question clear.'),
+    W('rising tone', 'صوت يرتفع في آخر الكلام', 'a voice that goes up at the end', 'Use a rising tone in a yes or no question.')
+  ],
+  drills: [
+    FIX('Why the page is slow?', ['Why is the page slow?'], [B('ما الفعل في الجملة؟', 'What is the verb?'), B('is تأتي قبل the page.', 'is comes before the page.')]),
+    FIX('Where you work?', ['Where do you work?'], [B('work فعل عادي، فماذا نضيف؟', 'work is a normal verb. What do we add?'), B('ضع do بعد Where.', 'Put do after Where.')],
+      { spot: [SP('where are you work', 'مع فعل آخر نضيف do لا are.', 'With another verb, add do, not are.')] }),
+    WRITE('اسأل عن الجزء الناقص: The meeting starts at ___. ابدأ بـ When واستخدم the meeting و start.', 'Ask about the missing part: The meeting starts at ___. Start with When, and use the meeting and start.',
+      ['When does the meeting start?'], [B('meeting شيء واحد: does.', 'A meeting is one thing: does.')],
+      { spot: [SP('starts', 'الـ s انتقلت إلى does.', 'The s moves to does.')] }),
+    SAY('How often do you save your files?'),
+    FREE('تبدأ العمل اليوم في فريق جديد. اكتب 4 أسئلة لزميلك: واحداً بـ Where، وواحداً بـ Who، وواحداً بـ How، وواحداً جوابه نعم أو لا.', 'You start work in a new team today. Write 4 questions for a colleague: one with Where, one with Who, one with How, and one that has a yes or no answer.',
+      'Where are the project files?\nWho has the password?\nHow do you test the app?\nIs there a meeting today?',
+      [RU('\\bwhere (is|are|do|does|can) ', '`Where` وبعدها is أو are أو do أو does أو can', '`Where` with is, are, do, does or can after it'), RU('\\bwho \\w+', 'سؤال بـ `Who`', 'A question with `Who`'), RU('\\bhow (often |long |much \\w+ |many \\w+ )?(is|are|do|does|can) ', '`How` وبعدها فعل مساعد', '`How` with a helping verb after it'),
+        RU('(^|[?.!]\\s+)(is|are|do|does|can) \\w+', 'سؤال يبدأ بـ Is أو Are أو Do أو Does أو Can', 'A question that starts with Is, Are, Do, Does or Can'), RU('([^?]+\\?){4,}', 'أربع علامات استفهام', 'Four question marks')],
+      ['Where the files are? Who has the password? How do you test? Is there a meeting?', 'Where are the files. Who has the password. How do you test it. Is there a meeting today.', 'Where are the files? Who has the password? How do you test the app?'],
+      [B('بعد كل كلمة سؤال ابحث عن الفعل المساعد.', 'After each question word, look for the helping verb.')])
+  ],
+  read: [
+    R('Cambridge Grammar — Questions: wh-questions', 'https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions', 'اقرأ أول قسمين وجداول الترتيب.', 'Read the first two sections and the tables of word order.'),
+    R('Cambridge Grammar — Questions: yes-no questions', 'https://dictionary.cambridge.org/grammar/british-grammar/questions-yes-no-questions-are-you-feeling-cold', 'اقرأ الأمثلة فقط.', 'Read only the examples.'),
+    R('Stack Overflow — How do I ask a good question?', 'https://stackoverflow.com/help/how-to-ask', 'في الأسبوع الماضي قرأت العناوين. اقرأ الآن الفقرة الخاصة بالعنوان (title).', 'Last week you read the headings. Now read the part about the title.')
+  ],
+  challenge: B('اطرح 10 أسئلة إنجليزية مختلفة على زميل أو على مساعد ذكاء اصطناعي، واطلب منه أن يصحح ترتيب السؤال فقط.', 'Ask a colleague or an AI assistant 10 different questions in English, and ask for corrections of the word order only.'),
+  quiz: [
+    Q(B('اختر السؤال الصحيح:', 'Choose the correct question:'), ['Where is the backup?', 'Where the backup is?', 'Where does the backup is?', 'Where the backup?'],
+      B('الجملة فيها is، فتنتقل قبل الفاعل. ولا نضيف does مع is.', 'The sentence has is, so it moves before the subject. We do not add does to is.')),
+    Q(B('تسأل عن الفاعل: من يعرف الجواب؟', 'You ask about the subject: a person knows the answer, but which person?'), ['Who knows the answer?', 'Who does know the answer?', 'Who know the answer?', 'Who do knows the answer?'],
+      B('السؤال عن الفاعل نفسه لا يحتاج إلى do، والفعل يأخذ s.', 'A question about the subject needs no do, and the verb takes an s.')),
+    Q(B('سألك زميل: Can you see my screen? وأنت تراها. تجيب:', 'A colleague asks: Can you see my screen? You can. You answer:'), ['Yes, I can.', 'Yes, I do.', 'Yes, I am.', 'Yes, I see can.'],
+      B('الجواب القصير يعيد المساعد الذي في السؤال: can.', 'The short answer repeats the helping verb of the question: can.')),
+    Q(B('جواب السؤال هو «every hour». فما السؤال؟', 'The answer is "every hour". What is the question?'), ['How often do you save?', 'How long do you save?', 'How many do you save?', 'How much do you save?'],
+      B('How often تسأل عن عدد المرات. أما How long فتسأل عن المدة.', 'How often asks about the number of times. How long asks about the time from start to end.')),
+    Q(B('أيّ سؤال ينخفض الصوت في آخره عادةً؟', 'In which question does the voice usually go down at the end?'), ['Why is it slow?', 'Is it slow?', 'Does it work?', 'Can you help?'],
+      B('سؤال بكلمة سؤال ينخفض غالباً، وسؤال نعم/لا يرتفع غالباً.', 'A question with a question word usually goes down. A yes or no question usually goes up.')),
+    Q(B('اختر السؤال الصحيح:', 'Choose the correct question:'), ['Are you ready?', 'Do you are ready?', 'Do you ready?', 'You are do ready?'],
+      B('ready صفة، والفعل هو are، فتنتقل إلى الأول وحدها.', 'ready is an adjective and the verb is are, so are moves to the front alone.')),
+    T(B('أكمل بكلمة واحدة: What ___ this button do?', 'Complete with one word: What ___ this button do?'), ['does'],
+      B('الزر شيء واحد. هنا does مساعد، و do في الآخر هو الفعل الأساسي.', 'A button is one thing. Here does is the helping verb and do at the end is the main verb.')),
+    T(B('أكمل بكلمة واحدة: ___ laptop is yours, the black one or the white one?', 'Complete with one word: ___ laptop is yours, the black one or the white one?'), ['which'],
+      B('الاختيار من مجموعة محدودة أمامك، فنسأل بـ Which.', 'You choose from a small group in front of you, so we ask with Which.')),
+    O(B('رتّب السؤال:', 'Put the question in order:'), ['Why', 'does', 'the page', 'load', 'so slowly?'],
+      B('كلمة السؤال، ثم المساعد، ثم الفاعل، ثم الفعل من دون s، ثم الظرف.', 'The question word, the helping verb, the subject, the verb without s, and the adverb.'))
+  ]
+};
