@@ -30,11 +30,13 @@ if (!isDate(request.today)) missing.push('today');
 // the period is read from the law's text by a person and arrives here: the code holds no law
 const rule = request.rule;
 const ruleOk = rule !== null && typeof rule === 'object'
-  && ['days', 'months', 'workingDays'].includes(rule.unit) && Number.isInteger(rule.n) && rule.n > 0;
+  && ['days', 'months', 'workingDays'].includes(rule.unit) && Number.isInteger(rule.n) && rule.n > 0 && rule.n <= 1000;   // it drives a loop: a ceiling
 if (!ruleOk) missing.push('rule');
 else if (rule.unit === 'workingDays') {
   const off = request.weekend;
   if (!Array.isArray(off) || [0, 1, 2, 3, 4, 5, 6].every(day => off.includes(day))) missing.push('weekend');
+  // read once for every day of the clock: more than 300 dates is not a list of holidays
+  if (Array.isArray(request.holidays) && request.holidays.length > 300) missing.push('holidays');
 }
 
 if (!['controller', 'processor'].includes(request.role)) missing.push('role');
@@ -167,6 +169,8 @@ const CASES = [
   [req({ received: '01/12/2026', rule: { unit: 'weeks', n: 2 } }), { status: 'review', missing: ['received', 'rule'], alert: true }],
   [req({ today: '2026-02-30' }), { status: 'review', missing: ['today'], alert: true }],
   [req({ rule: { unit: 'workingDays', n: 6 } }), { status: 'review', missing: ['weekend'], alert: true }],
+  [req({ rule: { unit: 'workingDays', n: 1000000000 }, weekend: [5, 6] }), { status: 'review', missing: ['rule'], alert: true }],
+  [req({ rule: { unit: 'workingDays', n: 6 }, weekend: [5, 6], holidays: Array(301).fill('2026-12-07') }), { status: 'review', missing: ['holidays'], alert: true }],
   [req({ verified: 'yes', places: 'everywhere' }), { status: 'review', missing: ['verified', 'places'], alert: true }],
   [req({ role: 'owner' }), { status: 'review', missing: ['role'], alert: true }],
   [{ request: {} }, { status: 'review', missing: ['kind', 'received', 'today', 'rule', 'role'], alert: true }],
@@ -189,7 +193,7 @@ module.exports = {
   project: B('مشروع الأسبوع: «مكتب الطلبات». شخص يطلب أن يرى بياناته أو يصحّحها أو يحذفها: والمكتب يجيب عن سؤال واحد: **ما الخطوة التالية، ومتى الموعد؟** **تنبيه:** المشروع لا يحكم في قانون، ولا يحذف شيئاً، ولا يرسل شيئاً: المدة تصل في الطلب كما قرأها إنسان من النص، والحذف والرد بيد إنسان. **Webhook** (POST، المسار `request-desk`) يستقبل `request`: `kind` (`access` أو `correction` أو `deletion`)، و`received` و`today` (تواريخ `YYYY-MM-DD`)، و`rule`: `{ unit, n }` (`days` أو `months` أو `workingDays`)، و`weekend` و`holidays` (لأيام العمل)، و`role` (`controller` أو `processor`)، و`verified`، و`places`: قائمة `{ place, found, canDelete, keepReason, goneInDays }`. ثم: **Guard**، ومخرج خطئه إلى **Invalid**. **Complete**: أي حقيقة ناقصة؟ (`verified` و`places` تُطلبان من المتحكم فقط.) **Clock**: `due` و`daysLeft` و`late`. **Places**: أين وُجد، وما لم يُبحث فيه: وللحذف: ما يُحذف، وما يبقى بسبب، وما ينتظر مدته، وما لا يُعرف. **Decide**: `forward` (معالج: حوّله لعميلك)، أو `verify` (الهوية لم تُثبت)، أو `search` (مكان لم يُبحث فيه، أو لا يُعرف كيف يُحذف منه)، أو `answer`. **Route** (Switch) بأربع قواعد، ومخرجه الاحتياطي إلى **Review**: حقيقة ناقصة: لا أحد يحسب موعداً من تخمين.',
     'The week project: “The request desk”. A person asks to see their data, correct it or delete it: the desk answering one question: **what is the next step, and when is it due?** **Mind:** the project rules on no law, deletes nothing, and sends nothing: the period arriving in the request as a person read it from the text, deleting and replying being in a person’s hand. A **Webhook** (POST, path `request-desk`) receives `request`: `kind` (`access`, `correction` or `deletion`), `received` and `today` (`YYYY-MM-DD` dates), `rule`: `{ unit, n }` (`days`, `months` or `workingDays`), `weekend` and `holidays` (for working days), `role` (`controller` or `processor`), `verified`, and `places`: a list of `{ place, found, canDelete, keepReason, goneInDays }`. Then: **Guard**, its error output going to **Invalid**. **Complete**: which fact is lacking? (`verified` and `places` being asked of the controller only.) **Clock**: `due`, `daysLeft` and `late`. **Places**: where they were found, and what was not searched: for deletion: what is deleted, what stays with a cause, what awaits its period, and what is not known. **Decide**: `forward` (a processor: forward it to your client), or `verify` (the identity not shown), or `search` (a place not searched, or one nobody knows how to delete from), or `answer`. **Route** (a Switch) has four rules, its fallback output going to **Review**: a lacking fact: nobody computing a date from a guess.'),
   doneIf: [
-    B('زر «صحّح كل الحالات» أدناه ينجح في الحالات الخمس والعشرين.', 'The “Check every case” button below passes all twenty-five cases.'),
+    B('زر «صحّح كل الحالات» أدناه ينجح في الحالات السبع والعشرين.', 'The “Check every case” button below passes all twenty-seven cases.'),
     B('طلب وصل 1 ديسمبر 2026: بـ30 يوماً: `due` يساوي `2026-12-31`. وبشهر: `2027-01-01`. وبستة أيام عمل (العطلة 5 و6): `2026-12-09`. وبعطلة رسمية يوم 7: `2026-12-10`.', 'A request arriving on 1 December 2026: with 30 days: `due` equal to `2026-12-31`. With a month: `2027-01-01`. With six working days (the weekend 5 and 6): `2026-12-09`. With a public holiday on the 7th: `2026-12-10`.'),
     B('31 يناير وشهر واحد: `2027-02-28`. و«اليوم» بعد الموعد: `daysLeft` سالب و`late` يساوي true. و«اليوم» هو الموعد: صفر، وليس متأخراً.', '31 January and one month: `2027-02-28`. “Today” after the date: `daysLeft` negative, `late` equal to true. “Today” being the date: zero, not late.'),
     B('معالج: `forward` إلى `the client`، مع الموعد: ولا يُطلب منه `verified` ولا `places`.', 'A processor: `forward` to `the client`, with the date: neither `verified` nor `places` being asked of it.'),
