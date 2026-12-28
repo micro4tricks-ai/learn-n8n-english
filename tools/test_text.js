@@ -27,15 +27,24 @@ assert.strictEqual(mdAr('- **How about** two payments?\n- It works. (لكن)\n- 
   '<ul><li><bdi dir="ltr"><b>How about</b> two payments?</bdi></li><li><bdi dir="ltr">It works. (لكن)</bdi></li><li><bdi dir="ltr">one، two</bdi></li>' +
   '<li><b>good</b> صفة: a good test.</li><li>النهاية <b dir="ltr">-ed</b> هنا</li><li>زادت <b dir="ltr">5 percentage points</b></li></ul>');
 
+// a date or a size after Arabic words keeps its order; after English words it needs nothing, and a link is not touched
+assert.strictEqual(mdAr('اكتب 2026-04-03 هنا'), '<p>اكتب <bdi dir="ltr">2026-04-03</bdi> هنا</p>');
+assert.strictEqual(mdAr('نقول 800×600'), '<p>نقول <bdi dir="ltr">800×600</bdi></p>');
+assert.strictEqual(mdAr('مثال: it arrives on 2026-04-03.'), '<p>مثال: it arrives on 2026-04-03.</p>');
+assert.strictEqual(mdAr('قل rose by **50 percent**.'), '<p>قل rose by <b>50 percent</b>.</p>');
+assert.strictEqual(mdAr('[رابط](https://x.org/2026-04-03/a)'), '<p><a href="https://x.org/2026-04-03/a" target="_blank" rel="noopener">رابط</a></p>');
+assert.strictEqual(md('on 2026-04-03'), '<p>on 2026-04-03</p>');
+
 // the lesson card uses this renderer
 assert.ok(/class="lp md-body">' \+ taskHtml\(l\.p\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the lesson card must render its text with taskHtml');
+assert.ok(/taskHtml\(day\.project\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the project must render its text with taskHtml');
 
 let n = 0; const bad = [];
 for(const track of ['n8n', 'english', 'python', 'js']){
   const dir = path.join(ROOT, 'content', track, 'weeks');
   for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
     let wk; vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), { JOURNEY: { week: w => { wk = w; } } });
-    for(const d of wk.days) for(const l of d.learn || []) for(const lang of ['ar', 'en']){
+    for(const d of wk.days) for(const l of (d.learn || []).concat([d.project, d.solution].filter(Boolean).map(p => ({ p })))) for(const lang of ['ar', 'en']){
       const text = typeof l.p === 'string' ? l.p : l.p[lang]; if(!text) continue;
       n++;
       const seen = (lang === 'en' ? md : mdAr)(text).replace(/<pre[\s\S]*?<\/pre>|<code>[\s\S]*?<\/code>/g, '');
@@ -44,4 +53,4 @@ for(const track of ['n8n', 'english', 'python', 'js']){
   }
 }
 assert.deepStrictEqual(bad, []);
-console.log('text OK (' + n + ' lesson texts rendered)');
+console.log('text OK (' + n + ' lesson and project texts rendered)');

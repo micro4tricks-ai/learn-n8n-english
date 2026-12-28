@@ -397,7 +397,7 @@
   // content text: `code` and **bold** (bold only outside code, so `2 ** 3` stays as written)
   function fmt(s){
     return String(s == null ? '' : s).split(/(`[^`]+`)/).map(function(p){
-      return /^`[^`]+`$/.test(p) ? '<code>' + esc(p.slice(1, -1)) + '</code>' : esc(p).replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>');
+      return /^`[^`]+`$/.test(p) ? '<code>' + esc(p.slice(1, -1)) + '</code>' : (window.SITE && SITE.dates ? SITE.dates(esc(p)) : esc(p)).replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>');
     }).join('');
   }
   function qfmt(s){ return SITE.codeText(s, fmt); }
@@ -707,7 +707,7 @@
   // under a practice task: what the learner should see when it is done right (see: a sentence, out: the exact output)
   function seeHtml(t){
     if(!t || (!t.see && !t.out)) return '';
-    return '<details class="see"><summary>' + esc(B('النتيجة المتوقعة', 'What you should see')) + '</summary>' + (t.see ? '<p>' + fmt(L(t.see)) + '</p>' : '') +
+    return '<details class="see"><summary>' + esc(B('النتيجة المتوقعة', 'What you should see')) + '</summary>' + (t.see ? (/\n/.test(L(t.see)) ? taskHtml(t.see) : '<p>' + fmt(L(t.see)) + '</p>') : '') +
       (t.out ? '<pre class="code" dir="ltr" tabindex="0">' + esc(L(t.out)) + '</pre>' : '') + '</details>';
   }
   function nextBtn(day){
@@ -876,7 +876,7 @@
     if(day.check) kit += exHtml(w, 'p');
     if(day.solution) kit += '<details class="see"><summary>' + esc(B('حل نموذجي (افتحه بعد أن تحاول)', 'A worked solution (open it after you try)')) + '</summary>' + taskHtml(day.solution) +
       (day.solutionCode ? '<pre class="code" dir="ltr" tabindex="0">' + esc(L(day.solutionCode)) + '</pre>' : '') + '</details>';
-    return '<div class="challenge">' + fmt(L(day.project)) + (own ? '<p class="done-if"><b>' + esc(B('تم إذا:', 'Done when:')) + '</b></p>' : '') + '<div style="margin-top:10px">' +
+    return '<div class="challenge"><div class="md-body">' + taskHtml(day.project) + '</div>' + (own ? '<p class="done-if"><b>' + esc(B('تم إذا:', 'Done when:')) + '</b></p>' : '') + '<div style="margin-top:10px">' +
       checks.map(function(c, i){ return checkbox('chk' + i + 'projw' + pad(w.n), c); }).join('') + checkbox('projw' + pad(w.n), T('أتممت المشروع')) + '</div>' + kit +
       '<div class="proj-link"><label>' + esc(B('رابط المشروع (GitHub أو ملف)، اختياري:', 'Project link (GitHub or a file), optional:')) +
       ' <input type="url" dir="ltr" data-jlink="' + id + '" value="' + esc(url || '') + '" placeholder="https://"></label>' +
