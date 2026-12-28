@@ -33,7 +33,8 @@ else {
 // the plan is written once and must still be readable a year later
 const desk = plan.desk || {};
 need('plan.desk', Array.isArray(desk.days) && desk.days.length > 0 && desk.days.every(day => Number.isInteger(day) && day >= 0 && day <= 6)
-  && Number.isInteger(desk.from) && Number.isInteger(desk.to) && desk.from >= 0 && desk.from < desk.to && desk.to <= 24);
+  && Number.isInteger(desk.from) && Number.isInteger(desk.to) && desk.from >= 0 && desk.from < desk.to && desk.to <= 24
+  && (desk.holidays === undefined || (Array.isArray(desk.holidays) && desk.holidays.length <= 300)));
 // the clock loops over these hours: without a ceiling one huge number would stop the instance
 need('plan.replyHours', Array.isArray(plan.replyHours) && plan.replyHours.length === 3 && plan.replyHours.every(value => positive(value) && value <= 1000));
 need('plan.warrantyUntil', /^\d{4}-\d{2}-\d{2}$/.test(plan.warrantyUntil || ''));
@@ -68,7 +69,7 @@ if (missing.length > 0) return { json: $json };
 
 // a promise in working hours: the clock stops when the desk is closed
 const { days, from, to } = plan.desk;
-const closed = Array.isArray(plan.desk.holidays) ? plan.desk.holidays.slice(0, 100) : [];
+const closed = Array.isArray(plan.desk.holidays) ? plan.desk.holidays : [];
 const MINUTE = 60000;
 let now = Date.parse(report.at + ':00Z');
 let left = Math.round(plan.replyHours[grade - 1] * 60);
@@ -149,6 +150,7 @@ const CASES = [
   [{ report: { at: '2026-12-27T10:00', isNew: true }, plan: PLAN }, review('hoursNeeded')],
   [req({ at: 'this morning' }, { replyHours: [1, 4] }), review('at', 'plan.replyHours')],
   [req({}, { replyHours: [1e12, 4, 16] }), review('plan.replyHours')],
+  [req({}, { desk: { days: [0, 1, 2, 3, 4], from: 9, to: 17, holidays: Array(301).fill('2026-12-27') } }), review('plan.desk')],
   [{ report: {}, plan: {} }, review('at', 'isNew', 'cause', 'stopped', 'atRisk', 'otherWay', 'plan.desk', 'plan.replyHours', 'plan.warrantyUntil', 'plan.hoursLeft')],
   [{ report: 'HELP!!!', plan: PLAN }, INVALID_REPLY],
   [{ report: FAIL }, INVALID_REPLY],
@@ -170,7 +172,7 @@ module.exports = {
   project: B('مشروع الأسبوع: «مكتب البلاغات». بلاغ وصل من عميل، والمكتب يجيب عن أربعة أسئلة: **ما نوعه؟ وما درجته؟ ومتى يجب أن يرد إنسان؟ ومن يحمل الثمن؟** **تنبيه:** المكتب لا يصلح شيئاً ولا يرد على أحد: إنسان يؤكد الحقائق، وإنسان يرد. ومن يحمل الثمن فعلاً هو ما يقوله اتفاقكما الموقّع: وليس هذا رأياً قانونياً. **Webhook** (POST، المسار `support-desk`) يستقبل `report`: `at` (وقت محلي مثل `2026-12-24T16:00`)، و`isNew` (طلب جديد؟)، وللجديد `hoursNeeded`، ولغيره `cause` (`us` أو `client` أو `provider` أو `nobody`) و`stopped` و`atRisk` و`otherWay`. و`plan`: `desk` (`{ days, from, to, holidays }`)، و`replyHours` (ثلاثة أرقام للدرجات 1 و2 و3، كل واحد 1000 على الأكثر)، و`warrantyUntil`، و`hoursLeft` (ساعات التحسين الباقية). ثم: **Guard**، ومخرج الخطأ إلى **Invalid**. **Complete**: ما الذي ينقص؟ **Kind**: النوع ومن يحمل الثمن. **Grade**: من الأثر، والطلب الجديد 3. **Due**: موعد الرد بساعات العمل: كود يوم الاثنين. **Decide**. **Switch** باسم **Route**: `change` و`elsewhere` و`repair`، ومخرجه الاحتياطي إلى **Review**: وفيه الأسئلة التي تُسأل الآن.',
     'The week project: “The support desk”. A report arrived from a client, the desk answering four questions: **what kind is it? What is its grade? When must a person reply? Who carries the cost?** **Mind:** the desk repairs nothing and replies to nobody: a person confirms the facts, a person replies. Who truly carries the cost is what your signed agreement says: this being no legal opinion. A **Webhook** (POST, path `support-desk`) receives `report`: `at` (a local time like `2026-12-24T16:00`), `isNew` (a new request?), for the new `hoursNeeded`, for the rest `cause` (`us`, `client`, `provider` or `nobody`), `stopped`, `atRisk` and `otherWay`. And `plan`: `desk` (`{ days, from, to, holidays }`), `replyHours` (three numbers for the grades 1, 2 and 3, each 1000 at most), `warrantyUntil`, and `hoursLeft` (the improvement hours left). Then: **Guard**, its error output going to **Invalid**. **Complete**: what is lacking? **Kind**: the kind and who carries the cost. **Grade**: from the effect, a new request being 3. **Due**: the reply’s time in working hours: Monday’s code. **Decide**. A **Switch** named **Route**: `change`, `elsewhere` and `repair`, its fallback output going to **Review**: holding the questions to ask now.'),
   doneIf: [
-    B('زر «صحّح كل الحالات» أدناه ينجح في الحالات الست والعشرين.', 'The “Check every case” button below passes all twenty-six cases.'),
+    B('زر «صحّح كل الحالات» أدناه ينجح في الحالات السبع والعشرين.', 'The “Check every case” button below passes all twenty-seven cases.'),
     B('الطلبات متوقفة بلا بديل، بخطأ منا، داخل الضمان، الأحد 10:00: درجة 1، والرد قبل 11:00، ومجاناً.', 'Orders stopped with no other way, by our mistake, inside the warranty, on Sunday 10:00: grade 1, the reply by 11:00, free.'),
     B('بلاغ الخميس 16:00 بدرجة 2 وأربع ساعات: الموعد `2026-12-27T12:00`.', 'A report on Thursday 16:00 with grade 2 and four hours: due at `2026-12-27T12:00`.'),
     B('آخر يوم في الضمان ما زال ضماناً. واليوم الذي بعده داخل الباقة.', 'The warranty’s last day is still warranty. The day after is inside the plan.'),
