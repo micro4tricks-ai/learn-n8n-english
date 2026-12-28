@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 37: Building custom nodes in TypeScript · n8n automation</title>
-<meta name="description" content="Turn an integration you repeat in every workflow into a real node with a UI and credentials: choose between the declarative and programmatic styles, write the description and routing, write execute with errors and pairedItem, test locally, and publish a versioned community node. This week is a pract">
+<meta name="description" content="Turn a service repeating in many workflows into a real node: know when it deserves that, write it as a description n8n executes or as code you write yourself, with a credential adding the key itself, test and check it before it is loaded, and change it without breaking what was saved.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w37.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w37.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <meta property="og:title" content="Week 37: Building custom nodes in TypeScript · n8n automation">
-<meta property="og:description" content="Turn an integration you repeat in every workflow into a real node with a UI and credentials: choose between the declarative and programmatic styles, write the description and routing, write execute with errors and pairedItem, test locally, and publish a versioned community node. This week is a pract">
+<meta property="og:description" content="Turn a service repeating in many workflows into a real node: know when it deserves that, write it as a description n8n executes or as code you write yourself, with a credential adding the key itself, test and check it before it is loaded, and change it without breaking what was saved.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w37.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w37.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 37: Building custom nodes in TypeScript</h1>
-<p>Turn an integration you repeat in every workflow into a real node with a UI and credentials: choose between the declarative and programmatic styles, write the description and routing, write execute with errors and pairedItem, test locally, and publish a versioned community node. This week is a practical overview; mastery takes real operating experience.</p>
+<p>Turn a service repeating in many workflows into a real node: know when it deserves that, write it as a description n8n executes or as code you write yourself, with a credential adding the key itself, test and check it before it is loaded, and change it without breaking what was saved.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=37">Start this week in the app</a></p>
-<section><h2>Day 1: When a custom node?</h2><p>Know the right style and the structure.</p><ul><li>HTTP Request or a node?</li><li>Declarative or programmatic?</li><li>The package structure</li></ul></section>
-<section><h2>Day 2: A declarative node</h2><p>A complete node with a UI and requests, no execute.</p><ul><li>The description</li><li>Routing the requests</li><li>Dynamic lists</li></ul></section>
-<section><h2>Day 3: A programmatic node</h2><p>An execute that loops over items safely.</p><ul><li>execute</li><li>Errors</li><li>Files and pages</li></ul></section>
-<section><h2>Day 4: Credentials and testing</h2><p>Safe auth and a node tested before publishing.</p><ul><li>The credential type</li><li>Local development</li><li>The linter and tests</li></ul></section>
-<section><h2>Day 5: Publishing and maintenance</h2><p>A published node that updates safely for years.</p><ul><li>Publishing on npm</li><li>Versions and compatibility</li><li>Support and security</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>A real published node.</p></section>
+<section><h2>Day 1: When a custom node?</h2><p>Know when the service deserves a node and when what you have is enough, what the node is on disk, which of the two styles you choose, and what the node puts on the instance running it.</p><ul><li>Three answers before you build</li><li>The node on disk: what we built</li><li>Two styles: a description, or code</li><li>What the node puts on the instance</li></ul></section>
+<section><h2>Day 2: A declarative node</h2><p>Write a whole node with no executing function: a description drawing the form, routing saying which request each operation makes, and shaping for what comes back, knowing by measurement what n8n handles for you.</p><ul><li>The description draws the form</li><li>Routing: which request the operation makes</li><li>Shaping what comes back</li><li>What n8n handles, and what we did not run</li></ul></section>
+<section><h2>Day 3: A programmatic node</h2><p>Write an <code>execute</code> function as it should be: looping over the items, reading each parameter for its item, keeping each output’s lineage, letting one item fail without stopping the rest, and calling an API with n8n’s helper.</p><ul><li><code>execute</code>: items go in, items come out</li><li>The parameter for its item, the output for its input</li><li>One item fails, the rest go on</li><li>A request from inside the node, and a node as a tool for the agent</li></ul></section>
+<section><h2>Day 4: Credentials and testing</h2><p>Write a credential type adding the key to every request without it passing through the node’s code, work with a short local loop: compile, load and run, and test your node’s logic with no n8n and no download.</p><ul><li>The credential type: the fields, and where the key goes</li><li>The local loop: compile, load, run</li><li>Testing the logic without n8n</li><li>Before the node reaches others</li></ul></section>
+<section><h2>Day 5: Publishing and maintenance</h2><p>Know where your node’s package goes, change a node without breaking saved workflows, roll a new version out over your instances in order, and know what you owe whoever installs your code.</p><ul><li>Where does the package go? Private or public</li><li>Changing a node without breaking what was saved</li><li>The package’s version, and rolling it out over your instances</li><li>What you owe whoever installs your code</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of custom nodes, and build “the load gate”: a check deciding whether a nodes package is loaded before it comes near n8n. Then test yourself. Week 38 opens at 70% or more.</p></section>
 <nav><a href="w36.html">Previous week</a> <a href="w38.html">Next week</a></nav>
 </main>
 </body>
