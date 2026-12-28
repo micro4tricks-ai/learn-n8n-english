@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 43: Overview: high availability, backups and recovery · n8n automation</title>
-<meta name="description" content="Get a practical picture of how a client’s automation survives the loss of a part: recovery targets in numbers (RTO/RPO), availability per layer, point-in-time backups, a disaster plan and upgrades without downtime. This is an introduction, not mastery: doing it for real takes drills and operating ex">
+<title>Week 43: High availability, backups and recovery · n8n automation</title>
+<meta name="description" content="Know how much you lose and how long you are down when a part of your system dies, and measure it by hand: break each layer and bring it back, take the database back to the minute before the mistake, write a plan somebody else can follow, and restart without losing a request.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w43.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w43.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w43.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w43.html">
-<meta property="og:title" content="Week 43: Overview: high availability, backups and recovery · n8n automation">
-<meta property="og:description" content="Get a practical picture of how a client’s automation survives the loss of a part: recovery targets in numbers (RTO/RPO), availability per layer, point-in-time backups, a disaster plan and upgrades without downtime. This is an introduction, not mastery: doing it for real takes drills and operating ex">
+<meta property="og:title" content="Week 43: High availability, backups and recovery · n8n automation">
+<meta property="og:description" content="Know how much you lose and how long you are down when a part of your system dies, and measure it by hand: break each layer and bring it back, take the database back to the minute before the mistake, write a plan somebody else can follow, and restart without losing a request.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w43.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w43.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 43: Overview: high availability, backups and recovery</h1>
-<p>Get a practical picture of how a client’s automation survives the loss of a part: recovery targets in numbers (RTO/RPO), availability per layer, point-in-time backups, a disaster plan and upgrades without downtime. This is an introduction, not mastery: doing it for real takes drills and operating experience.</p>
+<h1>Week 43: High availability, backups and recovery</h1>
+<p>Know how much you lose and how long you are down when a part of your system dies, and measure it by hand: break each layer and bring it back, take the database back to the minute before the mistake, write a plan somebody else can follow, and restart without losing a request.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=43">Start this week in the app</a></p>
-<section><h2>Day 1: Recovery targets</h2><p>Know how long the client can be down and how much they can lose.</p><ul><li>RTO and RPO</li><li>Without overdoing it</li><li>The dependency map</li></ul></section>
-<section><h2>Day 2: Availability per layer</h2><p>No single part takes everything down.</p><ul><li>n8n itself</li><li>The database</li><li>Redis, the proxy and DNS</li></ul></section>
-<section><h2>Day 3: Point-in-time backups</h2><p>Restore data to any minute before a problem.</p><ul><li>PITR</li><li>3-2-1</li><li>Verify the backup works</li></ul></section>
-<section><h2>Day 4: The disaster plan</h2><p>If the whole data centre fails, you return with known steps.</p><ul><li>The strategies</li><li>The runbook</li><li>The drill</li></ul></section>
-<section><h2>Day 5: Upgrades and outages without loss</h2><p>Upgrade without downtime, and lose no order during an outage.</p><ul><li>Zero-downtime upgrades</li><li>Lose no events</li><li>Planned maintenance</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>Automation that gets up after any fall.</p></section>
+<section><h2>Day 1: Recovery targets</h2><p>Turn “we want to lose nothing” into two numbers the owner of the business agrees to: how many minutes of data may be lost, and how many minutes the system may be down. Then know what each kind of backup really gives.</p><ul><li>Two numbers before any tool</li><li>What each kind of copy gives</li><li>The RTO is measured, not guessed</li><li>The arithmetic of availability and the dependency map</li></ul></section>
+<section><h2>Day 2: Availability layer by layer</h2><p>Know what happens when each layer dies: the runner, the n8n process, the container, and the database, and what brings each back, with numbers we measured. And know where what you can do on one machine stops.</p><ul><li>The process and the container: who brings back what</li><li>When the database dies</li><li>Two checks: alive or ready</li><li>A live copy of the database, and what lies beyond</li></ul></section>
+<section><h2>Day 3: Backups that go back to a minute</h2><p>Take the database back to the minute before the mistake, not to last night. And know where to put the copies, and how to prove a copy works before you need it.</p><ul><li>A base copy and a log</li><li>Going back to the minute</li><li>Where the copies live</li><li>A copy never restored is no copy</li></ul></section>
+<section><h2>Day 4: The disaster plan</h2><p>Write a page a colleague who never saw your instance can follow at three in the morning, try it with a stopwatch on a new system, and know what to tell people while it is down.</p><ul><li>The scenarios before the steps</li><li>A page somebody else can follow</li><li>The drill with a stopwatch</li><li>How many servers wait, and what you say</li></ul></section>
+<section><h2>Day 5: Stopping without losing</h2><p>Restart n8n and lose no request: a proxy that waits and asks “are you ready?”, a sender that retries, a key that stops the repeated order, and a list of the schedules missed.</p><ul><li>What a stop does to the requests</li><li>A proxy that waits and asks</li><li>The sender retries, the key stops the repeat</li><li>After the return: what was missed?</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of availability, backups and recovery, and build “the recovery check”: reading your instance’s facts and saying the one next step. Then test yourself. Week 44 opens at 70% or more.</p></section>
 <nav><a href="w42.html">Previous week</a> <a href="w44.html">Next week</a></nav>
 </main>
 </body>
