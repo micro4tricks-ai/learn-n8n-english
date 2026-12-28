@@ -438,7 +438,8 @@ function searchIndex(){
     const seed = { done: {}, answers: {}, tests: {} };
     require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'content/english/weeks/w01.js'), 'utf8'), { JOURNEY: { week: wk => wk.days.slice(0, 3).forEach(day => {
       day.practice.forEach((_, i) => seed.done['pw01d' + day.d + '_' + i] = true);
-      day.quiz.forEach((q, i) => seed.answers['qw01d' + day.d + '_' + i] = q.a);
+      day.quiz.forEach((q, i) => seed.answers['qw01d' + day.d + '_' + i] = q.k === 'text' ? q.accept[0] : q.k === 'order' ? q.o.map((_, k) => k) : q.a);
+      (day.drills || []).forEach((_, i) => seed.done['drw01d' + day.d + '_' + i] = true);
     }) } });
     const j = await open('english.html#journey?w=1&d=4', 'ar', w => w.localStorage.setItem('journey_english_v1', JSON.stringify(seed)));
     await wait(300);

@@ -113,6 +113,18 @@ function runExpr(code, x){
   assert.strictEqual(X.cmdCheck({ re: ['^git commit ', '-m ["\'].+["\']'] }, 'git commit -m "first"').pass, true);
   assert.strictEqual(X.cmdCheck({ re: ['^git commit ', '-m ["\'].+["\']'] }, 'git commit').pass, false);
   assert.strictEqual(X.cmdCheck({ accept: ['pwd'], re: [] }, '').pass, false);
+  // English sentences: case, commas, full stops and short forms do not matter; words, order and question marks do
+  const en = (a, t, o) => X.enCheck(Object.assign({ accept: [a] }, o), t);
+  for(const [a, t] of [['The fields are empty.', ' the fields  are empty'], ["I don't work on Friday.", 'I do not work on Friday'], ['I cannot open it.', 'I can\u2019t open it.'], ["It's not ready.", 'It is not ready'], ['Open report.csv, please.', 'open report.csv please']]) assert.strictEqual(en(a, t).pass, true, t);
+  for(const [a, t] of [['The fields are empty.', 'The fields is empty.'], ['Do you use Python?', 'Do you use Python'], ['Open report.csv.', 'open reportcsv'], ["the user's file", 'the users file'], ['I see it.', '']]) assert.strictEqual(en(a, t).pass, false, t);
+  assert.strictEqual(en('The file is missing.', 'the file is missing.', { strict: 1 }).pass, false);
+  assert.strictEqual(en('The file is missing.', 'the file is missing.', { strict: 1 }).loose, true);
+  assert.strictEqual(en('The fields are empty.', 'The fields is empty').out, 'the fields [is] empty');
+  assert.strictEqual(en('Do you use Python?', 'you use Python?').out, '___ you use python?');
+  const FR = { rules: [{ re: '"[^"]+"', say: 'quote' }, { re: '!!', not: 1, say: 'calm' }] };
+  assert.strictEqual(X.enCheck(FR, 'I see \u201cAccess denied\u201d.').pass, true);
+  assert.strictEqual(X.enCheck(FR, 'I see "Access denied"!!').pass, false);
+  assert.strictEqual(X.enCheck(FR, '').pass, false);   // an empty text never passes, even a rule about what must not be there
   assert.strictEqual(runExpr('{{ $json.name }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, true);
   assert.strictEqual(runExpr('{{ $json.nam }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, false);
   assert.strictEqual(runExpr('Sara', { cases: [{ input: [{ name: 'Sara' }], expect: 'Sara' }, { input: [{ name: 'Ali' }], expect: 'Ali' }] }).pass, false);   // a fixed answer fails the second case
@@ -141,7 +153,7 @@ function runExpr(code, x){
     }
   }
   // ---- the drills of the days ----
-  for(const track of ['python', 'js', 'n8n']){
+  for(const track of ['english', 'python', 'js', 'n8n']){
     const dir = path.join(ROOT, 'content', track, 'weeks');
     for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
       let wk; vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), { JOURNEY: { week: w => { wk = w; } } });
@@ -153,7 +165,13 @@ function runExpr(code, x){
         for(const [name, code] of [['solution', x.solution], ['starter', x.starter]]){
           let r;
           try{
-            if(kind === 'cmd') r = X.cmdCheck(x, code || '');
+            if(kind === 'en'){
+              r = X.enCheck(x, code || '');
+              if(name === 'solution') for(const t of (x.accept || []).concat(x.say || [])) if(!X.enCheck(x, t).pass) problems.push(where + ': an accepted sentence fails: ' + t);
+              if(name === 'starter') for(const t of x.bad || []) if(X.enCheck(x, t).pass) problems.push(where + ': a bad sample passes: ' + t);
+              if(name === 'starter' && x.starter) for(const u of x.spot || []) if(new RegExp(u.re, 'i').test(X.enTidy(x.solution))) problems.push(where + ': a hint about a mistake (spot) fits the right answer: ' + u.re);
+            }
+            else if(kind === 'cmd') r = X.cmdCheck(x, code || '');
             else if(kind === 'cron') r = X.cronCheck(x, code || '');
             else if(kind === 'css'){ r = X.cssCheck(parseHtml, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution picks no element' }; }
             else if(kind === 'sql'){ SQL = SQL || await require('sql.js')(); r = X.sqlCheck(SQL, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution returns no rows' }; }

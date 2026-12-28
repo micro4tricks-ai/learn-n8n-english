@@ -36,7 +36,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: [] };
+const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd'], english: ['en', 'json', 'cmd'] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
@@ -50,6 +50,17 @@ function drill(x, where, track){
     if(!x.t || !x.t.en) problems.push(where + ': needs t (the workflow name)');
     if(!Array.isArray(x.start) || !Array.isArray(x.sol) || !Array.isArray(x.cases) || x.cases.length < 2) problems.push(where + ': needs start, sol and 2 or more cases');
     else x.cases.forEach(c => { if(!c[0] || !c[1] || !Object.keys(c[1]).length || (c[2] !== undefined && !(Number.isInteger(c[2]) && c[2] >= 200 && c[2] < 600))) problems.push(where + ': a case is [body sent, fields the reply must hold, optional status code]'); });
+    return;
+  }
+  if(kind === 'en'){
+    // a sentence compared with the accepted ones, or free writing checked by rules; nothing in it may need Arabic typing
+    if(typeof x.solution !== 'string' || !x.solution.trim() || AR.test(x.solution)) problems.push(where + ': needs solution (English text)');
+    if(!!x.accept === !!x.rules) problems.push(where + ': an English drill needs accept (sentences) or rules (one of them)');
+    if(x.accept && !(Array.isArray(x.accept) && x.accept.length && x.accept.every(a => typeof a === 'string' && a.trim() && !AR.test(a)) && x.accept.includes(x.solution))) problems.push(where + ': accept is a list of English sentences that holds the solution');
+    ['say', 'starter'].forEach(k => { if(x[k] !== undefined && (typeof x[k] !== 'string' || !x[k].trim() || AR.test(x[k]))) problems.push(where + ': ' + k + ' is an English sentence'); });
+    if(x.say && !(x.accept || []).includes(x.say)) problems.push(where + ': the sentence heard (say) must be in accept');
+    if(x.rules && !(Array.isArray(x.rules) && x.rules.length >= 2 && Array.isArray(x.bad) && x.bad.length >= 2)) problems.push(where + ': free writing needs 2+ rules and 2+ bad samples that must not pass');
+    (Array.isArray(x.rules) ? x.rules : []).concat(x.spot || []).forEach((r, i) => { bi(r.say, where + ' rule/spot ' + i); try{ new RegExp(r.re); }catch(e){ problems.push(where + ': bad regex ' + r.re); } });
     return;
   }
   if(kind === 'cmd'){

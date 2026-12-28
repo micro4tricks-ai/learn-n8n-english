@@ -588,6 +588,9 @@ details.ans summary,.mk-all summary,.wf-paste summary,.talk summary,.jr-ex summa
 .jr-ex .ex-task{max-width:74ch;white-space:pre-line;}
 .jr-ex .ex-code{display:block;width:100%;tab-size:4;white-space:pre;padding:10px 12px;}
 .jr-ex .ex-err{direction:ltr;text-align:left;margin:6px 0 0;font-family:var(--mono);font-size:12.5px;white-space:pre-wrap;word-break:break-word;}
+.jr-ex[data-kind="en"] .ex-code{margin-top:8px;font-family:inherit;font-size:16px;white-space:pre-wrap;}
+.en-rules{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px;}
+.en-spot{margin-top:6px;}
 .jr-ex .ex-badge{font-size:13px;color:var(--accent-ink);}
 .jr-ex summary{margin-top:8px;}
 /* typed and order questions */

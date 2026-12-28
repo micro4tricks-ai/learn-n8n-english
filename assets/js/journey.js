@@ -233,6 +233,49 @@
       var pass = !!t && ((x.accept || []).some(function(a){ return X.cmdNorm(a) === t; }) || (re.length > 0 && re.every(function(r){ return new RegExp(r).test(t); })));
       return { ok: true, pass: pass, out: '', error: '' };
     },
+    // an English drill: the learner types a sentence. Small letters, commas, full stops and short forms (don't / do not) make no difference;
+    // a question mark does. `strict` compares the text as it is, for drills that teach capitals and punctuation.
+    enTidy: function(s){ return String(s == null ? '' : s).replace(/[\u2018\u2019\u02bc`]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s+/g, ' ').trim(); },
+    enWords: function(s){
+      var t = ' ' + X.enTidy(s).toLowerCase() + ' ';
+      t = t.replace(/\b(can't|cannot)\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/\blet's\b/g, 'let us').replace(/n't\b/g, ' not')
+        .replace(/'re\b/g, ' are').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\bi'm\b/g, 'i am')
+        .replace(/\b(it|he|she|that|there|here|what|where|who|how)'s\b/g, '$1 is');
+      return t.replace(/\?/g, ' ? ').replace(/["()]/g, ' ').replace(/[,.;:!]+(?=\s)/g, ' ').trim().split(/\s+/).filter(Boolean);
+    },
+    // which words of `mine` fit `want`, in order (longest common part): [] marks a word that does not fit, ___ a missing one
+    enMarks: function(mine, want){
+      var n = mine.length, m = want.length, t = [], i, j;
+      for(i = n; i >= 0; i--){ t[i] = []; for(j = m; j >= 0; j--) t[i][j] = i === n || j === m ? 0 : mine[i] === want[j] ? t[i + 1][j + 1] + 1 : Math.max(t[i + 1][j], t[i][j + 1]); }
+      var out = [], extra = [], miss = 0;
+      var flush = function(){ if(extra.length) out.push('[' + extra.join(' ') + ']'); if(miss > extra.length) out.push('___'); extra = []; miss = 0; };
+      i = j = 0;
+      while(i < n || j < m){
+        if(i < n && j < m && mine[i] === want[j]){ flush(); out.push(mine[i]); i++; j++; }
+        else if(j >= m || (i < n && t[i + 1][j] >= t[i][j + 1])) extra.push(mine[i++]);
+        else { miss++; j++; }
+      }
+      flush();
+      return { fit: t[0][0], text: out.join(' ').replace(/ \?/g, '?') };
+    },
+    // free writing (`rules`): the site checks a few points, not the whole grammar → [{ok, say}]
+    enRules: function(x, text){
+      var t = X.enTidy(text), raw = String(text == null ? '' : text).replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u201c\u201d]/g, '"').trim();
+      return x.rules.map(function(r){ return { ok: !!t && new RegExp(r.re, r.cs ? 'm' : 'im').test(raw) !== !!r.not, say: r.say }; });
+    },
+    enCheck: function(x, text){
+      if(x.rules){ var list = X.enRules(x, text); return { ok: true, pass: list.every(function(r){ return r.ok; }), out: '', error: '', rules: list }; }
+      var mine = X.enWords(text), tidy = X.enTidy(text), best = null, loose = false;
+      if(!mine.length || mine.length > 200) return { ok: true, pass: false, out: '', error: '' };
+      for(var k = 0; k < x.accept.length; k++){
+        var want = X.enWords(x.accept[k]);
+        if(mine.join(' ') === want.join(' ')){ loose = true; if(!x.strict || X.enTidy(x.accept[k]) === tidy) return { ok: true, pass: true, out: '', error: '' }; }
+        var r = X.enMarks(mine, want), score = r.fit * 2 - want.length - mine.length;
+        if(!best || score > best.score) best = { score: score, text: r.text };
+      }
+      var spot = (x.spot || []).filter(function(s){ return new RegExp(s.re, 'i').test(tidy); })[0];
+      return { ok: true, pass: false, out: loose ? '' : best.text, error: '', loose: loose, spot: spot ? spot.say : null };
+    },
     // a cron drill: minute hour day-of-month month day-of-week, with *, lists, ranges, steps and the names MON… JAN…
     cronParse: function(text){
       var f = String(text == null ? '' : text).trim().split(/\s+/), NAMES = [null, null, null, 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC', 'SUN MON TUE WED THU FRI SAT'];
@@ -912,11 +955,12 @@
   };
   function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
   function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
-  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'] };
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'],
+    en: ['الكتابة بالإنجليزية', 'Writing in English'], say: ['الاستماع والكتابة', 'Listening and writing'] };
   function exTitle(sl, x, i){
     if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
     if(sl.s === 'p') return B('صحّح مشروعك آلياً', 'Check your project automatically') + ' · ' + B(KIND.n8n[0], KIND.n8n[1]);
-    return B('تمرين ' + (i + 1) + ' من ' + sl.list.length, 'Drill ' + (i + 1) + ' of ' + sl.list.length) + ' · ' + B(KIND[exKind(x)][0], KIND[exKind(x)][1]);
+    return B('تمرين ' + (i + 1) + ' من ' + sl.list.length, 'Drill ' + (i + 1) + ' of ' + sl.list.length) + ' · ' + B.apply(null, KIND[x.say ? 'say' : exKind(x)]);
   }
   function taskHtml(t){ return window.SITE && SITE.md ? SITE.md(t) : '<p>' + fmt(L(t)) + '</p>'; }
   function short(v){ var s = JSON.stringify(v); return s.length > 160 ? s.slice(0, 159) + '…' : s; }
@@ -953,10 +997,14 @@
       else if(kind === 'css') extra += '<p class="sub-note">' + esc(B('الصفحة التي تبحث فيها:', 'The page you search in:')) + '</p><pre class="code" dir="ltr" tabindex="0">' + esc(x.html) + '</pre>';
       else if(kind === 'sql') extra += '<details class="ans"><summary>' + esc(B('الجداول', 'The tables')) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc((x.schema || []).filter(function(s){ return /^\s*CREATE/i.test(s); }).join('\n')) + '</pre></details>';
       else if(x.input) extra += '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>';
-      var lines = code.split('\n').length, rows = kind === 'cmd' || kind === 'cron' || kind === 'css' ? 1 : kind === 'expr' ? Math.max(2, lines) : kind === 'sql' ? Math.max(3, lines + 1) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
+      if(x.say) extra += window.SITE && SITE.canSpeak
+        ? '<div class="jr-run">' + btn('say', 'ghost-btn', B('▶ استمع', '▶ Listen')) + btn('slow', 'ghost-btn', B('استمع ببطء', 'Listen slowly')) + '</div>'
+        : '<details class="ans"><summary>' + esc(B('متصفحك لا ينطق الإنجليزية: اقرأ الجملة مرة، ثم أغلقها واكتبها من الذاكرة', 'Your browser cannot speak English: read the sentence once, close it, then write it from memory')) + '</summary><p dir="ltr">' + esc(x.say) + '</p></details>';
+      if(x.rules) extra += '<p class="sub-note">' + esc(B('كتابة حرة: يفحص الموقع النقاط المطلوبة فقط، ولا يفحص كل قواعد اللغة. قارن نصك بالحل المقترح بعد النجاح.', 'Free writing: the site checks the listed points only, not all of the grammar. Compare your text with the suggested one after you pass.')) + '</p>';
+      var lines = code.split('\n').length, rows = kind === 'en' ? (x.rules ? Math.max(5, lines + 1) : 2) : kind === 'cmd' || kind === 'cron' || kind === 'css' ? 1 : kind === 'expr' ? Math.max(2, lines) : kind === 'sql' ? Math.max(3, lines + 1) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
       return head + extra +
-        '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocomplete="off"' + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
-        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' ? '' : btn('reset', 'ghost-btn', B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
+        '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"' + (x.rules ? ' data-free' : '') + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
+        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' || (kind === 'en' && !x.starter) ? '' : btn('reset', 'ghost-btn', kind === 'en' ? B('أعد النص الأصلي', 'Restore the starting text') : B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
         (kind === 'js' || kind === 'py' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
     }).join('');
   }
@@ -981,7 +1029,9 @@
       h = '<div class="jr-result ' + (r.pass ? 'pass' : 'fail') + '"><b>' + esc(r.note || (r.pass ? B('أحسنت، الحل صحيح.', 'Well done, that is correct.') : B('لم ينجح بعد.', 'Not yet.'))) + '</b>' +
         (!r.pass && r.error ? '<pre class="ex-err" dir="ltr">' + esc(r.error) + '</pre>' : '') +
         (!r.pass && !r.error && x.check && x.check.out != null ? '<span> ' + esc(B('المخرجات المطلوبة:', 'The output should be:')) + '</span><pre class="ex-err" dir="ltr">' + esc(x.check.out) + '</pre>' : '') +
-        (!r.pass && !r.error && kind === 'json' ? '<span> ' + esc(B('الـ JSON سليم، لكن محتواه ليس المطلوب. المطلوب:', 'The JSON is valid, but it does not hold what was asked. Wanted:')) + '</span><pre class="ex-err" dir="ltr">' + esc(JSON.stringify(x.expect, null, 2)) + '</pre>' : '') + '</div>';
+        (!r.pass && !r.error && kind === 'json' ? '<span> ' + esc(B('الـ JSON سليم، لكن محتواه ليس المطلوب. المطلوب:', 'The JSON is valid, but it does not hold what was asked. Wanted:')) + '</span><pre class="ex-err" dir="ltr">' + esc(JSON.stringify(x.expect, null, 2)) + '</pre>' : '') +
+        (r.rules ? '<ul class="en-rules">' + r.rules.map(function(u){ return '<li class="' + (u.ok ? 'ok' : 'bad') + '">' + (u.ok ? '✓ ' : '✗ ') + fmt(L(u.say)) + '</li>'; }).join('') + '</ul>' : '') +
+        (!r.pass && r.spot ? '<div class="en-spot">' + fmt(L(r.spot)) + '</div>' : '') + '</div>';
       // the connection could not be made at all: the learner may confirm the work by hand, so a blocked browser never stops the day
       if(!r.pass && st.net && !passed) h += '<p class="sub-note">' + esc(B('تعذّر الربط من المتصفح؟ نفّذ التمرين في n8n وتأكد من النتيجة بنفسك، ثم: ', 'The browser cannot reach your n8n? Do the drill in n8n, confirm the result yourself, then: ')) +
         '<button type="button" class="ghost-btn" data-jx="self" data-s="' + s + '" data-i="' + i + '">' + esc(B('نفّذته وتأكدت بنفسي', 'I did it and checked it myself')) + '</button></p>';
@@ -995,8 +1045,21 @@
     if(passed || st.fails >= 3){
       if(!sol.querySelector('details')) sol.innerHTML = '<details><summary>' + esc(B('الحل المقترح', 'A suggested solution')) + '</summary>' +
         (kind === 'n8n' ? '<div class="jr-run"><button type="button" class="ghost-btn" data-jx="sol" data-s="' + s + '" data-i="' + i + '">' + esc(B('افتح الحل في n8n', 'Open the solution in n8n')) + '</button></div>' : '') +
-        '<pre class="code" dir="ltr" tabindex="0">' + esc(kind === 'n8n' ? window.N8NWF.solText(x) : x.solution) + '</pre></details>';
+        '<pre class="code" dir="ltr" tabindex="0">' + esc(kind === 'n8n' ? window.N8NWF.solText(x) : kind === 'en' ? enSolution(x) : x.solution) + '</pre></details>';
     }else sol.innerHTML = st.fails ? '<p class="sub-note">' + esc(B('يظهر الحل المقترح بعد النجاح أو بعد ثلاث محاولات. محاولاتك: ' + st.fails, 'The suggested solution appears after a pass or three attempts. Your attempts: ' + st.fails)) + '</p>' : '';
+  }
+  // the suggested sentence, then the other accepted ones
+  function enSolution(x){
+    var rest = (x.accept || []).filter(function(a){ return a !== x.solution; });
+    return x.solution + (rest.length ? '\n\n' + B('صحيح أيضاً:', 'Also correct:') + '\n' + rest.join('\n') : '');
+  }
+  function enRun(x, text){
+    var r = X.enCheck(x, text);
+    if(r.pass || r.rules) return r;
+    r.note = !X.enTidy(text) ? B('اكتب الجملة أولاً.', 'Write the sentence first.')
+      : r.loose ? B('الكلمات صحيحة. راجع الحروف الكبيرة وعلامات الترقيم.', 'The words are right. Check the capital letters and the punctuation.')
+      : B('لم ينجح بعد. ما بين [ ] لا يناسب الجملة، و ___ مكان كلمة ناقصة.', 'Not yet. What is inside [ ] does not fit, and ___ marks a missing word.');
+    return r;
   }
   function loadAll(list){
     var v = VERSION ? '?v=' + VERSION : '';
@@ -1071,11 +1134,12 @@
     paintEx(w, s, i);
     var finish = function(r){
       st.running = false;
-      st.result = { pass: !!r.pass, out: String(r.out || '').replace(/\n+$/, ''), error: r.error || '' };
+      st.result = { pass: !!r.pass, out: String(r.out || '').replace(/\n+$/, ''), error: r.error || '', note: r.note, rules: r.rules, spot: r.spot };
       if(!st.result.pass) st.fails++; else exPassed(w, s, st);
       paintEx(w, s, i);
     };
     var run = kind === 'cmd' ? Promise.resolve({ pass: X.cmdCheck(x, code).pass, out: '', error: '' }).then(function(r){ if(r.pass && x.out) r.out = '> ' + X.cmdNorm(code) + '\n' + (typeof x.out === 'string' ? x.out : L(x.out)); return r; })
+      : kind === 'en' ? Promise.resolve(enRun(x, code))
       : kind === 'cron' ? Promise.resolve(X.cronCheck(x, code))
       : kind === 'css' ? Promise.resolve(X.cssCheck(function(html){ return new DOMParser().parseFromString(html, 'text/html'); }, x, code))
       : kind === 'sql' ? sqlLib().then(function(SQL){ return X.sqlCheck(SQL, x, code); })
@@ -1180,6 +1244,7 @@
     if(!x) return;
     var st = exState(sl.key(i));
     if(what === 'check') return checkExercise(w, s, i);
+    if(what === 'say' || what === 'slow'){ if(window.SITE && SITE.speak) SITE.speak(x.say, { rate: what === 'slow' ? 0.6 : 0.95 }); return; }
     if(what === 'ping') return checkPing(w, s, i);
     if(what === 'one' || what === 'all') return checkN8n(w, s, i, what);
     if(what === 'start' || what === 'sol'){ if(window.SITE && SITE.n8n && window.N8NWF) SITE.n8n.open(window.N8NWF.exWorkflow(x, what), t); return; }
@@ -1187,7 +1252,7 @@
     if(what === 'hint') st.hints++;
     if(what === 'reset'){
       st.code = null; st.result = null;
-      document.getElementById(sl.dom(i)).querySelector('textarea').value = x.starter;
+      document.getElementById(sl.dom(i)).querySelector('textarea').value = x.starter || '';
     }
     paintEx(w, s, i);
   }
@@ -1202,6 +1267,7 @@
     if(!a.classList || !a.classList.contains('ex-code')) return;
     var box = a.closest('.jr-ex'), kind = box ? box.getAttribute('data-kind') : '';
     if(kind === 'cmd' || kind === 'cron' || kind === 'css'){ if(e.key === 'Enter' && !e.isComposing){ e.preventDefault(); var ck = box.querySelector('[data-jx="check"]'); if(ck) ck.click(); } return; }   // one line: Enter runs it
+    if(kind === 'en'){ if(e.key === 'Enter' && !e.shiftKey && !e.isComposing && !box.querySelector('[data-free]')){ e.preventDefault(); var go2 = box.querySelector('[data-jx="check"]'); if(go2) go2.click(); } return; }   // one sentence: Enter checks it; free writing keeps its new lines
     if(kind === 'expr' || kind === 'json') return;   // short answers: Tab and Enter keep their usual meaning
     if(e.key === 'Escape'){ a.exLeave = true; return; }
     var pad_ = kind === 'py' ? '    ' : '  ', add = null;
