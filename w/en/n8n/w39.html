@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 39: Performance: workers, Redis and scaling out · n8n automation</title>
-<meta name="description" content="Run n8n under real load (thousands of executions an hour): understand queue-mode architecture in detail, tune concurrency, Redis and Postgres, handle big files, measure with a load test, and find the bottleneck before it finds you. This week is a practical overview; mastery takes real operating expe">
+<meta name="description" content="Run n8n under a real load from a measurement, not from a guess: know what is inside queue mode, tune the smallest limit, measure your system’s limits yourself, lighten the workflow before you grow the server, and make the system grow, stop and lose a part without work being lost.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w39.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w39.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
 <meta property="og:title" content="Week 39: Performance: workers, Redis and scaling out · n8n automation">
-<meta property="og:description" content="Run n8n under real load (thousands of executions an hour): understand queue-mode architecture in detail, tune concurrency, Redis and Postgres, handle big files, measure with a load test, and find the bottleneck before it finds you. This week is a practical overview; mastery takes real operating expe">
+<meta property="og:description" content="Run n8n under a real load from a measurement, not from a guess: know what is inside queue mode, tune the smallest limit, measure your system’s limits yourself, lighten the workflow before you grow the server, and make the system grow, stop and lose a part without work being lost.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w39.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w39.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 39: Performance: workers, Redis and scaling out</h1>
-<p>Run n8n under real load (thousands of executions an hour): understand queue-mode architecture in detail, tune concurrency, Redis and Postgres, handle big files, measure with a load test, and find the bottleneck before it finds you. This week is a practical overview; mastery takes real operating experience.</p>
+<p>Run n8n under a real load from a measurement, not from a guess: know what is inside queue mode, tune the smallest limit, measure your system’s limits yourself, lighten the workflow before you grow the server, and make the system grow, stop and lose a part without work being lost.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=39">Start this week in the app</a></p>
-<section><h2>Day 1: The architecture inside</h2><p>Know what each part does in queue mode.</p><ul><li>The parts</li><li>The key settings</li><li>Why separate?</li></ul></section>
-<section><h2>Day 2: Tuning Redis and Postgres</h2><p>The database and the queue never become the bottleneck.</p><ul><li>Postgres</li><li>Redis</li><li>Data sizes</li></ul></section>
-<section><h2>Day 3: Measuring: load tests</h2><p>Know your system’s limits in numbers.</p><ul><li>What to measure</li><li>k6</li><li>Read the result</li></ul></section>
-<section><h2>Day 4: Fast workflows</h2><p>The same result in a quarter of the time and cost.</p><ul><li>Fewer requests</li><li>Parallelism done right</li><li>Cost</li></ul></section>
-<section><h2>Day 5: Scaling and resilience</h2><p>n8n grows and shrinks with load without falling over.</p><ul><li>Horizontal or vertical?</li><li>Autoscaling</li><li>When something fails</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>n8n carrying real load with confidence.</p></section>
+<section><h2>Day 1: The architecture inside</h2><p>Open queue mode and look: which process does what, what is in Redis and what is in Postgres, how one execution lives from the request to the outcome, and where you look when you ask “where is it now?”.</p><ul><li>Three roles</li><li>What is in Redis, and what is in Postgres</li><li>The life of one execution</li><li>Where you look</li></ul></section>
+<section><h2>Day 2: Tuning: the limits, Postgres and Redis</h2><p>Tune from a measurement, not from a guess: tell work that waits from work that computes, find the smallest limit in the chain, know what fills the database, and what Redis needs so as to last.</p><ul><li>Two kinds of work</li><li>The chain of limits</li><li>What fills Postgres</li><li>What Redis needs</li></ul></section>
+<section><h2>Day 3: Measuring: load tests</h2><p>Know your system’s limits in numbers: write a small load generator, read its outcome, find with it what limits the system, and know when a number is believed.</p><ul><li>A load test you write yourself</li><li>Reading the outcome</li><li>What limits the system?</li><li>When a number is believed</li></ul></section>
+<section><h2>Day 4: Fast workflows</h2><p>Make the workflow itself lighter before you buy it a server: fewer executions, an early reply when enough, less data on the road, and the heavy step in its place.</p><ul><li>The price of one execution</li><li>The early reply</li><li>Less data on the road</li><li>The heavy step</li></ul></section>
+<section><h2>Day 5: Scaling and resilience</h2><p>Make the system grow and shrink without falling: know what you add for which symptom, stop a worker without losing its work, know what happens when a piece dies and how you make up for it, and practise the failure before it comes.</p><ul><li>What you add, and for which symptom</li><li>Stopping without losing work</li><li>When a piece dies</li><li>The single points of failure, and practising</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of performance, and build “the capacity desk”: a check deciding from the load test’s outcomes whether the system is enough, and what the cheapest next step is when not. Then test yourself. Week 40 opens at 70% or more.</p></section>
 <nav><a href="w38.html">Previous week</a> <a href="w40.html">Next week</a></nav>
 </main>
 </body>
