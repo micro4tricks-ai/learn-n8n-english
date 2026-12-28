@@ -49,12 +49,24 @@
     return out;
   };
   S.esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); };
+  // in an Arabic page: does the text before place i end in Arabic (or is there no letter yet)? Then what follows needs its own direction
+  function afterArabic(s, i){
+    if(LANG === 'en') return false;
+    var m = s.slice(0, i).replace(/&#?\w+;/g, '').match(/[A-Za-z\u0621-\u064A](?=[^A-Za-z\u0621-\u064A]*$)/);
+    return !m || !/[A-Za-z]/.test(m[0]);
+  }
+  // a date (2026-04-03) or a size (800×600) after Arabic words would be shown back to front, so it gets its own direction; s is escaped text
+  S.dates = function(s){
+    return s.replace(/(^|[^\w\/=.\-])(\d{4}-\d{2}(?:-\d{2})?|\d+×\d+)(?![\w\-])/g, function(m, before, x, i){
+      return afterArabic(s, i) ? before + '<bdi dir="ltr">' + x + '</bdi>' : m;
+    });
+  };
   // inline: `code`, **bold**, [text](https://link)
   function inline(s){
     // bold and links only outside code, so `2 ** 3` stays as written
     var code = [];
-    return S.esc(s).replace(/`([^`]+)`/g, function(_, c){ return '\u0002' + (code.push(c) - 1) + '\u0003'; })
-      .replace(/\*\*([^*]+)\*\*/g, function(_, t){ return (LANG !== 'en' && /^(-[a-z]+|\d[^\u0621-\u064A]*[a-z][^\u0621-\u064A]*)$/i.test(t) ? '<b dir="ltr">' : '<b>') + t + '</b>'; })
+    return S.dates(S.esc(s).replace(/`([^`]+)`/g, function(_, c){ return '\u0002' + (code.push(c) - 1) + '\u0003'; }))
+      .replace(/\*\*([^*]+)\*\*/g, function(_, t, i, all){ return (afterArabic(all.replace(/<[^>]*>/g, function(x){ return x.replace(/./g, ' '); }), i) && /^(-[a-z]+|\d[^\u0621-\u064A]*[a-z][^\u0621-\u064A]*)$/i.test(t) ? '<b dir="ltr">' : '<b>') + t + '</b>'; })
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/\u0002(\d+)\u0003/g, function(_, i){ return '<code>' + code[i] + '</code>'; });
   }
