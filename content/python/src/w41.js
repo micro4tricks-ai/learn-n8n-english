@@ -113,7 +113,7 @@ module.exports = {
         W('deque', 'طابور سريع من الطرفين', 'a double-ended queue', 'Use a deque for the job queue.'),
         W('functools.cache', 'كاش غير محدود لنتائج دالة', 'an unbounded cache for a function’s results', 'functools.cache made zone lookups instant.')
       ],
-      read: [{ t: 'Python Wiki: TimeComplexity', url: 'https://wiki.python.org/moin/TimeComplexity', what: B('اقرأ list وdict وset.', 'Read list, dict and set.') }],
+      read: [{ t: 'Python docs: Time complexity', url: 'https://docs.python.org/3/builtins/time-complexity.html', what: B('اقرأ list وdict وset.', 'Read list, dict and set.') }],
       challenge: B('خذ 3 دوال حقيقية عندك فيها list في lookup أو حلقتان متداخلتان أو pop(0): حوّلها إلى الهيكل الصحيح، قِس على 10,000 و100,000 عنصر، واكتب الـ big O قبل وبعد.', 'Take 3 real functions of yours with a list lookup, nested loops or pop(0): switch to the right structure, measure on 10,000 and 100,000 items, and write the big O before and after.'),
       quiz: [
         Q(B('x in my_set:', 'x in my_set:'), [['O(1)', 'O(1)'], ['O(n)', 'O(n)'], ['O(n²)', 'O(n²)']], 0, B('hash.', 'Hashing.')),
