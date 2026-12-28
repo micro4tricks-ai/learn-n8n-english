@@ -51,13 +51,23 @@
   S.esc = function(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); };
   // inline: `code`, **bold**, [text](https://link)
   function inline(s){
-    return S.esc(s)
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
+    // bold and links only outside code, so `2 ** 3` stays as written
+    var code = [];
+    return S.esc(s).replace(/`([^`]+)`/g, function(_, c){ return '\u0002' + (code.push(c) - 1) + '\u0003'; })
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\u0002(\d+)\u0003/g, function(_, i){ return '<code>' + code[i] + '</code>'; });
   }
   S.inline = function(x){ return inline(S.L(x)); };
-  // blocks: paragraphs (blank line), "- " lists, "1. " lists, ``` code ``` blocks
+  // one line of a table: | a | b | → [a, b]; a pipe inside a cell is written \|
+  function cells(l){ return l.trim().slice(1, -1).replace(/\\\|/g, '\u0001').split('|').map(function(c){ return inline(c.replace(/\u0001/g, '|').trim()); }); }
+  // a line that is mostly English inside an Arabic page reads from the left, so its full stop or question mark stays at its end
+  function line(l){
+    var t = l.replace(/`[^`]*`/g, ''), first = /[A-Za-z\u0600-\u06FF]/.exec(t), latin = (t.match(/[A-Za-z]/g) || []).length, arabic = (t.match(/[\u0600-\u06FF]/g) || []).length;
+    return LANG !== 'en' && first && /[A-Za-z]/.test(first[0]) && latin > arabic ? '<bdi dir="ltr">' + inline(l) + '</bdi>' : inline(l);
+  }
+  function lineKind(l){ return /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : /^\|.*\|\s*$/.test(l) ? 'table' : 'p'; }
+  // blocks: paragraphs (blank line), "- " lists, "1. " lists, | tables |, ``` code ``` blocks; a list or a table may follow a line of text directly
   S.md = function(x){
     var src = S.L(x), out = [], parts = src.split(/```/);
     parts.forEach(function(part, i){
@@ -68,10 +78,21 @@
       part.split(/\n{2,}/).forEach(function(b){
         b = b.replace(/^\n+|\n+$/g, '');
         if(!b) return;
-        var lines = b.split('\n');
-        if(lines.every(function(l){ return /^- /.test(l); })) out.push('<ul>' + lines.map(function(l){ return '<li>' + inline(l.slice(2)) + '</li>'; }).join('') + '</ul>');
-        else if(lines.every(function(l){ return /^\d+\. /.test(l); })) out.push('<ol>' + lines.map(function(l){ return '<li>' + inline(l.replace(/^\d+\. /, '')) + '</li>'; }).join('') + '</ol>');
-        else out.push('<p>' + lines.map(inline).join('<br>') + '</p>');
+        var runs = [];
+        b.split('\n').forEach(function(l){
+          var k = lineKind(l), last = runs[runs.length - 1];
+          if(last && last.k === k) last.lines.push(l); else runs.push({ k: k, lines: [l] });
+        });
+        runs.forEach(function(r){
+          var ls = r.lines, start = parseInt(ls[0], 10);
+          if(r.k === 'ul') out.push('<ul>' + ls.map(function(l){ return '<li>' + line(l.slice(2)) + '</li>'; }).join('') + '</ul>');
+          else if(r.k === 'ol') out.push('<ol' + (start > 1 ? ' start="' + start + '"' : '') + '>' + ls.map(function(l){ return '<li>' + line(l.replace(/^\d+\. /, '')) + '</li>'; }).join('') + '</ol>');
+          else if(r.k === 'table' && ls.length > 1 && /^\|[\s:|-]+\|\s*$/.test(ls[1])){
+            var row = function(l, tag){ return '<tr>' + cells(l).map(function(c){ return '<' + tag + ' dir="auto">' + c + '</' + tag + '>'; }).join('') + '</tr>'; };
+            out.push('<div class="sql-wrap"><table class="num-table">' + row(ls[0], 'th') + ls.slice(2).map(function(l){ return row(l, 'td'); }).join('') + '</table></div>');
+          }
+          else out.push('<p>' + ls.map(line).join('<br>') + '</p>');
+        });
       });
     });
     return out.join('');

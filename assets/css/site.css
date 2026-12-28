@@ -386,6 +386,7 @@ details[open] .ex-more{display:none;}
 .learn-card .lh{font-weight:600;font-size:15.5px;}
 .learn-card .lp{font-size:14.5px;margin:0;}
 .learn-card pre.code{margin-top:4px;}
+.learn-card.prose pre.code{white-space:pre-wrap;overflow-wrap:anywhere;}
 
 .map-cell{text-align:start;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:6px;}
 .map-cell.sel,.day-tab.sel,.jr-week.sel,.pace-card.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);}
