@@ -54,7 +54,7 @@
     // bold and links only outside code, so `2 ** 3` stays as written
     var code = [];
     return S.esc(s).replace(/`([^`]+)`/g, function(_, c){ return '\u0002' + (code.push(c) - 1) + '\u0003'; })
-      .replace(/\*\*([^*]+)\*\*/g, function(_, t){ return (LANG !== 'en' && /^-[a-z]+$/i.test(t) ? '<b dir="ltr">' : '<b>') + t + '</b>'; })
+      .replace(/\*\*([^*]+)\*\*/g, function(_, t){ return (LANG !== 'en' && /^(-[a-z]+|\d[^\u0621-\u064A]*[a-z][^\u0621-\u064A]*)$/i.test(t) ? '<b dir="ltr">' : '<b>') + t + '</b>'; })
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/\u0002(\d+)\u0003/g, function(_, i){ return '<code>' + code[i] + '</code>'; });
   }

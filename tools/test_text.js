@@ -18,14 +18,14 @@ assert.strictEqual(md('| a | b |\n|---|---|\n| \\| | <i> |'),
 assert.strictEqual(md('| not a table |'), '<p>| not a table |</p>');
 assert.strictEqual(md('```\n- <b>\n```'), '<pre tabindex="0" class="md-code" dir="ltr"><code>- &lt;b&gt;</code></pre>');
 
-// in an Arabic page an English line keeps its own direction, a line with Arabic words does not change, and an ending like -ed keeps its dash first
+// in an Arabic page an English line keeps its own direction, a line with Arabic words does not change, an ending like -ed keeps its dash first, and a phrase that starts with a number keeps the number first
 const domAr = new JSDOM('<!doctype html><html><head></head><body></body></html>', { url: 'http://127.0.0.1/', runScripts: 'outside-only' });
 domAr.window.LANG = 'ar';
 domAr.window.eval(fs.readFileSync(path.join(ROOT, 'assets/js/site.js'), 'utf8'));
 const mdAr = domAr.window.SITE.md;
-assert.strictEqual(mdAr('- **How about** two payments?\n- It works. (لكن)\n- one، two\n- **good** صفة: a good test.\n- النهاية **-ed** هنا'),
+assert.strictEqual(mdAr('- **How about** two payments?\n- It works. (لكن)\n- one، two\n- **good** صفة: a good test.\n- النهاية **-ed** هنا\n- زادت **5 percentage points**'),
   '<ul><li><bdi dir="ltr"><b>How about</b> two payments?</bdi></li><li><bdi dir="ltr">It works. (لكن)</bdi></li><li><bdi dir="ltr">one، two</bdi></li>' +
-  '<li><b>good</b> صفة: a good test.</li><li>النهاية <b dir="ltr">-ed</b> هنا</li></ul>');
+  '<li><b>good</b> صفة: a good test.</li><li>النهاية <b dir="ltr">-ed</b> هنا</li><li>زادت <b dir="ltr">5 percentage points</b></li></ul>');
 
 // the lesson card uses this renderer
 assert.ok(/class="lp md-body">' \+ taskHtml\(l\.p\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the lesson card must render its text with taskHtml');
