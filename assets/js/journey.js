@@ -734,7 +734,7 @@
       '<div class="mono day-stats">' + headStats(day, st) + '</div></div>';
     h += runNote(day);
     h += block(++step, T('افهم: الشرح مع أمثلة'), '<div class="learn-grid">' + day.learn.map(function(l){
-      return '<div class="learn-card' + (l.deep ? ' deep' : '') + '"><div class="lh">' + deepTag(l) + esc(L(l.h)) + '</div><p class="lp">' + fmt(L(l.p)) + '</p>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') +
+      return '<div class="learn-card' + (l.deep ? ' deep' : '') + (M.track === 'english' ? ' prose' : '') + '"><div class="lh">' + deepTag(l) + esc(L(l.h)) + '</div><div class="lp md-body">' + taskHtml(l.p) + '</div>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') +
         (l.trap ? '<p class="trap"><b>' + esc(B('خطأ شائع:', 'A common mistake:')) + '</b> ' + fmt(L(l.trap)) + '</p>' : '') + '</div>';
     }).join('') + '</div>');
     h += block(++step, T('تمرّن بيدك'), '<div class="build-list">' + day.practice.map(function(t, i){
