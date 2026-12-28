@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 37: بناء Nodes مخصصة بـ TypeScript · أتمتة n8n</title>
-<meta name="description" content="تحوّل تكاملًا تكرره في كل workflow إلى node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، وتكتب الـ description والـ routing، وتكتب execute بأخطاء وpairedItem، وتختبر محليًا، وتنشر community node بإصدارات. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
+<title>الأسبوع 37: بناء عقد مخصصة بـ TypeScript · أتمتة n8n</title>
+<meta name="description" content="تحوّل خدمة تتكرر في Workflows كثيرة إلى عقدة حقيقية: تعرف متى تستحق ذلك، وتكتبها وصفاً ينفّذه n8n أو كوداً تكتبه أنت، وباعتماد يضيف المفتاح بنفسه، وتختبرها وتفحصها قبل أن تُحمَّل، وتغيّرها دون أن تكسر ما حُفظ.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w37.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
-<meta property="og:title" content="الأسبوع 37: بناء Nodes مخصصة بـ TypeScript · أتمتة n8n">
-<meta property="og:description" content="تحوّل تكاملًا تكرره في كل workflow إلى node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، وتكتب الـ description والـ routing، وتكتب execute بأخطاء وpairedItem، وتختبر محليًا، وتنشر community node بإصدارات. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
+<meta property="og:title" content="الأسبوع 37: بناء عقد مخصصة بـ TypeScript · أتمتة n8n">
+<meta property="og:description" content="تحوّل خدمة تتكرر في Workflows كثيرة إلى عقدة حقيقية: تعرف متى تستحق ذلك، وتكتبها وصفاً ينفّذه n8n أو كوداً تكتبه أنت، وباعتماد يضيف المفتاح بنفسه، وتختبرها وتفحصها قبل أن تُحمَّل، وتغيّرها دون أن تكسر ما حُفظ.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w37.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w37.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 37: بناء Nodes مخصصة بـ TypeScript</h1>
-<p>تحوّل تكاملًا تكرره في كل workflow إلى node حقيقي بواجهة وcredentials: تختار بين الأسلوب declarative والـ programmatic، وتكتب الـ description والـ routing، وتكتب execute بأخطاء وpairedItem، وتختبر محليًا، وتنشر community node بإصدارات. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.</p>
+<h1>الأسبوع 37: بناء عقد مخصصة بـ TypeScript</h1>
+<p>تحوّل خدمة تتكرر في Workflows كثيرة إلى عقدة حقيقية: تعرف متى تستحق ذلك، وتكتبها وصفاً ينفّذه n8n أو كوداً تكتبه أنت، وباعتماد يضيف المفتاح بنفسه، وتختبرها وتفحصها قبل أن تُحمَّل، وتغيّرها دون أن تكسر ما حُفظ.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=37">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: متى node مخصص؟</h2><p>تعرف الأسلوب الصحيح والهيكل.</p><ul><li>HTTP Request أم node؟</li><li>declarative أم programmatic؟</li><li>هيكل الباكدج</li></ul></section>
-<section><h2>اليوم 2: node بالأسلوب declarative</h2><p>node كامل بواجهة وطلبات دون execute.</p><ul><li>الـ description</li><li>routing للطلبات</li><li>قوائم ديناميكية</li></ul></section>
-<section><h2>اليوم 3: node بالأسلوب programmatic</h2><p>execute يمر على الـ items بأمان.</p><ul><li>execute</li><li>الأخطاء</li><li>ملفات وصفحات</li></ul></section>
-<section><h2>اليوم 4: الـ credentials والاختبار</h2><p>مصادقة آمنة وnode يُختبر قبل أن يُنشر.</p><ul><li>credential type</li><li>التطوير المحلي</li><li>الـ linter والاختبارات</li></ul></section>
-<section><h2>اليوم 5: النشر والصيانة</h2><p>node منشور يتحدّث بأمان لسنوات.</p><ul><li>النشر على npm</li><li>الإصدارات والتوافق</li><li>الدعم والأمان</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع واختباره</h2><p>node حقيقي منشور.</p></section>
+<section><h2>اليوم 1: متى تبني عقدة مخصصة؟</h2><p>تعرف متى تستحق الخدمة عقدة ومتى يكفي ما عندك، وما العقدة على القرص، وأي الأسلوبين تختار، وما الذي تحمّله العقدة للنسخة التي تشغّلها.</p><ul><li>ثلاثة أجوبة قبل أن تبني</li><li>العقدة على القرص: ما بنيناه</li><li>أسلوبان: وصف، أو كود</li><li>ما تحمّله العقدة للنسخة</li></ul></section>
+<section><h2>اليوم 2: عقدة تصريحية</h2><p>تكتب عقدة كاملة بلا دالة تنفيذ: وصف يرسم النموذج، وتوجيه يقول أي طلب تصنعه كل عملية، وتشكيل لما يعود، وتعرف بالقياس ما يتولاه n8n عنك.</p><ul><li>الوصف يرسم النموذج</li><li>التوجيه: أي طلب تصنعه العملية</li><li>تشكيل ما يعود</li><li>ما يتولاه n8n، وما لم نشغّله</li></ul></section>
+<section><h2>اليوم 3: عقدة برمجية</h2><p>تكتب دالة <code>execute</code> كما يجب: تدور على العناصر، وتقرأ كل معامل لعنصره، وتحفظ نسب كل مخرج، وتترك عنصراً يفشل دون أن يوقف الباقي، وتطلب من API بمساعد n8n.</p><ul><li><code>execute</code>: العناصر تدخل، والعناصر تخرج</li><li>المعامل لعنصره، والمخرج لمدخله</li><li>عنصر يفشل، والباقي يكمل</li><li>طلب من داخل العقدة، وعقدة أداةً للـ agent</li></ul></section>
+<section><h2>اليوم 4: الاعتمادات والاختبار</h2><p>تكتب نوع اعتماد يضيف المفتاح إلى كل طلب دون أن يمر بكود العقدة، وتعمل بحلقة محلية قصيرة: ترجمة وتحميل وتشغيل، وتختبر منطق عقدتك بلا n8n وبلا تنزيل.</p><ul><li>نوع الاعتماد: الحقول، وأين يذهب المفتاح</li><li>الحلقة المحلية: ترجم، حمّل، شغّل</li><li>اختبار المنطق بلا n8n</li><li>قبل أن تصل العقدة إلى غيرك</li></ul></section>
+<section><h2>اليوم 5: النشر والصيانة</h2><p>تعرف أين تذهب حزمة عقدتك، وتغيّر عقدة دون أن تكسر Workflows محفوظة، وتنشر إصداراً جديداً على نسخك بترتيب، وتعرف ما تدين به لمن يثبّت كودك.</p><ul><li>أين تذهب الحزمة؟ خاصة أو عامة</li><li>تغيير عقدة دون كسر ما حُفظ</li><li>إصدار الحزمة، ونشره على نسخك</li><li>ما تدين به لمن يثبّت كودك</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تراجع أسبوع العقد المخصصة، وتبني «بوابة التحميل»: فحص يقرر هل تُحمَّل حزمة عقد قبل أن تقترب من n8n. ثم تختبر نفسك. الأسبوع 38 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w36.html">الأسبوع السابق</a> <a href="w38.html">الأسبوع التالي</a></nav>
 </main>
 </body>
