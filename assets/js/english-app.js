@@ -272,11 +272,11 @@
       var ans = state.quiz[x.id];
       var card = document.createElement('div');
       card.className = 'q-card';
-      var h = '<div class="qn">' + (x.d === 'g' ? 'GRAMMAR' : 'REVIEW') + ' · Q' + (x.i + 1) + '</div><div class="qq">' + fmt(x.q.q) + '</div><div class="q-opts">';
+      var h = '<div class="qn">' + (x.d === 'g' ? 'GRAMMAR' : 'REVIEW') + ' · Q' + (x.i + 1) + '</div><div class="qq">' + SITE.codeText(x.q.q, fmt) + '</div><div class="q-opts">';
       SITE.order(x.q.o.length, 'english:' + x.id).forEach(function(oi){ var o = x.q.o[oi];
         var cls = '';
         if(ans !== undefined){ if(oi === x.q.a) cls = ' right'; else if(oi === ans) cls = ' wrong'; }
-        h += '<button type="button" class="q-opt' + cls + '" data-q="' + x.id + '" data-o="' + oi + '">' + fmt(o) + '</button>';
+        h += '<button type="button" class="q-opt' + cls + '" data-q="' + x.id + '" data-o="' + oi + '">' + SITE.codeText(o, fmt) + '</button>';
       });
       h += '</div>';
       if(ans !== undefined) h += '<div class="q-why">' + (ans === x.q.a ? '✓ ' + SITE.B('صحيح.', 'Correct.') + ' ' : '✗ ' + SITE.B('الإجابة الصحيحة مظلَّلة بالأخضر.', 'The right answer is highlighted in green.') + ' ') + fmt(x.q.why) + '</div>';

@@ -35,6 +35,15 @@ assert.strictEqual(mdAr('قل rose by **50 percent**.'), '<p>قل rose by <b>50 
 assert.strictEqual(mdAr('[رابط](https://x.org/2026-04-03/a)'), '<p><a href="https://x.org/2026-04-03/a" target="_blank" rel="noopener">رابط</a></p>');
 assert.strictEqual(md('on 2026-04-03'), '<p>on 2026-04-03</p>');
 
+// a question or an option in English only keeps its question mark, full stop and minus sign in place; one with Arabic words does not change
+const ask = (s, page) => page.SITE.codeText(s, page.SITE.esc);
+assert.strictEqual(ask('Could you ___ for me?', domAr.window), '<bdi dir="ltr">Could you ___ for me?</bdi>');
+assert.strictEqual(ask('-5', domAr.window), '<bdi dir="ltr">-5</bdi>');
+assert.strictEqual(ask('How ___ work? (كم)', domAr.window), '<bdi dir="ltr">How ___ work? (كم)</bdi>');
+assert.strictEqual(ask('ما معنى hint?', domAr.window), 'ما معنى hint?');
+assert.strictEqual(ask('Could you ___ for me?', dom.window), 'Could you ___ for me?');
+assert.ok(/SITE\.ltr\(s, plain\(s\)\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the journey page must give English text its direction');
+
 // the lesson card uses this renderer
 assert.ok(/class="lp md-body">' \+ taskHtml\(l\.p\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the lesson card must render its text with taskHtml');
 assert.ok(/taskHtml\(day\.project\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the project must render its text with taskHtml');

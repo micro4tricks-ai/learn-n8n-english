@@ -395,12 +395,13 @@
   function B(ar, en){ return window.LANG === 'en' ? en : ar; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   // content text: `code` and **bold** (bold only outside code, so `2 ** 3` stays as written)
-  function fmt(s){
+  function plain(s){
     return String(s == null ? '' : s).split(/(`[^`]+`)/).map(function(p){
       return /^`[^`]+`$/.test(p) ? '<code>' + esc(p.slice(1, -1)) + '</code>' : (window.SITE && SITE.dates ? SITE.dates(esc(p)) : esc(p)).replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>');
     }).join('');
   }
-  function qfmt(s){ return SITE.codeText(s, fmt); }
+  function fmt(s){ return window.SITE && SITE.ltr ? SITE.ltr(s, plain(s)) : plain(s); }
+  function qfmt(s){ return SITE.codeText(s, plain); }
   var VERSION = (function(){
     try{ var m = (document.currentScript.src || '').match(/[?&]v=(\d+)/); return m ? m[1] : ''; }catch(e){ return ''; }
   })();
