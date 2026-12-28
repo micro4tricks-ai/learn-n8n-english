@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 38: The n8n API and managing workflows in code · n8n automation</title>
-<meta name="description" content="Run n8n as an engineering system, not just a UI: the public API, workflows as JSON files in Git with review, dev/staging/prod environments with safe promotion, admin scripts (backups, alerts, clean-ups), and automatic workflow tests before promotion. This week is a practical overview; mastery takes ">
+<meta name="description" content="Manage n8n as any system is managed: read the API’s contract from your instance, keep the workflows as clean files in Git with review, promote them between environments with a check, an order and a road back, write scripts that read before they write, and test automatically before every promotion.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w38.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w38.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w38.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w38.html">
 <meta property="og:title" content="Week 38: The n8n API and managing workflows in code · n8n automation">
-<meta property="og:description" content="Run n8n as an engineering system, not just a UI: the public API, workflows as JSON files in Git with review, dev/staging/prod environments with safe promotion, admin scripts (backups, alerts, clean-ups), and automatic workflow tests before promotion. This week is a practical overview; mastery takes ">
+<meta property="og:description" content="Manage n8n as any system is managed: read the API’s contract from your instance, keep the workflows as clean files in Git with review, promote them between environments with a check, an order and a road back, write scripts that read before they write, and test automatically before every promotion.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w38.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w38.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 38: The n8n API and managing workflows in code</h1>
-<p>Run n8n as an engineering system, not just a UI: the public API, workflows as JSON files in Git with review, dev/staging/prod environments with safe promotion, admin scripts (backups, alerts, clean-ups), and automatic workflow tests before promotion. This week is a practical overview; mastery takes real operating experience.</p>
+<p>Manage n8n as any system is managed: read the API’s contract from your instance, keep the workflows as clean files in Git with review, promote them between environments with a check, an order and a road back, write scripts that read before they write, and test automatically before every promotion.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=38">Start this week in the app</a></p>
-<section><h2>Day 1: The public API</h2><p>Control n8n from a script.</p><ul><li>The key and the endpoints</li><li>Pages</li><li>n8n managing n8n</li></ul></section>
-<section><h2>Day 2: Workflows as code</h2><p>Every workflow is a file in Git with history and review.</p><ul><li>A JSON file</li><li>Export and import with the CLI</li><li>Review</li></ul></section>
-<section><h2>Day 3: Environments and promotion</h2><p>Change safely: dev → staging → prod.</p><ul><li>Three environments</li><li>What differs between environments</li><li>Without Enterprise</li></ul></section>
-<section><h2>Day 4: Admin scripts</h2><p>n8n cleans and reports on itself.</p><ul><li>Backup and restore</li><li>Clean-up and audit</li><li>Smart alerts</li></ul></section>
-<section><h2>Day 5: Testing workflows automatically</h2><p>A workflow is tested before it moves to production.</p><ul><li>Fixed test data</li><li>A smoke webhook</li><li>Checking workflow files</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>n8n run by an engineer.</p></section>
+<section><h2>Day 1: The public API</h2><p>Control n8n with a program, not by clicking: read the contract the instance itself serves, write a script that reads before it writes, know when to use the API and when the command line, and make your script do no harm.</p><ul><li>The API is a contract you read from the instance itself</li><li>A script that reads before it writes</li><li>The API or the command line?</li><li>A script that does no harm</li></ul></section>
+<section><h2>Day 2: Workflows as code</h2><p>Treat every workflow as a file in Git: know exactly what is in the exported file, which lines change when you edit, clean the file before it enters the repository, and review the change before it reaches production.</p><ul><li>What exactly is in the exported file</li><li>Which lines change</li><li>Cleaning the file before Git</li><li>Reviewing a change in a workflow</li></ul></section>
+<section><h2>Day 3: Environments and promotion</h2><p>Run the same file on two instances: know what differs between two environments and what may not differ, check before you promote, promote in order, and know the road back.</p><ul><li>One file, two instances</li><li>What differs lives outside the file</li><li>The check before promoting</li><li>The order of promoting, and the road back</li></ul></section>
+<section><h2>Day 4: Admin scripts</h2><p>Write small programs that read the instance, decide and report: an inventory of what is in it, an audit saying the new only, and a backup that is verified and managed.</p><ul><li>The shape of an admin script</li><li>The inventory: what is in the instance?</li><li>The audit: the new only</li><li>Backups that are verified and managed</li></ul></section>
+<section><h2>Day 5: Testing workflows automatically</h2><p>Build three levels of checking that run by themselves: checking the files with no running, a command-line run whose code and outcome are read, and cases on a running instance. Know what each level catches.</p><ul><li>Three levels</li><li>Checking the files</li><li>Running and reading the outcome</li><li>Who runs them, and when</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of managing n8n in code, and build “the promotion gate”: a check deciding whether these files are promoted to an environment, and in which order. Then test yourself. Week 39 opens at 70% or more.</p></section>
 <nav><a href="w37.html">Previous week</a> <a href="w39.html">Next week</a></nav>
 </main>
 </body>
