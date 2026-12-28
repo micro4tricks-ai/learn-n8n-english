@@ -58,7 +58,8 @@ function drill(x, where, track){
     if(!!x.accept === !!x.rules) problems.push(where + ': an English drill needs accept (sentences) or rules (one of them)');
     if(x.accept && !(Array.isArray(x.accept) && x.accept.length && x.accept.every(a => typeof a === 'string' && a.trim() && !AR.test(a)) && x.accept.includes(x.solution))) problems.push(where + ': accept is a list of English sentences that holds the solution');
     ['say', 'starter'].forEach(k => { if(x[k] !== undefined && (typeof x[k] !== 'string' || !x[k].trim() || AR.test(x[k]))) problems.push(where + ': ' + k + ' is an English sentence'); });
-    if(x.say && !(x.accept || []).includes(x.say)) problems.push(where + ': the sentence heard (say) must be in accept');
+    // with rules (listening for facts), test_exercises checks that the passage heard passes them
+    if(x.say && !x.rules && !(x.accept || []).includes(x.say)) problems.push(where + ': the sentence heard (say) must be in accept');
     if(x.rules && !(Array.isArray(x.rules) && x.rules.length >= 2 && Array.isArray(x.bad) && x.bad.length >= 2)) problems.push(where + ': free writing needs 2+ rules and 2+ bad samples that must not pass');
     (Array.isArray(x.rules) ? x.rules : []).concat(x.spot || []).forEach((r, i) => { bi(r.say, where + ' rule/spot ' + i); try{ new RegExp(r.re); }catch(e){ problems.push(where + ': bad regex ' + r.re); } });
     return;
