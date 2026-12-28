@@ -54,17 +54,17 @@
     // bold and links only outside code, so `2 ** 3` stays as written
     var code = [];
     return S.esc(s).replace(/`([^`]+)`/g, function(_, c){ return '\u0002' + (code.push(c) - 1) + '\u0003'; })
-      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/\*\*([^*]+)\*\*/g, function(_, t){ return (LANG !== 'en' && /^(-[a-z]+|\d[^\u0621-\u064A]*[a-z][^\u0621-\u064A]*)$/i.test(t) ? '<b dir="ltr">' : '<b>') + t + '</b>'; })
       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/\u0002(\d+)\u0003/g, function(_, i){ return '<code>' + code[i] + '</code>'; });
   }
   S.inline = function(x){ return inline(S.L(x)); };
   // one line of a table: | a | b | → [a, b]; a pipe inside a cell is written \|
   function cells(l){ return l.trim().slice(1, -1).replace(/\\\|/g, '\u0001').split('|').map(function(c){ return inline(c.replace(/\u0001/g, '|').trim()); }); }
-  // a line that is mostly English inside an Arabic page reads from the left, so its full stop or question mark stays at its end
+  // an English line inside an Arabic page (Arabic only in brackets) reads from the left, so its full stop or question mark stays at its end
   function line(l){
-    var t = l.replace(/`[^`]*`/g, ''), first = /[A-Za-z\u0600-\u06FF]/.exec(t), latin = (t.match(/[A-Za-z]/g) || []).length, arabic = (t.match(/[\u0600-\u06FF]/g) || []).length;
-    return LANG !== 'en' && first && /[A-Za-z]/.test(first[0]) && latin > arabic ? '<bdi dir="ltr">' + inline(l) + '</bdi>' : inline(l);
+    var t = l.replace(/`[^`]*`|\([^)]*\)/g, '');
+    return LANG !== 'en' && /[A-Za-z]/.test(t) && !/[\u0621-\u064A]/.test(t) ? '<bdi dir="ltr">' + inline(l) + '</bdi>' : inline(l);
   }
   function lineKind(l){ return /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : /^\|.*\|\s*$/.test(l) ? 'table' : 'p'; }
   // blocks: paragraphs (blank line), "- " lists, "1. " lists, | tables |, ``` code ``` blocks; a list or a table may follow a line of text directly
