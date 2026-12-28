@@ -56,7 +56,15 @@
     return !m || !/[A-Za-z]/.test(m[0]);
   }
   // a date (2026-04-03) or a size (800×600) after Arabic words would be shown back to front, so it gets its own direction; s is escaped text
+  // a full English sentence after Arabic words (مثال: I checked it.) gets its own direction too, so its full stop stays at its end and a blank ___ stays in its place
+  function sentences(s){
+    if(LANG === 'en' || !/[\u0621-\u064A]/.test(s.replace(/\([^)]*\)/g, ''))) return s;
+    return s.replace(/(^|[:؟.!?»✓✗،] )((?:\*\*)?(?:[A-Z]|_{2,})[^\u0600-\u06FF\n|<>\[\]✓✗]*(?:[.?!…]|_{2,})(?:\*\*|&quot;)?)(?=\s*(?:$|[\u0600-\u06FF(\n✓✗]))/g, function(m, before, x){
+      return /\s/.test(x) && x.split('**').length % 2 ? before + '<bdi dir="ltr">' + x + '</bdi>' : m;
+    });
+  }
   S.dates = function(s){
+    s = sentences(s);
     return s.replace(/(^|[^\w\/=.\-])(\d{4}-\d{2}(?:-\d{2})?|\d+×\d+)(?![\w\-])/g, function(m, before, x, i){
       return afterArabic(s, i) ? before + '<bdi dir="ltr">' + x + '</bdi>' : m;
     });

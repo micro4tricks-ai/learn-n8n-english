@@ -35,6 +35,16 @@ assert.strictEqual(mdAr('قل rose by **50 percent**.'), '<p>قل rose by <b>50 
 assert.strictEqual(mdAr('[رابط](https://x.org/2026-04-03/a)'), '<p><a href="https://x.org/2026-04-03/a" target="_blank" rel="noopener">رابط</a></p>');
 assert.strictEqual(md('on 2026-04-03'), '<p>on 2026-04-03</p>');
 
+// a full English sentence after Arabic words keeps its full stop at its end; one word, a small-letter phrase or an all-English line gets nothing extra
+assert.strictEqual(mdAr('ما حدث: I checked the logs. It was fine.'), '<p>ما حدث: <bdi dir="ltr">I checked the logs. It was fine.</bdi></p>');
+assert.strictEqual(mdAr('قل: **Are you ready?** ثم انتظر.'), '<p>قل: <bdi dir="ltr"><b>Are you ready?</b></bdi> ثم انتظر.</p>');
+assert.strictEqual(mdAr('مثال: Run `npm test` first. (مهم)'), '<p>مثال: <bdi dir="ltr">Run <code>npm test</code> first.</bdi> (مهم)</p>');
+assert.strictEqual(mdAr('✗ Your welcome. ✓ You are welcome. تُكتب كل يوم'), '<p>✗ <bdi dir="ltr">Your welcome.</bdi> ✓ <bdi dir="ltr">You are welcome.</bdi> تُكتب كل يوم</p>');
+assert.strictEqual(mdAr('أكمل: ___ a good tool, but ___ price is high. (its)'), '<p>أكمل: <bdi dir="ltr">___ a good tool, but ___ price is high.</bdi> (its)</p>');
+assert.strictEqual(mdAr('أكمل: I am ___'), '<p>أكمل: <bdi dir="ltr">I am ___</bdi></p>');
+assert.strictEqual(mdAr('افتح: README. ثم اقرأ'), '<p>افتح: README. ثم اقرأ</p>');
+assert.strictEqual(md('ok: It works well.'), '<p>ok: It works well.</p>');
+
 // a question or an option in English only keeps its question mark, full stop and minus sign in place; one with Arabic words does not change
 const ask = (s, page) => page.SITE.codeText(s, page.SITE.esc);
 assert.strictEqual(ask('Could you ___ for me?', domAr.window), '<bdi dir="ltr">Could you ___ for me?</bdi>');
