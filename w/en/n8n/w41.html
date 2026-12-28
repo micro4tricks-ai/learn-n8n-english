@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 41: Security in depth: secrets, access and audit · n8n automation</title>
-<meta name="description" content="Protect n8n like a small bank — because it holds the keys to all of a client’s systems: a threat model, secrets in a secret store, permissions, projects, SSO and 2FA, protected webhooks, limits on the Code node and community nodes, encryption and TLS, and regular audits with an event log. This week ">
+<meta name="description" content="Guard n8n as the client’s key ring: write the threat model, know where every secret lives and who reads it, make each reach only what concerns them, close the Webhooks, the code and the nodes, and look at your instance from outside, knowing who changed what.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w41.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w41.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w41.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w41.html">
 <meta property="og:title" content="Week 41: Security in depth: secrets, access and audit · n8n automation">
-<meta property="og:description" content="Protect n8n like a small bank — because it holds the keys to all of a client’s systems: a threat model, secrets in a secret store, permissions, projects, SSO and 2FA, protected webhooks, limits on the Code node and community nodes, encryption and TLS, and regular audits with an event log. This week ">
+<meta property="og:description" content="Guard n8n as the client’s key ring: write the threat model, know where every secret lives and who reads it, make each reach only what concerns them, close the Webhooks, the code and the nodes, and look at your instance from outside, knowing who changed what.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w41.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w41.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 41: Security in depth: secrets, access and audit</h1>
-<p>Protect n8n like a small bank — because it holds the keys to all of a client’s systems: a threat model, secrets in a secret store, permissions, projects, SSO and 2FA, protected webhooks, limits on the Code node and community nodes, encryption and TLS, and regular audits with an event log. This week is a practical overview; mastery takes real operating experience.</p>
+<p>Guard n8n as the client’s key ring: write the threat model, know where every secret lives and who reads it, make each reach only what concerns them, close the Webhooks, the code and the nodes, and look at your instance from outside, knowing who changed what.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=41">Start this week in the app</a></p>
-<section><h2>Day 1: The threat model</h2><p>Know who could attack and how, before protecting.</p><ul><li>Why n8n is a valuable target</li><li>Defence in depth</li><li>The 5 worst mistakes</li></ul></section>
-<section><h2>Day 2: Secrets</h2><p>Secrets do not leak, do not get copied, and rotate easily.</p><ul><li>Where secrets live</li><li>External secrets</li><li>Rotation and leaks</li></ul></section>
-<section><h2>Day 3: Identity and permissions</h2><p>Everyone sees and edits only what concerns them.</p><ul><li>Projects and roles</li><li>SSO and 2FA</li><li>Joiners and leavers</li></ul></section>
-<section><h2>Day 4: Hardening the application</h2><p>Webhooks, code and nodes never become a back door.</p><ul><li>Webhooks</li><li>The Code node and Execute Command</li><li>Community nodes</li></ul></section>
-<section><h2>Day 5: The server and auditing</h2><p>The server is updated and locked down, and every change is recorded.</p><ul><li>The server and network</li><li>The security audit</li><li>The event log</li></ul></section>
-<section><h2>Day 6: Week review and test</h2><p>n8n protected in layers.</p></section>
+<section><h2>Day 1: The threat model</h2><p>Before you protect, know what you protect from: what is worth stealing in n8n, where it is entered from, who may enter, how far the damage reaches, and which locks came closed.</p><ul><li>What is worth stealing</li><li>The doors, and who comes through them</li><li>How far the damage reaches</li><li>The locks that came closed</li></ul></section>
+<section><h2>Day 2: Secrets</h2><p>Know where every secret lives and who can read it: the master key guarding all the credentials, the ladder of places from the worst to the best, and how you find a leaked secret before another finds it.</p><ul><li>The master key</li><li>Who can read it</li><li>The ladder of places</li><li>A leaked secret: finding it first</li></ul></section>
+<section><h2>Day 3: Identity and permissions</h2><p>Each enters under their own name, reaching only what concerns them: an account for each person, a permission understood as it truly is in n8n, a sign-in stronger than a password, and a fixed way for whoever joins and whoever leaves.</p><ul><li>An account for each person</li><li>The permission as it truly is</li><li>A sign-in stronger than a password</li><li>Who joins and who leaves</li></ul></section>
+<section><h2>Day 4: Hardening the application</h2><p>The Webhooks, the code and the nodes not becoming a back door: every Webhook having an answer to “who asks it?”, a signature checked on the bytes themselves, a size limit, limits to what the workflow reaches, and nodes loaded by a decision.</p><ul><li>Who asks this Webhook?</li><li>A signature on the bytes themselves</li><li>How much, how often, and to where</li><li>The nodes that are loaded</li></ul></section>
+<section><h2>Day 5: The server and auditing</h2><p>Look at your instance as a stranger sees it: what faces the internet, what the headers say, whether the version is old, and who changed what and when.</p><ul><li>What faces the internet</li><li>The headers and the encrypted connection</li><li>Staying patched</li><li>Who changed what</li></ul></section>
+<section><h2>Day 6: Week review and test</h2><p>Review the week of security in depth, and build “the exposure gate”: a check deciding whether this instance faces the internet. Then test yourself. Week 42 opens at 70% or more.</p></section>
 <nav><a href="w40.html">Previous week</a> <a href="w42.html">Next week</a></nav>
 </main>
 </body>
