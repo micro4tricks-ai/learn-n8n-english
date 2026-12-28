@@ -73,11 +73,13 @@
   S.inline = function(x){ return inline(S.L(x)); };
   // one line of a table: | a | b | → [a, b]; a pipe inside a cell is written \|
   function cells(l){ return l.trim().slice(1, -1).replace(/\\\|/g, '\u0001').split('|').map(function(c){ return inline(c.replace(/\u0001/g, '|').trim()); }); }
-  // an English line inside an Arabic page (Arabic only in brackets) reads from the left, so its full stop or question mark stays at its end
-  function line(l){
-    var t = l.replace(/`[^`]*`|\([^)]*\)/g, '');
-    return LANG !== 'en' && /[A-Za-z]/.test(t) && !/[\u0621-\u064A]/.test(t) ? '<bdi dir="ltr">' + inline(l) + '</bdi>' : inline(l);
-  }
+  // English text inside an Arabic page (Arabic only in brackets) reads from the left, so its full stop, question mark or minus sign stays in place.
+  // s is the text as written, html is how it is shown
+  S.ltr = function(s, html){
+    var t = String(s == null ? '' : s).replace(/`[^`]*`|\([^)]*\)/g, '');
+    return LANG !== 'en' && /[A-Za-z\d<>=]/.test(t) && !/[\u0621-\u064A]/.test(t) ? '<bdi dir="ltr">' + html + '</bdi>' : html;
+  };
+  function line(l){ return S.ltr(l, inline(l)); }
   function lineKind(l){ return /^- /.test(l) ? 'ul' : /^\d+\. /.test(l) ? 'ol' : /^\|.*\|\s*$/.test(l) ? 'table' : 'p'; }
   // blocks: paragraphs (blank line), "- " lists, "1. " lists, | tables |, ``` code ``` blocks; a list or a table may follow a line of text directly
   S.md = function(x){
@@ -160,10 +162,10 @@
   // a question or option with code on several lines: the sentence first, the code in its own left-to-right block
   S.codeText = function(s, inline){
     var lines = String(s == null ? '' : s).split('\n');
-    if(lines.length < 2) return inline(lines[0]);
+    if(lines.length < 2) return S.ltr(lines[0], inline(lines[0]));
     var f = lines[0];
     var prose = /[؀-ۿ]/.test(f) && !/["'=(#]\s*$/.test(f) || /^(What|Which|Fill|Complete|How|Why|Given|This|These|After|Before|Read|Look)\s+\w+\s+\w+/.test(f) || /[A-Za-z] [A-Za-z].*\?\s*$/.test(f);
-    var head = prose ? inline(lines.shift()) : '';
+    var head = prose ? S.ltr(f, inline(lines.shift())) : '';
     return head + '<code class="q-code" dir="ltr">' + S.esc(lines.join('\n')) + '</code>';
   };
   // ---------- deep links: #section?q=… ----------
