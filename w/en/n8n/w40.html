@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 40: Observability: logs, metrics, alerts and the month project · n8n automation</title>
-<meta name="description" content="Know what happens inside n8n without opening the UI: structured, collected logs, Prometheus metrics and Grafana boards, alerts based on service objectives (SLOs), tracing a specific run by its business id, and handling incidents — and deliver the tenth month’s project. This week is a practical overv">
+<meta name="description" content="Know what happens inside n8n without opening the editor: read its log and know what is not in it, turn its numbers into a board of four signals, get alerted on what matters to the user, trace one order from the complaint to the cause, and lead an incident calmly. And deliver the tenth month’s projec">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w40.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w40.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w40.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w40.html">
 <meta property="og:title" content="Week 40: Observability: logs, metrics, alerts and the month project · n8n automation">
-<meta property="og:description" content="Know what happens inside n8n without opening the UI: structured, collected logs, Prometheus metrics and Grafana boards, alerts based on service objectives (SLOs), tracing a specific run by its business id, and handling incidents — and deliver the tenth month’s project. This week is a practical overv">
+<meta property="og:description" content="Know what happens inside n8n without opening the editor: read its log and know what is not in it, turn its numbers into a board of four signals, get alerted on what matters to the user, trace one order from the complaint to the cause, and lead an incident calmly. And deliver the tenth month’s projec">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w40.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">n8n automation</a> · <a href="../../../w/n8n/w40.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 40: Observability: logs, metrics, alerts and the month project</h1>
-<p>Know what happens inside n8n without opening the UI: structured, collected logs, Prometheus metrics and Grafana boards, alerts based on service objectives (SLOs), tracing a specific run by its business id, and handling incidents — and deliver the tenth month’s project. This week is a practical overview; mastery takes real operating experience.</p>
+<p>Know what happens inside n8n without opening the editor: read its log and know what is not in it, turn its numbers into a board of four signals, get alerted on what matters to the user, trace one order from the complaint to the cause, and lead an incident calmly. And deliver the tenth month’s project.</p>
 <p><a class="link-btn" href="../../../n8n.html#journey?w=40">Start this week in the app</a></p>
-<section><h2>Day 1: Logs</h2><p>Structured logs collected in one place.</p><ul><li>Levels and format</li><li>Collecting logs</li><li>Streaming events</li></ul></section>
-<section><h2>Day 2: Metrics and boards</h2><p>Numbers that tell you the state at a glance.</p><ul><li>/metrics</li><li>The board</li><li>Business metrics</li></ul></section>
-<section><h2>Day 3: Alerts and service objectives</h2><p>Get alerted only to what matters, before the client.</p><ul><li>SLOs</li><li>Alert rules</li><li>From outside</li></ul></section>
-<section><h2>Day 4: Tracing one specific run</h2><p>Answer «what happened to this customer’s order?» in a minute.</p><ul><li>The business id</li><li>From complaint to cause</li><li>Privacy in monitoring</li></ul></section>
-<section><h2>Day 5: Incidents</h2><p>When something big breaks, act calmly and in order.</p><ul><li>Severity and roles</li><li>Communication</li><li>After the incident</li></ul></section>
-<section><h2>Day 6: Month 10 review and project</h2><p>n8n from the inside: built, managed, measured and observed.</p></section>
+<section><h2>Day 1: Logs</h2><p>Know what n8n writes in its log and what it does not: the levels and the shape by measurement, how you read the log with a program, and what you must write yourself as n8n will not write it.</p><ul><li>Three questions, and three sources</li><li>The levels and the shape</li><li>What is not in the log</li><li>What you write yourself, and where it is gathered</li></ul></section>
+<section><h2>Day 2: Metrics and boards</h2><p>Read the system’s state from numbers: know what is in <code>/metrics</code> and its kinds, turn a counter into a rate and an error ratio, build a board of four signals, and know the numbers n8n does not give.</p><ul><li>What is in <code>/metrics</code></li><li>How the number is read</li><li>The board: four signals</li><li>What n8n does not give</li></ul></section>
+<section><h2>Day 3: Alerts and service objectives</h2><p>Get alerted only to what matters, before the customer: set a target measured from the user’s side, compute how many errors are allowed and how fast they are burnt, know what the check checks in fact, and write an alert that is acted on.</p><ul><li>A target measured from the user’s side</li><li>The error budget, and how fast it burns</li><li>What the check checks</li><li>An alert that is acted on</li></ul></section>
+<section><h2>Day 4: Tracing one specific run</h2><p>Answer “what happened to this customer’s order?” in a minute: link the business number to the execution, walk from the complaint to the cause in fixed steps, and keep on the road nothing that may not be kept.</p><ul><li>The business id</li><li>Tagging the execution</li><li>From the complaint to the cause</li><li>Privacy in what you keep</li></ul></section>
+<section><h2>Day 5: Incidents</h2><p>When a big thing breaks you act calmly and in order: know what the incident is and its grade, stop the bleeding before you search for the cause, tell people what you know in its time, and leave it with a change, not with blame.</p><ul><li>What an incident is, and its grade</li><li>The first fifteen minutes</li><li>What is said to people</li><li>After the incident</li></ul></section>
+<section><h2>Day 6: Month 10 review and project</h2><p>Review the month of “n8n from the inside”: custom nodes, managing with code, performance, and monitoring. Build “the on-call desk”: one entry deciding the first step when the alert rings. Then test yourself. Week 41 opens at 70% or more.</p></section>
 <nav><a href="w39.html">Previous week</a> <a href="w41.html">Next week</a></nav>
 </main>
 </body>
