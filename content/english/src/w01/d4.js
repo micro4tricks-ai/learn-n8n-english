@@ -1,4 +1,4 @@
-const { B, L, P, W, Q, T, O, R, SAY, FIX, WRITE, FREE, RU, SP } = require('../lib');
+const { B, L, P, W, Q, T, O, R, SAY, FIX, WRITE, FREE, RU, SENT, SP } = require('../lib');
 module.exports = {
   title: B('يومك في العمل: المضارع البسيط', 'Your workday: the present simple'),
   goal: B('تحكي ماذا تفعل أنت وزملاؤك في يوم عادي، وتنفي وتسأل بشكل صحيح.', 'Say what you and your colleagues do on a normal day, and make correct negatives and questions.'),
@@ -60,7 +60,7 @@ module.exports = {
     SAY('He usually fixes bugs in the morning.'),
     FREE('اكتب 4 جمل عن يومك أنت. استخدم usually مرة، و don\'t مرة، واكتب جملة واحدة على الأقل عن زميل أو صديق تبدأ بـ He أو She.', "Write 4 sentences about your own day. Use usually once and don't once, and write one or more sentences about a friend or a colleague that start with He or She.",
       "I usually start at nine.\nI read my messages in the morning.\nI don't work on Friday.\nShe tests the app every day.",
-      [RU('(^|[^.!?])[^.!?]{4,}[.!?](\\s+[^.!?]{4,}[.!?]){3,}', 'أربع جمل أو أكثر، وكل جملة تنتهي بنقطة', 'Four or more sentences, and each one ends with a full stop'), RU('\\busually [a-z]+', 'فيها `usually` قبل الفعل', 'It has `usually` before a verb'), RU("\\b(don't|do not) [a-z]+", "فيها `don't` وبعدها فعل", "It has `don't` and a verb after it"),
+      [SENT(4), RU('\\busually [a-z]+', 'فيها `usually` قبل الفعل', 'It has `usually` before a verb'), RU("\\b(don't|do not) [a-z]+", "فيها `don't` وبعدها فعل", "It has `don't` and a verb after it"),
         RU('(^|[.!?]\\s+)(he|she) ((usually|always|never|also) )?([a-z]+s|does not|doesn\'t)\\b', 'فيها جملة تبدأ بـ He أو She، والفعل بعدها فيه s', 'It has a sentence that starts with He or She, and the next verb has an s')],
       ["I usually start at nine. I don't work on Friday. I read. She test the app every day.", "I usually start at nine. I don't work on Friday.", 'I start at nine. I read messages. I finish at five. She tests the app.'],
       [B('ابدأ بالقالب «يومي في 4 جمل».', 'Start from the pattern "My day in 4 sentences".'), B('بعد She انظر إلى آخر الفعل: هل فيه s؟', 'After She, look at the end of the verb: is there an s?')])

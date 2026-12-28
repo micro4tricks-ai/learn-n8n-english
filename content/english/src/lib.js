@@ -16,6 +16,8 @@ module.exports = Object.assign({}, base, {
   FREE: (ar, en, solution, rules, bad, hints, opts) => Object.assign({ kind: 'en', task: B(ar, en), solution, rules, bad, hints: many(hints) }, opts || {}),
   // a rule of free writing: a regex that must be found (or, with {not: 1}, must not be)
   RU: (re, ar, en, opts) => Object.assign({ re, say: B(ar, en) }, opts || {}),
+  // «n sentences or more»: each ends with . ! or ? before a space or the end, so 3 p.m. inside a sentence does no harm
+  SENT: n => ({ re: '(?:\\S[\\s\\S]{4,}?[.!?](?=\\s|$)\\s*){' + n + ',}', say: B(['', '', 'جملتان', 'ثلاث جمل', 'أربع جمل', 'خمس جمل', 'ست جمل', 'سبع جمل', 'ثماني جمل'][n] + ' أو أكثر، وكل جملة تنتهي بنقطة', ['', '', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][n] + ' or more sentences, and each one ends with a full stop') }),
   // a remark shown when a usual mistake is found in the answer
   SP: (re, ar, en) => ({ re, say: B(ar, en) })
 });
