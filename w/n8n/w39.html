@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 39: الأداء: الـ workers وRedis والتوسّع · أتمتة n8n</title>
-<meta name="description" content="تشغّل n8n تحت حمل حقيقي (آلاف التشغيلات في الساعة): تفهم معمارية queue mode بالتفصيل، وتضبط concurrency وRedis وPostgres، وتتعامل مع الملفات الكبيرة، وتقيس بـ load test، وتكتشف عنق الزجاجة قبل أن يفاجئك. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
+<meta name="description" content="تشغّل n8n تحت حِمل حقيقي بقياس لا بتخمين: تعرف ما بداخل وضع الطابور، وتضبط الحد الأصغر، وتقيس حدود نظامك بنفسك، وتخفّف الـ Workflow قبل أن تكبّر الخادم، وتجعل النظام يكبر ويتوقف ويموت جزء منه دون أن يضيع عمل.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/n8n/w39.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
 <meta property="og:title" content="الأسبوع 39: الأداء: الـ workers وRedis والتوسّع · أتمتة n8n">
-<meta property="og:description" content="تشغّل n8n تحت حمل حقيقي (آلاف التشغيلات في الساعة): تفهم معمارية queue mode بالتفصيل، وتضبط concurrency وRedis وPostgres، وتتعامل مع الملفات الكبيرة، وتقيس بـ load test، وتكتشف عنق الزجاجة قبل أن يفاجئك. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.">
+<meta property="og:description" content="تشغّل n8n تحت حِمل حقيقي بقياس لا بتخمين: تعرف ما بداخل وضع الطابور، وتضبط الحد الأصغر، وتقيس حدود نظامك بنفسك، وتخفّف الـ Workflow قبل أن تكبّر الخادم، وتجعل النظام يكبر ويتوقف ويموت جزء منه دون أن يضيع عمل.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/n8n/w39.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">أتمتة n8n</a> · <a href="../../w/en/n8n/w39.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 39: الأداء: الـ workers وRedis والتوسّع</h1>
-<p>تشغّل n8n تحت حمل حقيقي (آلاف التشغيلات في الساعة): تفهم معمارية queue mode بالتفصيل، وتضبط concurrency وRedis وPostgres، وتتعامل مع الملفات الكبيرة، وتقيس بـ load test، وتكتشف عنق الزجاجة قبل أن يفاجئك. هذا الأسبوع مدخل عملي؛ الإتقان يحتاج إلى خبرة تشغيل حقيقية.</p>
+<p>تشغّل n8n تحت حِمل حقيقي بقياس لا بتخمين: تعرف ما بداخل وضع الطابور، وتضبط الحد الأصغر، وتقيس حدود نظامك بنفسك، وتخفّف الـ Workflow قبل أن تكبّر الخادم، وتجعل النظام يكبر ويتوقف ويموت جزء منه دون أن يضيع عمل.</p>
 <p><a class="link-btn" href="../../n8n.html#journey?w=39">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: المعمارية من الداخل</h2><p>تعرف ماذا يفعل كل جزء في queue mode.</p><ul><li>الأجزاء</li><li>الإعدادات الأساسية</li><li>لماذا الفصل؟</li></ul></section>
-<section><h2>اليوم 2: ضبط Redis وPostgres</h2><p>حتى لا تكون القاعدة والطابور عنق الزجاجة.</p><ul><li>Postgres</li><li>Redis</li><li>أحجام البيانات</li></ul></section>
-<section><h2>اليوم 3: القياس: load test</h2><p>تعرف حدود نظامك بالأرقام.</p><ul><li>ماذا نقيس</li><li>k6</li><li>اقرأ النتيجة</li></ul></section>
-<section><h2>اليوم 4: workflows سريعة</h2><p>النتيجة نفسها بربع الوقت والتكلفة.</p><ul><li>أقل طلبات</li><li>التوازي الصحيح</li><li>التكلفة</li></ul></section>
-<section><h2>اليوم 5: التوسّع والمرونة</h2><p>n8n يكبر ويصغر مع الضغط دون أن يتعطل.</p><ul><li>أفقي أم رأسي؟</li><li>توسّع آلي</li><li>عندما يتعطل شيء</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع واختباره</h2><p>n8n يتحمل حملًا حقيقيًا بثقة.</p></section>
+<section><h2>اليوم 1: ما بداخل وضع الطابور</h2><p>تفتح وضع الطابور وتنظر: أي عملية تفعل ماذا، وما الذي في Redis وما الذي في Postgres، وكيف يعيش تنفيذ واحد من الطلب إلى النتيجة، وأين تنظر حين تسأل «أين هو الآن؟».</p><ul><li>ثلاثة أدوار</li><li>ما في Redis، وما في Postgres</li><li>حياة تنفيذ واحد</li><li>أين تنظر</li></ul></section>
+<section><h2>اليوم 2: الضبط: الحدود وPostgres وRedis</h2><p>تضبط بقياس لا بتخمين: تفرّق بين عمل ينتظر وعمل يحسب، وتجد أصغر حد في السلسلة، وتعرف ما يملأ قاعدة البيانات، وما يحتاجه Redis ليبقى.</p><ul><li>نوعان من العمل</li><li>سلسلة الحدود</li><li>ما يملأ Postgres</li><li>ما يحتاجه Redis</li></ul></section>
+<section><h2>اليوم 3: القياس: اختبارات الحِمل</h2><p>تعرف حدود نظامك بالأرقام: تكتب مولّد حِمل صغيراً، وتقرأ نتيجته، وتجد بها ما يحدّ النظام، وتعرف متى يُصدَّق الرقم.</p><ul><li>اختبار حِمل تكتبه أنت</li><li>قراءة النتيجة</li><li>ما الذي يحدّ النظام؟</li><li>متى يُصدَّق الرقم</li></ul></section>
+<section><h2>اليوم 4: Workflows سريعة</h2><p>تجعل الـ Workflow نفسه أخف قبل أن تشتري له خادماً: تنفيذات أقل، ورد مبكر حين يكفي، وبيانات أقل في الطريق، والخطوة الثقيلة في مكانها.</p><ul><li>ثمن التنفيذ الواحد</li><li>الرد المبكر</li><li>بيانات أقل في الطريق</li><li>الخطوة الثقيلة</li></ul></section>
+<section><h2>اليوم 5: التوسّع والصمود</h2><p>تجعل النظام يكبر ويصغر ولا يسقط: تعرف ما تضيفه لأي عَرَض، وتوقف worker دون أن تفقد عمله، وتعرف ما يحدث حين تموت قطعة وكيف تعوّض، وتتدرّب على العطل قبل أن يأتي.</p><ul><li>ماذا تضيف، ولأي عَرَض</li><li>إيقاف بلا خسارة</li><li>حين تموت قطعة</li><li>نقاط الفشل الوحيدة، والتدرّب</li></ul></section>
+<section><h2>اليوم 6: مراجعة الأسبوع والاختبار</h2><p>تراجع أسبوع الأداء، وتبني «مكتب السعة»: فحص يقرر من نتائج اختبار الحِمل هل يكفي النظام، وما أرخص خطوة تالية إن لم يكفِ. ثم تختبر نفسك. الأسبوع 40 يُفتح عند 70% أو أكثر.</p></section>
 <nav><a href="w38.html">الأسبوع السابق</a> <a href="w40.html">الأسبوع التالي</a></nav>
 </main>
 </body>
