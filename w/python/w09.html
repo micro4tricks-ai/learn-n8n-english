@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 9: الملفات والفولدرات · بايثون للأتمتة والويب</title>
-<meta name="description" content="تقرأ وتكتب ملفات نصية وJSON بشكل صحيح (والعربي سليم)، وتتعامل مع المسارات بـ pathlib، وتنظّم وتنسخ وتنقل فولدرات كاملة بأمان، وتبحث عن ملفات وتكشف المكرر، وتضغط وتفك zip — أول أتمتة حقيقية لعملك اليومي.">
+<title>الأسبوع 9: الملفات والمجلدات · بايثون للأتمتة والويب</title>
+<meta name="description" content="تقرأ وتكتب ملفات نصية وJSON والعربية فيها سليمة، وتنظم مجلدات كاملة دون أن تفقد ملفاً، وتجد المكرر، وتضغط النسخ الاحتياطية.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w09.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
-<meta property="og:title" content="الأسبوع 9: الملفات والفولدرات · بايثون للأتمتة والويب">
-<meta property="og:description" content="تقرأ وتكتب ملفات نصية وJSON بشكل صحيح (والعربي سليم)، وتتعامل مع المسارات بـ pathlib، وتنظّم وتنسخ وتنقل فولدرات كاملة بأمان، وتبحث عن ملفات وتكشف المكرر، وتضغط وتفك zip — أول أتمتة حقيقية لعملك اليومي.">
+<meta property="og:title" content="الأسبوع 9: الملفات والمجلدات · بايثون للأتمتة والويب">
+<meta property="og:description" content="تقرأ وتكتب ملفات نصية وJSON والعربية فيها سليمة، وتنظم مجلدات كاملة دون أن تفقد ملفاً، وتجد المكرر، وتضغط النسخ الاحتياطية.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w09.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w09.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 9: الملفات والفولدرات</h1>
-<p>تقرأ وتكتب ملفات نصية وJSON بشكل صحيح (والعربي سليم)، وتتعامل مع المسارات بـ pathlib، وتنظّم وتنسخ وتنقل فولدرات كاملة بأمان، وتبحث عن ملفات وتكشف المكرر، وتضغط وتفك zip — أول أتمتة حقيقية لعملك اليومي.</p>
+<h1>الأسبوع 9: الملفات والمجلدات</h1>
+<p>تقرأ وتكتب ملفات نصية وJSON والعربية فيها سليمة، وتنظم مجلدات كاملة دون أن تفقد ملفاً، وتجد المكرر، وتضغط النسخ الاحتياطية.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=9">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: قراءة وكتابة الملفات</h2><p>تفتح ملفاً بالوضع الصحيح والـ encoding الصحيح داخل with، وتقرأ كله أو سطراً سطراً، وتكتب وتضيف.</p><ul><li>open داخل with، ودائماً utf-8</li><li>سطراً سطراً</li><li>كتابة قائمة، وprint إلى ملف</li><li>الكتابة الآمنة (atomic write)</li></ul></section>
-<section><h2>اليوم 2: المسارات بـ pathlib</h2><p>تبني مسارات صحيحة على أي نظام بـ Path و<code>/</code>، وتأخذ الاسم والامتداد والفولدر، وتنشئ فولدرات، وتبحث بـ glob.</p><ul><li>Path و/</li><li>فولدرات وملفات</li><li>glob وrglob</li><li>glob وrglob ودمج المسارات</li></ul></section>
-<section><h2>اليوم 3: تنظيم الفولدرات بأمان</h2><p>تنسخ وتنقل وتغيّر الأسماء وتحذف بـ shutil وpathlib، ودائماً تجرّب بـ dry run أولاً، وتعرف حجم أي ملف وتاريخه.</p><ul><li>نسخ ونقل وإعادة تسمية</li><li>dry run قبل أي شيء خطير</li><li>الحجم والتاريخ</li><li>نسخة احتياطية قبل أي تعديل</li></ul></section>
-<section><h2>اليوم 4: البحث في الملفات وكشف المكرر</h2><p>تمر على شجرة فولدرات كاملة، وتبحث عن كلام داخل الملفات، وتكشف الملفات المكررة بالـ hash حتى لو كانت أسماؤها مختلفة.</p><ul><li>os.walk وrglob</li><li>البحث داخل الملفات</li><li>الملفات المكررة بالـ hash</li><li>اكتشاف الملفات المكررة بذكاء</li></ul></section>
-<section><h2>اليوم 5: JSON في ملفات، وzip، والترميزات</h2><p>تحفظ بياناتك في ملف JSON وتسترجعها، وتقرأ إعدادات TOML، وتضغط وتفك zip، وتتعامل مع ملفات عربية قديمة بترميز Windows.</p><ul><li>json.dump وjson.load</li><li>إعدادات TOML</li><li>zip والترميز العربي القديم</li><li>الترميز والـ BOM وملفات zip</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني أداة تنظيم ملفات حقيقية آمنة، وتجتاز اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: اقرأ ملفاً واكتب ملفاً</h2><p>تفتح ملفاً بالوضع الصحيح والترميز الصحيح، وتقرؤه سطراً سطراً، وتكتب فيه دون أن تمسح ما لا تريد مسحه.</p><ul><li>افتح داخل <code>with</code></li><li>الوضع: حرف واحد قد يمسح ملفك</li><li>الترميز: لماذا تصبح العربية رموزاً؟</li><li>سطراً سطراً</li><li>اكتب قائمة، وتعامل مع الملف الناقص</li></ul></section>
+<section><h2>اليوم 2: المسارات مع <code>pathlib</code></h2><p>تبني مساراً يعمل على Windows وLinux، وتأخذ منه الاسم والامتداد، وتنشئ مجلدات، وتجد الملفات بنمط.</p><ul><li>المسار كائن، وليس نصاً</li><li>أين أنا؟ المطلق والنسبي</li><li>اسأل، وأنشئ، واقرأ في سطر</li><li>ابحث بنمط: <code>glob</code> و<code>rglob</code></li><li>أسماء ملفات آمنة</li></ul></section>
+<section><h2>اليوم 3: برنامج يتذكر: JSON وTOML في ملفات</h2><p>تحفظ بيانات برنامجك في ملف وتعيدها في التشغيل التالي، وتقرأ إعداداته من ملف، وتتعامل مع الملفات العربية القديمة.</p><ul><li><code>dump</code> و<code>load</code>: من القاموس إلى الملف</li><li>ذاكرة بين تشغيلين</li><li>الكتابة الآمنة: كلها أو لا شيء</li><li>TOML: ملف إعدادات يقرؤه الإنسان</li><li>ملفات قديمة: cp1256 والـ BOM</li></ul></section>
+<section><h2>اليوم 4: انقل ورتّب دون أن تفقد ملفاً</h2><p>تنسخ وتنقل وتعيد تسمية مئات الملفات بأمان: خطة أولاً، ثم تجربة، ثم تنفيذ يمكن التراجع عنه.</p><ul><li>انسخ وانقل بـ <code>shutil</code></li><li>متى يُمسح ملف بصمت؟</li><li>افصل الخطة عن التنفيذ</li><li>التراجع والنسخة الاحتياطية</li><li>العمر والحجم: <code>stat</code></li></ul></section>
+<section><h2>اليوم 5: ابحث واكتشف المكرر واضغط</h2><p>تمشي في شجرة مجلدات وتتجاوز ما لا يهم، وتبحث داخل الملفات، وتجد المكرر ببصمته، وتضغط مجلداً وتتأكد من النسخة.</p><ul><li>امشِ في الشجرة: <code>os.walk</code></li><li>ابحث داخل الملفات</li><li>البصمة: هل الملفان متطابقان؟</li><li>ابحث عن المكرر بذكاء</li><li>اضغط وفك الضغط</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني أداة ترتب مجلداً مزدحماً بأمان: خطة، ثم تنفيذ، ثم تراجع، ثم تختبر نفسك.</p></section>
 <nav><a href="w08.html">الأسبوع السابق</a> <a href="w10.html">الأسبوع التالي</a></nav>
 </main>
 </body>
