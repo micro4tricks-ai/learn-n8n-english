@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 5: الـ dict والـ set وJSON · بايثون للأتمتة والويب</title>
-<meta name="description" content="تخزّن البيانات بالاسم في dict، وتعد وتجمّع به، وتعمل مع قوائم dicts (شكل أي API وأي item في n8n)، وتستخدم الـ set للأشياء المميزة، وتحوّل من JSON وإليه.">
+<title>الأسبوع 5: القواميس والمجموعات وJSON · بايثون للأتمتة والويب</title>
+<meta name="description" content="تحفظ البيانات بأسماء، وتعدّ وتجمع بمرور واحد، وتتعامل مع البيانات المتداخلة التي ترسلها الـ APIs، وتقارن القوائم، وتقرأ JSON وتكتبه.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w05.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w05.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w05.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w05.html">
-<meta property="og:title" content="الأسبوع 5: الـ dict والـ set وJSON · بايثون للأتمتة والويب">
-<meta property="og:description" content="تخزّن البيانات بالاسم في dict، وتعد وتجمّع به، وتعمل مع قوائم dicts (شكل أي API وأي item في n8n)، وتستخدم الـ set للأشياء المميزة، وتحوّل من JSON وإليه.">
+<meta property="og:title" content="الأسبوع 5: القواميس والمجموعات وJSON · بايثون للأتمتة والويب">
+<meta property="og:description" content="تحفظ البيانات بأسماء، وتعدّ وتجمع بمرور واحد، وتتعامل مع البيانات المتداخلة التي ترسلها الـ APIs، وتقارن القوائم، وتقرأ JSON وتكتبه.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w05.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w05.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 5: الـ dict والـ set وJSON</h1>
-<p>تخزّن البيانات بالاسم في dict، وتعد وتجمّع به، وتعمل مع قوائم dicts (شكل أي API وأي item في n8n)، وتستخدم الـ set للأشياء المميزة، وتحوّل من JSON وإليه.</p>
+<h1>الأسبوع 5: القواميس والمجموعات وJSON</h1>
+<p>تحفظ البيانات بأسماء، وتعدّ وتجمع بمرور واحد، وتتعامل مع البيانات المتداخلة التي ترسلها الـ APIs، وتقارن القوائم، وتقرأ JSON وتكتبه.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=5">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ dict: مفتاح وقيمة</h2><p>تنشئ dict وتقرأ منه بأمان بـ get، وتضيف وتعدّل وتحذف، وتمر على المفاتيح والقيم.</p><ul><li>بيانات بالاسم بدلاً من الرقم</li><li>get بدلاً من الأقواس عندما لا تكون متأكداً</li><li>keys وvalues وitems</li><li>get وsetdefault ودمج الـ dicts</li></ul></section>
-<section><h2>اليوم 2: العد والتجميع</h2><p>تعد التكرارات وتجمّع البيانات في مجموعات بالـ dict، وتستخدم Counter وdefaultdict، وترتّب dict حسب القيمة.</p><ul><li>نمط العدّاد</li><li>التجميع في قوائم</li><li>dict comprehension والترتيب حسب القيمة</li><li>التجميع بمفتاح</li></ul></section>
-<section><h2>اليوم 3: البيانات المتداخلة: قوائم dicts</h2><p>تعمل مع قائمة dicts (شكل ردود الـ APIs وitems في n8n)، وتصل إلى بيانات داخل بيانات بأمان، وتطبعها بشكل مقروء.</p><ul><li>قائمة dicts = جدول بأسماء</li><li>بيانات داخل بيانات</li><li>الطباعة المقروءة</li><li>تسطيح البيانات المتداخلة</li></ul></section>
-<section><h2>اليوم 4: الـ set: القيم المميزة</h2><p>تزيل التكرار بالـ set، وتقارن المجموعات (المشترك والفرق)، وتعرف أن البحث في set سريع جداً.</p><ul><li>set = من غير تكرار ومن غير ترتيب</li><li>عمليات المجموعات</li><li>البحث السريع وhashable</li><li>عمليات الـ sets وfrozenset</li></ul></section>
-<section><h2>اليوم 5: JSON: لغة تبادل البيانات</h2><p>تحوّل Python إلى JSON والعكس، وتتعامل مع العربية فيه، وتفهم الفرق بين أنواع JSON وأنواع Python.</p><ul><li>dumps وloads</li><li>الأنواع بين اللغتين</li><li>العربية وأخطاء JSON</li><li>JSON: أنواع غير مدعومة وindent</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تحلّل بيانات طلبات بشكل يشبه الحقيقي بكل أدوات الأسبوع، وتجتاز الاختبار.</p></section>
+<section><h2>اليوم 1: القاموس: كل قيمة لها اسم</h2><p>تحفظ بيانات شيء واحد بأسماء واضحة، وتقرأ منها دون أن يتوقف البرنامج عند اسم ناقص، وتمر على كل ما فيها.</p><ul><li>اسم بدلاً من رقم</li><li>أضف وغيّر واحذف</li><li>مفتاح ناقص: <code>get</code> و<code>in</code></li><li>مرّ على القاموس</li><li>ابنِ قاموساً، وادمج قاموسين</li></ul></section>
+<section><h2>اليوم 2: العدّ والتجميع</h2><p>تجيب عن أكثر أسئلة العمل تكراراً، كم مرة وكم لكل فئة، بمرور واحد على البيانات، ثم ترتّب النتيجة.</p><ul><li>عدّ بقاموس</li><li><code>Counter</code> تفعل ذلك في سطر</li><li>مجموع كل فئة في مرور واحد</li><li>اجمع السجلات نفسها في مجموعات</li><li>رتّب حسب القيمة، وابنِ قاموساً في سطر</li></ul></section>
+<section><h2>اليوم 3: بيانات داخل بيانات</h2><p>تعمل مع قائمة من القواميس، وهي شكل البيانات في كل API وفي n8n، وتصل إلى قيمة عميقة دون خطأ، وتحوّل البيانات المتداخلة إلى صفوف مسطحة.</p><ul><li>قائمة قواميس: جدول أعمدته لها أسماء</li><li>امشِ درجة درجة</li><li>الوصول الآمن حين تنقص درجة</li><li>اطبعها لتقرأها</li><li>سطّح البيانات لجدول</li></ul></section>
+<section><h2>اليوم 4: المجموعة <code>set</code>: دون تكرار</h2><p>تحذف التكرار، وتقارن قائمتين في سطر واحد: من الجديد؟ ومن غاب؟ ومن المشترك؟ وتعرف لماذا البحث في المجموعة سريع.</p><ul><li>كل قيمة مرة واحدة</li><li>قارن مجموعتين</li><li>هل ينقص شيء؟</li><li>لماذا البحث فيها سريع؟</li><li>ما الذي يصلح عنصراً أو مفتاحاً؟</li></ul></section>
+<section><h2>اليوم 5: JSON: لغة تبادل البيانات</h2><p>تحوّل بيانات بايثون إلى نص JSON وتعيدها، وتعرف ما يتغير في الطريق، وتكتب العربية بحروفها، وتتعامل مع نص JSON تالف.</p><ul><li>نص يفهمه كل برنامج</li><li>ما الذي يتغير في الطريق؟</li><li>العربية والقراءة</li><li>نص تالف</li><li>أنواع لا يعرفها JSON</li></ul></section>
+<section><h2>اليوم 6: المراجعة والمشروع واختبار الأسبوع</h2><p>تحلل طلبات متجر وصلت بشكل JSON، وتخرج تقريراً يمكن لبرنامج آخر أن يقرأه، ثم تختبر نفسك.</p></section>
 <nav><a href="w04.html">الأسبوع السابق</a> <a href="w06.html">الأسبوع التالي</a></nav>
 </main>
 </body>
