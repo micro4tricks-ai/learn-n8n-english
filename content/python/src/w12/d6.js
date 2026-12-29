@@ -451,9 +451,9 @@ if __name__ == "__main__":
         raise SystemExit(__doc__)`,
   pitfalls: [
     B('**رسمت قبل حفظ الأرقام.** انقطع البرنامج، فأخذ طلب آخر رقم فاتورة خرجت. احفظ `state.json` أولاً.', '**You drew before saving the numbers.** The program broke off, and another order took the number of an invoice that was out. Save `state.json` first.'),
-    B('**`Decimal("NaN")` مقبولة!** النص `NaN` في عمود الكمية لا يرفع خطأ وحده. لذلك في `to_number` الفحص `is_finite()`.', '**`Decimal("NaN")` is accepted!** The text `NaN` in the quantity column raises no error by itself. This is why `to_number` checks `is_finite()`.'),
+    B('**النص الذي يبدو عدداً.** `Decimal("NaN")` مقبولة، فالنص `NaN` في عمود الكمية لا يرفع خطأ وحده. لذلك في `to_number` الفحص `is_finite()`.', '**A text that passes for a number.** `Decimal("NaN")` is accepted, so the text `NaN` in the quantity column raises no error by itself. This is why `to_number` checks `is_finite()`.'),
     B('**تجربة على ملفات العمل.** جرّب في نسخة من المجلد، وإلا أخذت فواتير التجربة أرقاماً من تسلسلك الحقيقي.', '**Trials on the work files.** Try it in a copy of the folder, or your trial invoices take numbers from your real series.'),
-    B('**أول `--send` إلى العملاء كلهم.** ضع بريدك في كل صفوف `customers.csv` في مجلد التجربة، وانظر إلى ما يصل.', '**A first `--send` to all of the customers.** In the trial folder put your own address in each row of `customers.csv`, and look at what arrives.')
+    B('**أول إرسال كان إلى العملاء كلهم.** قبل `--send` الأولى: ضع بريدك في كل صفوف `customers.csv` في مجلد التجربة، وانظر إلى ما يصل.', '**The first sending went to all of the customers.** Before your first `--send`: in the trial folder put your own address in each row of `customers.csv`, and look at what arrives.')
   ],
   test: [
     Q(B('ما أول ما تتوقعه إذا أعادت `extract_text()` نصاً فارغاً من عقد ممسوح ضوئياً؟', 'What do you expect first when `extract_text()` returns an empty text from a scanned contract?'), [B('الصفحات صور', 'The pages are images'), B('الملف تالف ولا يفتح', 'The file is damaged'), B('كلمة المرور خاطئة', 'The password is wrong'), B('إصدار pypdf قديم', 'An old version of pypdf')], B('لا يوجد نص يُستخرج. تحتاج إلى OCR، ومراجعة ناتجه.', 'There is no text to take out. You need OCR, and a review of what it gives.')),
