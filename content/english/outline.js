@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'english',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46],
  months: [
   { n: 1, level: 'A2', title: { ar: 'أساسيات الجملة والأخطاء', en: 'Sentence basics and errors' } },
   { n: 2, level: 'A2 → B1', title: { ar: 'التوثيق ولغة الكود', en: 'Docs and the language of code' } },
@@ -63,8 +63,8 @@ JOURNEY.outline({
   { ar: 'النبرة والتحفظ والفروق بين الناس', en: 'Tone, hedging and differences between people' },
   { ar: 'قواعد متقدمة من أجل الدقة', en: 'Advanced grammar for exact meaning' },
   { ar: 'لغة الذكاء الاصطناعي والسحابة والأمن، ومشروع الشهر', en: 'The language of AI, cloud and security, and the month project' },
-  { ar: 'الكتابة للإدارة العليا', en: 'Writing for executives' },
-  { ar: 'مقابلات المستوى السينيور', en: 'Senior-level interviews' },
+  { ar: 'الكتابة لأصحاب القرار', en: 'Writing for the people who decide' },
+  { ar: 'مقابلات الوظائف العليا', en: 'Interviews for senior jobs' },
   { ar: 'حضورك العام: محاضرات ومصادر مفتوحة', en: 'Your public presence: talks and open source' },
   { ar: 'مشروع التخرج النهائي', en: 'The final capstone project' }
  ]
