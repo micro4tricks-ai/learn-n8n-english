@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 13: HTTP and APIs with requests · Python for automation and the web</title>
-<meta name="description" content="Understand HTTP from the inside (request, response, status and headers), call any API with requests safely (timeouts, errors, keys in .env), page through results and respect rate limits, verify a webhook signature, and send data to n8n and Telegram — the same work as the HTTP Request node, in code.">
+<title>Week 13: Web services: HTTP and APIs · Python for automation and the web</title>
+<meta name="description" content="Understand what goes on between your program and any service on the internet, take data from it and send data to it safely, and know what to do when it refuses, is late or breaks off.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w13.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w13.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
-<meta property="og:title" content="Week 13: HTTP and APIs with requests · Python for automation and the web">
-<meta property="og:description" content="Understand HTTP from the inside (request, response, status and headers), call any API with requests safely (timeouts, errors, keys in .env), page through results and respect rate limits, verify a webhook signature, and send data to n8n and Telegram — the same work as the HTTP Request node, in code.">
+<meta property="og:title" content="Week 13: Web services: HTTP and APIs · Python for automation and the web">
+<meta property="og:description" content="Understand what goes on between your program and any service on the internet, take data from it and send data to it safely, and know what to do when it refuses, is late or breaks off.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w13.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w13.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 13: HTTP and APIs with requests</h1>
-<p>Understand HTTP from the inside (request, response, status and headers), call any API with requests safely (timeouts, errors, keys in .env), page through results and respect rate limits, verify a webhook signature, and send data to n8n and Telegram — the same work as the HTTP Request node, in code.</p>
+<h1>Week 13: Web services: HTTP and APIs</h1>
+<p>Understand what goes on between your program and any service on the internet, take data from it and send data to it safely, and know what to do when it refuses, is late or breaks off.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=13">Start this week in the app</a></p>
-<section><h2>Day 1: HTTP from the inside</h2><p>Read any HTTP request and response: method, URL, query, headers, body and status, and know the important status codes.</p><ul><li>A request and a response</li><li>The parts of a URL</li><li>Status codes</li></ul></section>
-<section><h2>Day 2: requests</h2><p>Make GET and POST calls with requests, with params, json and headers, always a timeout, handle errors with raise_for_status, and use a Session.</p><ul><li>GET and JSON</li><li>POST and headers</li><li>Errors and Session</li></ul></section>
-<section><h2>Day 3: Authentication, secrets and signatures</h2><p>Send an API key, a Bearer token and Basic auth correctly, understand OAuth2 in plain words, keep secrets in .env, and verify a webhook signature with HMAC.</p><ul><li>Forms of authentication</li><li>OAuth2 in plain words</li><li>Signing a webhook with HMAC</li></ul></section>
-<section><h2>Day 4: Pagination, rate limits and retries</h2><p>Fetch all the data from an API that splits it into pages (page, offset and cursor), respect 429 and Retry-After, and retry automatically with HTTPAdapter.</p><ul><li>Three shapes of pagination</li><li>429 and Retry-After</li><li>Automatic retries</li></ul></section>
-<section><h2>Day 5: Python with n8n and Telegram</h2><p>Send data from Python to an n8n workflow through a Webhook, send Telegram messages from a bot, and understand when to write standalone Python and when to make it part of n8n.</p><ul><li>Python → an n8n Webhook</li><li>The Telegram Bot API</li><li>Python or n8n?</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Build a complete data collector from a real API, end to end, and pass the test.</p></section>
+<section><h2>Day 1: HTTP from the inside</h2><p>Read any request and response as they travel over the network, build a correct URL, and know from the status code who is at fault: you or the server.</p><ul><li>A request and a response, and both are text</li><li>The URL and its parts</li><li>The methods: which is safe to repeat?</li><li>The status code: who is at fault?</li><li>A practice server on your computer</li></ul></section>
+<section><h2>Day 2: The requests library</h2><p>Send requests that read and create in one line, check each response before you use it, and never let your program hang because of a slow server.</p><ul><li>One line to read</li><li>Do not trust a response before you check it</li><li>Sending: a POST with JSON</li><li>Three errors, each with its meaning</li><li>One client for each service, and one you can test</li></ul></section>
+<section><h2>Day 3: Keys and signatures</h2><p>Prove who you are to a service in the way it asks, keep your secret out of the code and the logs, and make sure that a message you received is really from who it says.</p><ul><li>Three ways to say who you are</li><li>A secret goes neither in the code nor in the log</li><li>A key in a Session: once</li><li>OAuth2: a key that lives an hour</li><li>Who sent this? Signing with HMAC</li></ul></section>
+<section><h2>Day 4: Pages, limits and retries</h2><p>Take all of the data and not its first page, respect the limits of the service, and have your program go on by itself after a short failure.</p><ul><li>Numbered pages</li><li>The cursor: “go on from here”</li><li>429: the service says “slow down”</li><li>Retrying by itself</li><li>What is new since yesterday?</li></ul></section>
+<section><h2>Day 5: Python with n8n and Telegram</h2><p>Have your program hand its result to n8n, let n8n call it when needed, send one useful message to your phone, and know which work suits which tool.</p><ul><li>From Python to n8n</li><li>From n8n to Python: a small service</li><li>A message to your phone through Telegram</li><li>A message worth reading</li><li>Python or n8n?</li></ul></section>
+<section><h2>Day 6: Review, project and weekly test</h2><p>Build a data collector that takes everything from a service, says what changed, and never writes a short report, and then test yourself.</p></section>
 <nav><a href="w12.html">Previous week</a> <a href="w14.html">Next week</a></nav>
 </main>
 </body>

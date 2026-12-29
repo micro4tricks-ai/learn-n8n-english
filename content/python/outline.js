@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -31,7 +31,7 @@ JOURNEY.outline({
   { ar: 'التعابير النمطية وتنظيف النصوص', en: 'Regex and cleaning text' },
   { ar: 'CSV وExcel', en: 'CSV and Excel' },
   { ar: 'PDF وWord والصور والبريد ومشروع الشهر', en: 'PDF, Word, images, email and the month project' },
-  { ar: 'HTTP والـ APIs بـ requests', en: 'HTTP and APIs with requests' },
+  { ar: 'خدمات الويب: HTTP و API', en: 'Web services: HTTP and APIs' },
   { ar: 'HTML وCSS', en: 'HTML and CSS' },
   { ar: 'JavaScript في المتصفح', en: 'JavaScript in the browser' },
   { ar: 'الـ Web scraping ومشروع الشهر', en: 'Web scraping and the month project' },
