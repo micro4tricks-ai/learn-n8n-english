@@ -27,7 +27,7 @@ Summary: Refresh the token before 24 hours, or the calls will fail.
 
 **5. Three notes with one idea**
 - A queue keeps orders safe when the store is offline
-- A token with a short life is less dangerous when it is stolen. *This explains why tokens expire.*
+- A token with a short life is less dangerous when it is stolen. **This explains why tokens expire.**
 - A summary is a choice, and not a small copy
 
 **6. Month 7 in five sentences**
