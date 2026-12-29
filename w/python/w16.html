@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 16: الـ Web scraping ومشروع الشهر · بايثون للأتمتة والويب</title>
-<meta name="description" content="تسحب بيانات من مواقع بشكل مسؤول وقانوني (robots.txt والشروط والسرعة)، بـ requests وBeautiful Soup للصفحات العادية وPlaywright للصفحات التي تُبنى بـ JavaScript، وتجد الـ API المخفي، وتبني مراقب أسعار يبلّغك بالتغيير — مشروع الشهر الرابع.">
+<title>الأسبوع 16: جمع البيانات من المواقع ومشروع الشهر · بايثون للأتمتة والويب</title>
+<meta name="description" content="تجمع بيانات من صفحات الويب باحترام وبطريقة تصمد، وتعرف متى لا تفعل، ثم تبني مراقب أسعار يخبرك بما تغير.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w16.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
-<meta property="og:title" content="الأسبوع 16: الـ Web scraping ومشروع الشهر · بايثون للأتمتة والويب">
-<meta property="og:description" content="تسحب بيانات من مواقع بشكل مسؤول وقانوني (robots.txt والشروط والسرعة)، بـ requests وBeautiful Soup للصفحات العادية وPlaywright للصفحات التي تُبنى بـ JavaScript، وتجد الـ API المخفي، وتبني مراقب أسعار يبلّغك بالتغيير — مشروع الشهر الرابع.">
+<meta property="og:title" content="الأسبوع 16: جمع البيانات من المواقع ومشروع الشهر · بايثون للأتمتة والويب">
+<meta property="og:description" content="تجمع بيانات من صفحات الويب باحترام وبطريقة تصمد، وتعرف متى لا تفعل، ثم تبني مراقب أسعار يخبرك بما تغير.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w16.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w16.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 16: الـ Web scraping ومشروع الشهر</h1>
-<p>تسحب بيانات من مواقع بشكل مسؤول وقانوني (robots.txt والشروط والسرعة)، بـ requests وBeautiful Soup للصفحات العادية وPlaywright للصفحات التي تُبنى بـ JavaScript، وتجد الـ API المخفي، وتبني مراقب أسعار يبلّغك بالتغيير — مشروع الشهر الرابع.</p>
+<h1>الأسبوع 16: جمع البيانات من المواقع ومشروع الشهر</h1>
+<p>تجمع بيانات من صفحات الويب باحترام وبطريقة تصمد، وتعرف متى لا تفعل، ثم تبني مراقب أسعار يخبرك بما تغير.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=16">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: قبل أن تسحب: الأخلاق والقانون والاستكشاف</h2><p>تعرف متى يكون الـ scraping مقبولاً، وتقرأ robots.txt بالكود، وتستكشف الصفحة في DevTools، وتبحث عن API رسمي أولاً.</p><ul><li>القواعد الذهبية</li><li>robots.txt بالكود</li><li>استكشف الصفحة أولاً</li></ul></section>
-<section><h2>اليوم 2: Beautiful Soup</h2><p>تحوّل HTML إلى شجرة تبحث فيها بـ find وselect، وتستخرج النصوص والـ attributes، وتحوّل الروابط النسبية إلى كاملة.</p><ul><li>من HTML إلى شجرة</li><li>find وselect والتنقل</li><li>الروابط النسبية والتنظيف</li></ul></section>
-<section><h2>اليوم 3: سحب موقع كامل بصفحاته</h2><p>تمر على كل صفحات قسم برابط «next»، وتدخل صفحات التفاصيل، بـ Session وتأخير وcache، وتحفظ النتيجة CSV وExcel.</p><ul><li>رابط next حتى ينتهي</li><li>cache: لا تطلب الصفحة نفسها مرتين</li><li>صفحات التفاصيل والحفظ</li></ul></section>
-<section><h2>اليوم 4: الصفحات التي تُبنى بـ JavaScript: Playwright</h2><p>تسحب من صفحات لا تظهر بياناتها في الـ HTML الأصلي، بمتصفح حقيقي من Python (Playwright): تنتظر العناصر، وتضغط وتملأ الفورمز، وتأخذ screenshot وPDF — وتبحث عن الـ API المخفي أولاً.</p><ul><li>لماذا لا يكفي requests أحياناً</li><li>أول سكربت Playwright</li><li>تضغط وتملأ وتصوّر</li></ul></section>
-<section><h2>اليوم 5: مراقبة التغييرات والصيانة</h2><p>تحوّل الـ scraper إلى مراقب: يحفظ لقطة كل مرة، ويقارنها بالسابقة (سعر انخفض، منتج جديد، منتج أُزيل)، ويبلّغك، ويقاوم تغيير شكل الموقع.</p><ul><li>اللقطة والمقارنة</li><li>حين يغيّر الموقع شكله</li><li>التشغيل الدوري والتنبيه</li></ul></section>
-<section><h2>اليوم 6: مشروع الشهر الرابع واختبار الأسبوع</h2><p>تبني مراقب أسعار كاملاً للويب بكل ما تعلمته هذا الشهر، وتجتاز اختبار الأسبوع ليُفتح امتحان الشهر.</p></section>
+<section><h2>اليوم 1: قبل أن تجمع: هل يجوز؟ وما الأسهل؟</h2><p>تعرف متى يكون جمع البيانات مقبولاً، وتقرأ <code>robots.txt</code> من كودك، وتنظر إلى الصفحة نظرة تختصر نصف العمل.</p><ul><li>آخر الحلول لا أولها</li><li>ما يجوز وما لا يجوز</li><li><code>robots.txt</code> من كودك</li><li>آداب الزائر</li><li>انظر إلى الصفحة كما يراها برنامجك</li></ul></section>
+<section><h2>اليوم 2: من HTML إلى بيانات: Beautiful Soup</h2><p>تحول صفحة إلى قائمة سجلات نظيفة: نصوص كاملة، وأسعار أعداداً، وروابط تعمل، ولا قيمة ناقصة توقف البرنامج.</p><ul><li>الشجرة والمحددات</li><li>مرّر <code>content</code> لا <code>text</code></li><li>ما قد يكون ناقصاً</li><li>تنظيف القيم وإكمال الروابط</li><li>الجداول، ودالة واحدة للصفحة</li></ul></section>
+<section><h2>اليوم 3: موقع كامل، صفحة بعد صفحة</h2><p>تتبع رابط «التالي» حتى ينتهي، ولا تطلب صفحة مرتين، وصفحة واحدة معطلة لا توقف العمل ولا تضيع بصمت.</p><ul><li>اتبع «التالي»</li><li>لا تطلب الصفحة مرتين</li><li>صفحات التفاصيل، وصفحة معطلة</li><li>أكمل من حيث توقفت</li><li>افحص قبل أن تصدق</li></ul></section>
+<section><h2>اليوم 4: صفحات تبنيها الجافاسكربت</h2><p>تعرف لماذا لا ترى <code>requests</code> ما تراه بعينك، وتختار أخف طريق: الرابط الخفي، أو JSON داخل الصفحة، أو متصفح حقيقي.</p><ul><li>ما أرسله الخادم، وما صنعه المتصفح</li><li>الرابط الخفي</li><li>JSON داخل الصفحة</li><li>متصفح يقوده بايثون</li><li>«المزيد»، والصورة، وPDF</li></ul></section>
+<section><h2>اليوم 5: مراقبة التغيرات</h2><p>تحفظ لقطة في كل مرة، وتقارنها بما قبلها، وترسل رسالة حين يستحق الأمر فقط، ولا يخدعك تصميم جديد للموقع.</p><ul><li>لقطة لها مفتاح ثابت</li><li>المقارنة، وحد «يستحق»</li><li>حين يغيّر الموقع تصميمه</li><li>هل اختفى حقاً؟ ورسالة تُقرأ</li><li>يعمل ولا أحد يراقبه</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع الشهر والاختبار</h2><p>تبني مراقب أسعار كاملاً: يزور المتجر باحترام، ولا يصدق كل ما يقرأ، ولا يرسل إلا ما يستحق، ثم تختبر نفسك في الأسبوع كله.</p></section>
 <nav><a href="w15.html">الأسبوع السابق</a> <a href="w17.html">الأسبوع التالي</a></nav>
 </main>
 </body>
