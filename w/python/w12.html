@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 12: PDF وWord والصور والإيميل ومشروع الشهر · بايثون للأتمتة والويب</title>
-<meta name="description" content="تقرأ وتدمج وتقسّم ملفات PDF، وتنشئ مستندات Word من قوالب، وتعالج مئات الصور مرة واحدة، وترسل إيميلات بمرفقات بأمان، وتُخرج فواتير PDF — وتجمع هذا كله في مشروع الشهر الثالث: مولّد ومُرسِل الفواتير.">
+<title>الأسبوع 12: PDF وWord والصور والبريد ومشروع الشهر · بايثون للأتمتة والويب</title>
+<meta name="description" content="تقرأ ملفات PDF وتدمجها، وتملأ قوالب Word، وتعالج مئات الصور، وتجهز رسائل بريد بمرفقات، وتصدر فواتير PDF بالعربية. ثم تجمع هذا كله في مشروع الشهر الثالث.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w12.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w12.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w12.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w12.html">
-<meta property="og:title" content="الأسبوع 12: PDF وWord والصور والإيميل ومشروع الشهر · بايثون للأتمتة والويب">
-<meta property="og:description" content="تقرأ وتدمج وتقسّم ملفات PDF، وتنشئ مستندات Word من قوالب، وتعالج مئات الصور مرة واحدة، وترسل إيميلات بمرفقات بأمان، وتُخرج فواتير PDF — وتجمع هذا كله في مشروع الشهر الثالث: مولّد ومُرسِل الفواتير.">
+<meta property="og:title" content="الأسبوع 12: PDF وWord والصور والبريد ومشروع الشهر · بايثون للأتمتة والويب">
+<meta property="og:description" content="تقرأ ملفات PDF وتدمجها، وتملأ قوالب Word، وتعالج مئات الصور، وتجهز رسائل بريد بمرفقات، وتصدر فواتير PDF بالعربية. ثم تجمع هذا كله في مشروع الشهر الثالث.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w12.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w12.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 12: PDF وWord والصور والإيميل ومشروع الشهر</h1>
-<p>تقرأ وتدمج وتقسّم ملفات PDF، وتنشئ مستندات Word من قوالب، وتعالج مئات الصور مرة واحدة، وترسل إيميلات بمرفقات بأمان، وتُخرج فواتير PDF — وتجمع هذا كله في مشروع الشهر الثالث: مولّد ومُرسِل الفواتير.</p>
+<h1>الأسبوع 12: PDF وWord والصور والبريد ومشروع الشهر</h1>
+<p>تقرأ ملفات PDF وتدمجها، وتملأ قوالب Word، وتعالج مئات الصور، وتجهز رسائل بريد بمرفقات، وتصدر فواتير PDF بالعربية. ثم تجمع هذا كله في مشروع الشهر الثالث.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=12">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: ملفات PDF</h2><p>تقرأ النص من PDF، وتدمج ملفات، وتقسّم وتدوّر صفحات، وتعرف لماذا يحتاج PDF الممسوح ضوئياً إلى OCR.</p><ul><li>قراءة النص</li><li>دمج وتقسيم</li><li>نص من فواتير PDF</li><li>مدى الصفحات «1-3,7»</li></ul></section>
-<section><h2>اليوم 2: مستندات Word</h2><p>تنشئ ملف Word بعناوين وفقرات وجداول وصور، وتملأ قالب Word جاهزاً (عقداً أو خطاباً) لكل عميل.</p><ul><li>مستند من الصفر</li><li>جداول</li><li>تعبئة قالب</li><li>قوالب بخانات: string.Template</li></ul></section>
-<section><h2>اليوم 3: الصور بالجملة بـ Pillow</h2><p>تصغّر وتقص وتحوّل صيغ مئات الصور مرة واحدة، وتنشئ صوراً مصغرة، وتضع علامة مائية، وتصلح الصور التي تظهر مقلوبة.</p><ul><li>فتح وتصغير وحفظ</li><li>بالجملة وتحويل الصيغ</li><li>قص وعلامة مائية</li><li>حساب المقاسات قبل التصغير</li></ul></section>
-<section><h2>اليوم 4: الإيميل من Python</h2><p>تبني إيميل بنص وHTML ومرفقات بـ EmailMessage، وترسله بأمان عن طريق SMTP بكلمة مرور تطبيقات من .env، وتعرف حدود الإرسال وتجرّب بدون أن ترسل فعلاً.</p><ul><li>بناء الرسالة</li><li>الإرسال بـ SMTP</li><li>جرّب بدون أن ترسل</li><li>بناء إيميل بمرفق (من غير إرسال)</li></ul></section>
-<section><h2>اليوم 5: فواتير PDF وQR</h2><p>تُخرج ملف PDF (فاتورة أو تقرير) من Python بـ fpdf2، وتضع فيه جدولاً ولوجو، وتعرف كيف تكتب العربي بشكل صحيح، وتضيف QR code.</p><ul><li>PDF بـ fpdf2</li><li>العربي في PDF</li><li>QR code ولوجو</li><li>أرقام فواتير برقم تحقق</li></ul></section>
-<section><h2>اليوم 6: مشروع الشهر الثالث واختبار الأسبوع</h2><p>تبني نظام فواتير كاملاً من البيانات إلى الـ PDF إلى الإيميل، وتجتاز اختبار الأسبوع حتى يُفتح امتحان الشهر الثالث.</p></section>
+<section><h2>اليوم 1: ملفات PDF: قراءة ودمج وتقسيم</h2><p>تستخرج نص PDF وتعرف متى لا يوجد نص أصلاً، وتدمج الملفات وتقسمها، وتأخذ رقم الفاتورة ومبلغها من عشرات الملفات.</p><ul><li>ما الذي في ملف PDF؟</li><li>عندما لا يوجد نص</li><li>دمج وتقسيم وتدوير</li><li>«صفحات 1-3 و7»: من كلام إلى قائمة</li><li>من مئة فاتورة إلى جدول</li></ul></section>
+<section><h2>اليوم 2: Word: تقارير ورسائل من قالب</h2><p>تكتب مستند Word منسقاً، وتحول أي قائمة إلى جدول، وتملأ قالباً صممه غيرك لكل عميل، وتتأكد أن خانة لم تبق فارغة.</p><ul><li>مستند من الصفر</li><li>جدول من أي قائمة</li><li>ملء قالب، والفخ الذي يقع فيه الجميع</li><li>رسالة لكل عميل</li><li>مستند عربي</li></ul></section>
+<section><h2>اليوم 3: معالجة الصور بالجملة</h2><p>تصغر مئات الصور دون أن تتمدد، وتختار الصيغة والجودة، وتصحح الصور المائلة، وتضع علامة مائية، والأصول لا تُمس.</p><ul><li>الصورة: عرض وارتفاع ووضع ألوان</li><li>تصغير دون تمدد</li><li>الصيغة والجودة والشفافية</li><li>صورة الهاتف المائلة، وعلامة مائية</li><li>مجلد كامل، وملف خاطئ في وسطه</li></ul></section>
+<section><h2>اليوم 4: البريد من بايثون</h2><p>تبني رسالة فيها نص وHTML ومرفق، وتراها قبل أن ترسلها، وترسلها باتصال آمن، ولا يستلم عميل الرسالة مرتين.</p><ul><li>بناء الرسالة</li><li>أسماء عربية، وبيانات لا تثق بها</li><li>انظر إليها قبل أن ترسلها: ملف eml</li><li>الإرسال باتصال آمن</li><li>مئتا رسالة: ولا واحدة مرتين</li></ul></section>
+<section><h2>اليوم 5: فواتير PDF بالعربية ورمز QR</h2><p>تحسب الفاتورة بالهللة، وترسمها في PDF بجدول وعربية سليمة ورمز QR، وتعطي كل طلب رقماً لا يتكرر.</p><ul><li>الحساب أولاً، والرسم بعده</li><li>جدول في PDF بمكتبة reportlab</li><li>العربية في PDF: ثلاث خطوات</li><li>رمز QR للفاتورة: TLV ثم base64</li><li>رقم الفاتورة: لا يتكرر ولا يتغير</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع الشهر واختبار الأسبوع</h2><p>تبني برنامجاً واحداً يحول الطلبات إلى فواتير PDF ورسائل وقائمة Excel، ويمكن تشغيله مرتين دون ضرر، ثم تختبر نفسك.</p></section>
 <nav><a href="w11.html">الأسبوع السابق</a> <a href="w13.html">الأسبوع التالي</a></nav>
 </main>
 </body>
