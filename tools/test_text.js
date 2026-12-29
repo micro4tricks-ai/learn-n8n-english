@@ -43,6 +43,8 @@ assert.strictEqual(mdAr('✗ Your welcome. ✓ You are welcome. تُكتب كل 
 assert.strictEqual(mdAr('أكمل: ___ a good tool, but ___ price is high. (its)'), '<p>أكمل: <bdi dir="ltr">___ a good tool, but ___ price is high.</bdi> (its)</p>');
 assert.strictEqual(mdAr('أكمل: I am ___'), '<p>أكمل: <bdi dir="ltr">I am ___</bdi></p>');
 assert.strictEqual(mdAr('✗ It slows all phones. → أقوى من الأصل'), '<p>✗ <bdi dir="ltr">It slows all phones.</bdi> → أقوى من الأصل</p>');
+assert.strictEqual(mdAr('**ماذا أفعل؟** You can still pay by cash.'), '<p><b>ماذا أفعل؟</b> <bdi dir="ltr">You can still pay by cash.</bdi></p>');
+assert.strictEqual(mdAr('**النهاية:** Send **one** message.'), '<p><b>النهاية:</b> <bdi dir="ltr">Send <b>one</b> message.</bdi></p>');
 assert.strictEqual(mdAr('افتح: README. ثم اقرأ'), '<p>افتح: README. ثم اقرأ</p>');
 assert.strictEqual(md('ok: It works well.'), '<p>ok: It works well.</p>');
 

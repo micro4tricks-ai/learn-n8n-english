@@ -59,7 +59,7 @@
   // a full English sentence after Arabic words (مثال: I checked it.) gets its own direction too, so its full stop stays at its end and a blank ___ stays in its place
   function sentences(s){
     if(LANG === 'en' || !/[\u0621-\u064A]/.test(s.replace(/\([^)]*\)/g, ''))) return s;
-    return s.replace(/(^|[:؟.!?»✓✗،] )((?:\*\*)?(?:[A-Z]|_{2,})[^\u0600-\u06FF\n|<>\[\]✓✗]*(?:[.?!…]|_{2,})(?:\*\*|&quot;)?)(?=\s*(?:$|[\u0600-\u06FF(\n✓✗]|[→←]\s*[\u0600-\u06FF]))/g, function(m, before, x){
+    return s.replace(/(^|[:؟.!?»✓✗،](?:\*\*)? )((?:\*\*)?(?:[A-Z]|_{2,})[^\u0600-\u06FF\n|<>\[\]✓✗]*(?:[.?!…]|_{2,})(?:\*\*|&quot;)?)(?=\s*(?:$|[\u0600-\u06FF(\n✓✗]|[→←]\s*[\u0600-\u06FF]))/g, function(m, before, x){
       return /\s/.test(x) && x.split('**').length % 2 ? before + '<bdi dir="ltr">' + x + '</bdi>' : m;
     });
   }
