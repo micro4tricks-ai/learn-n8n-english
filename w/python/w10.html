@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 10: Regex وتنظيف النصوص · بايثون للأتمتة والويب</title>
-<meta name="description" content="تكتب Regular Expressions تجد وتستخرج وتبدّل أي شكل في النص: أرقام موبايلات وإيميلات وتواريخ وأسعار وسطور لوج، وتنظّف النص العربي (التشكيل والألف والأرقام الهندية) — وتعرف متى لا تستخدم Regex أبداً.">
+<title>الأسبوع 10: التعابير النمطية وتنظيف النصوص · بايثون للأتمتة والويب</title>
+<meta name="description" content="تصف شكل النص الذي تريده فتجده وتستخرجه وتستبدله: الجوالات والتواريخ والمبالغ والسجلات، وتنظف النص العربي، وتعرف متى لا تستعمل هذه الأداة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w10.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
-<meta property="og:title" content="الأسبوع 10: Regex وتنظيف النصوص · بايثون للأتمتة والويب">
-<meta property="og:description" content="تكتب Regular Expressions تجد وتستخرج وتبدّل أي شكل في النص: أرقام موبايلات وإيميلات وتواريخ وأسعار وسطور لوج، وتنظّف النص العربي (التشكيل والألف والأرقام الهندية) — وتعرف متى لا تستخدم Regex أبداً.">
+<meta property="og:title" content="الأسبوع 10: التعابير النمطية وتنظيف النصوص · بايثون للأتمتة والويب">
+<meta property="og:description" content="تصف شكل النص الذي تريده فتجده وتستخرجه وتستبدله: الجوالات والتواريخ والمبالغ والسجلات، وتنظف النص العربي، وتعرف متى لا تستعمل هذه الأداة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w10.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w10.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 10: Regex وتنظيف النصوص</h1>
-<p>تكتب Regular Expressions تجد وتستخرج وتبدّل أي شكل في النص: أرقام موبايلات وإيميلات وتواريخ وأسعار وسطور لوج، وتنظّف النص العربي (التشكيل والألف والأرقام الهندية) — وتعرف متى لا تستخدم Regex أبداً.</p>
+<h1>الأسبوع 10: التعابير النمطية وتنظيف النصوص</h1>
+<p>تصف شكل النص الذي تريده فتجده وتستخرجه وتستبدله: الجوالات والتواريخ والمبالغ والسجلات، وتنظف النص العربي، وتعرف متى لا تستعمل هذه الأداة.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=10">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أول Regex: رموز وكميات</h2><p>تستخدم re.search وre.findall، وتفهم \d و\w و\s و. والكميات + و* و? و{n,m} والأقواس المربعة و^ و$.</p><ul><li>search وfindall</li><li>الرموز الأساسية</li><li>الكميات والمراسي</li><li>regex مقروء: re.VERBOSE وcompile</li></ul></section>
-<section><h2>اليوم 2: المجموعات والتطابقات</h2><p>تستخرج أجزاء من التطابق بالأقواس والأسماء، وتمر على التطابقات بـ finditer، وتستخدم | والكميات الكسولة.</p><ul><li>الأقواس تلتقط أجزاء</li><li>أسماء للمجموعات وfinditer</li><li>| والجشع والكسل</li><li>مجموعات بأسماء وfindall</li></ul></section>
-<section><h2>اليوم 3: الاستبدال والتقسيم والـ flags</h2><p>تستبدل بـ re.sub (بأجزاء من التطابق أو بدالة)، وتقسّم بـ re.split، وتستخدم IGNORECASE وMULTILINE وVERBOSE وcompile.</p><ul><li>re.sub</li><li>استبدال بدالة</li><li>split والـ flags وcompile</li><li>re.sub بدالة ومجموعات غير محفوظة</li></ul></section>
-<section><h2>اليوم 4: تنظيف بيانات حقيقية (والعربي)</h2><p>توحّد أرقام الموبايل والتواريخ والأسعار المكتوبة بأشكال مختلفة، وتنظّف النص العربي: التشكيل وأشكال الألف والياء والتاء المربوطة والأرقام الهندية.</p><ul><li>توحيد أرقام الموبايل</li><li>الأرقام الهندية والتواريخ</li><li>تطبيع النص العربي</li><li>unicodedata وتطبيع النص</li></ul></section>
-<section><h2>اليوم 5: تحليل نصوص شبه منظمة، ومتى لا تستخدم Regex</h2><p>تستخرج حقولاً من رسائل وفواتير ولوجات، وتتحقق من المدخلات، وتعرف أن JSON وCSV وHTML لها أدوات أفضل من Regex، وتتجنب الأنماط التي تتسبب في التعليق.</p><ul><li>رسائل بشكل ثابت</li><li>التحقق من المدخلات</li><li>متى لا تستخدم Regex</li><li>تحليل النص إلى قطع (tokenize)</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تنظّف بيانات عملاء شبيهة بالحقيقية من نص غير مرتب إلى بيانات جاهزة، وتجتاز الاختبار.</p></section>
+<section><h2>اليوم 1: أول نمط: صف شكل النص</h2><p>تكتب نمطاً يصف شكلاً مثل «ثلاثة أرقام ثم شرطة»، وتبحث به في نص، وتفحص به مدخلاً.</p><ul><li>عندما لا تكفي <code>in</code></li><li>الرموز: حرف واحد من نوع</li><li>كم مرة؟</li><li>أين؟ البداية والنهاية وحد الكلمة</li><li>افحص المدخل كله: <code>fullmatch</code></li></ul></section>
+<section><h2>اليوم 2: استخرج الأجزاء: المجموعات</h2><p>تحوّل سطر نص إلى قاموس: التاريخ في مكان، والمبلغ في مكان، والاسم في مكان.</p><ul><li>القوسان يحفظان جزءاً</li><li>سمِّ المجموعات</li><li><code>findall</code> تتغير مع الأقواس</li><li>هذا أو ذاك: <code>|</code></li><li>الطماع والكسول</li></ul></section>
+<section><h2>اليوم 3: استبدل وقسّم واكتب نمطاً مقروءاً</h2><p>تعيد ترتيب نص كامل في سطر واحد، وتخفي البيانات الشخصية، وتكتب نمطاً طويلاً يفهمه غيرك.</p><ul><li><code>re.sub</code>: ابحث واستبدل بالشكل</li><li>استبدل بدالة</li><li><code>re.split</code>: أكثر من فاصل</li><li>الأعلام والتجهيز المسبق</li><li>نمط يقرؤه غيرك، ونظرة إلى الأمام</li></ul></section>
+<section><h2>اليوم 4: نظف بيانات حقيقية، والعربية منها</h2><p>تحوّل الجوال والتاريخ والمبلغ إلى شكل واحد مهما كُتبت، وتجعل «أحمد» و«احمد» يتطابقان في البحث.</p><ul><li>شكل واحد للجوال</li><li>الأرقام العربية والفارسية</li><li>التاريخ: جرّب الأشكال بالترتيب</li><li>المبلغ من أي شكل</li><li>العربية: وحّد للبحث لا للعرض</li></ul></section>
+<section><h2>اليوم 5: من رسالة إلى بيانات، ومتى تترك النمط</h2><p>تستخرج طلباً كاملاً من نص بريد، وتقول ما الذي نقص، وتختار الأداة الصحيحة عندما لا يكون النمط هو الجواب.</p><ul><li>حقل بعد حقل، لا نمط واحد للرسالة</li><li>سطور متكررة داخل الرسالة</li><li>متى تترك النمط؟</li><li>نمط قد يوقف خادمك</li><li>قسّم إلى وحدات: tokens</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تنظف قائمة عملاء فوضوية بالعربية والإنجليزية، وتقول سبب رفض كل سطر، ثم تختبر نفسك.</p></section>
 <nav><a href="w09.html">الأسبوع السابق</a> <a href="w11.html">الأسبوع التالي</a></nav>
 </main>
 </body>

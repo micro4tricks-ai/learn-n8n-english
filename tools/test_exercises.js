@@ -20,8 +20,10 @@ const runJs = (code, x) => vm.runInNewContext('(' + X.runJs.toString() + ')(job)
   { job: { code, test: x.check.test || '', input: x.input || null }, setTimeout, clearTimeout, URL, URLSearchParams, Request, Response, Headers, TextEncoder, TextDecoder, structuredClone }, { timeout: 3000 });
 function runPy(code, x){
   const mark = '__done__';
+  const cwd = fs.mkdtempSync(path.join(require('os').tmpdir(), 'pydrill-'));   // drills on files write here, never in the repo
   const r = spawnSync(PY, ['-I', '-X', 'utf8', '-c', 'import sys; exec(compile(sys.argv[1], "<exec>", "exec"), {})', X.pySource(code, x.check, mark)],
-    { input: x.stdin || '', encoding: 'utf8', timeout: 10000 });
+    { input: x.stdin || '', encoding: 'utf8', timeout: 10000, cwd });
+  fs.rmSync(cwd, { recursive: true, force: true });
   return X.pyResult({ ok: r.status === 0, out: (r.stdout || '').replace(/\r/g, ''), error: (r.stderr || String(r.error || '')).trim().split('\n').slice(-2).join(' | ') }, mark);
 }
 function parses(code, py, x){

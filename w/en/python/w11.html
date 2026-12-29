@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 11: CSV and Excel · Python for automation and the web</title>
-<meta name="description" content="Read and write CSV correctly with Arabic, and work with Excel files using openpyxl: read sheets, write formatted reports with headers, numbers, colours and formulas, and merge many files into one — the most requested automation in any company.">
+<meta name="description" content="Read CSV and Excel tables as they are in real life, write formatted reports with formulas, merge the files of many branches into one, and make sure the totals did not change.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w11.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w11.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w11.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w11.html">
 <meta property="og:title" content="Week 11: CSV and Excel · Python for automation and the web">
-<meta property="og:description" content="Read and write CSV correctly with Arabic, and work with Excel files using openpyxl: read sheets, write formatted reports with headers, numbers, colours and formulas, and merge many files into one — the most requested automation in any company.">
+<meta property="og:description" content="Read CSV and Excel tables as they are in real life, write formatted reports with formulas, merge the files of many branches into one, and make sure the totals did not change.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w11.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w11.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 11: CSV and Excel</h1>
-<p>Read and write CSV correctly with Arabic, and work with Excel files using openpyxl: read sheets, write formatted reports with headers, numbers, colours and formulas, and merge many files into one — the most requested automation in any company.</p>
+<p>Read CSV and Excel tables as they are in real life, write formatted reports with formulas, merge the files of many branches into one, and make sure the totals did not change.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=11">Start this week in the app</a></p>
-<section><h2>Day 1: CSV done right</h2><p>Read and write CSV with the csv module (not split), using DictReader and DictWriter, with Arabic opening correctly in Excel.</p><ul><li>csv.reader and DictReader</li><li>DictWriter</li><li>Delimiters and common problems</li><li>CSV with semicolons: the Sniffer</li></ul></section>
-<section><h2>Day 2: Reading Excel with openpyxl</h2><p>Open an xlsx file, pick the sheet, read cells and rows, and turn a sheet into a list of dicts.</p><ul><li>A test file made in Python</li><li>Workbook, sheet and cell</li><li>Looping over rows</li><li>Column letters and sheet names</li></ul></section>
-<section><h2>Day 3: Writing formatted Excel reports</h2><p>Write an Excel report that looks professional: bold coloured headers, sensible column widths, money number formats, a frozen first row and a filter.</p><ul><li>Writing</li><li>Formatting</li><li>Without breaking anyone’s file</li><li>A report with a totals row</li></ul></section>
-<section><h2>Day 4: Formulas, numbers and dates in Excel</h2><p>Put Excel formulas in from Python, handle dates and numbers stored as text, and know when to calculate in Python and when in Excel.</p><ul><li>Formulas</li><li>Dates</li><li>Numbers stored as text</li><li>Excel dates as numbers</li></ul></section>
-<section><h2>Day 5: Merging and splitting Excel files</h2><p>Merge dozens of Excel files (branches or months) into one, split a big file into files by a column, and do it all safely with a log.</p><ul><li>Merging every file</li><li>Splitting by a column</li><li>pandas for bigger work (a preview)</li><li>Splitting and merging files by a key</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Build a complete Excel reporting tool of the kind a real manager asks for, and pass the test.</p></section>
+<section><h2>Day 1: CSV done right</h2><p>Read and write a CSV file with the <code>csv</code> module, turn values into their types, catch broken rows, and produce a file that Excel opens correctly.</p><ul><li>Why is <code>split(&quot;,&quot;)</code> not enough?</li><li><code>DictReader</code>: a value by the name of its column</li><li>Writing: a file that Excel opens correctly</li><li>Another separator, and broken rows</li><li>A big file, and a value that becomes a formula</li></ul></section>
+<section><h2>Day 2: Reading Excel with openpyxl</h2><p>Open an xlsx file, choose the sheet, turn its rows into dictionaries, and deal with late headers, merged cells and total rows.</p><ul><li>Workbook, sheet and cell</li><li>From rows to dictionaries</li><li>Which types of value reach you?</li><li>The options of <code>load_workbook</code>, and its limits</li><li>Sheets made by people</li></ul></section>
+<section><h2>Day 3: Writing a formatted Excel report</h2><p>Write a report that a manager reads without touching it: clear headers, columns of the right width, readable amounts, a total row, and right-to-left when needed.</p><ul><li>Writing the rows</li><li>Formats: the look of a cell and of a number</li><li>A sheet that is easy to read and print</li><li>The total row, and column letters</li><li>Do not spoil anybody’s file</li></ul></section>
+<section><h2>Day 4: Formulas, dates, and numbers typed as text</h2><p>Put correct formulas from Python, know when you do the sum and when Excel does, and turn any date or amount typed by a person into a right value.</p><ul><li>A formula from Python</li><li>Who does the sum: Python or Excel?</li><li>Dates: three shapes in one column</li><li>A number typed by a person</li><li>A missing halala: rounding</li></ul></section>
+<section><h2>Day 5: Merging, splitting and matching files</h2><p>Gather dozens of files into one table and prove that nothing was lost, split a table into a file for each branch, and match the bank statement with your system.</p><ul><li>Merging a whole folder</li><li>A control total: prove that nothing was lost</li><li>Splitting: a file for each branch</li><li>In place of VLOOKUP: a lookup table in a dictionary</li><li>Reconciling: the system and the bank</li></ul></section>
+<section><h2>Day 6: Review, project and weekly test</h2><p>Gather the files of the branches into one monthly Excel report, with the problems named and a total that proves nothing was lost, and then test yourself.</p></section>
 <nav><a href="w10.html">Previous week</a> <a href="w12.html">Next week</a></nav>
 </main>
 </body>
