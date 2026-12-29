@@ -1,0 +1,27 @@
+// Short helpers for the Python week sources written to the full standard (docs/CONTENT.md).
+const B = (ar, en) => ({ ar, en });
+const claims = [];   // code whose output a question states: read by a local check, never sent to the page
+const claim = (run, out) => { if(run) claims.push({ run, out }); };
+module.exports = {
+  B, claims,
+  // an explanation: heading, text, example, a common mistake, flags of the example ({run: 1}, {show: 1}, {run: 1, stdin}…)
+  L: (h, p, ex, trap, opts) => Object.assign({ h, p }, ex != null ? { ex } : {}, trap ? { trap } : {}, opts || {}),
+  // a practice task with what the learner should see, and the exact output when it is known
+  P: (ar, en, seeAr, seeEn, out) => Object.assign({ ar, en, see: B(seeAr, seeEn) }, out ? { out } : {}),
+  // a ready piece of code
+  C: (u, p, opts) => Object.assign({ u, p }, opts || { run: 1 }),
+  // a word: term, meaning, example
+  W: (t, ar, en, ex) => ({ t, m: B(ar, en), ex }),
+  // a graded code exercise: check is { test } or { out }; opts { stdin }
+  D: (task, starter, check, hints, solution, opts) => Object.assign({ task, starter, check, hints, solution }, opts || {}),
+  // a graded command: every accepted way to type it, and what the terminal answers
+  M: (task, accept, hints, out) => Object.assign({ kind: 'cmd', task, solution: [].concat(accept)[0], accept: [].concat(accept), hints }, out ? { out } : {}),
+  // a multiple-choice question (the right option first; the page shuffles them); run: code that must print the right option
+  Q: (q, o, why, run) => { claim(run, o[0]); return { q, o, a: 0, why }; },
+  // a typed question: the accepted answers; opts {sp: 0} ignores spaces, {cs: 1} keeps the case
+  T: (q, accept, why, opts, run) => { claim(run, [].concat(accept)[0]); return Object.assign({ k: 'text', q, accept: [].concat(accept), why }, opts || {}); },
+  // an order question: the steps in the right order
+  O: (q, steps, why) => ({ k: 'order', q, o: steps, why }),
+  // a link to read
+  R: (t, url, ar, en) => ({ t, url, what: B(ar, en) })
+};

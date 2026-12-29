@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 2: النصوص والأرقام · بايثون للأتمتة والويب</title>
-<meta name="description" content="تتحكم في النصوص: تقطّعها وتنظّفها وتبحث فيها وتنسّقها، وتتعامل مع الأرقام بشكل صحيح (التقريب والمال والعشوائي) — وهذا نصف عمل الأتمتة الحقيقي.">
+<meta name="description" content="تتقن التعامل مع النصوص: تقطيعها وتنظيفها والبحث فيها وتنسيقها في تقارير، وتحسب المال والتقريب بدقة. هذا نصف العمل الحقيقي في الأتمتة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w02.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w02.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w02.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w02.html">
 <meta property="og:title" content="الأسبوع 2: النصوص والأرقام · بايثون للأتمتة والويب">
-<meta property="og:description" content="تتحكم في النصوص: تقطّعها وتنظّفها وتبحث فيها وتنسّقها، وتتعامل مع الأرقام بشكل صحيح (التقريب والمال والعشوائي) — وهذا نصف عمل الأتمتة الحقيقي.">
+<meta property="og:description" content="تتقن التعامل مع النصوص: تقطيعها وتنظيفها والبحث فيها وتنسيقها في تقارير، وتحسب المال والتقريب بدقة. هذا نصف العمل الحقيقي في الأتمتة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w02.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w02.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 2: النصوص والأرقام</h1>
-<p>تتحكم في النصوص: تقطّعها وتنظّفها وتبحث فيها وتنسّقها، وتتعامل مع الأرقام بشكل صحيح (التقريب والمال والعشوائي) — وهذا نصف عمل الأتمتة الحقيقي.</p>
+<p>تتقن التعامل مع النصوص: تقطيعها وتنظيفها والبحث فيها وتنسيقها في تقارير، وتحسب المال والتقريب بدقة. هذا نصف العمل الحقيقي في الأتمتة.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=2">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: النصوص من الداخل</h2><p>تكتب النصوص بكل أشكالها، وتستخدم الرموز الخاصة، وتعرف طول النص وتبحث فيه بـ <code>in</code>.</p><ul><li>علامات التنصيص</li><li>الرموز الخاصة والـ raw strings</li><li>الطول والبحث والتكرار</li><li>علامات الهروب والنصوص متعددة السطور</li></ul></section>
-<section><h2>اليوم 2: الفهرسة والتقطيع</h2><p>تحصل على أي حرف أو جزء من نص بالفهرس والتقطيع، وتفهم أن النص لا يتغير (immutable).</p><ul><li>الفهرس يبدأ من صفر</li><li>التقطيع [start:stop:step]</li><li>النص لا يتغير</li><li>الـ slice بالخطوة والعكس</li></ul></section>
-<section><h2>اليوم 3: methods النصوص والتنضيف</h2><p>تنظّف بيانات مضطربة (مسافات وحروف كبيرة وفواصل) بـ methods النصوص، وتقسّم النصوص وتجمعها.</p><ul><li>الحروف والمسافات</li><li>split وjoin وreplace</li><li>البحث والفحص</li><li>المقارنة دون حساسية لحالة الأحرف</li></ul></section>
-<section><h2>اليوم 4: تنسيق النصوص والتقارير</h2><p>تطبع جداول وتقارير منظمة بالمحاذاة والعرض والنِسب والأصفار، بالـ f-string.</p><ul><li>العرض والمحاذاة</li><li>أرقام بأشكال</li><li>f-string للتصحيح و.format</li><li>textwrap وشريط التقدم</li></ul></section>
-<section><h2>اليوم 5: الأرقام بعمق: math وDecimal وrandom</h2><p>تستخدم موديول <code>math</code> للتقريب إلى الأعلى والأسفل، و<code>Decimal</code> للمال من غير أخطاء الـ float، و<code>random</code> للعينات والتجارب.</p><ul><li>موديول math</li><li>المال: Decimal</li><li>العشوائي: random</li><li>التقريب: round والتقريب البنكي</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تستخدم كل أدوات النصوص والأرقام في أداة حقيقية لتنظيف البيانات، وتجتاز اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: النص من الداخل</h2><p>تكتب النص بكل أشكاله، وتستعمل الحروف الخاصة مثل السطر الجديد، وتعرف طول النص وهل فيه كلمة معينة.</p><ul><li>أي علامة تنصيص أستعمل؟</li><li>حروف لا تُكتب مباشرة: <code>\n</code> و<code>\t</code></li><li>مسارات Windows والنص الخام <code>r&quot;...&quot;</code></li><li>الطول، والبحث، والعدّ</li><li>اللصق والتكرار، ومتى تختار الـ f-string</li></ul></section>
+<section><h2>اليوم 2: الفهرسة والتقطيع</h2><p>تأخذ أي حرف أو جزء من النص بمكانه، وتقطّع الأكواد والتواريخ، وتفهم أن النص نفسه لا يتغير.</p><ul><li>لكل حرف رقم، والعدّ من الصفر</li><li>التقطيع: من أين إلى أين</li><li>الخطوة، وقلب النص</li><li>النص لا يتغير: تصنع نصاً جديداً</li><li>تقطيع حقيقي: الأكواد وإخفاء البيانات</li></ul></section>
+<section><h2>اليوم 3: طرق النصوص وتنظيف البيانات</h2><p>تنظّف نصاً كتبه إنسان: مسافات زائدة، وحروف كبيرة وصغيرة، وفواصل، وتقسمه إلى أجزاء وتجمعها من جديد.</p><ul><li>الطريقة: دالة تأتي بعد نقطة</li><li><code>split</code> تقسم و<code>join</code> تجمع</li><li><code>replace</code>: استبدال كل ظهور</li><li>أسئلة عن النص</li><li>المقارنة بعد التنظيف</li></ul></section>
+<section><h2>اليوم 4: تنسيق النصوص والتقارير</h2><p>تطبع جداول وتقارير مرتبة: أعمدة متحاذية، ونسب مئوية، وأرقام فواتير بأصفار في أولها.</p><ul><li>العرض والمحاذاة</li><li>العرض مع شكل الرقم</li><li>جدول من بيانات</li><li>شكل يتحدد أثناء التشغيل</li><li>نص طويل وشريط تقدم</li></ul></section>
+<section><h2>اليوم 5: الأرقام بعمق: التقريب والمال والعشوائية</h2><p>تقرّب لأعلى ولأسفل، وتحسب المال دون فروق بـ <code>Decimal</code>، وتولّد أرقاماً عشوائية، وتعرف متى يكون <code>random</code> غير آمن.</p><ul><li><code>import</code>: أدوات جاهزة في الصندوق</li><li><code>round</code> لها قاعدة قد تفاجئك</li><li>المال بـ <code>Decimal</code></li><li>الأقساط: أين يذهب الفرق؟</li><li>أرقام عشوائية، وأرقام سرية</li></ul></section>
+<section><h2>اليوم 6: المراجعة والمشروع واختبار الأسبوع</h2><p>تستعمل أدوات النصوص والأرقام كلها في أداة تنظيف حقيقية، ثم تختبر نفسك.</p></section>
 <nav><a href="w01.html">الأسبوع السابق</a> <a href="w03.html">الأسبوع التالي</a></nav>
 </main>
 </body>
