@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 13: HTTP والـ APIs بـ requests · بايثون للأتمتة والويب</title>
-<meta name="description" content="تفهم HTTP من الداخل (الطلب والرد والـ status والـ headers)، وتستدعي أي API بـ requests بأمان (timeout وأخطاء ومفاتيح في .env)، وتمر على الصفحات وتحترم حدود الطلبات، وتتحقق من توقيع webhook، وترسل بيانات إلى n8n وTelegram — ما تفعله HTTP Request node نفسه لكن بالكود.">
+<title>الأسبوع 13: خدمات الويب: HTTP و API · بايثون للأتمتة والويب</title>
+<meta name="description" content="تفهم ما يحدث بين برنامجك وأي خدمة على الإنترنت، وتأخذ منها البيانات وترسلها إليها بأمان، وتعرف ماذا تفعل عندما ترفض أو تتأخر أو تنقطع.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w13.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
-<meta property="og:title" content="الأسبوع 13: HTTP والـ APIs بـ requests · بايثون للأتمتة والويب">
-<meta property="og:description" content="تفهم HTTP من الداخل (الطلب والرد والـ status والـ headers)، وتستدعي أي API بـ requests بأمان (timeout وأخطاء ومفاتيح في .env)، وتمر على الصفحات وتحترم حدود الطلبات، وتتحقق من توقيع webhook، وترسل بيانات إلى n8n وTelegram — ما تفعله HTTP Request node نفسه لكن بالكود.">
+<meta property="og:title" content="الأسبوع 13: خدمات الويب: HTTP و API · بايثون للأتمتة والويب">
+<meta property="og:description" content="تفهم ما يحدث بين برنامجك وأي خدمة على الإنترنت، وتأخذ منها البيانات وترسلها إليها بأمان، وتعرف ماذا تفعل عندما ترفض أو تتأخر أو تنقطع.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w13.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w13.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 13: HTTP والـ APIs بـ requests</h1>
-<p>تفهم HTTP من الداخل (الطلب والرد والـ status والـ headers)، وتستدعي أي API بـ requests بأمان (timeout وأخطاء ومفاتيح في .env)، وتمر على الصفحات وتحترم حدود الطلبات، وتتحقق من توقيع webhook، وترسل بيانات إلى n8n وTelegram — ما تفعله HTTP Request node نفسه لكن بالكود.</p>
+<h1>الأسبوع 13: خدمات الويب: HTTP و API</h1>
+<p>تفهم ما يحدث بين برنامجك وأي خدمة على الإنترنت، وتأخذ منها البيانات وترسلها إليها بأمان، وتعرف ماذا تفعل عندما ترفض أو تتأخر أو تنقطع.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=13">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: HTTP من الداخل</h2><p>تقرأ أي طلب ورد HTTP: الـ method والـ URL والـ query والـ headers والـ body والـ status، وتعرف الـ status codes المهمة.</p><ul><li>طلب ورد</li><li>أجزاء الـ URL</li><li>الـ status codes</li></ul></section>
-<section><h2>اليوم 2: requests</h2><p>تنفّذ GET وPOST بـ requests، بـ params وjson وheaders، وtimeout دائماً، وتتعامل مع الأخطاء بـ raise_for_status، وتستخدم Session.</p><ul><li>GET وJSON</li><li>POST وheaders</li><li>الأخطاء وSession</li></ul></section>
-<section><h2>اليوم 3: المصادقة والأسرار والتوقيعات</h2><p>ترسل API key وBearer token وBasic auth بشكل صحيح، وتفهم OAuth2 بالشرح، وتحفظ الأسرار في .env، وتتحقق من توقيع webhook بـ HMAC.</p><ul><li>أشكال المصادقة</li><li>OAuth2 بالشرح</li><li>توقيع الـ webhook بـ HMAC</li></ul></section>
-<section><h2>اليوم 4: الصفحات وحدود الطلبات وإعادة المحاولة</h2><p>تحضر كل البيانات من API يقسّمها إلى صفحات (page وoffset وcursor)، وتحترم 429 وRetry-After، وتعيد المحاولة أوتوماتيكياً بـ HTTPAdapter.</p><ul><li>3 أشكال للصفحات</li><li>429 وRetry-After</li><li>إعادة المحاولة أوتوماتيكياً</li></ul></section>
-<section><h2>اليوم 5: Python مع n8n وTelegram</h2><p>ترسل بيانات من Python إلى workflow في n8n عن طريق Webhook، وترسل رسائل Telegram من بوت، وتفهم متى تكتب Python وحده ومتى تجعله جزءاً من n8n.</p><ul><li>Python → n8n Webhook</li><li>Telegram Bot API</li><li>Python أم n8n؟</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني جامع بيانات من API حقيقي من أوله إلى آخره، وتجتاز الاختبار.</p></section>
+<section><h2>اليوم 1: HTTP من الداخل</h2><p>تقرأ أي طلب ورد كما يسافران في الشبكة، وتبني رابطاً سليماً، وتعرف من رقم الحالة من المخطئ: أنت أم الخادم.</p><ul><li>طلب ورد، وكلاهما نص</li><li>الرابط وأجزاؤه</li><li>الأفعال: أيها آمن أن يتكرر؟</li><li>رقم الحالة: من المخطئ؟</li><li>خادم للتدريب على جهازك</li></ul></section>
+<section><h2>اليوم 2: مكتبة requests</h2><p>ترسل طلبات القراءة والإنشاء بسطر واحد، وتفحص كل رد قبل استعماله، ولا يتعلق برنامجك أبداً بسبب خادم بطيء.</p><ul><li>سطر واحد للقراءة</li><li>لا تثق بالرد قبل أن تفحصه</li><li>الإرسال: POST مع JSON</li><li>ثلاثة أخطاء، ولكل واحد معنى</li><li>عميل واحد لكل خدمة، ويمكن اختباره</li></ul></section>
+<section><h2>اليوم 3: المفاتيح والتوقيع</h2><p>تثبت للخدمة من أنت بالطريقة التي تطلبها، ولا يخرج سرك إلى الكود أو السجلات، وتتأكد أن الرسالة التي وصلتك من صاحبها فعلاً.</p><ul><li>ثلاث طرق لتقول من أنت</li><li>السر لا يدخل الكود ولا السجل</li><li>مفتاح في Session: مرة واحدة</li><li>OAuth2: مفتاح يعيش ساعة</li><li>من أرسل هذا؟ التوقيع بـ HMAC</li></ul></section>
+<section><h2>اليوم 4: الصفحات والحدود وإعادة المحاولة</h2><p>تأخذ كل البيانات لا أول صفحة منها، وتحترم حدود الخدمة، ويكمل برنامجك وحده بعد عطل قصير.</p><ul><li>الصفحات المرقمة</li><li>المؤشر: «أكمل من هنا»</li><li>429: الخدمة تقول «أبطئ»</li><li>إعادة المحاولة وحدها</li><li>ما الجديد منذ أمس؟</li></ul></section>
+<section><h2>اليوم 5: بايثون مع n8n وTelegram</h2><p>يسلم برنامجك نتيجته إلى n8n، ويناديه n8n عند الحاجة، ويرسل إلى هاتفك رسالة واحدة مفيدة، وتعرف أي عمل يناسب أي أداة.</p><ul><li>من بايثون إلى n8n</li><li>من n8n إلى بايثون: خدمة صغيرة</li><li>رسالة إلى هاتفك من Telegram</li><li>رسالة تستحق أن تُقرأ</li><li>بايثون أم n8n؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني جامع بيانات يأخذ كل شيء من خدمة، ويقول ما تغير، ولا يكتب تقريراً ناقصاً أبداً، ثم تختبر نفسك.</p></section>
 <nav><a href="w12.html">الأسبوع السابق</a> <a href="w14.html">الأسبوع التالي</a></nav>
 </main>
 </body>
