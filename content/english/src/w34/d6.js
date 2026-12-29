@@ -1,0 +1,100 @@
+const { B, Q, T, O } = require('../lib');
+const SOL = `**My persuasion file** (the service, the people and the numbers in this example are invented)
+
+**1. One idea, three listeners** (the idea: a daily sales report that writes itself)
+- The owner: I think you should get this report by itself every morning. You told me that you make it by hand on Sundays. It takes you three hours. So I'd recommend trying it for two weeks.
+- The finance manager: It costs $20 a month. Now it takes three hours of the owner's time every week. For two weeks, we can compare the two reports line by line.
+- The engineer: It's one small workflow. It only reads the data, and it never changes an order. If it fails, you get an alert.
+
+**2. Objections** (three of ten)
+| They say | I say |
+|---|---|
+| It's too expensive. | That's a fair point. Do you mean the price, or the time to learn it? … |
+| We tried a tool before. | You're right that a tool can fail. What went wrong the last time? … |
+| Is our data safe? | Good question. It only reads, and the key stays on your server. I'll send you the list of what it can see by Monday. |
+
+**3. My paper before the negotiation**
+Want: $1,200. Walk-away point: $900. BATNA: another shop, at $950, so my real limit is $950.
+To trade: the number of reports, the date, a written review.
+
+**4. Three polite no's**
+- I'm afraid I can't start this week, because I'm finishing another project. What I can do is start on Monday.
+- At that price, I can't do good work. If we take out the second report, the price comes down to $1,000.
+- I understand that it's urgent. I still don't answer messages after 7 PM, unless something is down.
+
+**5. What I heard in the recording** (15 minutes, an AI tool played a hard client)
+I asked four questions, and he asked nine. I made my price lower one time before he asked. I said «That's a fair point» six times, so next time I need two other sentences.
+
+`;
+module.exports = {
+  title: B('مراجعة الأسبوع والاختبار', 'Week review and test'),
+  goal: B('تجهّز عرضاً مقنعاً وصادقاً لخدمة تقدمها، وتجرّبه مع عميل صعب متخيل، ثم تؤدي الاختبار. يُفتح الأسبوع 35 عندما تحصل على 70% أو أكثر.', 'Prepare an honest and persuasive offer for a service, try it with a hard client that somebody plays, and then take the test. Week 35 opens when you score 70% or more.'),
+  review: [
+    B('اليوم 1: قل رأياً بترتيب PREP في أقل من دقيقة.', 'Day 1: give an opinion in the order of PREP, in less than a minute.'),
+    B('اليوم 2: قل فائدة الفكرة نفسها لشخصين مختلفين.', 'Day 2: say the benefit of the same idea for two different people.'),
+    B('اليوم 3: أجب عن اعتراض بأربع خطوات.', 'Day 3: answer an objection in four steps.'),
+    B('اليوم 4: اعرض مقايضة مع If أو provided that.', 'Day 4: offer a trade with If or provided that.'),
+    B('اليوم 5: قل لا، ومعها بديل واحد.', 'Day 5: say no, with one other way.'),
+    B('من الأسبوع 33: اسأل هل يستطيع الجميع أن يقبل بقرار.', 'From week 33: ask if everyone can live with a decision.')
+  ],
+  project: B('**مشروع الأسبوع: ملف الإقناع**. اختر خدمة أتمتة تستطيع أن تنفذها فعلاً، واكتب في `week-34/`:\n1. الفكرة نفسها بترتيب PREP لثلاثة مستمعين: المالك، والمحاسب، والمهندس. الأرقام نفسها في الثلاثة.\n2. عشرة اعتراضات متوقعة مع أجوبتها. في كل جواب جزء تعترف به أو سؤال.\n3. ورقة التفاوض: ما تريده، وحدّك، وبديلك، وثلاثة أشياء تتبادلها.\n4. ثلاث جمل رفض مهذبة، مع بديل لكل منها.\n5. سجّل 15 دقيقة: صديق أو مساعد ذكاء اصطناعي يؤدي دور عميل صعب، وأنت تجيب.\n6. `self-review.md`: كم سؤالاً سألت؟ هل خفضت سعرك قبل أن يُطلب؟ ما الجملة التي كررتها كثيراً؟\n\nلا تخترع أرقاماً ولا آراء عملاء. إن لم يكن عندك دليل بعد، فقل ذلك، واعرض تجربة صغيرة.', '**Week project: a persuasion file**. Choose an automation service that you can really do, and write in `week-34/`:\n1. The same idea in the order of PREP for three listeners: the owner, the finance manager and the engineer. The numbers are the same in all three.\n2. Ten objections that you expect, with answers. Each answer admits something, or asks a question.\n3. Your paper for the negotiation: what you want, your limit, your alternative, and three things to trade.\n4. Three polite ways to say no, each with another way.\n5. Record 15 minutes: a friend or an AI tool plays a hard client, and you answer.\n6. `self-review.md`: how many questions did you ask? Did you make your price lower before they asked? Which sentence did you say too often?\n\nDo not make up numbers or customer reviews. If you have no evidence yet, say so, and offer a small test.'),
+  doneIf: [
+    B('كل رقم في الملف حقيقي، أو مكتوب أنه تقدير.', 'Each number in the file is real, or you say that it is an estimate.'),
+    B('الحجج الثلاث تبدأ من شيء يهم صاحبها.', 'Each of the three arguments starts with something that matters to that person.'),
+    B('حدّك أعلى من بديلك أو يساويه، أو كتبت السبب.', 'Your limit is the same as your alternative or higher, or you wrote why not.'),
+    B('كل رفض معه بديل واحد على الأقل.', 'Each no has at least one other way with it.'),
+    B('التسجيل 15 دقيقة، وفيه ثلاثة اعتراضات على الأقل.', 'The recording is 15 minutes long, with at least three objections.'),
+    B('كتبت شيئين ستغيّرهما في المرة القادمة.', 'You wrote two things that you will change the next time.')
+  ],
+  solution: B(SOL + '**لاحظ**\nفي ورقة التفاوض صحّح الكاتب حدّه: البديل 950، فلا معنى لحد 900. وفي المراجعة أرقام صادقة: سأل أربعة أسئلة فقط، وسأل العميل تسعة.', SOL + '**Notice**\nIn the paper for the negotiation, the writer corrected the limit: the alternative is 950, so a limit of 900 makes no sense. The review has honest numbers: only four questions, and the client asked nine.'),
+  pitfalls: [
+    B('الكلام أكثر من الاستماع. اسأل سؤالين قبل أول حجة.', 'You talk more than you listen. Ask two questions before your first argument.'),
+    B('خفض السعر بسبب الصمت. الصمت ليس رفضاً.', 'You make the price lower because of a silence. Silence is not a no.'),
+    B('حفظ الجمل كلها كنص. احفظ الترتيب، وغيّر الكلمات.', 'You learn all sentences by heart. Learn the order, and change the words.'),
+    B('الرغبة في أن تكسب كل نقاش. أحياناً الاعتراض صحيح، فعدّل فكرتك.', 'You want to win every discussion. Sometimes the objection is right, so change your idea.')
+  ],
+  test: [
+    Q(B('PREP. ماذا بعد الرأي؟', 'In PREP, what comes after the point?'), [B('السبب', 'the reason'), B('الاعتذار عن أخذ وقت الحاضرين', 'an apology for taking their time'), B('السعر', 'the price'), B('التوقيع', 'the signature')], B('الرأي، ثم السبب، ثم المثال، ثم الرأي مرة أخرى.', 'The point, the reason, an example, and the point again.')),
+    Q(B('أيّ دليل أقوى لصاحب متجر؟', 'Which evidence is strongest for a shop owner?'), ['a test in their own shop last week', 'an article about big companies in another country', 'your opinion', 'an adjective'], B('كلما كان الدليل أقرب إلى حالته، صار رفضه أصعب عليه.', 'The closer it is to their own case, the harder it is to doubt.')),
+    Q(B('We have strong ___ for this.', 'We have strong ___ for this.'), ['evidence', 'evidences', 'an evidence', 'evident'], B('evidence كلمة لا تُجمع، ولا تأخذ an قبلها.', 'evidence has no plural, and takes no an before it.')),
+    Q(B('They persuaded us ___ longer.', 'They persuaded us ___ longer.'), ['to wait', 'that we waiting', 'wait', 'for wait'], B('بعد persuade يأتي الشخص، ثم to والفعل في صورته الأصلية.', 'It is persuade, the person, and to with the base verb.')),
+    Q(B('A big company uses it, so we should too. اسأل:', 'A big company uses it, so we should too. What do you ask?'), ['Are we like that company?', 'How big is their office, and where is it?', 'Why not two tools?', 'Who is the boss there?'], B('ما يناسب شركة كبيرة قد لا يناسب فريقاً من ثلاثة.', 'What is right for them may not be right for a team of three.')),
+    Q(B('أيّ جملة benefit للموظفة؟', 'Which one is a benefit for the support agent?'), ['You get fewer angry calls.', 'The queue has a limit of 10,000 messages.', 'It is written in Go.', 'It has an API.'], B('تقول ما يتغير في يومها هي، لا ما في النظام.', 'It says what changes in her day, and not in the system.')),
+    Q(B('This way takes ___ time and gives ___ errors.', 'This way takes ___ time and gives ___ errors.'), ['less / fewer', 'fewer / less', 'less / less', 'fewer / fewer'], B('الوقت لا يُعدّ فنقول less، والأخطاء تُعدّ فنقول fewer.', 'You cannot count time, but you can count errors.')),
+    Q(B('___ worries you most?', '___ worries you most?'), ['What', 'What does', 'What do', 'What is'], B('What هي الفاعل هنا، فيأتي الفعل بعدها مباشرة.', 'What is the subject here, so the verb comes right after it.')),
+    Q(B('buy-in نحصل عليه حين:', 'When do we get buy-in?'), [B('يشارك الناس في بناء الخطة', 'when people help to build the plan'), B('يوقّع الجميع على ورقة لم يقرؤوها', 'when all sign a paper that they did not read'), B('ندفع لهم', 'when we pay them'), B('نفاجئهم بها', 'when we surprise them')], B('من يرى فكرته في الخطة يعمل على نجاحها معك.', 'People who see their idea in the plan work for it.')),
+    Q(B('أول رد على: It will be too slow.', 'What is the first answer to: It will be too slow.?'), ['Fair point. Slow for whom?', 'No, it will not, because I tested it many times.', 'You always say that.', 'So what?'], B('نقرّ بالكلام، ثم نسأل لنفهم، قبل أيّ دليل.', 'You acknowledge it and ask, before any evidence.')),
+    Q(B('___ being expensive, it sells well.', '___ being expensive, it sells well.'), ['Despite', 'Although', 'However', 'Because'], B('بعدها فعل مع ing وليس جملة كاملة، فنستعمل Despite.', 'It comes before ing with no subject, so it is Despite.')),
+    Q(B('أيّ جملة صحيحة؟', 'Which sentence is right?'), ['Although it is new, it is stable.', 'Although it is new, but it is stable.', 'Despite it is new, it is stable.', 'Although new it but stable.'], B('although تكفي وحدها، فلا نضيف but في الجملة نفسها.', 'although is enough, so there is no but in the same sentence.')),
+    Q(B('Don’t worry! لا تطمئن أحداً. الأفضل:', 'Don’t worry! does not reassure people. What is better?'), ['We can go back in five minutes.', 'Really, please, you must not worry about it at all!', 'Nothing can go wrong.', 'It is nothing.'], B('الحقيقة التي تحمي الشخص أقوى من أن نطلب منه أن يهدأ.', 'A fact that protects the person is stronger than a request.')),
+    Q(B('لا تعرف الجواب. تقول:', 'You do not know the answer. You say:'), ["I'll find out and tell you by Thursday.", 'Yes, sure, of course it can do that, no problem.', 'Why do you ask?', 'Ask somebody else.'], B('موعد واضح، ثم وفاء به، يبنيان الثقة مع العميل.', 'A clear date, and keeping it, build trust with a client.')),
+    Q(B('عندك عرض بـ $950. حدّك الأدنى المعقول:', 'You have another offer of $950. What limit makes sense?'), ['$950', '$500', '$0', '$700'], B('لا معنى لأن تقبل أقل مما يعطيك بديلك الجاهز الآن.', 'It makes no sense to take less than your alternative gives you.')),
+    Q(B('العميل بدأ برقم منخفض جداً. تقول:', 'The client starts with a very low number. You say:'), ['How did you get to that number?', 'OK, then let us start from there and go up slowly.', 'That is an insult!', 'Deal!'], B('السؤال يكشف كيف فكّر، ولا يجعل رقمه مركز الحديث.', 'The question shows how they think, and does not start from it.')),
+    Q(B('We could finish early, provided that you ___ today.', 'We could finish early, provided that you ___ today.'), ['decide', 'will decide', 'decided to', 'deciding'], B('كلمات الشرط بعدها مضارع، ولو كان المعنى للمستقبل.', 'After a word for a condition comes the present.')),
+    Q(B('أيّ تنازل ذكي؟', 'Which concession is smart?'), [B('يكلفك قليلاً ويفيدهم كثيراً', 'one that costs you little and helps them a lot'), B('أكبر خصم ممكن في أول دقيقة من المكالمة', 'the biggest discount in the first minute'), B('العمل مجاناً', 'to work for free'), B('لا شيء أبداً', 'never anything')], B('مثل تدريب بالفيديو: ساعة منك، وفائدة كبيرة لهم.', 'A video for training, for example: an hour of work for you.')),
+    Q(B('What happens on 1 February? لماذا تسأل؟', 'Why do you ask: What happens on 1 February?'), [B('لأعرف السبب خلف الموعد', 'to know the reason behind the date'), B('لأثبت لهم أن الموعد غير مهم إطلاقاً', 'to show them that the date does not matter'), B('لأعرف حالة الطقس', 'to know the weather'), B('لأكسب وقتاً', 'to win time')], B('قد يحتاج الموعد إلى جزء واحد من العمل، لا إلى كله.', 'Maybe only one part of the work is needed by then.')),
+    Q(B('أيّ رفض معه بديل؟', 'Which no comes with another way?'), ["I can't today. What I can do is call you at 9.", 'I am afraid that it is not possible, and that is all.', 'No way.', 'Maybe later, who knows.'], B('What I can do is تنقل الحديث من المنع إلى الممكن.', 'What I can do is moves the talk to what is possible.')),
+    Q(B('Can I push back on that? السؤال معناه:', 'Can I push back on that? The question means:'), [B('هل لي أن أعترض بأدب؟', 'may I politely disagree?'), B('هل أدفع الطاولة إلى آخر الغرفة؟', 'may I move the table to the back?'), B('هل أؤجل الاجتماع؟', 'may I move the meeting?'), B('هل أرد المال؟', 'may I give the money back?')], B('طلب إذن قبل الاعتراض، فيصير الكلام أسهل على السامع.', 'You ask first, and so it is easier to hear.')),
+    Q(B('It should work, ___ the data is clean.', 'It should work, ___ the data is clean.'), ['assuming', 'despite', 'however', 'although of'], B('الوعد هنا يعتمد على شرط، ونقوله بصوت عالٍ.', 'The promise depends on a condition, and you say it aloud.')),
+    Q(B('رسالة عن تأخير. أين الخبر؟', 'It is a message about a delay. Where is the news?'), [B('في أول جملة', 'in the first sentence'), B('بعد قصة قصيرة وسؤال عن حال العائلة', 'after a short story and a question about the family'), B('في المرفق', 'in the attached file'), B('لا نكتبه', 'we do not write it')], B('القارئ قد لا يصل إلى السطر العاشر، والخبر يهمه الآن.', 'The reader may not get to line ten, and the news matters now.')),
+    Q(B('من الأسبوع 33: Let’s go with it, and I’ll do my part. قالها من:', 'From week 33: Let’s go with it, and I’ll do my part. Who says it?'), [B('من خالف القرار ثم التزم به', 'a person who disagreed, and now commits'), B('من لم يسمع ما قيل في الاجتماع', 'a person who did not hear anything'), B('من يستقيل', 'a person who leaves the job'), B('كاتب المحضر', 'the note-taker')], B('هذا disagree and commit: خالف بصوته، ثم نفّذ بصدق.', 'It is disagree and commit: first the opinion, then the work.')),
+    Q(B('من الأسبوع 33: I suggest ___ with one shop.', 'From week 33: I suggest ___ with one shop.'), ['starting', 'to start', 'you to start', 'start to'], B('suggest و recommend: كلتاهما تأخذ ing أو that.', 'suggest and recommend both come with ing or that.')),
+    Q(B('من الأسبوع 33: أيّ outcome؟', 'From week 33: which one is an outcome?'), ['We will have chosen a price.', 'We will talk about the price and some other things.', 'Price', 'A meeting on price'], B('نعرف في نهاية الاجتماع بوضوح هل وصلنا إليه أم لا.', 'At the end, you know if you got there or not.')),
+    Q(B('من الأسبوع 32: بلا لوم:', 'From week 32: which one is blameless?'), ['The alert was not set up for this case.', 'Sara did not set up the alert, as usual.', 'Someone was lazy.', 'It is his fault.'], B('تصف ما ينقص في النظام، ولا تذكر من نسيه.', 'It says what is missing, and not who forgot it.')),
+    Q(B('من الأسبوع 31: خاتمة مقال جيدة تطلب:', 'From week 31: a good end of an article asks for:'), [B('شيئاً واحداً', 'one thing'), B('الاشتراك والمشاركة والتعليق والتحميل معاً', 'a follow, a share, a comment and a download'), B('المال', 'money'), B('لا شيء أبداً', 'never anything')], B('الطلب الواحد الواضح يُنفَّذ، والطلبات الأربعة تُهمل.', 'One clear request gets done. Four are ignored.')),
+    Q(B('من الأسبوع 29: في مقترح، تذكر ثمن الحل:', 'From week 29: in a proposal, you give the cost of the solution:'), [B('دائماً، ومعه الفائدة', 'always, next to the benefit'), B('فقط إن سأل المدير عنه أكثر من مرة', 'only if the manager asks more than one time'), B('بخط صغير', 'in small letters'), B('بعد الموافقة', 'after they say yes')], B('إخفاء الثمن يهدم الثقة حين يكتشفه القارئ بنفسه.', 'If you hide it, you lose trust when the reader finds it.')),
+    Q(B('من الأسبوع 27: دراسة على ثمانية أشخاص. تقول:', 'From week 27: a study had eight people. You say:'), ['It suggests that the idea may help.', 'It proves that the idea works for all people.', 'It is a fact.', 'Science has spoken.'], B('العدد صغير، فالحذر في الكلام جزء من الصدق.', 'The number is small, and to be careful is to be honest.')),
+    Q(B('من الأسبوع 16: We need it ___ Friday. (لا بعده)', 'From week 16: We need it ___ Friday. (and not later)'), ['by', 'until', 'since', 'during'], B('by للموعد النهائي، و until لشيء مستمر حتى وقت.', 'by is for a deadline, and until is for what goes on up to a time.')),
+    Q(B('This offer ends today! والعرض لا ينتهي. هذا:', 'This offer ends today! But it does not end. This is:'), [B('خداع يهدم الثقة', 'a trick that hurts trust'), B('أسلوب إقناع ممتاز يستعمله الجميع اليوم', 'a great way to persuade that all people use'), B('مقايضة', 'a trade'), B('BATNA', 'a BATNA')], B('العجلة الكاذبة قد تبيع مرة، ثم يذهب العميل بعدها.', 'False hurry can sell one time, and then the client leaves.')),
+    T(B('أكمل بكلمة واحدة: I’d ___ starting with one shop. (أوصي)', 'Complete with one word: I’d ___ starting with one shop. (I think it is a good choice)'), ['recommend', 'suggest', 'propose', 'advise'], B('recommend ثم ing: توصية بلا ضغط على السامع.', 'recommend with ing gives advice without pressure.')),
+    T(B('أكمل بكلمة واحدة: I understand your ___ about the cost.', 'Complete with one word: I understand your ___ about the cost.'), ['concern', 'worry', 'concerns', 'worries'], B('concern about: قلق من شيء، وهي أهدأ من كلمة problem.', 'concern about is a calmer way to say worry or problem.')),
+    T(B('أكمل بكلمة واحدة: That’s a ___ point. (معقول)', 'Complete with one word: That’s a ___ point. (honest and right)'), ['fair', 'good', 'valid'], B('That’s a fair point: سمعتك، وكلامك له سبب معقول.', 'That’s a fair point: I heard you, and you have a reason.')),
+    T(B('أكمل بكلمة واحدة: If we take ___ the video, the price comes down.', 'Complete with one word: If we take ___ the video, the price comes down.'), ['out', 'away', 'off'], B('take out هنا تعني نحذف جزءاً من نطاق العمل.', 'Here take out is to remove a part of the scope.')),
+    T(B('أكمل بكلمة واحدة: So, to ___ : $1,000, ready by 1 March. (أؤكد)', 'Complete with one word: So, to ___ : $1,000, ready by 1 March. (make sure that we agree)'), ['confirm', 'recap', 'summarize', 'summarise'], B('To confirm: نعيد كل الأرقام قبل أن تنتهي المكالمة.', 'To confirm: you say all numbers again before the call ends.')),
+    T(B('أكمل بكلمة واحدة: I’m ___ I can’t do it this week.', 'Complete with one word: I’m ___ I can’t do it this week.'), ['afraid', 'sorry'], B('I’m afraid هنا للتلطيف قبل خبر لا يسر السامع.', 'Here I’m afraid makes the bad news softer.')),
+    T(B('من الأسبوع 33. أكمل بكلمة واحدة: It’s not perfect, but I can live ___ it.', 'From week 33. Complete with one word: It’s not perfect, but I can live ___ it.'), ['with'], B('live with it: أقبل به، وإن لم يكن خياري الأول.', 'live with it is to accept it, even if it is not your first choice.')),
+    O(B('رتّب حسب PREP:', 'Put them in the order of PREP:'), ['I think we should test the backup.', 'The reason is that nobody has ever opened it.', 'For example, last year a shop found out that its file was empty.', "So I'd recommend a test this week."], B('الرأي، ثم السبب، ثم مثال، ثم الرأي مع خطوة واضحة.', 'The point, the reason, an example, and the point with a clear step.')),
+    O(B('رتّب الرد على اعتراض:', 'Put the answer to an objection in order:'), ["That's a fair point.", 'Do you mean the price, or the time?', 'In our test, it took two hours.', 'Does that help?'], B('أقرّ، ثم اسأل، ثم أجب بدليل، ثم تأكد من السامع.', 'Acknowledge, ask, answer with evidence, and check.')),
+    O(B('رتّب الجملة:', 'Put the sentence in order:'), ['We could do', 'Friday,', 'provided that', 'you send the data', 'today.'], B('العرض، ثم الموعد، ثم الشرط، ثم ما نحتاجه منهم.', 'The offer, the date, the condition, and what you need from them.'))
+  ]
+};
