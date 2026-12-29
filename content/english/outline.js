@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'english',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36],
  months: [
   { n: 1, level: 'A2', title: { ar: 'أساسيات الجملة والأخطاء', en: 'Sentence basics and errors' } },
   { n: 2, level: 'A2 → B1', title: { ar: 'التوثيق ولغة الكود', en: 'Docs and the language of code' } },
@@ -53,8 +53,8 @@ JOURNEY.outline({
   { ar: 'تقارير الأعطال ومشروع الشهر', en: 'Incident reports and the month project' },
   { ar: 'إدارة الاجتماعات', en: 'Running meetings' },
   { ar: 'الإقناع والرد على الاعتراضات', en: 'Persuasion and answering objections' },
-  { ar: 'الملاحظات والتوجيه', en: 'Giving feedback and mentoring' },
-  { ar: 'المحاضرات والعروض الكبيرة ومشروع الشهر', en: 'Talks, big presentations and the month project' },
+  { ar: 'الملاحظات والإرشاد', en: 'Feedback and mentoring' },
+  { ar: 'العرض الكبير وختام الشهر التاسع', en: 'The big talk, and the close of month 9' },
   { ar: 'مكالمات المبيعات والاكتشاف', en: 'Sales calls and discovery' },
   { ar: 'لغة العقود ونطاق العمل', en: 'The language of contracts and scope' },
   { ar: 'التسعير والفواتير والتفاوض', en: 'Pricing, invoices and negotiation' },
