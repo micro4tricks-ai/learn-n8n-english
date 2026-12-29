@@ -23,11 +23,15 @@
           });
         }catch(err){}
         postMessage({ started: true });
+        // Every run is a new program: the libraries stay loaded, so put back what the run before may have changed (folder, chart style, open figures).
+        try{
+          p.runPython('import os, sys\nos.environ.setdefault("MPLBACKEND", "Agg")\nos.chdir(os.path.expanduser("~"))\n' +
+            'if "matplotlib.pyplot" in sys.modules:\n    import matplotlib\n    matplotlib.rcdefaults()\n    sys.modules["matplotlib.pyplot"].close("all")');
+        }catch(err){}
         var before = stamps(p);
         p.setStdout({ batched: function(s){ out.push(s); } });
         p.setStderr({ batched: function(s){ out.push(s); } });
         p.setStdin({ stdin: function(){ return lines.length ? lines.shift() : undefined; } });
-        try{ p.runPython('import os\nos.environ.setdefault("MPLBACKEND", "Agg")'); }catch(err){}
         function images(){
           var after = stamps(p), list = [];
           Object.keys(after).forEach(function(f){
