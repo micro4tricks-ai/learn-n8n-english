@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 19: Data analysis with pandas · Python for automation and the web</title>
-<meta name="description" content="Analyse large tables with pandas in a few lines: read and inspect, filter and sort, clean missing values, wrong types and duplicates, group and pivot, merge tables, and export Excel and JSON — instead of dozens of lines of loops.">
+<meta name="description" content="Take a dirty table of thousands of rows, understand it, clean it, sum it up, and hand over a correct report in which you can defend every number.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w19.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w19.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w19.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w19.html">
 <meta property="og:title" content="Week 19: Data analysis with pandas · Python for automation and the web">
-<meta property="og:description" content="Analyse large tables with pandas in a few lines: read and inspect, filter and sort, clean missing values, wrong types and duplicates, group and pivot, merge tables, and export Excel and JSON — instead of dozens of lines of loops.">
+<meta property="og:description" content="Take a dirty table of thousands of rows, understand it, clean it, sum it up, and hand over a correct report in which you can defend every number.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w19.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w19.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 19: Data analysis with pandas</h1>
-<p>Analyse large tables with pandas in a few lines: read and inspect, filter and sort, clean missing values, wrong types and duplicates, group and pivot, merge tables, and export Excel and JSON — instead of dozens of lines of loops.</p>
+<p>Take a dirty table of thousands of rows, understand it, clean it, sum it up, and hand over a correct report in which you can defend every number.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=19">Start this week in the app</a></p>
-<section><h2>Day 1: DataFrame and Series</h2><p>Read a CSV into a DataFrame, inspect it (head, info, describe), and select columns and rows with loc and iloc.</p><ul><li>A first DataFrame</li><li>Inspect before analysing</li><li>loc and iloc</li></ul></section>
-<section><h2>Day 2: Filtering, sorting and new columns</h2><p>Filter with conditions (masks, isin, between, query), sort, build new columns with assign, map and where, and use .str for text and .dt for dates.</p><ul><li>Filtering</li><li>Sorting and the largest</li><li>New columns, text and dates</li></ul></section>
-<section><h2>Day 3: Cleaning data</h2><p>Find and handle missing values, fix types (numbers, text and dates) with coerce, remove duplicates, clean text and column names, and spot outliers.</p><ul><li>Missing values</li><li>Wrong types</li><li>Duplicates, text and outliers</li></ul></section>
-<section><h2>Day 4: Grouping and pivots</h2><p>Group with groupby and agg using several calculations, build pivot tables like Excel, summarise by month with resample, and compute shares and running totals.</p><ul><li>groupby and agg</li><li>pivot_table</li><li>By month, shares and running totals</li></ul></section>
-<section><h2>Day 5: Merging and exporting</h2><p>Merge tables with merge (like JOIN) and stack them with concat, export CSV, multi-sheet Excel and JSON for dashboards, and write fast pandas.</p><ul><li>merge and concat</li><li>Exporting</li><li>Fast pandas</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Analyse a real dataset with pandas from start to finish, and pass the test.</p></section>
+<section><h2>Day 1: A table in one variable</h2><p>You read a file into a <code>DataFrame</code>, look at it before you believe it, choose columns and rows of it, and count on a whole column in one line.</p><ul><li>When is it pandas?</li><li>Look before you count</li><li>Columns: names and counting</li><li>A row and a cell: <code>loc</code> and <code>iloc</code></li><li>Reading files as they are in real life</li></ul></section>
+<section><h2>Day 2: Ask the table</h2><p>You filter with conditions put together, sort, add columns from conditions, texts and dates, and write all of it as a chain that others can read.</p><ul><li>Filtering: a column of <code>True</code> and <code>False</code></li><li>Sorting and the top</li><li>A new column from a condition</li><li>Text columns with <code>.str</code>, and dates with <code>.dt</code></li><li>A chain that you read from top to bottom</li></ul></section>
+<section><h2>Day 3: Cleaning the data</h2><p>You turn messy text columns into numbers and dates, decide what to do with the missing, the repeated and the strange, and write down all that you did.</p><ul><li>What is missing: drop, fill or leave?</li><li>From text to number and date</li><li>Repeated rows: which kind of repeat?</li><li>One name in five spellings</li><li>Strange values, and a cleaning function with a log</li></ul></section>
+<section><h2>Day 4: Grouping, pivot tables and time</h2><p>You sum up thousands of rows by any side: city, product or month. You compare periods, and know when a mean and a percentage lie.</p><ul><li><code>groupby</code>: split, count, put together</li><li>The number of the group next to each row: <code>transform</code></li><li>The pivot table</li><li>Time: months, weeks and comparing</li><li>Right numbers that say something wrong</li></ul></section>
+<section><h2>Day 5: More than one table, and handing over</h2><p>You join tables without losing or doubling rows, put the files of many months together, and hand over the result in the shape that its reader needs.</p><ul><li><code>merge</code>: the <code>JOIN</code> that you know</li><li>Who found no match?</li><li><code>concat</code>: many files in one table</li><li>Handing over: to whom, and in which shape?</li><li>Speed and memory</li></ul></section>
+<section><h2>Day 6: Review, project and test</h2><p>Take a year of sales in twelve dirty files, and make a report out of it that agrees with the truth. Then test yourself on the whole week.</p></section>
 <nav><a href="w18.html">Previous week</a> <a href="w20.html">Next week</a></nav>
 </main>
 </body>
