@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 8: الأخطاء والـ Debugging والـ Logging · بايثون للأتمتة والويب</title>
-<meta name="description" content="تلتقط الأخطاء المتوقعة بـ try/except بدون أن تخفي الخطأ الحقيقي، وتُطلق أخطاء واضحة بـ raise، وتجد أي bug بالـ debugger، وتسجّل ما يفعله سكربتك بـ logging — حتى يعمل السكربت وحده ليلاً وأنت مطمئن.">
+<title>الأسبوع 8: الأخطاء والتصحيح والسجلات · بايثون للأتمتة والويب</title>
+<meta name="description" content="تمسك الأخطاء المتوقعة دون أن تخفي الحقيقية، وتجد أي خطأ بطريقة، وتسجل ما يفعله برنامجك، حتى يعمل وحده ليلاً وتنام مطمئناً.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w08.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
-<meta property="og:title" content="الأسبوع 8: الأخطاء والـ Debugging والـ Logging · بايثون للأتمتة والويب">
-<meta property="og:description" content="تلتقط الأخطاء المتوقعة بـ try/except بدون أن تخفي الخطأ الحقيقي، وتُطلق أخطاء واضحة بـ raise، وتجد أي bug بالـ debugger، وتسجّل ما يفعله سكربتك بـ logging — حتى يعمل السكربت وحده ليلاً وأنت مطمئن.">
+<meta property="og:title" content="الأسبوع 8: الأخطاء والتصحيح والسجلات · بايثون للأتمتة والويب">
+<meta property="og:description" content="تمسك الأخطاء المتوقعة دون أن تخفي الحقيقية، وتجد أي خطأ بطريقة، وتسجل ما يفعله برنامجك، حتى يعمل وحده ليلاً وتنام مطمئناً.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w08.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 8: الأخطاء والـ Debugging والـ Logging</h1>
-<p>تلتقط الأخطاء المتوقعة بـ try/except بدون أن تخفي الخطأ الحقيقي، وتُطلق أخطاء واضحة بـ raise، وتجد أي bug بالـ debugger، وتسجّل ما يفعله سكربتك بـ logging — حتى يعمل السكربت وحده ليلاً وأنت مطمئن.</p>
+<h1>الأسبوع 8: الأخطاء والتصحيح والسجلات</h1>
+<p>تمسك الأخطاء المتوقعة دون أن تخفي الحقيقية، وتجد أي خطأ بطريقة، وتسجل ما يفعله برنامجك، حتى يعمل وحده ليلاً وتنام مطمئناً.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=8">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: try وexcept</h2><p>تلتقط أخطاء معيّنة وتتعامل معها، وتستخدم else وfinally، ولا تلتقط كل شيء بشكل أعمى.</p><ul><li>التقط الخطأ الذي تتوقعه</li><li>أكثر من except، وelse وfinally</li><li>لا تلتقط كل شيء</li><li>raise from: احتفظ بالسبب الأصلي</li></ul></section>
-<section><h2>اليوم 2: raise وأخطاؤك أنت</h2><p>تُطلق أخطاء واضحة من دوالك بـ raise، وتنشئ نوع خطأ خاصاً بك، وتربط الأخطاء ببعضها، وتختار بين «اسأل أولاً» و«جرّب وتصرّف».</p><ul><li>raise برسالة واضحة</li><li>نوع خطأ خاص بك</li><li>raise from، وEAFP مقابل LBYL</li><li>افشل مبكراً: تحقق من المدخلات</li></ul></section>
-<section><h2>اليوم 3: الـ Debugging: تجد الخطأ</h2><p>تجد أي bug بطريقة منظمة: تقرأ الـ traceback، وتصغّر المشكلة، وتستخدم print بذكاء، وbreakpoint()، وdebugger الخاص بـ VS Code.</p><ul><li>طريقة لا تخمين</li><li>print بذكاء و<code>{x=}</code></li><li>breakpoint() والـ debugger</li><li>أصغر مثال يعيد إنتاج المشكلة</li></ul></section>
-<section><h2>اليوم 4: الـ Logging بدل print</h2><p>تسجّل ما يفعله سكربتك بمستويات (DEBUG وINFO وWARNING وERROR)، في التيرمنال وفي ملف، مع الوقت والمكان، وتسجّل الأخطاء كاملة.</p><ul><li>لماذا logging؟</li><li>المستويات</li><li>ملف لوج والأخطاء كاملة</li><li>شكل السجل وملف دوّار</li></ul></section>
-<section><h2>اليوم 5: سكربتات متينة</h2><p>تكتب سكربت أتمتة يتحمل الفشل: يعيد المحاولة بانتظار متزايد، وينظّف بعده بـ with، ويخرج بالكود الصحيح، ويتعامل مع Ctrl+C بلطف.</p><ul><li>إعادة المحاولة بانتظار متزايد</li><li>with: نظّف بعدك دائماً</li><li>كود الخروج وCtrl+C</li><li>سكربت متين: حالة الخروج وإعادة المحاولة</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تحوّل مشروعاً إلى سكربت يعمل وحده بدون أن يفشل ويسجّل كل شيء، وتجتاز الاختبار فيُفتح امتحان الشهر.</p></section>
+<section><h2>اليوم 1: <code>try</code> و<code>except</code>: الخطأ المتوقع</h2><p>تمسك الخطأ الذي تتوقعه وتكمل العمل، وتعرف متى تستعمل <code>else</code> و<code>finally</code>، ولا تخفي خطأً حقيقياً في كودك أبداً.</p><ul><li>خطأ واحد يوقف كل شيء</li><li>ضع أقل كود ممكن داخل <code>try</code></li><li><code>finally</code>: يعمل في كل الحالات</li><li>لا تمسك كل شيء</li><li>أنواع الأخطاء عائلات</li></ul></section>
+<section><h2>اليوم 2: <code>raise</code> وأخطاؤك أنت</h2><p>ترفع خطأً واضحاً حين لا تستطيع دالتك أن تعمل، وتصنع نوع خطأ باسم مشكلتك، وتحفظ السبب الأصلي، وتكتب رسالة تحل المشكلة.</p><ul><li>ارفع الخطأ ولا تطبعه</li><li>الرسالة الجيدة</li><li>نوع خطأ يحمل اسم مشكلتك</li><li><code>raise ... from e</code>: لا تفقد السبب</li><li>اسأل أولاً، أم جرّب؟</li></ul></section>
+<section><h2>اليوم 3: اصطياد الخطأ بطريقة</h2><p>تتبع خمس خطوات بدلاً من التخمين، وتصغّر المشكلة، وتوقف البرنامج في المنتصف لترى القيم، وتعرف أكثر الأخطاء التي لا تظهر لها رسالة.</p><ul><li>خمس خطوات</li><li>اطبع القيمة ونوعها</li><li>اقسم المشكلة نصفين</li><li>أوقف البرنامج وانظر داخله</li><li>أخطاء لا رسالة لها</li></ul></section>
+<section><h2>اليوم 4: السجل: برنامج يحكي ما فعل</h2><p>تستبدل <code>print</code> بسجل فيه الوقت والمستوى، وتكتبه في ملف، وتحفظ قصة الخطأ كاملة، ولا تكتب فيه سراً.</p><ul><li>لماذا لا تكفي <code>print</code>؟</li><li>خمسة مستويات</li><li>سجل باسم كل وحدة، وفي ملف</li><li>سجّل الخطأ بقصته كاملة</li><li>ما يُكتب وما لا يُكتب</li></ul></section>
+<section><h2>اليوم 5: برنامج يعمل وحده ليلاً</h2><p>تعيد المحاولة عند الخطأ المؤقت بحدود، وتنظف وراءك دائماً، وتخبر من شغّلك بالنتيجة، وتستطيع أن تعيد التشغيل دون أن تكرر العمل.</p><ul><li>مؤقت أم دائم؟</li><li><code>with</code>: نظّف حتى لو حدث خطأ</li><li>رقم الخروج: كيف يعرف غيرك أنك فشلت؟</li><li><code>Ctrl+C</code> بأدب</li><li>أعد التشغيل دون أن تكرر العمل</li></ul></section>
+<section><h2>اليوم 6: مشروع الشهر واختبار الأسبوع</h2><p>تبني مهمة ليلية تعالج طلبات فيها أخطاء، ولا تتوقف، وتسجل كل شيء، وتعطي تقريراً ورقم خروج، ثم تختبر نفسك.</p></section>
 <nav><a href="w07.html">الأسبوع السابق</a> <a href="w09.html">الأسبوع التالي</a></nav>
 </main>
 </body>

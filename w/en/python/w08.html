@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 8: Errors, debugging and logging · Python for automation and the web</title>
-<meta name="description" content="Catch expected errors with try/except without hiding real bugs, raise clear errors, find any bug with the debugger, and record what your script does with logging — so a script can run alone at night while you sleep easy.">
+<meta name="description" content="Catch the errors you expect without hiding real ones, find any bug with a method, and record what your program does, so that it runs alone at night while you sleep easy.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w08.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w08.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w08.html">
 <meta property="og:title" content="Week 8: Errors, debugging and logging · Python for automation and the web">
-<meta property="og:description" content="Catch expected errors with try/except without hiding real bugs, raise clear errors, find any bug with the debugger, and record what your script does with logging — so a script can run alone at night while you sleep easy.">
+<meta property="og:description" content="Catch the errors you expect without hiding real ones, find any bug with a method, and record what your program does, so that it runs alone at night while you sleep easy.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w08.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w08.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 8: Errors, debugging and logging</h1>
-<p>Catch expected errors with try/except without hiding real bugs, raise clear errors, find any bug with the debugger, and record what your script does with logging — so a script can run alone at night while you sleep easy.</p>
+<p>Catch the errors you expect without hiding real ones, find any bug with a method, and record what your program does, so that it runs alone at night while you sleep easy.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=8">Start this week in the app</a></p>
-<section><h2>Day 1: try and except</h2><p>Catch specific errors and handle them, use else and finally, and never catch everything blindly.</p><ul><li>Catch the error you expect</li><li>Several excepts, else and finally</li><li>Do not catch everything</li><li>raise from: keep the original cause</li></ul></section>
-<section><h2>Day 2: raise and your own errors</h2><p>Raise clear errors from your functions, define your own error type, chain errors, and choose between «look before you leap» and «try and handle».</p><ul><li>raise with a clear message</li><li>Your own error type</li><li>raise from, and EAFP versus LBYL</li><li>Fail fast: check inputs early</li></ul></section>
-<section><h2>Day 3: Debugging: finding the bug</h2><p>Find any bug methodically: read the traceback, shrink the problem, use print wisely, breakpoint(), and the VS Code debugger.</p><ul><li>A method, not guessing</li><li>Smart printing and <code>{x=}</code></li><li>breakpoint() and the debugger</li><li>The smallest example that shows the bug</li></ul></section>
-<section><h2>Day 4: Logging instead of print</h2><p>Record what your script does with levels (DEBUG, INFO, WARNING, ERROR), in the terminal and in a file, with the time and place, and log errors in full.</p><ul><li>Why logging?</li><li>The levels</li><li>A log file and full errors</li><li>Log format and a rotating file</li></ul></section>
-<section><h2>Day 5: Robust scripts</h2><p>Write an automation script that survives failure: retries with growing waits, cleans up with with, exits with the right code, and handles Ctrl+C politely.</p><ul><li>Retries with exponential backoff</li><li>with: always clean up</li><li>Exit codes and Ctrl+C</li><li>A robust script: exit status and retries</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Turn a project into a script that runs alone without crashing and logs everything, pass the test, and open the month exam.</p></section>
+<section><h2>Day 1: <code>try</code> and <code>except</code>: the error you expect</h2><p>Catch the error you expect and carry on, know when to use <code>else</code> and <code>finally</code>, and never hide a real mistake in your code.</p><ul><li>One error stops everything</li><li>Put as little as possible inside <code>try</code></li><li><code>finally</code>: it runs in every case</li><li>Do not catch everything</li><li>Error types are families</li></ul></section>
+<section><h2>Day 2: <code>raise</code> and errors of your own</h2><p>Raise a clear error when your function cannot do its work, make an error type named after your problem, keep the original cause, and write messages that solve the problem.</p><ul><li>Raise the error, do not print it</li><li>A good message</li><li>An error type with the name of your problem</li><li><code>raise ... from e</code>: do not lose the cause</li><li>Ask first, or try?</li></ul></section>
+<section><h2>Day 3: Hunting a bug with a method</h2><p>Follow five steps in place of guessing, make the problem smaller, stop the program halfway to see the values, and know the most common mistakes that show no message.</p><ul><li>Five steps</li><li>Print the value and its type</li><li>Cut the problem in half</li><li>Stop the program and look inside</li><li>Bugs with no message</li></ul></section>
+<section><h2>Day 4: The log: a program that tells what it did</h2><p>Replace <code>print</code> with a log that has the time and the level, write it to a file, keep the full story of an error, and never write a secret in it.</p><ul><li>Why is <code>print</code> not enough?</li><li>Five levels</li><li>A logger named after each module, and a file</li><li>Record an error with its whole story</li><li>What goes in and what does not</li></ul></section>
+<section><h2>Day 5: A program that runs alone at night</h2><p>Retry a temporary error within limits, always clean up behind you, tell whoever ran you the result, and be able to run again without repeating the work.</p><ul><li>Temporary or permanent?</li><li><code>with</code>: clean up even when there is an error</li><li>The exit code: how do others know you failed?</li><li><code>Ctrl+C</code>, politely</li><li>Run again without repeating the work</li></ul></section>
+<section><h2>Day 6: The month project and weekly test</h2><p>Build a night job that handles orders with mistakes in them, does not stop, records everything and gives a report and an exit code, then test yourself.</p></section>
 <nav><a href="w07.html">Previous week</a> <a href="w09.html">Next week</a></nav>
 </main>
 </body>
