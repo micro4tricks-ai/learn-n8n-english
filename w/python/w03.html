@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 3: الشروط والتكرار · بايثون للأتمتة والويب</title>
-<meta name="description" content="تجعل برنامجك يتخذ قرارات بـ if وelif وelse، ويكرّر العمل بـ while وfor وrange، وتتحكم في التكرار بـ break وcontinue — هذا قلب أي أتمتة.">
+<meta name="description" content="تجعل البرنامج يقرر ويكرر: شروط مرتبة، وحلقات لا تعلق، وفحص لما يكتبه المستخدم، ثم برنامج كامل بقائمة أوامر.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w03.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <meta property="og:title" content="الأسبوع 3: الشروط والتكرار · بايثون للأتمتة والويب">
-<meta property="og:description" content="تجعل برنامجك يتخذ قرارات بـ if وelif وelse، ويكرّر العمل بـ while وfor وrange، وتتحكم في التكرار بـ break وcontinue — هذا قلب أي أتمتة.">
+<meta property="og:description" content="تجعل البرنامج يقرر ويكرر: شروط مرتبة، وحلقات لا تعلق، وفحص لما يكتبه المستخدم، ثم برنامج كامل بقائمة أوامر.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w03.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w03.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 3: الشروط والتكرار</h1>
-<p>تجعل برنامجك يتخذ قرارات بـ if وelif وelse، ويكرّر العمل بـ while وfor وrange، وتتحكم في التكرار بـ break وcontinue — هذا قلب أي أتمتة.</p>
+<p>تجعل البرنامج يقرر ويكرر: شروط مرتبة، وحلقات لا تعلق، وفحص لما يكتبه المستخدم، ثم برنامج كامل بقائمة أوامر.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=3">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: if وelif وelse</h2><p>تكتب شروطاً بفروع، وتفهم المسافة في أول السطر (indentation) وأنها جزء من اللغة.</p><ul><li>الشرط والـ block</li><li>elif لأكثر من فرعين</li><li>أخطاء الـ indentation</li><li>الشرط في سطر وguard clauses</li></ul></section>
-<section><h2>اليوم 2: and وor وnot والصحيح والخاطئ</h2><p>تجمع الشروط بـ and وor وnot، وتفهم القيم «الصحيحة» و«الخاطئة» من غير مقارنة، وتكتب شرطاً في سطر واحد.</p><ul><li>and وor وnot</li><li>Truthy وFalsy</li><li>شرط في سطر واحد</li><li>الـ walrus والخروج بدري</li></ul></section>
-<section><h2>اليوم 3: while: كرّر ما دام الشرط</h2><p>تكرّر العمل حتى يتحقق شرط، وتتحقق من مدخلات المستخدم، وتخرج من اللوب بـ break وتتخطى بـ continue.</p><ul><li>اللوب بشرط</li><li>اسأل حتى تصبح الإجابة صحيحة</li><li>break وcontinue</li><li>الـ sentinel والمجموع الجاري</li></ul></section>
-<section><h2>اليوم 4: for وrange</h2><p>تمر على أي مجموعة (نص أو قائمة أو أرقام) بـ for، وتستخدم range وenumerate، وتجمّع النتائج في لوب.</p><ul><li>for على مجموعة</li><li>range للأرقام</li><li>التجميع وenumerate</li><li>enumerate وzip</li></ul></section>
-<section><h2>اليوم 5: match وبرامج القوايم</h2><p>تستخدم <code>match</code> للاختيارات الكثيرة، وتبني برنامجاً بقائمة أوامر يظل يعمل حتى يخرج المستخدم.</p><ul><li>match/case</li><li>برنامج بقائمة أوامر</li><li>else في اللوب</li><li>match بأنماط</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني برنامجاً كاملاً بقرارات وتكرار، وتجتاز اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: القرار: <code>if</code> و<code>elif</code> و<code>else</code></h2><p>تجعل البرنامج يختار ما يفعله حسب البيانات، وترتّب الشروط ترتيباً صحيحاً، وتفهم أن المسافة في أول السطر جزء من اللغة.</p><ul><li>الشرط وكتلته</li><li><code>else</code>: الطريق الآخر</li><li><code>elif</code>: أكثر من طريقين</li><li>أخطاء الإزاحة</li><li>شرط داخل شرط، وكيف تتجنبه</li></ul></section>
+<section><h2>اليوم 2: شروط مركبة وقيم تُعد صواباً</h2><p>تجمع الشروط بـ <code>and</code> و<code>or</code> و<code>not</code> دون أخطاء، وتعرف متى تُعد القيمة نفسها صواباً أو خطأ، وتكتب الشرط القصير في سطر.</p><ul><li>ثلاث كلمات تجمع الأسئلة</li><li>الفحص يتوقف مبكراً</li><li>القيمة نفسها شرط</li><li>شرط في سطر واحد</li><li>أسئلة مختصرة: <code>in</code> و<code>not in</code> والمدى</li></ul></section>
+<section><h2>اليوم 3: <code>while</code>: كرّر حتى يحدث شيء</h2><p>تكرر عملاً ما دام الشرط صحيحاً، وتسأل المستخدم حتى يجيب إجابة سليمة، وتخرج من الحلقة أو تتجاوز دورة في الوقت المناسب.</p><ul><li>الحلقة: كتلة تعمل أكثر من مرة</li><li>اسأل حتى تأتي إجابة سليمة</li><li><code>break</code> تخرج و<code>continue</code> تتجاوز</li><li>كلمة توقف، ومجموع يكبر</li><li>محاولات محدودة</li></ul></section>
+<section><h2>اليوم 4: <code>for</code> و<code>range</code>: لكل عنصر</h2><p>تمر على كل عنصر في مجموعة، وتولّد أرقاماً بـ <code>range</code>، وتبني نتيجة أثناء المرور، وتختار بين <code>for</code> و<code>while</code>.</p><ul><li><code>for</code>: خذ العناصر واحداً واحداً</li><li><code>range</code>: أرقام عند الطلب</li><li>ابنِ النتيجة أثناء المرور</li><li>الرقم مع العنصر، وقائمتان معاً</li><li>حلقة داخل حلقة، و<code>for</code> أم <code>while</code>؟</li></ul></section>
+<section><h2>اليوم 5: <code>match</code> وبرامج القوائم</h2><p>تختار بين حالات كثيرة بـ <code>match</code>، وتبني برنامجاً بقائمة أوامر يبقى يعمل حتى يخرج المستخدم، وتبحث في قائمة بشكل صحيح.</p><ul><li><code>match</code>: قيمة واحدة وحالات كثيرة</li><li>شكل برنامج القائمة</li><li>أوامر معها قيمة</li><li>البحث: وجدناه، أم لم نجده؟</li><li>خطّط قبل أن تكتب</li></ul></section>
+<section><h2>اليوم 6: المراجعة والمشروع واختبار الأسبوع</h2><p>تبني صندوق متجر يعمل بالأوامر ولا يتوقف عند الإدخال السيئ، ثم تختبر نفسك.</p></section>
 <nav><a href="w02.html">الأسبوع السابق</a> <a href="w04.html">الأسبوع التالي</a></nav>
 </main>
 </body>

@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [],
+ full: [1, 2, 3, 4],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -19,10 +19,10 @@ JOURNEY.outline({
   { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الاحتراف في الإنتاج', en: 'Professional work in production' } }
  ],
  weeks: [
-  { ar: 'البداية: Python والمتغيرات والأنواع', en: 'Getting started: Python, variables and types' },
+  { ar: 'البداية: بايثون والمتغيرات والأنواع', en: 'Getting started: Python, variables and types' },
   { ar: 'النصوص والأرقام', en: 'Text and numbers' },
   { ar: 'الشروط والتكرار', en: 'Conditions and loops' },
-  { ar: 'القوائم والـ tuples ومشروع الشهر', en: 'Lists, tuples and the month project' },
+  { ar: 'القوائم والجداول ومشروع الشهر', en: 'Lists, tables and the month project' },
   { ar: 'الـ dict والـ set وJSON', en: 'Dicts, sets and JSON' },
   { ar: 'الدوال', en: 'Functions' },
   { ar: 'الموديولات والحزم والبيئات', en: 'Modules, packages and environments' },

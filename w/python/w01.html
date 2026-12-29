@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 1: البداية: Python والمتغيرات والأنواع · بايثون للأتمتة والويب</title>
-<meta name="description" content="تثبّت Python وVS Code، وتكتب وتشغّل أول برامجك، وتفهم المتغيرات والأنواع الأساسية والعمليات الحسابية، وتأخذ مدخلات من المستخدم، وتقرأ رسالة الخطأ بدلاً من أن تخاف منها.">
+<title>الأسبوع 1: البداية: بايثون والمتغيرات والأنواع · بايثون للأتمتة والويب</title>
+<meta name="description" content="تثبّت بايثون وVS Code، وتكتب أول برامجك وتشغّلها، وتفهم المتغيرات والأنواع والحساب، وتأخذ بيانات من المستخدم، وتقرأ رسالة الخطأ دون خوف.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w01.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w01.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w01.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w01.html">
-<meta property="og:title" content="الأسبوع 1: البداية: Python والمتغيرات والأنواع · بايثون للأتمتة والويب">
-<meta property="og:description" content="تثبّت Python وVS Code، وتكتب وتشغّل أول برامجك، وتفهم المتغيرات والأنواع الأساسية والعمليات الحسابية، وتأخذ مدخلات من المستخدم، وتقرأ رسالة الخطأ بدلاً من أن تخاف منها.">
+<meta property="og:title" content="الأسبوع 1: البداية: بايثون والمتغيرات والأنواع · بايثون للأتمتة والويب">
+<meta property="og:description" content="تثبّت بايثون وVS Code، وتكتب أول برامجك وتشغّلها، وتفهم المتغيرات والأنواع والحساب، وتأخذ بيانات من المستخدم، وتقرأ رسالة الخطأ دون خوف.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w01.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w01.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 1: البداية: Python والمتغيرات والأنواع</h1>
-<p>تثبّت Python وVS Code، وتكتب وتشغّل أول برامجك، وتفهم المتغيرات والأنواع الأساسية والعمليات الحسابية، وتأخذ مدخلات من المستخدم، وتقرأ رسالة الخطأ بدلاً من أن تخاف منها.</p>
+<h1>الأسبوع 1: البداية: بايثون والمتغيرات والأنواع</h1>
+<p>تثبّت بايثون وVS Code، وتكتب أول برامجك وتشغّلها، وتفهم المتغيرات والأنواع والحساب، وتأخذ بيانات من المستخدم، وتقرأ رسالة الخطأ دون خوف.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=1">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: ما هي Python، وأول برنامج</h2><p>تعرف فيمَ تُستخدم Python في الأتمتة، وتثبّتها، وتشغّل كوداً من الـ REPL ومن ملف.</p><ul><li>لماذا Python لمن يعمل بالأتمتة؟</li><li>التثبيت والتأكد</li><li>الـ REPL والملف</li><li>print من الداخل</li></ul></section>
-<section><h2>اليوم 2: المتغيرات والأنواع</h2><p>تحفظ قيماً في متغيرات بأسماء واضحة، وتعرف الأنواع الأساسية: int وfloat وstr وbool وNone.</p><ul><li>المتغير = اسم لقيمة</li><li>الأنواع الأساسية</li><li>Python تعرف النوع وحدها</li><li>تسمية المتغيرات وإعادة الإسناد</li></ul></section>
-<section><h2>اليوم 3: الحساب والمقارنة</h2><p>تستخدم العمليات الحسابية كلها (ومنها // و% و**)، وترتيبها، وتقارن القيم وتحصل على True أو False.</p><ul><li>العمليات الحسابية</li><li>الترتيب والأقواس والتقريب</li><li>المقارنة تُرجع bool</li><li>ترتيب العمليات والكسور العشرية</li></ul></section>
-<section><h2>اليوم 4: المدخلات وتحويل الأنواع</h2><p>تأخذ بيانات من المستخدم بـ <code>input()</code>، وتحوّلها إلى النوع الصحيح، وتطبع نتائج واضحة بـ f-string.</p><ul><li>input() تُرجع نصاً دائماً</li><li>التحويل بين الأنواع</li><li>f-string: نص فيه قيم</li><li>التحويل الآمن بين الأنواع</li></ul></section>
-<section><h2>اليوم 5: التعليقات والأخطاء وVS Code</h2><p>تعمل في VS Code براحتك، وتكتب تعليقات مفيدة، وتقرأ الـ traceback وتعرف أشهر 4 أخطاء.</p><ul><li>VS Code للبايثون</li><li>التعليقات</li><li>اقرأ الـ traceback من الأسفل</li><li>PEP 8 وقراءة رسالة الخطأ</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تجمع كل ما تعلمته في برنامج حقيقي صغير، وتجتاز اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: ما هي بايثون، وأول برنامج</h2><p>تعرف فيمَ تُستخدم بايثون، وتثبّتها، وتشغّل كوداً من الـ REPL ومن ملف، وتتحكم فيما تطبعه <code>print</code>.</p><ul><li>ما البرنامج، ولماذا بايثون؟</li><li>التثبيت على جهازك</li><li>الـ REPL: اسأل بايثون وخذ الجواب</li><li>الملف: برنامج تحفظه وتشغّله متى شئت</li><li><code>print</code> من الداخل: <code>sep</code> و<code>end</code></li></ul></section>
+<section><h2>اليوم 2: المتغيرات والأنواع</h2><p>تحفظ القيم في متغيرات بأسماء واضحة، وتعرف الأنواع الأساسية، وتتوقع ما يحدث حين تتغير القيمة.</p><ul><li>المتغير: اسم لقيمة</li><li>أسماء تُفهم بعد شهر</li><li>الأنواع الخمسة الأولى</li><li>النوع يغيّر معنى العملية</li><li>الاسم يشير إلى آخر قيمة، والنسخة لا تتبع الأصل</li></ul></section>
+<section><h2>اليوم 3: الحساب والمقارنة</h2><p>تستعمل كل عمليات الحساب، ومنها <code>//</code> و<code>%</code>، وتعرف ترتيبها، وتقارن القيم فتحصل على <code>True</code> أو <code>False</code>.</p><ul><li>سبع عمليات حساب</li><li>أي عملية أولاً؟</li><li>الكسور العشرية تقريبية</li><li>المقارنة تسأل، والجواب <code>True</code> أو <code>False</code></li><li><code>and</code> و<code>or</code> و<code>not</code>: جمع الأسئلة</li></ul></section>
+<section><h2>اليوم 4: إدخال البيانات وتحويل الأنواع</h2><p>تأخذ بيانات من المستخدم بـ <code>input()</code>، وتحوّلها إلى النوع المناسب، وتطبع نتيجة مرتبة بالـ f-string.</p><ul><li><code>input()</code> تعيد نصاً دائماً</li><li>التحويل بين الأنواع</li><li>حين لا يمكن التحويل</li><li>الـ f-string: نص بداخله قيم</li><li>شكل البرنامج: أدخِل، حوّل، احسب، اعرض</li></ul></section>
+<section><h2>اليوم 5: VS Code والتعليقات وقراءة الخطأ</h2><p>تكتب في VS Code براحة، وتكتب تعليقات مفيدة، وتقرأ رسالة الخطأ فتعرف السطر والسبب، وتبحث عن الخطأ بخطوات بدل التخمين.</p><ul><li>VS Code: ثلاث قطع تعمل معاً</li><li>التعليق يشرح «لماذا»</li><li>اقرأ الخطأ من آخره</li><li>الأخطاء الأربعة الأولى</li><li>النتيجة خاطئة ولا توجد رسالة</li></ul></section>
+<section><h2>اليوم 6: المراجعة والمشروع واختبار الأسبوع</h2><p>تجمع كل ما تعلمته في برنامج صغير حقيقي، ثم تختبر نفسك.</p></section>
 <nav><a href="w02.html">الأسبوع التالي</a></nav>
 </main>
 </body>
