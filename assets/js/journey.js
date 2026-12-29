@@ -394,11 +394,13 @@
   var L = J.L;
   function B(ar, en){ return window.LANG === 'en' ? en : ar; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
-  // content text: `code` and **bold** (bold only outside code, so `2 ** 3` stays as written)
+  // content text: `code` and **bold** (stars inside code stay as written, as in `2 ** 3`; bold text may hold code)
   function plain(s){
+    var code = [];
     return String(s == null ? '' : s).split(/(`[^`]+`)/).map(function(p){
-      return /^`[^`]+`$/.test(p) ? '<code>' + esc(p.slice(1, -1)) + '</code>' : (window.SITE && SITE.dates ? SITE.dates(esc(p)) : esc(p)).replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>');
-    }).join('');
+      return /^`[^`]+`$/.test(p) ? '\u0002' + (code.push(p.slice(1, -1)) - 1) + '\u0003' : window.SITE && SITE.dates ? SITE.dates(esc(p)) : esc(p);
+    }).join('').replace(/\*\*([^*\n]+?)\*\*/g, '<b>$1</b>')
+      .replace(/\u0002(\d+)\u0003/g, function(_, i){ return '<code>' + esc(code[i]) + '</code>'; });
   }
   function fmt(s){ return window.SITE && SITE.ltr ? SITE.ltr(s, plain(s)) : plain(s); }
   function qfmt(s){ return SITE.codeText(s, plain); }

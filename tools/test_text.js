@@ -61,6 +61,12 @@ assert.ok(/SITE\.ltr\(s, plain\(s\)\)/.test(fs.readFileSync(path.join(ROOT, 'ass
 assert.ok(/class="lp md-body">' \+ taskHtml\(l\.p\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the lesson card must render its text with taskHtml');
 assert.ok(/taskHtml\(day\.project\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the project must render its text with taskHtml');
 
+// the short texts (questions, tasks, the usual mistakes) go through plain() of the journey page: bold text may hold code, and no star is left
+const journey = fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8');
+const plain = vm.runInNewContext('var window = {}; ' + /function esc\(s\)\{.*\}/.exec(journey)[0] + /function plain\(s\)\{[\s\S]*?\n  \}/.exec(journey)[0] + ' plain;');
+assert.strictEqual(plain('**save `a<b` first** and `2 ** 3 ** 4`'), '<b>save <code>a&lt;b</code> first</b> and <code>2 ** 3 ** 4</code>');
+assert.strictEqual(plain(null), '');
+
 let n = 0; const bad = [];
 for(const track of ['n8n', 'english', 'python', 'js']){
   const dir = path.join(ROOT, 'content', track, 'weeks');
