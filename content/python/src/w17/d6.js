@@ -431,7 +431,7 @@ def practice():
     print("sales:", again.sales(), "of", len(again.orders), "orders")
 
 
-def main(args=None):
+def main(args=None, open_store=FileStore):
     sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--practice", action="store_true")
@@ -451,7 +451,7 @@ def main(args=None):
         return p.print_help()
     url = os.environ.get("ORDERS_WEBHOOK")                  # the one place that knows the real parts
     try:
-        desk = OrderDesk(FileStore(a.data), Webhook(url) if url else Printer())
+        desk = OrderDesk(open_store(a.data), Webhook(url) if url else Printer())
         if a.command == "new":
             print(TextInvoice().build(desk.new(a.customer, a.items, a.discount)))
         elif a.command == "show":
