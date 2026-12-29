@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 15: JavaScript في المتصفح · بايثون للأتمتة والويب</title>
-<meta name="description" content="تكتب JavaScript بثقة انطلاقاً من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (ما تكتبه نفسه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتحضر البيانات بـ fetch وترسلها إلى n8n، وترسم رسوماً بيانية.">
+<title>الأسبوع 15: لغة JavaScript في المتصفح · بايثون للأتمتة والويب</title>
+<meta name="description" content="تكتب JavaScript انطلاقاً مما تعرفه في بايثون، فتحول تقاريرك إلى صفحات يبحث فيها المستخدم ويرتبها، وترسل منها البيانات، وتقرأ كود n8n وتكتبه.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w15.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
-<meta property="og:title" content="الأسبوع 15: JavaScript في المتصفح · بايثون للأتمتة والويب">
-<meta property="og:description" content="تكتب JavaScript بثقة انطلاقاً من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (ما تكتبه نفسه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتحضر البيانات بـ fetch وترسلها إلى n8n، وترسم رسوماً بيانية.">
+<meta property="og:title" content="الأسبوع 15: لغة JavaScript في المتصفح · بايثون للأتمتة والويب">
+<meta property="og:description" content="تكتب JavaScript انطلاقاً مما تعرفه في بايثون، فتحول تقاريرك إلى صفحات يبحث فيها المستخدم ويرتبها، وترسل منها البيانات، وتقرأ كود n8n وتكتبه.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w15.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 15: JavaScript في المتصفح</h1>
-<p>تكتب JavaScript بثقة انطلاقاً من خلفيتك في Python: المتغيرات والدوال والـ arrays والـ objects (ما تكتبه نفسه في Code node في n8n)، وتعدّل الصفحة بالـ DOM، وتتعامل مع الأحداث والفورمز، وتحضر البيانات بـ fetch وترسلها إلى n8n، وترسم رسوماً بيانية.</p>
+<h1>الأسبوع 15: لغة JavaScript في المتصفح</h1>
+<p>تكتب JavaScript انطلاقاً مما تعرفه في بايثون، فتحول تقاريرك إلى صفحات يبحث فيها المستخدم ويرتبها، وترسل منها البيانات، وتقرأ كود n8n وتكتبه.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=15">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: JavaScript لمبرمج Python</h2><p>تترجم ما تعرفه من Python إلى JavaScript: const وlet، والأنواع، والنصوص بـ backticks، و===، والدوال والـ arrow functions، وif وfor.</p><ul><li>المتغيرات والأنواع</li><li>=== والشروط والتكرار</li><li>الدوال</li></ul></section>
-<section><h2>اليوم 2: Arrays وObjects (شكل بيانات n8n)</h2><p>تعمل على قوائم objects: map وfilter وreduce وfind وsort، والـ destructuring والـ spread، و?. و??، وJSON — ما ستكتبه نفسه في Code node.</p><ul><li>map وfilter وreduce</li><li>destructuring وspread</li><li>?. و?? وJSON</li></ul></section>
-<section><h2>اليوم 3: الـ DOM: تعدّل الصفحة</h2><p>تجد عناصر في الصفحة بـ querySelector، وتغيّر نصها وكلاسها وخصائصها، وتبني جدولاً من البيانات بأمان (textContent لا innerHTML).</p><ul><li>تجد وتغيّر</li><li>تبني عناصر</li><li>الـ data attributes والسكربت في الصفحة</li></ul></section>
-<section><h2>اليوم 4: الأحداث والفورمز</h2><p>تستجيب لضغطات المستخدم وكتابته بـ addEventListener، وتلتقط الفورم قبل الإرسال وتتحقق منه، وتنشئ بحثاً فورياً في جدول، وتحفظ التفضيلات في localStorage.</p><ul><li>addEventListener</li><li>الفورم قبل الإرسال</li><li>بحث فوري وlocalStorage</li></ul></section>
-<section><h2>اليوم 5: fetch وasync والرسوم</h2><p>تحضر بيانات من API بـ fetch وasync/await، وترسل إلى n8n Webhook من الصفحة، وتفهم CORS، وترسم رسماً بيانياً بـ Chart.js.</p><ul><li>fetch وasync/await</li><li>أرسل إلى n8n من الصفحة، وCORS</li><li>رسم بياني بـ Chart.js</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تحوّل لوحة الأسبوع الماضي إلى صفحة تفاعلية بـ JavaScript وبيانات من Python، وتجتاز الاختبار.</p></section>
+<section><h2>اليوم 1: لغة JavaScript لمن يعرف بايثون</h2><p>تنقل ما تعرفه إلى JavaScript في يوم واحد، وتحفظ الاختلافات السبعة التي يقع فيها كل قادم من بايثون.</p><ul><li>أين تعمل، وكيف تُكتب</li><li>المساواة والصواب</li><li>الشروط والحلقات</li><li>الدوال</li><li>الأعداد والنصوص والأخطاء</li></ul></section>
+<section><h2>اليوم 2: القوائم والكائنات وعقدة Code في n8n</h2><p>تصفي وتحوّل وتجمع وترتب قائمة سجلات بأسطر قصيرة، وتكتب بها عقدة Code في n8n بنفسك.</p><ul><li><code>map</code> و<code>filter</code> بدلاً من القائمة المختصرة</li><li><code>sort</code>: ثلاثة فخاخ في كلمة</li><li>الكائن: القاموس بصورته الأخرى</li><li>ما قد يكون ناقصاً، و JSON</li><li>عقدة Code في n8n</li></ul></section>
+<section><h2>اليوم 3: الصفحة بين يديك: DOM</h2><p>تقرأ عناصر الصفحة وتغيرها وتبني جدولاً كاملاً من بيانات، بطريقة لا تفتح باباً لكود غريب.</p><ul><li>ما هو DOM، وكيف تجد عنصراً</li><li><code>textContent</code> آمنة، و<code>innerHTML</code> باب</li><li>الأصناف والخصائص والبيانات</li><li>البيانات هي الأصل، والصفحة ترسمها</li><li>جدول كامل، والخطأ الذي ستراه كثيراً</li></ul></section>
+<section><h2>اليوم 4: الأحداث والنماذج والبحث الحي</h2><p>تجعل الصفحة تستجيب: بحث أثناء الكتابة، وترتيب بضغطة على العنوان، ونموذج تفحصه قبل إرساله، واختيارات تبقى بعد إغلاق الصفحة.</p><ul><li>الحدث والمستمع</li><li>مستمع واحد لصفوف كثيرة</li><li>النموذج</li><li>بحث حي وترتيب بالعنوان</li><li>اختيارات تبقى: localStorage</li></ul></section>
+<section><h2>اليوم 5: جلب البيانات وإرسالها: fetch</h2><p>تجلب الصفحة بياناتها من خدمة، وترسل إلى n8n، وتعرف ما تعرضه أثناء الانتظار وعند الخطأ.</p><ul><li>لاحقاً: الوعد و<code>await</code></li><li>طلب واحد مكتوب جيداً</li><li>CORS: لماذا يعمل في بايثون ولا يعمل هنا</li><li>الإرسال إلى n8n</li><li>أربع حالات، وعدة طلبات</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تجعل طلبات الأسبوع الماضي لوحة يبحث فيها المدير ويرتبها ويرسل ما يراه إلى n8n، في ملف واحد يعمل بضغطتين، ثم تختبر نفسك.</p></section>
 <nav><a href="w14.html">الأسبوع السابق</a> <a href="w16.html">الأسبوع التالي</a></nav>
 </main>
 </body>

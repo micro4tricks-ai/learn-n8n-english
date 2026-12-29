@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 15: JavaScript in the browser · Python for automation and the web</title>
-<meta name="description" content="Write JavaScript confidently from your Python background: variables, functions, arrays and objects (the same as in an n8n Code node), change the page through the DOM, handle events and forms, fetch data and send it to n8n, and draw charts.">
+<meta name="description" content="Write JavaScript from what you know in Python, so that your reports become pages in which the user searches and sorts, that send data, and so that you can read and write the code of n8n.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w15.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w15.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w15.html">
 <meta property="og:title" content="Week 15: JavaScript in the browser · Python for automation and the web">
-<meta property="og:description" content="Write JavaScript confidently from your Python background: variables, functions, arrays and objects (the same as in an n8n Code node), change the page through the DOM, handle events and forms, fetch data and send it to n8n, and draw charts.">
+<meta property="og:description" content="Write JavaScript from what you know in Python, so that your reports become pages in which the user searches and sorts, that send data, and so that you can read and write the code of n8n.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w15.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w15.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 15: JavaScript in the browser</h1>
-<p>Write JavaScript confidently from your Python background: variables, functions, arrays and objects (the same as in an n8n Code node), change the page through the DOM, handle events and forms, fetch data and send it to n8n, and draw charts.</p>
+<p>Write JavaScript from what you know in Python, so that your reports become pages in which the user searches and sorts, that send data, and so that you can read and write the code of n8n.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=15">Start this week in the app</a></p>
-<section><h2>Day 1: JavaScript for a Python programmer</h2><p>Translate what you know from Python into JavaScript: const and let, types, backtick strings, ===, functions and arrow functions, if and for.</p><ul><li>Variables and types</li><li>=== , conditions and loops</li><li>Functions</li></ul></section>
-<section><h2>Day 2: Arrays and objects (the shape of n8n data)</h2><p>Work with lists of objects: map, filter, reduce, find and sort, destructuring and spread, ?. and ??, and JSON — exactly what you write in a Code node.</p><ul><li>map, filter and reduce</li><li>Destructuring and spread</li><li>?. , ?? and JSON</li></ul></section>
-<section><h2>Day 3: The DOM: changing the page</h2><p>Find elements on the page with querySelector, change their text, classes and attributes, and build a table from data safely (textContent, not innerHTML).</p><ul><li>Find and change</li><li>Building elements</li><li>data attributes and scripts on the page</li></ul></section>
-<section><h2>Day 4: Events and forms</h2><p>Respond to user clicks and typing with addEventListener, catch a form before it is sent and validate it, filter a table live, and save preferences in localStorage.</p><ul><li>addEventListener</li><li>The form before sending</li><li>Live search and localStorage</li></ul></section>
-<section><h2>Day 5: fetch, async and charts</h2><p>Fetch data from an API with fetch and async/await, post to an n8n Webhook from the page, understand CORS, and draw a chart with Chart.js.</p><ul><li>fetch and async/await</li><li>Post to n8n from the page, and CORS</li><li>A chart with Chart.js</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Turn last week’s dashboard into an interactive page with JavaScript and data from Python, and pass the test.</p></section>
+<section><h2>Day 1: JavaScript for those who know Python</h2><p>Move what you know to JavaScript in one day, and learn the seven differences that catch everybody who comes from Python.</p><ul><li>Where it runs, and how it is written</li><li>Equality and truth</li><li>Conditions and loops</li><li>Functions</li><li>Numbers, text and errors</li></ul></section>
+<section><h2>Day 2: Lists, objects and the Code node of n8n</h2><p>You filter, turn, add up and sort a list of records in short lines, and write a Code node in n8n with them by yourself.</p><ul><li><code>map</code> and <code>filter</code> in place of a list comprehension</li><li><code>sort</code>: three traps in one word</li><li>The object: a dictionary in another form</li><li>What may be missing, and JSON</li><li>The Code node of n8n</li></ul></section>
+<section><h2>Day 3: The page in your hands: the DOM</h2><p>You read the elements of a page, change them, and build a whole table from data, in a way that opens no door to foreign code.</p><ul><li>What the DOM is, and how to find an element</li><li><code>textContent</code> is safe, <code>innerHTML</code> is a door</li><li>Classes, attributes and data</li><li>The data is the source, and the page draws it</li><li>A whole table, and the error you will see often</li></ul></section>
+<section><h2>Day 4: Events, forms and live search</h2><p>You make the page answer: a search as you type, sorting with a press on the heading, a form that you check before it is sent, and choices that stay after the page is closed.</p><ul><li>The event and the listener</li><li>One listener for many rows</li><li>The form</li><li>Live search, and sorting by the heading</li><li>Choices that stay: localStorage</li></ul></section>
+<section><h2>Day 5: Getting and sending data: fetch</h2><p>The page gets its data from a service, sends to n8n, and knows what to show while it waits and when something goes wrong.</p><ul><li>Later: the promise and <code>await</code></li><li>One request, written well</li><li>CORS: why it works in Python and not here</li><li>Sending to n8n</li><li>Four states, and many requests</li></ul></section>
+<section><h2>Day 6: Review, project and weekly test</h2><p>Turn the orders of last week into a board where the manager searches, sorts and sends what they see to n8n, in one file that opens with a double click, and then test yourself.</p></section>
 <nav><a href="w14.html">Previous week</a> <a href="w16.html">Next week</a></nav>
 </main>
 </body>
