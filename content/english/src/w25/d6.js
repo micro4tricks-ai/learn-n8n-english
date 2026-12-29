@@ -3,7 +3,7 @@ const SPEC = `**Order Alert, version 1 (invented for practice)**
 
 **1. Introduction.** This spec says how a shop app sends an order alert to a store. The key words in capitals have the meaning in RFC 2119.
 
-**2. Terminology.** A *sender* is the shop app. A *receiver* is the program in the store. An *alert* is one message about one order.
+**2. Terminology.** A **sender** is the shop app. A **receiver** is the program in the store. An **alert** is one message about one order.
 
 **3. Sending.**
 3.1 The sender MUST put an ID in each alert. The ID MUST NOT change when the same alert is sent again.
@@ -34,8 +34,8 @@ MAY
 2. Add a phone number (5)
 
 **2. Glossary (three lines of ten)**
-- **sender**: the shop app that sends the alert. Not the same as the user.
-- **alert**: one message about one order. Not the same as an error.
+- ***sender***: the shop app that sends the alert. Not the same as the user.
+- ***alert***: one message about one order. Not the same as an error.
 - **discard**: to throw away, and not use.
 
 **3. Open questions**
