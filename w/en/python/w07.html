@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 7: Modules, packages and environments · Python for automation and the web</title>
-<meta name="description" content="Split your project into files you import, use the key standard-library modules, install packages from PyPI with pip, isolate each project in a virtual environment (venv or uv), and lay out a project like a professional.">
+<title>Week 7: Modules, packages and the project environment · Python for automation and the web</title>
+<meta name="description" content="Split your project into files, use what comes with Python, install other people's packages safely in an isolated environment, and protect your secrets.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w07.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w07.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w07.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w07.html">
-<meta property="og:title" content="Week 7: Modules, packages and environments · Python for automation and the web">
-<meta property="og:description" content="Split your project into files you import, use the key standard-library modules, install packages from PyPI with pip, isolate each project in a virtual environment (venv or uv), and lay out a project like a professional.">
+<meta property="og:title" content="Week 7: Modules, packages and the project environment · Python for automation and the web">
+<meta property="og:description" content="Split your project into files, use what comes with Python, install other people's packages safely in an isolated environment, and protect your secrets.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w07.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w07.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 7: Modules, packages and environments</h1>
-<p>Split your project into files you import, use the key standard-library modules, install packages from PyPI with pip, isolate each project in a virtual environment (venv or uv), and lay out a project like a professional.</p>
+<h1>Week 7: Modules, packages and the project environment</h1>
+<p>Split your project into files, use what comes with Python, install other people's packages safely in an isolated environment, and protect your secrets.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=7">Start this week in the app</a></p>
-<section><h2>Day 1: import and your own modules</h2><p>Know every form of import, and make a module from your own file and import it.</p><ul><li>The forms of import</li><li>Your file is a module</li><li>A module loads once</li><li>The entry point: if __name__ == &quot;__main__&quot;</li></ul></section>
-<section><h2>Day 2: A tour of the standard library</h2><p>Know the modules that ship with Python and save you outside libraries: os, sys, time, itertools, functools, statistics and textwrap.</p><ul><li>os, sys and time</li><li>itertools</li><li>functools, statistics and textwrap</li><li>Useful built-ins: datetime, base64 and hashlib</li></ul></section>
-<section><h2>Day 3: pip and PyPI</h2><p>Install packages from PyPI with pip, pin versions in requirements.txt, and check a package is trustworthy before installing it.</p><ul><li>Installing</li><li>requirements.txt</li><li>Install with care</li><li>The requirements file and pinning versions</li></ul></section>
-<section><h2>Day 4: Virtual environments: venv and uv</h2><p>Create an isolated environment per project with venv and activate it, select it in VS Code, and try the faster uv and pyproject.toml.</p><ul><li>Why an environment per project?</li><li>VS Code and the environment</li><li>uv: all of it in one fast tool</li><li>An isolated, repeatable environment</li></ul></section>
-<section><h2>Day 5: Project layout, secrets and Git</h2><p>Organise a project as a package with <code>__init__.py</code>, keep secrets in <code>.env</code> read with python-dotenv, and prepare <code>.gitignore</code> and a README.</p><ul><li>A package is a folder of modules</li><li>Secrets in .env</li><li>.gitignore and README</li><li>Secrets in .env and Git</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Turn your tools into a tidy project with a proper environment, packages and secrets, and pass the weekly test.</p></section>
+<section><h2>Day 1: <code>import</code> and your own modules</h2><p>Know the forms of <code>import</code> and when to use each, split your program into two files, and understand where Python looks for a module and why it sometimes cannot find it.</p><ul><li>The forms of import</li><li>Your file is a module</li><li>Importing runs the file once</li><li>Where does Python look?</li><li>A file named like a known module</li></ul></section>
+<section><h2>Day 2: A tour of the standard library</h2><p>Know what comes with Python with nothing to install, so you look there before writing it yourself: the running environment, randomness, batches, caching and text.</p><ul><li><code>os</code> and <code>sys</code>: what is around your program</li><li><code>random</code> for games and <code>secrets</code> for safety</li><li><code>itertools</code>: ready ways to loop</li><li><code>functools</code>: never work it out twice</li><li>Texts and fingerprints</li></ul></section>
+<section><h2>Day 3: <code>pip</code> and PyPI: other people's libraries</h2><p>Install, update and remove a package, understand version numbers, write a <code>requirements.txt</code> that rebuilds the project as it was, and check a package before you trust it.</p><ul><li>Installing from PyPI</li><li>The install name and the import name</li><li>What do version numbers say?</li><li><code>requirements.txt</code>: the project runs elsewhere</li><li>Before you install: a minute of checking</li></ul></section>
+<section><h2>Day 4: Each project has its own environment: <code>venv</code> and <code>uv</code></h2><p>Make an isolated environment for each project, activate it, choose it in VS Code and rebuild it on another machine, then do all of it faster with <code>uv</code>.</p><ul><li>The problem: two projects, two versions</li><li>Create, activate, install</li><li>VS Code must choose the same environment</li><li><code>uv</code>: all the tools in one program</li><li>The lock file: the same environment everywhere</li></ul></section>
+<section><h2>Day 5: Project layout and keeping secrets</h2><p>Lay your project out as a package, separate settings from code, keep keys in <code>.env</code> where they reach nobody, and write a <code>README</code> from which others can run the project.</p><ul><li>A package is a folder of modules</li><li>Settings outside the code</li><li>The <code>.env</code> file</li><li><code>.gitignore</code>: what is never uploaded</li><li><code>README.md</code>: the first thing people read</li></ul></section>
+<section><h2>Day 6: Project and weekly test</h2><p>Gather your tools into a tidy package with commands, settings and tests that someone else can run, then test yourself.</p></section>
 <nav><a href="w06.html">Previous week</a> <a href="w08.html">Next week</a></nav>
 </main>
 </body>
