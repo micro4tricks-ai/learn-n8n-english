@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 21: Building APIs with FastAPI and connecting n8n · Python for automation and the web</title>
-<meta name="description" content="Turn your tools (data cleaning, invoices, reports) into an API with FastAPI that n8n or any program can call: endpoints and parameters, automatic validation with Pydantic, automatic docs, key protection, a database and tests — Python does the heavy lifting and n8n orchestrates.">
+<title>Week 21: Building an API with FastAPI, and joining it to n8n · Python for automation and the web</title>
+<meta name="description" content="You turn your tools into a service that n8n or any program can call: clear addresses, data that is checked at the door, a key that protects it, a database and tests.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w21.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w21.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
-<meta property="og:title" content="Week 21: Building APIs with FastAPI and connecting n8n · Python for automation and the web">
-<meta property="og:description" content="Turn your tools (data cleaning, invoices, reports) into an API with FastAPI that n8n or any program can call: endpoints and parameters, automatic validation with Pydantic, automatic docs, key protection, a database and tests — Python does the heavy lifting and n8n orchestrates.">
+<meta property="og:title" content="Week 21: Building an API with FastAPI, and joining it to n8n · Python for automation and the web">
+<meta property="og:description" content="You turn your tools into a service that n8n or any program can call: clear addresses, data that is checked at the door, a key that protects it, a database and tests.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w21.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w21.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 21: Building APIs with FastAPI and connecting n8n</h1>
-<p>Turn your tools (data cleaning, invoices, reports) into an API with FastAPI that n8n or any program can call: endpoints and parameters, automatic validation with Pydantic, automatic docs, key protection, a database and tests — Python does the heavy lifting and n8n orchestrates.</p>
+<h1>Week 21: Building an API with FastAPI, and joining it to n8n</h1>
+<p>You turn your tools into a service that n8n or any program can call: clear addresses, data that is checked at the door, a key that protects it, a database and tests.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=21">Start this week in the app</a></p>
-<section><h2>Day 1: A first API with FastAPI</h2><p>Create a FastAPI app with endpoints using path and query parameters, run it, and try it from the automatic docs page.</p><ul><li>Why an API?</li><li>Path and query</li><li>Running and the docs</li></ul></section>
-<section><h2>Day 2: Pydantic: data in and out</h2><p>Receive JSON in a POST with Pydantic models that validate by themselves (types, constraints and defaults), shape the response with response_model, and understand 422 errors.</p><ul><li>A model for the body</li><li>response_model and the response shape</li><li>Models are useful on their own</li></ul></section>
-<section><h2>Day 3: A real service: errors and security</h2><p>Return clear errors with HTTPException and the right status codes, protect the API with a header key through a dependency, open CORS only for the pages that need it, and organise the code with routers.</p><ul><li>HTTPException</li><li>An API key through a dependency</li><li>CORS and routers</li></ul></section>
-<section><h2>Day 4: n8n and FastAPI together</h2><p>Have n8n call your API (HTTP Request) and your API post to n8n (Webhook), receive signed webhooks, run background tasks, and prevent duplicates with an idempotency key.</p><ul><li>n8n → the API</li><li>The API → n8n, and signed webhooks</li><li>Do not repeat: idempotency</li></ul></section>
-<section><h2>Day 5: An API with a database and tests</h2><p>Build full CRUD on SQLite (week 18) with a connection dependency, understand when to use async def, and write tests with pytest and TestClient on a temporary database.</p><ul><li>CRUD on SQLite</li><li>When async def?</li><li>Tests with pytest</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Build a protected, tested Python tools service used by n8n, and pass the test.</p></section>
+<section><h2>Day 1: A first API</h2><p>You put a Python function behind an address, so that any program can call it, and try it from the documentation page that makes itself.</p><ul><li>Why an API?</li><li>The path and the query</li><li>Running the server, and the documentation page</li><li>The method, the code and the order</li><li>An old function behind an address</li></ul></section>
+<section><h2>Day 2: Data at the door: Pydantic</h2><p>You describe the shape of the data that you take and return, so that it is checked by itself, and the sender learns of all the mistakes at once.</p><ul><li>A model for the body of a request</li><li>What does it convert, and what does it refuse?</li><li>A model inside a model, and rules of your own</li><li>What goes out: a model for the answer</li><li>Pydantic with no API</li></ul></section>
+<section><h2>Day 3: Errors and protection</h2><p>You answer with the right code, open the door only to those with a key, and no surprise error shows anything from inside your program.</p><ul><li>An error on purpose: <code>HTTPException</code></li><li>A key at the door</li><li><code>Depends</code>: what a function needs</li><li>Splitting the app, and CORS</li><li>The surprise error, and limits</li></ul></section>
+<section><h2>Day 4: n8n and Python in both directions</h2><p>n8n calls your program with a whole batch, your program calls n8n when a long job is done, and no order is recorded twice, however often it is sent again.</p><ul><li>One batch, and a result for each item</li><li>Long work: a 202, and a call when it is done</li><li>Is it really them? The signature</li><li>The request that comes twice</li><li>Your server calls others</li></ul></section>
+<section><h2>Day 5: A database behind the API, and its tests</h2><p>You read and write in SQLite from many requests at once, with no error and nothing sold twice, and you test all of it in a second, without starting a server.</p><ul><li>A connection for each request</li><li>A list: search, pages and order</li><li>A change, when two come at once</li><li><code>def</code> or <code>async def</code>?</li><li>Start, health and tests</li></ul></section>
+<section><h2>Day 6: The week project: a tools service for n8n</h2><p>Build a real service that n8n calls, and that calls n8n: it cleans contacts, records each order once, and makes a report in the background. Then test yourself.</p></section>
 <nav><a href="w20.html">Previous week</a> <a href="w22.html">Next week</a></nav>
 </main>
 </body>

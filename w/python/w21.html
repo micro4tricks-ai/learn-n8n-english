@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 21: بناء APIs بـ FastAPI والربط مع n8n · بايثون للأتمتة والويب</title>
-<meta name="description" content="تحوّل أدواتك (تنظيف بيانات، فواتير، تقارير) إلى API بـ FastAPI يستدعيه n8n أو أي برنامج: endpoints وparameters، وتحقق تلقائي بـ Pydantic، وتوثيق تلقائي، وحماية بمفتاح، وقاعدة بيانات، واختبارات — Python ينفّذ العمل الثقيل وn8n ينظّم.">
+<title>الأسبوع 21: بناء API بـ FastAPI وربطها بـ n8n · بايثون للأتمتة والويب</title>
+<meta name="description" content="تحول أدواتك إلى خدمة يناديها n8n أو أي برنامج: عناوين واضحة، وبيانات تُفحص عند الباب، ومفتاح يحميها، وقاعدة بيانات واختبارات.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w21.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
-<meta property="og:title" content="الأسبوع 21: بناء APIs بـ FastAPI والربط مع n8n · بايثون للأتمتة والويب">
-<meta property="og:description" content="تحوّل أدواتك (تنظيف بيانات، فواتير، تقارير) إلى API بـ FastAPI يستدعيه n8n أو أي برنامج: endpoints وparameters، وتحقق تلقائي بـ Pydantic، وتوثيق تلقائي، وحماية بمفتاح، وقاعدة بيانات، واختبارات — Python ينفّذ العمل الثقيل وn8n ينظّم.">
+<meta property="og:title" content="الأسبوع 21: بناء API بـ FastAPI وربطها بـ n8n · بايثون للأتمتة والويب">
+<meta property="og:description" content="تحول أدواتك إلى خدمة يناديها n8n أو أي برنامج: عناوين واضحة، وبيانات تُفحص عند الباب، ومفتاح يحميها، وقاعدة بيانات واختبارات.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w21.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w21.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 21: بناء APIs بـ FastAPI والربط مع n8n</h1>
-<p>تحوّل أدواتك (تنظيف بيانات، فواتير، تقارير) إلى API بـ FastAPI يستدعيه n8n أو أي برنامج: endpoints وparameters، وتحقق تلقائي بـ Pydantic، وتوثيق تلقائي، وحماية بمفتاح، وقاعدة بيانات، واختبارات — Python ينفّذ العمل الثقيل وn8n ينظّم.</p>
+<h1>الأسبوع 21: بناء API بـ FastAPI وربطها بـ n8n</h1>
+<p>تحول أدواتك إلى خدمة يناديها n8n أو أي برنامج: عناوين واضحة، وبيانات تُفحص عند الباب، ومفتاح يحميها، وقاعدة بيانات واختبارات.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=21">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أول API بـ FastAPI</h2><p>تنشئ تطبيق FastAPI بـ endpoints فيها path وquery parameters، وتشغّله، وتجرّبه من صفحة التوثيق التلقائية.</p><ul><li>لماذا API؟</li><li>path وquery</li><li>التشغيل والتوثيق</li></ul></section>
-<section><h2>اليوم 2: Pydantic: البيانات الداخلة والخارجة</h2><p>تستقبل JSON في POST بموديلات Pydantic تتحقق تلقائياً (أنواع وقيود وقيم افتراضية)، وتحدد شكل الرد بـ response_model، وتفهم أخطاء 422.</p><ul><li>موديل للـ body</li><li>response_model وشكل الرد</li><li>موديلات مفيدة وحدها</li></ul></section>
-<section><h2>اليوم 3: خدمة حقيقية: أخطاء وأمان</h2><p>تُرجع أخطاء واضحة بـ HTTPException وstatus codes صحيحة، وتحمي الـ API بمفتاح في header عن طريق dependency، وتفتح CORS للصفحات التي تحتاج إليه فقط، وتنظّم الكود بـ routers.</p><ul><li>HTTPException</li><li>مفتاح API بـ dependency</li><li>CORS وrouters</li></ul></section>
-<section><h2>اليوم 4: n8n وFastAPI معاً</h2><p>تجعل n8n يستدعي الـ API الخاص بك (HTTP Request)، ويرسل الـ API إلى n8n (Webhook)، وتستقبل webhooks موقّعة، وتشغّل مهام في الخلفية، وتمنع التكرار بـ idempotency key.</p><ul><li>n8n → API</li><li>API → n8n، وwebhooks موقّعة</li><li>لا تكرار: idempotency</li></ul></section>
-<section><h2>اليوم 5: API بقاعدة بيانات واختبارات</h2><p>تنشئ CRUD كاملاً على SQLite (أسبوع 18) بـ dependency للاتصال، وتفهم متى تستخدم async def، وتكتب اختبارات بـ pytest وTestClient على قاعدة مؤقتة.</p><ul><li>CRUD على SQLite</li><li>متى async def؟</li><li>اختبارات بـ pytest</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تبني خدمة أدوات Python محمية ومختبرة يستخدمها n8n، وتجتاز الاختبار.</p></section>
+<section><h2>اليوم 1: أول API</h2><p>تضع دالة بايثون خلف عنوان، فيناديها أي برنامج، وتجربها من صفحة التوثيق التي تُصنع وحدها.</p><ul><li>لماذا API؟</li><li>المسار والاستعلام</li><li>تشغيل الخادم وصفحة التوثيق</li><li>الطريقة والرمز والترتيب</li><li>دالة قديمة خلف عنوان</li></ul></section>
+<section><h2>اليوم 2: البيانات عند الباب: Pydantic</h2><p>تصف شكل البيانات التي تقبلها والتي تعيدها، فتُفحص وحدها، ويعرف المرسل كل أخطائه مرة واحدة.</p><ul><li>نموذج لجسم الطلب</li><li>ماذا يحول، وماذا يرفض؟</li><li>نموذج داخل نموذج، وقواعدك أنت</li><li>ما يخرج: نموذج للجواب</li><li>Pydantic بلا API</li></ul></section>
+<section><h2>اليوم 3: الأخطاء والحماية</h2><p>ترد بالرمز الصحيح، ولا تفتح الباب إلا لمن معه مفتاح، ولا يكشف خطأ مفاجئ شيئاً من داخل برنامجك.</p><ul><li>خطأ مقصود: <code>HTTPException</code></li><li>مفتاح على الباب</li><li><code>Depends</code>: ما تحتاج إليه الدالة</li><li>تقسيم التطبيق، وCORS</li><li>الخطأ المفاجئ، والحدود</li></ul></section>
+<section><h2>اليوم 4: n8n وبايثون في الاتجاهين</h2><p>ينادي n8n برنامجك بدفعة كاملة، وينادي برنامجك n8n حين ينتهي عمل طويل، ولا يُسجل طلب مرتين مهما أُعيد إرساله.</p><ul><li>دفعة واحدة، ونتيجة لكل عنصر</li><li>عمل طويل: 202 ثم نداء عند الانتهاء</li><li>هل هو حقاً من يقول؟ التوقيع</li><li>الطلب الذي يصل مرتين</li><li>خادمك ينادي غيره</li></ul></section>
+<section><h2>اليوم 5: قاعدة بيانات خلف الـ API، واختباراتها</h2><p>تقرأ وتكتب في SQLite من عدة طلبات معاً بلا خطأ ولا بيع زائد، وتختبر كل ذلك في ثانية دون أن تشغل خادماً.</p><ul><li>اتصال لكل طلب</li><li>قائمة: بحث وصفحات وترتيب</li><li>التعديل حين يأتي اثنان معاً</li><li><code>def</code> أم <code>async def</code>؟</li><li>البداية، والصحة، والاختبارات</li></ul></section>
+<section><h2>اليوم 6: مشروع الأسبوع: خدمة أدوات لـ n8n</h2><p>تبني خدمة حقيقية يناديها n8n وتناديه: تنظف جهات الاتصال، وتسجل الطلبات مرة واحدة، وتصنع تقريراً في الخلفية. ثم تختبر نفسك.</p></section>
 <nav><a href="w20.html">الأسبوع السابق</a> <a href="w22.html">الأسبوع التالي</a></nav>
 </main>
 </body>
