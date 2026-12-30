@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 27: Concurrency: threads, processes and asyncio · Python for automation and the web</title>
-<meta name="description" content="Choose the right tool to speed up work: threads for waiting, processes for heavy computation, and asyncio for thousands of requests — with limits, timeouts, cancellation, producer/consumer queues, and no race conditions.">
+<title>Week 27: Many things at once: threads, processes and asyncio · Python for automation and the web</title>
+<meta name="description" content="You know whether your program waits or computes, choose the right tool, and make it many times as fast without losing work or upsetting a service.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
-<meta property="og:title" content="Week 27: Concurrency: threads, processes and asyncio · Python for automation and the web">
-<meta property="og:description" content="Choose the right tool to speed up work: threads for waiting, processes for heavy computation, and asyncio for thousands of requests — with limits, timeouts, cancellation, producer/consumer queues, and no race conditions.">
+<meta property="og:title" content="Week 27: Many things at once: threads, processes and asyncio · Python for automation and the web">
+<meta property="og:description" content="You know whether your program waits or computes, choose the right tool, and make it many times as fast without losing work or upsetting a service.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w27.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 27: Concurrency: threads, processes and asyncio</h1>
-<p>Choose the right tool to speed up work: threads for waiting, processes for heavy computation, and asyncio for thousands of requests — with limits, timeouts, cancellation, producer/consumer queues, and no race conditions.</p>
+<h1>Week 27: Many things at once: threads, processes and asyncio</h1>
+<p>You know whether your program waits or computes, choose the right tool, and make it many times as fast without losing work or upsetting a service.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=27">Start this week in the app</a></p>
-<section><h2>Day 1: Concurrency versus parallelism</h2><p>Know the kind of work before choosing the tool.</p><ul><li>Waiting or computing?</li><li>The GIL</li><li>Measure before choosing</li></ul></section>
-<section><h2>Day 2: Threads, safely</h2><p>Speed up waiting work with threads without corrupting data.</p><ul><li>as_completed</li><li>Race conditions</li><li>Share less</li></ul></section>
-<section><h2>Day 3: Processes for computation</h2><p>Use all the machine’s cores for heavy computation.</p><ul><li>ProcessPoolExecutor</li><li>Pickling and overhead</li><li>A real example: images in bulk</li></ul></section>
-<section><h2>Day 4: asyncio in depth</h2><p>Run hundreds of async tasks with limits, timeouts and controlled errors.</p><ul><li>TaskGroup</li><li>A limit and a timeout</li><li>Cancellation</li></ul></section>
-<section><h2>Day 5: Patterns: producer and consumer</h2><p>Build an async work line with a queue, workers and backpressure.</p><ul><li>asyncio.Queue</li><li>Backpressure</li><li>A fixed worker pool</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Automation scripts 10× faster with the right tool.</p></section>
+<section><h2>Day 1: Waiting, or computing?</h2><p>You know why your program is slow before you make it faster, work out what you win from doing many things at once, and choose the tool with a single question.</p><ul><li>Two clocks, and not one</li><li>Workers on a list of jobs</li><li>The lock of Python: the GIL</li><li>How much can you win at most?</li><li>The fastest is not to do it: and then choose</li></ul></section>
+<section><h2>Day 2: Threads: wait for ten things at once</h2><p>You make a waiting program faster with three lines, lose no result to a single error, and know when two threads spoil the data and how to prevent it.</p><ul><li>Three lines: <code>ThreadPoolExecutor</code></li><li>One error does not take the others with it</li><li>Two threads and one value: the lost update</li><li>The best lock: share nothing</li><li>How many threads? And how do they stop?</li></ul></section>
+<section><h2>Day 3: Processes: all of the processors that you have</h2><p>You divide heavy computing among all of your processors, know what travels between processes and what that costs, and when they are slower than an ordinary loop.</p><ul><li>The same line, and a new condition</li><li>What travels: pickle</li><li>Small jobs: the price of the trip</li><li>A memory for each: hand out, and then merge</li><li>Do you need them?</li></ul></section>
+<section><h2>Day 4: asyncio: a single thread that never stands still</h2><p>You write <code>async</code> functions and run them together, know what happens when one fails, and why a single line can bring everything to a stop.</p><ul><li><code>async def</code> and <code>await</code></li><li>Together: <code>gather</code></li><li>One of them failed: <code>TaskGroup</code></li><li>One line that stops everybody</li><li><code>async with</code> and <code>async for</code></li></ul></section>
+<section><h2>Day 5: Limits, timeouts and queues</h2><p>You respect the limit of a service, let no single request hang your program, work through a hundred thousand items with steady memory, and stop without losing work.</p><ul><li>How many at once? And how many a second?</li><li>A timeout for each wait, and then another try</li><li>Cancelling: be polite when you are stopped</li><li>A queue, workers, and pressure backwards</li><li>Stop well, and go on from there</li></ul></section>
+<section><h2>Day 6: Project: the morning check</h2><p>You build a program that asks a slow supplier for hundreds of prices in a short time, respects its limits, and goes on from where it stopped. Then test yourself.</p></section>
 <nav><a href="w26.html">Previous week</a> <a href="w28.html">Next week</a></nav>
 </main>
 </body>

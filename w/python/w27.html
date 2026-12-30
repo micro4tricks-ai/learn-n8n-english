@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 27: التزامن: threads وprocesses وasyncio · بايثون للأتمتة والويب</title>
-<meta name="description" content="تختار الأداة الصحيحة لتسريع العمل: threads للانتظار، وprocesses للحساب الثقيل، وasyncio لآلاف الطلبات — مع حدود، ومهلات، وإلغاء، وطوابير منتج/مستهلك، وبدون race conditions.">
+<title>الأسبوع 27: أعمال كثيرة معاً: الخيوط والعمليات وasyncio · بايثون للأتمتة والويب</title>
+<meta name="description" content="تعرف هل ينتظر برنامجك أم يحسب، وتختار الأداة المناسبة، وتجعله أسرع مرات كثيرة دون أن يضيع عمل أو يُزعج خدمة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w27.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
-<meta property="og:title" content="الأسبوع 27: التزامن: threads وprocesses وasyncio · بايثون للأتمتة والويب">
-<meta property="og:description" content="تختار الأداة الصحيحة لتسريع العمل: threads للانتظار، وprocesses للحساب الثقيل، وasyncio لآلاف الطلبات — مع حدود، ومهلات، وإلغاء، وطوابير منتج/مستهلك، وبدون race conditions.">
+<meta property="og:title" content="الأسبوع 27: أعمال كثيرة معاً: الخيوط والعمليات وasyncio · بايثون للأتمتة والويب">
+<meta property="og:description" content="تعرف هل ينتظر برنامجك أم يحسب، وتختار الأداة المناسبة، وتجعله أسرع مرات كثيرة دون أن يضيع عمل أو يُزعج خدمة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w27.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w27.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 27: التزامن: threads وprocesses وasyncio</h1>
-<p>تختار الأداة الصحيحة لتسريع العمل: threads للانتظار، وprocesses للحساب الثقيل، وasyncio لآلاف الطلبات — مع حدود، ومهلات، وإلغاء، وطوابير منتج/مستهلك، وبدون race conditions.</p>
+<h1>الأسبوع 27: أعمال كثيرة معاً: الخيوط والعمليات وasyncio</h1>
+<p>تعرف هل ينتظر برنامجك أم يحسب، وتختار الأداة المناسبة، وتجعله أسرع مرات كثيرة دون أن يضيع عمل أو يُزعج خدمة.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=27">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: التزامن مقابل التوازي</h2><p>تعرف نوع العمل قبل أن تختار الأداة.</p><ul><li>هل ينتظر أم يحسب؟</li><li>الـ GIL</li><li>قِس قبل أن تختار</li></ul></section>
-<section><h2>اليوم 2: الـ threads بأمان</h2><p>تسرّع أعمال الانتظار بـ threads دون أن تفسد البيانات.</p><ul><li>as_completed</li><li>race condition</li><li>شارك أقل</li></ul></section>
-<section><h2>اليوم 3: الـ processes للحساب</h2><p>تستخدم كل cores الجهاز في الحساب الثقيل.</p><ul><li>ProcessPoolExecutor</li><li>pickle والتكلفة</li><li>مثال حقيقي: صور بالجملة</li></ul></section>
-<section><h2>اليوم 4: asyncio بعمق</h2><p>تشغّل مئات مهام async بحدود ومهلات وأخطاء متحكَّم فيها.</p><ul><li>TaskGroup</li><li>حد ومهلة</li><li>الإلغاء</li></ul></section>
-<section><h2>اليوم 5: أنماط: منتج ومستهلك</h2><p>تبني خط عمل async بطابور وعمّال وضغط عكسي.</p><ul><li>asyncio.Queue</li><li>الضغط العكسي</li><li>worker pool ثابت</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>سكربتات أتمتة أسرع 10× بالأداة الصح.</p></section>
+<section><h2>اليوم 1: انتظار أم حساب؟</h2><p>تعرف لماذا برنامجك بطيء قبل أن تسرّعه، وتحسب ما تكسبه من العمل على أشياء كثيرة معاً، وتختار الأداة من سؤال واحد.</p><ul><li>ساعتان، لا واحدة</li><li>عمّال على قائمة أعمال</li><li>قفل بايثون: الـ GIL</li><li>كم تكسب على الأكثر؟</li><li>الأسرع ألا تعمل: ثم اختر</li></ul></section>
+<section><h2>اليوم 2: الخيوط: انتظر عشرة أشياء معاً</h2><p>تسرّع برنامجاً ينتظر بثلاثة أسطر، ولا تضيع نتيجة بسبب خطأ واحد، وتعرف متى يفسد خيطان البيانات وكيف تمنع ذلك.</p><ul><li>ثلاثة أسطر: <code>ThreadPoolExecutor</code></li><li>خطأ واحد لا يأخذ معه الباقي</li><li>خيطان وقيمة واحدة: التحديث الضائع</li><li>أفضل قفل: ألا تشترك</li><li>كم خيطاً؟ وكيف يتوقف؟</li></ul></section>
+<section><h2>اليوم 3: العمليات: كل معالجات حاسوبك</h2><p>تقسم حساباً ثقيلاً على كل معالجاتك، وتعرف ماذا يسافر بين العمليات وكم يكلف، وتعرف متى تكون أبطأ من حلقة عادية.</p><ul><li>السطر نفسه، وشرط جديد</li><li>ما يسافر: pickle</li><li>أعمال صغيرة: ثمن الرحلة</li><li>ذاكرة لكل عملية: وزّع ثم اجمع</li><li>هل تحتاج إليها؟</li></ul></section>
+<section><h2>اليوم 4: asyncio: خيط واحد لا يقف</h2><p>تكتب دوال <code>async</code> وتشغّلها معاً، وتعرف ماذا يحدث حين تفشل واحدة، ولماذا قد يوقف سطر واحد كل شيء.</p><ul><li><code>async def</code> و<code>await</code></li><li>معاً: <code>gather</code></li><li>واحدة فشلت: <code>TaskGroup</code></li><li>سطر واحد يوقف الجميع</li><li><code>async with</code> و<code>async for</code></li></ul></section>
+<section><h2>اليوم 5: حدود ومهل وطوابير</h2><p>تحترم حد الخدمة، ولا يعلّق برنامجك طلب واحد، وتعمل على مئة ألف عنصر بذاكرة ثابتة، وتتوقف دون أن تضيع عملاً.</p><ul><li>كم معاً؟ وكم في الثانية؟</li><li>مهلة لكل انتظار، ثم محاولة أخرى</li><li>الإلغاء: كن مؤدباً حين تُوقف</li><li>طابور وعمّال وضغط عكسي</li><li>قف جيداً، وأكمل من حيث وقفت</li></ul></section>
+<section><h2>اليوم 6: مشروع: فحص الصباح</h2><p>تبني برنامجاً يسأل مورّداً بطيئاً عن مئات الأسعار في وقت قصير، ويحترم حدوده، ويكمل من حيث توقف. ثم تختبر نفسك.</p></section>
 <nav><a href="w26.html">الأسبوع السابق</a> <a href="w28.html">الأسبوع التالي</a></nav>
 </main>
 </body>
