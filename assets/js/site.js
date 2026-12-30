@@ -169,6 +169,8 @@
 
   // a question or option with code on several lines: the sentence first, the code in its own left-to-right block
   S.codeText = function(s, inline){
+    var fence = /^([^\n]+)\n+```\w*\n([\s\S]*?)\n```\s*$/.exec(s);   // written like a lesson: the sentence, then ``` around the code
+    if(fence) return S.ltr(fence[1], inline(fence[1])) + '<code class="q-code" dir="ltr">' + S.esc(fence[2]) + '</code>';
     var lines = String(s == null ? '' : s).split('\n');
     if(lines.length < 2) return S.ltr(lines[0], inline(lines[0]));
     var f = lines[0];

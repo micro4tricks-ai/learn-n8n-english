@@ -619,7 +619,7 @@ details.ans summary,.mk-all summary,.wf-paste summary,.talk summary,.jr-ex summa
 /* under a practice task: what the learner should see; and the kit of a weekly project */
 .task{flex-wrap:wrap;}
 .task label{flex:1 1 0;min-width:0;}
-details.see{flex:0 0 100%;font-size:14px;margin:2px 0 4px;padding-inline-start:26px;}
+details.see{flex:0 0 100%;min-width:0;font-size:14px;margin:2px 0 4px;padding-inline-start:26px;}
 .challenge details.see{padding-inline-start:0;margin-top:10px;}
 details.see summary{cursor:pointer;color:var(--accent-ink);font-weight:500;font-size:13.5px;}
 details.see p{margin:6px 0 0;color:var(--muted);max-width:74ch;}

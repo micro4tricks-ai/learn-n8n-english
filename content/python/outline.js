@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -41,8 +41,8 @@ JOURNEY.outline({
   { ar: 'الرسوم والتقارير والجدولة ومشروع الشهر', en: 'Charts, reports, scheduling and the month project' },
   { ar: 'بناء API بـ FastAPI وربطها بـ n8n', en: 'Building an API with FastAPI, and joining it to n8n' },
   { ar: 'الجودة: الاختبارات والأنواع والفحص الآلي', en: 'Quality: tests, types and checks that run by themselves' },
-  { ar: 'Python والذكاء الاصطناعي: LLMs وMCP', en: 'Python and AI: LLMs and MCP' },
-  { ar: 'النشر ومشروع التخرج', en: 'Deployment and the capstone project' },
+  { ar: 'بايثون والذكاء الاصطناعي: النماذج والأدوات وMCP', en: 'Python and AI: models, tools and MCP' },
+  { ar: 'النشر ومشروع الأشهر الستة', en: 'Deployment, and the project of six months' },
   { ar: 'الدوال المتقدمة: Decorators وClosures وGenerators', en: 'Advanced functions: decorators, closures and generators' },
   { ar: 'Context managers وdataclasses والأنواع بعمق', en: 'Context managers, dataclasses and typing in depth' },
   { ar: 'التزامن: Threads وProcesses وasyncio', en: 'Concurrency: threads, processes and asyncio' },

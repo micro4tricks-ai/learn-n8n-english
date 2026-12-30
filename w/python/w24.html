@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 24: النشر ومشروع التخرج · بايثون للأتمتة والويب</title>
-<meta name="description" content="تشغّل عملك في الإنتاج: تضع تطبيق Python في Docker، وتشغّله مع n8n وPostgres بـ docker compose، وتنشره على سيرفر بـ HTTPS، وتجعل GitHub Actions يختبر وينشر تلقائياً، وتجهّز portfolio وعروض عمل حر — وتختم الرحلة بمشروع تخرج كامل.">
+<title>الأسبوع 24: النشر ومشروع الأشهر الستة · بايثون للأتمتة والويب</title>
+<meta name="description" content="تضع برنامجك عند غيرك: صورة Docker، وخدمات تعمل معاً، وHTTPS، ونشر يعود وحده، وفحوص عند كل رفع، وتسليم واضح. ثم تجمع ستة أشهر في مشروع واحد.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w24.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
-<meta property="og:title" content="الأسبوع 24: النشر ومشروع التخرج · بايثون للأتمتة والويب">
-<meta property="og:description" content="تشغّل عملك في الإنتاج: تضع تطبيق Python في Docker، وتشغّله مع n8n وPostgres بـ docker compose، وتنشره على سيرفر بـ HTTPS، وتجعل GitHub Actions يختبر وينشر تلقائياً، وتجهّز portfolio وعروض عمل حر — وتختم الرحلة بمشروع تخرج كامل.">
+<meta property="og:title" content="الأسبوع 24: النشر ومشروع الأشهر الستة · بايثون للأتمتة والويب">
+<meta property="og:description" content="تضع برنامجك عند غيرك: صورة Docker، وخدمات تعمل معاً، وHTTPS، ونشر يعود وحده، وفحوص عند كل رفع، وتسليم واضح. ثم تجمع ستة أشهر في مشروع واحد.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w24.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w24.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 24: النشر ومشروع التخرج</h1>
-<p>تشغّل عملك في الإنتاج: تضع تطبيق Python في Docker، وتشغّله مع n8n وPostgres بـ docker compose، وتنشره على سيرفر بـ HTTPS، وتجعل GitHub Actions يختبر وينشر تلقائياً، وتجهّز portfolio وعروض عمل حر — وتختم الرحلة بمشروع تخرج كامل.</p>
+<h1>الأسبوع 24: النشر ومشروع الأشهر الستة</h1>
+<p>تضع برنامجك عند غيرك: صورة Docker، وخدمات تعمل معاً، وHTTPS، ونشر يعود وحده، وفحوص عند كل رفع، وتسليم واضح. ثم تجمع ستة أشهر في مشروع واحد.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=24">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Docker لتطبيق Python</h2><p>تكتب Dockerfile لتطبيق Python (FastAPI)، وتبني image وتشغّل container، وتمرّر الإعدادات والأسرار بمتغيرات البيئة، وتحفظ البيانات في volume.</p><ul><li>لماذا Docker؟</li><li>build وrun</li><li>الإعدادات من البيئة</li></ul></section>
-<section><h2>اليوم 2: docker compose: API وn8n وPostgres</h2><p>تشغّل أكتر من خدمة مع بعض بملف compose واحد: الـ API بتاعك وn8n وPostgres، بشبكة مشتركة وvolumes وhealthchecks وrestart، والأسرار من .env.</p><ul><li>ملف compose</li><li>الشبكة والأسرار</li><li>النسخ الاحتياطي</li></ul></section>
-<section><h2>اليوم 3: النشر على سيرفر بـ HTTPS</h2><p>تنشر المشروع على VPS: SSH، وتنزّل الكود بـ git، وcompose، وreverse proxy بـ Caddy لـ HTTPS تلقائي، وfirewall، ومتابعة اللوجات والتحديث.</p><ul><li>السيرفر</li><li>Caddy لـ HTTPS</li><li>التشغيل اليومي</li></ul></section>
-<section><h2>اليوم 4: GitHub Actions: CI/CD</h2><p>تجعل GitHub يشغّل ruff وmypy وpytest مع كل push وpull request، ويبني الـ image، وينشر تلقائياً عندما تنجح الاختبارات — بأسرار GitHub لا في الكود.</p><ul><li>workflow اختبارات (CI)</li><li>النشر بعد نجاح الاختبارات (CD)</li><li>تحديثات الحزم والأمان</li></ul></section>
-<section><h2>اليوم 5: العمل الحر والـ portfolio والخطوة القادمة</h2><p>تعرض عملك بـ portfolio مقنع، وتصوغ عروض أتمتة (Python + n8n) بأسعار منطقية، وتسلّم المشاريع بتوثيق وعقد صيانة، وتعرف ماذا تتعلم بعد ذلك.</p><ul><li>portfolio بيبيع</li><li>العروض والتسعير</li><li>التسليم والخطوة القادمة</li></ul></section>
-<section><h2>اليوم 6: مشروع التخرج والاختبار الأخير</h2><p>تبني مشروع تخرج كاملاً يجمع الرحلة كلها وتنشره، وتجتاز آخر اختبار ليُفتح الامتحان النهائي.</p></section>
+<section><h2>اليوم 1: برنامجك في صندوق: Docker</h2><p>تضع برنامج بايثون ومكتباته في صورة واحدة تعمل على أي خادم كما تعمل عندك، صغيرة، وبلا أسرار داخلها، وتقول سبب فشلها بوضوح.</p><ul><li>الصورة والحاوية</li><li>Dockerfile سطراً سطراً</li><li>الطبقات: لماذا هذا الترتيب؟</li><li>إعدادات توقف البداية الخاطئة</li><li>كيف تتوقف؟ وماذا يقول رقم الخروج؟</li></ul></section>
+<section><h2>اليوم 2: الخدمات معاً: compose</h2><p>تصف مشروعك كله في ملف واحد: الواجهة، والعامل، وn8n، والبيانات. وتعرف بصدق هل يعمل، وتستعيد نسخة احتياطية بيدك قبل أن تحتاجها.</p><ul><li>ملف واحد للمشروع كله</li><li>ملف .env والمتغيرات</li><li>صحة لا تكذب</li><li>واجهة وعامل على قاعدة واحدة</li><li>نسخة احتياطية استعدتها بيدك</li></ul></section>
+<section><h2>اليوم 3: على الخادم: HTTPS ونشر يعود وحده</h2><p>تنقل مشروعك إلى خادم بباب واحد مشفر، وتنشر نسخة جديدة بأمر واحد يعود وحده إن فشلت، وتعرف بالعطل قبل العميل.</p><ul><li>الساعة الأولى على الخادم</li><li>باب واحد: Caddy</li><li>نشر يعود وحده</li><li>تغيير جدول فيه بيانات</li><li>تعرف قبل العميل</li></ul></section>
+<section><h2>اليوم 4: من الرفع إلى الخادم: CI/CD</h2><p>كل رفع إلى GitHub يُفحص وحده، وكل رقم إصدار يصنع صورة جاهزة، والأسرار لا تظهر في كود ولا سجل، والتحديثات تصلك طلبات دمج مفحوصة.</p><ul><li>من الفحص إلى الإصدار</li><li>أين تعيش الصور؟</li><li>أسرار لا تظهر</li><li>من GitHub إلى خادمك</li><li>التحديثات تأتي إليك</li></ul></section>
+<section><h2>اليوم 5: تعرضه، وتتفق عليه، وتسلّمه</h2><p>تحول كوداً يعمل عندك إلى عمل يفهمه غيرك: مستودع يشغّله غريب، وعرض له نهاية واضحة، وتسليم لا يحتاج إليك بعده.</p><ul><li>مستودع يشغّله غريب</li><li>كم يأخذ؟ مدى، لا رقم</li><li>عرض له نهاية</li><li>تسليم لا يحتاج إليك</li><li>بعد التسليم: دعم له حدود</li></ul></section>
+<section><h2>اليوم 6: مشروع الأشهر الستة: مكتب المتجر</h2><p>تجمع ما تعلمته في برنامج واحد يعمل وحده: يستقبل الطلبات، ويرسل تقرير كل صباح عبر n8n، ويُنشر بأمر، ويعود إن فشل. ثم تختبر نفسك.</p></section>
 <nav><a href="w23.html">الأسبوع السابق</a> <a href="w25.html">الأسبوع التالي</a></nav>
 </main>
 </body>
