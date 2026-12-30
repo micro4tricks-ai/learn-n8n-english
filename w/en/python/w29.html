@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 29: Advanced pandas and Polars · Python for automation and the web</title>
-<meta name="description" content="Analyse real data quickly with readable code: validated merges, reshaping tables (long/wide), advanced aggregation, less memory, vectorised operations, time series — and know when Polars or DuckDB is faster.">
+<title>Week 29: Large tables and hard questions: pandas, Polars and DuckDB · Python for automation and the web</title>
+<meta name="description" content="You know what pandas does silently, bring tables of different shapes together, answer the questions of time, make a report faster by measuring, and move it to another tool while proving that the numbers stay the same.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w29.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w29.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w29.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w29.html">
-<meta property="og:title" content="Week 29: Advanced pandas and Polars · Python for automation and the web">
-<meta property="og:description" content="Analyse real data quickly with readable code: validated merges, reshaping tables (long/wide), advanced aggregation, less memory, vectorised operations, time series — and know when Polars or DuckDB is faster.">
+<meta property="og:title" content="Week 29: Large tables and hard questions: pandas, Polars and DuckDB · Python for automation and the web">
+<meta property="og:description" content="You know what pandas does silently, bring tables of different shapes together, answer the questions of time, make a report faster by measuring, and move it to another tool while proving that the numbers stay the same.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w29.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w29.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 29: Advanced pandas and Polars</h1>
-<p>Analyse real data quickly with readable code: validated merges, reshaping tables (long/wide), advanced aggregation, less memory, vectorised operations, time series — and know when Polars or DuckDB is faster.</p>
+<h1>Week 29: Large tables and hard questions: pandas, Polars and DuckDB</h1>
+<p>You know what pandas does silently, bring tables of different shapes together, answer the questions of time, make a report faster by measuring, and move it to another tool while proving that the numbers stay the same.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=29">Start this week in the app</a></p>
-<section><h2>Day 1: Merging with checks</h2><p>Merge tables without silently duplicating or losing rows.</p><ul><li>validate</li><li>indicator</li><li>Row counts before and after</li></ul></section>
-<section><h2>Day 2: Reshaping tables</h2><p>Switch between long and wide shapes as needed.</p><ul><li>Long and wide</li><li>pivot_table with totals</li><li>Named aggregation</li></ul></section>
-<section><h2>Day 3: Performance and memory</h2><p>Make pandas 10× faster and much lighter.</p><ul><li>Vectorised operations</li><li>Types and memory</li><li>Read in chunks</li></ul></section>
-<section><h2>Day 4: Time series</h2><p>Analyse time-based data: trends, moving averages and comparisons.</p><ul><li>The time index</li><li>The moving average</li><li>Missing days</li></ul></section>
-<section><h2>Day 5: Polars and DuckDB</h2><p>Know when newer tools are much faster than pandas.</p><ul><li>Polars</li><li>Lazy: a plan before running</li><li>DuckDB: SQL on files</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Fast, accurate data analysis with the right tool.</p></section>
+<section><h2>Day 1: What pandas does without telling you</h2><p>You know the silent rules that change your numbers: how rows find each other, when a copy is a copy, what “missing” means, and how a test proves that a table is right.</p><ul><li>Rows meet by their names</li><li>Is this a copy? The rule of pandas 3</li><li>Three kinds of “missing”</li><li>A type is a promise: write it, and check it</li><li>How do you test a table?</li></ul></section>
+<section><h2>Day 2: Tables that do not look alike</h2><p>You bring tables of different shapes together without changing the total: lists inside cells, headings on two levels, a price that changes with time, and periods that have a start and an end.</p><ul><li>A list inside a cell</li><li>Headings on two levels</li><li>The price as it was on that day</li><li>From a date to a date</li><li>One row for each what?</li></ul></section>
+<section><h2>Day 3: Windows, gaps, and who came back</h2><p>You answer the questions about time that many get wrong: a mean of seven real days, for each shop alone, days without a sale, how many days in a row, and how many customers came back.</p><ul><li>Seven rows, or seven days?</li><li>Each shop by itself</li><li>A calendar without holes</li><li>How many in a row? And when does a new visit begin?</li><li>Who came back? The table of cohorts</li></ul></section>
+<section><h2>Day 4: Faster, and with less memory</h2><p>You measure before you change anything, turn a hard rule into columns, choose types that do not break your numbers, store in a form that is read in a moment, and sum up a file that is larger than your memory.</p><ul><li>Where does the time go?</li><li>A hard rule without a loop</li><li>A smaller type, and its limits</li><li>Parquet: a file that knows its columns</li><li>Larger than the memory: which numbers add up?</li></ul></section>
+<section><h2>Day 5: Polars and DuckDB: when, and how do you move safely?</h2><p>You write the same report with two faster tools, know where they differ from pandas in meaning and not only in spelling, and prove that the numbers have not changed.</p><ul><li>Polars: a sentence that describes the column</li><li>It is not pandas with other names</li><li>A plan before the work</li><li>DuckDB: ask the file in SQL</li><li>Which one, and how do I prove that nothing broke?</li></ul></section>
+<section><h2>Day 6: The project: the report of a year, with three engines</h2><p>You build a report from some nine hundred thousand orders, with every trap of this week in them, write it in pandas, Polars and DuckDB, and prove that the three agree in every row. Then test yourself.</p></section>
 <nav><a href="w28.html">Previous week</a> <a href="w30.html">Next week</a></nav>
 </main>
 </body>
