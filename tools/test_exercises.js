@@ -14,19 +14,19 @@ const X = window.JOURNEY.exercise;
 const ROOT = path.resolve(__dirname, '..');
 const parseHtml = html => new (require('jsdom').JSDOM)(html).window.document;   // a document for the css drills
 const PY = process.env.PYTHON || ['python', 'python3', 'py'].find(c => { const r = spawnSync(c, ['-c', 'import sys; print(sys.version_info >= (3, 10))'], { encoding: 'utf8' }); return r.stdout && r.stdout.trim() === 'True'; });
-const BANNED = /^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(threading(?!\s+import\s+R?Lock\s*$)|multiprocessing|concurrent|subprocess|socket|requests|urllib\.request|http\.client|bs4|openpyxl|pytest)\b/m;
+const BANNED = /^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(threading(?!\s+import\s+R?Lock\s*$)|multiprocessing|concurrent|subprocess|socket|requests|urllib\.request|http\.client|bs4|openpyxl)\b/m;
 // pandas, numpy and matplotlib do load on the page (Pyodide). Drills on them run with the local libraries: -I would hide a
 // per-user install, so these run without it. On CI they are installed (test.yml) and must be there; on a computer without them they are skipped.
 const LIBS = /^\s*(?:from|import)\s+(pandas|numpy|matplotlib)\b/m;
 const HAVE_LIBS = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import pandas, numpy, matplotlib'], { encoding: 'utf8' }).status === 0;
 if(PY && !HAVE_LIBS && process.env.CI){ console.log('pandas, numpy and matplotlib are not installed: see .github/workflows/test.yml'); process.exit(1); }
-// FastAPI and Pydantic load on the page too, and pyrun.js gives asyncio a loop that works in the worker (week 21 on)
-const WEB = /^\s*(?:from|import)\s+(fastapi|pydantic|starlette)\b/m;
-const HAVE_WEB = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import pydantic; from fastapi.testclient import TestClient'], { encoding: 'utf8' }).status === 0;
-if(PY && !HAVE_WEB && process.env.CI){ console.log('fastapi, pydantic and httpx are not installed: see .github/workflows/test.yml'); process.exit(1); }
+// FastAPI, Pydantic and pytest load on the page too, and pyrun.js gives asyncio a loop that works in the worker (week 21 on)
+const WEB = /^\s*(?:from|import)\s+(fastapi|pydantic|starlette|pytest)\b/m;
+const HAVE_WEB = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import pydantic, pytest; from fastapi.testclient import TestClient'], { encoding: 'utf8' }).status === 0;
+if(PY && !HAVE_WEB && process.env.CI){ console.log('fastapi, pydantic, httpx and pytest are not installed: see .github/workflows/test.yml'); process.exit(1); }
 const uses = (re, code, x) => re.test(code || '') || re.test((x.check || {}).test || '');
-const needsLibs = (code, x) => uses(LIBS, code, x) || uses(WEB, code, x);
-const missingLibs = (code, x) => (!HAVE_LIBS && uses(LIBS, code, x)) || (!HAVE_WEB && uses(WEB, code, x));
+const needsLibs = (code, x) => uses(LIBS, code, x) || uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x);
+const missingLibs = (code, x) => (!HAVE_LIBS && uses(LIBS, code, x)) || (!HAVE_WEB && (uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x)));
 
 const runJs = (code, x) => vm.runInNewContext('(' + X.runJs.toString() + ')(job)',
   { job: { code, test: x.check.test || '', input: x.input || null }, setTimeout, clearTimeout, URL, URLSearchParams, Request, Response, Headers, TextEncoder, TextDecoder, structuredClone }, { timeout: 3000 });

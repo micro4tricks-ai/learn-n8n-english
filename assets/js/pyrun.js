@@ -120,15 +120,19 @@ del _page_async`;
         }catch(err){}
         try{ if(/\bfastapi\.testclient\b/.test(e.data.code)) await p.loadPackage('httpx', { messageCallback: function(){}, errorCallback: function(){} }); }catch(err){}
         postMessage({ started: true });
-        // Every run is a new program: the libraries stay loaded, so put back what the run before may have changed (folder, chart style, open figures).
+        // Every run is a new program: the libraries stay loaded, so put back what the run before may have changed (folder, chart style, open figures, modules from its files).
         try{
           p.runPython('import os, sys\nos.environ.setdefault("MPLBACKEND", "Agg")\nos.chdir(os.path.expanduser("~"))\n' +
+            'sys.dont_write_bytecode = True\nfor _n, _m in list(sys.modules.items()):\n    if str(getattr(_m, "__file__", None) or "").startswith(os.getcwd() + "/"): del sys.modules[_n]\n' +
             'if "matplotlib.pyplot" in sys.modules:\n    import matplotlib\n    matplotlib.rcdefaults()\n    sys.modules["matplotlib.pyplot"].close("all")');
           if(/\b(asyncio|fastapi|starlette|httpx|anyio)\b/.test(e.data.code)) p.runPython(asyncKit, { globals: p.toPy({}) });
         }catch(err){}
         var before = stamps(p);
-        p.setStdout({ batched: function(s){ out.push(s); } });
-        p.setStderr({ batched: function(s){ out.push(s); } });
+        // both streams byte by byte, so text written in pieces (print(…, end=''), pytest's dots) stays on one line
+        function pipe(){ var dec = new TextDecoder(); return { write: function(b){ out.push(dec.decode(b, { stream: true })); return b.length; } }; }
+        function said(){ try{ p.runPython('import sys; sys.stdout.flush(); sys.stderr.flush()'); }catch(e){} return out.join('').replace(/\n$/, ''); }
+        p.setStdout(pipe());
+        p.setStderr(pipe());
         p.setStdin({ stdin: function(){ return lines.length ? lines.shift() : undefined; } });
         function images(){
           var after = stamps(p), list = [];
@@ -139,12 +143,15 @@ del _page_async`;
           return list.slice(0, 6);
         }
         try{
-          p.runPython(e.data.code, { globals: p.toPy({}) });
-          postMessage({ ok: true, out: out.join('\n'), images: images() });
+          // code that asks for its own __file__ (pytest.main([__file__])) is saved first, as it would be on a computer
+          var own = { __name__: '__main__' };   // without it, code under  if __name__ == "__main__":  never runs
+          if(/\b__file__\b/.test(e.data.code)){ own.__file__ = p.runPython('import os; os.path.abspath("main.py")'); p.FS.writeFile(own.__file__, e.data.code); }
+          p.runPython(e.data.code, { globals: p.toPy(own) });
+          postMessage({ ok: true, out: said(), images: images() });
         }catch(err){
           var m = String(err && err.message || err);
           var shown = m.split('\n').filter(function(l){ return l && !/^  File "\/lib|^    |_pyodide|pyodide\/|Traceback/.test(l); });
-          postMessage({ ok: false, out: out.join('\n'), error: shown.slice(-3).join('\n') || m, images: images() });
+          postMessage({ ok: false, out: said(), error: shown.slice(-3).join('\n') || m, images: images() });
         }
       }, function(err){ postMessage({ ok: false, load: true, error: String(err) }); });
     };

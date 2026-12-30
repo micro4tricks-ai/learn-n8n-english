@@ -17,9 +17,11 @@ wk.days.forEach(d => [].concat(d.learn || [], d.code || []).forEach((x, i) => {
   const code = String(typeof (x.ex || x.p) === 'object' ? (x.ex || x.p).en : (x.ex || x.p) || '');
   const where = 'day ' + d.d + ' #' + (i + 1);
   if(!code || x.show || x.lang || typeof x.run === 'string' || SHELL.test(code) || x.err || /^[A-Za-z_-]+\/\n|├──/.test(code)){ skip++; return; }
+  const own = /\b__file__\b/.test(code);   // it asks for its own file, so it gets one
+  if(own) fs.writeFileSync(path.join(cwd, 'main.py'), code);
   const r = process.argv.includes('--syntax')
     ? spawnSync('python', ['-X', 'utf8', '-c', 'import ast, sys; ast.parse(sys.stdin.read())'], { input: code, encoding: 'utf8' })
-    : spawnSync(process.env.PYTHON || 'python', ['-X', 'utf8', '-c', code], { input: x.stdin || '', encoding: 'utf8', timeout: 60000, cwd });
+    : spawnSync(process.env.PYTHON || 'python', ['-X', 'utf8', ...(own ? ['main.py'] : ['-c', code])], { input: x.stdin || '', encoding: 'utf8', timeout: 60000, cwd });
   if(r.status === 0){ ok++; return; }
   fail++;
   console.log('FAIL ' + where + ':\n' + (r.stderr || '').trim().split('\n').slice(-4).join('\n') + '\n');

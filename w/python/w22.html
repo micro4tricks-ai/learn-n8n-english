@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 22: الجودة: الاختبارات والأنواع وasync · بايثون للأتمتة والويب</title>
-<meta name="description" content="تكتب كوداً تعتمد عليه وتغيّره دون خوف: اختبارات بـ pytest (fixtures وparametrize وmock)، وأنواع يفحصها mypy، وكود منسّق ومفحوص بـ ruff وpre-commit، وعمل متوازٍ بـ asyncio وthreads — عادات الفرق المحترفة نفسها.">
+<title>الأسبوع 22: الجودة: الاختبارات والأنواع والفحص الآلي · بايثون للأتمتة والويب</title>
+<meta name="description" content="تغيّر كودك دون خوف: اختبارات من الطلب، وأنواع تُفحص قبل التشغيل، وأدوات تجد الأخطاء الشائعة، وفحص يعمل وحده عند كل تغيير.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w22.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w22.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w22.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w22.html">
-<meta property="og:title" content="الأسبوع 22: الجودة: الاختبارات والأنواع وasync · بايثون للأتمتة والويب">
-<meta property="og:description" content="تكتب كوداً تعتمد عليه وتغيّره دون خوف: اختبارات بـ pytest (fixtures وparametrize وmock)، وأنواع يفحصها mypy، وكود منسّق ومفحوص بـ ruff وpre-commit، وعمل متوازٍ بـ asyncio وthreads — عادات الفرق المحترفة نفسها.">
+<meta property="og:title" content="الأسبوع 22: الجودة: الاختبارات والأنواع والفحص الآلي · بايثون للأتمتة والويب">
+<meta property="og:description" content="تغيّر كودك دون خوف: اختبارات من الطلب، وأنواع تُفحص قبل التشغيل، وأدوات تجد الأخطاء الشائعة، وفحص يعمل وحده عند كل تغيير.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w22.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w22.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 22: الجودة: الاختبارات والأنواع وasync</h1>
-<p>تكتب كوداً تعتمد عليه وتغيّره دون خوف: اختبارات بـ pytest (fixtures وparametrize وmock)، وأنواع يفحصها mypy، وكود منسّق ومفحوص بـ ruff وpre-commit، وعمل متوازٍ بـ asyncio وthreads — عادات الفرق المحترفة نفسها.</p>
+<h1>الأسبوع 22: الجودة: الاختبارات والأنواع والفحص الآلي</h1>
+<p>تغيّر كودك دون خوف: اختبارات من الطلب، وأنواع تُفحص قبل التشغيل، وأدوات تجد الأخطاء الشائعة، وفحص يعمل وحده عند كل تغيير.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=22">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: pytest</h2><p>تكتب اختبارات بـ pytest بـ assert عادي، وتختبر حالات كثيرة بـ parametrize، وتتأكد من الأخطاء بـ pytest.raises، وتقارن الأرقام العشرية بـ approx.</p><ul><li>أول اختبار</li><li>parametrize</li><li>raises وapprox</li></ul></section>
-<section><h2>اليوم 2: تصميم الاختبارات وmock</h2><p>تفرّق بين unit وintegration، وتستخدم fixtures وtmp_path، وتستبدل الشبكة والوقت بـ monkeypatch وmock لتبقى الاختبارات سريعة وثابتة، وتقيس التغطية.</p><ul><li>fixtures وtmp_path</li><li>mock وmonkeypatch</li><li>الوقت والتغطية</li></ul></section>
-<section><h2>اليوم 3: الأنواع وmypy</h2><p>تكتب type hints أدق (list[dict[str, int]] و| None وTypedDict وProtocol وCallable)، وتشغّل mypy ليجد الأخطاء قبل التشغيل.</p><ul><li>أنواع أدق</li><li>TypedDict وProtocol وCallable</li><li>mypy</li></ul></section>
-<section><h2>اليوم 4: ruff وpre-commit ومراجعة الكود</h2><p>تنسّق الكود وتفحصه تلقائياً بـ ruff، وتجعل Git يرفض أي commit غير نظيف بـ pre-commit، وتراجع كودك (وكود غيرك) بقائمة واضحة.</p><ul><li>ruff: فحص وتنسيق</li><li>pre-commit</li><li>مراجعة الكود</li></ul></section>
-<section><h2>اليوم 5: async والتوازي</h2><p>تنفّذ طلبات كثيرة في الوقت نفسه بـ asyncio وhttpx، وتتحكم في العدد بـ Semaphore حتى لا تتجاوز حدود الـ API، وتستخدم threads للعمل الذي ينتظر I/O وكوده sync، وتعرف كيف تختار.</p><ul><li>coroutines وgather</li><li>httpx.AsyncClient وSemaphore</li><li>threads للكود الـ sync</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تحوّل مشروعاً إلى مستوى الفرق المحترفة: اختبارات وأنواع وفحص وتنسيق وتوازٍ محترم، وتجتاز الاختبار.</p></section>
+<section><h2>اليوم 1: أول اختبارات بـ pytest</h2><p>تكتب اختبارات قصيرة تعمل كلها بأمر واحد، وتقول لك بدقة ما الذي انكسر قبل أن يعرفه عميلك.</p><ul><li>الاختبار الأول</li><li>اقرأ الفشل</li><li>حالات كثيرة: <code>parametrize</code></li><li>الأخطاء المتوقعة، والأرقام العشرية</li><li>هل يختبر الاختبار شيئاً؟</li></ul></section>
+<section><h2>اليوم 2: تصميم الاختبارات</h2><p>تختبر كوداً يقرأ ملفات ويكتب في قاعدة بيانات ويرسل رسائل، دون إنترنت ودون أن يصل شيء إلى أحد، وكل اختبار مستقل عن غيره.</p><ul><li>التجهيز المشترك: <code>fixture</code></li><li>الملفات والبيئة والشاشة: تجهيزات جاهزة</li><li>البديل: لا إنترنت ولا رسائل حقيقية</li><li>الساعة والانتظار والحظ</li><li>ما الذي لم يُختبر؟</li></ul></section>
+<section><h2>اليوم 3: الأنواع و<code>mypy</code></h2><p>تكتب أنواع دوالك، وتشغّل أداة تقرأ الكود كله وتجد أخطاء لم تقع بعد، دون أن تشغّل البرنامج.</p><ul><li>ما تقوله الأنواع</li><li><code>mypy</code> تقرأ الكود كله</li><li><code>None</code>: أكثر ما تجده</li><li>شكل القاموس، وشكل الكائن</li><li>مشروع قديم، وما لا تراه الأداة</li></ul></section>
+<section><h2>اليوم 4: كود نظيف: <code>ruff</code> و<code>pre-commit</code></h2><p>تترك ترتيب الكود لأداة، وتجعل أداة ثانية تشير إلى الأخطاء الشائعة، ثم تجعلهما تعملان وحدهما قبل كل حفظ في Git.</p><ul><li>الترتيب: لا نقاش بعد اليوم</li><li>الأخطاء الشائعة: <code>ruff check</code></li><li>أي قواعد؟ ومتى تخالفها؟</li><li>قبل كل حفظ: <code>pre-commit</code></li><li>كيف ترى الأداة كودك؟</li></ul></section>
+<section><h2>اليوم 5: فحوص تعمل وحدها، ومراجعة الكود</h2><p>تجمع كل الفحوص في أمر واحد، وتجعل GitHub يشغّله عند كل تغيير، وتراجع كوداً كتبه غيرك، أو كتبه مساعد ذكي، فتجد ما لا تجده الأدوات.</p><ul><li>أمر واحد لكل الفحوص</li><li>GitHub يشغّل الفحوص عند كل تغيير</li><li>كيف تراجع كود غيرك؟</li><li>كود كتبه مساعد ذكي</li><li>كم يكفي؟</li></ul></section>
+<section><h2>اليوم 6: مشروع الأسبوع: استلام أداة قديمة</h2><p>تستلم سكربتاً يستعمله متجر كل شهر، وفيه أخطاء لا يعرفها أحد. تكتب الاختبارات من العقد، وتجد الأخطاء، وتسلّم أداة يثق بها غيرك. ثم تختبر نفسك.</p></section>
 <nav><a href="w21.html">الأسبوع السابق</a> <a href="w23.html">الأسبوع التالي</a></nav>
 </main>
 </body>
