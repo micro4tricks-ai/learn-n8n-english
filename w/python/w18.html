@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 18: SQL وsqlite3 · بايثون للأتمتة والويب</title>
-<meta name="description" content="تخزّن بياناتك في قاعدة بيانات حقيقية بدلاً من ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل البيانات من CSV إلى القاعدة والعكس — المهارة نفسها التي ستستخدمها مع Postgres في n8n.">
+<title>الأسبوع 18: قواعد البيانات و SQL · بايثون للأتمتة والويب</title>
+<meta name="description" content="تحفظ بياناتك في قاعدة بيانات حقيقية، وتسألها بلغة SQL، وتصمم جداول ترفض البيانات الخاطئة، وتنقل البيانات من الملفات وإليها. والمهارة نفسها تخدمك مع Postgres في n8n.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w18.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
-<meta property="og:title" content="الأسبوع 18: SQL وsqlite3 · بايثون للأتمتة والويب">
-<meta property="og:description" content="تخزّن بياناتك في قاعدة بيانات حقيقية بدلاً من ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل البيانات من CSV إلى القاعدة والعكس — المهارة نفسها التي ستستخدمها مع Postgres في n8n.">
+<meta property="og:title" content="الأسبوع 18: قواعد البيانات و SQL · بايثون للأتمتة والويب">
+<meta property="og:description" content="تحفظ بياناتك في قاعدة بيانات حقيقية، وتسألها بلغة SQL، وتصمم جداول ترفض البيانات الخاطئة، وتنقل البيانات من الملفات وإليها. والمهارة نفسها تخدمك مع Postgres في n8n.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w18.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w18.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 18: SQL وsqlite3</h1>
-<p>تخزّن بياناتك في قاعدة بيانات حقيقية بدلاً من ملفات JSON: تكتب SQL (SELECT وWHERE وGROUP BY وJOIN)، وتستخدم sqlite3 من Python بأمان (parameters والـ transactions)، وتصمم جداول بمفاتيح وقيود وindexes، وتنقل البيانات من CSV إلى القاعدة والعكس — المهارة نفسها التي ستستخدمها مع Postgres في n8n.</p>
+<h1>الأسبوع 18: قواعد البيانات و SQL</h1>
+<p>تحفظ بياناتك في قاعدة بيانات حقيقية، وتسألها بلغة SQL، وتصمم جداول ترفض البيانات الخاطئة، وتنقل البيانات من الملفات وإليها. والمهارة نفسها تخدمك مع Postgres في n8n.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=18">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أول قاعدة بيانات وأول SELECT</h2><p>تفهم الجداول والصفوف والأعمدة، وتنشئ قاعدة SQLite بـ Python، وتكتب CREATE وINSERT وSELECT بـ WHERE وORDER BY وLIMIT.</p><ul><li>لماذا قاعدة البيانات؟</li><li>SELECT بشروط وترتيب</li><li>fetchone وfetchall وUPDATE وDELETE</li></ul></section>
-<section><h2>اليوم 2: Python وSQL بأمان</h2><p>ترسل القيم إلى الـ SQL بالـ parameters (لا f-string) لتمنع SQL injection، وتستخدم executemany والـ transactions وcommit وrollback، وتُرجع الصفوف على شكل dicts.</p><ul><li>الـ parameters وSQL injection</li><li>executemany والـ transactions</li><li>صفوف على شكل dicts</li></ul></section>
-<section><h2>اليوم 3: التجميع والـ JOIN</h2><p>تلخّص بـ COUNT وSUM وAVG وGROUP BY وHAVING، وتربط الجداول بـ JOIN وLEFT JOIN، وتكتب استعلامات على خطوات بـ WITH (CTE)، وتتعامل مع التواريخ في SQLite.</p><ul><li>GROUP BY وHAVING</li><li>JOIN وLEFT JOIN</li><li>WITH والتواريخ</li></ul></section>
-<section><h2>اليوم 4: تصميم الجداول</h2><p>تصمم الجداول بشكل صحيح: مفتاح أساسي، ومفاتيح أجنبية، وقيود (NOT NULL وUNIQUE وCHECK)، وindexes للسرعة، وتفصل البيانات المكررة (normalization)، وتنفّذ upsert وترقية القاعدة.</p><ul><li>المفاتيح والقيود</li><li>normalization وindexes</li><li>upsert وترقية القاعدة</li></ul></section>
-<section><h2>اليوم 5: من الملفات إلى القاعدة والعكس، وما بعد SQLite</h2><p>تنقل CSV وExcel إلى SQLite وتُخرج تقارير منها، وتعرف pandas مع SQL، وSQLAlchemy، ومتى تنتقل إلى Postgres (الذي يستخدمه n8n).</p><ul><li>CSV → SQLite → تقرير</li><li>pandas مع SQL (لمحة)</li><li>SQLAlchemy وPostgres</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تنقل مشروعاً حقيقياً من الملفات إلى قاعدة بيانات مصممة بشكل صحيح، وتجتاز الاختبار.</p></section>
+<section><h2>اليوم 1: قاعدة بيانات أولى وسؤال أول</h2><p>تعرف متى يكفي ملف ومتى تحتاج إلى قاعدة بيانات، وتصنع جدولاً، وتسأله بـ <code>SELECT</code> عن الصفوف التي تريدها بالترتيب الذي تريده.</p><ul><li>لماذا لا يكفي ملف JSON؟</li><li>جدول وأعمدة وأنواع</li><li>السؤال: <code>SELECT</code> و<code>WHERE</code></li><li><code>NULL</code>: لا نعرف</li><li>الترتيب والحد والحساب</li></ul></section>
+<section><h2>اليوم 2: بايثون و SQL بأمان</h2><p>تمرر القيم إلى SQL دون أن يستطيع أحد أن يغير سؤالك، وتغير البيانات مجموعة واحدة: كلها أو لا شيء، وتقرأ الصفوف بأسماء الأعمدة.</p><ul><li>لا تلصق القيم في السؤال</li><li>إضافة وتعديل وحذف</li><li>كلها أو لا شيء: المعاملة</li><li>صفوف بأسماء</li><li>الاتصال والإغلاق والأخطاء</li></ul></section>
+<section><h2>اليوم 3: الملخصات والربط بين الجداول</h2><p>تجيب في سؤال واحد عن «كم بعنا في كل مدينة في كل شهر»، وتربط الطلبات بأصحابها، وتعرف الفخ الذي يضاعف المجاميع بصمت.</p><ul><li>العد والجمع: <code>GROUP BY</code></li><li><code>WHERE</code> قبل، و<code>HAVING</code> بعد</li><li>الربط: <code>JOIN</code></li><li>الربط الذي يضاعف المجاميع</li><li>التواريخ والمقارنة بما قبله</li></ul></section>
+<section><h2>اليوم 4: تصميم الجداول</h2><p>تقسم بياناتك إلى جداول لا تتكرر فيها معلومة، ترفض وحدها ما لا يصح، وتجيب بسرعة، وتستطيع أن تغير شكلها بعد أن يستعملها الناس.</p><ul><li>لكل شيء جدول</li><li>قواعد تحرسها القاعدة</li><li>الفهرس: من كل الصفوف إلى الصف</li><li>أضفه أو حدّثه: upsert</li><li>تغيير الشكل بعد أن يعمل: الترقيات</li></ul></section>
+<section><h2>اليوم 5: من الملفات وإليها، وحياة القاعدة</h2><p>تحمل ملفاً وسخاً إلى القاعدة وتعرف ما رُفض ولماذا، وتخرج تقارير يفتحها غيرك، وتحفظ نسخاً تعمل حقاً، وتعرف متى تنتقل إلى Postgres.</p><ul><li>من CSV إلى القاعدة</li><li>من القاعدة إلى الناس</li><li>نسخة احتياطية تعمل</li><li>حين يكتب اثنان معاً</li><li>الفحوص، ومتى Postgres؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع واختبار</h2><p>تنقل مكتب الطلبات إلى قاعدة بيانات حقيقية دون أن تغير صنفه الرئيس، وتضيف تقارير بـ SQL، ثم تختبر نفسك في الأسبوع كله.</p></section>
 <nav><a href="w17.html">الأسبوع السابق</a> <a href="w19.html">الأسبوع التالي</a></nav>
 </main>
 </body>

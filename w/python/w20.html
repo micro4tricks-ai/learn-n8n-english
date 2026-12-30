@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 20: الرسوم والتقارير والجدولة ومشروع الشهر · بايثون للأتمتة والويب</title>
-<meta name="description" content="ترسم رسوماً بيانية واضحة بـ matplotlib وpandas تضعها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات بشكل صحيح، وتحوّل سكربتك إلى أداة سطر أوامر بـ argparse، وتجعله يعمل وحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعها في مشروع الشهر الخامس: التقرير الشهري التلقائي.">
+<meta name="description" content="ترسم رقماً فيُفهم في ثانية، وتحسب «الشهر الماضي» صحيحاً، وتحول السكربت إلى أمر يعمل وحده كل شهر، ثم تجمع ذلك في تقرير شهري آلي.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w20.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <meta property="og:title" content="الأسبوع 20: الرسوم والتقارير والجدولة ومشروع الشهر · بايثون للأتمتة والويب">
-<meta property="og:description" content="ترسم رسوماً بيانية واضحة بـ matplotlib وpandas تضعها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات بشكل صحيح، وتحوّل سكربتك إلى أداة سطر أوامر بـ argparse، وتجعله يعمل وحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعها في مشروع الشهر الخامس: التقرير الشهري التلقائي.">
+<meta property="og:description" content="ترسم رقماً فيُفهم في ثانية، وتحسب «الشهر الماضي» صحيحاً، وتحول السكربت إلى أمر يعمل وحده كل شهر، ثم تجمع ذلك في تقرير شهري آلي.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w20.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w20.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 20: الرسوم والتقارير والجدولة ومشروع الشهر</h1>
-<p>ترسم رسوماً بيانية واضحة بـ matplotlib وpandas تضعها في التقارير والإيميلات، وتتعامل مع التواريخ والتوقيتات بشكل صحيح، وتحوّل سكربتك إلى أداة سطر أوامر بـ argparse، وتجعله يعمل وحده في مواعيد (cron وTask Scheduler وn8n) — وتجمعها في مشروع الشهر الخامس: التقرير الشهري التلقائي.</p>
+<p>ترسم رقماً فيُفهم في ثانية، وتحسب «الشهر الماضي» صحيحاً، وتحول السكربت إلى أمر يعمل وحده كل شهر، ثم تجمع ذلك في تقرير شهري آلي.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=20">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: matplotlib: أول رسم بياني</h2><p>ترسم bar وline بعناوين وتسميات، وتحفظها PNG، وتعرف كيف تتعامل مع العربية في الرسوم.</p><ul><li>figure وaxes وsavefig</li><li>خط بالتواريخ</li><li>العربية في الرسوم</li></ul></section>
-<section><h2>اليوم 2: رسوم pandas والتصميم الواضح</h2><p>ترسم من DataFrame مباشرة، وتختار نوع الرسم الصحيح، وتكتب القيم على الأعمدة، وتنشئ لوحة من عدة رسوم، وتضع الرسم في تقرير HTML وإيميل.</p><ul><li>df.plot</li><li>اختر الرسم الصحيح</li><li>لوحة رسوم، وفي HTML وإيميل</li></ul></section>
-<section><h2>اليوم 3: التواريخ والتوقيتات بشكل صحيح</h2><p>تتعامل مع datetime وtimedelta، وتوقيت القاهرة بـ zoneinfo، وتنسيق التواريخ وتحليلها، وحسابات التقارير مثل «الشهر الماضي» وأيام العمل.</p><ul><li>datetime وtimedelta</li><li>التوقيتات</li><li>حسابات التقارير</li></ul></section>
-<section><h2>اليوم 4: أدوات سطر الأوامر بـ argparse</h2><p>تحوّل سكربتك إلى أداة بخيارات ومساعدة تلقائية بـ argparse: معاملات إجبارية واختيارية وقيم افتراضية وأوامر فرعية و--dry-run، ليسهل على الجدولة وعلى غيرك تشغيلها.</p><ul><li>أول parser</li><li>التحقق والاختيارات</li><li>أوامر فرعية</li></ul></section>
-<section><h2>اليوم 5: الجدولة: يعمل وحده</h2><p>تجعل سكربتك يعمل في مواعيد بـ cron على Linux وTask Scheduler على Windows وSchedule Trigger في n8n، بشكل صحيح: بالـ venv والمسار الكامل واللوج وقفل يمنع تشغيلين معاً.</p><ul><li>cron</li><li>Task Scheduler على Windows</li><li>قفل، ولوج، وn8n</li></ul></section>
-<section><h2>اليوم 6: مشروع الشهر الخامس واختبار الأسبوع</h2><p>تبني تقريراً شهرياً تلقائياً كاملاً من البيانات إلى الإيميل، يعمل وحده أول كل شهر، وتجتاز الاختبار ليُفتح امتحان الشهر.</p></section>
+<section><h2>اليوم 1: أول رسم</h2><p>تختار الرسم من السؤال، وترسم أعمدة وخطوطاً بـ <code>matplotlib</code>، وتكتب عليها ما يجعلها مفهومة وحدها، وتحفظها صورة.</p><ul><li>السؤال قبل الرسم</li><li>اللوحة والمحاور</li><li>خط على الزمن</li><li>اكتب على الرسم ما يحتاج إليه القارئ</li><li>العربية في الرسوم</li></ul></section>
+<section><h2>اليوم 2: رسم صادق في مكانه</h2><p>ترسم من <code>DataFrame</code> مباشرة، وتعرف كيف يكذب الرسم فلا تفعلها، وتضع عدة رسوم في صورة واحدة، ثم تدخلها في صفحة ورسالة وملف Excel.</p><ul><li>من الجدول إلى الرسم مباشرة</li><li>كيف يكذب الرسم؟</li><li>ألوان يراها الجميع</li><li>عدة رسوم في صورة</li><li>الرسم داخل التقرير</li></ul></section>
+<section><h2>اليوم 3: التاريخ والوقت في التقارير</h2><p>تحسب «الشهر الماضي» و«بعد ثلاثين يوماً» و«خمسة أيام عمل» صحيحة، وتعرف في أي توقيت أنت، وتختبر كوداً يعتمد على اليوم.</p><ul><li>حساب الأيام</li><li>«الشهر الماضي» بلا أخطاء</li><li>أي توقيت؟</li><li>أيام العمل والعطل</li><li>ساعة تضبطها أنت</li></ul></section>
+<section><h2>اليوم 4: من سكربت إلى أمر</h2><p>تعطي برنامجك خيارات ومساعدة ورسائل خطأ بـ <code>argparse</code>، وتقسمه إلى أوامر فرعية، وتجعله صالحاً لأن يشغله إنسان أو جدول.</p><ul><li>لا تفتح الكود لتغير الشهر</li><li>ارفض الخطأ عند الباب</li><li>أوامر فرعية</li><li>من أين تأتي القيمة؟</li><li>أمر يثق به الجدول</li></ul></section>
+<section><h2>اليوم 5: برنامج يعمل وحده</h2><p>تجدول أمرك على Windows أو Linux، وتجعله يعمل بلا إنسان أمامه، ولا يعمل مرتين معاً، ويلحق ما فاته، وتعرف أنت إن توقف.</p><ul><li>من يوقظ البرنامج؟ لغة cron</li><li>على Windows: Task Scheduler</li><li>يعمل بيدي ولا يعمل في الجدول</li><li>مرتان معاً، ومرة فاتت</li><li>الصمت ليس نجاحاً</li></ul></section>
+<section><h2>اليوم 6: مشروع الشهر: التقرير الذي يصنع نفسه</h2><p>تجمع الشهر الخامس كله في أمر واحد يعمل أول كل شهر: يحسب، ويرسم، ويكتب الصفحة وملف Excel والرسالة، ولا يرسل شيئاً مرتين. ثم تختبر نفسك.</p></section>
 <nav><a href="w19.html">الأسبوع السابق</a> <a href="w21.html">الأسبوع التالي</a></nav>
 </main>
 </body>

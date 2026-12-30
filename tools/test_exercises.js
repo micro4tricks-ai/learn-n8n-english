@@ -14,15 +14,22 @@ const X = window.JOURNEY.exercise;
 const ROOT = path.resolve(__dirname, '..');
 const parseHtml = html => new (require('jsdom').JSDOM)(html).window.document;   // a document for the css drills
 const PY = process.env.PYTHON || ['python', 'python3', 'py'].find(c => { const r = spawnSync(c, ['-c', 'import sys; print(sys.version_info >= (3, 10))'], { encoding: 'utf8' }); return r.stdout && r.stdout.trim() === 'True'; });
-const BANNED = /^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(threading|multiprocessing|concurrent|subprocess|socket|asyncio|requests|urllib\.request|http\.client|pandas|numpy|bs4|openpyxl|pytest|fastapi|pydantic)\b/m;
+const BANNED = /^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(threading|multiprocessing|concurrent|subprocess|socket|asyncio|requests|urllib\.request|http\.client|bs4|openpyxl|pytest|fastapi|pydantic)\b/m;
+// pandas, numpy and matplotlib do load on the page (Pyodide). Drills on them run with the local libraries: -I would hide a
+// per-user install, so these run without it. On CI they are installed (test.yml) and must be there; on a computer without them they are skipped.
+const LIBS = /^\s*(?:from|import)\s+(pandas|numpy|matplotlib)\b/m;
+const HAVE_LIBS = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import pandas, numpy, matplotlib'], { encoding: 'utf8' }).status === 0;
+if(PY && !HAVE_LIBS && process.env.CI){ console.log('pandas, numpy and matplotlib are not installed: see .github/workflows/test.yml'); process.exit(1); }
+const needsLibs = (code, x) => LIBS.test(code || '') || LIBS.test((x.check || {}).test || '');
 
 const runJs = (code, x) => vm.runInNewContext('(' + X.runJs.toString() + ')(job)',
   { job: { code, test: x.check.test || '', input: x.input || null }, setTimeout, clearTimeout, URL, URLSearchParams, Request, Response, Headers, TextEncoder, TextDecoder, structuredClone }, { timeout: 3000 });
 function runPy(code, x){
   const mark = '__done__';
   const cwd = fs.mkdtempSync(path.join(require('os').tmpdir(), 'pydrill-'));   // drills on files write here, never in the repo
-  const r = spawnSync(PY, ['-I', '-X', 'utf8', '-c', 'import sys; exec(compile(sys.argv[1], "<exec>", "exec"), {})', X.pySource(code, x.check, mark)],
-    { input: x.stdin || '', encoding: 'utf8', timeout: 10000, cwd });
+  const libs = needsLibs(code, x) || needsLibs(x.solution, x);
+  const r = spawnSync(PY, [...(libs ? [] : ['-I']), '-X', 'utf8', '-c', 'import sys; exec(compile(sys.argv[1], "<exec>", "exec"), {})', X.pySource(code, x.check, mark)],
+    { input: x.stdin || '', encoding: 'utf8', timeout: libs ? 30000 : 10000, cwd, env: Object.assign({}, process.env, { MPLBACKEND: 'Agg' }) });
   fs.rmSync(cwd, { recursive: true, force: true });
   return X.pyResult({ ok: r.status === 0, out: (r.stdout || '').replace(/\r/g, ''), error: (r.stderr || String(r.error || '')).trim().split('\n').slice(-2).join(' | ') }, mark);
 }
@@ -131,7 +138,7 @@ function runExpr(code, x){
   assert.strictEqual(runExpr('{{ $json.nam }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, false);
   assert.strictEqual(runExpr('Sara', { cases: [{ input: [{ name: 'Sara' }], expect: 'Sara' }, { input: [{ name: 'Ali' }], expect: 'Ali' }] }).pass, false);   // a fixed answer fails the second case
 
-  const problems = []; let count = 0, skipped = 0, drills = 0, onN8n = 0, SQL = null;
+  const problems = []; let count = 0, skipped = 0, drills = 0, onN8n = 0, noLibs = 0, SQL = null;
   for(const track of ['python', 'js', 'n8n']){
     const dir = path.join(ROOT, 'content', track, 'weeks');
     for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
@@ -163,6 +170,7 @@ function runExpr(code, x){
         const where = track + '/' + f + ' day ' + d.d + ' drill ' + (i + 1), kind = x.kind || (track === 'python' ? 'py' : 'js');
         if(kind === 'n8n' || kind === 'ping'){ onN8n++; continue; }
         if(kind === 'py' && !PY){ skipped++; continue; }
+        if(kind === 'py' && !HAVE_LIBS && needsLibs(x.solution, x)){ noLibs++; continue; }
         drills++;
         for(const [name, code] of [['solution', x.solution], ['starter', x.starter]]){
           let r;
@@ -193,6 +201,6 @@ function runExpr(code, x){
     }
   }
   if(problems.length){ console.log(problems.join('\n')); process.exit(1); }
-  console.log('drills OK (' + drills + ' solved, their starters fail; ' + onN8n + ' on the learner’s n8n: npm run test:n8n)');
+  console.log('drills OK (' + drills + ' solved, their starters fail; ' + onN8n + ' on the learner’s n8n: npm run test:n8n' + (noLibs ? '; ' + noLibs + ' skipped: pandas, numpy or matplotlib is not installed here' : '') + ')');
   console.log('exercises OK (' + count + ' solved, their starters fail' + (skipped ? '; ' + skipped + ' Python skipped: no Python 3.10+' : '') + ')');
 })();

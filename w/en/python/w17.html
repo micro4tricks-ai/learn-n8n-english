@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 17: Object-oriented programming (OOP) · Python for automation and the web</title>
-<meta name="description" content="Bundle data and behaviour in classes: __init__, self and methods; dunder methods and properties; dataclasses and Enum; inheritance and composition; and know when a class beats plain functions — then rebuild the invoicing system with clean classes.">
+<title>Week 17: Object-oriented programming · Python for automation and the web</title>
+<meta name="description" content="Bring data and the actions that work on it together in one class that guards its own rules, and know when a function is enough and no class is needed.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w17.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w17.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w17.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w17.html">
-<meta property="og:title" content="Week 17: Object-oriented programming (OOP) · Python for automation and the web">
-<meta property="og:description" content="Bundle data and behaviour in classes: __init__, self and methods; dunder methods and properties; dataclasses and Enum; inheritance and composition; and know when a class beats plain functions — then rebuild the invoicing system with clean classes.">
+<meta property="og:title" content="Week 17: Object-oriented programming · Python for automation and the web">
+<meta property="og:description" content="Bring data and the actions that work on it together in one class that guards its own rules, and know when a function is enough and no class is needed.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w17.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w17.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 17: Object-oriented programming (OOP)</h1>
-<p>Bundle data and behaviour in classes: __init__, self and methods; dunder methods and properties; dataclasses and Enum; inheritance and composition; and know when a class beats plain functions — then rebuild the invoicing system with clean classes.</p>
+<h1>Week 17: Object-oriented programming</h1>
+<p>Bring data and the actions that work on it together in one class that guards its own rules, and know when a function is enough and no class is needed.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=17">Start this week in the app</a></p>
-<section><h2>Day 1: Classes and objects</h2><p>Write a class with __init__, attributes and methods, understand self, and create several objects from it.</p><ul><li>Why a class?</li><li>self and __init__</li><li>Each object has its own data</li></ul></section>
-<section><h2>Day 2: Dunder methods and properties</h2><p>Make your objects print, compare and sort like built-in values with __repr__, __eq__ and __lt__, guard their data with @property, and tell class attributes from instance attributes.</p><ul><li>__repr__ and __str__</li><li>Comparing, sorting and operators</li><li>@property and class attributes</li></ul></section>
-<section><h2>Day 3: dataclasses and Enum</h2><p>Write data classes in a few lines with @dataclass (defaults, ordering, immutability and converting to a dict), and use Enum for limited values such as an order status.</p><ul><li>@dataclass</li><li>field, order, frozen and asdict</li><li>Enum for limited values</li></ul></section>
-<section><h2>Day 4: Inheritance and composition</h2><p>Create a base class and subclasses that inherit and change its behaviour (super and overriding), use polymorphism (one interface for different things), and know when composition beats inheritance.</p><ul><li>Inheritance and super</li><li>Polymorphism and ABC</li><li>Composition is usually better</li></ul></section>
-<section><h2>Day 5: When a class? classmethod and context managers</h2><p>Decide between a class and functions, write alternative constructors with @classmethod, use staticmethod, build an API client class around a Session, and make your class work with with.</p><ul><li>A class or functions?</li><li>@classmethod and @staticmethod</li><li>An API client class and with</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Rebuild the invoicing system with clean, testable classes, and pass the test.</p></section>
+<section><h2>Day 1: Classes and objects</h2><p>You write a class with data and actions, make separate objects from it, and at no moment is there a wrong one.</p><ul><li>Why a class?</li><li><code>__init__</code> and <code>self</code></li><li>Each object has its own data</li><li>The rule is guarded from the first moment</li><li>The underscore: “do not touch from outside”</li></ul></section>
+<section><h2>Day 2: Objects that behave like Python’s own</h2><p>You make your object print clearly, compare, sort and add up, and know what belongs to one object and what to the whole class.</p><ul><li><code>__repr__</code> first</li><li>When are two objects equal?</li><li>Order and operators</li><li><code>@property</code>: a value worked out and guarded</li><li>What belongs to the whole class</li></ul></section>
+<section><h2>Day 3: <code>dataclass</code> and <code>Enum</code></h2><p>You write a class of data in three lines, keep it from changing after it is made, turn it into JSON and back, and make a status come from a closed list and not from any text.</p><ul><li>Three lines in place of fifteen</li><li>Default values, and the check</li><li>An object that does not change</li><li>From JSON and back</li><li><code>Enum</code>: a closed list</li></ul></section>
+<section><h2>Day 4: Inheritance and composition</h2><p>You build one kind from another, write one piece of code that works with many kinds, and know why it is mostly better to hand an object its parts from outside.</p><ul><li>A kind of a kind: inheritance</li><li>One piece of code for many kinds</li><li>A written agreement: <code>ABC</code> and <code>Protocol</code></li><li>Composition: an object that has objects</li><li>A wrapper that adds one thing</li></ul></section>
+<section><h2>Day 5: When a class, and when a function?</h2><p>You choose between a function and a class for a clear reason, write an API client in a clean class that closes itself, and know the signs of a class that has grown too big.</p><ul><li>Start with a function</li><li><code>classmethod</code>: another way to make one</li><li>An API client in a class</li><li><code>with</code> and your own class</li><li>A class that has grown too big</li></ul></section>
+<section><h2>Day 6: Review, project and test</h2><p>Build an order system that cannot take a wrong order however hard you try, from short classes that each have one job. Then test yourself on the whole week.</p></section>
 <nav><a href="w16.html">Previous week</a> <a href="w18.html">Next week</a></nav>
 </main>
 </body>
