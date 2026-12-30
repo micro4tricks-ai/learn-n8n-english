@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 25: دوال متقدمة: decorators وclosures وgenerators · بايثون للأتمتة والويب</title>
-<meta name="description" content="تفهم الدوال في بايثون من الداخل: الـ closures والمتغيرات الحرة، وتكتب decorators احترافية بمعاملات، وتبني pipelines بالـ generators وitertools، وتنشئ iterators بنفسك، وتستخدم أدوات functools.">
+<title>الأسبوع 25: الدوال من الداخل: الإغلاق والمزخرفات والمولدات · بايثون للأتمتة والويب</title>
+<meta name="description" content="تفهم الأدوات التي بُنيت بها المكتبات التي تستعملها كل يوم، وتكتب مثلها: دالة لها ذاكرة، ومزخرف بإعدادات، وخط عمل يقرأ أي ملف مهما كبر.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w25.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w25.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w25.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w25.html">
-<meta property="og:title" content="الأسبوع 25: دوال متقدمة: decorators وclosures وgenerators · بايثون للأتمتة والويب">
-<meta property="og:description" content="تفهم الدوال في بايثون من الداخل: الـ closures والمتغيرات الحرة، وتكتب decorators احترافية بمعاملات، وتبني pipelines بالـ generators وitertools، وتنشئ iterators بنفسك، وتستخدم أدوات functools.">
+<meta property="og:title" content="الأسبوع 25: الدوال من الداخل: الإغلاق والمزخرفات والمولدات · بايثون للأتمتة والويب">
+<meta property="og:description" content="تفهم الأدوات التي بُنيت بها المكتبات التي تستعملها كل يوم، وتكتب مثلها: دالة لها ذاكرة، ومزخرف بإعدادات، وخط عمل يقرأ أي ملف مهما كبر.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w25.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w25.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 25: دوال متقدمة: decorators وclosures وgenerators</h1>
-<p>تفهم الدوال في بايثون من الداخل: الـ closures والمتغيرات الحرة، وتكتب decorators احترافية بمعاملات، وتبني pipelines بالـ generators وitertools، وتنشئ iterators بنفسك، وتستخدم أدوات functools.</p>
+<h1>الأسبوع 25: الدوال من الداخل: الإغلاق والمزخرفات والمولدات</h1>
+<p>تفهم الأدوات التي بُنيت بها المكتبات التي تستعملها كل يوم، وتكتب مثلها: دالة لها ذاكرة، ومزخرف بإعدادات، وخط عمل يقرأ أي ملف مهما كبر.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=25">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ closures من الداخل</h2><p>تفهم كيف تتذكر الدالة متغيرات من الخارج وتتجنب فخاخها.</p><ul><li>المتغير الحر</li><li>nonlocal</li><li>فخ الربط المتأخر</li></ul></section>
-<section><h2>اليوم 2: decorators احترافية</h2><p>تكتب decorators تحافظ على اسم الدالة وتأخذ معاملات.</p><ul><li>functools.wraps</li><li>decorator بمعاملات</li><li>ترتيب الـ decorators</li></ul></section>
-<section><h2>اليوم 3: pipelines بالـ generators</h2><p>تعالج بيانات كبيرة بسلسلة generators دون أن تحمّلها كلها.</p><ul><li>خط معالجة</li><li>yield from</li><li>itertools</li></ul></section>
-<section><h2>اليوم 4: بروتوكول الـ iterator</h2><p>تنشئ كائنات تعمل في for مثل القوائم.</p><ul><li>iterable وiterator</li><li>class قابلة للمرور عليها</li><li>iterator ينتهي بعد مرة</li></ul></section>
-<section><h2>اليوم 5: صندوق functools</h2><p>تستخدم أدوات functools الجاهزة بدلاً من أن تعيد اختراعها.</p><ul><li>cache وlru_cache</li><li>singledispatch</li><li>cached_property</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>أدوات دوال متقدمة في مكتبة حقيقية.</p></section>
+<section><h2>اليوم 1: دالة تحمل ذاكرتها معها</h2><p>تعرف ما الذي تحمله الدالة الداخلية وأين، وتتجنب فخ الحلقة، وتختار بين الدالة المجهزة و<code>partial</code> والصنف.</p><ul><li>ماذا تحمل الدالة الداخلية؟</li><li>تغيير ما تتذكره: <code>nonlocal</code></li><li>فخ الحلقة</li><li><code>partial</code>، أم دالة مجهزة، أم صنف؟</li><li>قواعد العمل قائمة دوال</li></ul></section>
+<section><h2>اليوم 2: مزخرفات لها إعدادات</h2><p>تكتب مزخرفاً يأخذ إعدادات، ويحفظ هوية الدالة، ويعمل مع الأصناف ومع <code>async</code>، وتعرف بأي ترتيب تعمل المزخرفات المتراكمة.</p><ul><li>ثلاث طبقات: الإعدادات، ثم الدالة، ثم النداء</li><li>هوية الدالة: ما الذي تحفظه <code>wraps</code>؟</li><li>أكثر من مزخرف: أيها أولاً؟</li><li>مزخرف يسجل ولا يغلّف</li><li>على الأصناف، ومع <code>async</code></li></ul></section>
+<section><h2>اليوم 3: خط عمل من المولدات</h2><p>تعالج ملفاً أكبر من ذاكرة جهازك بمراحل صغيرة، كل واحدة تُختبر وحدها، وتعرف متى تعمل كل مرحلة ومتى تنتهي.</p><ul><li>سطر واحد يمر في كل مرة</li><li>كم يوفر حقاً؟ قسه</li><li><code>yield from</code>: مولد داخل مولد</li><li>المتجاورات: <code>groupby</code> و<code>pairwise</code> و<code>accumulate</code></li><li>كيف ينتهي المولد؟</li></ul></section>
+<section><h2>اليوم 4: كائنات تفهمها حلقة <code>for</code></h2><p>تعرف ما تفعله <code>for</code> في الداخل، وتكتب أصنافاً تدور عليها كالقوائم، ومنها صفحات API كاملة خلف حلقة واحدة.</p><ul><li>ماذا تفعل <code>for</code> في الداخل؟</li><li>صنف تدور عليه</li><li>مرور واحد: ماذا تفعل إن احتجت إلى أكثر؟</li><li><code>next</code> بقيمة بديلة، و<code>iter</code> بقيمة توقف</li><li>كل صفحات الـ API خلف حلقة واحدة</li></ul></section>
+<section><h2>اليوم 5: صندوق أدوات <code>functools</code></h2><p>تحفظ ناتجاً مدة معلومة، وتحسب خاصية مرة واحدة، وتختار السلوك حسب النوع، وترتب بأكثر من قاعدة، وتعرف متى تكفي حلقة عادية.</p><ul><li>ناتج محفوظ له عمر</li><li><code>cached_property</code>: خاصية تُحسب مرة</li><li><code>singledispatch</code>: السلوك حسب النوع</li><li>ترتيب بأكثر من قاعدة</li><li><code>reduce</code>، أم حلقة عادية؟</li></ul></section>
+<section><h2>اليوم 6: مشروع: سجل الليل</h2><p>تبني مكتبة صغيرة من أدوات هذا الأسبوع، ثم تقريراً يقرأ سجلات ليلة كاملة في مرور واحد، مهما كبرت. ثم تختبر نفسك.</p></section>
 <nav><a href="w24.html">الأسبوع السابق</a> <a href="w26.html">الأسبوع التالي</a></nav>
 </main>
 </body>

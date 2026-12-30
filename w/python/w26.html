@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 26: Context managers وdataclasses والـ typing بعمق · بايثون للأتمتة والويب</title>
-<meta name="description" content="تكتب كود بايثون متيناً ومقروءاً على مستوى المحترفين: context managers تنظّف وحدها، وdataclasses تتحقق من نفسها، وأنواع دقيقة بـ generics وProtocol، وفحص آلي بـ mypy.">
+<title>الأسبوع 26: برنامج لا يقبل الخطأ: `with` والأصناف والأنواع · بايثون للأتمتة والويب</title>
+<meta name="description" content="تكتب كائنات لا تستطيع أن تكون خاطئة، وأنواعاً تجد لك ما نسيته قبل التشغيل، وباباً واحداً يدخل منه كل ما يأتي من الخارج.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w26.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w26.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w26.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w26.html">
-<meta property="og:title" content="الأسبوع 26: Context managers وdataclasses والـ typing بعمق · بايثون للأتمتة والويب">
-<meta property="og:description" content="تكتب كود بايثون متيناً ومقروءاً على مستوى المحترفين: context managers تنظّف وحدها، وdataclasses تتحقق من نفسها، وأنواع دقيقة بـ generics وProtocol، وفحص آلي بـ mypy.">
+<meta property="og:title" content="الأسبوع 26: برنامج لا يقبل الخطأ: `with` والأصناف والأنواع · بايثون للأتمتة والويب">
+<meta property="og:description" content="تكتب كائنات لا تستطيع أن تكون خاطئة، وأنواعاً تجد لك ما نسيته قبل التشغيل، وباباً واحداً يدخل منه كل ما يأتي من الخارج.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w26.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w26.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 26: Context managers وdataclasses والـ typing بعمق</h1>
-<p>تكتب كود بايثون متيناً ومقروءاً على مستوى المحترفين: context managers تنظّف وحدها، وdataclasses تتحقق من نفسها، وأنواع دقيقة بـ generics وProtocol، وفحص آلي بـ mypy.</p>
+<h1>الأسبوع 26: برنامج لا يقبل الخطأ: `with` والأصناف والأنواع</h1>
+<p>تكتب كائنات لا تستطيع أن تكون خاطئة، وأنواعاً تجد لك ما نسيته قبل التشغيل، وباباً واحداً يدخل منه كل ما يأتي من الخارج.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=26">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: context managers بنفسك</h2><p>تكتب with خاصة بك تنظّف حتى إذا حدث خطأ.</p><ul><li>__enter__ و__exit__</li><li>@contextmanager</li><li>suppress وExitStack</li></ul></section>
-<section><h2>اليوم 2: dataclasses متقدمة</h2><p>تنشئ كائنات بيانات آمنة وسريعة تتحقق من نفسها.</p><ul><li>frozen وsame-value</li><li>__post_init__ للتحقق</li><li>slots وorder</li></ul></section>
-<section><h2>اليوم 3: أنواع دقيقة</h2><p>تكتب type hints تصف الكود بدقة وتكتشف الأخطاء.</p><ul><li>Union وNone</li><li>Generics</li><li>Protocol: الكتابة بالشكل</li></ul></section>
-<section><h2>اليوم 4: mypy في العمل</h2><p>تشغّل type checker يكتشف الأخطاء قبل أن يعمل الكود.</p><ul><li>أول تشغيل</li><li>خطوة بخطوة</li><li>reveal_type و# type: ignore</li></ul></section>
-<section><h2>اليوم 5: حدود البيانات: Pydantic وdataclasses وEnum</h2><p>تعرف ماذا تستخدم وأين: تحقق عند الحدود، وأنواع خفيفة في الداخل.</p><ul><li>التحقق عند الحدود</li><li>Enum للقيم الثابتة</li><li>من الحد إلى الداخل</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>كود متين: موارد تُنظَّف، بيانات يُتحقق منها، وأنواع تُفحص.</p></section>
+<section><h2>اليوم 1: نظّف دائماً: <code>with</code> من دالة واحدة</h2><p>تكتب <code>with</code> خاصة بك من دالة فيها <code>yield</code>، وتعرف أين يظهر الخطأ داخلها، وتدير عدداً لا تعرفه من الأشياء المفتوحة.</p><ul><li>ما قبل <code>yield</code> وما بعدها</li><li>الخطأ عند <code>yield</code>: أمسكه أو اتركه</li><li>أدوات جاهزة في <code>contextlib</code></li><li>عدد لا تعرفه: <code>ExitStack</code></li><li>مرة واحدة، أو فوق دالة، أو مع <code>async</code></li></ul></section>
+<section><h2>اليوم 2: كائنات لا يمكن أن تكون خاطئة</h2><p>تصنع أنواعاً صغيرة لعملك، مثل المبلغ والمدة، لا يُصنع منها شيء خاطئ. وتجعل الحالات المستحيلة مستحيلة في الكود أيضاً.</p><ul><li>قيمة لها اسم: <code>Money</code></li><li>الفحص في <code>__post_init__</code>، والتحويل في صانع</li><li><code>frozen</code> لا يصل إلى الداخل</li><li>صنف لكل حالة</li><li>قيمة أم شيء له هوية؟</li></ul></section>
+<section><h2>اليوم 3: أنواع تتبع القيمة</h2><p>تكتب دوال وأصنافاً تعمل مع أي نوع ولا تنساه، وتجعل فاحص الأنواع يخبرك بكل مكان نسيت فيه حالة جديدة.</p><ul><li>نوع لا يُنسى: <code>[T]</code></li><li>صنف يحمل نوعاً</li><li>أشياء متشابهة ليست شيئاً واحداً: <code>Literal</code> و<code>NewType</code></li><li>تضييق النوع، و<code>assert_never</code></li><li><code>Self</code>، واسم للنوع الطويل، ومتى تتوقف</li></ul></section>
+<section><h2>اليوم 4: اتفاق يفحصه برنامج</h2><p>تصف ما تحتاج إليه بـ <code>Protocol</code>، وتكتب مزخرفات لا تُضيع الأنواع، وتسد الثقوب التي يمر منها <code>Any</code>.</p><ul><li><code>Protocol</code>: اكتبه حيث تحتاج إليه</li><li>حقول في الاتفاق، وسؤال عند التشغيل</li><li>مزخرف لا يُضيع الأنواع</li><li><code>Any</code> ثقب، و<code>object</code> باب</li><li>ناتج يعتمد على ما أدخلت: <code>overload</code></li></ul></section>
+<section><h2>اليوم 5: حدود البرنامج: ما يدخل وما يخرج</h2><p>تبني باباً واحداً لكل ما يأتي من الخارج: يفحص مرة، ويقول كل المشكلات معاً، ويعطي الداخل كائنات صحيحة فقط. وتغيّر شكل البيانات دون أن تكسر القديم.</p><ul><li>حوّل، ولا تكتف بالفحص</li><li>Pydantic في الخارج، و<code>dataclass</code> في الداخل</li><li>شكل يحدده حقل: أي حدث وصل؟</li><li>ذهاب وعودة</li><li>الشكل سيتغير: كيف لا تكسر القديم؟</li></ul></section>
+<section><h2>اليوم 6: مشروع: حجز القاعة</h2><p>تبني قلب نظام حجوزات لا يستطيع أن يحمل حجزاً خاطئاً، وتضع خلفه مخزنين باتفاق واحد. ثم تختبر نفسك.</p></section>
 <nav><a href="w25.html">الأسبوع السابق</a> <a href="w27.html">الأسبوع التالي</a></nav>
 </main>
 </body>
