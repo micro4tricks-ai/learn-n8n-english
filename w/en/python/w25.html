@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 25: Advanced functions: decorators, closures and generators · Python for automation and the web</title>
-<meta name="description" content="Understand Python functions from the inside: closures and free variables, write professional decorators with arguments, build pipelines with generators and itertools, make your own iterators, and use the functools toolbox.">
+<title>Week 25: Functions from the inside: closures, decorators and generators · Python for automation and the web</title>
+<meta name="description" content="You understand the tools that the libraries of your daily work are built with, and write your own: a function with a memory, a decorator with settings, and a work line that reads a file of any size.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w25.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w25.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w25.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w25.html">
-<meta property="og:title" content="Week 25: Advanced functions: decorators, closures and generators · Python for automation and the web">
-<meta property="og:description" content="Understand Python functions from the inside: closures and free variables, write professional decorators with arguments, build pipelines with generators and itertools, make your own iterators, and use the functools toolbox.">
+<meta property="og:title" content="Week 25: Functions from the inside: closures, decorators and generators · Python for automation and the web">
+<meta property="og:description" content="You understand the tools that the libraries of your daily work are built with, and write your own: a function with a memory, a decorator with settings, and a work line that reads a file of any size.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w25.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w25.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 25: Advanced functions: decorators, closures and generators</h1>
-<p>Understand Python functions from the inside: closures and free variables, write professional decorators with arguments, build pipelines with generators and itertools, make your own iterators, and use the functools toolbox.</p>
+<h1>Week 25: Functions from the inside: closures, decorators and generators</h1>
+<p>You understand the tools that the libraries of your daily work are built with, and write your own: a function with a memory, a decorator with settings, and a work line that reads a file of any size.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=25">Start this week in the app</a></p>
-<section><h2>Day 1: Closures from the inside</h2><p>Understand how a function remembers outside variables, and avoid the traps.</p><ul><li>The free variable</li><li>nonlocal</li><li>The late-binding trap</li></ul></section>
-<section><h2>Day 2: Professional decorators</h2><p>Write decorators that keep the function’s name and take arguments.</p><ul><li>functools.wraps</li><li>A decorator with arguments</li><li>Stacking order</li></ul></section>
-<section><h2>Day 3: Pipelines with generators</h2><p>Process big data with a chain of generators without loading it all.</p><ul><li>A processing line</li><li>yield from</li><li>itertools</li></ul></section>
-<section><h2>Day 4: The iterator protocol</h2><p>Make objects that work in a for loop like lists.</p><ul><li>Iterable and iterator</li><li>An iterable class</li><li>An iterator is used up once</li></ul></section>
-<section><h2>Day 5: The functools toolbox</h2><p>Use functools’ ready tools instead of reinventing them.</p><ul><li>cache and lru_cache</li><li>singledispatch</li><li>cached_property</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Advanced function tools in a real library.</p></section>
+<section><h2>Day 1: A function that carries its memory</h2><p>You know what an inner function carries, and where it is kept. You stay out of the trap of the loop, and you choose between a prepared function, <code>partial</code> and a class.</p><ul><li>What does the inner function carry?</li><li>Changing what it remembers: <code>nonlocal</code></li><li>The trap of the loop</li><li><code>partial</code>, a prepared function, or a class?</li><li>The rules of the business as a list of functions</li></ul></section>
+<section><h2>Day 2: Decorators with settings</h2><p>You write a decorator that takes settings, keeps the identity of the function, and works with classes and with <code>async</code>. And you know the order in which several of them run.</p><ul><li>Three layers: the settings, the function, the call</li><li>The identity of a function: what does <code>wraps</code> keep?</li><li>More than one decorator: which comes first?</li><li>A decorator that registers, and wraps nothing</li><li>On methods, and with <code>async</code></li></ul></section>
+<section><h2>Day 3: A work line of generators</h2><p>You work through a file that is larger than your memory in small stages, each of which is tested by itself. And you know when each stage runs, and when it ends.</p><ul><li>One line passes at a time</li><li>How much does it really save? Measure it</li><li><code>yield from</code>: a generator inside a generator</li><li>Neighbours: <code>groupby</code>, <code>pairwise</code> and <code>accumulate</code></li><li>How does a generator end?</li></ul></section>
+<section><h2>Day 4: Objects that a <code>for</code> loop understands</h2><p>You know what a <code>for</code> does inside, and you write classes that can be looped over like lists. One of them puts all the pages of an API behind a single loop.</p><ul><li>What does <code>for</code> do inside?</li><li>A class that you can loop over</li><li>One pass: what if you need more?</li><li><code>next</code> with a fallback, and <code>iter</code> with a stop value</li><li>All the pages of an API behind one loop</li></ul></section>
+<section><h2>Day 5: The <code>functools</code> toolbox</h2><p>You keep a result for a set time, work a property out only once, choose what happens by the type, and sort by several rules. And you know when an ordinary loop is enough.</p><ul><li>A kept result with an age</li><li><code>cached_property</code>: a property that is worked out once</li><li><code>singledispatch</code>: what happens depends on the type</li><li>Sorting by more than one rule</li><li><code>reduce</code>, or an ordinary loop?</li></ul></section>
+<section><h2>Day 6: Project: the night log</h2><p>You build a small library out of the tools of this week, and then a report that reads the logs of a whole night in one pass, however large they are. Then test yourself.</p></section>
 <nav><a href="w24.html">Previous week</a> <a href="w26.html">Next week</a></nav>
 </main>
 </body>
