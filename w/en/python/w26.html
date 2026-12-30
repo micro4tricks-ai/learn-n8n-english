@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 26: Context managers, dataclasses and typing in depth · Python for automation and the web</title>
-<meta name="description" content="Write robust, readable Python at a professional level: context managers that clean up after themselves, dataclasses that validate themselves, precise types with generics and Protocol, and automatic checking with mypy.">
+<title>Week 26: A program that takes no mistakes: `with`, classes and types · Python for automation and the web</title>
+<meta name="description" content="You write objects that cannot be wrong, types that find what you forgot before the program runs, and one door for all that comes from outside.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w26.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w26.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w26.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w26.html">
-<meta property="og:title" content="Week 26: Context managers, dataclasses and typing in depth · Python for automation and the web">
-<meta property="og:description" content="Write robust, readable Python at a professional level: context managers that clean up after themselves, dataclasses that validate themselves, precise types with generics and Protocol, and automatic checking with mypy.">
+<meta property="og:title" content="Week 26: A program that takes no mistakes: `with`, classes and types · Python for automation and the web">
+<meta property="og:description" content="You write objects that cannot be wrong, types that find what you forgot before the program runs, and one door for all that comes from outside.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w26.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w26.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 26: Context managers, dataclasses and typing in depth</h1>
-<p>Write robust, readable Python at a professional level: context managers that clean up after themselves, dataclasses that validate themselves, precise types with generics and Protocol, and automatic checking with mypy.</p>
+<h1>Week 26: A program that takes no mistakes: `with`, classes and types</h1>
+<p>You write objects that cannot be wrong, types that find what you forgot before the program runs, and one door for all that comes from outside.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=26">Start this week in the app</a></p>
-<section><h2>Day 1: Context managers by hand</h2><p>Write your own with-blocks that clean up even when errors happen.</p><ul><li>__enter__ and __exit__</li><li>@contextmanager</li><li>suppress and ExitStack</li></ul></section>
-<section><h2>Day 2: Advanced dataclasses</h2><p>Build data objects that are safe, fast and self-validating.</p><ul><li>frozen and value equality</li><li>__post_init__ for validation</li><li>slots and order</li></ul></section>
-<section><h2>Day 3: Precise types</h2><p>Write type hints that describe the code precisely and catch mistakes.</p><ul><li>Union and None</li><li>Generics</li><li>Protocol: typing by shape</li></ul></section>
-<section><h2>Day 4: mypy at work</h2><p>Run a type checker that catches mistakes before the code runs.</p><ul><li>The first run</li><li>Step by step</li><li>reveal_type and # type: ignore</li></ul></section>
-<section><h2>Day 5: Data boundaries: Pydantic, dataclasses and Enum</h2><p>Know which to use where: validation at the edges, light types inside.</p><ul><li>Validate at the edges</li><li>Enum for fixed values</li><li>From the edge inwards</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Robust code: resources cleaned up, data validated, types checked.</p></section>
+<section><h2>Day 1: Always clean up: a <code>with</code> from one function</h2><p>You write a <code>with</code> of your own from a function with a <code>yield</code>, know where an error shows inside it, and look after a number of open things that you do not know in advance.</p><ul><li>Before the <code>yield</code>, and after it</li><li>An error at the <code>yield</code>: catch it, or let it go</li><li>Ready tools in <code>contextlib</code></li><li>A number that you do not know: <code>ExitStack</code></li><li>Once, on top of a function, or with <code>async</code></li></ul></section>
+<section><h2>Day 2: Objects that cannot be wrong</h2><p>You make small types for your own work, such as an amount or a period, of which no wrong one can be made. And what is impossible in real life becomes impossible in the code.</p><ul><li>A value with a name: <code>Money</code></li><li>The check in <code>__post_init__</code>, the conversion in a maker</li><li><code>frozen</code> does not reach inside</li><li>One class for each state</li><li>A value, or a thing with an identity?</li></ul></section>
+<section><h2>Day 3: Types that follow the value</h2><p>You write functions and classes that work with any type and do not forget it, and let the type checker tell you each place where you forgot a new state.</p><ul><li>A type that is not forgotten: <code>[T]</code></li><li>A class that carries a type</li><li>Things that look alike and are not the same: <code>Literal</code> and <code>NewType</code></li><li>Narrowing the type, and <code>assert_never</code></li><li><code>Self</code>, a name for a long type, and when to stop</li></ul></section>
+<section><h2>Day 4: An agreement that a program checks</h2><p>You describe what you need with a <code>Protocol</code>, write decorators that do not lose the types, and close the holes through which an <code>Any</code> gets in.</p><ul><li><code>Protocol</code>: write it where you need it</li><li>Fields in the agreement, and a question while it runs</li><li>A decorator that does not lose the types</li><li><code>Any</code> is a hole, and <code>object</code> is a door</li><li>A result that depends on what went in: <code>overload</code></li></ul></section>
+<section><h2>Day 5: The border of the program: what comes in, and what goes out</h2><p>You build one door for all that comes from outside: it checks once, names all problems together, and gives the inside only right objects. And you change the form of the data without breaking the old one.</p><ul><li>Turn it into something, do not only check it</li><li>Pydantic outside, a <code>dataclass</code> inside</li><li>A shape that a field decides: which event is it?</li><li>There, and back again</li><li>The form will change: how do you not break the old one?</li></ul></section>
+<section><h2>Day 6: Project: the hall</h2><p>You build the heart of a booking system that cannot hold a wrong booking, and put two stores behind it with one agreement. Then test yourself.</p></section>
 <nav><a href="w25.html">Previous week</a> <a href="w27.html">Next week</a></nav>
 </main>
 </body>

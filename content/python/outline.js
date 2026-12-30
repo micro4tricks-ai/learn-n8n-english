@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -44,7 +44,7 @@ JOURNEY.outline({
   { ar: 'بايثون والذكاء الاصطناعي: النماذج والأدوات وMCP', en: 'Python and AI: models, tools and MCP' },
   { ar: 'النشر ومشروع الأشهر الستة', en: 'Deployment, and the project of six months' },
   { ar: 'الدوال من الداخل: الإغلاق والمزخرفات والمولدات', en: 'Functions from the inside: closures, decorators and generators' },
-  { ar: 'Context managers وdataclasses والأنواع بعمق', en: 'Context managers, dataclasses and typing in depth' },
+  { ar: 'برنامج لا يقبل الخطأ: `with` والأصناف والأنواع', en: 'A program that takes no mistakes: `with`, classes and types' },
   { ar: 'التزامن: Threads وProcesses وasyncio', en: 'Concurrency: threads, processes and asyncio' },
   { ar: 'التغليف والنشر على PyPI ومشروع الشهر', en: 'Packaging, publishing on PyPI and the month project' },
   { ar: 'pandas المتقدم وPolars', en: 'Advanced pandas and Polars' },
