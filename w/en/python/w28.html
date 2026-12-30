@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 28: Packaging, publishing on PyPI and the month project · Python for automation and the web</title>
-<meta name="description" content="Turn your code into a real package: an src layout, a complete pyproject, a terminal command, building a wheel, publishing to TestPyPI then PyPI from GitHub Actions, and maintaining it with versions and warnings.">
+<title>Week 28: A package for others, and the project of month seven · Python for automation and the web</title>
+<meta name="description" content="You turn your code into a package with a command in the terminal, tests and a version number, bring it to people safely, and develop it without breaking anybody’s work.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w28.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w28.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w28.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w28.html">
-<meta property="og:title" content="Week 28: Packaging, publishing on PyPI and the month project · Python for automation and the web">
-<meta property="og:description" content="Turn your code into a real package: an src layout, a complete pyproject, a terminal command, building a wheel, publishing to TestPyPI then PyPI from GitHub Actions, and maintaining it with versions and warnings.">
+<meta property="og:title" content="Week 28: A package for others, and the project of month seven · Python for automation and the web">
+<meta property="og:description" content="You turn your code into a package with a command in the terminal, tests and a version number, bring it to people safely, and develop it without breaking anybody’s work.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w28.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w28.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 28: Packaging, publishing on PyPI and the month project</h1>
-<p>Turn your code into a real package: an src layout, a complete pyproject, a terminal command, building a wheel, publishing to TestPyPI then PyPI from GitHub Actions, and maintaining it with versions and warnings.</p>
+<h1>Week 28: A package for others, and the project of month seven</h1>
+<p>You turn your code into a package with a command in the terminal, tests and a version number, bring it to people safely, and develop it without breaking anybody’s work.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=28">Start this week in the app</a></p>
-<section><h2>Day 1: The package layout</h2><p>Organise a Python project as an installable package.</p><ul><li>The src layout</li><li>A complete pyproject.toml</li><li>Installing for development</li></ul></section>
-<section><h2>Day 2: Building and versions</h2><p>Build the distribution files and manage the version number correctly.</p><ul><li>sdist and wheel</li><li>One source for the version</li><li>Version numbers</li></ul></section>
-<section><h2>Day 3: Command-line tools</h2><p>Turn your package into a proper terminal tool.</p><ul><li>The console script</li><li>Input from a pipe</li><li>Testing the tool</li></ul></section>
-<section><h2>Day 4: Publishing on PyPI</h2><p>Publish the package safely, ideally from GitHub Actions.</p><ul><li>TestPyPI first</li><li>Trusted publishing</li><li>The package page</li></ul></section>
-<section><h2>Day 5: Maintaining the package</h2><p>Evolve the package without breaking its users.</p><ul><li>Warn before removing</li><li>A CI matrix</li><li>Contributions and releases</li></ul></section>
-<section><h2>Day 6: Month 7 review and project</h2><p>Advanced Python in a published package.</p></section>
+<section><h2>Day 1: From a folder to a package</h2><p>You turn your files into a package that is installed with a single line, and you know why code works on your computer and not on somebody else’s.</p><ul><li>Three copies of the same file</li><li>The <code>src</code> folder: so that your tests do not deceive you</li><li><code>pyproject.toml</code> from top to bottom</li><li>The install that follows your edits</li><li>The front door: what do people see?</li></ul></section>
+<section><h2>Day 2: What is in the box, and what does its number mean?</h2><p>You build the package, open it and check what is in it, try it in a clean place, and give it a number that those who depend on it can understand.</p><ul><li>Open the box: it is a zip file</li><li>The name of the file says whom it is for</li><li>Data files travel with the code</li><li>The version number, in one place</li><li>The number is a promise: major, minor, patch</li></ul></section>
+<section><h2>Day 3: A command with a name, that works with others</h2><p>You make the package a command in the terminal that reads from the one before it and writes for the one after it, does not break on Arabic text under Windows, and is tested as a whole.</p><ul><li>From <code>python file.py</code> to <code>saudi-phone</code></li><li>One link in a chain</li><li>Work while the lines arrive, and stop when it is enough</li><li>Arabic text in a pipe, on Windows</li><li>Test the whole command, without a terminal</li></ul></section>
+<section><h2>Day 4: Publishing: a step that you cannot take back</h2><p>You choose how your code reaches people, know what becomes public, and publish from GitHub without a password that is kept anywhere.</p><ul><li>Do you need PyPI at all?</li><li>What becomes public stays public</li><li>The README is the page</li><li>A rehearsal, and a name that a stranger took</li><li>Publish from GitHub without a password</li></ul></section>
+<section><h2>Day 5: After the release: people depend on you</h2><p>You develop your package without breaking anybody’s work: you know what breaks things, warn before you remove, test on what you promise, and write down what changed.</p><ul><li>What breaks the work of others?</li><li>Warn first, and then remove</li><li>Test on all that you promise</li><li>The changelog: for people, and not for the machine</li><li>The first message: “it does not work”</li></ul></section>
+<section><h2>Day 6: The project of the month: the dead link finder</h2><p>You build a whole package that others install with a single line: a command in the terminal, tests, a changelog, and a release that is ready to go. All that you learned this month is in it. Then test yourself.</p></section>
 <nav><a href="w27.html">Previous week</a> <a href="w29.html">Next week</a></nav>
 </main>
 </body>

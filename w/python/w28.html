@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 28: التغليف والنشر على PyPI ومشروع الشهر · بايثون للأتمتة والويب</title>
-<meta name="description" content="تحوّل كودك إلى حزمة حقيقية: هيكل src، وpyproject كامل، وأمر في الطرفية، وبناء wheel، ونشر على TestPyPI ثم PyPI من GitHub Actions، وصيانة بإصدارات وتحذيرات.">
+<title>الأسبوع 28: حزمة ينشرها محترف، ومشروع الشهر السابع · بايثون للأتمتة والويب</title>
+<meta name="description" content="تحوّل كودك إلى حزمة لها أمر في الطرفية واختبارات ورقم نسخة، وتوصلها إلى الناس بأمان، وتطوّرها دون أن تكسر عمل أحد.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w28.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w28.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w28.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w28.html">
-<meta property="og:title" content="الأسبوع 28: التغليف والنشر على PyPI ومشروع الشهر · بايثون للأتمتة والويب">
-<meta property="og:description" content="تحوّل كودك إلى حزمة حقيقية: هيكل src، وpyproject كامل، وأمر في الطرفية، وبناء wheel، ونشر على TestPyPI ثم PyPI من GitHub Actions، وصيانة بإصدارات وتحذيرات.">
+<meta property="og:title" content="الأسبوع 28: حزمة ينشرها محترف، ومشروع الشهر السابع · بايثون للأتمتة والويب">
+<meta property="og:description" content="تحوّل كودك إلى حزمة لها أمر في الطرفية واختبارات ورقم نسخة، وتوصلها إلى الناس بأمان، وتطوّرها دون أن تكسر عمل أحد.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w28.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w28.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 28: التغليف والنشر على PyPI ومشروع الشهر</h1>
-<p>تحوّل كودك إلى حزمة حقيقية: هيكل src، وpyproject كامل، وأمر في الطرفية، وبناء wheel، ونشر على TestPyPI ثم PyPI من GitHub Actions، وصيانة بإصدارات وتحذيرات.</p>
+<h1>الأسبوع 28: حزمة ينشرها محترف، ومشروع الشهر السابع</h1>
+<p>تحوّل كودك إلى حزمة لها أمر في الطرفية واختبارات ورقم نسخة، وتوصلها إلى الناس بأمان، وتطوّرها دون أن تكسر عمل أحد.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=28">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: هيكل الحزمة</h2><p>تنظّم مشروع بايثون كحزمة قابلة للتثبيت.</p><ul><li>src layout</li><li>pyproject.toml كامل</li><li>التثبيت للتطوير</li></ul></section>
-<section><h2>اليوم 2: البناء والإصدارات</h2><p>تبني ملفات التوزيع وتدير رقم الإصدار بشكل صحيح.</p><ul><li>sdist وwheel</li><li>مصدر واحد للإصدار</li><li>أرقام الإصدارات</li></ul></section>
-<section><h2>اليوم 3: أدوات سطر الأوامر</h2><p>تحوّل حزمتك إلى أداة طرفية محترمة.</p><ul><li>console script</li><li>مدخلات من الـ pipe</li><li>اختبار الأداة</li></ul></section>
-<section><h2>اليوم 4: النشر على PyPI</h2><p>تنشر الحزمة بأمان، والأفضل من GitHub Actions.</p><ul><li>TestPyPI أولاً</li><li>النشر الموثوق</li><li>صفحة الحزمة</li></ul></section>
-<section><h2>اليوم 5: صيانة الحزمة</h2><p>تطوّر الحزمة دون أن تكسر المستخدمين.</p><ul><li>تحذير قبل الحذف</li><li>مصفوفة CI</li><li>المساهمات والإصدارات</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر السابع ومشروعه</h2><p>بايثون متقدم في حزمة منشورة.</p></section>
+<section><h2>اليوم 1: من مجلد إلى حزمة</h2><p>تحوّل ملفاتك إلى حزمة تُثبَّت بسطر واحد، وتعرف لماذا يعمل الكود عندك ولا يعمل عند غيرك.</p><ul><li>ثلاث نسخ من الملف نفسه</li><li>مجلد <code>src</code>: كي لا تخدعك اختباراتك</li><li><code>pyproject.toml</code> من أعلى إلى أسفل</li><li>التثبيت القابل للتعديل</li><li>الباب الأمامي: ماذا يرى الناس؟</li></ul></section>
+<section><h2>اليوم 2: ماذا في الصندوق؟ وماذا يعني رقمه؟</h2><p>تبني الحزمة وتفتحها وتفحص ما فيها، وتجرّبها في مكان نظيف، وتعطيها رقماً يفهمه من يعتمد عليها.</p><ul><li>افتح الصندوق: إنه ملف zip</li><li>اسم الملف يقول لمن هو</li><li>ملفات البيانات تسافر مع الكود</li><li>رقم النسخة في مكان واحد</li><li>الرقم وعد: كبير، صغير، إصلاح</li></ul></section>
+<section><h2>اليوم 3: أمر له اسم، ويعمل مع غيره</h2><p>تجعل الحزمة أمراً في الطرفية، يقرأ من أمر قبله ويكتب لأمر بعده، ولا ينكسر مع العربية على ويندوز، وتختبره كله.</p><ul><li>من <code>python file.py</code> إلى <code>saudi-phone</code></li><li>حلقة في سلسلة</li><li>اعمل والسطور تصل، وتوقف حين يكفي</li><li>العربية في الأنبوب على ويندوز</li><li>اختبر الأمر كله، بلا طرفية</li></ul></section>
+<section><h2>اليوم 4: النشر: خطوة لا يرجع عنها</h2><p>تختار كيف يصل كودك إلى الناس، وتعرف ما الذي يصير علنياً، وتنشر من GitHub بلا كلمة سر محفوظة في أي مكان.</p><ul><li>هل تحتاج إلى PyPI أصلاً؟</li><li>ما يصير علنياً يبقى علنياً</li><li>README هو الصفحة</li><li>بروفة، واسم أخذه غريب</li><li>انشر من GitHub بلا كلمة سر</li></ul></section>
+<section><h2>اليوم 5: بعد النشر: ناس يعتمدون عليك</h2><p>تطوّر حزمتك دون أن تكسر عمل أحد: تعرف ما يكسر، وتحذّر قبل أن تحذف، وتختبر على ما تعد به، وتكتب ما تغيّر.</p><ul><li>ما الذي يكسر عمل غيرك؟</li><li>حذّر أولاً، ثم احذف</li><li>اختبر على كل ما تعد به</li><li>سجل التغييرات: للناس لا للآلة</li><li>أول رسالة: «لا يعمل»</li></ul></section>
+<section><h2>اليوم 6: مشروع الشهر: صائد الروابط الميتة</h2><p>تبني حزمة كاملة يثبّتها غيرك بسطر واحد: أمر في الطرفية، واختبارات، وسجل تغييرات، ونشر جاهز. وفيها كل ما تعلمته هذا الشهر. ثم تختبر نفسك.</p></section>
 <nav><a href="w27.html">الأسبوع السابق</a> <a href="w29.html">الأسبوع التالي</a></nav>
 </main>
 </body>
