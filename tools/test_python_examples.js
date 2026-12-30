@@ -32,7 +32,9 @@ for(const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^w\d\d\.js$
     if(!importsAvailable(code)){ skipped++; return; }
     // each example runs in its own empty folder (examples may create files, like the page's in-browser file system)
     const cwd = fs.mkdtempSync(path.join(require('os').tmpdir(), 'pyex-'));
-    const r = spawnSync(PY, ['-I', '-X', 'utf8', '-c', code], { input: x.stdin || '', encoding: 'utf8', timeout: 20000, cwd });
+    const own = /\b__file__\b/.test(code);   // it asks for its own file, so it gets one
+    if(own) fs.writeFileSync(path.join(cwd, 'main.py'), code);
+    const r = spawnSync(PY, ['-I', '-X', 'utf8', ...(own ? ['main.py'] : ['-c', code])], { input: x.stdin || '', encoding: 'utf8', timeout: 20000, cwd });
     fs.rmSync(cwd, { recursive: true, force: true });
     n++;
     const where = 'python/' + f + ' day ' + d.d + ' example ' + (i + 1);

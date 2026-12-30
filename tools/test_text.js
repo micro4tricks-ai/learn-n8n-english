@@ -55,6 +55,7 @@ assert.strictEqual(ask('-5', domAr.window), '<bdi dir="ltr">-5</bdi>');
 assert.strictEqual(ask('How ___ work? (كم)', domAr.window), '<bdi dir="ltr">How ___ work? (كم)</bdi>');
 assert.strictEqual(ask('ما معنى hint?', domAr.window), 'ما معنى hint?');
 assert.strictEqual(ask('Could you ___ for me?', dom.window), 'Could you ___ for me?');
+assert.strictEqual(ask('ماذا يطبع هذا؟\n\n```\nprint(2 < 3)\n```', domAr.window), 'ماذا يطبع هذا؟<code class="q-code" dir="ltr">print(2 &lt; 3)</code>');
 assert.ok(/SITE\.ltr\(s, plain\(s\)\)/.test(fs.readFileSync(path.join(ROOT, 'assets/js/journey.js'), 'utf8')), 'the journey page must give English text its direction');
 
 // the lesson card uses this renderer
@@ -72,6 +73,10 @@ for(const track of ['n8n', 'english', 'python', 'js']){
   const dir = path.join(ROOT, 'content', track, 'weeks');
   for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
     let wk; vm.runInNewContext(fs.readFileSync(path.join(dir, f), 'utf8'), { JOURNEY: { week: w => { wk = w; } } });
+    for(const d of wk.days) for(const q of (d.quiz || []).concat(d.test || [])) for(const lang of ['ar', 'en']){
+      const text = typeof q.q === 'string' ? q.q : q.q[lang];
+      if(/(^|[\n>])```/.test(ask(text, lang === 'en' ? dom.window : domAr.window))) bad.push(track + '/' + f + ' day ' + d.d + ' ' + lang + ' question with bare ```: ' + text.slice(0, 40));
+    }
     for(const d of wk.days) for(const l of (d.learn || []).concat([d.project, d.solution].filter(Boolean).map(p => ({ p })))) for(const lang of ['ar', 'en']){
       const text = typeof l.p === 'string' ? l.p : l.p[lang]; if(!text) continue;
       n++;

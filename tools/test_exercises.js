@@ -14,13 +14,19 @@ const X = window.JOURNEY.exercise;
 const ROOT = path.resolve(__dirname, '..');
 const parseHtml = html => new (require('jsdom').JSDOM)(html).window.document;   // a document for the css drills
 const PY = process.env.PYTHON || ['python', 'python3', 'py'].find(c => { const r = spawnSync(c, ['-c', 'import sys; print(sys.version_info >= (3, 10))'], { encoding: 'utf8' }); return r.stdout && r.stdout.trim() === 'True'; });
-const BANNED = /^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(threading|multiprocessing|concurrent|subprocess|socket|asyncio|requests|urllib\.request|http\.client|bs4|openpyxl|pytest|fastapi|pydantic)\b/m;
+const BANNED = /^\s*(?:from|import)\s+(?:[\w.]+\s*,\s*)*(threading(?!\s+import\s+R?Lock\s*$)|multiprocessing|concurrent|subprocess|socket|requests|urllib\.request|http\.client|bs4|openpyxl)\b/m;
 // pandas, numpy and matplotlib do load on the page (Pyodide). Drills on them run with the local libraries: -I would hide a
 // per-user install, so these run without it. On CI they are installed (test.yml) and must be there; on a computer without them they are skipped.
 const LIBS = /^\s*(?:from|import)\s+(pandas|numpy|matplotlib)\b/m;
 const HAVE_LIBS = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import pandas, numpy, matplotlib'], { encoding: 'utf8' }).status === 0;
 if(PY && !HAVE_LIBS && process.env.CI){ console.log('pandas, numpy and matplotlib are not installed: see .github/workflows/test.yml'); process.exit(1); }
-const needsLibs = (code, x) => LIBS.test(code || '') || LIBS.test((x.check || {}).test || '');
+// FastAPI, Pydantic and pytest load on the page too, and pyrun.js gives asyncio a loop that works in the worker (week 21 on)
+const WEB = /^\s*(?:from|import)\s+(fastapi|pydantic|starlette|pytest)\b/m;
+const HAVE_WEB = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import pydantic, pytest; from fastapi.testclient import TestClient'], { encoding: 'utf8' }).status === 0;
+if(PY && !HAVE_WEB && process.env.CI){ console.log('fastapi, pydantic, httpx and pytest are not installed: see .github/workflows/test.yml'); process.exit(1); }
+const uses = (re, code, x) => re.test(code || '') || re.test((x.check || {}).test || '');
+const needsLibs = (code, x) => uses(LIBS, code, x) || uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x);
+const missingLibs = (code, x) => (!HAVE_LIBS && uses(LIBS, code, x)) || (!HAVE_WEB && (uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x)));
 
 const runJs = (code, x) => vm.runInNewContext('(' + X.runJs.toString() + ')(job)',
   { job: { code, test: x.check.test || '', input: x.input || null }, setTimeout, clearTimeout, URL, URLSearchParams, Request, Response, Headers, TextEncoder, TextDecoder, structuredClone }, { timeout: 3000 });
@@ -170,7 +176,7 @@ function runExpr(code, x){
         const where = track + '/' + f + ' day ' + d.d + ' drill ' + (i + 1), kind = x.kind || (track === 'python' ? 'py' : 'js');
         if(kind === 'n8n' || kind === 'ping'){ onN8n++; continue; }
         if(kind === 'py' && !PY){ skipped++; continue; }
-        if(kind === 'py' && !HAVE_LIBS && needsLibs(x.solution, x)){ noLibs++; continue; }
+        if(kind === 'py' && missingLibs(x.solution, x)){ noLibs++; continue; }
         drills++;
         for(const [name, code] of [['solution', x.solution], ['starter', x.starter]]){
           let r;
@@ -201,6 +207,6 @@ function runExpr(code, x){
     }
   }
   if(problems.length){ console.log(problems.join('\n')); process.exit(1); }
-  console.log('drills OK (' + drills + ' solved, their starters fail; ' + onN8n + ' on the learner’s n8n: npm run test:n8n' + (noLibs ? '; ' + noLibs + ' skipped: pandas, numpy or matplotlib is not installed here' : '') + ')');
+  console.log('drills OK (' + drills + ' solved, their starters fail; ' + onN8n + ' on the learner’s n8n: npm run test:n8n' + (noLibs ? '; ' + noLibs + ' skipped: a library they need is not installed here' : '') + ')');
   console.log('exercises OK (' + count + ' solved, their starters fail' + (skipped ? '; ' + skipped + ' Python skipped: no Python 3.10+' : '') + ')');
 })();

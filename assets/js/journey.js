@@ -348,7 +348,11 @@
     },
     key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
     // Python: the assertions follow the code, and the mark is printed only if the run got to the end
-    pySource: function(code, check, mark){ return code + '\n' + (check.test || '') + '\nprint("' + mark + '")\n'; },
+    // check.file: the learner writes a file (their own tests, for one); it is saved under that name, and the check runs it
+    pySource: function(code, check, mark){
+      var first = check.file ? 'with open(' + JSON.stringify(check.file) + ', "w", encoding="utf-8") as _f:\n    _f.write(' + JSON.stringify(code) + ')' : code;
+      return first + '\n' + (check.test || '') + '\nprint("' + mark + '")\n';
+    },
     pyResult: function(r, mark){
       var out = String(r.out || ''), end = out.lastIndexOf(mark);
       if(end !== -1) out = out.slice(0, end) + out.slice(end + mark.length);
