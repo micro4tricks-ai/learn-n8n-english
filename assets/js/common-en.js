@@ -228,5 +228,6 @@ window.I18N_ADD && I18N_ADD({
  "ابدأ رحلة بايثون": "Start the Python journey",
  "ابدأ رحلة جافاسكريبت": "Start the JavaScript journey",
  "من A2 إلى B2 عملي": "A2 to practical B2",
- "ابدأ رحلة الإنجليزية": "Start English"
+ "ابدأ رحلة الإنجليزية": "Start English",
+ "أربع رحلات مجانية، كل واحدة 12 شهراً حتى الجاهزية لأول عمل. تبدأ ثلاث منها من الصفر، ورحلة الإنجليزية من المستوى A2. كل يوم فيه شرح وتطبيق واختبار قصير، ويُحفظ تقدمك تلقائياً. اختر السرعة التي تناسبك: من 45 دقيقة إلى 3 ساعات في اليوم.": "Four free journeys, each 12 months, until you are ready for a first job. Three start from zero, and the English one starts at level A2. Every day has explanation, practice and a short quiz, and your progress is saved in this browser. Choose the pace that suits you: from 45 minutes to 3 hours a day."
 });

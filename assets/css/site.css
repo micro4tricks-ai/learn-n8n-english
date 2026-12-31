@@ -58,6 +58,8 @@ a{color:var(--accent-ink);text-underline-offset:3px;}
 code{font-family:var(--mono);direction:ltr;unicode-bidi:isolate;font-size:.86em;background:var(--surface-2);border-radius:4px;
   padding:1px 5px;color:var(--ink);word-break:break-word;}
 pre,.code{max-width:100%;overflow-x:auto;}
+/* code is shown letter by letter, as it is typed: the font's joined signs (>>>, !=, =>) hide that, and inside an Arabic line >>> was drawn over the next word */
+code,pre,textarea{font-variant-ligatures:none;}
 table{display:block;max-width:100%;overflow-x:auto;}
 button,select,input,textarea{font-family:inherit;}
 button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{

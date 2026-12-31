@@ -537,7 +537,7 @@
         var open = weekOpen(n), passed = weekPassed(n), ready = isReady(n);
         var icon = passed ? ' ✓' : !open ? ' 🔒' : !ready ? ' ⏳' : '';
         h += '<button type="button" class="jr-week' + (n === M.selWeek ? ' sel' : '') + (passed ? ' done' : '') + (open ? '' : ' locked') + (ready ? '' : ' soon') + '" data-week="' + n + '"' +
-          (n === M.selWeek ? ' aria-current="true"' : '') + '><span class="jr-wn">' + TF('الأسبوع {n}', { n: n }) + icon + (isFull(n) ? ' <span class="jr-full">' + esc(B('مكتمل', 'complete')) + '</span>' : '') + '</span><span class="jr-wt">' + esc(L(o.weeks[n - 1])) + '</span></button>';
+          (n === M.selWeek ? ' aria-current="true"' : '') + '><span class="jr-wn">' + TF('الأسبوع {n}', { n: n }) + icon + (isFull(n) ? ' <span class="jr-full">' + esc(B('مكتمل', 'complete')) + '</span>' : '') + '</span><span class="jr-wt">' + fmt(L(o.weeks[n - 1])) + '</span></button>';
       }
       var eo = examOpen(m.n), ep = examPassed(m.n), eb = examAttempts(m.n).length ? Math.round(J.rules.best(examAttempts(m.n)) * 100) + '%' : '';
       h += '</div><button type="button" class="jr-exam' + (M.selExam === m.n ? ' sel' : '') + (ep ? ' done' : '') + (eo ? '' : ' locked') + '" data-exam="' + m.n + '"' +
@@ -548,7 +548,7 @@
   }
   function weekHead(n, extra){
     return '<div class="jr-whead"><div class="jr-eyebrow mono">' + TF('الشهر {m} · الأسبوع {n} من {t}', { m: Math.ceil(n / 4), n: n, t: N() }) + '</div>' +
-      '<h3>' + esc(L(M.outline.weeks[n - 1])) + '</h3>' + (extra || '') + stdNote(n) + '</div>';
+      '<h3>' + fmt(L(M.outline.weeks[n - 1])) + '</h3>' + (extra || '') + stdNote(n) + '</div>';
   }
   // says honestly which kind of week this is: complete (graded drills, typed questions, a project kit) or still the lighter first version
   function stdNote(n){
@@ -650,7 +650,7 @@
       });
       return;
     }
-    M.main.innerHTML = weekHead(n, '<p>' + esc(L(w.goal)) + '</p>') +
+    M.main.innerHTML = weekHead(n, '<p>' + fmt(L(w.goal)) + '</p>') +
       '<div class="day-tabs jr-days" id="jrTabs"></div><p class="lock-note" id="jrLock" hidden aria-live="polite"></p><div id="jrDay"></div>' + exHtml(w, 'w') +
       (window.SITE && SITE.commentsHtml ? SITE.commentsHtml(M.track + '-week-' + pad(n), L(w.title)) : '');
     renderTabs(w);
@@ -664,7 +664,7 @@
       var open = dayOpen(w, day.d), st = dayStat(w, day);
       return '<button type="button" class="day-tab' + (day.d === M.selDay ? ' sel' : '') + (st.done ? ' done' : '') + (open ? '' : ' locked') + '" data-day="' + day.d + '"' +
         (open ? '' : ' aria-disabled="true"') + '><span class="dn">' + (day.d === 6 ? T('يوم الاختبار') : TF('اليوم {d}', { d: day.d })) + (st.done ? ' ✓' : open ? '' : ' 🔒') + '</span>' +
-        '<span class="dt">' + esc(L(day.title)) + '</span><div class="mini-bar"><div class="mini-fill" style="width:' + st.pct + '%"></div></div></button>';
+        '<span class="dt">' + fmt(L(day.title)) + '</span><div class="mini-bar"><div class="mini-fill" style="width:' + st.pct + '%"></div></div></button>';
     }).join('');
   }
   // «Run» under an example marked run (1 = Python, 'html' = a page preview, 'js' = JavaScript with its console) when the page
@@ -737,11 +737,11 @@
     if(!box) return;
     if(day.d === 6){ renderTestDay(w, day, box); return; }
     var st = dayStat(w, day), step = 0, h = '';
-    h += '<div class="sp-head"><h3>' + TF('اليوم {d}', { d: day.d }) + ': ' + esc(L(day.title)) + '</h3><p>' + esc(L(day.goal)) + '</p>' +
+    h += '<div class="sp-head"><h3>' + TF('اليوم {d}', { d: day.d }) + ': ' + fmt(L(day.title)) + '</h3><p>' + fmt(L(day.goal)) + '</p>' +
       '<div class="mono day-stats">' + headStats(day, st) + '</div></div>';
     h += runNote(day);
     h += block(++step, T('افهم: الشرح مع أمثلة'), '<div class="learn-grid">' + day.learn.map(function(l){
-      return '<div class="learn-card' + (l.deep ? ' deep' : '') + (M.track === 'english' ? ' prose' : '') + '"><div class="lh">' + deepTag(l) + esc(L(l.h)) + '</div><div class="lp md-body">' + taskHtml(l.p) + '</div>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') +
+      return '<div class="learn-card' + (l.deep ? ' deep' : '') + (M.track === 'english' ? ' prose' : '') + '"><div class="lh">' + deepTag(l) + fmt(L(l.h)) + '</div><div class="lp md-body">' + taskHtml(l.p) + '</div>' + (l.ex ? '<pre class="code" tabindex="0">' + esc(L(l.ex)) + '</pre>' + runBar(l) + vsBar(l) + nodeNote(l) : '') +
         (l.trap ? '<p class="trap"><b>' + esc(B('خطأ شائع:', 'A common mistake:')) + '</b> ' + fmt(L(l.trap)) + '</p>' : '') + '</div>';
     }).join('') + '</div>');
     h += block(++step, T('تمرّن بيدك'), '<div class="build-list">' + day.practice.map(function(t, i){
@@ -752,12 +752,12 @@
     }
     if(day.code && day.code.length){
       h += block(++step, T('انسخ واستخدم'), '<div class="phrase-grid">' + day.code.map(function(c, i){
-        return '<div class="phrase-card"><div class="row"><div class="u">' + deepTag(c) + esc(L(c.u)) + '</div><button type="button" class="copy-btn" data-jcopy="' + i + '">' + T('نسخ') + '</button></div>' +
+        return '<div class="phrase-card"><div class="row"><div class="u">' + deepTag(c) + fmt(L(c.u)) + '</div><button type="button" class="copy-btn" data-jcopy="' + i + '">' + T('نسخ') + '</button></div>' +
           '<pre class="code" tabindex="0">' + esc(L(c.p)) + '</pre>' + runBar(c) + vsBar(c) + '</div>';
       }).join('') + '</div>');
     }
     h += block(++step, T('كلمات اليوم'), '<div class="vocab-grid">' + day.words.map(function(v){
-      return '<div class="vocab-card"><div><div class="term">' + esc(v.t) + '</div><div class="mean">' + esc(L(v.m)) + '</div>' +
+      return '<div class="vocab-card"><div><div class="term">' + esc(v.t) + '</div><div class="mean">' + fmt(L(v.m)) + '</div>' +
         (v.ex ? '<div class="tex">' + esc(L(v.ex)) + '</div>' : '') + '</div>' + (M.opts.wordActions ? '<div class="acts">' + M.opts.wordActions(v) + '</div>' : '') + '</div>';
     }).join('') + '</div>');
     h += block(++step, T('اقرأ واستمع'), '<div class="read-list">' + day.read.map(function(r){
@@ -894,7 +894,7 @@
     var tries = skip ? skipAttempts(w.n) : attempts(w.n);
     var list = attempts(w.n), best = J.rules.best(list), passed = weekPassed(w.n), r = M.testResult;
     var need = skip ? J.rules.SKIP : J.rules.PASS;
-    var h = '<div class="sp-head"><h3>' + esc(L(day.title)) + '</h3><p>' + esc(L(day.goal)) + '</p></div>';
+    var h = '<div class="sp-head"><h3>' + fmt(L(day.title)) + '</h3><p>' + fmt(L(day.goal)) + '</p></div>';
     if(!skip){
       h += block(1, T('راجع الأسبوع'), '<ul class="jr-review">' + day.review.map(function(x){ return '<li>' + deepTag(x) + fmt(L(x)) + '</li>'; }).join('') + '</ul>');
       h += block(2, T('مشروع الأسبوع'), projectBlock(w, day));
