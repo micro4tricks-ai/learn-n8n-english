@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'defense', order: 11, kind: 'ls', type: 'module',
+  page: 'modules', id: 'defense', order: 12, kind: 'ls', type: 'module',
   title: T('حماية ما تبنيه', 'Protecting what you build'),
   nav: T('الحماية', 'Defence'),
   desc: T('كيف تفكر في الخطر قبل أن تشتري أداة: ماذا تحمي، وأي تشفير لأي حاجة، وما الذي يكسر جدار الحاوية، وأي ثغرة تصلحها أولاً، وماذا تفعل في الساعة الأولى بعد الاختراق. كله من جهة المدافع.',

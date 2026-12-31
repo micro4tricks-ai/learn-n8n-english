@@ -6,7 +6,7 @@ function T(ar, en){ return { ar: ar, en: en }; }
 function C(t, body, ex){ var o = { t: T(t[0], t[1]), body: T(body[0], body[1]) }; if(ex) o.ex = ex; return o; }
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 SECTIONS.add({
-  page: 'modules', id: 'codeagents', order: 6, kind: 'ls', type: 'module',
+  page: 'modules', id: 'codeagents', order: 17, kind: 'ls', type: 'module',
   title: T('البناء بمساعدة وكلاء البرمجة', 'Building with AI coding agents'),
   nav: T('وكلاء البرمجة', 'Coding agents'),
   desc: T('كيف تعمل مع `Claude Code` أو `Codex` أو `GitHub Copilot` كما يعمل المحترف: مهمة محددة، وخطة، وخطوات صغيرة، ودليل على أن العمل صحيح. الشرح هنا للمبادئ التي تبقى، أما الأوامر والأسعار فتتغير كل شهر، وروابطها الرسمية في آخر القسم.',

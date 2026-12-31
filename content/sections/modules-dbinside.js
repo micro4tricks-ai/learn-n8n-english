@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'dbinside', order: 16, kind: 'ls', type: 'module',
+  page: 'modules', id: 'dbinside', order: 13, kind: 'ls', type: 'module',
   title: T('داخل قاعدة البيانات', 'Inside the database'),
   nav: T('داخل القاعدة', 'Inside the database'),
   desc: T('بعد أن تعلمت SQL: لماذا هذا الاستعلام بطيء؟ ولماذا لا يُستخدم الفهرس؟ وكيف تضيع عملية بيع عندما يشتري اثنان معاً؟ نفتح الغطاء وننظر، بأمثلة SQLite تعمل على جهازك، مع ما يختلف في PostgreSQL.',

@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'network', order: 12, kind: 'ls', type: 'module',
+  page: 'modules', id: 'network', order: 10, kind: 'ls', type: 'module',
   title: T('الشبكات لمن يبني الأتمتة', 'Networks for people who build automations'),
   nav: T('الشبكات', 'Networks'),
   desc: T('«لا يتصل» ليست رسالة خطأ واحدة، بل خمس مسافات مختلفة. هذه الوحدة تعطيك طريقة واحدة لكل عطل اتصال، وما يكفيك من العناوين و DNS والشهادات والجدار الناري لتفهم ما يحدث.',

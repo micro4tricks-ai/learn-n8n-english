@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'access', order: 10, kind: 'ls', type: 'module',
+  page: 'modules', id: 'access', order: 11, kind: 'ls', type: 'module',
   title: T('الصلاحيات: من يحق له ماذا؟', 'Permissions: who may do what?'),
   nav: T('الصلاحيات', 'Permissions'),
   desc: T('تسجيل الدخول يجيب عن «من أنت؟» فقط. وأكثر تسريبات الأنظمة الصغيرة تأتي من السؤال الثاني الذي لم يسأله أحد: هل يحق لك هذا، على هذا السجل، الآن؟ أمثلة كلها تعمل، على ورشة صيانة صغيرة.',

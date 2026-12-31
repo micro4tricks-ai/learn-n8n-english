@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'linux', order: 13, kind: 'ls', type: 'module',
+  page: 'modules', id: 'linux', order: 8, kind: 'ls', type: 'module',
   title: T('خادم Linux الصغير بعد اليوم الأول', 'A small Linux server after the first day'),
   nav: T('خادم Linux', 'Linux server'),
   desc: T('أسبوع n8n رقم 21 يعلمك كيف تجهّز الخادم. هذه الوحدة لما بعده: خدمة تعمل دونك، وصلاحيات تفهمها، وسجل تعرف كيف تقرؤه، وقرص لا يمتلئ فجأة. الأمثلة التي لها ناتج تعمل على جهازك دون خادم.',

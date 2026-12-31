@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'cloud', order: 17, kind: 'ls', type: 'module',
+  page: 'modules', id: 'cloud', order: 16, kind: 'ls', type: 'module',
   title: T('السحابة والبنية المكتوبة في ملفات', 'The cloud, and infrastructure written in files'),
   nav: T('السحابة', 'The cloud'),
   desc: T('ماذا تستأجر حقاً عندما تقول «السحابة»؟ وأي درجة تكفيك؟ ولماذا تفاجئك الفاتورة؟ ثم الفكرة التي تجمع Terraform و Ansible و Kubernetes: اكتب النتيجة، ودع الأداة تجد الخطوات. نبني نسخة صغيرة من كل واحدة لتفهمها، بلا حساب سحابي.',

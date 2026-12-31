@@ -61,7 +61,7 @@ async function example(s, it, x){
     else if(x.run === 'node'){ fs.writeFileSync(path.join(dir, 'm.mjs'), code); got = await run(process.execPath, ['m.mjs'], dir); }
     else if(x.run === 'pwsh'){ fs.writeFileSync(path.join(dir, 'm.ps1'), '\ufeff' + code); got = await run(PWSH, ['-NoProfile', '-NonInteractive', '-File', 'm.ps1'], dir); }
     else if(x.run === 'sql'){
-      const setup = win.MODULES_SQL_SETUP;
+      const setup = s.sqlSetup || win.MODULES_SQL_SETUP;   // a section may bring its own tables
       fs.writeFileSync(path.join(dir, 'q.sql'), setup + '\x00' + (code === setup ? '' : code));
       fs.writeFileSync(path.join(dir, 'r.py'), SQL);
       got = await run(PYTHON, ['-I', '-X', 'utf8', 'r.py'], dir);

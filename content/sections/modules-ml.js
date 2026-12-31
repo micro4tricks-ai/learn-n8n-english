@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'ml', order: 14, kind: 'ls', type: 'module',
+  page: 'modules', id: 'ml', order: 19, kind: 'ls', type: 'module',
   title: T('تعلّم الآلة والأرقام التي تخدعك', 'Machine learning, and the numbers that fool you'),
   nav: T('تعلّم الآلة', 'Machine learning'),
   desc: T('قبل أن تدرّب نموذجاً أو تشتري واحداً: كيف تعرف أن الرقم صادق؟ متوسطات، وإنذارات كاذبة، وتجارب، وتسريب، وحدود تختارها من التكلفة. وكل نموذج هنا مبني من الصفر بلا مكتبات، فتعرف ما في داخله.',

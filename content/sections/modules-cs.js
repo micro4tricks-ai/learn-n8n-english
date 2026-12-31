@@ -8,7 +8,7 @@ function K(q, a, ex){ var o = { q: T(q[0], q[1]) }; if(a) o.a = T(a[0], a[1]); i
 function Q(q, o, a, why){ return { q: T(q[0], q[1]), o: o.map(function(x){ return Array.isArray(x) ? T(x[0], x[1]) : x; }), a: a, why: T(why[0], why[1]) }; }
 
 SECTIONS.add({
-  page: 'modules', id: 'algo', order: 7, kind: 'ls', type: 'module',
+  page: 'modules', id: 'algo', order: 6, kind: 'ls', type: 'module',
   title: T('الخوارزميات وهياكل البيانات', 'Algorithms and data structures'),
   nav: T('الخوارزميات', 'Algorithms'),
   desc: T('لماذا يعمل السكربت على 200 صف ويتوقف على 50 ألفاً، وكيف تختار مكان البيانات من العمليات التي تحتاج إليها. دون رياضيات صعبة: نعدّ الخطوات فقط.',
@@ -272,7 +272,7 @@ for (const t of ["{{ $json.items[0] }}", "f(a[1)]", "(("]) console.log(balanced(
 });
 
 SECTIONS.add({
-  page: 'modules', id: 'machine', order: 8, kind: 'ls', type: 'module',
+  page: 'modules', id: 'machine', order: 7, kind: 'ls', type: 'module',
   title: T('كيف يخزّن الحاسب ويحسب', 'How a computer stores and calculates'),
   nav: T('الأرقام والنصوص', 'Numbers and text'),
   desc: T('لماذا `0.1 + 0.2` ليست `0.3`، ولماذا تتغير آخر أرقام الـ id الطويل، ولماذا لا يجد البحث اسماً تراه أمامك. الأخطاء هنا هادئة: لا رسالة، فقط نتيجة غير صحيحة.',
