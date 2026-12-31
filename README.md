@@ -190,7 +190,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
     <td width="50%"><img src="docs/english-plan-en.png" alt="The English plan in English"><p align="center"><sub>English for Developers (English)</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/python-plan-en.png" alt="The Python journey in English"><p align="center"><sub>The Python Journey (English)</sub></p></td>
+    <td width="50%"><img src="docs/python-plan-en.png" alt="A Python lesson in English with its example already run on the page"><p align="center"><sub>A Python lesson, run on the page (English)</sub></p></td>
     <td width="50%"><img src="docs/screenshot.png" alt="The home page in Arabic"><p align="center"><sub>The home page (Arabic)</sub></p></td>
   </tr>
 </table>
