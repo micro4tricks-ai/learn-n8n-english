@@ -51,7 +51,7 @@
     function paint(){
       var all = P.all(), mins = P.allMinutes(), act = S.activity(), days = Object.keys(act).length;
       var weeks = all.reduce(function(n, s){ return n + s.weeks; }, 0), exams = all.reduce(function(n, s){ return n + s.exams.length; }, 0);
-      var h = '<div class="ach-sheet"><div class="ach-name"><label for="achName">' + esc(B('اسمك (يظهر على الشهادات والملخص):', 'Your name (shown on the certificates and the summary):')) + '</label>' +
+      var h = '<div class="ach-sheet"><div class="ach-name"><label for="achName">' + esc(B('اسمك (يظهر على الشارات والإفادات والملخص):', 'Your name (shown on the badges, records and the summary):')) + '</label>' +
         '<input id="achName" class="acct-in" autocomplete="name" maxlength="60" value="' + esc(name()) + '"></div>' +
         '<h3 class="ach-print-t">' + esc(B('إنجازاتي في رحلة المبرمج', 'My achievements on Developer Journey')) + (name() ? ' — ' + esc(name()) : '') + '</h3>' +
         '<div class="stat-cards ach-stats">' +
