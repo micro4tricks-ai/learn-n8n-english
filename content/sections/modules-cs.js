@@ -320,7 +320,7 @@ print("each line:", sum(x.quantize(cent, ROUND_HALF_UP) for x in lines), " total
     print(ascii(text), "Python:", len(text), " JavaScript:", len(text.encode("utf-16-le")) // 2, " bytes:", len(text.encode("utf-8")))`, out: '\'salam\' Python: 5  JavaScript: 5  bytes: 5\n\'\\u0633\\u0644\\u0627\\u0645\' Python: 4  JavaScript: 4  bytes: 8\n\'\\U0001f600\' Python: 1  JavaScript: 2  bytes: 4' }]),
     C(['حرفان متشابهان لا يتساويان', 'Two letters that look alike and are not equal'],
       ['حرف «أ» قد يُخزَّن رمزاً واحداً، وقد يُخزَّن ألفاً ثم همزة منفصلة. العين لا ترى فرقاً، والمقارنة تقول: مختلفان. وهناك أيضاً المسافة الخفية وعلامات الاتجاه التي تأتي مع النسخ من ملفات PDF وWhatsApp.\n\n**القاعدة:** عند **الدخول** وحّد الشكل بـ NFC واحذف الأطراف. وللبحث اصنع **نسخة ثانية** تُحذف منها الحركات وتُوحَّد الألفات، واترك الأصل كما كتبه صاحبه. وحين لا تفهم سبب عدم التطابق، اطبع `ascii(text)`.',
-       'The letter «أ» may be stored as one code, or as an alef followed by a separate hamza. The eye sees no difference, and the comparison says: different. There are also hidden spaces and direction marks that arrive when text is copied from PDF files and WhatsApp.\n\n**Rule:** on **entry**, unify the form with NFC and trim the ends. For searching, make a **second copy** without diacritics and with one form of alef, and leave the original as its owner wrote it. When you cannot see why two texts do not match, print `ascii(text)`.'],
+       'The letter `أ` may be stored as one code, or as an alef followed by a separate hamza. The eye sees no difference, and the comparison says: different. There are also hidden spaces and direction marks that arrive when text is copied from PDF files and WhatsApp.\n\n**Rule:** on **entry**, unify the form with NFC and trim the ends. For searching, make a **second copy** without diacritics and with one form of alef, and leave the original as its owner wrote it. When you cannot see why two texts do not match, print `ascii(text)`.'],
       [{ run: 'py', code: R`import re, unicodedata
 
 one, two = "\u0623حمد", "\u0627\u0654حمد"          # both look like the same name
@@ -417,8 +417,8 @@ print("مرحبا".encode("ascii", errors="replace"))`, out: '\'\\xd9\\u2026\\xd
 
 parts = split(10000, 3)
 print([f"{p / 100:.2f}" for p in parts], sum(parts) == 10000)`, out: '[\'33.34\', \'33.33\', \'33.33\'] True' }]),
-    K(['الاسم «منى» موجود في الجدول والبحث لا يجده. ما أول أمر تكتبه؟', 'The name «منى» is in the table and the search does not find it. What is the first thing you run?'],
-      ['اطبع الشكل الحقيقي للنصين. ستظهر المسافة الخفية أو علامة الاتجاه أو حرف مختلف (ى وي).', 'Print the true form of both texts. The hidden space, direction mark or different letter (ى and ي) will show.'],
+    K(['الاسم «منى» موجود في الجدول والبحث لا يجده. ما أول أمر تكتبه؟', 'The name `منى` is in the table and the search does not find it. What is the first thing you run?'],
+      ['اطبع الشكل الحقيقي للنصين. ستظهر المسافة الخفية أو علامة الاتجاه أو حرف مختلف (ى وي).', 'Print the true form of both texts. The hidden space, direction mark or different letter (`ى` and `ي`) will show.'],
       [{ run: 'py', code: R`stored, typed = "منى\u200f", "منى"
 print(stored == typed)
 print(ascii(stored))
