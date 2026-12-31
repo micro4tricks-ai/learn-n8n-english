@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 32: Data quality, validation and the month project · Python for automation and the web</title>
-<meta name="description" content="Trust your numbers: measure data quality across its dimensions, validate with written rules, agree on a contract with data sources, detect anomalies, isolate bad rows and publish a quality report.">
+<title>Week 32: Data quality, and the project of the month · Python for automation and the web</title>
+<meta name="description" content="You know how far you can trust your data, in numbers: you write the rules in one place, agree with the source on what it sends, find the price that is allowed but cannot be believed, and repair a mistake where it was born.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w32.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w32.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w32.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w32.html">
-<meta property="og:title" content="Week 32: Data quality, validation and the month project · Python for automation and the web">
-<meta property="og:description" content="Trust your numbers: measure data quality across its dimensions, validate with written rules, agree on a contract with data sources, detect anomalies, isolate bad rows and publish a quality report.">
+<meta property="og:title" content="Week 32: Data quality, and the project of the month · Python for automation and the web">
+<meta property="og:description" content="You know how far you can trust your data, in numbers: you write the rules in one place, agree with the source on what it sends, find the price that is allowed but cannot be believed, and repair a mistake where it was born.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w32.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w32.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 32: Data quality, validation and the month project</h1>
-<p>Trust your numbers: measure data quality across its dimensions, validate with written rules, agree on a contract with data sources, detect anomalies, isolate bad rows and publish a quality report.</p>
+<h1>Week 32: Data quality, and the project of the month</h1>
+<p>You know how far you can trust your data, in numbers: you write the rules in one place, agree with the source on what it sends, find the price that is allowed but cannot be believed, and repair a mistake where it was born.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=32">Start this week in the app</a></p>
-<section><h2>Day 1: The dimensions of quality</h2><p>Measure a table’s quality with numbers, not feelings.</p><ul><li>Six dimensions</li><li>Measuring them with pandas</li><li>Acceptable limits</li></ul></section>
-<section><h2>Day 2: Validation rules</h2><p>Write explicit rules for data and run them automatically.</p><ul><li>Expectations</li><li>A DataFrame schema</li><li>Where to validate</li></ul></section>
-<section><h2>Day 3: Data contracts</h2><p>Agree on the data’s shape with whoever sends it, and stop being surprised.</p><ul><li>The contract</li><li>The contract as code</li><li>Evolving the contract</li></ul></section>
-<section><h2>Day 4: Anomalies</h2><p>Detect unusual values and days automatically.</p><ul><li>IQR for values</li><li>z-score for days</li><li>Unusual is not wrong</li></ul></section>
-<section><h2>Day 5: Quarantine and the quality report</h2><p>Bad rows neither stop the pipeline nor get lost, and everyone sees the quality.</p><ul><li>The quarantine table</li><li>The quality report</li><li>The data owner</li></ul></section>
-<section><h2>Day 6: Month 8 review and project</h2><p>Data engineering from source to report with trustworthy quality.</p></section>
+<section><h2>Day 1: Quality, in numbers</h2><p>You look at a file that you have never seen and know what is in it. You measure its quality with six questions, each with a number, a limit and an owner, and you know what the table itself cannot tell you.</p><ul><li>Look before you judge</li><li>Six questions, with a number for each</li><li>Empty, without looking empty</li><li>Compare a sample with reality</li><li>A number, a limit, an owner and a history</li></ul></section>
+<section><h2>Day 2: Rules, written down in one place</h2><p>You write the rules of a table in one place, for people and for the program. You part the good lines from the refused ones, with all of the reasons, decide when a whole file is refused, and test the rules themselves.</p><ul><li>A rule is a name, and a question about the whole table</li><li>pandera: the rules of a table</li><li>A model, and a rule across columns</li><li>What does it mean when a rule is broken?</li><li>Rules are code, and code is tested</li></ul></section>
+<section><h2>Day 3: An agreement with the source</h2><p>You find out that a file has changed before it spoils your numbers. You write a contract that both the supplier and the program can read, know which change breaks the work of others, and answer a bad file with a letter that repairs the cause.</p><ul><li>The file changes, and nobody tells you</li><li>The contract: one file for people and for the program</li><li>Which change breaks the work of others?</li><li>A reader for each version, and one form inside</li><li>A letter that repairs the cause</li></ul></section>
+<section><h2>Day 4: Allowed, but can you believe it?</h2><p>You catch the price that passes all of the rules and is still wrong: you compare each thing with its own past, guess the cause, hold the value until a person decides, and choose the limit by what it costs, and not by feeling.</p><ul><li>Compare each thing with itself</li><li>The median is not fooled by the mistakes</li><li>A mistake has a shape, and the shape tells the cause</li><li>Hold it, and do not delete it</li><li>A limit costs something on both sides</li></ul></section>
+<section><h2>Day 5: Twice the same, corrections, and the cause</h2><p>You find the customer who is written in three ways, and make them one without losing an order. You keep each correction with who made it and why, and then find where the mistakes come from, and stop them there.</p><ul><li>A key that forgives how it is written</li><li>Pairs, and a score for each</li><li>One group, and one record</li><li>A correction that stays, with its reason</li><li>Stop the mistake where it is born</li></ul></section>
+<section><h2>Day 6: The project of the month: the suppliers’ price lists</h2><p>You build a program that takes the price lists of four suppliers each Sunday, each with a form and mistakes of its own, and tells the owner of a shop who is the cheapest for each product. Then it lives through twelve weeks of trouble, and agrees with the truth in every one of them. Then test yourself on the whole month.</p></section>
 <nav><a href="w31.html">Previous week</a> <a href="w33.html">Next week</a></nav>
 </main>
 </body>

@@ -35,7 +35,7 @@ for(const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^w\d\d\.js$
     const own = /\b__file__\b/.test(code);   // it asks for its own file, so it gets one
     if(own) fs.writeFileSync(path.join(cwd, 'main.py'), code);
     const r = spawnSync(PY, ['-I', '-X', 'utf8', ...(own ? ['main.py'] : ['-c', code])], { input: x.stdin || '', encoding: 'utf8', timeout: 20000, cwd });
-    fs.rmSync(cwd, { recursive: true, force: true });
+    fs.rmSync(cwd, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
     n++;
     const where = 'python/' + f + ' day ' + d.d + ' example ' + (i + 1);
     if(x.err){ if(r.status === 0) problems.push(where + ': expected an error but it ran'); return; }

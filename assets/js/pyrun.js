@@ -118,6 +118,12 @@ del _page_async`;
             messageCallback: function(m){ if(/^Loading /.test(m)) postMessage({ status: m }); }, errorCallback: function(){}
           });
         }catch(err){}
+        // pandas looks for pyarrow once, when it is first imported. If an earlier run used pandas alone, tell it that pyarrow has come.
+        try{
+          if(/\bpyarrow\b/.test(e.data.code)) p.runPython('import sys\nif "pandas" in sys.modules and not sys.modules["pandas.compat"].HAS_PYARROW:\n    import importlib\n    _new = vars(importlib.reload(sys.modules["pandas.compat.pyarrow"]))\n    vars(sys.modules["pandas.compat"]).update({k: v for k, v in _new.items() if k.startswith("pa_version") or k == "HAS_PYARROW"})');
+        }catch(err){}
+        // the names of the time zones are a package of their own here
+        try{ if(/\bzoneinfo\b/.test(e.data.code)) await p.loadPackage('tzdata', { messageCallback: function(){}, errorCallback: function(){} }); }catch(err){}
         try{ if(/\bfastapi\.testclient\b/.test(e.data.code)) await p.loadPackage('httpx', { messageCallback: function(){}, errorCallback: function(){} }); }catch(err){}
         postMessage({ started: true });
         // Every run is a new program: the libraries stay loaded, so put back what the run before may have changed (folder, chart style, open figures, modules from its files).

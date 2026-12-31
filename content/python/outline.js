@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -47,10 +47,10 @@ JOURNEY.outline({
   { ar: 'برنامج لا يقبل الخطأ: `with` والأصناف والأنواع', en: 'A program that takes no mistakes: `with`, classes and types' },
   { ar: 'أعمال كثيرة معاً: الخيوط والعمليات وasyncio', en: 'Many things at once: threads, processes and asyncio' },
   { ar: 'حزمة ينشرها محترف، ومشروع الشهر السابع', en: 'A package for others, and the project of month seven' },
-  { ar: 'pandas المتقدم وPolars', en: 'Advanced pandas and Polars' },
-  { ar: 'PostgreSQL وSQLAlchemy والـ Migrations', en: 'PostgreSQL, SQLAlchemy and migrations' },
-  { ar: 'خطوط البيانات ETL والجدولة', en: 'ETL pipelines and scheduling' },
-  { ar: 'جودة البيانات والتحقق ومشروع الشهر', en: 'Data quality, validation and the month project' },
+  { ar: 'جداول كبيرة وأسئلة صعبة: pandas وPolars وDuckDB', en: 'Large tables and hard questions: pandas, Polars and DuckDB' },
+  { ar: 'قواعد البيانات في العمل الحقيقي: PostgreSQL وSQLAlchemy وAlembic', en: 'Databases at work: PostgreSQL, SQLAlchemy and Alembic' },
+  { ar: 'خطوط البيانات: خط ليلي يمكن الوثوق به', en: 'Data pipelines: a nightly run that can be trusted' },
+  { ar: 'جودة البيانات، ومشروع الشهر', en: 'Data quality, and the project of the month' },
   { ar: 'أتمتة المتصفح بـ Playwright', en: 'Browser automation with Playwright' },
   { ar: 'الـ Scraping على نطاق واسع وأخلاقياته', en: 'Scraping at scale, and its ethics' },
   { ar: 'FastAPI المتقدم: الصلاحيات والمهام والـ WebSockets', en: 'Advanced FastAPI: auth, background tasks and WebSockets' },
