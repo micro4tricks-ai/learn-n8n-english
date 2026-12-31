@@ -40,7 +40,7 @@ function runPy(code, x){
   const libs = needsLibs(code, x) || needsLibs(x.solution, x);
   const r = spawnSync(PY, [...(libs ? [] : ['-I']), '-X', 'utf8', '-c', 'import sys; exec(compile(sys.argv[1], "<exec>", "exec"), {})', X.pySource(code, x.check, mark)],
     { input: x.stdin || '', encoding: 'utf8', timeout: libs ? 30000 : 10000, cwd, env: Object.assign({}, process.env, { MPLBACKEND: 'Agg' }) });
-  fs.rmSync(cwd, { recursive: true, force: true });
+  fs.rmSync(cwd, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
   return X.pyResult({ ok: r.status === 0, out: (r.stdout || '').replace(/\r/g, ''), error: (r.stderr || String(r.error || '')).trim().split('\n').slice(-2).join(' | ') }, mark);
 }
 function parses(code, py, x){
