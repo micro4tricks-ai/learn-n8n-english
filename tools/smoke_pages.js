@@ -216,6 +216,7 @@ const checks = {
       const option = s.querySelector('.wk-quiz button[data-o]');
       if(option){ option.click(); check(s.querySelectorAll('.wk-quiz .q-why').length === 1, where + ': ' + id + ' quiz answers a click'); }
       else check(['regex', 'sql', 'docker', 'git', 'freelance'].includes(id), where + ': ' + id + ' has a quiz');
+      check(!s.querySelector('.wk-quiz .q-opt[dir]'), where + ': ' + id + ' quiz options read in the direction of the page');   // an Arabic option may start with code
       check(s.querySelector('.md-links a[href*="#journey?w="]') && s.querySelector('.md-links a[href^="https://"]'), where + ': ' + id + ' week and doc links');
     });
     // code and bold marks are drawn, never shown as typed: titles and quiz options too

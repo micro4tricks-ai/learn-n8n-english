@@ -39,7 +39,7 @@
         return '<div class="q-card"><div class="qn">' + (k + 1) + ' / ' + qs.length + '</div><div class="qq">' + S.md(q.q) + '</div><div class="q-opts">' +
           S.order(q.o.length, sec.id + '-mq' + k).map(function(i){
             var cls = a == null ? '' : i === q.a ? ' right' : i === a ? ' wrong' : '';
-            return '<button type="button" dir="auto" class="q-opt' + cls + '" data-k="' + k + '" data-o="' + i + '"' + (a != null ? ' disabled' : '') + '>' + S.inline(q.o[i]) + '</button>';
+            return '<button type="button" class="q-opt' + cls + '" data-k="' + k + '" data-o="' + i + '"' + (a != null ? ' disabled' : '') + '>' + S.codeText(L(q.o[i]), S.inline) + '</button>';
           }).join('') + '</div>' +
           (a != null ? '<div class="q-why">' + esc(a === q.a ? B('✓ صحيح.', '✓ Right.') : B('✗ الإجابة الصحيحة مظلَّلة بالأخضر.', '✗ The right answer is in green.')) + ' ' + S.md(q.why) + '</div>' : '') + '</div>';
       }).join('') + (qs.length && n === qs.length ? '<p class="sub-note" role="status">' + esc(B('نتيجتك: ' + right + ' من ' + qs.length, 'Your score: ' + right + ' of ' + qs.length)) +
