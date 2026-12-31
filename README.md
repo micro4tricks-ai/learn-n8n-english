@@ -190,7 +190,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
     <td width="50%"><img src="docs/english-plan-en.png" alt="The English plan in English"><p align="center"><sub>English for Developers (English)</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/python-plan-en.png" alt="The Python journey in English"><p align="center"><sub>The Python Journey (English)</sub></p></td>
+    <td width="50%"><img src="docs/python-plan-en.png" alt="A Python lesson in English with its example already run on the page"><p align="center"><sub>A Python lesson, run on the page (English)</sub></p></td>
     <td width="50%"><img src="docs/screenshot.png" alt="The home page in Arabic"><p align="center"><sub>The home page (Arabic)</sub></p></td>
   </tr>
 </table>
@@ -198,7 +198,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in A
 ## Features
 
 - 🗺️ **48-week journey** — a map of 12 months × 4 weeks (months 1–3 intensive at 3 hours a day, then 2 hours); days open in order and each week opens after its weekly test (70%). "Continue where you left off" takes you to the right day.
-- 📝 **Tests that are recorded** — the weekly test draws 12 questions from the week's bank; after two failed attempts the next opens in 30 minutes; a skip test passes a week you already know at 85%.
+- 📝 **Tests that are recorded** — the weekly test draws 12 or 15 questions from the week's bank; after two failed attempts the next opens in 30 minutes; a skip test passes a week you already know at 85%.
 - 🧮 **Graded code exercises** — in the Python and JavaScript weeks and four n8n weeks.
 - 🎓 **Monthly and final exams** — each month's exam opens after its 4 weekly tests (20 questions drawn from that month); the final draws 48 questions from all 48 weeks. Every attempt draws again. Passing the final shows a printable self-study record.
 - 👤 **Optional account** — sign in with a one-time link sent to your email (no password) to keep progress and test results online and continue on another device. Without an account everything still works in the browser.
