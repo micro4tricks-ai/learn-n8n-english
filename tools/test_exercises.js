@@ -24,9 +24,13 @@ if(PY && !HAVE_LIBS && process.env.CI){ console.log('pandas, numpy and matplotli
 const WEB = /^\s*(?:from|import)\s+(fastapi|pydantic|starlette|pytest)\b/m;
 const HAVE_WEB = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import pydantic, pytest; from fastapi.testclient import TestClient'], { encoding: 'utf8' }).status === 0;
 if(PY && !HAVE_WEB && process.env.CI){ console.log('fastapi, pydantic, httpx and pytest are not installed: see .github/workflows/test.yml'); process.exit(1); }
+// Polars, DuckDB, pyarrow and SQLAlchemy load on the page too (week 29 on)
+const DATA = /^\s*(?:from|import)\s+(polars|duckdb|pyarrow|sqlalchemy)\b/m;
+const HAVE_DATA = !!PY && spawnSync(PY, ['-X', 'utf8', '-c', 'import polars, duckdb, pyarrow, sqlalchemy'], { encoding: 'utf8' }).status === 0;
+if(PY && !HAVE_DATA && process.env.CI){ console.log('polars, duckdb, pyarrow and sqlalchemy are not installed: see .github/workflows/test.yml'); process.exit(1); }
 const uses = (re, code, x) => re.test(code || '') || re.test((x.check || {}).test || '');
-const needsLibs = (code, x) => uses(LIBS, code, x) || uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x);
-const missingLibs = (code, x) => (!HAVE_LIBS && uses(LIBS, code, x)) || (!HAVE_WEB && (uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x)));
+const needsLibs = (code, x) => uses(LIBS, code, x) || uses(WEB, code, x) || uses(DATA, code, x) || uses(/^import .*\bpytest\b/m, '', x);
+const missingLibs = (code, x) => (!HAVE_LIBS && uses(LIBS, code, x)) || (!HAVE_DATA && uses(DATA, code, x)) || (!HAVE_WEB && (uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x)));
 
 const runJs = (code, x) => vm.runInNewContext('(' + X.runJs.toString() + ')(job)',
   { job: { code, test: x.check.test || '', input: x.input || null }, setTimeout, clearTimeout, URL, URLSearchParams, Request, Response, Headers, TextEncoder, TextDecoder, structuredClone }, { timeout: 3000 });
