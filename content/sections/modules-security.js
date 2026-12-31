@@ -297,7 +297,7 @@ for state in ("open", "closed"):
   weeks: [['js', 34, 5], ['n8n', 41, 3], ['n8n', 18, 4], ['python', 40, 5]],
   links: [
     { t: 'OWASP: Authorization Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html' },
-    { t: 'OWASP: API Security Top 10', url: 'https://owasp.org/API-Security/' },
+    { t: 'OWASP: API Security Top 10', url: 'https://api-security.owasp.org/' },
     { t: 'OWASP: Logging Cheat Sheet', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html' },
     { t: 'OpenFGA: Authorization concepts', url: 'https://openfga.dev/docs/authorization-concepts' },
     { t: 'OWASP: Top 10 for LLM applications', url: 'https://genai.owasp.org/llm-top-10/' }

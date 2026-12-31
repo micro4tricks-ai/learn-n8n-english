@@ -176,9 +176,9 @@ Pages that work with all four journeys (menus **Practise**, **Reference** and **
 | 🏆 **My achievements** — `progress.html` | What you finished in the four journeys (read from the browser), a printable summary for a CV, and a self-study badge for every monthly exam you pass. The home page also has «continue where you stopped», a 4-question quiz that picks a journey and a pace, and a daily goal in minutes with a calendar reminder. |
 | 📄 **Cheat sheets** — `sheets.html` | print-ready sheets for every track (filter by journey): n8n expressions, main nodes, JavaScript for the Code node, Python, SQL, Git, Docker for n8n, HTTP and status codes, Regex, English tenses for work, ready phrases. |
 | ⚠️ **Error messages** — `errors.html` · 📚 **Library** — `library.html` | the errors and the resources of all four journeys, each with a journey filter and search |
-| 🧩 **Shared modules** — `modules.html` | Regex, SQL, Docker, Git and freelancing, with checked examples and practice |
+| 🧩 **Shared modules** — `modules.html` | **22 topics** the journeys share, each with checked examples, common mistakes, tasks with answers and (for the 17 newer ones) a short quiz: Regex, SQL, Docker, Git, software craft, algorithms, how the computer works, Linux, PowerShell, networks, sign-in and permissions, defence, inside the database, data for reports, system design, the cloud, coding agents, agents in production, machine learning, internet of things, site and product, freelancing |
 
-On every page: **site-wide search** (`Ctrl K` or `/`) across ~9,300 entries in Arabic and English, with links straight to the word, rule, resource, week or day.
+On every page: **site-wide search** (`Ctrl K` or `/`) across ~10,800 entries in Arabic and English, with links straight to the word, rule, resource, week or day.
 
 ## Screenshots
 

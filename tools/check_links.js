@@ -24,6 +24,7 @@ for(const [track, file, key] of [['n8n', 'n8n-data.js', 'N8N_DATA'], ['english',
   const secs = [], ctx = { SECTIONS: { add: s => secs.push(s), extend: (page, id, m) => secs.push({ page, items: m.items || [] }) } }; ctx.window = ctx;
   fs.readdirSync(path.join(ROOT, 'content/sections')).filter(f => f.endsWith('.js')).forEach(f => vm.runInNewContext(read('content/sections/' + f), ctx));
   secs.forEach(s => (s.items || []).forEach(it => (it.links || []).forEach(l => add(l.url, s.page + ' page'))));
+  secs.forEach(s => (s.links || []).forEach(l => add(l.url, s.page + ' page')));   // a shared module keeps its links on the section
 }
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36';

@@ -214,7 +214,7 @@ print("bad order: ", reused(["base", "everything", "install"], before, after))`,
   links: [
     { t: 'OpenTofu: Documentation', url: 'https://opentofu.org/docs/' },
     { t: 'Terraform: Tutorials', url: 'https://developer.hashicorp.com/terraform/tutorials' },
-    { t: 'Ansible: Getting started', url: 'https://docs.ansible.com/ansible/latest/getting_started/index.html' },
+    { t: 'Ansible: Getting started', url: 'https://docs.ansible.com/projects/ansible/latest/getting_started/index.html' },
     { t: 'Kubernetes: Concepts', url: 'https://kubernetes.io/docs/concepts/' },
     { t: 'Docker: Build cache', url: 'https://docs.docker.com/build/cache/' },
     { t: 'AWS: Shared responsibility model', url: 'https://aws.amazon.com/compliance/shared-responsibility-model/' }

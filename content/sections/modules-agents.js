@@ -191,7 +191,7 @@ git show -s --format="first bad: %s" refs/bisect/bad`, out: 'first bad: step 6' 
   links: [
     { t: T('توثيق Claude Code', 'Claude Code documentation'), url: 'https://code.claude.com/docs/en/overview' },
     { t: T('Claude Code: أفضل الممارسات', 'Claude Code: best practices'), url: 'https://code.claude.com/docs/en/best-practices' },
-    { t: T('توثيق Codex', 'Codex documentation'), url: 'https://developers.openai.com/codex/' },
+    { t: T('مستودع Codex', 'Codex repository'), url: 'https://github.com/openai/codex' },
     { t: T('توثيق GitHub Copilot', 'GitHub Copilot documentation'), url: 'https://docs.github.com/en/copilot' },
     { t: 'AGENTS.md', url: 'https://agents.md/' },
     { t: 'Git: git bisect', url: 'https://git-scm.com/docs/git-bisect' }

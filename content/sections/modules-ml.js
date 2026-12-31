@@ -17,7 +17,8 @@ SECTIONS.add({
     C(['المتوسط يخفي القصة', 'The average hides the story'],
       ['«متوسط وقت الموافقة 20 دقيقة»، بينما تسعة من كل عشرة طلبات انتهت في عشر دقائق أو أقل. طلب واحد طويل سحب الرقم.\n\n- **الوسيط** (median): الحالة التي في المنتصف.\n- **p90**: تسعون بالمئة من الناس انتظروا هذا أو أقل. وهو ما يشعر به صاحب الحظ السيئ.\n- **المتوسط** تحتاج إليه عندما تريد المجموع: المتوسط × العدد.\n\n**القاعدة:** الوسيط و p90 للانتظار والمال، ولا تعرض متوسطاً دون **العدد** الذي خلفه.',
        '«The average approval takes 20 minutes», while nine requests of every ten ended in ten minutes or less. One long request pulled the number up.\n\n- The **median**: the case in the middle.\n- **p90**: ninety percent of people waited this long or less. It is what the unlucky person feels.\n- You need the **mean** when you want a total: mean × count.\n\n**The rule:** median and p90 for waiting and money, and never show an average without the **count** behind it.'],
-      [{ run: 'py', code: R`from statistics import mean, median
+      [{ run: 'py', code: R`from math import ceil
+from statistics import mean, median
 minutes = [4, 5, 5, 6, 6, 7, 8, 9, 10, 140]
 
 p90 = sorted(minutes)[ceil(0.9 * len(minutes)) - 1]

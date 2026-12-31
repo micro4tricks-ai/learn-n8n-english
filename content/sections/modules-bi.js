@@ -227,7 +227,7 @@ print("same total:", sum(v or 0 for *_, v in rows) == sum(int(r["Total"]) for r 
     { t: 'Power BI: Star schema guidance', url: 'https://learn.microsoft.com/en-us/power-bi/guidance/star-schema' },
     { t: 'DAX: CALCULATE', url: 'https://learn.microsoft.com/en-us/dax/calculate-function-dax' },
     { t: 'Power Query: Unpivot columns', url: 'https://learn.microsoft.com/en-us/power-query/unpivot-column' },
-    { t: 'Excel: XLOOKUP function', url: 'https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929' },
+    { t: 'Excel: XLOOKUP function', url: 'https://support.microsoft.com/en-us/excel/functions/xlookup-function' },
     { t: 'DuckDB: Documentation', url: 'https://duckdb.org/docs/stable/' },
     { t: 'SQLite: SELECT', url: 'https://www.sqlite.org/lang_select.html' }
   ]

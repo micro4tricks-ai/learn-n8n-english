@@ -282,9 +282,9 @@ for bits, talks in ((16, 1), (4, 1), (4, 4), (4, 10)):
   weeks: [['n8n', 19, 2], ['n8n', 33, 1], ['n8n', 34, 1], ['n8n', 36, 1], ['python', 37, 3], ['js', 38, 1]],
   links: [
     { t: 'Model Context Protocol: Documentation', url: 'https://modelcontextprotocol.io/docs/getting-started/intro' },
-    { t: 'Agent Skills', url: 'https://agentskills.io/' },
-    { t: 'Anthropic: Building effective agents', url: 'https://www.anthropic.com/engineering/building-effective-agents' },
-    { t: 'n8n: Advanced AI', url: 'https://docs.n8n.io/advanced-ai/' },
+    { t: 'Agent Skills', url: 'https://agentskills.io/home' },
+    { t: 'Anthropic: Building effective agents', url: 'https://www.anthropic.com/research/building-effective-agents' },
+    { t: 'n8n: Advanced AI', url: 'https://docs.n8n.io/build/integrate-ai' },
     { t: 'OWASP: Top 10 for LLM applications', url: 'https://genai.owasp.org/llm-top-10/' },
     { t: 'SQLite: INSERT and conflicts', url: 'https://www.sqlite.org/lang_conflict.html' }
   ]
