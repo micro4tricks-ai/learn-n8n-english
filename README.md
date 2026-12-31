@@ -73,11 +73,11 @@ Every week has five study days (explanation → hands-on practice → words/term
 <table>
   <tr><th align="left">Per journey</th><th align="right">⚙️ n8n</th><th align="right">🐍 Python</th><th align="right">🟨 JavaScript</th><th align="right">📘 English</th></tr>
   <tr><td>Weeks / study days</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td></tr>
-  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,000</td><td align="right">840</td><td align="right">1,200</td></tr>
-  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">754</td><td align="right">562</td><td align="right">—</td></tr>
-  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,240</td><td align="right">1,080</td><td align="right">1,440</td></tr>
-  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">1,560 + 1,654</td><td align="right">780 + 1,155</td><td align="right">2,160 + 2,016</td></tr>
-  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,554</td><td align="right">1,543</td><td align="right">1,922</td></tr>
+  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,040</td><td align="right">840</td><td align="right">1,200</td></tr>
+  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">810</td><td align="right">562</td><td align="right">—</td></tr>
+  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,280</td><td align="right">1,080</td><td align="right">1,440</td></tr>
+  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">1,680 + 1,729</td><td align="right">780 + 1,155</td><td align="right">2,160 + 2,016</td></tr>
+  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,574</td><td align="right">1,543</td><td align="right">1,922</td></tr>
   <tr><td>Weekly projects</td><td align="right">48</td><td align="right">48</td><td align="right">48</td><td align="right">48</td></tr>
   <tr><td>Monthly exams + final exam</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td></tr>
   <tr><td>Free library resources (with filters)</td><td align="right">301</td><td align="right">117</td><td align="right">123</td><td align="right">290</td></tr>
@@ -190,7 +190,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~10,900 entries in 
     <td width="50%"><img src="docs/english-plan-en.png" alt="The English plan in English"><p align="center"><sub>English for Developers (English)</sub></p></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/python-plan-en.png" alt="The Python journey in English"><p align="center"><sub>The Python Journey (English)</sub></p></td>
+    <td width="50%"><img src="docs/python-plan-en.png" alt="A Python lesson in English with its example already run on the page"><p align="center"><sub>A Python lesson, run on the page (English)</sub></p></td>
     <td width="50%"><img src="docs/screenshot.png" alt="The home page in Arabic"><p align="center"><sub>The home page (Arabic)</sub></p></td>
   </tr>
 </table>
@@ -198,7 +198,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~10,900 entries in 
 ## Features
 
 - 🗺️ **48-week journey** — a map of 12 months × 4 weeks (months 1–3 intensive at 3 hours a day, then 2 hours); days open in order and each week opens after its weekly test (70%). "Continue where you left off" takes you to the right day.
-- 📝 **Tests that are recorded** — the weekly test draws 12 questions from the week's bank; after two failed attempts the next opens in 30 minutes; a skip test passes a week you already know at 85%.
+- 📝 **Tests that are recorded** — the weekly test draws 12 or 15 questions from the week's bank; after two failed attempts the next opens in 30 minutes; a skip test passes a week you already know at 85%.
 - 🧮 **Graded code exercises** — in the Python and JavaScript weeks and four n8n weeks.
 - 🎓 **Monthly and final exams** — each month's exam opens after its 4 weekly tests (20 questions drawn from that month); the final draws 48 questions from all 48 weeks. Every attempt draws again. Passing the final shows a printable self-study record.
 - 👤 **Optional account** — sign in with a one-time link sent to your email (no password) to keep progress and test results online and continue on another device. Without an account everything still works in the browser.
