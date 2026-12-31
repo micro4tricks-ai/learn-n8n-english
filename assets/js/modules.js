@@ -1,6 +1,6 @@
 // The «module» section type of modules.html: a topic shared by the journeys, explained once.
 // Section fields: items (parts: t, body, ex), mistakes (t, body, ex), tasks (q, a, ex),
-// weeks ([track, week, day]) and links ({t, url}). An example `ex` is a list of
+// quiz (optional: {q, o: [options], a: index, why}), weeks ([track, week, day]) and links ({t, url}). An example `ex` is a list of
 // { code, out?, run? }: `run` says how it was checked (see docs/ARCHITECTURE.md), the page shows code and out.
 (function(){
   var S = window.SITE, B = S.B, L = S.L, esc = S.esc;
@@ -31,6 +31,21 @@
       return card(B('تمرين ', 'Task ') + (i + 1), '<div class="md-body">' + S.md(t.q) + '</div>' +
         '<details class="ans"><summary>' + esc(B('اعرض الحل', 'Show the answer')) + '</summary>' + (t.a ? '<div class="md-body">' + S.md(t.a) + '</div>' : '') + examples(t.ex) + '</details>');
     }).join(''));
+    var qs = sec.quiz || [], picked = {};
+    function quizHtml(){
+      var n = Object.keys(picked).length, right = qs.filter(function(q, k){ return picked[k] === q.a; }).length;
+      return qs.map(function(q, k){
+        var a = picked[k];
+        return '<div class="q-card"><div class="qn">' + (k + 1) + ' / ' + qs.length + '</div><div class="qq">' + S.md(q.q) + '</div><div class="q-opts">' +
+          S.order(q.o.length, sec.id + '-mq' + k).map(function(i){
+            var cls = a == null ? '' : i === q.a ? ' right' : i === a ? ' wrong' : '';
+            return '<button type="button" class="q-opt' + cls + '" data-k="' + k + '" data-o="' + i + '"' + (a != null ? ' disabled' : '') + '>' + S.codeText(L(q.o[i]), S.inline) + '</button>';
+          }).join('') + '</div>' +
+          (a != null ? '<div class="q-why">' + esc(a === q.a ? B('✓ صحيح.', '✓ Right.') : B('✗ الإجابة الصحيحة مظلَّلة بالأخضر.', '✗ The right answer is in green.')) + ' ' + S.md(q.why) + '</div>' : '') + '</div>';
+      }).join('') + (qs.length && n === qs.length ? '<p class="sub-note" role="status">' + esc(B('نتيجتك: ' + right + ' من ' + qs.length, 'Your score: ' + right + ' of ' + qs.length)) +
+        ' <button type="button" class="link-btn" data-again>' + esc(B('أعد الاختبار', 'Try again')) + '</button></p>' : '');
+    }
+    var quiz = qs.length ? '<div class="prose"><h3>' + esc(B('اختبر فهمك', 'Check yourself')) + '</h3></div><div class="wk-quiz">' + quizHtml() + '</div>' : '';
     var weeks = '<div class="prose"><h3>' + esc(B('الأسابيع المرتبطة في الرحلات', 'Related journey weeks')) + '</h3></div><div class="md-links">' + sec.weeks.map(function(w){
       var t = TRACKS[w[0]];
       return '<a href="' + w[0] + '.html#journey?w=' + w[1] + '&amp;d=' + w[2] + '">' + esc(B(t[0], t[1]) + ' · ' + B('الأسبوع ', 'Week ') + w[1]) + '</a>';
@@ -38,11 +53,19 @@
     var links = '<div class="prose"><h3>' + esc(B('التوثيق والمراجع الرسمية', 'Official documentation')) + '</h3></div><div class="md-links">' + sec.links.map(function(l){
       return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(L(l.t)) + ' ↗</a>';
     }).join('') + '</div>';
-    el.innerHTML = parts + mistakes + tasks + weeks + links;
+    el.innerHTML = parts + mistakes + tasks + quiz + weeks + links;
 
     el.addEventListener('click', function(e){
       var b = e.target.closest('button[data-copy]');
-      if(b) S.copy(codes[b.getAttribute('data-copy')], b);
+      if(b) return S.copy(codes[b.getAttribute('data-copy')], b);
+      var o = e.target.closest('button[data-o]'), again = e.target.closest('button[data-again]');
+      if(!o && !again) return;
+      if(again) picked = {}; else picked[o.getAttribute('data-k')] = +o.getAttribute('data-o');
+      var box = el.querySelector('.wk-quiz');
+      box.innerHTML = quizHtml();
+      // the pressed button is gone: keep the keyboard focus on the same question
+      var card = box.children[again ? 0 : +o.getAttribute('data-k')];
+      card.setAttribute('tabindex', '-1'); card.focus({ preventScroll: true });
     });
   });
 })();

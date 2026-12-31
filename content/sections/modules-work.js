@@ -1,7 +1,7 @@
 // modules.html: freelancing (type «module», assets/js/modules.js). The numbers are made up for the exercise,
 // not market rates; examples with `run` were run when written. No legal or tax claims of our own.
 SECTIONS.add({
-  page: 'modules', id: 'freelance', order: 5, kind: 'ls', type: 'module',
+  page: 'modules', id: 'freelance', order: 22, kind: 'ls', type: 'module',
   title: { ar: 'العمل الحر', en: 'Freelancing' },
   desc: { ar: 'كيف تحدد العمل وتسعّره وتتفق عليه وتسلّمه. الأرقام في الأمثلة للتدريب فقط، وليست أسعار السوق. العقود والضرائب تختلف من بلد إلى آخر، فارجع إلى قواعد بلدك وشروط المنصة التي تعمل عليها.', en: 'How to scope work, price it, agree on it and hand it over. The numbers in the examples are for practice, not market rates. Contracts and taxes differ by country, so check your country’s rules and your platform’s terms.' },
   items: [

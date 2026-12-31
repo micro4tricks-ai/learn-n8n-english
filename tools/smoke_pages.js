@@ -206,15 +206,23 @@ const checks = {
     check(doc.querySelectorAll('#keys .sheet').length >= 6, where + ': shortcut sheets');
     check(total('#terms') >= 150, where + ': glossary terms');
   },
-  async modules({ doc }, where){
-    ['regex', 'sql', 'docker', 'git', 'freelance'].forEach(id => {
+  async modules({ doc, w }, where){
+    ['regex', 'sql', 'docker', 'git', 'craft', 'algo', 'machine', 'linux', 'powershell', 'network', 'access', 'defense', 'dbinside', 'bi', 'system', 'cloud', 'codeagents', 'agentops', 'ml', 'iot', 'product', 'freelance'].forEach(id => {
       const s = doc.getElementById(id);
       if(!s) return check(false, where + ': module ' + id);
       s.querySelector('h2').click();   // drawn on first opening
       check(s.querySelectorAll('.md-card').length >= 8, where + ': ' + id + ' cards');
       check(s.querySelectorAll('details.ans').length >= 3, where + ': ' + id + ' answers are folded');
+      const option = s.querySelector('.wk-quiz button[data-o]');
+      if(option){ option.click(); check(s.querySelectorAll('.wk-quiz .q-why').length === 1, where + ': ' + id + ' quiz answers a click'); }
+      else check(['regex', 'sql', 'docker', 'git', 'freelance'].includes(id), where + ': ' + id + ' has a quiz');
+      check(!s.querySelector('.wk-quiz .q-opt[dir]'), where + ': ' + id + ' quiz options read in the direction of the page');   // an Arabic option may start with code
       check(s.querySelector('.md-links a[href*="#journey?w="]') && s.querySelector('.md-links a[href^="https://"]'), where + ': ' + id + ' week and doc links');
     });
+    // code and bold marks are drawn, never shown as typed: titles and quiz options too
+    const walker = doc.createTreeWalker(doc.getElementById('page'), w.NodeFilter.SHOW_TEXT), raw = new Set();
+    while(walker.nextNode()){ const t = walker.currentNode; if(/`|\*\*/.test(t.nodeValue) && !t.parentElement.closest('pre,code')) raw.add(t.nodeValue.trim().slice(0, 60)); }
+    check(!raw.size, where + ': raw ` or ** in the text (' + raw.size + '): ' + [...raw].slice(0, 6).join(' / '));
   },
   async sheets({ doc }, where){
     const n = doc.querySelectorAll('#sheets .sheet').length;
