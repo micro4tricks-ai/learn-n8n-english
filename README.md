@@ -73,15 +73,17 @@ Every week has five study days (explanation → hands-on practice → words/term
 <table>
   <tr><th align="left">Per journey</th><th align="right">⚙️ n8n</th><th align="right">🐍 Python</th><th align="right">🟨 JavaScript</th><th align="right">📘 English</th></tr>
   <tr><td>Weeks / study days</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td></tr>
-  <tr><td>Lessons with examples</td><td align="right">795</td><td align="right">780</td><td align="right">840</td><td align="right">810</td></tr>
-  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">566</td><td align="right">562</td><td align="right">—</td></tr>
-  <tr><td>Hands-on practice tasks</td><td align="right">1,095</td><td align="right">1,080</td><td align="right">1,080</td><td align="right">1,090</td></tr>
-  <tr><td>Daily quiz + weekly test questions</td><td align="right">780 + 574</td><td align="right">782 + 576</td><td align="right">780 + 580</td><td align="right">780 + 582</td></tr>
-  <tr><td>Terms / words taught</td><td align="right">1,406</td><td align="right">1,605</td><td align="right">1,542</td><td align="right">1,742</td></tr>
+  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,000</td><td align="right">840</td><td align="right">1,200</td></tr>
+  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">754</td><td align="right">562</td><td align="right">—</td></tr>
+  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,240</td><td align="right">1,080</td><td align="right">1,440</td></tr>
+  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">1,560 + 1,654</td><td align="right">780 + 1,155</td><td align="right">2,160 + 2,016</td></tr>
+  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,554</td><td align="right">1,543</td><td align="right">1,922</td></tr>
   <tr><td>Weekly projects</td><td align="right">48</td><td align="right">48</td><td align="right">48</td><td align="right">48</td></tr>
   <tr><td>Monthly exams + final exam</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td></tr>
   <tr><td>Free library resources (with filters)</td><td align="right">301</td><td align="right">117</td><td align="right">123</td><td align="right">290</td></tr>
 </table>
+
+Counted on December 31, 2026. Each weekly test draws 12 or 15 questions from its bank, so another try brings new questions.
 
 Content is written from the topics of a large reference shelf of programming books, never copied from them: every example is original, and every link points to free or official resources.
 
@@ -178,7 +180,7 @@ Pages that work with all four journeys (menus **Practise**, **Reference** and **
 | ⚠️ **Error messages** — `errors.html` · 📚 **Library** — `library.html` | the errors and the resources of all four journeys, each with a journey filter and search |
 | 🧩 **Shared modules** — `modules.html` | **22 topics** the journeys share, each with checked examples, common mistakes, tasks with answers and (for the 17 newer ones) a short quiz: Regex, SQL, Docker, Git, software craft, algorithms, how the computer works, Linux, PowerShell, networks, sign-in and permissions, defence, inside the database, data for reports, system design, the cloud, coding agents, agents in production, machine learning, internet of things, site and product, freelancing |
 
-On every page: **site-wide search** (`Ctrl K` or `/`) across ~10,800 entries in Arabic and English, with links straight to the word, rule, resource, week or day.
+On every page: **site-wide search** (`Ctrl K` or `/`) across ~10,900 entries in Arabic and English, with links straight to the word, rule, resource, week or day.
 
 ## Screenshots
 

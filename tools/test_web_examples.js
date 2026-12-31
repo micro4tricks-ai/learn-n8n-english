@@ -45,7 +45,7 @@ function runNode(code, x, where){
     const failed = r.status !== 0 || r.error;
     if(failed && !x.err) problems.push(where + ' (node): ' + ((r.stderr || String(r.error || '')).trim().split('\n').slice(-3).join(' | ')));
     if(!failed && x.err) problems.push(where + ' (node): marked err but ran fine');
-  }finally{ fs.rmSync(dir, { recursive: true, force: true }); }
+  }finally{ fs.rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); }
 }
 (async () => {
   for(const track of ['python', 'js']){

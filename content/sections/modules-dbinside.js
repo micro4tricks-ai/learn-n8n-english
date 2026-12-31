@@ -265,7 +265,7 @@ for row in db.execute("""SELECT branch, count(*), round(100.0 * count(*) / SUM(c
       [['يعرض الخطة فقط', 'It only shows the plan'], ['يحذف الصفوف فعلاً', 'It really deletes the rows'], ['خطأ', 'An error']], 1,
       ['كلمة ANALYZE تعني نفّذ وقِس.', 'The word ANALYZE means run it and measure.'])
   ],
-  weeks: [['n8n', 13, 3], ['python', 18, 2], ['python', 30, 3], ['js', 33, 2], ['n8n', 43, 3]],
+  weeks: [['n8n', 13, 3], ['python', 18, 2], ['python', 30, 5], ['js', 33, 2], ['n8n', 43, 3]],
   links: [
     { t: 'SQLite: Query planning', url: 'https://www.sqlite.org/queryplanner.html' },
     { t: 'SQLite: Window functions', url: 'https://www.sqlite.org/windowfunctions.html' },
