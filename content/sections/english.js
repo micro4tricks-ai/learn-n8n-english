@@ -3,7 +3,7 @@
 // journeys and the error messages. They are filled by assets/js/english-app.js from assets/js/english-data.js.
 SECTIONS.add({
   page: 'english', id: 'journey', order: 1, type: 'journey', eager: true, open: true,
-  title: { ar: 'رحلة الـ 12 شهر', en: 'The 12-month journey' }, nav: { ar: 'رحلة 12 شهر', en: '12-month journey' },
+  title: { ar: 'رحلة الـ 12 شهراً', en: 'The 12-month journey' }, nav: { ar: 'رحلة 12 شهراً', en: '12-month journey' },
   intro: {
     ar: 'كل يوم بالترتيب نفسه: **افهم** القاعدة بأمثلة، و**تمرّن** بيدك، و**احفظ** كلمات اليوم وانطقها، و**اقرأ واستمع** من المصادر، وفي الآخر **اختبار قصير**. يُفتح اليوم التالي عندما تتم مهامك وتجيب إجابة صحيحة عن 60% من الأسئلة. واليوم السادس مراجعة ومشروع واختبار أسبوعي.',
     en: 'Every day follows the same order: **understand** the rule with examples, **practice** by hand, **memorize** the day\'s words and say them out loud, **read and listen** from the sources, and finish with a **short quiz**. The next day opens when you finish your tasks and get 60% of the questions right. Day six is review, a project and a weekly test.'

@@ -3,7 +3,7 @@
 // filled by assets/js/n8n-app.js from assets/js/n8n-data.js.
 SECTIONS.add({
   page: 'n8n', id: 'journey', order: 1, type: 'journey', eager: true, open: true,
-  title: { ar: 'رحلة الـ 12 شهر', en: 'The 12-month journey' }, nav: { ar: 'رحلة 12 شهر', en: '12-month journey' },
+  title: { ar: 'رحلة الـ 12 شهراً', en: 'The 12-month journey' }, nav: { ar: 'رحلة 12 شهراً', en: '12-month journey' },
   intro: {
     ar: 'كل يوم بالترتيب نفسه: **افهم** الشرح وأمثلته، و**ابنِ** بيدك، و**احفظ** مصطلحات اليوم، و**اقرأ** من المصادر، وفي الآخر **اختبار قصير**. يُفتح اليوم التالي عندما تتم مهامك وتجيب إجابة صحيحة عن 60% من الأسئلة. واليوم السادس مراجعة ومشروع واختبار أسبوعي.',
     en: 'Every day follows the same order: **understand** the explanation and its examples, **build** by hand, **memorize** the day\'s terms, **read** from the sources, and finish with a **short quiz**. The next day opens when you finish your tasks and get 60% of the questions right. Day six is review, a project and a weekly test.'

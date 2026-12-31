@@ -229,5 +229,8 @@ window.I18N_ADD && I18N_ADD({
  "ابدأ رحلة جافاسكريبت": "Start the JavaScript journey",
  "من A2 إلى B2 عملي": "A2 to practical B2",
  "ابدأ رحلة الإنجليزية": "Start English",
- "أربع رحلات مجانية، كل واحدة 12 شهراً حتى الجاهزية لأول عمل. تبدأ ثلاث منها من الصفر، ورحلة الإنجليزية من المستوى A2. كل يوم فيه شرح وتطبيق واختبار قصير، ويُحفظ تقدمك تلقائياً. اختر السرعة التي تناسبك: من 45 دقيقة إلى 3 ساعات في اليوم.": "Four free journeys, each 12 months, until you are ready for a first job. Three start from zero, and the English one starts at level A2. Every day has explanation, practice and a short quiz, and your progress is saved in this browser. Choose the pace that suits you: from 45 minutes to 3 hours a day."
+ "أربع رحلات مجانية، كل واحدة 12 شهراً حتى الجاهزية لأول عمل. تبدأ ثلاث منها من الصفر، ورحلة الإنجليزية من المستوى A2. كل يوم فيه شرح وتطبيق واختبار قصير، ويُحفظ تقدمك تلقائياً. اختر السرعة التي تناسبك: من 45 دقيقة إلى 3 ساعات في اليوم.": "Four free journeys, each 12 months, until you are ready for a first job. Three start from zero, and the English one starts at level A2. Every day has explanation, practice and a short quiz, and your progress is saved in this browser. Choose the pace that suits you: from 45 minutes to 3 hours a day.",
+ "من الصفر إلى الجاهزية للعمل": "Zero to job-ready",
+ "أربع رحلات تعلم مجانية بالعربية والإنجليزية، كل واحدة 12 شهراً حتى الجاهزية لأول عمل: ثلاث من الصفر (أتمتة n8n، وبايثون، وجافاسكريبت والويب)، والإنجليزية التقنية للمبرمجين من المستوى A2.": "Four free learning journeys in Arabic and English, each 12 months, until you are ready for a first job: three from zero (n8n automation, Python, JavaScript and the web), and technical English for developers from level A2.",
+ "رحلة n8n: 48 أسبوعاً من الصفر حتى الجاهزية لأول عمل، بدروس يومية واختبارات وأمثلة محلولة وبطاقات مصطلحات.": "The n8n journey: 48 weeks from zero to ready for a first job, with daily lessons, tests, worked examples and term cards."
 });

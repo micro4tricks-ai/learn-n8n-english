@@ -168,7 +168,7 @@ and the tests on every push; `links.yml` checks the links weekly.
 - **Everything from outside is text.** Pasted workflow JSON, template API answers, synced stores, imported backups and the URL hash go through `esc()` / `S.inline()`; workflow positions and sizes are coerced to numbers before they reach the SVG.
 - `npm run security` (`tools/xss_fuzz.js`, also in CI) fills every store, the URL hash, the search box, a pasted workflow and the template API with HTML/JS payloads on every page in both languages, fails if anything runs or becomes markup, and checks that the runner can't reach the site's storage.
 - **Not inside another site's frame.** GitHub Pages can't send `X-Frame-Options`, so `site.js` hides a page that another origin puts in a frame and shows a link that opens it in its own tab (the claude.ai copy, `window.SITE_EMBED`, is exempt). `npm run e2e` checks it.
-- **One origin, two sites.** `micro4tricks-ai.github.io` also serves muslim-todo-list, which shares this origin's localStorage and Cache Storage: the offline app deletes only its own `site-<version>` caches, and the other site's worker only its own. A separate domain would separate the storage too.
+- **One origin, three sites.** `micro4tricks-ai.github.io` also serves Mihrab and Rozma, which share this origin's localStorage and Cache Storage. Each site's worker must delete only its own caches; this one deletes only `site-<version>`. A separate domain would separate the storage too.
 - Supabase: row-level security on every table; each user can read and write only their own rows, at most 40 stores of < 2 MB and 10 MB in all.
 - How to report a problem privately: [SECURITY.md](../SECURITY.md).
 

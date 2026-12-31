@@ -3,6 +3,9 @@ SECTIONS.add({
   page: 'changelog', id: 'log', order: 1, type: 'text', open: true,
   title: { ar: 'التغييرات', en: 'Changes' },
   items: [
+    { h: { ar: 'يناير 2027: صفحة الخصوصية أوضح', en: 'January 2027: a clearer privacy page' },
+      body: { ar: '- صفحة «الخصوصية» تذكر الآن كل ما يُحفظ مع الحساب، ومنه المفضلة، ونتائج تدريب الكلام وإنجليزية العمل، وروابط مشاريعك، والدروس ومصادر المكتبة التي وضعت عليها علامة الإتمام. لم يتغيّر ما يُحفظ، وإنما اكتمل وصفه.\n- «دليل الطالب» على GitHub أصبح بالفصحى، وبأسماء الأزرار الحالية.',
+        en: '- The «Privacy» page now names everything kept with an account, including favourites, speaking and Workplace English results, your project links, and the lessons and library items you marked as done. What is kept did not change; its description is now complete.\n- The student guide on GitHub is now in Modern Standard Arabic, with today’s button names.' } },
     { h: { ar: 'ديسمبر 2026: 17 وحدة مشتركة جديدة', en: 'December 2026: 17 new shared modules' },
       body: { ar: '- صفحة «الوحدات المشتركة» أصبحت 22 موضوعاً: حرفة البرمجة، والخوارزميات، وكيف يعمل الحاسوب، وLinux، وPowerShell، والشبكات، والدخول والصلاحيات، والدفاع، وما في داخل قاعدة البيانات، وبيانات التقارير، وتصميم الأنظمة، والسحابة، والعمل مع وكلاء البرمجة، والوكلاء في الإنتاج، وتعلّم الآلة، وإنترنت الأشياء، والموقع والمنتج.\n- كل مثال له ناتج جُرّب فعلاً، وفي كل وحدة جديدة أخطاء شائعة وتمارين محلولة واختبار قصير وروابط رسمية مجانية.',
         en: '- The «Shared modules» page now has 22 topics: software craft, algorithms, how the computer works, Linux, PowerShell, networks, sign-in and permissions, defence, inside the database, data for reports, system design, the cloud, working with coding agents, agents in production, machine learning, internet of things, and site and product.\n- Every example that shows an output was really run, and each new module has common mistakes, solved tasks, a short quiz and free official links.' } },

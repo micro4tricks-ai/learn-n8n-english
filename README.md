@@ -350,7 +350,7 @@ Suggestions, corrections and new free resources are welcome.
 
 ## Privacy
 
-No ads and no tracking cookies. Without an account, everything you do stays in your own browser's `localStorage`. If you choose to sign in, your email address, your journey progress, your test attempts and your review, mistakes, lab and prompts data are stored in the project's Supabase database, where row-level security lets only your account read them. Signing out keeps your progress on the device.
+No ads and no tracking cookies. Without an account, everything you do stays in your own browser's `localStorage`. If you choose to sign in, your email address, your journey progress, your test attempts, your review, mistakes, lab and prompts data, your favourites, your speaking and Workplace English results, your project links, and the lessons and library items you marked as done are stored in the project's Supabase database, where row-level security lets only your account read them. Signing out keeps your progress on the device.
 
 A few features talk to other services only when you use them: speaking practice uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground downloads its engine from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies) is **on** while a site code is set in `assets/js/config.js`; the «useful / not useful» buttons add an anonymous count. Fonts and the counter script are served by the site itself. You can delete your account and its data from «My account». Full text: [privacy page](https://micro4tricks-ai.github.io/learn-n8n-english/privacy.html).
 
