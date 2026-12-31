@@ -43,6 +43,8 @@ const short = x => {
   return x && typeof x === 'object' ? { ar: cut(x.ar), en: cut(x.en) } : cut(x);
 };
 const q = s => encodeURIComponent(String(s).replace(/\s+/g, ' ').trim()).replace(/%20/g, '+');
+// the title of a week or a day without its `code` marks: a search result is plain text
+const noMarks = x => typeof x === 'string' ? x.replace(/`/g, '') : { ar: noMarks(x.ar || ''), en: noMarks(x.en || '') };
 // a link that searches for the title in the page's language: {ar: url?q=عربي, en: url?q=English}
 const link = (base, t) => { const s = base.indexOf('?') === -1 ? '?q=' : '&q='; return typeof t === 'object' ? { ar: base + s + q(t.ar), en: base + s + q(t.en) } : base + s + q(t); };
 
@@ -74,8 +76,8 @@ const push = (k, t, s, u) => index[part].push([k, t, short(s), u]);
   D.EXAMPLES.forEach(x => { const t = bi(x.t); push('x', t, bi(x.use), link('n8n.html#examples', t)); });
   D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('library.html#library?f=n8n', t)); });
   weeks.forEach(w => {
-    push('w', w.title, w.goal, 'n8n.html#journey?w=' + w.n);
-    w.days.forEach(d => push('d', d.title, d.goal, 'n8n.html#journey?w=' + w.n + '&d=' + d.d));
+    push('w', noMarks(w.title), w.goal, 'n8n.html#journey?w=' + w.n);
+    w.days.forEach(d => push('d', noMarks(d.title), d.goal, 'n8n.html#journey?w=' + w.n + '&d=' + d.d));
   });
 }
 // ---------------- English ----------------
@@ -108,8 +110,8 @@ const push = (k, t, s, u) => index[part].push([k, t, short(s), u]);
   D.READINGS.forEach(r => { const t = bi(r.t); push('r', t, bi(r.cat), link('english.html#reading', t)); });
   D.LIBRARY.forEach(b => { const t = bi(b.t); push('l', t, bi(b.why), link('library.html#library?f=english', t)); });
   weeks.forEach(w => {
-    push('w', w.title, w.goal, 'english.html#journey?w=' + w.n);
-    w.days.forEach(d => push('d', d.title, d.goal, 'english.html#journey?w=' + w.n + '&d=' + d.d));
+    push('w', noMarks(w.title), w.goal, 'english.html#journey?w=' + w.n);
+    w.days.forEach(d => push('d', noMarks(d.title), d.goal, 'english.html#journey?w=' + w.n + '&d=' + d.d));
   });
 }
 // ---------------- Python and JavaScript (the words live in the weeks; the library is content/library/<track>.js) ----------------
@@ -127,8 +129,8 @@ const push = (k, t, s, u) => index[part].push([k, t, short(s), u]);
   const wdir = path.join(ROOT, 'content', track, 'weeks');
   if (fs.existsSync(wdir)) fs.readdirSync(wdir).filter(f => /^w\d\d\.js$/.test(f)).sort().forEach(f =>
     vm.runInNewContext(fs.readFileSync(path.join(wdir, f), 'utf8'), { JOURNEY: { week: w => {
-      push('w', w.title, w.goal, track + '.html#journey?w=' + w.n);
-      w.days.forEach(d => push('d', d.title, d.goal, track + '.html#journey?w=' + w.n + '&d=' + d.d));
+      push('w', noMarks(w.title), w.goal, track + '.html#journey?w=' + w.n);
+      w.days.forEach(d => push('d', noMarks(d.title), d.goal, track + '.html#journey?w=' + w.n + '&d=' + d.d));
     } } }));
 });
 // ---------------- pages built from content/sections ----------------

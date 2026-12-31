@@ -68,7 +68,12 @@ const plain = vm.runInNewContext('var window = {}; ' + /function esc\(s\)\{.*\}/
 assert.strictEqual(plain('**save `a<b` first** and `2 ** 3 ** 4`'), '<b>save <code>a&lt;b</code> first</b> and <code>2 ** 3 ** 4</code>');
 assert.strictEqual(plain(null), '');
 
+// titles, goals, words and copy-ready names may hold `code` too: they go through fmt(), so no back-tick is left for the learner to read (found on 2026-12-31)
+for(const x of ['o.weeks[n - 1]', 'M.outline.weeks[n - 1]', 'w.goal', 'day.title', 'day.goal', 'l.h', 'c.u', 'v.m']) assert.ok(journey.includes('fmt(L(' + x + '))') && !journey.includes('esc(L(' + x + '))'), 'the journey page must show ' + x + ' with fmt()');
+const marks = s => /`[^`\n]+`/.test(s.replace(/<code>[\s\S]*?<\/code>/g, ''));
+
 let n = 0; const bad = [];
+
 for(const track of ['n8n', 'english', 'python', 'js']){
   const dir = path.join(ROOT, 'content', track, 'weeks');
   for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
@@ -77,6 +82,10 @@ for(const track of ['n8n', 'english', 'python', 'js']){
       const text = typeof q.q === 'string' ? q.q : q.q[lang];
       if(/(^|[\n>])```/.test(ask(text, lang === 'en' ? dom.window : domAr.window))) bad.push(track + '/' + f + ' day ' + d.d + ' ' + lang + ' question with bare ```: ' + text.slice(0, 40));
     }
+    for(const x of [wk.title, wk.goal].concat(...wk.days.map(d => [d.title, d.goal].concat((d.learn || []).map(l => l.h), (d.code || []).map(c => c.u), (d.words || []).map(w => w.m))))) for(const lang of ['ar', 'en']){
+      const text = x && (typeof x === 'string' ? x : x[lang]);
+      if(text && marks(plain(text))) bad.push(track + '/' + f + ' ' + lang + ' title with back-ticks: ' + text.slice(0, 60));
+    }
     for(const d of wk.days) for(const l of (d.learn || []).concat([d.project, d.solution].filter(Boolean).map(p => ({ p })))) for(const lang of ['ar', 'en']){
       const text = typeof l.p === 'string' ? l.p : l.p[lang]; if(!text) continue;
       n++;
@@ -84,6 +93,14 @@ for(const track of ['n8n', 'english', 'python', 'js']){
       if(/\|\s*-{3}|(<br>|<p>)(<bdi dir="ltr">)?(- |\d+\. |\|)|\*\*/.test(seen)) bad.push(track + '/' + f + ' day ' + d.d + ' ' + lang + ': ' + (/.{0,30}(\|\s*-{3}|(<br>|<p>)(<bdi dir="ltr">)?(- |\d+\. |\|)|\*\*).{0,30}/.exec(seen) || [''])[0]);
     }
   }
+}
+// the search results and the static pages of the weeks (build_index.js, build_pages.js) show the same titles
+const found = {}; found.window = found;
+for(const p of ['n8n', 'english', 'python', 'js']) vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/search-' + p + '.js'), 'utf8'), found);
+for(const [p, list] of Object.entries(found.SITE_INDEX_PARTS)) for(const r of list) if((r[0] === 'w' || r[0] === 'd') && JSON.stringify(r[1]).includes('`')) bad.push('search ' + p + ': ' + JSON.stringify(r[1]).slice(0, 80));
+for(const f of fs.readdirSync(path.join(ROOT, 'w'), { recursive: true }).filter(f => f.endsWith('.html'))){
+  const h = fs.readFileSync(path.join(ROOT, 'w', f), 'utf8');
+  if(marks((h.match(/<title>.*<\/title>|<meta property="og:title".*>|<h1>.*<\/h1>|<h2>.*<\/h2>|<li>.*<\/li>/g) || []).join('\n'))) bad.push('w/' + f + ': a title with back-ticks');
 }
 assert.deepStrictEqual(bad, []);
 console.log('text OK (' + n + ' lesson and project texts rendered)');

@@ -70,13 +70,13 @@ ${body}
       write(lang, track, 'index.html', B(t.ar + ': 48 أسبوعاً', t.en + ': 48 weeks') + ' · ' + B('رحلة المبرمج', 'Developer Journey'),
         B('خطة ' + t.ar + ' أسبوعاً بأسبوع، مجانية وبالعربية.', 'The ' + t.en + ' plan week by week, free.'),
         `<h1>${esc(t[lang])}</h1>\n<p>${B('خطة 48 أسبوعاً، أسبوعاً بأسبوع. مجانية ودون تسجيل.', 'A 48-week plan, week by week. Free, no account needed.')}</p>\n<ol>\n` +
-        all.map(w => `<li><a href="w${pad(w.n)}.html">${esc(L(w.title))}</a> <span>${esc(L(w.level))}</span></li>`).join('\n') + '\n</ol>');
+        all.map(w => `<li><a href="w${pad(w.n)}.html">${rich(L(w.title))}</a> <span>${esc(L(w.level))}</span></li>`).join('\n') + '\n</ol>');
       all.forEach((w, i) => {
         const head = B('الأسبوع ' + w.n, 'Week ' + w.n) + ': ' + L(w.title);
         const days = w.days.map(d => `<section><h2>${B('اليوم ' + d.d, 'Day ' + d.d)}: ${rich(L(d.title))}</h2><p>${rich(L(d.goal))}</p>` +
           (d.learn && d.learn.length ? '<ul>' + d.learn.map(l => '<li>' + rich(L(l.h)) + '</li>').join('') + '</ul>' : '') + '</section>').join('\n');
-        write(lang, track, 'w' + pad(w.n) + '.html', head + ' · ' + t[lang], plain(L(w.goal)),
-          `<h1>${esc(head)}</h1>\n<p>${rich(L(w.goal))}</p>\n<p><a class="link-btn" href="${up}${t.page}#journey?w=${w.n}">${B('ابدأ الأسبوع داخل التطبيق', 'Start this week in the app')}</a></p>\n${days}\n<nav>` +
+        write(lang, track, 'w' + pad(w.n) + '.html', plain(head) + ' · ' + t[lang], plain(L(w.goal)),
+          `<h1>${rich(head)}</h1>\n<p>${rich(L(w.goal))}</p>\n<p><a class="link-btn" href="${up}${t.page}#journey?w=${w.n}">${B('ابدأ الأسبوع داخل التطبيق', 'Start this week in the app')}</a></p>\n${days}\n<nav>` +
           (i ? `<a href="w${pad(all[i - 1].n)}.html">${B('الأسبوع السابق', 'Previous week')}</a> ` : '') +
           (all[i + 1] ? `<a href="w${pad(all[i + 1].n)}.html">${B('الأسبوع التالي', 'Next week')}</a>` : '') + '</nav>');
       });
