@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 31: ETL pipelines and scheduling · Python for automation and the web</title>
-<meta name="description" content="Build data pipelines that run every day by themselves: incremental extraction, transformations as testable functions, idempotent loading, the right scheduling, and monitoring with a run history, alerts and reruns for past dates.">
+<title>Week 31: Data pipelines: a nightly run that can be trusted · Python for automation and the web</title>
+<meta name="description" content="You bring data from its source into a report that people read, each night, with nothing lost and nothing twice: you bring only what is new, run any night again without fear, and know before others when something is wrong.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w31.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w31.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w31.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w31.html">
-<meta property="og:title" content="Week 31: ETL pipelines and scheduling · Python for automation and the web">
-<meta property="og:description" content="Build data pipelines that run every day by themselves: incremental extraction, transformations as testable functions, idempotent loading, the right scheduling, and monitoring with a run history, alerts and reruns for past dates.">
+<meta property="og:title" content="Week 31: Data pipelines: a nightly run that can be trusted · Python for automation and the web">
+<meta property="og:description" content="You bring data from its source into a report that people read, each night, with nothing lost and nothing twice: you bring only what is new, run any night again without fear, and know before others when something is wrong.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w31.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w31.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 31: ETL pipelines and scheduling</h1>
-<p>Build data pipelines that run every day by themselves: incremental extraction, transformations as testable functions, idempotent loading, the right scheduling, and monitoring with a run history, alerts and reruns for past dates.</p>
+<h1>Week 31: Data pipelines: a nightly run that can be trusted</h1>
+<p>You bring data from its source into a report that people read, each night, with nothing lost and nothing twice: you bring only what is new, run any night again without fear, and know before others when something is wrong.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=31">Start this week in the app</a></p>
-<section><h2>Day 1: The shape of a pipeline</h2><p>Design an ETL pipeline split into clear stages.</p><ul><li>ETL and ELT</li><li>Each stage a function</li><li>The raw zone</li></ul></section>
-<section><h2>Day 2: Incremental extraction</h2><p>Fetch only what is new, without missing or repeating.</p><ul><li>Full or incremental</li><li>An overlap margin</li><li>Pages and limits</li></ul></section>
-<section><h2>Day 3: Testable transformation</h2><p>Write pure, tested, traceable transformations.</p><ul><li>Small pure functions</li><li>Table-driven tests</li><li>Tracing (lineage)</li></ul></section>
-<section><h2>Day 4: Loading and scheduling</h2><p>Load safely and run the pipeline on time without remembering.</p><ul><li>An idempotent load</li><li>Choosing a scheduler</li><li>Dependencies between tasks</li></ul></section>
-<section><h2>Day 5: Monitoring pipelines</h2><p>Know every day that the pipeline ran correctly, and rerun any day easily.</p><ul><li>The run history</li><li>Alerts by numbers</li><li>Rerunning past days</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A daily data pipeline that runs by itself and tells you when something is wrong.</p></section>
+<section><h2>Day 1: The shape of a data pipeline</h2><p>You divide the work of the night into three clear rooms, keep what arrived as it is, and can run any day once or ten times with the same result.</p><ul><li>Three rooms: raw, clean and ready</li><li>Raw data never changes</li><li>Run the day again, whenever you like</li><li>Transform before you load, or after?</li><li>No clock inside the pipeline</li></ul></section>
+<section><h2>Day 2: Bring only what is new, and miss nothing</h2><p>Each night you bring what has changed since the last time, go on from where you broke off, lose no order that came late, and keep none that was deleted.</p><ul><li>A mark that is saved with the rows</li><li>What comes late</li><li>The newest wins, and not the last to arrive</li><li>What was deleted says nothing</li><li>Pages that move while you read</li></ul></section>
+<section><h2>Day 3: Transform the data without changing the truth</h2><p>You turn raw data into ready tables and know what became of each row: it went in, or it was refused with a reason. The total before the work is the same as the total after it.</p><ul><li>A rule, a function, and a table of examples</li><li>What is refused is not thrown away</li><li>A join that does not change the total</li><li>The value as it was on that day</li><li>Build beside the old one, and then change over</li></ul></section>
+<section><h2>Day 4: The order of the steps, and what happens when one fails</h2><p>You write a pipeline of steps that stand on each other: what can run together does, a failure stops only what comes after it, in the morning it goes on from where it stopped, and it catches up on missed days by itself.</p><ul><li>The steps are a graph, not a list</li><li>One failure does not stop everybody</li><li>A memory: what is done?</li><li>Missed days catch up by themselves</li><li>When do you need a large tool?</li></ul></section>
+<section><h2>Day 5: Know before anybody asks you</h2><p>Each morning you know at a glance what ran, how many rows there were, whether the data is new, and whether the number is reasonable. You get one clear message when it matters, and silence when it does not.</p><ul><li>One line for each run</li><li>Is the number reasonable?</li><li>How old is the data?</li><li>An alert that is read</li><li>Stop, or warn?</li></ul></section>
+<section><h2>Day 6: The project: the night pipeline</h2><p>You build a pipeline that brings the orders of a shop into PostgreSQL each night, and then lives through four weeks of trouble: a network that breaks off, a program that is killed, a server that stops, a list that is not complete. At the end your tables agree with the shop, order by order. Then test yourself.</p></section>
 <nav><a href="w30.html">Previous week</a> <a href="w32.html">Next week</a></nav>
 </main>
 </body>
