@@ -90,6 +90,33 @@
                     return await result if hasattr(result, "__await__") else result
                 return self.loop.create_task(go())
 
+            def start_task(self, func, *args, name=None):
+                """For a WebSocket in a test: the app goes on in the background, and we get a word when it is ready."""
+                loop, ready = self.loop, self.loop.create_future()
+
+                class Status:
+                    def started(self, value=None):
+                        ready.set_result(value)
+
+                async def go():
+                    try:
+                        return await func(*args, task_status=Status())
+                    except BaseException as error:
+                        if not ready.done():
+                            ready.set_exception(error)
+                        raise
+
+                async def wait(what):
+                    return await what
+
+                task = loop.create_task(go())
+
+                class Later:
+                    def result(self, timeout=None):
+                        return loop.until(wait(task))
+
+                return Later(), loop.until(wait(ready))
+
         @contextlib.contextmanager
         def portal(*args, **options):
             made = Portal()

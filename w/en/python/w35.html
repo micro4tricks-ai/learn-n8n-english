@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 35: Advanced FastAPI: auth, background tasks and WebSockets · Python for automation and the web</title>
-<meta name="description" content="Build a production-level API: a clean structure with Depends and settings, secure authentication (API keys, JWT and hashed passwords), background tasks and queues, real-time updates with WebSockets and SSE, and middleware and tests.">
+<title>Week 35: Advanced FastAPI · Python for automation and the web</title>
+<meta name="description" content="You build a service that others rely on: each request has an owner who sees only what is theirs, long work waits behind it and is not lost, the screen hears the news at once, and a month later you still know who did what. Then you run two copies of it side by side, and try to break them.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w35.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w35.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
-<meta property="og:title" content="Week 35: Advanced FastAPI: auth, background tasks and WebSockets · Python for automation and the web">
-<meta property="og:description" content="Build a production-level API: a clean structure with Depends and settings, secure authentication (API keys, JWT and hashed passwords), background tasks and queues, real-time updates with WebSockets and SSE, and middleware and tests.">
+<meta property="og:title" content="Week 35: Advanced FastAPI · Python for automation and the web">
+<meta property="og:description" content="You build a service that others rely on: each request has an owner who sees only what is theirs, long work waits behind it and is not lost, the screen hears the news at once, and a month later you still know who did what. Then you run two copies of it side by side, and try to break them.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w35.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w35.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 35: Advanced FastAPI: auth, background tasks and WebSockets</h1>
-<p>Build a production-level API: a clean structure with Depends and settings, secure authentication (API keys, JWT and hashed passwords), background tasks and queues, real-time updates with WebSockets and SSE, and middleware and tests.</p>
+<h1>Week 35: Advanced FastAPI</h1>
+<p>You build a service that others rely on: each request has an owner who sees only what is theirs, long work waits behind it and is not lost, the screen hears the news at once, and a month later you still know who did what. Then you run two copies of it side by side, and try to break them.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=35">Start this week in the app</a></p>
-<section><h2>Day 1: Structure and settings</h2><p>Organise a big API so it stays easy to understand and test.</p><ul><li>Depends for shared things</li><li>Settings with pydantic-settings</li><li>Routers by domain</li></ul></section>
-<section><h2>Day 2: Secure authentication</h2><p>Protect the API without inventing your own cryptography.</p><ul><li>Hashing passwords</li><li>JWT from the inside</li><li>Access and refresh</li></ul></section>
-<section><h2>Day 3: Background tasks and queues</h2><p>Reply quickly and let heavy work continue later, safely.</p><ul><li>BackgroundTasks for small things</li><li>A task queue</li><li>The job status</li></ul></section>
-<section><h2>Day 4: Real-time updates</h2><p>Push instant updates to a browser or dashboard.</p><ul><li>WebSocket</li><li>The connection manager</li><li>SSE for one direction</li></ul></section>
-<section><h2>Day 5: Production-ready</h2><p>A safe, monitored and tested API.</p><ul><li>Middleware</li><li>Uniform errors</li><li>API tests</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A professional API with auth, queues and real-time updates.</p></section>
+<section><h2>Day 1: A large app that stays clear</h2><p>You keep the work apart from the web, check the settings before the server starts, know what lives as long as the app and what as long as a request, send each error in the same shape, and test the rule “no messages at night” at noon.</p><ul><li>The work, apart from the door</li><li>Settings: all mistakes at once</li><li>What lives with the app, and what with a request</li><li>One place that knows the HTTP codes</li><li>The clock is a guest, and so is the mail</li></ul></section>
+<section><h2>Day 2: Who are you, and what may you do?</h2><p>You keep a password in a way that is of no use to whoever steals it, give a short pass and a long one that works once, notice a theft when a used one comes back, and make the parcel of somebody else look as if it did not exist.</p><ul><li>A password is never kept</li><li>A short pass that anybody can read</li><li>A long pass that works once</li><li>Not yours, so it is not here</li><li>In a browser: a cookie, and where the request comes from</li></ul></section>
+<section><h2>Day 3: Answer now, and work a little later</h2><p>You answer a shop in a moment and print its label afterwards. No job is lost when the power fails, and none is done twice because two workers asked at once. You know when to stop trying, and you take the messages of the vans even if they come twice.</p><ul><li>After the answer: the easiest tool, and what it loses</li><li>The promise and the work in one transaction</li><li>Two workers, and one job</li><li>Later, then later still, and then a person</li><li>A door for machines: one key for each van</li></ul></section>
+<section><h2>Day 4: The page knows by itself</h2><p>You choose between polling, SSE and WebSocket by one question: who speaks? You write a stream that loses nothing after a break, and a room that no slow phone can stop. And you know why all of it breaks when one server becomes two.</p><ul><li>What does asking again and again cost?</li><li>SSE: an answer that does not end</li><li>WebSocket: both sides speak</li><li>A room with one slow listener</li><li>Two servers, and a proxy in front of them</li></ul></section>
+<section><h2>Day 5: Around each request</h2><p>You give each request a number by which you find its whole story. You know who came, even if they lie. You write down who did what, and how it ended. And you change your API so that nothing breaks for anybody.</p><ul><li>Layers around your function</li><li>A number for each request</li><li>Who really came?</li><li>Who did what, and how did it end?</li><li>Change it, and nothing breaks for anybody</li></ul></section>
+<section><h2>Day 6: Project: the delivery desk</h2><p>You put the tools of the week together into an app where many are at work at the same moment: two servers, two workers and three vans on one database. Then it lives through ten trials of trouble: a button that is pressed ten times, a worker that dies in the middle, a printer that is ill, and a phone in a tunnel. Then test yourself on the whole week.</p></section>
 <nav><a href="w34.html">Previous week</a> <a href="w36.html">Next week</a></nav>
 </main>
 </body>
