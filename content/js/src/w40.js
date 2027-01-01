@@ -10,7 +10,7 @@ const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 const ORDER_PAGE = '<main class="order"><h1 data-order-id="1042">Order #1042</h1><section class="customer"><span class="name">Mona Ali</span><a class="phone" href="tel:+201012345678">+20 101 234 5678</a><address>12 El-Gomhoreya St, Mansoura</address></section><table class="items"><tr><td class="sku">MUG</td><td class="qty">2</td><td class="price">EGP 120.00</td></tr><tr><td class="sku">BAG</td><td class="qty">1</td><td class="price">EGP 300.50</td></tr></table><p class="total">Total: EGP 540.50</p></main>';
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('إضافات المتصفح ومشروع الشهر', 'Browser extensions, and the month project'),
   goal: B('تبني إضافة Chrome (Manifest V3) تربط الصفحات التي يعمل عليها فريقك بالأتمتة: content scripts تقرأ البيانات، service worker ورسائل بين الأجزاء، تخزين وتنبيهات وقوائم سياق، إرسال آمن إلى n8n أو API الخاص بك، واختبار ونشر — وتجمع شهر الـ AI والتكاملات في مشروع.',
           'Build a Chrome extension (Manifest V3) linking the pages your team works in to automation: content scripts that read data, a service worker and messaging between parts, storage, alarms and context menus, secure sending to n8n or your API, and testing and publishing — and bring the AI and integrations month together in one project.'),
@@ -191,7 +191,7 @@ module.exports = {
       ] },
 
     { title: B('مراجعة الشهر العاشر ومشروعه', 'Month 10 review and project'),
-      goal: B('JavaScript للـ AI والتكاملات على مستوى خبير.', 'JavaScript for AI and integrations at expert level.'),
+      goal: B('JavaScript للـ AI والتكاملات للعمل في الإنتاج.', 'JavaScript for AI and integrations for production work.'),
       review: [
         B('Claude API: الـ SDK والـ streaming والأدوات والمخرجات المنظمة (أسبوع 37).', 'The Claude API: the SDK, streaming, tools and structured output (week 37).'),
         B('MCP servers بـ TypeScript: أدوات وresources وprompts وHTTP (أسبوع 38).', 'MCP servers in TypeScript: tools, resources, prompts and HTTP (week 38).'),

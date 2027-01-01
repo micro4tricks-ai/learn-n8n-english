@@ -1,5 +1,5 @@
 /* Journey engine: the 12-month (48-week) plan shared by the n8n, English, Python and JavaScript pages.
- * Months 1–3 are the intensive start (3 hours a day), then 2 hours a day up to expert level.
+ * Months 1–3 are the intensive start (3 hours a day), then 2 hours a day up to work in production.
  * Week content lives in content/<track>/weeks/wNN.js and calls JOURNEY.week({...}).
  * Content strings are {ar, en} and are read through L(); UI strings use T(). */
 (function(){
@@ -181,6 +181,133 @@
   };
 
 
+  // ---- what console.log shows, for the examples (code-app.js) and the drills: both sources are copied into the sandbox ----
+  // prints a value as Node.js prints it: { name: 'Sara', tags: [ 'a', 'b' ] }; the source is copied into the frame, so it uses nothing from outside
+  function inspect(x){
+    var seen = [], deepest = 0;
+    function key(k){ return typeof k === 'symbol' ? '[' + String(k) + ']' : /^[A-Za-z_$][\w$]*$/.test(k) ? k : quote(k); }
+    function quote(s){ var q = s.indexOf("'") === -1 ? "'" : s.indexOf('"') === -1 ? '"' : s.indexOf('`') === -1 ? '`' : "'"; return q + s.replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/\t/g, '\\t').replace(/\r/g, '\\r').split(q).join(q === "'" ? "\\'" : q) + q; }
+    // one line when it is short and shallow, otherwise one entry per line; long lists in rows (the layout of Node.js util.inspect, MIT)
+    function rows(parts, numbers, pad){
+      var last = parts.length > 100 ? parts[100] : '', total = 0, max = 0, n = Math.min(parts.length, 100);   // '... 20 more items' has a line of its own
+      parts.slice(0, n).forEach(function(p){ total += p.length + 2; max = Math.max(max, p.length); });
+      var cell = max + 2;
+      if(!(cell * 3 + pad.length < 80 && (total / cell > 5 || max <= 6))) return parts;
+      var bias = Math.max(cell - 3 - Math.sqrt(cell - total / n), 1), cols = Math.min(Math.round(Math.sqrt(2.5 * bias * n) / bias), Math.floor((80 - pad.length) / cell), 12), wide = [], out = [];
+      if(cols <= 1) return parts;
+      for(var i = 0; i < cols; i++){ var w = 0; for(var j = i; j < n; j += cols) w = Math.max(w, parts[j].length); wide.push(w + 2); }
+      for(i = 0; i < n; i += cols){
+        var line = '', end = Math.min(i + cols, n) - 1;
+        for(j = i; j < end; j++) line += numbers ? (parts[j] + ', ').padStart(wide[j - i]) : (parts[j] + ', ').padEnd(wide[j - i]);
+        out.push(line + (numbers ? parts[j].padStart(wide[j - i] - 2) : parts[j]));
+      }
+      if(last) out.push(last);
+      return out;
+    }
+    function wrap(open, parts, close, pad, depth, list){
+      if(!parts.length) return open + close;
+      var n = parts.length, lines = list && n > 6 ? rows(parts, list.every(function(v){ return typeof v === 'number' || typeof v === 'bigint'; }), pad) : parts;
+      if(deepest - depth < 3 && lines.length === n){
+        var size = lines.reduce(function(a, p){ return a + p.length; }, 0) + 2 * n + pad.length + open.length + 10;
+        if(size <= 80 && lines.join('').indexOf('\n') === -1) return open + ' ' + lines.join(', ') + ' ' + close;
+      }
+      return open + '\n' + lines.map(function(p){ return pad + '  ' + p; }).join(',\n') + '\n' + pad + close;
+    }
+    function go(v, pad, depth){
+      if(typeof v === 'string') return quote(v);
+      if(Object.is(v, -0)) return '-0';
+      if(typeof v === 'bigint') return v + 'n';
+      if(typeof v === 'function') return /^class\b/.test(Function.prototype.toString.call(v)) ? '[class ' + (v.name || '(anonymous)') + ']' : '[Function' + (v.name ? ': ' + v.name : ' (anonymous)') + ']';
+      if(v === null || typeof v !== 'object') return String(v);
+      var tag = Object.prototype.toString.call(v).slice(8, -1), proto = Object.getPrototypeOf(v), name = proto === null ? '[Object: null prototype]' : (proto.constructor && proto.constructor.name) || '';
+      if(tag === 'Error' || tag === 'DOMException') return String(v.stack && v.stack.indexOf(v.name) === -1 ? v.name + ': ' + v.message : v.name + (v.message ? ': ' + v.message : ''));
+      if(tag === 'Date') return isNaN(v) ? 'Invalid Date' : v.toISOString();
+      if(tag === 'RegExp') return String(v);
+      if(tag === 'Promise') return 'Promise { <pending> }';
+      if(v.nodeType === 1 && v.outerHTML) return v.outerHTML.length > 120 ? v.outerHTML.slice(0, 117) + '...' : v.outerHTML;
+      if(seen.indexOf(v) !== -1) return '[Circular *1]';
+      if(depth > 2) return Array.isArray(v) ? '[Array]' : '[' + (name || 'Object') + ']';
+      seen.push(v); deepest = depth;
+      var next = pad + '  ', parts = [], out;
+      if(Array.isArray(v) || /^(Uint|Int|Float|BigInt|BigUint)\d+(Clamped)?Array$/.test(tag)){
+        var holes = 0;
+        for(var i = 0; i < v.length && i < 100; i++){
+          if(!(i in v)){ holes++; continue; }
+          if(holes){ parts.push('<' + holes + ' empty item' + (holes > 1 ? 's' : '') + '>'); holes = 0; }
+          parts.push(go(v[i], next, depth + 1));
+        }
+        if(holes) parts.push('<' + holes + ' empty item' + (holes > 1 ? 's' : '') + '>');
+        if(v.length > 100) parts.push('... ' + (v.length - 100) + ' more item' + (v.length > 101 ? 's' : ''));
+        if(Array.isArray(v)) Object.keys(v).forEach(function(k){ if(!/^\d+$/.test(k)) parts.push(key(k) + ': ' + go(v[k], next, depth + 1)); });
+        out = wrap((Array.isArray(v) ? '' : tag + '(' + v.length + ') ') + '[', parts, ']', pad, depth, Array.isArray(v) ? v : Array.from(v));
+      }else if(tag === 'Map' || tag === 'Set'){
+        v.forEach(function(val, k){ parts.push((tag === 'Map' ? go(k, next, depth + 1) + ' => ' : '') + go(val, next, depth + 1)); });
+        out = wrap(tag + '(' + v.size + ') {', parts, '}', pad, depth);
+      }else{
+        Object.keys(v).concat(Object.getOwnPropertySymbols(v)).forEach(function(k){
+          var d = Object.getOwnPropertyDescriptor(v, k);
+          parts.push(key(k) + ': ' + (d.get || d.set ? (d.get ? (d.set ? '[Getter/Setter]' : '[Getter]') : '[Setter]') : go(v[k], next, depth + 1)));
+        });
+        out = wrap((name && name !== 'Object' ? name + ' ' : '') + '{', parts, '}', pad, depth);
+      }
+      seen.pop();
+      return out;
+    }
+    return typeof x === 'string' ? x : go(x, '', 0);
+  }
+  // the console of an example on the page: send(kind, text) gets one line; kinds: log, warn, err. Needs inspect() beside it
+  function makeConsole(send){
+    var depth = '', counts = {}, timers = {};
+    function say(kind){
+      return function(){
+        var a = Array.prototype.slice.call(arguments), i = 0, first = a[0];
+        if(typeof first === 'string' && a.length > 1 && /%[sdifoOj]/.test(first)){
+          first = first.replace(/%([sdifoOj%])/g, function(m, f){
+            if(f === '%') return '%';
+            if(i + 1 >= a.length) return m;
+            var v = a[++i];
+            return f === 's' ? (typeof v === 'object' ? inspect(v) : String(v)) : f === 'd' ? String(Number(v)) : f === 'i' ? String(parseInt(v, 10)) : f === 'f' ? String(parseFloat(v)) : f === 'j' ? JSON.stringify(v) : inspect(v);
+          });
+          a = [first].concat(a.slice(i + 1));
+        }
+        send(kind, a.map(inspect).join(' ').split('\n').map(function(l){ return depth + l; }).join('\n'));
+      };
+    }
+    var con = { log: say('log'), info: say('log'), debug: say('log'), warn: say('warn'), error: say('err') };
+    con.dir = function(x){ con.log(x); };
+    con.group = function(){ if(arguments.length) con.log.apply(null, arguments); depth += '  '; };
+    con.groupCollapsed = con.group;
+    con.groupEnd = function(){ depth = depth.slice(2); };
+    con.count = function(name){ name = name === undefined ? 'default' : String(name); counts[name] = (counts[name] || 0) + 1; con.log(name + ': ' + counts[name]); };
+    con.countReset = function(name){ counts[name === undefined ? 'default' : String(name)] = 0; };
+    con.time = function(name){ timers[name === undefined ? 'default' : String(name)] = performance.now(); };
+    con.timeLog = function(name){ name = name === undefined ? 'default' : String(name); if(name in timers) con.log(name + ': ' + (performance.now() - timers[name]).toFixed(2) + 'ms'); };
+    con.timeEnd = function(name){ con.timeLog(name); delete timers[name === undefined ? 'default' : String(name)]; };
+    con.assert = function(ok){ if(!ok){ var a = Array.prototype.slice.call(arguments, 1); con.error.apply(null, a.length ? ['Assertion failed:'].concat(a) : ['Assertion failed']); } };
+    con.trace = function(){ con.error.apply(null, ['Trace:'].concat(Array.prototype.slice.call(arguments))); };
+    con.clear = function(){};
+    con.table = function(data, only){
+      if(data === null || typeof data !== 'object') return con.log(data);
+      var rows = data instanceof Map ? Array.from(data) : data instanceof Set ? Array.from(data) : data, heads = [], plain = false, lines = [];
+      Object.keys(rows).forEach(function(k){
+        var r = rows[k];
+        if(r !== null && typeof r === 'object') Object.keys(r).forEach(function(c){ if(heads.indexOf(c) === -1) heads.push(c); }); else plain = true;
+        lines.push([k, r]);
+      });
+      if(only) heads = only;
+      var cell = function(v){ return v !== null && typeof v === 'object' ? '[' + (Array.isArray(v) ? 'Array' : 'Object') + ']' : typeof v === 'string' ? inspect([v]).slice(2, -2) : inspect(v); };
+      var grid = [['(index)'].concat(heads, plain ? ['Values'] : [])].concat(lines.map(function(l){
+        var r = l[1], obj = r !== null && typeof r === 'object';
+        return [l[0]].concat(heads.map(function(h){ return obj && h in r ? cell(r[h]) : ''; }), plain ? [obj ? '' : cell(r)] : []);
+      }));
+      var wide = grid[0].map(function(_, c){ return Math.max.apply(null, grid.map(function(r){ return r[c].length; })) + 2; });
+      var bar = function(a, b, c){ return a + wide.map(function(w){ return '\u2500'.repeat(w); }).join(b) + c; };
+      var row = function(r){ return '\u2502' + r.map(function(t, c){ return (' ' + t).padEnd(wide[c]); }).join('\u2502') + '\u2502'; };
+      con.log([bar('\u250c', '\u252c', '\u2510'), row(grid[0]), bar('\u251c', '\u253c', '\u2524')].concat(grid.slice(1).map(row), [bar('\u2514', '\u2534', '\u2518')]).join('\n'));
+    };
+    return con;
+  }
+
   // ================= code exercises =================
   // A week may carry `exercises` (content/<track>/exercises): code the learner writes and «تحقّق» grades.
   // check: {out: 'expected output'} or {test: 'assertions run after the learner’s code'}. A pass is saved as
@@ -359,20 +486,22 @@
       return { ok: !!r.ok && end !== -1, out: out, error: r.error || '' };
     },
     // JavaScript: runs one job {code, test, input} → {ok, out, error}. Its source is copied into a worker inside
-    // the sandboxed runner frame, so it must not use anything from this file.
+    // the sandboxed runner frame (X.jsSource), so it must not use anything else from this file.
     // `input` (n8n Code node): the code is a function body that gets $input, $json, items and returns `result`.
     runJs: async function(job){
       var out = [], ended = false;
-      function show(x){ if(typeof x === 'string') return x; try{ var s = JSON.stringify(x); return s === undefined ? String(x) : s; }catch(e){ return String(x); } }
       function canon(v){
         if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
         if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
         return typeof v === 'number' ? String(v) : String(JSON.stringify(v));
       }
-      function expect(got, want, label){ if(canon(got) !== canon(want)) throw new Error((label ? label + ' → ' : '') + 'expected ' + show(want) + ', got ' + show(got)); }
+      function expect(got, want, label){ if(canon(got) !== canon(want)) {
+        var w = inspect(want), g = inspect(got);
+        if(w === g){ w = inspect([want]).slice(2, -2); g = inspect([got]).slice(2, -2); }   // 'expected 5, got 5' says nothing when one of them is the text '5'
+        throw new Error((label ? label + ' → ' : '') + 'expected ' + w + ', got ' + g);
+      } }
       function assert(value, label){ if(!value) throw new Error(label || 'assertion failed'); }
-      var log = function(){ out.push(Array.prototype.map.call(arguments, show).join(' ')); };
-      var con = { log: log, info: log, warn: log, error: log, debug: log, table: log };
+      var con = makeConsole(function(kind, text){ out.push(text); });
       try{
         var AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
         var items = JSON.parse(JSON.stringify(job.input || []));
@@ -384,6 +513,8 @@
         return { ok: ended, out: out.join('\n'), error: ended ? '' : 'The code stopped before the check (a top-level return?).' };
       }catch(e){ return { ok: false, out: out.join('\n'), error: (e && e.name ? e.name + ': ' + e.message : String(e)) }; }
     },
+    jsSource: function(){ return inspect + '\n' + makeConsole + '\nvar run = ' + X.runJs + ';\n'; },
+    consoleSource: function(){ return inspect + '\n' + makeConsole + '\n'; },
     norm: function(s){ return String(s == null ? '' : s).replace(/\r/g, '').split('\n').map(function(l){ return l.replace(/\s+$/, ''); }).join('\n').replace(/\n+$/, ''); },
     passed: function(check, r){ return !!r.ok && (check.out == null || X.norm(r.out) === X.norm(check.out)); }
   };
@@ -1087,7 +1218,7 @@
     }
     return loadAll(window.SANDBOX ? [] : ['sandbox.js']).then(function(){
       return new Promise(function(resolve){
-        var src = 'var run = ' + X.runJs.toString() + ';\nonmessage = function(e){ run(e.data).then(function(r){ postMessage(r); }); };';
+        var src = X.jsSource() + 'onmessage = function(e){ run(e.data).then(function(r){ postMessage(r); }); };';
         var wk = window.SANDBOX.worker({ src: src }), done = false;
         var end = function(r){ if(done) return; done = true; clearTimeout(timer); wk.terminate(); resolve(r); };
         var timer = setTimeout(function(){ end({ ok: false, out: '', error: B('استغرق الكود أكثر من 5 ثوانٍ فأوقفناه. غالباً فيه تكرار لا ينتهي.', 'The code took more than 5 seconds and was stopped. There is probably a loop that never ends.') }); }, 5000);

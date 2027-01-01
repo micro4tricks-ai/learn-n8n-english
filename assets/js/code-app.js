@@ -24,11 +24,15 @@
     var frame = document.createElement('iframe');
     frame.className = 'run-frame'; frame.title = B('معاينة المثال', 'Example preview');
     if(old) old.replaceWith(frame); else out.parentNode.insertBefore(frame, out.nextSibling);
-    var hook = '<script>(function(){var ID=' + JSON.stringify(id) + ';function s(t,a){try{parent.postMessage({jr:ID,t:t,a:Array.prototype.map.call(a,function(x){return typeof x==="object"?JSON.stringify(x):String(x);}).join(" ")},"*");}catch(e){}}' +
-      'console.log=function(){s("log",arguments);};console.info=console.log;console.warn=function(){s("warn",arguments);};console.error=function(){s("err",arguments);};' +
-      'window.onerror=function(m,u,l){s("err",[m+(l?" (line "+l+")":"")]);};window.addEventListener("unhandledrejection",function(e){s("err",[String(e.reason)]);});})();<\/script>';
+    // the same console as the drills (journey.js). An error names the learner's own line: Chrome counts the lines of each written
+    // script from 1, other browsers count from the top of the document, so a probe just before the code notes what its first line is called
+    var hook = '<script>(function(){var ID=' + JSON.stringify(id) + ',HTML=' + (kind === 'html') + ';\n' + JOURNEY.exercise.consoleSource() +
+      'function s(t,a){try{parent.postMessage({jr:ID,t:t,a:a},"*");}catch(e){}}var c=makeConsole(s);for(var k in c)console[k]=c[k];' +
+      'window.onerror=function(m,u,l){var n=l-window.__first+1;s("err",String(m).replace(/Failed to execute .write. on .Document.: /,"")+(n>0?" (line "+n+(HTML&&window.__first===1?" of the script":"")+")":""));};' +
+      'window.addEventListener("unhandledrejection",function(e){s("err",String(e.reason));});})();<\/script>' +
+      '<script>window.__first=+(/:(\\d+):\\d+/.exec(new Error("").stack)||[0,1])[1]<\/script>';
     var doc = kind === 'html' ? hook + code
-      : '<!doctype html><meta charset="utf-8"><body style="font-family:system-ui;margin:12px">' + (html || '') + '</body>' + hook + '<script>\n' + code.replace(/<\/script/gi, '<\\/script') + '\n<\/script>';
+      : '<!doctype html><meta charset="utf-8"><body style="font-family:system-ui;margin:12px">' + (html || '') + '</body>' + hook + '<script>' + code.replace(/<\/script/gi, '<\\/script') + '\n<\/script>';
     function onMsg(e){
       var d = e.data;
       if(!d || d.jr !== id || e.source !== frame.contentWindow) return;   // only this example's own frame

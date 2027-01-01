@@ -1,4 +1,4 @@
-// JavaScript week 48 — The expert capstone project.
+// JavaScript week 48 — The capstone project.
 // The idea scorer, definition-of-done checker, release gates, README builder and impact calculator run in Node.
 const B = (ar, en) => ({ ar, en });
 const L = (h, p, ex, more) => Object.assign({ h, p, ex }, more || {});
@@ -8,10 +8,10 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
-  title: B('مشروع الخبير النهائي', 'The expert capstone project'),
-  goal: B('تجمع 12 شهراً من JavaScript في مشروع واحد على مستوى خبير: نظام حقيقي (واجهة + API + أتمتة + AI + edge) من تعريف المشكلة إلى التشغيل — مصمم بقرارات مكتوبة، مبني على شرائح، مختبَر ومراقَب وآمن، مسلَّم بتوثيق، ومعروض كقصة نجاح — مع خطة سنتك القادمة.',
-          'Bring 12 months of JavaScript together in one expert-level project: a real system (front end + API + automation + AI + edge) from problem statement to operation — designed with written decisions, built in slices, tested, monitored and secure, handed over with documentation, and presented as a success story — with a plan for your next year.'),
+  level: B('متقدم', 'Advanced'),
+  title: B('المشروع النهائي', 'The capstone project'),
+  goal: B('تجمع 12 شهراً من JavaScript في مشروع واحد: نظام حقيقي (واجهة + API + أتمتة + AI + edge) من تعريف المشكلة إلى التشغيل — مصمم بقرارات مكتوبة، مبني على شرائح، مختبَر ومراقَب وآمن، مسلَّم بتوثيق، ومعروض كقصة نجاح — مع خطة سنتك القادمة.',
+          'Bring 12 months of JavaScript together in one project: a real system (front end + API + automation + AI + edge) from problem statement to operation — designed with written decisions, built in slices, tested, monitored and secure, handed over with documentation, and presented as a success story — with a plan for your next year.'),
   days: [
     { title: B('الاختيار والتصميم', 'Choosing and designing'),
       goal: B('مشروع يستحق ومحدد جيداً.', 'A worthwhile, well-defined project.'),
@@ -191,7 +191,7 @@ module.exports = {
       ] },
 
     { title: B('مراجعة الرحلة واختبارها', 'Journey review and test'),
-      goal: B('من أول console.log إلى نظام خبير في الإنتاج.', 'From the first console.log to an expert system in production.'),
+      goal: B('من أول console.log إلى نظام في الإنتاج.', 'From the first console.log to a system in production.'),
       review: [
         B('JavaScript والويب والـ DOM والـ async (أشهر 1–4).', 'JavaScript, the web, the DOM and async (months 1–4).'),
         B('Node والأتمتة والكشط وApps Script وn8n Code (شهرا 5–6).', 'Node, automation, scraping, Apps Script and n8n Code (months 5–6).'),
@@ -199,9 +199,9 @@ module.exports = {
         B('Claude API وMCP ونودز n8n وإضافات المتصفح (شهر 10).', 'The Claude API, MCP, n8n nodes and browser extensions (month 10).'),
         B('Node من الداخل والمعمارية والأمان والـ edge والنشر والمراقبة والعمل الحر (شهرا 11–12).', 'Node internals, architecture, security, the edge, delivery, monitoring and freelancing (months 11–12).')
       ],
-      project: B('مشروع الخبير النهائي: نظام JavaScript/TypeScript حقيقي من المشكلة إلى التشغيل — success metrics وnon-goals وADRs وC4؛ walking skeleton وشرائح بـ definition of done؛ واجهة (إضافة أو web app) وAPI وn8n بنود مخصص وMCP server وClaude بـ streaming وأدوات بموافقة بشرية؛ Worker على الـ edge بطابور؛ monorepo بحدود وDI وأخطاء بأنواع؛ اختبارات وevals في CI؛ مراجعة أمان كاملة؛ Docker وCI/CD بـ digest وموافقة وOIDC؛ سجلات ومقاييس وتتبّع وSLOs؛ quality gates وacceptance matrix وlaunch checklist؛ README وrunbook وتسليم أو open source؛ دراسة حالة بالأثر، demo day، retrospective، وlearning plan لسنة 2027.', 'The expert capstone: a real JavaScript/TypeScript system from problem to operation — success metrics, non-goals, ADRs and C4; a walking skeleton and slices with a definition of done; a front end (an extension or web app), an API, n8n with a custom node, an MCP server and Claude with streaming and tools behind human approval; an edge Worker with a queue; a monorepo with boundaries, DI and typed errors; tests and evals in CI; a full security review; Docker and CI/CD with digests, approval and OIDC; logs, metrics, tracing and SLOs; quality gates, an acceptance matrix and a launch checklist; a README, runbook and handover or open source release; a case study with the impact, a demo day, a retrospective, and a learning plan for 2027.'),
+      project: B('المشروع النهائي: نظام JavaScript/TypeScript حقيقي من المشكلة إلى التشغيل — success metrics وnon-goals وADRs وC4؛ walking skeleton وشرائح بـ definition of done؛ واجهة (إضافة أو web app) وAPI وn8n بنود مخصص وMCP server وClaude بـ streaming وأدوات بموافقة بشرية؛ Worker على الـ edge بطابور؛ monorepo بحدود وDI وأخطاء بأنواع؛ اختبارات وevals في CI؛ مراجعة أمان كاملة؛ Docker وCI/CD بـ digest وموافقة وOIDC؛ سجلات ومقاييس وتتبّع وSLOs؛ quality gates وacceptance matrix وlaunch checklist؛ README وrunbook وتسليم أو open source؛ دراسة حالة بالأثر، demo day، retrospective، وlearning plan لسنة 2027.', 'The capstone: a real JavaScript/TypeScript system from problem to operation — success metrics, non-goals, ADRs and C4; a walking skeleton and slices with a definition of done; a front end (an extension or web app), an API, n8n with a custom node, an MCP server and Claude with streaming and tools behind human approval; an edge Worker with a queue; a monorepo with boundaries, DI and typed errors; tests and evals in CI; a full security review; Docker and CI/CD with digests, approval and OIDC; logs, metrics, tracing and SLOs; quality gates, an acceptance matrix and a launch checklist; a README, runbook and handover or open source release; a case study with the impact, a demo day, a retrospective, and a learning plan for 2027.'),
       test: [
-        Q(B('أول خطوة في مشروع خبير:', 'The first step in an expert project:'), [['بيان المشكلة والمقاييس', 'the problem statement and metrics'], ['اختيار framework', 'choosing a framework'], ['كتابة الكود', 'writing code']], 0, B('لماذا.', 'Why.')),
+        Q(B('أول خطوة في مشروع كبير:', 'The first step in a large project:'), [['بيان المشكلة والمقاييس', 'the problem statement and metrics'], ['اختيار framework', 'choosing a framework'], ['كتابة الكود', 'writing code']], 0, B('لماذا.', 'Why.')),
         Q(B('streaming للمتصفح:', 'Streaming to the browser:'), [['ReadableStream وTextDecoder', 'ReadableStream and TextDecoder'], ['polling كل ثانية', 'polling every second'], ['إيميل', 'email']], 0, B('حي.', 'Live.')),
         Q(B('أداة MCP تلغي طلباً:', 'An MCP tool that cancels an order:'), [['destructiveHint وتحقق في الكود', 'destructiveHint and checks in code'], ['readOnlyHint', 'readOnlyHint'], ['دون تحقق', 'no checks']], 0, B('أمان.', 'Safety.')),
         Q(B('نود n8n لـ REST بسيط:', 'An n8n node for simple REST:'), [['declarative routing', 'declarative routing'], ['execute دائماً', 'always execute'], ['Code node', 'a Code node']], 0, B('أقل كود.', 'Less code.')),

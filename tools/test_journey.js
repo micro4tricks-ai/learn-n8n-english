@@ -88,4 +88,20 @@ assert.strictEqual(J.question('n8n', 'w12d4q2').q, '12-4-2');
 assert.strictEqual(J.question('n8n', 'w60t1'), null);
 a1.forEach(id => assert.ok(J.question('n8n', id), id));
 
+// the console of the examples and drills prints what Node.js prints
+{ const util = require('util'), { Console } = require('console'), { Writable } = require('stream');
+  const make = new Function('send', J.exercise.consoleSource() + 'return makeConsole(send);');
+  const print = use => { let mine = [], real = ''; const sink = () => new Writable({ write(c, e, f){ real += c; f(); } });
+    use(make((kind, text) => mine.push(text))); use(new Console({ stdout: sink(), stderr: sink() })); return [mine.join('\n'), real.replace(/\n$/, '')]; };
+  const loop = { name: 'a' }; loop.self = loop;
+  [0, -0, 1.5, NaN, 10n, 'text', "it's", null, undefined, true, [], {}, [1, 'a', null, undefined], ['it\'s'], { a: 1, 'b-c': 'x', d: { e: { f: { g: 1 } } } }, new Map([['k', { v: 1 }]]), new Set([1, 2]),
+    [1, , 3], Array.from({ length: 30 }, (_, i) => i), Array.from({ length: 120 }, (_, i) => i), Array.from({ length: 8 }, (_, i) => 'item ' + i), { s: Symbol('q'), f(){}, n: null },
+    Array.from({ length: 3 }, (_, i) => ({ id: i, name: 'House blend', grams: 250, price: 23.5 })), new Date(0), /a+/g, class A{}, { get x(){ return 1; } }, [[1, [2, [3, [4]]]]]
+  ].forEach(v => { const [mine, real] = print(c => c.log(v, 'end')); assert.strictEqual(mine, real, util.inspect(v)); });
+  [c => c.table([{ n: 1, t: 'x' }, { n: 2, ok: true }]), c => c.table([{ n: 1, t: 'x' }], ['t']), c => c.table([1, 'two']), c => { c.group('G'); c.log('in'); c.groupEnd(); c.log('out'); },
+    c => { c.count('x'); c.count('x'); c.count(); }, c => c.assert(1 === 2, 'no'), c => c.log('%s is %d', 'Reem', 30), c => c.log('100%', 5)
+  ].forEach(use => { const [mine, real] = print(use); assert.strictEqual(mine, real, String(use)); });
+  assert.ok(/^\{ name: 'a', self: \[Circular \*1\] \}$/.test(print(c => c.log(loop))[0]));   // Node also marks the start with <ref *1>
+}
+
 console.log('journey core OK');

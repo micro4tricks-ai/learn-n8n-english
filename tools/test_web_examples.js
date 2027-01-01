@@ -1,5 +1,5 @@
 // Checks the JavaScript examples of the Python and JavaScript journeys:
-//   run: 'js'    runs in jsdom (with its `html` page) and must log no error (fetch goes to the real network; skip with --offline)
+//   run: 'js'    runs in jsdom (with its `html` page) and must log no error, or must log one with `err: 1` (fetch goes to the real network; skip with --offline)
 //   run: 'html'  every inline <script> must parse
 //   node: 1      a Node.js script: runs with this Node in a fresh temp folder (as an ES module) and must exit 0;
 //                `files: {name: text}` are written there first; with `ts: 1` it is main.ts (TypeScript, types stripped by Node); `net: 1` examples are skipped with --offline; `err: 1` must fail
@@ -17,7 +17,7 @@ const parse = (code, where, module) => {
   try{ acorn.parse(code, { ecmaVersion: 'latest', sourceType: module ? 'module' : 'script', allowAwaitOutsideFunction: false }); parsed++; }
   catch(e){ problems.push(where + ': ' + e.message); }
 };
-async function runJs(code, html, where){
+async function runJs(code, html, where, err){
   const errors = [], vc = new VirtualConsole();
   vc.on('error', (...a) => errors.push(a.join(' ')));
   vc.on('jsdomError', e => errors.push(e.message));
@@ -30,6 +30,7 @@ async function runJs(code, html, where){
   await new Promise(r => setTimeout(r, offline ? 50 : 4000));
   w.close();
   ran++;
+  if(err){ if(!errors.length) problems.push(where + ': marked err but ran fine'); return; }
   // an example may log a handled error on purpose (console.error in a catch) — those contain "failed:"
   errors.filter(m => !/\bfailed:/.test(m)).forEach(m => problems.push(where + ': ' + m));
 }
@@ -56,7 +57,7 @@ function runNode(code, x, where){
         for(const [i, x] of [].concat(d.learn || [], d.code || []).entries()){
           const code = String((x.ex && (x.ex.en || x.ex)) || (x.p && (x.p.en || x.p)) || '');
           const where = track + '/' + f + ' day ' + d.d + ' #' + (i + 1);
-          if(x.run === 'js') await runJs(code, x.html, where);
+          if(x.run === 'js') await runJs(code, x.html, where, x.err);
           else if(x.run === 'html') [...code.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m, k) => parse(m[1], where + ' script ' + (k + 1)));
           else if(x.node) runNode(code, x, where);
           else if(x.lang === 'js' && /^\s*(import|export)\s/m.test(code)) parse(code, where, true);   // an ES module snippet

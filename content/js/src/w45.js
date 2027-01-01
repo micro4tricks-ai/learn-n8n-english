@@ -9,7 +9,7 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('Docker ونشر Node', 'Docker and deploying Node'),
   goal: B('تنشر تطبيقات Node بثقة: صور Docker صغيرة وآمنة وسريعة البناء، Node يتصرف بشكل صحيح داخل container (إشارات، ذاكرة، سجلات، صحة)، compose للتطوير والإنتاج، نشر على VPS بـ HTTPS وتحديثات دون توقف، ونظافة الصور.',
           'Deploy Node apps with confidence: small, secure, fast-building Docker images, Node behaving correctly inside a container (signals, memory, logs, health), compose for development and production, deployment to a VPS with HTTPS and zero-downtime updates, and image hygiene.'),
