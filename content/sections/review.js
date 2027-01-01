@@ -12,8 +12,8 @@ SECTIONS.add({
   page: 'review', id: 'mistakes', order: 2, type: 'mistakes',
   title: { ar: 'دفتر الأخطاء', en: 'Mistakes notebook' },
   desc: {
-    ar: 'يُسجَّل هنا تلقائياً أي سؤال أخطأت فيه في الرحلة أو الامتحانات أو اختبارات القواعد. أجب عنه إجابة صحيحة مرتين متتاليتين فيُحذف. تأتي الأسئلة مختلطة من موضوعات مختلفة، وهذا يثبّت المعلومة أكثر من مراجعة موضوع واحد.',
-    en: 'Every question you get wrong in the journey, the exams or the grammar quizzes lands here by itself. Answer it right twice in a row and it leaves. Questions come mixed from different topics, which makes them stick better than reviewing one topic at a time.'
+    ar: 'يُسجَّل هنا تلقائياً أي سؤال أخطأت فيه في الرحلة أو الامتحانات أو اختبارات القواعد. أجب عنه إجابة صحيحة مرتين في يومين مختلفين فيُحذف. تأتي الأسئلة مختلطة من موضوعات مختلفة، وهذا يثبّت المعلومة أكثر من مراجعة موضوع واحد.',
+    en: 'Every question you get wrong in the journey, the exams or the grammar quizzes lands here by itself. Answer it right on two different days and it leaves. Questions come mixed from different topics, which makes them stick better than reviewing one topic at a time.'
   }
 });
 SECTIONS.add({
