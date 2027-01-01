@@ -9,7 +9,7 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('CI/CD والمراقبة لـ Node', 'CI/CD and monitoring for Node'),
   goal: B('من commit إلى إنتاج مراقَب: pipelines سريعة بمصفوفات وتخزين مؤقت وحماية للفروع، نشر إلى بيئات بموافقة ودون مفاتيح طويلة العمر، إصدارات آلية، وسجلات ومقاييس وتتبّع وتتبّع أخطاء، وSLOs وتنبيهات لا توقظ أحداً إلا عند الضرورة.',
           'From commit to monitored production: fast pipelines with matrices, caching and branch protection, deploys to environments with approval and no long-lived keys, automated releases, logs, metrics, tracing and error tracking, and SLOs with alerts that wake someone only when it matters.'),

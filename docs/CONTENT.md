@@ -24,7 +24,7 @@ Python and JavaScript weeks have no word bank: every word is written as `{ t, m,
 | Field | Means |
 |---|---|
 | `run: 1` | Python that runs on the page (Pyodide); `stdin: '…'` feeds `input()` |
-| `run: 'html'` / `run: 'js'` | runs in a sandboxed frame; `html: '…'` is the page a `js` example works on |
+| `run: 'html'` / `run: 'js'` | runs in a sandboxed frame; `html: '…'` is the page a `js` example works on; `console.log` prints values as Node.js does (`JOURNEY.exercise.consoleSource`), and with `table`, `group`, `count` and `time` |
 | `err: 1` | the example fails on purpose (the checker expects an error) |
 | `show: 1` | shown only, never run (needs a file, a key or a server) |
 | `lang: 'html' / 'css' / 'js' / 'text'` | a snippet that isn't Python (`js` snippets must parse) |

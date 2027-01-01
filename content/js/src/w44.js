@@ -9,7 +9,7 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('الـ serverless والـ edge ومشروع الشهر', 'Serverless and the edge, and the month project'),
   goal: B('تشغّل JavaScript قريباً من المستخدمين ودون خوادم: handlers بـ Web APIs القياسية، Cloudflare Workers وتخزينها (KV وD1 وR2) وجداولها وطوابيرها، أنماط التخزين المؤقت والـ webhooks على الـ edge، كود محمول بين المنصات، وحسابات التكلفة والحدود — وتجمع شهر الهندسة المتقدمة في مشروع.',
           'Run JavaScript close to users and without servers: handlers using the standard Web APIs, Cloudflare Workers with their storage (KV, D1, R2), schedules and queues, caching and webhook patterns at the edge, code portable across platforms, and cost and limit calculations — and bring the advanced-engineering month together in one project.'),
@@ -192,7 +192,7 @@ module.exports = {
       ] },
 
     { title: B('مراجعة الشهر الحادي عشر ومشروعه', 'Month 11 review and project'),
-      goal: B('هندسة JavaScript على مستوى خبير.', 'JavaScript engineering at expert level.'),
+      goal: B('هندسة JavaScript للعمل في الإنتاج.', 'JavaScript engineering for production work.'),
       review: [
         B('الـ event loop والـ streams والـ workers والعمليات (أسبوع 41).', 'The event loop, streams, workers and processes (week 41).'),
         B('المعمارية: الحدود وDI والأنماط والأخطاء والـ monorepo (أسبوع 42).', 'Architecture: boundaries, DI, patterns, errors and the monorepo (week 42).'),
@@ -200,7 +200,7 @@ module.exports = {
         B('الـ serverless والـ edge: handlers وWorkers والتخزين والطوابير.', 'Serverless and the edge: handlers, Workers, storage and queues.'),
         B('أنماط الـ edge والكود المحمول والتكلفة.', 'Edge patterns, portable code and cost.')
       ],
-      project: B('مشروع الشهر الحادي عشر «منصة المتجر بمعايير خبير»: monorepo بـ TypeScript (domain مشترك، API، worker)، Worker على الـ edge لاستقبال webhooks موقّعة وطابور وتخزين مؤقت SWR وrate limit، API بـ Hono محمول (Workers وNode)، worker pool لتوليد PDFs وتصدير CSV مضغوط بـ streams، أخطاء بأنواع وloadConfig، مراجعة أمان كاملة (CSP بـ nonce، prototype pollution، SSRF، SRI، gitleaks)، وحساب تكلفة وقرار منصة — مع 40 اختباراً.', 'Month 11 project «an expert-grade shop platform»: a TypeScript monorepo (shared domain, API, worker), an edge Worker receiving signed webhooks with a queue, SWR caching and rate limits, a portable Hono API (Workers and Node), a worker pool for PDFs and compressed CSV exports with streams, typed errors and loadConfig, a full security review (nonce CSP, prototype pollution, SSRF, SRI, gitleaks), and a cost calculation and platform decision — with 40 tests.'),
+      project: B('مشروع الشهر الحادي عشر «منصة المتجر بمعايير الإنتاج»: monorepo بـ TypeScript (domain مشترك، API، worker)، Worker على الـ edge لاستقبال webhooks موقّعة وطابور وتخزين مؤقت SWR وrate limit، API بـ Hono محمول (Workers وNode)، worker pool لتوليد PDFs وتصدير CSV مضغوط بـ streams، أخطاء بأنواع وloadConfig، مراجعة أمان كاملة (CSP بـ nonce، prototype pollution، SSRF، SRI، gitleaks)، وحساب تكلفة وقرار منصة — مع 40 اختباراً.', 'Month 11 project «a production-grade shop platform»: a TypeScript monorepo (shared domain, API, worker), an edge Worker receiving signed webhooks with a queue, SWR caching and rate limits, a portable Hono API (Workers and Node), a worker pool for PDFs and compressed CSV exports with streams, typed errors and loadConfig, a full security review (nonce CSP, prototype pollution, SSRF, SRI, gitleaks), and a cost calculation and platform decision — with 40 tests.'),
       test: [
         Q(B('process.nextTick داخل timer:', 'process.nextTick inside a timer:'), [['قبل الـ promises', 'before promises'], ['بعد setTimeout آخر', 'after another setTimeout'], ['لا يُنفَّذ', 'never runs']], 0, B('أولوية.', 'Priority.')),
         Q(B('write() أرجعت false:', 'write() returned false:'), [['انتظر drain', 'wait for drain'], ['اكتب أكثر', 'write more'], ['أغلق', 'close']], 0, B('flow control.', 'Flow control.')),

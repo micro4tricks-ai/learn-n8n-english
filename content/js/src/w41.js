@@ -9,7 +9,7 @@ const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 const PRIME_WORKER = 'import { parentPort, workerData } from "node:worker_threads";\nconst isPrime = n => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };\nlet count = 0;\nfor (let n = workerData.from; n < workerData.to; n++) if (isPrime(n)) count++;\nparentPort.postMessage({ from: workerData.from, count });\n';
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('الـ event loop والـ streams والـ workers بعمق', 'The event loop, streams and workers in depth'),
   goal: B('تفهم Node من الداخل لكي تبني خدمات سريعة ومستقرة: ترتيب المهام في الـ event loop وقياس تأخره، streams تحترم الذاكرة وتتحكم في الضغط، Web Streams والضغط، worker threads للحسابات الثقيلة، وعمليات وcluster — ومتى تستخدم كل واحد.',
           'Understand Node from the inside to build fast, stable services: task ordering in the event loop and measuring its lag, memory-friendly streams with flow control, Web Streams and compression, worker threads for heavy computation, and processes and cluster — and when to use each.'),

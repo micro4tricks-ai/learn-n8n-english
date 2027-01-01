@@ -9,7 +9,7 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('Claude API في Node وTypeScript: streaming وأدوات', 'The Claude API in Node and TypeScript: streaming and tools'),
   goal: B('توصل تطبيقات JavaScript بـ Claude باحتراف: نداءات بالـ SDK الرسمي وأنواع TypeScript، ردود تظهر حرفاً بحرف بالـ streaming حتى المتصفح، أدوات بحلقة تحت سيطرتك، مخرجات منظمة متحقق منها، وإدارة الأخطاء والتكلفة والإلغاء.',
           'Connect JavaScript apps to Claude professionally: calls with the official SDK and TypeScript types, replies appearing word by word with streaming all the way to the browser, tools in a loop you control, validated structured output, and handling errors, cost and cancellation.'),

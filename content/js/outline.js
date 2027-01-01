@@ -1,9 +1,9 @@
 // The 48-week (12-month) JavaScript journey (JavaScript, HTML, CSS, Node.js and TypeScript for automation): months, week titles, ready weeks.
-// Months 1–3 are the intensive start (3 hours a day); then 2 hours a day from intermediate to expert.
+// Months 1–3 are the intensive start (3 hours a day); then 2 hours a day, up to work in production.
 JOURNEY.outline({
  track: 'js',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [],
+ full: [1],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات جافاسكريبت', en: 'JavaScript basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الكائنات والدوال والبيانات', en: 'Objects, functions and data' } },
@@ -19,7 +19,7 @@ JOURNEY.outline({
   { n: 12, level: { ar: 'متقدم', en: 'Advanced' }, title: { ar: 'الاحتراف في الإنتاج', en: 'Professional work in production' } }
  ],
  weeks: [
-  { ar: 'البداية: جافاسكريبت في المتصفح وNode والمتغيرات والأنواع', en: 'Getting started: JavaScript in the browser and Node, variables and types' },
+  { ar: 'البداية: أول برنامج، والأسماء، والأرقام والنصوص', en: 'Getting started: your first program, names, numbers and text' },
   { ar: 'النصوص والأرقام والعمليات', en: 'Strings, numbers and operators' },
   { ar: 'الشروط والتكرار', en: 'Conditions and loops' },
   { ar: 'المصفوفات ومشروع الشهر', en: 'Arrays and the month project' },
@@ -66,6 +66,6 @@ JOURNEY.outline({
   { ar: 'Docker ونشر تطبيقات Node', en: 'Docker and deploying Node apps' },
   { ar: 'CI/CD والمراقبة', en: 'CI/CD and monitoring' },
   { ar: 'العمل الحر كمطوّر أتمتة بجافاسكريبت', en: 'Freelancing as a JavaScript automation developer' },
-  { ar: 'مشروع الخبير النهائي', en: 'The expert capstone project' }
+  { ar: 'المشروع النهائي', en: 'The capstone project' }
  ]
 });

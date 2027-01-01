@@ -15,7 +15,7 @@ window.SITE_GROUPS = [
 ];
 window.SITE_PAGES = [
   { id: 'index', href: 'index.html', nav: 'main', title: { ar: 'الرئيسية', en: 'Home' } },
-  { id: 'n8n', href: 'n8n.html', group: 'journeys', nav: 'main', title: { ar: 'n8n', en: 'n8n' }, tag: '--12-months --beginner-to-expert', plan: true, talk: false,
+  { id: 'n8n', href: 'n8n.html', group: 'journeys', nav: 'main', title: { ar: 'n8n', en: 'n8n' }, tag: '--12-months --beginner-to-production', plan: true, talk: false,
     scripts: ['n8n-data.js', 'content/library/n8n.js', 'lab-expr.js', 'sandbox.js', 'n8n-wf.js', 'journey.js', 'content/n8n/outline.js', 'content/n8n/terms.js', 'n8n-app.js'],
     name: { ar: 'رحلة n8n', en: 'The n8n Journey' }, h1: { ar: 'رحلة n8n واللغات المصاحبة لها', en: 'The n8n Journey and the Languages Behind It' },
     sub: { ar: 'رحلة 12 شهراً (48 أسبوعاً) من البداية حتى الجاهزية لأول عمل: أول 3 شهور مكثّفة 3 ساعات في اليوم، وبعدها ساعتان في اليوم، 6 أيام في الأسبوع. كل يوم فيه شرح وتطبيق بيدك ومصطلحات وقراءة واختبار قصير، وفي آخر كل أسبوع مشروع واختبار يجب أن تجتازه بـ 70% ليُفتح الأسبوع التالي. ومعها JavaScript وPython وSQL وDocker والذكاء الاصطناعي، حتى تسلّم مشاريع للعملاء وتشغّلها في الإنتاج.',

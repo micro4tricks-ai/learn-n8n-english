@@ -8,7 +8,7 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('المعمارية والأنماط في مشاريع Node وTypeScript', 'Architecture and patterns for Node and TypeScript projects'),
   goal: B('تنظّم مشاريع JavaScript الكبيرة بحيث تبقى سهلة التعديل: حدود واضحة بين الأجزاء واتجاه اعتماد صحيح، حقن الاعتماديات دون frameworks، الأنماط التي تنفّذها JavaScript بشكل طبيعي، أخطاء بأنواع وأسباب، وmonorepo وإعدادات يُتحقق منها من أول ثانية.',
           'Organise large JavaScript projects so they stay easy to change: clear boundaries between parts and the right dependency direction, dependency injection without frameworks, the patterns JavaScript does naturally, typed errors with causes, and a monorepo with configuration validated from the first second.'),

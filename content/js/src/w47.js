@@ -9,7 +9,7 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('العمل الحر كمطوّر أتمتة JavaScript', 'Freelancing as a JavaScript automation developer'),
   goal: B('تحوّل مهاراتك إلى عمل حر مستدام: تختار تخصصاً وتعرض نفسك بـ portfolio ودراسات حالة، تسعّر بالقيمة وتكتب عروضاً مقبولة، تدير المشروع بـ milestones وتغييرات مكتوبة، تسلّم بتوثيق وخطط صيانة، وتبني أدوات تجعلك أسرع في كل مشروع جديد.',
           'Turn your skills into sustainable freelance work: pick a niche and present yourself with a portfolio and case studies, price by value and write proposals that win, run projects with milestones and written changes, deliver with documentation and care plans, and build tools that make you faster on every new project.'),

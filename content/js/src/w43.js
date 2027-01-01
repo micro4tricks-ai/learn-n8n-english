@@ -10,7 +10,7 @@ const N = (files, more) => Object.assign(files ? { node: 1, files } : { node: 1 
 const W = (t, ar, en, ex) => ({ t, m: B(ar, en), ex });
 const Q = (q, o, a, why) => ({ q, o: o.map(x => Array.isArray(x) ? B(x[0], x[1]) : x), a, why });
 module.exports = {
-  level: B('خبير', 'Expert'),
+  level: B('متقدم', 'Advanced'),
   title: B('أمان الويب بعمق', 'Web security in depth'),
   goal: B('تحمي تطبيقات JavaScript من الثغرات التي تتجاوز الأساسيات: XSS بكل سياقاته وCSP بـ nonces، ثغرات خاصة بـ JavaScript (prototype pollution، mass assignment، حقن NoSQL)، SSRF والتحويلات المفتوحة، سلسلة توريد npm، واختبار الأمان في CI ومراجعته.',
           'Protect JavaScript apps from the vulnerabilities that slip past the basics: XSS in all its contexts and CSP with nonces, JavaScript-specific flaws (prototype pollution, mass assignment, NoSQL injection), SSRF and open redirects, the npm supply chain, and security testing and review in CI.'),
