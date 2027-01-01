@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 7: Array methods: map, filter and reduce · JavaScript and the web for automation</title>
-<meta name="description" content="Transform, filter and summarise data with map, filter, reduce, find, some, every and flatMap, chain them into readable pipelines, and know when to use Set and Map — the code you will write in a Code node every day.">
+<title>Week 7: Lists in depth: from data to answers · JavaScript and the web for automation</title>
+<meta name="description" content="You ask a list what people ask: keep this, change that, and what is the sum for each city? You write filter, map and reduce in place of most of your loops, make searches fast with Map and Set, group without counting a number twice, and join two lists and show what did not match. The project is the f">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w07.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w07.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
-<meta property="og:title" content="Week 7: Array methods: map, filter and reduce · JavaScript and the web for automation">
-<meta property="og:description" content="Transform, filter and summarise data with map, filter, reduce, find, some, every and flatMap, chain them into readable pipelines, and know when to use Set and Map — the code you will write in a Code node every day.">
+<meta property="og:title" content="Week 7: Lists in depth: from data to answers · JavaScript and the web for automation">
+<meta property="og:description" content="You ask a list what people ask: keep this, change that, and what is the sum for each city? You write filter, map and reduce in place of most of your loops, make searches fast with Map and Set, group without counting a number twice, and join two lists and show what did not match. The project is the f">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w07.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w07.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 7: Array methods: map, filter and reduce</h1>
-<p>Transform, filter and summarise data with map, filter, reduce, find, some, every and flatMap, chain them into readable pipelines, and know when to use Set and Map — the code you will write in a Code node every day.</p>
+<h1>Week 7: Lists in depth: from data to answers</h1>
+<p>You ask a list what people ask: keep this, change that, and what is the sum for each city? You write <code>filter</code>, <code>map</code> and <code>reduce</code> in place of most of your loops, make searches fast with <code>Map</code> and <code>Set</code>, group without counting a number twice, and join two lists and show what did not match. The project is the full report of a month from a file with mistakes in it, with numbers that check themselves, and fast with twenty thousand orders.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=7">Start this week in the app</a></p>
-<section><h2>Day 1: map: transform every item</h2><p>Make a new array from an array by transforming each item, without changing the original.</p><ul><li>map instead of a loop + push</li><li>map over objects</li><li>map in a Code node</li><li>map is not for everything</li><li>Array.from and keys/entries with map</li></ul></section>
-<section><h2>Day 2: filter, find, some and every</h2><p>Pick the items that pass a test, find the first one, and ask «is there any?» and «are they all?».</p><ul><li>filter: keep what passes the test</li><li>find, findLast and findIndex</li><li>some and every: yes/no questions</li><li>filter with conditions from outside</li><li>includes and Set for searching a list</li></ul></section>
-<section><h2>Day 3: reduce: summarise to one value</h2><p>Use reduce for sums, counts, grouping and building objects, and know when a plain loop is clearer.</p><ul><li>reduce step by step</li><li>Sum, maximum and counting</li><li>reduce to build an object</li><li>reduce for several numbers at once</li><li>When a plain loop is clearer</li></ul></section>
-<section><h2>Day 4: Chains, flat, flatMap, Set and Map</h2><p>Chain map, filter and reduce into a readable pipeline, unpack nested arrays with flatMap, and use Set and Map correctly.</p><ul><li>A chain: filter → map → reduce</li><li>flat and flatMap for nested arrays</li><li>Set: unique values</li><li>Map: keys of any type</li><li>Joining two lists</li></ul></section>
-<section><h2>Day 5: A project: an orders dashboard from JSON</h2><p>Build a page that reads orders JSON and shows a summary and a table with filtering, sorting and grouping, all with map, filter, reduce, Set and Map.</p><ul><li>The data and the state</li><li>The summary above the table</li><li>Drawing the table safely</li><li>Filters and events</li><li>The whole page together</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Review array methods, deliver a data tool with clean chains, and pass the weekly test.</p></section>
+<section><h2>Day 1: Keep, and then change</h2><p>Write <code>filter</code> and <code>map</code> in place of loops that collect a list, choose between <code>find</code>, <code>some</code> and <code>every</code> by your question, and join the steps into a chain that can be read.</p><ul><li><code>filter</code>: keep what I want</li><li><code>map</code>: make each one into something else</li><li>Questions with one answer: <code>find</code>, <code>some</code>, <code>every</code></li><li>What does your function get?</li><li>One step after another</li></ul></section>
+<section><h2>Day 2: From a list to one answer</h2><p>Add, count and find the largest with <code>reduce</code>, choose the right start, build a record from a list in one go, and know when a loop is clearer, and where a slow loop hides.</p><ul><li>A list goes in, and one value comes out</li><li>The start decides everything</li><li>The bucket is a record</li><li>When do you not use it?</li><li>The hidden loop</li></ul></section>
+<section><h2>Day 3: A book that opens at the name</h2><p>Replace a search inside a loop with a <code>Map</code> that is built once, know when a record is enough, remove what is repeated with a <code>Set</code>, and compare two lists: who left, and who came.</p><ul><li>A phone book is better than asking around</li><li>The doors of a <code>Map</code></li><li>A <code>Map</code> or a record?</li><li><code>Set</code>: each thing only once</li><li>Compare two lists</li></ul></section>
+<section><h2>Day 4: Group, and do not count twice</h2><p>Answer each question with “for each” in it: boxes, then a line for each box, then the order and the share. And know the mistakes that give a number which is reasonable, and wrong.</p><ul><li>Put each order into its box</li><li>One line for each box</li><li>What does one line mean?</li><li>The average of averages</li><li>The top few, and the share of each</li></ul></section>
+<section><h2>Day 5: A row of small steps</h2><p>Open lists within lists, join two lists and show those without a partner, know which functions change the original, and build a report out of small functions that says how many lines it refused.</p><ul><li>A list inside a list</li><li>Join two lists</li><li>What changes, and what gives a new one?</li><li>A window in the chain</li><li>A program is a row of steps</li></ul></section>
+<section><h2>Day 6: Project: the report of the month</h2><p>Write a real report from a file with mistakes in it: the sales of each city, the products that carry the shop and who stopped buying, with numbers that check themselves. Then test the whole week.</p></section>
 <nav><a href="w06.html">Previous week</a> <a href="w08.html">Next week</a></nav>
 </main>
 </body>
