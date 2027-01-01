@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 41: Performance and profiling · Python for automation and the web</title>
-<meta name="description" content="Speed up Python code with numbers, not feelings: measure properly, find the slow part with a profiler, choose the right algorithm and data structure, reduce memory, and fix real system problems (N+1 queries, caching, batching, parallel processes).">
+<title>Week 41: Faster, with numbers: measuring and profiling · Python for automation and the web</title>
+<meta name="description" content="A program that is right and slow asks a single question: where does the time go? In this week you answer it with numbers, and not with a guess. You count before you measure, read what a profiler says, choose the structure that takes the loop out of the loop, and find out who waits for whom: the proc">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w41.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w41.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w41.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w41.html">
-<meta property="og:title" content="Week 41: Performance and profiling · Python for automation and the web">
-<meta property="og:description" content="Speed up Python code with numbers, not feelings: measure properly, find the slow part with a profiler, choose the right algorithm and data structure, reduce memory, and fix real system problems (N+1 queries, caching, batching, parallel processes).">
+<meta property="og:title" content="Week 41: Faster, with numbers: measuring and profiling · Python for automation and the web">
+<meta property="og:description" content="A program that is right and slow asks a single question: where does the time go? In this week you answer it with numbers, and not with a guess. You count before you measure, read what a profiler says, choose the structure that takes the loop out of the loop, and find out who waits for whom: the proc">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w41.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w41.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 41: Performance and profiling</h1>
-<p>Speed up Python code with numbers, not feelings: measure properly, find the slow part with a profiler, choose the right algorithm and data structure, reduce memory, and fix real system problems (N+1 queries, caching, batching, parallel processes).</p>
+<h1>Week 41: Faster, with numbers: measuring and profiling</h1>
+<p>A program that is right and slow asks a single question: where does the time go? In this week you answer it with numbers, and not with a guess. You count before you measure, read what a profiler says, choose the structure that takes the loop out of the loop, and find out who waits for whom: the processor, the memory, the disk or a neighbour. Then you ask less often, and nobody sees what belongs to somebody else. In the project you make the report of the night arrive in seconds, and not one number in it changes.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=41">Start this week in the app</a></p>
-<section><h2>Day 1: Measure first</h2><p>Reliable numbers before any change.</p><ul><li>Don’t optimise without measuring</li><li>perf_counter and timeit</li><li>A fair benchmark</li></ul></section>
-<section><h2>Day 2: The profiler</h2><p>Know exactly where the time goes.</p><ul><li>cProfile and pstats</li><li>Read the result</li><li>Sampling profilers</li></ul></section>
-<section><h2>Day 3: Algorithms and data structures</h2><p>The right choice makes a thousandfold difference.</p><ul><li>Big O in plain words</li><li>The right structure</li><li>In-memory caching</li></ul></section>
-<section><h2>Day 4: Memory</h2><p>Programs that process big files without crashing.</p><ul><li>Measure memory</li><li>Streaming</li><li>__slots__ and memory leaks</li></ul></section>
-<section><h2>Day 5: System-level performance</h2><p>The biggest wins: database, network and parallelism.</p><ul><li>N+1 queries</li><li>Batching and TTL caches</li><li>Parallelism</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Faster code with numbers to prove it.</p></section>
+<section><h2>Day 1: Where did the time go?</h2><p>You count what is repeated before you measure, know with the doubling test what will happen with a million lines, compare two ways fairly, sort the steps by their total, and work out on paper how much there is to win at all. And you do not change a single line today.</p><ul><li>Count before you measure</li><li>Double it, and look</li><li>A fair race</li><li>Which step first?</li><li>What is possible at all?</li></ul></section>
+<section><h2>Day 2: The watcher: who takes the time?</h2><p>You find the function that takes the time with a tool and not by guessing, know who calls it and why, when the watcher does not tell the truth, and how to look at a program that runs or stands still on a server without stopping it. Then you repair one thing, and prove it.</p><ul><li>Three numbers for each function</li><li>Who works is not always to blame</li><li>The watcher itself costs something</li><li>Photos in place of a diary</li><li>A live program that stands still</li></ul></section>
+<section><h2>Day 3: The right structure</h2><p>You find the loops that hide in a word, put a dictionary, a <code>set</code>, a sorted list or a heap in their place, and take out of the loop what does not change. And not one answer changes: the slow way stays as a judge in the tests.</p><ul><li>Loops that hide in a word</li><li>A dictionary before the loop</li><li>A sorted list, and its edges</li><li>The best ten, and the last hour</li><li>What belongs before the loop</li></ul></section>
+<section><h2>Day 4: The narrow place: memory, disk and neighbour</h2><p>You work out the weight of a row before the computer is full, find who holds a memory that grows, and cut a large file without breaking a line. You know who waits for whom, the processor, the disk or a neighbour, before somebody pays for a server. And the second run does not deceive you.</p><ul><li>What does one row weigh?</li><li>The dictionary that never forgets</li><li>A large file in parts, and its edges</li><li>Processor, disk or neighbour?</li><li>The second run lies</li></ul></section>
+<section><h2>Day 5: Ask less often</h2><p>You bring many questions together into one, and build the key of a cache so that nobody gets the answer of somebody else. You protect the source from two hundred who ask together, and give the old answer now and a new one behind it. And you know which question costs most in total, and not only which one is slowest.</p><ul><li>Each question is a journey</li><li>The key: what changes the answer?</li><li>Two hundred at the door at the same moment</li><li>The old one now, and the new one behind it</li><li>The most expensive in total, and not the slowest</li></ul></section>
+<section><h2>Day 6: Project: the report of the night, with the same numbers in seconds</h2><p>You take a program that is right and slow, and make it fast without changing a number in it: three questions in place of forty-seven thousand, a memory that does not grow, and no square. Then a desk shows it to two hundred visitors together, and to each only what this person may see. Then test yourself on the whole week.</p></section>
 <nav><a href="w40.html">Previous week</a> <a href="w42.html">Next week</a></nav>
 </main>
 </body>
