@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 42: Design patterns and clean architecture · Python for automation and the web</title>
-<meta name="description" content="Write large Python projects that stay easy to change for years: spot code smells and refactor safely, apply SOLID the Pythonic way, use only the patterns that solve real problems, isolate the database behind a repository, and build an architecture with logic in the centre and tools at the edges.">
+<title>Week 42: Code that is easy to change: patterns and borders · Python for automation and the web</title>
+<meta name="description" content="The program works, but each change costs a week and breaks something else. In this week you find out where it hurts, take a photo of the behaviour before you touch it, and ask what varies before you choose a pattern. Then the words of other companies stop at the door, the database hides behind the w">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w42.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w42.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w42.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w42.html">
-<meta property="og:title" content="Week 42: Design patterns and clean architecture · Python for automation and the web">
-<meta property="og:description" content="Write large Python projects that stay easy to change for years: spot code smells and refactor safely, apply SOLID the Pythonic way, use only the patterns that solve real problems, isolate the database behind a repository, and build an architecture with logic in the centre and tools at the edges.">
+<meta property="og:title" content="Week 42: Code that is easy to change: patterns and borders · Python for automation and the web">
+<meta property="og:description" content="The program works, but each change costs a week and breaks something else. In this week you find out where it hurts, take a photo of the behaviour before you touch it, and ask what varies before you choose a pattern. Then the words of other companies stop at the door, the database hides behind the w">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w42.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w42.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 42: Design patterns and clean architecture</h1>
-<p>Write large Python projects that stay easy to change for years: spot code smells and refactor safely, apply SOLID the Pythonic way, use only the patterns that solve real problems, isolate the database behind a repository, and build an architecture with logic in the centre and tools at the edges.</p>
+<h1>Week 42: Code that is easy to change: patterns and borders</h1>
+<p>The program works, but each change costs a week and breaks something else. In this week you find out where it hurts, take a photo of the behaviour before you touch it, and ask what varies before you choose a pattern. Then the words of other companies stop at the door, the database hides behind the words of the work, and a test guards who knows whom. In the project you take an old program apart without changing a letter of what it does, and give it a second delivery company.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=42">Start this week in the app</a></p>
-<section><h2>Day 1: Code smells and refactoring</h2><p>Improve code without breaking it.</p><ul><li>Code smells</li><li>Refactoring safely</li><li>Characterization tests</li></ul></section>
-<section><h2>Day 2: SOLID the Python way</h2><p>Principles that make change easy.</p><ul><li>Open for extension</li><li>Depend on abstractions</li><li>Liskov and composition</li></ul></section>
-<section><h2>Day 3: Patterns that actually help</h2><p>Patterns that solve automation problems.</p><ul><li>Strategy and Factory</li><li>Observer and domain events</li><li>Command</li></ul></section>
-<section><h2>Day 4: Repository and Unit of Work</h2><p>Logic that knows no SQL.</p><ul><li>The repository</li><li>Unit of Work</li><li>When it’s worth it</li></ul></section>
-<section><h2>Day 5: Clean architecture</h2><p>Logic in the centre, tools at the edges.</p><ul><li>Ports and adapters</li><li>A use case with ports</li><li>The anti-corruption layer</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Large code that stays easy.</p></section>
+<section><h2>Day 1: Old code that nobody dares to touch</h2><p>You know which file is worth your time, take a photo of what old code does before you touch it, find the edges at which a mistake shows, move the work from the old to the new one while the program is running, and give an agent the task to tidy up without letting it change the judge.</p><ul><li>Where does it hurt?</li><li>Take a photo of it, mistakes and all</li><li>A place at which you can hold it</li><li>The old and the new, side by side</li><li>An agent tidies up, and you are the judge</li></ul></section>
+<section><h2>Day 2: Patterns: what varies?</h2><p>You choose the smallest tool that keeps apart what varies and what stays: a function in a dictionary, a table that fills itself, states that you can check completely, an event that is heard by whoever wants, and a wish that waits for a yes. And you know which of the old patterns are a line in Python.</p><ul><li>What varies?</li><li>A table that fills itself</li><li>States are a table, and not conditions</li><li>A fact has happened, and whoever wants may hear it</li><li>A wish that can wait</li></ul></section>
+<section><h2>Day 3: The words of others stop at the door</h2><p>You write a small agreement in your own words, and put any company or device behind it. You translate their states, units, times and errors at one place, stop at a word that you do not know, test the decision of a scale without a scale, and put wrappers together in the order that you mean.</p><ul><li>An agreement that you write</li><li>A translator at the door</li><li>Their errors are words, too</li><li>A scale and a printer: the decision stays away from the device</li><li>Wrappers, and their order changes the meaning</li></ul></section>
+<section><h2>Day 4: The data behind a door</h2><p>You read a rule of the work without seeing SQL, test it in a part of a second with a copy that does not lie, keep a piece of work that touches three tables completely or not at all, tell the news when it has become true, and know when a report takes another road.</p><ul><li>The work knows no SQL</li><li>A fake that does not lie</li><li>All or nothing, and then the news</li><li>A report goes straight</li><li>What is kept together?</li></ul></section>
+<section><h2>Day 5: One program, clear borders</h2><p>You draw who knows whom in your program and guard it with a test, give each table one owner, choose between a call and news, collect the building at one place, work out the price of cutting it into services before you do it, and write the decision down.</p><ul><li>Who knows whom?</li><li>Each table has one owner</li><li>A front door: a call, or news?</li><li>One place that knows everybody</li><li>One program, or several?</li></ul></section>
+<section><h2>Day 6: Project: the second courier</h2><p>You take apart an old program whose rules nobody knows any more, without changing a letter of what it does. Then you add a company that speaks another language, and the order of the work never notices. Then you cut the power at each step, and no parcel is booked twice. Then test yourself on the whole week.</p></section>
 <nav><a href="w41.html">Previous week</a> <a href="w43.html">Next week</a></nav>
 </main>
 </body>

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 44: Securing Python apps, and the month project · Python for automation and the web</title>
-<meta name="description" content="Protect Python and automation apps from the most common vulnerabilities: injection in all its forms, dangerous paths and requests, unsafe deserialisation, secrets and cryptography, the supply chain, and web and process hardening — and bring the advanced-engineering month together in one project.">
+<title>Week 44: The security of your program · Python for automation and the web</title>
+<meta name="description" content="Your program works for all who use it as you meant. This week is about those who do not. You write a list of what somebody could want and how they would get there, make texts stay texts, take files and links without believing them, know where a secret leaks and what to do in the first hour, and look">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w44.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w44.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w44.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w44.html">
-<meta property="og:title" content="Week 44: Securing Python apps, and the month project · Python for automation and the web">
-<meta property="og:description" content="Protect Python and automation apps from the most common vulnerabilities: injection in all its forms, dangerous paths and requests, unsafe deserialisation, secrets and cryptography, the supply chain, and web and process hardening — and bring the advanced-engineering month together in one project.">
+<meta property="og:title" content="Week 44: The security of your program · Python for automation and the web">
+<meta property="og:description" content="Your program works for all who use it as you meant. This week is about those who do not. You write a list of what somebody could want and how they would get there, make texts stay texts, take files and links without believing them, know where a secret leaks and what to do in the first hour, and look">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w44.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w44.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 44: Securing Python apps, and the month project</h1>
-<p>Protect Python and automation apps from the most common vulnerabilities: injection in all its forms, dangerous paths and requests, unsafe deserialisation, secrets and cryptography, the supply chain, and web and process hardening — and bring the advanced-engineering month together in one project.</p>
+<h1>Week 44: The security of your program</h1>
+<p>Your program works for all who use it as you meant. This week is about those who do not. You write a list of what somebody could want and how they would get there, make texts stay texts, take files and links without believing them, know where a secret leaks and what to do in the first hour, and look into the code of others before you install it. In the project you repair a returns desk until it refuses 75 attacks, and lets down no honest customer.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=44">Start this week in the app</a></p>
-<section><h2>Day 1: Injection, paths and requests</h2><p>User input never reaches a dangerous place.</p><ul><li>Command injection</li><li>Path traversal</li><li>SSRF</li></ul></section>
-<section><h2>Day 2: Parsing data safely</h2><p>Data never turns into code.</p><ul><li>eval and pickle</li><li>YAML and XML</li><li>Archives</li></ul></section>
-<section><h2>Day 3: Secrets and cryptography</h2><p>Secrets that don’t leak and crypto you don’t invent.</p><ul><li>Secure randomness</li><li>Passwords</li><li>Encryption and keys</li></ul></section>
-<section><h2>Day 4: The supply chain</h2><p>The libraries you use are not a back door.</p><ul><li>Library risks</li><li>Scanning for vulnerabilities</li><li>SBOM and updates</li></ul></section>
-<section><h2>Day 5: Hardening the web and operations</h2><p>Layers of protection and an ongoing security process.</p><ul><li>Headers and limits</li><li>Secrets in logs</li><li>Threat model and process</li></ul></section>
-<section><h2>Day 6: Month 11 review and project</h2><p>Professional Python engineering: fast, clean, tested and secure.</p></section>
+<section><h2>Day 1: With the eyes of somebody who means harm</h2><p>You know what is worth protecting and where the doors are, give each danger an answer with a name and a date, read new code a second time with a single question, keep the rights at one place that a test guards, and let a doubt mean no.</p><ul><li>What is worth stealing, and where are the doors?</li><li>Four answers, and there is no fifth</li><li>Read the code twice</li><li>The rule stands at one place, and all ways go through it</li><li>If something breaks, the door stays closed</li></ul></section>
+<section><h2>Day 2: A text that becomes an order</h2><p>You know the single mistake behind six names to be afraid of, run another program with strange names without fear, know why reading alone may run code, keep the files in their folder, and let no template and no line in the log say what you did not say.</p><ul><li>One mistake with six names</li><li>Another program, and a name that begins with a dash</li><li>Bytes that build things</li><li>A name that leaves the folder</li><li>A template by somebody else, and a line in the log</li></ul></section>
+<section><h2>Day 3: A file and a link from outside</h2><p>You take a file from a stranger and your server does not fill up, you know what it really is, no small value like <code>NaN</code> turns you over, and you get a link without letting your server walk into your own network.</p><ul><li>Count while you read</li><li>Small outside, and giant inside</li><li>What is this file really?</li><li>A small value that turns everything over</li><li>A link that leads into your own house</li></ul></section>
+<section><h2>Day 4: A secret, and who sees it</h2><p>You find the ways on which a secret leaves that you never wrote anywhere, make codes that nobody guesses, keep a secret that has to be read again, send a link with little power, and know what to do in the first hour after a leak.</p><ul><li>A secret leaves where you do not look</li><li>Chance that can be guessed</li><li>A secret that you have to read again</li><li>A link that carries power</li><li>The first hour after a leak</li></ul></section>
+<section><h2>Day 5: Code that somebody else has written</h2><p>You look into a package before you install it, notice a name that almost fits, put in a lock and a week of patience, know which hole to repair today and which can wait, and see to it that one bad package gets only little.</p><ul><li>What comes in with a package?</li><li>A name that almost fits</li><li>A lock, and a week of patience</li><li>Which hole comes first?</li><li>How far does one bad package get?</li></ul></section>
+<section><h2>Day 6: Project: the door</h2><p>A program that an agent has written: all of it works, and tomorrow it goes online. You read it with the eyes of somebody who means harm, and repair it until it refuses 75 attacks and lets down not one honest customer. Then test yourself on the whole week.</p></section>
 <nav><a href="w43.html">Previous week</a> <a href="w45.html">Next week</a></nav>
 </main>
 </body>

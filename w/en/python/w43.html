@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 43: Testing in depth · Python for automation and the web</title>
-<meta name="description" content="Build tests that give real confidence, not a coverage number: a test-pyramid strategy and TDD, the right test double for each situation, property and mutation tests that find bugs you never imagined, testing external systems without calling them, and the health of the test suite itself.">
+<title>Week 43: Tests that find mistakes · Python for automation and the web</title>
+<meta name="description" content="Your tests are green, but would they notice a mistake? In this week you break the code on purpose to find out, write a rule that is true in every case and let the computer search for what breaks it, and use stand-ins that do not agree to everything. Then you hunt the test that is red only sometimes,">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w43.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w43.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w43.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w43.html">
-<meta property="og:title" content="Week 43: Testing in depth · Python for automation and the web">
-<meta property="og:description" content="Build tests that give real confidence, not a coverage number: a test-pyramid strategy and TDD, the right test double for each situation, property and mutation tests that find bugs you never imagined, testing external systems without calling them, and the health of the test suite itself.">
+<meta property="og:title" content="Week 43: Tests that find mistakes · Python for automation and the web">
+<meta property="og:description" content="Your tests are green, but would they notice a mistake? In this week you break the code on purpose to find out, write a rule that is true in every case and let the computer search for what breaks it, and use stand-ins that do not agree to everything. Then you hunt the test that is red only sometimes,">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w43.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w43.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 43: Testing in depth</h1>
-<p>Build tests that give real confidence, not a coverage number: a test-pyramid strategy and TDD, the right test double for each situation, property and mutation tests that find bugs you never imagined, testing external systems without calling them, and the health of the test suite itself.</p>
+<h1>Week 43: Tests that find mistakes</h1>
+<p>Your tests are green, but would they notice a mistake? In this week you break the code on purpose to find out, write a rule that is true in every case and let the computer search for what breaks it, and use stand-ins that do not agree to everything. Then you hunt the test that is red only sometimes, and turn an hour of tests into five minutes. In the project you do not write the program, but the net below it: 50 wrong versions pass in front of it, and we count what it has caught.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=43">Start this week in the app</a></p>
-<section><h2>Day 1: Testing strategy</h2><p>Many fast tests, a few slow ones.</p><ul><li>The test pyramid</li><li>TDD</li><li>Test isolation</li></ul></section>
-<section><h2>Day 2: Test doubles</h2><p>The right stand-in for each dependency.</p><ul><li>Kinds of doubles</li><li>unittest.mock and patch</li><li>Time and randomness</li></ul></section>
-<section><h2>Day 3: Properties and mutations</h2><p>Tests that find what you never imagined.</p><ul><li>Property-based testing</li><li>Hypothesis</li><li>Mutation testing</li></ul></section>
-<section><h2>Day 4: Testing external systems</h2><p>Test integrations without calling them.</p><ul><li>Fake HTTP</li><li>Recording real replies</li><li>Real databases and contracts</li></ul></section>
-<section><h2>Day 5: Test suite health</h2><p>Fast, organised and trustworthy tests.</p><ul><li>Coverage, properly</li><li>Organising pytest</li><li>Test data</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Tests that give you confidence to change anything.</p></section>
+<section><h2>Day 1: Would this test notice?</h2><p>You ask about each test: which mistake turns it red? You let a program make the mistakes and tell you which ones nobody noticed, sort the survivors, close a gap in the coverage and see what it shows, and tell a test that protects a promise from one that breaks for no reason.</p><ul><li>Which mistake turns this test red?</li><li>A program that makes the mistakes</li><li>Three kinds of survivors</li><li>One gap, and look what it shows</li><li>Red for no reason</li></ul></section>
+<section><h2>Day 2: A rule in place of three examples</h2><p>You can write a rule that is true in every case, make cases from the edges, shrink what breaks it, and compare your program with a simple model.</p><ul><li>A rule in place of three examples</li><li>Where do the cases come from?</li><li>Make the case small before you read it</li><li>Hypothesis: all three, ready-made</li><li>Whole stories next to a simple model</li></ul></section>
+<section><h2>Day 3: A stand-in that does not agree to everything</h2><p>You can choose a stand-in that knows the real names, check what is left and not what was called, record a real answer without secrets, break each arrow in three ways, and cut the power at each place.</p><ul><li>A stand-in that says yes to everything</li><li>Look at what is left, and not at what was called</li><li>A real answer on a tape</li><li>Break it on purpose: three faults</li><li>The power goes at each place</li></ul></section>
+<section><h2>Day 4: Red today, and green tomorrow</h2><p>You can work out what a flaky test costs, find the test that spoiled another one, try every possible order of two at the same moment, wait for a thing and not for a time, and set up a rule with a date.</p><ul><li>One in a hundred spoils everything</li><li>What the test before has left</li><li>Two at the same moment, in every order</li><li>Wait for the thing, and not for the time</li><li>A rule with a date</li></ul></section>
+<section><h2>Day 5: Five minutes, and not an hour</h2><p>You can put each case into the cheapest place that sees it, build once and copy, spread the tests and choose among them, write data that only says what matters, and use a golden file without being fooled by it.</p><ul><li>The cheapest place that sees the mistake</li><li>Build once, and copy for each test</li><li>Spread them, and choose</li><li>Only say what the test is about</li><li>A golden file that a person reads</li></ul></section>
+<section><h2>Day 6: Project: the net</h2><p>This time you do not write the program, but its tests. Then 50 wrong versions of it come, and we see how many you notice. And two other programs that are right, and we see whether you stay green. Then test yourself on the whole week.</p></section>
 <nav><a href="w42.html">Previous week</a> <a href="w44.html">Next week</a></nav>
 </main>
 </body>
