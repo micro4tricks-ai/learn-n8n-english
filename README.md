@@ -73,17 +73,17 @@ Every week has five study days (explanation → hands-on practice → words/term
 <table>
   <tr><th align="left">Per journey</th><th align="right">⚙️ n8n</th><th align="right">🐍 Python</th><th align="right">🟨 JavaScript</th><th align="right">📘 English</th></tr>
   <tr><td>Weeks / days</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td></tr>
-  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,040</td><td align="right">840</td><td align="right">1,200</td></tr>
-  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">810</td><td align="right">562</td><td align="right">—</td></tr>
-  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,280</td><td align="right">1,080</td><td align="right">1,440</td></tr>
-  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">1,680 + 1,729</td><td align="right">780 + 1,155</td><td align="right">2,160 + 2,016</td></tr>
-  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,574</td><td align="right">1,543</td><td align="right">1,922</td></tr>
+  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,080</td><td align="right">840</td><td align="right">1,200</td></tr>
+  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">871</td><td align="right">562</td><td align="right">—</td></tr>
+  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,320</td><td align="right">1,080</td><td align="right">1,440</td></tr>
+  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">1,800 + 1,803</td><td align="right">780 + 1,155</td><td align="right">2,160 + 2,016</td></tr>
+  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,594</td><td align="right">1,543</td><td align="right">1,922</td></tr>
   <tr><td>Weekly projects</td><td align="right">48</td><td align="right">48</td><td align="right">48</td><td align="right">48</td></tr>
   <tr><td>Monthly exams + final exam</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td></tr>
   <tr><td>Free library resources (with filters)</td><td align="right">301</td><td align="right">117</td><td align="right">123</td><td align="right">290</td></tr>
 </table>
 
-Counted on December 31, 2026. Each weekly test draws 12 or 15 questions from its bank, so another try brings new questions.
+Counted on January 1, 2027. Each weekly test draws 12 or 15 questions from its bank, so another try brings new questions.
 
 Content is written from the topics of a large reference shelf of programming books, never copied from them: every example is original, and every link points to free or official resources.
 
@@ -350,7 +350,7 @@ Suggestions, corrections and new free resources are welcome.
 
 ## Privacy
 
-No ads and no tracking cookies. Without an account, everything you do stays in your own browser's `localStorage`. If you choose to sign in, your email address, your journey progress, your test attempts and your review, mistakes, lab and prompts data are stored in the project's Supabase database, where row-level security lets only your account read them. Signing out keeps your progress on the device.
+No ads and no tracking cookies. Without an account, everything you do stays in your own browser's `localStorage`. If you choose to sign in, your email address, your journey progress, your test attempts, your review, mistakes, lab and prompts data, your favourites, your speaking and Workplace English results, your project links, and the lessons and library items you marked as done are stored in the project's Supabase database, where row-level security lets only your account read them; the project owner, as database administrator, can read them too. Signing out keeps your progress on the device.
 
 A few features talk to other services only when you use them: speaking practice uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground downloads its engine from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies) is **on** while a site code is set in `assets/js/config.js`; the «useful / not useful» buttons add an anonymous count. Fonts and the counter script are served by the site itself. You can delete your account and its data from «My account». Full text: [privacy page](https://micro4tricks-ai.github.io/learn-n8n-english/privacy.html).
 

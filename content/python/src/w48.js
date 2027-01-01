@@ -10,7 +10,7 @@ const Q = (q, o, a, why) => ({ q, o: o.map(x => B(x[0], x[1])), a, why });
 module.exports = {
   level: B('خبير', 'Expert'),
   title: B('مشروع الخبير النهائي', 'The expert capstone project'),
-  goal: B('تجمع 12 شهر Python في مشروع واحد على مستوى خبير: نظام حقيقي (AI + أتمتة + API + بيانات) من تعريف المشكلة إلى التشغيل — مصمم بقرارات مكتوبة، ومبني على شرائح، ومختبَر ومراقَب وآمن، ومُسلَّم بتوثيق، ومعروض كقصة نجاح — مع خطة سنتك القادمة.',
+  goal: B('تجمع 12 شهراً من Python في مشروع واحد على مستوى خبير: نظام حقيقي (AI + أتمتة + API + بيانات) من تعريف المشكلة إلى التشغيل — مصمم بقرارات مكتوبة، ومبني على شرائح، ومختبَر ومراقَب وآمن، ومُسلَّم بتوثيق، ومعروض كقصة نجاح — مع خطة سنتك القادمة.',
           'Bring 12 months of Python together in one expert-level project: a real system (AI + automation + API + data) from problem statement to operation — designed with written decisions, built in slices, tested, monitored and secure, handed over with documentation, and presented as a success story — with a plan for your next year.'),
   days: [
     { title: B('الاختيار والتصميم', 'Choosing and designing'),
