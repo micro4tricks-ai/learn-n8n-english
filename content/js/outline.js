@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'js',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2],
+ full: [1, 2, 3],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات جافاسكريبت', en: 'JavaScript basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الكائنات والدوال والبيانات', en: 'Objects, functions and data' } },
@@ -21,7 +21,7 @@ JOURNEY.outline({
  weeks: [
   { ar: 'البداية: أول برنامج، والأسماء، والأرقام والنصوص', en: 'Getting started: your first program, names, numbers and text' },
   { ar: 'نصوص نظيفة ومال صحيح: النصوص والأرقام والأسئلة', en: 'Clean text and correct money: strings, numbers and questions' },
-  { ar: 'الشروط والتكرار', en: 'Conditions and loops' },
+  { ar: 'البرنامج يقرر ويكرر: الشروط والحلقات', en: 'The program decides and repeats: conditions and loops' },
   { ar: 'المصفوفات ومشروع الشهر', en: 'Arrays and the month project' },
   { ar: 'الكائنات وJSON', en: 'Objects and JSON' },
   { ar: 'الدوال والنطاق والـ Closures', en: 'Functions, scope and closures' },

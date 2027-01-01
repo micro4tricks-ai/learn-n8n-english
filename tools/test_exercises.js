@@ -32,8 +32,10 @@ const uses = (re, code, x) => re.test(code || '') || re.test((x.check || {}).tes
 const needsLibs = (code, x) => uses(LIBS, code, x) || uses(WEB, code, x) || uses(DATA, code, x) || uses(/^import .*\bpytest\b/m, '', x);
 const missingLibs = (code, x) => (!HAVE_LIBS && uses(LIBS, code, x)) || (!HAVE_DATA && uses(DATA, code, x)) || (!HAVE_WEB && (uses(WEB, code, x) || uses(/^import .*\bpytest\b/m, '', x)));
 
-const runJs = (code, x) => vm.runInNewContext(X.jsSource() + 'run(job)',
+// a loop without an end is stopped, as on the page (five seconds there): it counts as an answer that does not pass
+const runJs = (code, x) => { try { return vm.runInNewContext(X.jsSource() + 'run(job)',
   { job: { code, test: x.check.test || '', input: x.input || null }, setTimeout, clearTimeout, performance, URL, URLSearchParams, Request, Response, Headers, TextEncoder, TextDecoder, structuredClone }, { timeout: 3000 });
+  } catch(e){ if(e.code !== 'ERR_SCRIPT_EXECUTION_TIMEOUT') throw e; return { ok: false, out: '', error: 'stopped: the code did not end' }; } };
 function runPy(code, x){
   const mark = '__done__';
   const cwd = fs.mkdtempSync(path.join(require('os').tmpdir(), 'pydrill-'));   // drills on files write here, never in the repo
