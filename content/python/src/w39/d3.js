@@ -313,8 +313,9 @@ CHOICE: dict[str, Any] = {"type": "object", "additionalProperties": False, "requ
 
 
 def paper(**parts: str) -> str:
-    """Everything the judge needs, each part under its own name: paper(facts=…, message=…, answer=…)"""
-    return "\\n\\n".join(f"<{name}>\\n{re.sub(r'</?(?:' + '|'.join(parts) + ')>', '', text).strip()}\\n</{name}>" for name, text in parts.items())
+    """Everything the judge needs, each part under its own name: paper(facts=…, message=…, answer=…). Who writes </answer> into an answer
+    does not get out of it: each < becomes &lt;. To delete such words would not be enough, as <</answer>/answer> becomes one again."""
+    return "\\n\\n".join(f"<{name}>\\n{text.strip().replace('<', '&lt;')}\\n</{name}>" for name, text in parts.items())
 
 
 def verdict(answer: str, stop: str = "end_turn") -> bool | None:
