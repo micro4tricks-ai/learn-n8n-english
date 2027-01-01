@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -56,7 +56,7 @@ JOURNEY.outline({
   { ar: 'FastAPI المتقدم', en: 'Advanced FastAPI' },
   { ar: 'تكاملات Google وSlack وTelegram ومشروع الشهر', en: 'Google, Slack and Telegram, and the project of the month' },
   { ar: 'اسأل مستنداتك: المعنى والبحث وRAG', en: 'Ask your documents: meaning, search and RAG' },
-  { ar: 'وكلاء بالأدوات مع Claude API', en: 'Agents with tools on the Claude API' },
+  { ar: 'الوكلاء (agents): الحلقة والباب والسجل', en: 'Agents: the loop, the door and the journal' },
   { ar: 'تقييم واختبار تطبيقات الـ LLM', en: 'Evaluating and testing LLM apps' },
   { ar: 'خوادم MCP بعمق ومشروع الشهر', en: 'MCP servers in depth and the month project' },
   { ar: 'الأداء والـ Profiling', en: 'Performance and profiling' },
