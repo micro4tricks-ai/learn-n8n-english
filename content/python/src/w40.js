@@ -141,7 +141,7 @@ module.exports = {
         B('أضف لوج JSON لكل استدعاء دون PII.', 'Add a JSON log line per call without PII.')
       ],
       words: [
-        W('contract test', 'اختبار العقد بين السيرفر والـ clients', 'a test that the interface clients rely on is unchanged', 'The contract test caught a renamed tool.'),
+        W('schema test', 'اختبار أن شكل الأدوات لم يتغيّر', 'a test that the shape of the tools has not changed', 'The schema test caught a renamed tool.'),
         W('snapshot test', 'اختبار مقارنة بنسخة محفوظة', 'a test comparing output with a saved copy', 'Update the snapshot test on purpose only.'),
         W('breaking change', 'تغيير يعطّل الـ clients', 'a change that breaks existing clients', 'A new required parameter is a breaking change.'),
         W('in-process client', 'client في نفس العملية للاختبار', 'a test client running in the same process', 'An in-process client calls tools/list in tests.'),

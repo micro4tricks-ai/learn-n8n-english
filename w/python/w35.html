@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 35: FastAPI المتقدم: المصادقة والمهام الخلفية والـ WebSockets · بايثون للأتمتة والويب</title>
-<meta name="description" content="تبني API بمستوى إنتاجي: هيكل نظيف بـ Depends والإعدادات، ومصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، ومهام خلفية وطوابير، وتحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.">
+<title>الأسبوع 35: FastAPI المتقدم · بايثون للأتمتة والويب</title>
+<meta name="description" content="تبني خدمة يعتمد عليها غيرك: كل طلب له صاحب يرى ما هو له فقط، والعمل الطويل ينتظر في الخلف ولا يضيع، والشاشة تعرف الخبر في لحظته، وتعرف بعد شهر من فعل ماذا. ثم تشغّل منها نسختين معاً وتحاول كسرها.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w35.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
-<meta property="og:title" content="الأسبوع 35: FastAPI المتقدم: المصادقة والمهام الخلفية والـ WebSockets · بايثون للأتمتة والويب">
-<meta property="og:description" content="تبني API بمستوى إنتاجي: هيكل نظيف بـ Depends والإعدادات، ومصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، ومهام خلفية وطوابير، وتحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.">
+<meta property="og:title" content="الأسبوع 35: FastAPI المتقدم · بايثون للأتمتة والويب">
+<meta property="og:description" content="تبني خدمة يعتمد عليها غيرك: كل طلب له صاحب يرى ما هو له فقط، والعمل الطويل ينتظر في الخلف ولا يضيع، والشاشة تعرف الخبر في لحظته، وتعرف بعد شهر من فعل ماذا. ثم تشغّل منها نسختين معاً وتحاول كسرها.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w35.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">بايثون للأتمتة والويب</a> · <a href="../../w/en/python/w35.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 35: FastAPI المتقدم: المصادقة والمهام الخلفية والـ WebSockets</h1>
-<p>تبني API بمستوى إنتاجي: هيكل نظيف بـ Depends والإعدادات، ومصادقة آمنة (API keys وJWT وكلمات سر مشفّرة)، ومهام خلفية وطوابير، وتحديثات لحظية بـ WebSockets وSSE، وmiddleware واختبارات.</p>
+<h1>الأسبوع 35: FastAPI المتقدم</h1>
+<p>تبني خدمة يعتمد عليها غيرك: كل طلب له صاحب يرى ما هو له فقط، والعمل الطويل ينتظر في الخلف ولا يضيع، والشاشة تعرف الخبر في لحظته، وتعرف بعد شهر من فعل ماذا. ثم تشغّل منها نسختين معاً وتحاول كسرها.</p>
 <p><a class="link-btn" href="../../python.html#journey?w=35">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الهيكل والإعدادات</h2><p>تنظّم API كبيراً بحيث يبقى سهل الفهم والاختبار.</p><ul><li>Depends للمشترك</li><li>الإعدادات بـ pydantic-settings</li><li>routers بالمجال</li></ul></section>
-<section><h2>اليوم 2: المصادقة الآمنة</h2><p>تحمي الـ API دون أن تخترع تشفيراً بنفسك.</p><ul><li>تشفير كلمات السر</li><li>JWT من الداخل</li><li>access وrefresh</li></ul></section>
-<section><h2>اليوم 3: المهام الخلفية والطوابير</h2><p>ترد بسرعة وتجعل العمل الثقيل يكتمل لاحقاً بأمان.</p><ul><li>BackgroundTasks للصغير</li><li>طابور مهام</li><li>حالة المهمة</li></ul></section>
-<section><h2>اليوم 4: التحديثات اللحظية</h2><p>ترسل تحديثات فورية إلى المتصفح أو لوحة تحكم.</p><ul><li>WebSocket</li><li>مدير الاتصالات</li><li>SSE للاتجاه الواحد</li></ul></section>
-<section><h2>اليوم 5: جاهز للإنتاج</h2><p>API آمن ومراقَب ومختبر.</p><ul><li>middleware</li><li>أخطاء موحّدة</li><li>اختبارات الـ API</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>API احترافي بمصادقة وطوابير وتحديثات لحظية.</p></section>
+<section><h2>اليوم 1: تطبيق كبير وواضح</h2><p>تفصل العمل عن الويب، وتفحص الإعدادات قبل أن يبدأ الخادم، وتعرف ماذا يعيش مع التطبيق وماذا مع الطلب، وتعيد كل خطأ بشكل واحد، وتختبر قاعدة «لا رسائل في الليل» عند الظهر.</p><ul><li>العمل بعيداً عن الباب</li><li>الإعدادات: كل الأخطاء دفعة واحدة</li><li>ما يعيش مع التطبيق، وما يعيش مع الطلب</li><li>مكان واحد يعرف رموز HTTP</li><li>الساعة ضيف، والبريد ضيف</li></ul></section>
+<section><h2>اليوم 2: من أنت، وماذا يحق لك؟</h2><p>تحفظ كلمة السر بحيث لا ينفع من يسرقها، وتعطي تصريحاً قصيراً وآخر طويلاً يُستعمل مرة، وتكشف السرقة حين يعود المستعمل، وتجعل طرد غيرك كأنه غير موجود.</p><ul><li>كلمة السر لا تُحفظ</li><li>تصريح قصير يقرؤه الجميع</li><li>تصريح طويل يُستعمل مرة واحدة</li><li>ليس لك، إذن ليس هنا</li><li>في المتصفح: كوكي، ومن أين جاء الطلب</li></ul></section>
+<section><h2>اليوم 3: أجب الآن، واعمل بعد قليل</h2><p>تجيب المتجر في لحظة وتطبع ملصقه بعدها، ولا تضيع وظيفة إن انقطعت الكهرباء، ولا تُعمل مرتين لأن عاملين سألا معاً، وتعرف متى تتوقف عن المحاولة، وتستقبل رسائل السيارات ولو جاءت مرتين.</p><ul><li>بعد الجواب: أسهل أداة، وما تضيّعه</li><li>الوعد والعمل في معاملة واحدة</li><li>عاملان، ووظيفة واحدة</li><li>لاحقاً، ثم أبعد، ثم إنسان</li><li>باب للآلات: مفتاح لكل سيارة</li></ul></section>
+<section><h2>اليوم 4: الصفحة تعرف وحدها</h2><p>تختار بين السؤال المتكرر وSSE وWebSocket من سؤال واحد: من يتكلم؟ وتكتب بثاً لا يضيع فيه خبر بعد انقطاع، وغرفة لا يوقفها هاتف بطيء، وتعرف لماذا ينكسر هذا كله حين يصير الخادم اثنين.</p><ul><li>كم يكلف السؤال المتكرر؟</li><li>SSE: جواب لا ينتهي</li><li>WebSocket: الطرفان يتكلمان</li><li>غرفة فيها مستمع بطيء</li><li>خادمان، وخادم وسيط أمامهما</li></ul></section>
+<section><h2>اليوم 5: حول كل طلب</h2><p>تعطي كل طلب رقماً تجد به قصته كلها، وتعرف من زارك ولو كذب، وتكتب من فعل ماذا وكيف انتهى، وتغيّر واجهتك فلا ينكسر شيء عند أحد.</p><ul><li>طبقات حول دالتك</li><li>رقم لكل طلب</li><li>من زارك فعلاً؟</li><li>من فعل ماذا، وكيف انتهى؟</li><li>غيّر، ولا ينكسر شيء عند أحد</li></ul></section>
+<section><h2>اليوم 6: مشروع: مكتب التوصيل</h2><p>تجمع أدوات الأسبوع في تطبيق يعمل فيه كثيرون في اللحظة نفسها: خادمان وعاملان وثلاث سيارات على قاعدة واحدة. ثم يعيش عشر تجارب من المتاعب: زر ضُغط عشر مرات، وعامل مات في المنتصف، وطابعة مريضة، وهاتف دخل نفقاً. ثم تختبر نفسك في الأسبوع كله.</p></section>
 <nav><a href="w34.html">الأسبوع السابق</a> <a href="w36.html">الأسبوع التالي</a></nav>
 </main>
 </body>

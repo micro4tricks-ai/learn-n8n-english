@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 34: Scraping at scale, and its ethics · Python for automation and the web</title>
-<meta name="description" content="Collect data from thousands of pages responsibly: respect the law, the rules and the server, crawl politely with an organised queue, parse reliably and detect when the site changes, and store and recrawl smartly.">
+<title>Week 34: Collecting data at scale · Python for automation and the web</title>
+<meta name="description" content="You collect thousands of pages from many sites, with good manners: each site at its own speed, each page once, nothing lost when the power fails, and you know on the same night that a site has a new look. And before all of that you ask: do I need them, and may I?">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w34.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w34.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w34.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w34.html">
-<meta property="og:title" content="Week 34: Scraping at scale, and its ethics · Python for automation and the web">
-<meta property="og:description" content="Collect data from thousands of pages responsibly: respect the law, the rules and the server, crawl politely with an organised queue, parse reliably and detect when the site changes, and store and recrawl smartly.">
+<meta property="og:title" content="Week 34: Collecting data at scale · Python for automation and the web">
+<meta property="og:description" content="You collect thousands of pages from many sites, with good manners: each site at its own speed, each page once, nothing lost when the power fails, and you know on the same night that a site has a new look. And before all of that you ask: do I need them, and may I?">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w34.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w34.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 34: Scraping at scale, and its ethics</h1>
-<p>Collect data from thousands of pages responsibly: respect the law, the rules and the server, crawl politely with an organised queue, parse reliably and detect when the site changes, and store and recrawl smartly.</p>
+<h1>Week 34: Collecting data at scale</h1>
+<p>You collect thousands of pages from many sites, with good manners: each site at its own speed, each page once, nothing lost when the power fails, and you know on the same night that a site has a new look. And before all of that you ask: do I need them, and may I?</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=34">Start this week in the app</a></p>
-<section><h2>Day 1: Law and ethics first</h2><p>Know when scraping is allowed and how to do it responsibly.</p><ul><li>Questions before starting</li><li>robots.txt in code</li><li>Identify yourself</li></ul></section>
-<section><h2>Day 2: Polite crawling</h2><p>Fetch thousands of pages without straining the server or getting blocked.</p><ul><li>A limit per domain</li><li>Conditional requests</li><li>Signs you went too far</li></ul></section>
-<section><h2>Day 3: Crawler architecture</h2><p>Organise a crawl of thousands of links without repeats or wandering.</p><ul><li>The URL frontier</li><li>Normalising URLs</li><li>Sitemaps and Scrapy</li></ul></section>
-<section><h2>Day 4: Robust parsing and change detection</h2><p>Stop the parser from quietly producing wrong data when the site changes.</p><ul><li>Validate the items</li><li>The parse rate</li><li>Detecting change</li></ul></section>
-<section><h2>Day 5: Storage and recrawling</h2><p>Store properly and recrawl only what changed.</p><ul><li>Store the raw HTML</li><li>Scheduling recrawls</li><li>Exporting and delivering</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Large, responsible, reliable data collection.</p></section>
+<section><h2>Day 1: Thousands of pages: what do they cost, and may I?</h2><p>You work out the time and the size of a crawl before the first request, know which rules of <code>robots.txt</code> are for you, say who you are, take facts and leave the data of people, and look for a shorter way in than the pages.</p><ul><li>Work it out before you begin</li><li>Which part is for me, and which rule?</li><li>Who are you?</li><li>What do you take from a page?</li><li>A shorter way than the pages</li></ul></section>
+<section><h2>Day 2: Fast with all of them, and gentle with each</h2><p>You visit many shops at the same time, and go no faster at any of them: a lane for each site, a bucket that gives out the turns, slowing down when you are asked to, and the question “has it changed?” in place of a second download.</p><ul><li>A lane for each site</li><li>The bucket: whose turn is it now?</li><li>When the site says: not so fast</li><li>“Has it changed?” in place of “send it”</li><li>What a single request costs</li></ul></section>
+<section><h2>Day 3: What is left to visit: a list that forgets nothing and repeats nothing</h2><p>You walk through a whole site and visit each page once, however its address is written. You do not get lost in pages without an end, and after a power cut you go on from where you were.</p><ul><li>Two lists: what is left, and what I have seen</li><li>One page, and eight addresses</li><li>Sites without an end</li><li>Two ways to the same page</li><li>The list in a file</li></ul></section>
+<section><h2>Day 4: Read thousands of pages, and know when you are wrong</h2><p>You add a new shop with five lines of description and no new code, read each field on its own, learn on the same night that a site has a new look, and repair the reading in the morning without a single request.</p><ul><li>A shop is a description, and no code</li><li>Each field on its own, with a reason</li><li>What was written for machines</li><li>The share of what was read</li><li>Save the page, and repair in the morning</li></ul></section>
+<section><h2>Day 5: What do you keep, and when do you come back?</h2><p>You keep the history of each price without repeating rows, come back to a page that moves each day and to a quiet one each week, say “gone” only with proof, and send a report in the morning that somebody reads.</p><ul><li>The thing, and what you saw of it</li><li>What counts as a change?</li><li>When do you come back to a page?</li><li>Is it gone, or have we not seen it?</li><li>Scrapy: all of this, ready to use</li></ul></section>
+<section><h2>Day 6: Project: the price watch</h2><p>You put the tools of the week together into one program that visits three shops each night. Then it lives through nine nights of trouble: a power cut, a shop with a new look, a tired shop, and products that vanish. Each morning your book tells the truth, and no shop has a complaint about you. Then test yourself on the whole week.</p></section>
 <nav><a href="w33.html">Previous week</a> <a href="w35.html">Next week</a></nav>
 </main>
 </body>

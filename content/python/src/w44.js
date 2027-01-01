@@ -110,7 +110,7 @@ module.exports = {
         W('argon2', 'أفضل خوارزمية لتخزين كلمات السر', 'a modern password-hashing algorithm', 'Hash passwords with argon2.'),
         W('fernet', 'تشفير متماثل جاهز وآمن', 'a ready authenticated symmetric encryption', 'Encrypt stored tokens with Fernet.'),
         W('secret manager', 'خزنة أسرار', 'a service storing secrets securely', 'Keys live in the secret manager.'),
-        W('key rotation', 'تغيير المفاتيح دوريًا', 'replacing keys periodically', 'Key rotation runs every six months.')
+        W('re-encryption', 'إعادة التشفير بمفتاح جديد', 'encrypting stored data again with a new key', 'Re-encryption runs after each new key.')
       ],
       read: [{ t: 'OWASP Cheat Sheet: Password Storage', url: 'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html', what: B('اقرأ Argon2id والـ work factor.', 'Read Argon2id and the work factor.') }],
       challenge: B('أمّن أسرار خدمة المتجر: توكنات بـ secrets، ومقارنات بـ compare_digest، وكلمات سر بـ argon2، وتوكنات العملاء في القاعدة مشفرة بـ Fernet والمفتاح من secret manager أو env، وسكربت rotation يعيد تشفير الصفوف — مع اختبارات.', 'Secure the shop service’s secrets: tokens with secrets, comparisons with compare_digest, passwords with argon2, client tokens in the database encrypted with Fernet and the key from a secret manager or env, and a rotation script re-encrypting rows — with tests.'),

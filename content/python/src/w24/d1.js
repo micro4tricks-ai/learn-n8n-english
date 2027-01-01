@@ -1,5 +1,5 @@
 // Python week 24, day 1 — a Python program in Docker: image and container, a Dockerfile line by line, layers, settings that stop a bad start, and a container that stops well.
-// Checked 2026-12-30 with Docker 29.10.1 (Docker Desktop on Windows) and python:3.14-slim: all sizes, times and exit codes were measured on the project of day 6.
+// Checked 2026-12-30 with Docker 29.10.1 (Docker Desktop on Windows) and python:3.14-slim: all sizes, times and exit codes were measured on the project of day 6. The stop of the worker was measured again on 2027-01-01, with the list in place of an Event.
 const { B, L, P, C, W, D, Q, T, O, R } = require('../lib');
 module.exports = {
   title: B('برنامجك في صندوق: Docker', 'Your program in a box: Docker'),
@@ -105,25 +105,27 @@ except SystemExit as stop:
     print(stop)`,
       B('كتبت المفتاح في `ENV` داخل Dockerfile. يظهر لكل من يكتب `docker history` أو `docker inspect`.', 'You wrote the key as `ENV` into the Dockerfile. It shows for everybody who types `docker history` or `docker inspect`.'), { run: 1 }),
     L(B('كيف تتوقف؟ وماذا يقول رقم الخروج؟', 'How does it stop, and what does the exit code say?'),
-      B('كل نشر جديد يوقف الحاوية القديمة. `docker stop` يرسل إشارة `SIGTERM` معناها «أنهِ ما في يدك». وينتظر قليلاً، ثم **يقتلها**.\n\nوخطآن يحولان الإيقاف الهادئ إلى قتل:\n\n**1. `CMD` بلا أقواس، أو عبر `sh`.** فتصل الإشارة إلى `sh`، لا إلى برنامجك. جربناه على العامل نفسه:\n\n- `["python", "-m", "app.worker"]`: توقف في 1.3 ثانية، وكتب `stopped`.\n- `sh -c "python -m app.worker; true"`: لم يكتب شيئاً، وقُتل، ورقم الخروج **137**.\n\n**2. برنامج لا يسمع الإشارة.** `while True: time.sleep(60)` لا يعرف أنك تريد إيقافه. في المثال `Event`: الإشارة تضبطه، و`stop.wait(60)` ينتظر دقيقة **أو** إلى أن يُضبط.\n\nو`uvicorn` يسمع الإشارة وحده.\n\nواقرأ رقم الخروج في `docker ps -a`:\n\n- `0`: انتهى بخير.\n- `1`: خطأ في بايثون. اقرأ `docker logs`.\n- `137`: قُتل (128 + 9). إما لم يتوقف في وقته، وإما انتهت الذاكرة.\n- `143`: أوقفته `SIGTERM` (128 + 15) ولم يعالجها.\n\nوالقتل خطير على من يكتب ملفاً في تلك اللحظة. لذلك يكتب برنامجك خطوات تصلح أن تُعاد، كما في الأسبوع 20.',
-        'Each new release stops the old container. `docker stop` sends the signal `SIGTERM`, which means “finish what is in your hands”. It waits for a short time, and then **kills it**.\n\nTwo mistakes turn a quiet stop into a kill:\n\n**1. A `CMD` without brackets, or through `sh`.** The signal then arrives at `sh`, and not at your program. We tried it with the same worker:\n\n- `["python", "-m", "app.worker"]`: it stopped in 1.3 seconds, and wrote `stopped`.\n- `sh -c "python -m app.worker; true"`: it wrote nothing, it was killed, and the exit code was **137**.\n\n**2. A program that does not listen.** `while True: time.sleep(60)` does not know that you want it to stop. The example has an `Event`: the signal sets it, and `stop.wait(60)` waits for a minute **or** until it is set.\n\n`uvicorn` listens to the signal by itself.\n\nRead the exit code in `docker ps -a`:\n\n- `0`: it ended well.\n- `1`: an error in Python. Read `docker logs`.\n- `137`: it was killed (128 + 9). Either it did not stop in time, or the memory ran out.\n- `143`: `SIGTERM` ended it (128 + 15), and it did not handle it.\n\nA kill is dangerous for a program that is writing a file at that moment. So it works in steps that can be done again, as in week 20.'),
+      B('كل نشر جديد يوقف الحاوية القديمة. `docker stop` يرسل إشارة `SIGTERM` معناها «أنهِ ما في يدك». وينتظر قليلاً، ثم **يقتلها**.\n\nوخطآن يحولان الإيقاف الهادئ إلى قتل:\n\n**1. `CMD` بلا أقواس، أو عبر `sh`.** فتصل الإشارة إلى `sh`، لا إلى برنامجك. جربناه على العامل نفسه:\n\n- `["python", "-m", "app.worker"]`: توقف في نحو ثانية، وكتب `stopped`.\n- `sh -c "python -m app.worker; true"`: لم يكتب شيئاً، وقُتل، ورقم الخروج **137**.\n\n**2. برنامج لا يسمع الإشارة.** `while True: time.sleep(60)` لا يعرف أنك تريد إيقافه. في المثال قائمة اسمها `stop`: تضيف الإشارة رقمها إليها فقط، وينظر البرنامج إليها كل نصف ثانية. ولا تفعل في معالج الإشارة أكثر من ذلك: يحذّر توثيق بايثون من الأقفال هناك، فقد يعلق البرنامج، وفي داخل `threading.Event` قفل.\n\nو`uvicorn` يسمع الإشارة وحده.\n\nواقرأ رقم الخروج في `docker ps -a`:\n\n- `0`: انتهى بخير.\n- `1`: خطأ في بايثون. اقرأ `docker logs`.\n- `137`: قُتل (128 + 9). إما لم يتوقف في وقته، وإما انتهت الذاكرة.\n- `143`: أوقفته `SIGTERM` (128 + 15) ولم يعالجها.\n\nوالقتل خطير على من يكتب ملفاً في تلك اللحظة. لذلك يكتب برنامجك خطوات تصلح أن تُعاد، كما في الأسبوع 20.',
+        'Each new release stops the old container. `docker stop` sends the signal `SIGTERM`, which means “finish what is in your hands”. It waits for a short time, and then **kills it**.\n\nTwo mistakes turn a quiet stop into a kill:\n\n**1. A `CMD` without brackets, or through `sh`.** The signal then arrives at `sh`, and not at your program. We tried it with the same worker:\n\n- `["python", "-m", "app.worker"]`: it stopped in about a second, and wrote `stopped`.\n- `sh -c "python -m app.worker; true"`: it wrote nothing, it was killed, and the exit code was **137**.\n\n**2. A program that does not listen.** `while True: time.sleep(60)` does not know that you want it to stop. The example has a list with the name `stop`: the signal only adds its number there, and the program looks at it each half second. Do no more than that where the signal arrives: the documentation of Python warns of locks there, as the program might hang, and a `threading.Event` has a lock inside.\n\n`uvicorn` listens to the signal by itself.\n\nRead the exit code in `docker ps -a`:\n\n- `0`: it ended well.\n- `1`: an error in Python. Read `docker logs`.\n- `137`: it was killed (128 + 9). Either it did not stop in time, or the memory ran out.\n- `143`: `SIGTERM` ended it (128 + 15), and it did not handle it.\n\nA kill is dangerous for a program that is writing a file at that moment. So it works in steps that can be done again, as in week 20.'),
       `# worker.py: works each minute, and stops within a moment
 import logging
 import signal
-import threading
+import time
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-stop = threading.Event()
+stop = []                                               # a signal only adds its number here
 for name in (signal.SIGTERM, signal.SIGINT):            # docker stop, and Ctrl+C
-    signal.signal(name, lambda *_: stop.set())
+    signal.signal(name, lambda number, _: stop.append(number))
 
 logging.info("started")
-while not stop.is_set():
+while not stop:
     try:
         logging.info("one round of work")
     except Exception:
         logging.exception("this round failed; the next one comes in a minute")
-    stop.wait(60)                                       # a minute, or until somebody stops us
+    next_round = time.monotonic() + 60
+    while not stop and time.monotonic() < next_round:   # a minute, or until somebody stops us
+        time.sleep(0.5)
 logging.info("stopped")`,
       B('أضفت `--timeout 300` لأن الحاوية «تتأخر في التوقف». هي لا تسمع أصلاً، والآن تنتظر خمس دقائق ثم تُقتل.', 'You added `--timeout 300`, because the container “is slow to stop”. It does not listen at all, and now you wait for five minutes before it is killed.'))
   ],
