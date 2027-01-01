@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 7: دوال المصفوفات: map وfilter وreduce · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تحوّل البيانات وتفلترها وتلخّصها بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطها في سلاسل مقروءة، وتعرف متى تستخدم Set وMap — الكود نفسه الذي ستكتبه في Code node كل يوم.">
+<title>الأسبوع 7: القوائم بعمق: من البيانات إلى الجواب · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تسأل القائمة كما يسأل الناس: أبقِ هذا، وحوّل ذاك، وكم المجموع لكل مدينة؟ تكتب filter وmap وreduce مكان أكثر حلقاتك، وتجعل البحث سريعاً بـMap وSet، وتجمّع دون أن تعد رقماً مرتين، وتصل قائمتين وتعرض ما لم يتطابق. والمشروع تقرير شهر كامل من ملف فيه أخطاء، أرقامه تفحص نفسها، ويعمل بسرعة مع عشرين ألف طلب">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w07.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
-<meta property="og:title" content="الأسبوع 7: دوال المصفوفات: map وfilter وreduce · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تحوّل البيانات وتفلترها وتلخّصها بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطها في سلاسل مقروءة، وتعرف متى تستخدم Set وMap — الكود نفسه الذي ستكتبه في Code node كل يوم.">
+<meta property="og:title" content="الأسبوع 7: القوائم بعمق: من البيانات إلى الجواب · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تسأل القائمة كما يسأل الناس: أبقِ هذا، وحوّل ذاك، وكم المجموع لكل مدينة؟ تكتب filter وmap وreduce مكان أكثر حلقاتك، وتجعل البحث سريعاً بـMap وSet، وتجمّع دون أن تعد رقماً مرتين، وتصل قائمتين وتعرض ما لم يتطابق. والمشروع تقرير شهر كامل من ملف فيه أخطاء، أرقامه تفحص نفسها، ويعمل بسرعة مع عشرين ألف طلب">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w07.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w07.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 7: دوال المصفوفات: map وfilter وreduce</h1>
-<p>تحوّل البيانات وتفلترها وتلخّصها بـ map وfilter وreduce وfind وsome وevery وflatMap، وتربطها في سلاسل مقروءة، وتعرف متى تستخدم Set وMap — الكود نفسه الذي ستكتبه في Code node كل يوم.</p>
+<h1>الأسبوع 7: القوائم بعمق: من البيانات إلى الجواب</h1>
+<p>تسأل القائمة كما يسأل الناس: أبقِ هذا، وحوّل ذاك، وكم المجموع لكل مدينة؟ تكتب <code>filter</code> و<code>map</code> و<code>reduce</code> مكان أكثر حلقاتك، وتجعل البحث سريعاً بـ<code>Map</code> و<code>Set</code>، وتجمّع دون أن تعد رقماً مرتين، وتصل قائمتين وتعرض ما لم يتطابق. والمشروع تقرير شهر كامل من ملف فيه أخطاء، أرقامه تفحص نفسها، ويعمل بسرعة مع عشرين ألف طلب.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=7">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: map: حوّل كل عنصر</h2><p>تنشئ مصفوفة جديدة من مصفوفة بتحويل كل عنصر، دون أن تغيّر الأصل.</p><ul><li>map بدلاً من لوب + push</li><li>map على كائنات</li><li>map في Code node</li><li>map ليس لكل شيء</li><li>Array.from وkeys/entries مع map</li></ul></section>
-<section><h2>اليوم 2: filter وfind وsome وevery</h2><p>تختار العناصر التي تحقق شرطاً، وتجد أول واحد، وتسأل «هل يوجد؟» و«هل كلها؟».</p><ul><li>filter: أبقِ ما يحقق الشرط</li><li>find وfindLast وfindIndex</li><li>some وevery: أسئلة نعم/لا</li><li>filter بشروط من الخارج</li><li>includes وSet للبحث في قايمة</li></ul></section>
-<section><h2>اليوم 3: reduce: لخّص إلى قيمة واحدة</h2><p>تستخدم reduce للمجموع والعدّ والتجميع وبناء الكائنات، وتعرف متى يكون اللوب العادي أوضح.</p><ul><li>reduce خطوة بخطوة</li><li>المجموع والأكبر والعدّ</li><li>reduce لبناء كائن</li><li>reduce لأكثر من رقم في مرة واحدة</li><li>متى يكون اللوب العادي أوضح</li></ul></section>
-<section><h2>اليوم 4: السلاسل وflat وflatMap وSet وMap</h2><p>تربط map وfilter وreduce في سلسلة سهلة القراءة، وتفك المصفوفات المتداخلة بـ flatMap، وتستخدم Set وMap بشكل صحيح.</p><ul><li>سلسلة: filter ← map ← reduce</li><li>flat وflatMap للمصفوفات المتداخلة</li><li>Set: قيم فريدة</li><li>Map: مفاتيح من أي نوع</li><li>الربط بين قائمتين (join)</li></ul></section>
-<section><h2>اليوم 5: مشروع: لوحة طلبات من JSON</h2><p>تبني صفحة تقرأ JSON طلبات وتعرض ملخصًا وجدولًا بفلترة وترتيب وتجميع، كلها بـ map وfilter وreduce وSet وMap.</p><ul><li>البيانات والحالة</li><li>الملخص فوق الجدول</li><li>رسم الجدول بأمان</li><li>الفلاتر والأحداث</li><li>الصفحة كاملة معًا</li></ul></section>
-<section><h2>اليوم 6: مراجعة ومشروع واختبار الأسبوع</h2><p>تراجع methods المصفوفات وتسلّم أداة بيانات بسلاسل نظيفة، وتنجح في اختبار الأسبوع.</p></section>
+<section><h2>اليوم 1: أبقِ، ثم حوّل</h2><p>تكتب <code>filter</code> و<code>map</code> مكان الحلقات التي تجمع قائمة، وتختار بين <code>find</code> و<code>some</code> و<code>every</code> من سؤالك، وتصل الخطوات في سلسلة تُقرأ.</p><ul><li>‏<code>filter</code>: أبقِ ما أريد</li><li>‏<code>map</code>: اجعل كل واحد شيئاً آخر</li><li>أسئلة جوابها واحد: <code>find</code> و<code>some</code> و<code>every</code></li><li>ما الذي يصل إلى دالتك؟</li><li>خطوة بعد خطوة</li></ul></section>
+<section><h2>اليوم 2: من قائمة إلى جواب واحد</h2><p>تجمع وتعد وتجد الأكبر بـ<code>reduce</code>، وتختار البداية الصحيحة، وتبني سجلاً من قائمة بمرور واحد، وتعرف متى تكون الحلقة أوضح، وأين تختبئ حلقة بطيئة.</p><ul><li>قائمة تدخل وقيمة واحدة تخرج</li><li>البداية تقرر كل شيء</li><li>الدلو سجل</li><li>متى لا تستعملها؟</li><li>الحلقة المخفية</li></ul></section>
+<section><h2>اليوم 3: دفتر يُفتح على الاسم</h2><p>تستبدل البحث داخل الحلقة بـ<code>Map</code> تُبنى مرة واحدة، وتعرف متى يكفي سجل، وتحذف المكرر بـ<code>Set</code>، وتقارن قائمتين: من ذهب ومن جاء.</p><ul><li>دفتر الهاتف أفضل من السؤال</li><li>أبواب <code>Map</code></li><li>‏<code>Map</code> أم سجل؟</li><li>‏<code>Set</code>: كل شيء مرة واحدة</li><li>قارن قائمتين</li></ul></section>
+<section><h2>اليوم 4: جمّع ولا تعد مرتين</h2><p>تجيب عن كل سؤال فيه «لكل»: صناديق، ثم سطر لكل صندوق، ثم ترتيب ونسبة. وتعرف الأخطاء التي تعطي رقماً معقولاً وخاطئاً.</p><ul><li>ضع كل طلب في صندوقه</li><li>سطر لكل صندوق</li><li>ما معنى السطر الواحد؟</li><li>متوسط المتوسطات</li><li>الأوائل، والنسبة من الكل</li></ul></section>
+<section><h2>اليوم 5: صف من الخطوات الصغيرة</h2><p>تفتح القوائم المتداخلة، وتصل قائمتين وتعرض من لا شريك له، وتعرف أي الدوال يغيّر الأصل، وتبني تقريراً من دوال صغيرة يقول كم سطراً رفض.</p><ul><li>قائمة داخل قائمة</li><li>صِل قائمتين</li><li>من يغيّر ومن يعطي جديداً؟</li><li>نافذة في السلسلة</li><li>البرنامج صف من الخطوات</li></ul></section>
+<section><h2>اليوم 6: مشروع: تقرير الشهر</h2><p>تكتب تقريراً حقيقياً من ملف فيه أخطاء: مبيعات كل مدينة، والأصناف التي تحمل المتجر، ومن توقف عن الشراء، بأرقام تفحص نفسها. ثم تختبر الأسبوع كله.</p></section>
 <nav><a href="w06.html">الأسبوع السابق</a> <a href="w08.html">الأسبوع التالي</a></nav>
 </main>
 </body>

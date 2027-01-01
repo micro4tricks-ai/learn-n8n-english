@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 5: Objects and JSON · JavaScript and the web for automation</title>
-<meta name="description" content="Build objects and read and change their properties with dots and brackets, unpack, copy and merge with destructuring and spread, walk nested objects safely, and convert to and from JSON — the shape of all API and n8n data.">
+<title>Week 5: Records and JSON · JavaScript and the web for automation</title>
+<meta name="description" content="You understand a record from the inside: read from it, change it, take only what you need, and reach what is deep in it safely. You go through it as through a small table, merge two records and know which of them wins. Then you send it to another program as JSON, and take it back without losing a da">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w05.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w05.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w05.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w05.html">
-<meta property="og:title" content="Week 5: Objects and JSON · JavaScript and the web for automation">
-<meta property="og:description" content="Build objects and read and change their properties with dots and brackets, unpack, copy and merge with destructuring and spread, walk nested objects safely, and convert to and from JSON — the shape of all API and n8n data.">
+<meta property="og:title" content="Week 5: Records and JSON · JavaScript and the web for automation">
+<meta property="og:description" content="You understand a record from the inside: read from it, change it, take only what you need, and reach what is deep in it safely. You go through it as through a small table, merge two records and know which of them wins. Then you send it to another program as JSON, and take it back without losing a da">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w05.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w05.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 5: Objects and JSON</h1>
-<p>Build objects and read and change their properties with dots and brackets, unpack, copy and merge with destructuring and spread, walk nested objects safely, and convert to and from JSON — the shape of all API and n8n data.</p>
+<h1>Week 5: Records and JSON</h1>
+<p>You understand a record from the inside: read from it, change it, take only what you need, and reach what is deep in it safely. You go through it as through a small table, merge two records and know which of them wins. Then you send it to another program as JSON, and take it back without losing a date or a number. The project is a program that puts together all that the shop knows about each customer, from three sources, into one card, and a page that shows it.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=5">Start this week in the app</a></p>
-<section><h2>Day 1: The object: named properties</h2><p>Create an object and read, add, change and delete its properties, and know when to use dots and when brackets.</p><ul><li>An object = key: value</li><li>Dots and brackets</li><li>Adding, changing and deleting</li><li>Shorthand</li><li>Comparing objects</li></ul></section>
-<section><h2>Day 2: Nested objects and safe reading</h2><p>Walk nested objects and arrays like API responses, read safely with ?. and ??, and pull values out of the depths.</p><ul><li>A real, nested API response</li><li>?. at every step that may be missing</li><li>A get function with a text path</li><li>Flattening a nested object</li><li>Looping an array inside an object inside an array</li></ul></section>
-<section><h2>Day 3: Object.keys, values, entries and fromEntries</h2><p>Loop over objects, turn them into arrays and back, and filter or transform every property at once.</p><ul><li>keys, values and entries</li><li>fromEntries: from pairs to an object</li><li>Renaming keys</li><li>Counting and grouping with an object</li><li>Merging settings with defaults</li></ul></section>
-<section><h2>Day 4: JSON: the format every system speaks</h2><p>Convert from object to JSON text and back, know its rules and errors, and handle dates, big numbers and sensitive fields.</p><ul><li>JSON is not an object: it is text</li><li>JSON.stringify: from object to text</li><li>JSON.parse and its errors</li><li>Choosing fields and hiding sensitive ones</li><li>Dates and numbers in JSON</li></ul></section>
-<section><h2>Day 5: A project: one customer card from many sources</h2><p>Merge a customer’s data from 3 sources in different shapes into one clean card, with clear priority rules, and export it as JSON.</p><ul><li>Three sources, three shapes</li><li>An adapter per source</li><li>Priority rules</li><li>Record the source of each value</li><li>Exporting and importing the card</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Review objects and JSON, deliver a real integration tool, and pass the weekly test.</p></section>
+<section><h2>Day 1: The record from the inside</h2><p>Tell missing from empty, take what you need from a record in one line, send outside only what you allowed, and translate the names of fields between two systems.</p><ul><li>Missing, empty, or no?</li><li>Names that are made while it runs</li><li>Take the fields out by name</li><li>Take a field away, and leave the original alone</li><li>A table that renames</li></ul></section>
+<section><h2>Day 2: A record in a record</h2><p>Read a deep value without a sudden stop, know where the path broke, change a copy without losing anything, and make a table from deep data.</p><ul><li>A box in a box</li><li>The path may break: <code>?.</code></li><li>Change something deep, in a copy</li><li>From the deep to a row in a table</li><li>A record with keys, or a list?</li></ul></section>
+<section><h2>Day 3: A record is a small table</h2><p>Go over a record, sort it, change it and bring it back, put settings over the standard ones with no surprise, and tell those who ask what changed since yesterday.</p><ul><li>Names, values, pairs</li><li>From pairs back to a record</li><li>The order in a record</li><li>Settings on top of the standard ones</li><li>What changed since yesterday?</li></ul></section>
+<section><h2>Day 4: JSON: a record that travels</h2><p>Turn a record into a text and back, read a broken text without a sudden stop, know what gets lost on the way, and save to a file without putting the old one at risk.</p><ul><li>A text that looks like a record</li><li>Write it for a person, or for a machine</li><li>A broken text: <code>try</code> and <code>catch</code></li><li>What gets lost on the way?</li><li>A file that is read and written safely</li></ul></section>
+<section><h2>Day 5: It comes back as it left</h2><p>Revive dates after reading, prove in four lines that nothing was lost, check the data of others before you let it in, and bring one customer together from three places.</p><ul><li>It left as a date, and came back as a text</li><li>The round-trip test</li><li>Check the shape at the door</li><li>A version number in the file</li><li>Three sources, one customer</li></ul></section>
+<section><h2>Day 6: Project: a card for each customer</h2><p>Bring three sources that do not agree together in one card for each customer, save them in a file that does not get lost, and then test the whole week.</p></section>
 <nav><a href="w04.html">Previous week</a> <a href="w06.html">Next week</a></nav>
 </main>
 </body>
