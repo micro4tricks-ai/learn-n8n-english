@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 39: Evaluating LLM apps · Python for automation and the web</title>
-<meta name="description" content="Stop saying «looks like it works» and start measuring: build a test set and a harness, compute precision, recall and F1, use a model as a judge with a rubric and calibrate it against humans, tell real differences from chance with statistics, and put evaluation into CI and production.">
+<title>Week 39: Evals: better, or chance? · Python for automation and the web</title>
+<meta name="description" content="You changed the request, and it feels as if the program had become better. Is this so? In this week you measure it: a list of messages like those of a real shop, with hard ones and rare ones in it, a ruler that is checked first, a number that answers the question, and a judge that is judged, too. Th">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w39.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w39.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w39.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w39.html">
-<meta property="og:title" content="Week 39: Evaluating LLM apps · Python for automation and the web">
-<meta property="og:description" content="Stop saying «looks like it works» and start measuring: build a test set and a harness, compute precision, recall and F1, use a model as a judge with a rubric and calibrate it against humans, tell real differences from chance with statistics, and put evaluation into CI and production.">
+<meta property="og:title" content="Week 39: Evals: better, or chance? · Python for automation and the web">
+<meta property="og:description" content="You changed the request, and it feels as if the program had become better. Is this so? In this week you measure it: a list of messages like those of a real shop, with hard ones and rare ones in it, a ruler that is checked first, a number that answers the question, and a judge that is judged, too. Th">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w39.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w39.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 39: Evaluating LLM apps</h1>
-<p>Stop saying «looks like it works» and start measuring: build a test set and a harness, compute precision, recall and F1, use a model as a judge with a rubric and calibrate it against humans, tell real differences from chance with statistics, and put evaluation into CI and production.</p>
+<h1>Week 39: Evals: better, or chance?</h1>
+<p>You changed the request, and it feels as if the program had become better. Is this so? In this week you measure it: a list of messages like those of a real shop, with hard ones and rare ones in it, a ruler that is checked first, a number that answers the question, and a judge that is judged, too. Then you learn how much a number moves by itself, when you may say “better”, and when you say “we do not know”. At the end you write a desk that says the word about each new version, and nobody can haggle with it. We measured this with a small model on our own computer, and we show the numbers as they came.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=39">Start this week in the app</a></p>
-<section><h2>Day 1: The harness</h2><p>Run the same tests on any version.</p><ul><li>Why evals</li><li>A simple harness</li><li>With Claude</li></ul></section>
-<section><h2>Day 2: Metrics</h2><p>The right number for the right question.</p><ul><li>Precision and recall</li><li>Which matters more?</li><li>Scoring extraction</li></ul></section>
-<section><h2>Day 3: The model as judge</h2><p>Grade open-ended answers reliably.</p><ul><li>A rubric</li><li>Pairwise comparison and bias</li><li>Calibrate the judge</li></ul></section>
-<section><h2>Day 4: Real or chance?</h2><p>Know an improvement is real before celebrating.</p><ul><li>Sample size</li><li>A bootstrap confidence interval</li><li>Speed and cost</li></ul></section>
-<section><h2>Day 5: Evaluation in CI and production</h2><p>Evaluation is part of every change.</p><ul><li>Regression tests in CI</li><li>Error analysis</li><li>Evaluation in production</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Every change to the AI app is now measured.</p></section>
+<section><h2>Day 1: Before the first number</h2><p>Today you write down the question and the limit before you measure, look at the list of cases, pay for each answer once, and know what to do when an answer does not arrive. And before all of this you measure the ruler itself.</p><ul><li>The question before the number</li><li>A case that is worth asking</li><li>An answer is dear, and a grade is cheap</li><li>No answer is not a wrong answer</li><li>Measure the ruler first</li></ul></section>
+<section><h2>Day 2: The number that answers the question</h2><p>Today you put tables in place of a total, bring the result of a list to a real day, work out the price of each mistake, and check each field on its own. And for a program that does something, and not only answers, you look at the tables in place of its report.</p><ul><li>A total hides</li><li>The list is not the day</li><li>Two mistakes, two prices</li><li>Field by field</li><li>Look at the tables, and not at the report</li></ul></section>
+<section><h2>Day 3: Who says that it is right?</h2><p>Today you find out whether two people mean the same by “right”, write a question that a model can answer with yes or no, measure this judge before you believe it, learn about its habits, and work out from its number how much is really right.</p><ul><li>Two people, before any judge</li><li>One question, and yes or no</li><li>Who judges the judge?</li><li>A judge has habits</li><li>From the judge's number to the truth</li></ul></section>
+<section><h2>Day 4: Better, or chance?</h2><p>Today you find out how wide each number is, compare two versions with the same messages, understand why five turns are not five cases, and work out how many cases it takes before you begin. In the end, a rule that you wrote before says one word.</p><ul><li>Each number has a width</li><li>The same messages for both versions</li><li>Five turns are not five cases</li><li>How many cases does it take?</li><li>A rule that decides for you</li></ul></section>
+<section><h2>Day 5: After the yes</h2><p>Today you put a gate in front of each change, give a new version to a few customers with a stop rule, make a case of each complaint, read sixty messages a week and get an honest number from them, and find out why the number has moved.</p><ul><li>A gate in front of each change</li><li>A few customers first</li><li>Each complaint becomes a case</li><li>Sixty messages a week</li><li>The number has moved. Why?</li></ul></section>
+<section><h2>Day 6: The project of the week: the measuring desk</h2><p>You put the tools of the week together into a program that says one word about each new version, and nobody can haggle over it: a promise before the measurement, two lists, a gate, a few customers, and a page each Monday. Then it goes through ten trials, played by somebody who knows the truth: sixty versions that are no better than the old one, a list with mistakes in it, and half a year of changes. Then test yourself on the whole week.</p></section>
 <nav><a href="w38.html">Previous week</a> <a href="w40.html">Next week</a></nav>
 </main>
 </body>

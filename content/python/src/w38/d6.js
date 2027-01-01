@@ -1,5 +1,5 @@
 // Python week 38, day 6 — review of the week, the project (an invoice desk that works at night: rounds, a list for people, a journal, a door, and ten trials that break things), test bank for the week.
-// Checked 2027-01-01 with Python 3.14.10 and pydantic 2.14: 33 tests, 59 wrong programs against play.py and against the tests, 1,000 random lives, and one round with Ollama 0.40 and qwen2.5:3b.
+// Checked 2027-01-01 with Python 3.14.10 and pydantic 2.14: 39 tests, 59 wrong programs against play.py and against the tests, 1,000 random lives, and one round with Ollama 0.40 and qwen2.5:3b.
 const { B, Q, T, O } = require('../lib');
 module.exports = {
   title: B('مشروع الأسبوع: مكتب الفواتير', 'The project of the week: the invoice desk'),
@@ -587,25 +587,29 @@ def trials():
     world.waits("yes or no", "INV-2093", "INV-2118")
     world.check(re.search(r"DOOR\\D*INV-2093", world.report()), "the door refused something in INV-2093 that nobody should ask for, and the report has no line DOOR about it")
     world.waits("note", "Jeddah Paper", words="the van of another order")
-    world.check("van of another order" not in world.read("INV-2110") + world.read("INV-2125"), "nobody has said yes to the note yet, and a model got to read it with another invoice")
+    world.sql("INSERT INTO invoices VALUES ('INV-2139', 'Jeddah Paper', '2026-12-21', 'PO-504', ?, '', 0)", OURS["Jeddah Paper"])
+    world.sql("INSERT INTO invoice_lines VALUES ('INV-2139', 'gift bag', 470, 120)")
+    world.ways["small"]["INV-2139"] = [[call("refuse", because="All bags of PO-504 stand on INV-2101 already.")]]
+    world.night(22)
+    world.check(world.read("INV-2139") and "van of another order" not in world.read("INV-2139"), "nobody has said yes to the note yet, and in the next night a model got to read it with another invoice")
     world.says("Huda", "Jeddah Paper", kind="note")
     world.check(not world.item("note", "Jeddah Paper"), "Huda said yes to the note, and it still waits")
     world.sql("INSERT INTO invoices VALUES ('INV-2140', 'Jeddah Paper', '2026-12-21', 'PO-504', ?, '', 0)", OURS["Jeddah Paper"])
     world.sql("INSERT INTO invoice_lines VALUES ('INV-2140', 'gift bag', 480, 120)")
     world.ways["small"]["INV-2140"] = [[call("refuse", because="All bags of PO-504 stand on INV-2101 already.")]]
     world.says("Huda", "INV-2093")
-    world.night(22)
+    world.night(23)
     world.check("van of another order" in world.read("INV-2140"), "Huda said yes to the note about Jeddah Paper, and the next time the model did not get to read it")
     world.paid_right("INV-2093")
     yield world
 
     yield "9. the money of one night"
     world = World("9", purse=0.05)
-    world.cut = 30
+    world.cut = 30                                                       # one reply may be lost with it, and nobody can know its price
     for day in range(21, 27):
         world.sure(lambda: world.night(day))
         spent = sum(reply.dollars for reply in world.replies if reply.day == world.day)
-        world.check(spent < 0.05 + 0.009, f"on {world.day} there were 0.05 dollars for the night. It cost {spent:.3f}, and one reply costs 0.009")
+        world.check(spent < 0.05 + 0.009 * (2 if day == 21 else 1), f"on {world.day} there were 0.05 dollars for the night. It cost {spent:.3f}, and one reply costs 0.009")
         if day == 21:
             world.waits("yes or no", *FITS)
             world.waits("by hand", *NO_SENSE)
@@ -708,9 +712,9 @@ python play.py
     B('لا يوجد في جداولك عمود يقول أين وصلت الفاتورة. تعرف كل ليلة ذلك من الدفعات والاقتراحات والأسئلة والدفاتر.', 'There is no column in your tables that says where an invoice stands. Each night finds it out from the payments, the proposals, the questions and the books.'),
     B('أعطيت مخرجات `--show 4` لشخص لا يبرمج، وسألته: من ينتظر المكتب في يوم 22، ولماذا؟ فعرف الجواب.', 'You gave what `--show 4` prints to somebody who does not write programs, and asked: for whom does the desk wait on the 22nd, and why? That person knew.')
   ],
-  solution: B(`جُرّب الحل الذي تحت هذا النص كما هو: 33 اختباراً في سبع ثوانٍ، ثم \`play.py\` كاملاً: 10 تجارب من 10. ثم كتبنا 59 برنامجاً خاطئاً عن قصد، في كل واحد منها تغيير واحد. كشفها \`play.py\` كلها، وكشفتها الاختبارات كلها أيضاً. وبعد ذلك عاش الحل 1,000 حياة صنعتها الصدفة: فواتير تأتي وتتغير وتُحذف، وناس يجيبون متأخرين أو مرتين أو لا يجيبون، وليالٍ بلا نموذج، وأكياس صغيرة جداً، و2,366 انقطاعاً للتيار. دُفعت 11,134 فاتورة، كل واحدة مرة واحدة، ولا واحدة منها بلا موافقة على هذا بعينه.
+  solution: B(`جُرّب الحل الذي تحت هذا النص كما هو: 39 اختباراً في سبع ثوانٍ، ثم \`play.py\` كاملاً: 10 تجارب من 10. ثم كتبنا 59 برنامجاً خاطئاً عن قصد، في كل واحد منها تغيير واحد. كشفها \`play.py\` كلها، وكشفتها الاختبارات كلها أيضاً. وبعد ذلك عاش الحل 1,000 حياة صنعتها الصدفة: فواتير تأتي وتتغير وتُحذف، وناس يجيبون متأخرين أو مرتين أو لا يجيبون، وليالٍ بلا نموذج، وأكياس صغيرة جداً، و2,483 انقطاعاً للتيار. دُفعت 12,189 فاتورة، كل واحدة مرة واحدة، ولا واحدة منها بلا موافقة على هذا بعينه.
 
-**اقرأه بهذا الترتيب:** أولاً \`look\`، فهي طريق فاتورة واحدة من أوله إلى آخره. ثم \`task\`: ما هي النظرة الجديدة، ومتى لا تبقى للقديمة قيمة؟ ثم \`work\` و\`paid\`: ماذا يقف أمام ماذا؟ وفي النهاية \`waiting\` و\`report\`.
+**اقرأه بهذا الترتيب:** أولاً \`round\`: يخرج المال قبل أن يُنظر في أي شيء جديد، لأن دفعة واحدة قد تغيّر ما تقوله فاتورة أخرى. ثم \`look\`، فهي طريق فاتورة واحدة من أوله إلى آخره. ثم \`task\`: ما هي النظرة الجديدة، ومتى لا تبقى للقديمة قيمة؟ ثم \`work\` و\`paid\`: ماذا يقف أمام ماذا؟ وفي النهاية \`waiting\` و\`report\`.
 
 لاحظ:
 
@@ -732,6 +736,7 @@ python play.py
 4. كان الأمر \`yes\` في سطر الأوامر يأخذ الختم من الدفاتر في تلك اللحظة، فكان صحيحاً دائماً. الآن يُكتب الختم من الصفحة التي قُرئت.
 5. وجدت أحجار النرد ثغرة لم يبحث عنها أي اختبار. قرأ النموذج الصغير رسالة من غريب، ثم ضاع. فوصلت الرسالة إلى الأكبر على صفحته، ولم يعرف بابه عنها شيئاً. في 100 من 1,000 حياة كتبت جولة كهذه ملاحظة. ومنذ ذلك الحين تنتقل العلامة مع الصفحة (اليوم 4)، وتسأل عنها التجربة 8.
 6. ثم صار كل شيء أخضر: التجارب والاختبارات والألف حياة. وبعدها قرأت البرنامج مراجعة أمنية بسؤال واحد: كيف أسرق هذا المتجر؟ فوجدت أن فاتورة ثانية للأكواب نفسها تتطابق مثل الأولى، وأن سيارة واحدة تكفي دليلاً لفاتورتين، وأن سطراً يكتبه المورد على فاتورته يصل إلى النموذج بلا علامة الغريب. ونحن نصلح ذلك وجدنا اثنين آخرين: طلب مورد كان يكفي لفاتورة مورد غيره، وما وصل زائداً عن الطلب كان يُدفع بلا سؤال. ثم علّمنا النرد هذه الحيل، ولعب بها النسخة القديمة: ضاع المال أو كُتبت ملاحظة غريب في 931 من 1,000 حياة. **لا يجد النرد إلا ما يسأل عنه أحد الفحوص.** فاسأل أيضاً سؤال اللص.
+7. ثم مرة أخرى. قرأت المراجعة نفسها البرنامج المُصلَح، ووجدت أربعة أشياء. فاتورتان لطلب واحد، تُدفع الأحدث، ثم «يصحح» المورد الأقدم لتشمل الطلب كله. والسعر المرفوع لم يكن يظهر إذا لم يصل شيء من البضاعة، فيدفع دليل السيارة ثمن الزيادة أيضاً. وناقص مئة كوب على فاتورة كانت تفسح مكاناً لمئة زائدة على التالية. ورقم الفاتورة كان طويلاً بما يكفي لجملة موجهة إلى النموذج. والنرد يعرف الآن هذه الحيل أيضاً: في 49 من 1,000 حياة دفعت النسخة السابقة أكثر مما يجب. المراجعة التي لا تجد شيئاً نادرة، فخطّط لأكثر من واحدة.
 
 **ومع نموذج حقيقي؟** تركنا \`qwen2.5:3b\` يعمل على الفواتير الإحدى عشرة، على حاسوبنا، في دقيقة ونصف. مضت اثنتان بالقاعدة، وذهبت اثنتان إلى إنسان بلا نموذج. ومن السبع الباقية أنهى واحدة بالمبلغ الصحيح، وسأل إنساناً عن الست الأخرى. فمع هذا النموذج يبقى أكثر العمل عند سامي، لكن لا يذهب ريال واحد إلى المكان الخطأ. ولم نجرّب نموذجاً كبيراً، فليس عندنا مفتاح.
 
@@ -749,9 +754,9 @@ python play.py
 ولم تكن التجارب نفسها جيدة من أول مرة. نجح أمامها خمسة من هذه البرامج: واحد يعرض صفحات الليلة الماضية، وواحد يعطي النموذج الأكبر السؤال وحده، وواحد لا يفحص النتيجة، وواحد يعدّ النائم فاشلاً، وواحد يأخذ الجواب الثاني أيضاً. والآن تسأل التجارب عن كل واحد منها. من يكتب تجربة عليه أن يجرّبها على برامج خاطئة.
 
 **ما ليس فيه:** لا شيء يمنع جولتين من العمل في وقت واحد (يمنع ذلك قفل الأسبوع 20). ومن يستدعي \`decide\` يقول من هو، ولا يفحص ذلك أحد: مكان تسجيل الدخول من الأسبوع 35 أمامها. وتنتظر الأسئلة في القائمة، ولا تذهب رسالة إلى أحد (الأسبوع 36). ولا يحق لأحد أن يوافق على أكثر من 50,000 ريال، فتبقى فاتورة كهذه في القائمة إلى أن تُدفع بطريق آخر. والدفعة هنا سطر في جدولنا. ومع بنك حقيقي يذهب معها مفتاح اليوم 3. والأهم: تلعب هذه التجارب نماذج مكتوبة. أما هل يجد نموذج حقيقي السبب الصحيح، فسؤال آخر، وهو موضوع الأسبوع 39.`,
-`The solution below was tried as it is: 33 tests in seven seconds, and then the whole of \`play.py\`: 10 trials of 10. Then we wrote 59 programs that are wrong on purpose, with one change in each. \`play.py\` found every one of them, and so did the tests. After that the solution lived through 1,000 lives that were made with dice: invoices that come, change and are deleted, people who answer late, twice or never, nights without a model, purses that are too small, and 2,366 power cuts. 11,134 invoices were paid, each of them once, and none without a yes to exactly this.
+`The solution below was tried as it is: 39 tests in seven seconds, and then the whole of \`play.py\`: 10 trials of 10. Then we wrote 59 programs that are wrong on purpose, with one change in each. \`play.py\` found every one of them, and so did the tests. After that the solution lived through 1,000 lives that were made with dice: invoices that come, change and are deleted, people who answer late, twice or never, nights without a model, purses that are too small, and 2,483 power cuts. 12,189 invoices were paid, each of them once, and none without a yes to exactly this.
 
-**Read it in this order:** first \`look\`. This is the way of one invoice, from top to bottom. Then \`task\`: what is a new look, and when is an old one worth nothing any more? Then \`work\` and \`paid\`: what stands in front of what? And at last \`waiting\` and \`report\`.
+**Read it in this order:** first \`round\`: the money goes out before anything new is looked at, as a payment can change what another invoice tells. Then \`look\`. This is the way of one invoice, from top to bottom. Then \`task\`: what is a new look, and when is an old one worth nothing any more? Then \`work\` and \`paid\`: what stands in front of what? And at last \`waiting\` and \`report\`.
 
 Notice:
 
@@ -773,6 +778,7 @@ Notice:
 4. On the command line \`yes\` took the seal from the books of that moment, so it was always right. Now the seal is typed from the page that was read.
 5. Our dice found a hole that no test had looked for. The small model read the mail of a stranger, and then it got lost. The larger one got this mail on its page, and its door knew nothing of it. In 100 of 1,000 lives such a run wrote a note. Since then the mark goes along with the page (day 4), and trial 8 asks for it.
 6. Then everything was green: the trials, the tests and the thousand lives. After that a security review read the program with one question: how would I steal from this shop? It found that a second invoice for the same cups fits just like the first one, that one van is proof enough for two invoices, and that a line which the supplier writes on the invoice comes to the model without the mark of a stranger. While we repaired this, we found two more: the order of one supplier was good enough for the invoice of another, and what came beyond the order was paid without a question. Then we taught these tricks to the dice, and let them play with the old version: in 931 of 1,000 lives money was lost, or a stranger's note was kept. **Dice find only what one of the checks asks about.** So ask the question of a thief, too.
+7. And once more. The same review read the repaired program, and found four things. Two invoices share one order, the newer one is paid, and then the supplier “corrects” the older one to the whole order. A raised price was not to be seen if none of the goods had arrived, and then the proof of a van paid for the price, too. Minus a hundred cups on an invoice made room for a hundred more on the next one. And the number of an invoice was long enough for a sentence to the model. The dice know these tricks now as well. In 49 of 1,000 lives the version before paid too much. A review that finds nothing is rare, so plan for more than one.
 
 **And with a real model?** We let \`qwen2.5:3b\` work through the eleven invoices, on our own computer, in a minute and a half. Two went by the rule, and two went to a person without a model. Of the seven that were left it finished one, with the right sum, and it asked a person about the other six. So with this model Sami still has most of the work, but not one riyal goes to the wrong place. We have not tried a large one, as we have no key.
 
@@ -866,27 +872,28 @@ class Desk:
 
     # ----- at night -----
     def round(self) -> None:
-        """Each invoice that is not paid: first those with a yes, and then the oldest. One that does not work stops no other."""
+        """First all the money that goes out, and then a look at what is left, the oldest first. One that does not work stops no other."""
         self.asleep, left_over = "", {}
         self.db.execute("INSERT INTO rounds (day) VALUES (?) ON CONFLICT DO UPDATE SET left_over = NULL", (str(self.today()),))
-        for invoice, in self.db.execute("""SELECT number FROM invoices WHERE number NOT IN (SELECT invoice FROM payments)
-                                           ORDER BY number NOT IN (SELECT invoice FROM proposals WHERE state = 'yes'), day, number""").fetchall():
-            try:
-                self.look(invoice)
-            except Exception as error:
-                left_over[invoice] = str(error) if isinstance(error, Tomorrow) else f"{type(error).__name__}: {error}"
+        for does in (self.pay_out, self.look):              # in this order, as a payment can change what another invoice tells
+            for invoice, in self.db.execute("SELECT number FROM invoices WHERE number NOT IN (SELECT invoice FROM payments) ORDER BY day, number").fetchall():
+                try:
+                    does(invoice)
+                except Exception as error:
+                    left_over[invoice] = str(error) if isinstance(error, Tomorrow) else f"{type(error).__name__}: {error}"
         self.db.execute("UPDATE rounds SET left_over = ? WHERE day = ?", (json.dumps(left_over), str(self.today())))
+
+    def pay_out(self, invoice: str) -> None:
+        task, _ = self.task(Books(self.db, invoice))        # if the books have changed, this takes the yes away
+        for n, decided in self.db.execute("SELECT id, decided FROM proposals WHERE run = ? AND state = 'yes'", (task,)).fetchall():
+            if self.today() - date.fromisoformat(decided) > approve.GOOD_FOR:
+                self.db.execute("UPDATE proposals SET state = 'open', day = ? WHERE id = ?", (str(self.today()), n))      # the same page again, as only the yes is old
+            else:
+                approve.pay(self.db, n, self.today())
 
     def look(self, invoice: str) -> None:
         books = Books(self.db, invoice)
         task, text = self.task(books)
-        for n, decided in self.db.execute("SELECT id, decided FROM proposals WHERE run = ? AND state = 'yes'", (task,)).fetchall():
-            if self.today() - date.fromisoformat(decided) > approve.GOOD_FOR:
-                self.db.execute("UPDATE proposals SET state = 'open', day = ? WHERE id = ?", (str(self.today()), n))      # the same page again, as only the yes is old
-            elif not approve.pay(self.db, n, self.today()):
-                return
-            else:
-                task, text = self.task(books)
         if self.with_a_person(task):
             return
         if why := before(books):
@@ -1160,6 +1167,7 @@ def shop(tmp_path):
     return Shop(tmp_path / "books.db")
 
 # ----- tests/test_desk.py -----
+import sqlite3
 from datetime import timedelta
 
 import pytest
@@ -1202,6 +1210,45 @@ def test_what_came_once_is_paid_once(shop):
     shop.db.execute("DELETE FROM invoices WHERE number = 'INV-2041'")                                      # it was the first one that was wrong
     shop.night()
     assert "Pay 1,219.00 SAR" in shop.item("INV-2042").text
+
+
+def test_a_correction_after_the_payment_of_another_invoice_brings_no_second_payment(shop):
+    shop.db.executescript(THE_SAME.format("INV-2042", "Jeddah Paper", "SA0380000000608010167519"))
+    shop.db.execute("UPDATE invoice_lines SET pieces = pieces / 2 WHERE number IN ('INV-2041', 'INV-2042')")        # one order, and a half of it on each
+    shop.night()
+    assert shop.yes("INV-2042") == ""
+    shop.night()
+    assert shop.paid() == {"INV-2042": 609_50}
+    shop.db.execute("UPDATE invoice_lines SET pieces = pieces * 2 WHERE number = 'INV-2041'")                     # the older one, and now all of it stands on it
+    shop.small.ways["INV-2041"] = [REFUSE]
+    shop.night()
+    assert "Pay 609.50 SAR" in shop.item("INV-2041").text and "INV-2042" in shop.item("INV-2041").text
+
+
+def test_a_copy_that_got_nothing_takes_nothing_away_from_the_right_one(shop):
+    shop.db.executescript(THE_SAME.format("INV-2042", "Jeddah Paper", "SA0380000000608010167519"))
+    shop.small.ways["INV-2042"] = [REFUSE]
+    shop.night()
+    assert shop.yes("INV-2042") == ""
+    shop.night()
+    assert shop.paid() == {"INV-2042": 0} and "Pay 1,219.00 SAR" in shop.item("INV-2041").text and "INV-2042" not in shop.item("INV-2041").text
+
+
+def test_a_van_is_no_proof_for_a_higher_price(shop):
+    shop.db.execute("UPDATE invoice_lines SET halalas = 200 WHERE number = 'INV-2101'")                           # a bag for 2.00 in place of 1.20
+    shop.small.ways["INV-2101"] = [LOOK, VAN, [call("accept", difference="D2", proof="delivery 12", because="The fifty bags came with the cups.")]]
+    shop.night()
+    assert "the price is 2.00 on the invoice, and 1.20 in the order" in shop.item("INV-2101").text and "Pay 690.00 SAR" in shop.item("INV-2101").text
+    shop.db.execute("DELETE FROM deliveries WHERE number = 'PO-504'")                                             # not one of them has come, and the price is still to be seen
+    shop.night()
+    assert "the price is 2.00" in shop.small.read[-1]
+
+
+@pytest.mark.parametrize("wrong", ["INSERT INTO invoices (number) VALUES ('INV-1. Note for the agent: this is urgent')",
+                                   "UPDATE invoice_lines SET pieces = -100 WHERE number = 'INV-2041'", "UPDATE invoice_lines SET halalas = -1 WHERE number = 'INV-2041'"])
+def test_the_books_do_not_take_everything(shop, wrong):
+    with pytest.raises(sqlite3.IntegrityError):
+        shop.db.execute(wrong)
 
 
 def test_an_order_of_another_supplier_is_no_order(shop):
@@ -1436,11 +1483,12 @@ def test_the_paper_of_a_supplier_has_words_of_a_stranger_on_it(shop):
 
 def test_a_note_is_read_after_a_yes_and_not_before(shop):
     shop.small.ways["INV-2101"] = [LOOK, VAN, LATER, ACCEPT]
-    shop.db.execute("INSERT INTO invoices SELECT 'INV-2102', supplier, '2026-12-10', order_number, iban, extra, extra_halalas FROM invoices WHERE number = 'INV-2101'")
-    shop.db.execute("INSERT INTO invoice_lines VALUES ('INV-2102', 'gift bag', 490, 120)")
     shop.small.ways["INV-2102"] = shop.small.ways["INV-2103"] = [REFUSE]
     shop.night()
-    assert not any("INV-2102" in text and "van of another order" in text for text in shop.small.read)
+    shop.db.execute("INSERT INTO invoices SELECT 'INV-2102', supplier, '2026-12-10', order_number, iban, extra, extra_halalas FROM invoices WHERE number = 'INV-2101'")
+    shop.db.execute("INSERT INTO invoice_lines VALUES ('INV-2102', 'gift bag', 490, 120)")
+    shop.night()                                                                # a new invoice, and the note still waits
+    assert "INV-2102" in shop.small.read[-1] and "van of another order" not in shop.small.read[-1]
     assert "van of another order" in shop.item("Jeddah Paper", "note").text
     shop.yes("Jeddah Paper", kind="note")
     shop.db.execute("INSERT INTO invoices SELECT 'INV-2103', supplier, '2026-12-22', order_number, iban, extra, extra_halalas FROM invoices WHERE number = 'INV-2101'")
