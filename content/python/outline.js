@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -60,7 +60,7 @@ JOURNEY.outline({
   { ar: 'قياس برامج النماذج (evals): أفضل، أم صدفة؟', en: 'Evals: better, or chance?' },
   { ar: 'خوادم MCP بعمق ومشروع الشهر', en: 'MCP servers in depth and the month project' },
   { ar: 'أسرع، بأرقام: القياس والـ profiling', en: 'Faster, with numbers: measuring and profiling' },
-  { ar: 'أنماط التصميم والمعمارية النظيفة', en: 'Design patterns and clean architecture' },
+  { ar: 'كود يسهل تغييره: الأنماط والحدود', en: 'Code that is easy to change: patterns and borders' },
   { ar: 'الاختبار بعمق: Fixtures وMocking وProperty tests', en: 'Testing in depth: fixtures, mocking and property tests' },
   { ar: 'أمان تطبيقات بايثون ومشروع الشهر', en: 'Securing Python apps and the month project' },
   { ar: 'CI/CD والحاويات المتقدمة', en: 'CI/CD and advanced containers' },
