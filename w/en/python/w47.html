@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 47: Observability and maintenance · Python for automation and the web</title>
-<meta name="description" content="Know what happens inside your systems before a client tells you: structured logs with an id per request, metrics in the shape Prometheus understands, distributed tracing with OpenTelemetry, SLOs, error budgets and symptom-based alerts, and ongoing maintenance (Python versions, technical debt, incide">
+<title>Week 47: Before the customer calls · Python for automation and the web</title>
+<meta name="description" content="Your program now works where people are, while you are asleep. This week is about two questions: how do you know that something is wrong before anybody calls, and how do you stay asleep when nothing is. You write a log that answers a question you had not thought of, count enough to see where things ">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w47.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w47.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w47.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w47.html">
-<meta property="og:title" content="Week 47: Observability and maintenance · Python for automation and the web">
-<meta property="og:description" content="Know what happens inside your systems before a client tells you: structured logs with an id per request, metrics in the shape Prometheus understands, distributed tracing with OpenTelemetry, SLOs, error budgets and symptom-based alerts, and ongoing maintenance (Python versions, technical debt, incide">
+<meta property="og:title" content="Week 47: Before the customer calls · Python for automation and the web">
+<meta property="og:description" content="Your program now works where people are, while you are asleep. This week is about two questions: how do you know that something is wrong before anybody calls, and how do you stay asleep when nothing is. You write a log that answers a question you had not thought of, count enough to see where things ">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w47.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w47.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 47: Observability and maintenance</h1>
-<p>Know what happens inside your systems before a client tells you: structured logs with an id per request, metrics in the shape Prometheus understands, distributed tracing with OpenTelemetry, SLOs, error budgets and symptom-based alerts, and ongoing maintenance (Python versions, technical debt, incidents and postmortems).</p>
+<h1>Week 47: Before the customer calls</h1>
+<p>Your program now works where people are, while you are asleep. This week is about two questions: how do you know that something is wrong before anybody calls, and how do you stay asleep when nothing is. You write a log that answers a question you had not thought of, count enough to see where things are going, follow one order from one program to the next, agree with the owner of the shop on a promise in numbers, and know what to do in the first ten minutes of a night when it breaks, and in the week after it. In the project you write the program that holds the phone: it goes through thirty-eight nights, and wakes Omar only when it is worth it.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=47">Start this week in the app</a></p>
-<section><h2>Day 1: Structured logs</h2><p>Logs you can search and tie to a request.</p><ul><li>JSON, not free text</li><li>An id per request</li><li>Levels and retention</li></ul></section>
-<section><h2>Day 2: Metrics</h2><p>Numbers showing system health at a glance.</p><ul><li>Kinds of metrics</li><li>RED and the golden signals</li><li>In the app</li></ul></section>
-<section><h2>Day 3: Distributed tracing</h2><p>Follow one request across every service.</p><ul><li>Spans</li><li>OpenTelemetry</li><li>Trace context</li></ul></section>
-<section><h2>Day 4: SLOs and alerts</h2><p>Few alerts that matter.</p><ul><li>SLI and SLO</li><li>Alerting on symptoms</li><li>Checks from outside</li></ul></section>
-<section><h2>Day 5: Incidents and maintenance</h2><p>A system that stays healthy for years.</p><ul><li>The incident and the postmortem</li><li>Python and library versions</li><li>Technical debt</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>Systems monitored and maintained professionally.</p></section>
+<section><h2>Day 1: One line that answers</h2><p>You write one line for each piece of work with all that you knew about it, ask the lines “who is hit?”, keep secrets inside with a list of what may go out, and store little without losing a single error.</p><ul><li>Who is hit?</li><li>Each function adds what it knows</li><li>A list of what may, not of what may not</li><li>What do you keep when it is too much?</li><li>What is far away tells about itself</li></ul></section>
+<section><h2>Day 2: Numbers that never stop</h2><p>You count without losing anything when the program starts again, put the times of several servers into one right answer, choose labels that do not fill the memory, know that a job of the night did not come, and measure whether the customer came back.</p><ul><li>A mean does not complain</li><li>A counter that never goes down</li><li>Few names for each number</li><li>Four signals, and when it last went well</li><li>Did the customer come back?</li></ul></section>
+<section><h2>Day 3: The story of one order</h2><p>You write the steps of one order through the site, the queue and the worker as one story, find where the time really went, know what an AI agent did and what it cost, and keep the stories that matter and not the others.</p><ul><li>Steps inside of steps</li><li>One number that travels</li><li>Where did the time really go?</li><li>What did the agent do, and what did it cost?</li><li>Which story do you keep?</li></ul></section>
+<section><h2>Day 4: Wake me only when...</h2><p>You turn “is the site all right?” into a promise in numbers, write an alert that rings when customers are hit and stops when it is over, never take “I do not know” for “well”, and see what will be full in a month and who is trying out stolen passwords.</p><ul><li>How many errors are allowed?</li><li>How fast is it used up?</li><li>Three answers, and not two</li><li>Slow, and certain</li><li>When a stranger knocks</li></ul></section>
+<section><h2>Day 5: The night it broke, and after</h2><p>You stop the harm before you understand the reason, write the story of the trouble with one clock, come out of it with changes and without blame, write a page that works for a tired person who has never seen the server, and know what ends before it does.</p><ul><li>First stop the harm</li><li>One clock for all</li><li>Why was it possible?</li><li>A page that works at three in the morning</li><li>What ends on a known day</li></ul></section>
+<section><h2>Day 6: Project: the phone by the bed</h2><p>A program that looks at the shop each minute, and wakes somebody only when it is worth it: it finds the bank that is away, the worker that is silent and the thief who is patient, keeps quiet in Ramadan and in a sale, and says who is hit without telling a secret. You start with one that an agent has written, and that rang four thousand times for nothing. Then test yourself on the whole week.</p></section>
 <nav><a href="w46.html">Previous week</a> <a href="w48.html">Next week</a></nav>
 </main>
 </body>
