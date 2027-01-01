@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 40: MCP servers in depth, and the month project · Python for automation and the web</title>
-<meta name="description" content="Take an MCP server from experiment to product: understand the protocol underneath (JSON-RPC), design tools, resources and prompts with safety hints and structured output, run it remotely with authentication and limits, test it properly, and protect it from MCP-specific risks — and bring the month to">
+<title>Week 40: MCP servers in depth and the month project · Python for automation and the web</title>
+<meta name="description" content="In week 23 you wrote an MCP server in five lines. In this week you learn what happens below them, and write a server that a shop can lean on: tools that a model understands and errors that help it, a question that only a person can answer, a report that lives longer than the conversation, and a door">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w40.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w40.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w40.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w40.html">
-<meta property="og:title" content="Week 40: MCP servers in depth, and the month project · Python for automation and the web">
-<meta property="og:description" content="Take an MCP server from experiment to product: understand the protocol underneath (JSON-RPC), design tools, resources and prompts with safety hints and structured output, run it remotely with authentication and limits, test it properly, and protect it from MCP-specific risks — and bring the month to">
+<meta property="og:title" content="Week 40: MCP servers in depth and the month project · Python for automation and the web">
+<meta property="og:description" content="In week 23 you wrote an MCP server in five lines. In this week you learn what happens below them, and write a server that a shop can lean on: tools that a model understands and errors that help it, a question that only a person can answer, a report that lives longer than the conversation, and a door">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w40.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w40.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 40: MCP servers in depth, and the month project</h1>
-<p>Take an MCP server from experiment to product: understand the protocol underneath (JSON-RPC), design tools, resources and prompts with safety hints and structured output, run it remotely with authentication and limits, test it properly, and protect it from MCP-specific risks — and bring the month together in one project.</p>
+<h1>Week 40: MCP servers in depth and the month project</h1>
+<p>In week 23 you wrote an MCP server in five lines. In this week you learn what happens below them, and write a server that a shop can lean on: tools that a model understands and errors that help it, a question that only a person can answer, a report that lives longer than the conversation, and a door that knows who is knocking. Then you put this together in the project of the month: one server for three assistants that stays right when answers get lost and the power fails.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=40">Start this week in the app</a></p>
-<section><h2>Day 1: The protocol inside</h2><p>See the messages actually exchanged.</p><ul><li>JSON-RPC</li><li>A tiny server by hand</li><li>Other protocol features</li></ul></section>
-<section><h2>Day 2: Designing a production server</h2><p>Tools, resources and prompts any client understands.</p><ul><li>Tool annotations</li><li>Structured output</li><li>Resource templates</li></ul></section>
-<section><h2>Day 3: A remote server</h2><p>A server on the internet with auth and limits.</p><ul><li>Streamable HTTP</li><li>Authentication</li><li>Usage limits</li></ul></section>
-<section><h2>Day 4: Testing the server</h2><p>A server that changes without breaking clients.</p><ul><li>Test the functions themselves</li><li>A contract snapshot</li><li>Logs in the right place</li></ul></section>
-<section><h2>Day 5: MCP security and distribution</h2><p>Protect users from your server and from others’ servers.</p><ul><li>Specific risks</li><li>Checking descriptions</li><li>Distribution and versions</li></ul></section>
-<section><h2>Day 6: Month 10 review and project</h2><p>Python for AI at expert level.</p></section>
+<section><h2>Day 1: What goes over the wire</h2><p>You see what an MCP client really sends, and write a whole server without a library, which the official client can talk to. Then you know when the model reads your error and when it never gets to see it, why one <code>print</code> cuts the line, and what to do with clients that are older than your server.</p><ul><li>One message, and nobody remembers</li><li>A server by hand</li><li>Two kinds of no</li><li>One line for each message</li><li>Clients that are older than your server</li></ul></section>
+<section><h2>Day 2: Tools for a model, not for a programmer</h2><p>You design tools with which a model finds the answer at once, and you measure it. You write the words that it needs, short answers that say what is missing in them, and errors that show the way. Then you keep the list as a promise: what a change breaks is seen before anybody feels it.</p><ul><li>A tool for each question, not for each table</li><li>The words that the model reads</li><li>Answers that fit, and say what is missing</li><li>Before a tool acts</li><li>The list is a promise</li></ul></section>
+<section><h2>Day 3: A server that remembers nothing</h2><p>You build a basket that works with any number of copies, without a memory in the server. Only its owner sees it. It is ordered only once, even if the answer gets lost three times, and never without a person who has said yes to exactly what is in it.</p><ul><li>A handle in place of a memory</li><li>Whose handle is it?</li><li>The answer got lost</li><li>A question in the middle</li><li>Our own note comes back from foreign hands</li></ul></section>
+<section><h2>Day 4: Work that is longer than a message</h2><p>You build tools for work that takes minutes: a ticket at once, a worker that may die, and a stop that tells the truth about what has happened. You know why the question “is it ready?” can cost more than the work itself, and how to say the same in the language of the protocol.</p><ul><li>The ticket comes first</li><li>Who is working, and who is dead</li><li>Who asks, and how often</li><li>Stop, and say how far you got</li><li>Tickets in the protocol itself</li></ul></section>
+<section><h2>Day 5: The door to the network</h2><p>Your server runs over HTTP for three assistants, and each of them has its own key and its own list. You know who can knock, why <code>127.0.0.1</code> is not enough, and how to end one key within a second. And you know what the servers of other people say to your model.</p><ul><li>Who can knock at the door?</li><li>A key for one address, a few tools, and a short time</li><li>A list for each key</li><li>The servers of other people</li><li>Who has done it?</li></ul></section>
+<section><h2>Day 6: The project of the month: one server for three assistants</h2><p>You put what you have learned in this month into one server: each assistant has its key and its list, money only goes back when a person allows it, and a long report has a ticket. Then it goes through ten trials in which answers get lost, the power fails, and a customer tries to give orders to your assistant. Then test yourself on the whole week.</p></section>
 <nav><a href="w39.html">Previous week</a> <a href="w41.html">Next week</a></nav>
 </main>
 </body>
