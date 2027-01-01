@@ -160,8 +160,8 @@ for n in (18, 20, 22):
     print(f"{n:7} {took[0]:10.4f} {took[1]:11.4f}")`,
       B('كان الحد يُفحص في الصفحة بـ `max="1000"`، وفي الخدمة بـ `if amount > 1000`. وفي نوع الحقل: `float`. ثلاثة أماكن، ولم يسأل أحدها ماذا يحدث مع شيء ليس رقماً.', 'The limit was checked on the page with `max="1000"`, and in the service with `if amount > 1000`. And the type of the field was `float`. Three places, and none of them asked what happens with something that is no number.'), { run: 1 }),
     L(B('رابط يقود إلى داخل بيتك', 'A link that leads into your own house'),
-      B('يلصق المورّد رابط صورة، وخادمك يحضرها. أنت ترى صفحة في الإنترنت. لكن من الذي يمشي إلى الرابط؟ **خادمك**، وهو يقف داخل شبكتك، خلف كل الأبواب:\n\n- `http://localhost:5678`: ‏n8n، بلا كلمة مرور من الداخل.\n- `http://169.254.169.254/`: عند كثير من شركات السحابة يعطي هذا العنوان مفاتيح الخادم نفسه.\n- `http://10.0.0.5/`: طابعة، أو قاعدة بيانات، أو جهاز لا يُحدَّث.\n\nفي الأسبوع 21 قبلت عناوين n8n وحدها. هذا ما زال الأفضل: **قائمة بالأسماء المسموحة**. والباقي لمن يجب أن يقبل أي رابط.\n\nالمثال فيه ستة أسماء:\n\n```\nlater.example   93.184.216.34    10.0.0.5  <- inside! 93.184.216.34\nsix.example     refused\nshared.example  refused\n```\n\n1. **افحص العنوان، لا الاسم.** ‏`sly.example` اسم عادي، وصاحبه كتب له `127.0.0.1`.\n2. **اسأل `is_global`، لا `is_private`.** ‏`100.64.0.9` من شبكة داخلية مشتركة، و`is_private` تقول عنه `False`.\n3. **`::ffff:10.0.0.5`** هو `10.0.0.5` بملابس IPv6. اخلعها أولاً.\n4. **`later.example` هو الأصعب.** عند الفحص أعطى عنواناً عاماً، وبعد ثانية أعطى `10.0.0.5`. المكتبة تسأل مرة **ثانية** حين تتصل. اسم هذا DNS rebinding. العلاج: اتصل **بالعنوان الذي فحصته**، لا بالاسم من جديد.\n5. **وإعادة التوجيه رابط جديد.** صفحة عامة تجيب «اذهب إلى localhost». لا `follow_redirects=True`: خذ العنوان الجديد، وافحصه من أوله.\n\nالقالب الثاني، `fetch.py`، يفعل الخمسة مع httpx، والشهادة تُفحص للاسم كما يجب.\n\n**وجدار آخر خلف الكود:** خادم يحضر الروابط ولا يستطيع أن يصل إلى الشبكة الداخلية أصلاً. إذا نسي الكود شيئاً، فلا يوجد ما يصل إليه.',
-        'A supplier pastes the link to a picture, and your server gets it. You see a page on the internet. But who walks to that link? **Your server**, and it stands inside of your network, behind all the doors:\n\n- `http://localhost:5678`: n8n, as it looks from the inside.\n- `http://169.254.169.254/`: with many cloud companies this address gives out the keys of the server itself.\n- `http://10.0.0.5/`: a printer, a database, or a machine that nobody updates.\n\nIn week 21 you only took addresses of n8n. That is still the best: **a list of allowed names**. And the rest is for those who have to take any link.\n\nThere are six names in the example:\n\n```\nlater.example   93.184.216.34    10.0.0.5  <- inside! 93.184.216.34\nsix.example     refused\nshared.example  refused\n```\n\n1. **Check the address, and not the name.** `sly.example` is a usual name, and its owner wrote `127.0.0.1` for it.\n2. **Ask `is_global`, and not `is_private`.** `100.64.0.9` belongs to a shared inner network, and `is_private` says `False` for it.\n3. **`::ffff:10.0.0.5`** is `10.0.0.5` in the clothes of IPv6. Take them off first.\n4. **`later.example` is the hardest.** At the check it gave a public address, and a second later it gave `10.0.0.5`. The library asks **once more** when it connects. This is named DNS rebinding. The cure: connect **to the address that you have checked**, and not to the name again.\n5. **And a redirect is a new link.** A public page answers “go to localhost”. So no `follow_redirects=True`: take the new address, and check it from the beginning.\n\nThe second template, `fetch.py`, does all five with httpx, and the certificate is still checked for the name, as it should be.\n\n**And there is another wall behind the code:** a server that gets links, and cannot reach the inner network at all. If the code forgets something, there is nothing for it to reach.'),
+      B('يلصق المورّد رابط صورة، وخادمك يحضرها. أنت ترى صفحة في الإنترنت. لكن من الذي يمشي إلى الرابط؟ **خادمك**، وهو يقف داخل شبكتك، خلف كل الأبواب:\n\n- `http://localhost:5678`: ‏n8n، بلا كلمة مرور من الداخل.\n- `http://169.254.169.254/`: عند كثير من شركات السحابة يعطي هذا العنوان مفاتيح الخادم نفسه.\n- `http://10.0.0.5/`: طابعة، أو قاعدة بيانات، أو جهاز لا يُحدَّث.\n\nفي الأسبوع 21 قبلت عناوين n8n وحدها. هذا ما زال الأفضل: **قائمة بالأسماء المسموحة**. والباقي لمن يجب أن يقبل أي رابط.\n\nالمثال فيه ستة أسماء:\n\n```\nlater.example   93.184.216.34    10.0.0.5  <- inside! 93.184.216.34\nsix.example     refused\nshared.example  refused\n```\n\n1. **افحص العنوان، لا الاسم.** ‏`sly.example` اسم عادي، وصاحبه كتب له `127.0.0.1`.\n2. **اسأل `is_global`، لا `is_private`.** ‏`100.64.0.9` من شبكة داخلية مشتركة، و`is_private` تقول عنه `False`.\n3. **`::ffff:10.0.0.5`** هو `10.0.0.5` بملابس IPv6. اخلعها أولاً. وله ملابس أخرى: `64:ff9b::a00:5` هو العنوان نفسه، و`is_global` تقول عنه `True`! لذلك لا يقبل القالب من IPv6 إلا ما يقع في `2000::/3`، وفيه كل العناوين العامة.\n4. **`later.example` هو الأصعب.** عند الفحص أعطى عنواناً عاماً، وبعد ثانية أعطى `10.0.0.5`. المكتبة تسأل مرة **ثانية** حين تتصل. اسم هذا DNS rebinding. العلاج: اتصل **بالعنوان الذي فحصته**، لا بالاسم من جديد.\n5. **وإعادة التوجيه رابط جديد.** صفحة عامة تجيب «اذهب إلى localhost». لا `follow_redirects=True`: خذ العنوان الجديد، وافحصه من أوله.\n\nالقالب الثاني، `fetch.py`، يفعل الخمسة مع httpx، والشهادة تُفحص للاسم كما يجب. ويرفض الجواب المضغوط: بضعة آلاف بايت قد تصير غيغابايت حين تُفتح.\n\n**وجدار آخر خلف الكود:** خادم يحضر الروابط ولا يستطيع أن يصل إلى الشبكة الداخلية أصلاً. إذا نسي الكود شيئاً، فلا يوجد ما يصل إليه.',
+        'A supplier pastes the link to a picture, and your server gets it. You see a page on the internet. But who walks to that link? **Your server**, and it stands inside of your network, behind all the doors:\n\n- `http://localhost:5678`: n8n, as it looks from the inside.\n- `http://169.254.169.254/`: with many cloud companies this address gives out the keys of the server itself.\n- `http://10.0.0.5/`: a printer, a database, or a machine that nobody updates.\n\nIn week 21 you only took addresses of n8n. That is still the best: **a list of allowed names**. And the rest is for those who have to take any link.\n\nThere are six names in the example:\n\n```\nlater.example   93.184.216.34    10.0.0.5  <- inside! 93.184.216.34\nsix.example     refused\nshared.example  refused\n```\n\n1. **Check the address, and not the name.** `sly.example` is a usual name, and its owner wrote `127.0.0.1` for it.\n2. **Ask `is_global`, and not `is_private`.** `100.64.0.9` belongs to a shared inner network, and `is_private` says `False` for it.\n3. **`::ffff:10.0.0.5`** is `10.0.0.5` in the clothes of IPv6. Take them off first. And it has other clothes: `64:ff9b::a00:5` is the same address, and `is_global` says `True` for it! So of IPv6 the template only takes what lies in `2000::/3`, where all the public addresses are.\n4. **`later.example` is the hardest.** At the check it gave a public address, and a second later it gave `10.0.0.5`. The library asks **once more** when it connects. This is named DNS rebinding. The cure: connect **to the address that you have checked**, and not to the name again.\n5. **And a redirect is a new link.** A public page answers “go to localhost”. So no `follow_redirects=True`: take the new address, and check it from the beginning.\n\nThe second template, `fetch.py`, does all five with httpx, and the certificate is still checked for the name, as it should be. It also refuses a compressed answer: a few thousand bytes can become gigabytes when they are opened.\n\n**And there is another wall behind the code:** a server that gets links, and cannot reach the inner network at all. If the code forgets something, there is nothing for it to reach.'),
       `from ipaddress import ip_address
 from urllib.parse import urlsplit
 
@@ -437,9 +437,12 @@ def keep_photo(chunks, folder):
     C(B('`fetch.py`: إحضار رابط بلا الوصول إلى الداخل (`uv add httpx`)', '`fetch.py`: get a link without reaching the inside (`uv add httpx`)'), `# fetch.py
 """Get a picture from a link that somebody sent, without reaching anything inside our own network."""
 import socket
-from ipaddress import ip_address
+from ipaddress import ip_address, ip_network
 from urllib.parse import urljoin, urlsplit
 import httpx
+
+
+PUBLIC_V6 = ip_network("2000::/3")        # all public IPv6 addresses are in here. The others can hide an inner IPv4 address
 
 
 class Refused(Exception):
@@ -453,7 +456,7 @@ def resolve(host):
 def outside(address):
     address = ip_address(address)
     address = getattr(address, "ipv4_mapped", None) or address
-    return address.is_global and not address.is_multicast
+    return address.is_global and not address.is_multicast and (address.version == 4 or address in PUBLIC_V6)
 
 
 def checked(url, hosts=None):
@@ -477,7 +480,7 @@ def fetch(url, hosts=None, most_bytes=8_000_000, hops=3, transport=None):
         for _ in range(hops + 1):
             host, address, path = checked(url, hosts)
             place = f"[{address}]" if ":" in address else address
-            request = client.build_request("GET", f"https://{place}{path}", headers={"Host": host},
+            request = client.build_request("GET", f"https://{place}{path}", headers={"Host": host, "Accept-Encoding": "identity"},
                                            extensions={"sni_hostname": host})      # the certificate is for the name
             answer = client.send(request, stream=True)
             try:
@@ -485,11 +488,13 @@ def fetch(url, hosts=None, most_bytes=8_000_000, hops=3, transport=None):
                     url = urljoin(f"https://{host}{path}", answer.headers["location"])
                     continue                                                       # and it is checked again
                 answer.raise_for_status()
+                if answer.headers.get("content-encoding", "identity") != "identity":
+                    raise Refused("compressed: a few bytes could become gigabytes")
                 got = bytearray()
-                for chunk in answer.iter_bytes():
-                    got += chunk
-                    if len(got) > most_bytes:
+                for chunk in answer.iter_raw():
+                    if len(got) + len(chunk) > most_bytes:
                         raise Refused("too large")
+                    got += chunk
                 return bytes(got)
             finally:
                 answer.close()

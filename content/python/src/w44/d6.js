@@ -567,7 +567,7 @@ for area, what, f in [
     ("s", "the answer shows the key when the courier is down", lambda s: (setattr(s, "courier_works", False), COURIER_KEY in says(lambda: s.desk.label("noor", s.reem)))[1]),
     ("s", "the log shows the key when the courier is down", lambda s: (setattr(s, "courier_works", False), says(lambda: s.desk.label("noor", s.reem)), COURIER_KEY in s.log())[2]),
     ("s", "the key is in the address", lambda s: (s.desk.label("noor", s.reem), COURIER_KEY in str(s.urls))[1]),
-    ("s", "the log has telephone numbers", lambda s: any(phone in s.log() for phone in PHONES.values())),
+    ("s", "the log has telephone numbers", lambda s: (setattr(s, "risk", lambda p: {}[PHONES["maha"]]), says(lambda: s.desk.decide("noor", s.maha, True)), any(phone in s.log() for phone in PHONES.values()))[2]),
     ("s", "the log has the code", lambda s: (code := s.yes(s.reem), code in s.log())[1]),
     ("s", "the answer shows where the files are", lambda s: s.home.name in says(lambda: s.desk.photo("reem", s.reem, "none.jpg"))),
     ("x", "the risk service is down", lambda s: (setattr(s, "risk", lambda p: 1 / 0), done(s.desk.decide("noor", s.maha, True)))[1]),
@@ -929,8 +929,8 @@ class Desk:
         if yes and row["amount"] > 50_000:
             try:
                 risk = float(self.risk(row["person"]))
-            except Exception:
-                log.exception("the risk service gave no answer for return %d", row["number"])
+            except Exception as error:
+                log.error("the risk service gave no answer for return %d: %s", row["number"], type(error).__name__)
                 raise No("this cannot be decided now, please try later") from None
             if not 0 <= risk < 0.5:
                 raise No("a manager has to call the customer first")

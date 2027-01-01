@@ -392,16 +392,22 @@ def asked_for(text):
     return {re.sub(r"[-_.]+", "-", re.match(r"[\\w.-]+", line)[0]).lower() for line in lines}
 
 
+def files(one):
+    return {(file.get("url", file.get("path")), file.get("hash")) for file in one.get("wheels", []) + [one.get("sdist", {})]}
+
+
 def remarks(name, new, old, now):
     source = new.get("source", {})
     if name in OURS and source.get("registry") == PYPI:
         yield "OURS, and it came from PyPI"
-    if old and old.get("source") != new.get("source"):
-        yield f"comes from another place now: {source}"
+    if source != (old or {"source": {"registry": PYPI}}).get("source"):
+        yield f"comes from another place: {source}"
+    if old and old.get("version") == new.get("version") and files(old) - files(new):
+        yield "THE SAME VERSION WITH OTHER FILES"
     if not new.get("wheels") and "registry" in source:
         yield "no wheel: installing it runs code of theirs"
-    files = new.get("wheels", []) + ([new["sdist"]] if "sdist" in new else [])
-    times = [datetime.fromisoformat(f["upload-time"]) for f in files if "upload-time" in f]
+    parts = new.get("wheels", []) + [new.get("sdist", {})]
+    times = [datetime.fromisoformat(f["upload-time"]) for f in parts if "upload-time" in f]
     if times and now - max(times) < YOUNG:
         yield f"only {(now - max(times)).days} days old"
 
@@ -415,7 +421,7 @@ def main(base="main"):
         if "virtual" in one.get("source", {}) or "editable" in one.get("source", {}):
             continue                       # the project itself
         was = old.get(name)
-        if was and was.get("version") == one.get("version") and was.get("source") == one.get("source"):
+        if was and all(was.get(key) == one.get(key) for key in ("version", "source")) and files(was) == files(one):
             continue
         notes = list(remarks(name, one, was, now))
         look += bool(notes) or (was is None and name in wanted)
@@ -435,20 +441,34 @@ import sys
 import zipfile
 from pathlib import Path, PurePosixPath
 
+MOST = 5_000_000                           # no more of one file: a small zip can hold gigabytes
 CALLS = re.compile(rb"\\b(exec|eval|compile|__import__|b64decode|subprocess|os\\.system|socket|urlopen|marshal)\\b")
 
 
+def lands(file):
+    """Where does the installer put it? \`x.data/purelib/y\` goes to \`y\`; the other \`.data\` folders go elsewhere on the disk."""
+    parts = file.parts
+    if parts[0].endswith(".data"):
+        return PurePosixPath(*parts[2:]) if len(parts) > 2 and parts[1] in ("purelib", "platlib") else None
+    return file
+
+
 def look(path):
-    name = Path(path).name.split("-")[0].lower()
+    name, version = Path(path).name.lower().split("-")[:2]
+    own = {name, f"{name}.py", f"{name}-{version}.dist-info"}
     with zipfile.ZipFile(path) as z:
         files = [info for info in z.infolist() if not info.is_dir()]
         yield f"{len(files)} files, {sum(info.file_size for info in files):,} bytes"
         for info in files:
-            file, data = PurePosixPath(info.filename), z.read(info)[:5_000_000]
-            first = file.parts[0].lower()
+            file = PurePosixPath(info.filename)
+            with z.open(info) as opened:
+                data = opened.read(MOST)
+            if info.file_size > MOST:
+                yield f"too large, so only its beginning was read: {file} ({info.file_size:,} bytes)"
+            place = lands(file)
             if file.suffix == ".pth" and re.search(rb"^import", data, re.MULTILINE):
                 yield f"RUNS AT EACH START OF PYTHON: {file}"
-            elif not first.startswith(name) and file.suffix != ".pth":
+            elif place is None or ".." in place.parts or place.parts[0].lower() not in own:
                 yield f"outside of its own folder: {file}"
             if file.name == "METADATA":
                 text = data.decode("utf-8", "replace").split("\\n\\n")[0]
