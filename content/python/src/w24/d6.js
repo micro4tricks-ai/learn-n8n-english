@@ -1,5 +1,5 @@
 // Python week 24, day 6 — review, the project of six months (the desk of a shop: an API, a worker, n8n, HTTPS, a backup, and a release that goes back by itself), test bank.
-// Checked 2026-12-30 with Docker 29.10.1, Compose 5.8.1, python:3.14-slim, n8n 2.42.5 and Caddy 2.10: 25 tests on Windows and Linux, twenty-two changes on purpose each caught; deployed, broken, gone back, backed up and restored on our own computer. Not on a rented server.
+// Checked 2026-12-30 with Docker 29.10.1, Compose 5.8.1, python:3.14-slim, n8n 2.42.5 and Caddy 2.10: 25 tests on Windows and Linux, twenty-two changes on purpose each caught; deployed, broken, gone back, backed up and restored on our own computer. Not on a rented server. 2027-01-01: the worker notes a signal in a list (no Event: a signal handler must not touch a lock), and its stop was measured again.
 const { B, Q, T, O } = require('../lib');
 module.exports = {
   title: B('مشروع الأشهر الستة: مكتب المتجر', 'The project of six months: the desk of a shop'),
@@ -318,7 +318,7 @@ def main() -> FastAPI:
 import json
 import logging
 import signal
-import threading
+import time
 import urllib.request
 from collections.abc import Callable
 from datetime import datetime, timedelta
@@ -360,16 +360,18 @@ def tick(settings: Settings, now: datetime, send: Callable[[Settings, Report], N
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     settings = load()
-    stop = threading.Event()
+    stop: list[int] = []  # a signal only adds its number here: no lock, and so no Event
     for name in (signal.SIGTERM, signal.SIGINT):  # docker stop sends SIGTERM
-        signal.signal(name, lambda *_: stop.set())
+        signal.signal(name, lambda number, _: stop.append(number))
     log.info("started, version %s, report at %s", settings.version, settings.report_at)
-    while not stop.is_set():
+    while not stop:
         try:
             tick(settings, datetime.now(settings.zone))
         except Exception:
             log.exception("this round failed; the next one comes in a minute")
-        stop.wait(60)
+        next_round = time.monotonic() + 60
+        while not stop and time.monotonic() < next_round:
+            time.sleep(0.5)
     log.info("stopped")
 
 
