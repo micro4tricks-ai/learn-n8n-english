@@ -1,9 +1,9 @@
 // The 48-week (12-month) Python journey (Python for automation, plus the HTML, CSS and JavaScript around it): months, week titles, ready weeks.
-// Months 1–3 are the intensive start (3 hours a day); then 2 hours a day from intermediate to expert.
+// Months 1–3 are the intensive start (3 hours a day); then 2 hours a day for the rest.
 JOURNEY.outline({
  track: 'python',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات بايثون', en: 'Python basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الدوال وهياكل البيانات', en: 'Functions and data structures' } },
@@ -63,9 +63,9 @@ JOURNEY.outline({
   { ar: 'كود يسهل تغييره: الأنماط والحدود', en: 'Code that is easy to change: patterns and borders' },
   { ar: 'اختبارات تجد الأخطاء', en: 'Tests that find mistakes' },
   { ar: 'أمان برنامجك', en: 'The security of your program' },
-  { ar: 'CI/CD والحاويات المتقدمة', en: 'CI/CD and advanced containers' },
-  { ar: 'النشر على السحابة والـ Serverless', en: 'Cloud deployment and serverless' },
-  { ar: 'المراقبة والصيانة طويلة المدى', en: 'Observability and long-term maintenance' },
-  { ar: 'مشروع الخبير النهائي', en: 'The expert capstone project' }
+  { ar: 'من الدفعة إلى العميل', en: 'From a push to a customer' },
+  { ar: 'السحابة بلا مفاجآت', en: 'The cloud without surprises' },
+  { ar: 'قبل أن يتصل العميل', en: 'Before the customer calls' },
+  { ar: 'المشروع الأخير: من الفكرة إلى يوم الانتقال', en: 'The last project: from the idea to the change' }
  ]
 });

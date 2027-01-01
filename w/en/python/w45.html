@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 45: CI/CD and containers · Python for automation and the web</title>
-<meta name="description" content="Move deployment from «works on my machine» to a professional pipeline: small, secure Docker images, services that shut down gracefully, fast pipelines with matrices, caching and no long-lived secrets, zero-downtime deploys with blue-green and expand/contract migrations, and numbered releases with a ">
+<title>Week 45: From a push to a customer · Python for automation and the web</title>
+<meta name="description" content="The code is ready on your computer. This week is about the way from there to the customers, without anybody noticing. You build a small image with a digest and no secrets, make the program start when it is ready and stop once it has finished what it holds, write a road that builds once and tries tha">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w45.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w45.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w45.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/python/w45.html">
-<meta property="og:title" content="Week 45: CI/CD and containers · Python for automation and the web">
-<meta property="og:description" content="Move deployment from «works on my machine» to a professional pipeline: small, secure Docker images, services that shut down gracefully, fast pipelines with matrices, caching and no long-lived secrets, zero-downtime deploys with blue-green and expand/contract migrations, and numbered releases with a ">
+<meta property="og:title" content="Week 45: From a push to a customer · Python for automation and the web">
+<meta property="og:description" content="The code is ready on your computer. This week is about the way from there to the customers, without anybody noticing. You build a small image with a digest and no secrets, make the program start when it is ready and stop once it has finished what it holds, write a road that builds once and tries tha">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/python/w45.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">Python for automation and the web</a> · <a href="../../../w/python/w45.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 45: CI/CD and containers</h1>
-<p>Move deployment from «works on my machine» to a professional pipeline: small, secure Docker images, services that shut down gracefully, fast pipelines with matrices, caching and no long-lived secrets, zero-downtime deploys with blue-green and expand/contract migrations, and numbered releases with a changelog.</p>
+<h1>Week 45: From a push to a customer</h1>
+<p>The code is ready on your computer. This week is about the way from there to the customers, without anybody noticing. You build a small image with a digest and no secrets, make the program start when it is ready and stop once it has finished what it holds, write a road that builds once and tries that very image, give a new version to a few customers first, and know at any moment what is running and who built it. In the project you write a gate that releases to three servers, and goes back by itself on 28 bad days.</p>
 <p><a class="link-btn" href="../../../python.html#journey?w=45">Start this week in the app</a></p>
-<section><h2>Day 1: A production Dockerfile</h2><p>A small, fast-building, secure image.</p><ul><li>Multi-stage</li><li>Layer order</li><li>Linting the Dockerfile</li></ul></section>
-<section><h2>Day 2: Python inside a container</h2><p>A service that starts and stops properly.</p><ul><li>Graceful shutdown</li><li>Health and readiness</li><li>Workers and config</li></ul></section>
-<section><h2>Day 3: Advanced pipelines</h2><p>Fast, safe CI that covers everything.</p><ul><li>Matrix and cache</li><li>No long-lived secrets</li><li>Build once, deploy many</li></ul></section>
-<section><h2>Day 4: Zero-downtime deploys</h2><p>A new version without customers noticing.</p><ul><li>Environments and the approval gate</li><li>Blue-green and rolling</li><li>Expand/contract migrations</li></ul></section>
-<section><h2>Day 5: Releases and image security</h2><p>Every release has a number, a story and a scan.</p><ul><li>Numbers and commits</li><li>Scanning and signing images</li><li>Reusable workflows</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>From commit to production, safely and without downtime.</p></section>
+<section><h2>Day 1: An image that you can trust</h2><p>You know why Docker builds again, let a red test stop the image, leave no secret in a layer, run the program under a user number that writes at one place, and release what you have tested, and not its name.</p><ul><li>Why did it build everything again?</li><li>A gate inside the build</li><li>What was deleted has not gone</li><li>Numbers, and not names</li><li>The same name, and something else behind it</li></ul></section>
+<section><h2>Day 2: It starts when it is ready, and stops politely</h2><p>You let your program finish what it has in its hands before it stops, change one version for another without an error for a customer, tell “stuck” from “not ready”, count memory and connections before the release, and give the log a limit.</p><ul><li>Who hears the signal?</li><li>The order of the change</li><li>Two questions, and not one</li><li>Count before you release</li><li>A log that does not fill the disk</li></ul></section>
+<section><h2>Day 3: The way from a push to an image</h2><p>You shorten the check at the right place, name the store so that it does not grow old, try the image itself before you give it a number, separate the job that reads strangers from the one that holds secrets, and leave no test that fails “now and then”.</p><ul><li>Why do we wait?</li><li>A store with the right name</li><li>Try the image, and not the code</li><li>Whoever reads strangers holds nothing</li><li>Red by chance</li></ul></section>
+<section><h2>Day 4: A new version that nobody notices</h2><p>You change a table while two versions work, choose the way to change over by how many are hurt, count how many requests are enough before you open the door to all, write a release that goes back by itself even in silence, and separate the release from the start with a flag that has an end date.</p><ul><li>One table for two versions</li><li>Four ways to change over</li><li>How many requests are enough?</li><li>It goes back by itself</li><li>A switch in the program</li></ul></section>
+<section><h2>Day 5: A release with a story</h2><p>You know what is really running on each server, measure your releases with five numbers, choose between going back and repairing by how many are hurt, check an image that nobody has touched, and start no image of which you do not know who built it.</p><ul><li>What is really running now?</li><li>Five numbers about releases</li><li>Back or forward?</li><li>An image that grows old by itself</li><li>Who built this image?</li></ul></section>
+<section><h2>Day 6: Project: the gate</h2><p>A program that brings a new version to three servers while the customers keep coming, and goes back by itself when the version is bad, or when the power goes in the middle. You start with one that an agent has written, and that only works on a usual day. Then test yourself on the whole week.</p></section>
 <nav><a href="w44.html">Previous week</a> <a href="w46.html">Next week</a></nav>
 </main>
 </body>
