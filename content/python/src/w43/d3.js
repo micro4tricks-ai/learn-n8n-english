@@ -116,11 +116,13 @@ def real_today(path):                                            # and as it is 
 
 def clean(value, key=""):
     """Nothing secret goes into a file that the whole team reads."""
+    if key in ("token", "driver"):
+        return {"token": "***", "driver": "0500000000"}[key]
     if isinstance(value, dict):
         return {name: clean(inner, name) for name, inner in value.items()}
     if isinstance(value, list):
-        return [clean(inner, key) for inner in value]
-    return {"token": "***", "driver": "0500000000"}.get(key, value)
+        return [clean(inner) for inner in value]
+    return value
 
 
 class Tape:
@@ -505,12 +507,12 @@ OLDEST = timedelta(days=90)
 
 
 def clean(value, name=""):
+    if SECRET.search(name) and value is not None:
+        return "***"                                 # first: also all that lies inside of it
     if isinstance(value, dict):
         return {key: clean(inner, key) for key, inner in value.items()}
     if isinstance(value, list):
-        return [clean(inner, name) for inner in value]
-    if SECRET.search(name) and value is not None:
-        return "***"
+        return [clean(inner) for inner in value]
     return IN_ADDRESS.sub(r"\\1***", PHONE.sub("0500000000", value)) if isinstance(value, str) else value
 
 
