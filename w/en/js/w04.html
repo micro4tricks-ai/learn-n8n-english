@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 4: Arrays and the month project · JavaScript and the web for automation</title>
-<meta name="description" content="Master arrays: create, read, add, remove, search, sort, slice and merge, and understand copies versus references — then deliver the first month’s project: a complete tool that reads data, cleans it, calculates and produces a report.">
+<title>Week 4: Lists, and the project of the first month · JavaScript and the web for automation</title>
+<meta name="description" content="You keep each order in one record and all the orders in a list, add to it, remove from it, and find what you are looking for. You know when you have a copy and when you have a second name for the same thing, put names and numbers in order as people do, and describe numbers honestly. The project of t">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w04.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w04.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w04.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w04.html">
-<meta property="og:title" content="Week 4: Arrays and the month project · JavaScript and the web for automation">
-<meta property="og:description" content="Master arrays: create, read, add, remove, search, sort, slice and merge, and understand copies versus references — then deliver the first month’s project: a complete tool that reads data, cleans it, calculates and produces a report.">
+<meta property="og:title" content="Week 4: Lists, and the project of the first month · JavaScript and the web for automation">
+<meta property="og:description" content="You keep each order in one record and all the orders in a list, add to it, remove from it, and find what you are looking for. You know when you have a copy and when you have a second name for the same thing, put names and numbers in order as people do, and describe numbers honestly. The project of t">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w04.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w04.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 4: Arrays and the month project</h1>
-<p>Master arrays: create, read, add, remove, search, sort, slice and merge, and understand copies versus references — then deliver the first month’s project: a complete tool that reads data, cleans it, calculates and produces a report.</p>
+<h1>Week 4: Lists, and the project of the first month</h1>
+<p>You keep each order in one record and all the orders in a list, add to it, remove from it, and find what you are looking for. You know when you have a copy and when you have a second name for the same thing, put names and numbers in order as people do, and describe numbers honestly. The project of the month is a program that reads the sales of three branches from a file with mistakes in it, and shows Huda which of them needs help, checked by a program with twelve files.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=4">Start this week in the app</a></p>
-<section><h2>Day 1: The array: an ordered list</h2><p>Create arrays, read and change their items by index, and know their length.</p><ul><li>Creating an array and reading from it</li><li>const with an array</li><li>Changing an item and the length</li><li>An array of objects = a data table</li><li>Arrays inside arrays</li></ul></section>
-<section><h2>Day 2: Adding and removing: push, pop and splice</h2><p>Add and remove items at the end, the start and the middle, and know which methods change the original array.</p><ul><li>push and pop: at the end</li><li>unshift and shift: at the start</li><li>splice: removing or adding in the middle</li><li>Does it change the original or return a new one?</li><li>includes, indexOf and find on arrays</li></ul></section>
-<section><h2>Day 3: Slicing, merging and copying</h2><p>Slice, merge and copy arrays safely with slice, concat, spread and destructuring, and understand shallow copies.</p><ul><li>slice: a part without changing anything</li><li>Spread: ... for copying and merging</li><li>Destructuring arrays</li><li>Shallow copies</li><li>References: two names, one array</li></ul></section>
-<section><h2>Day 4: Sorting, searching and statistics</h2><p>Sort numbers, text and objects correctly, and compute simple statistics (sum, mean, median, max and min) from arrays.</p><ul><li>The sort trap with numbers</li><li>Sorting objects by more than one key</li><li>Sum, mean and the largest</li><li>The median, and why it can be more honest than the mean</li><li>Removing duplicates and counting repeats</li></ul></section>
-<section><h2>Day 5: The first month’s project: a sales report from raw data</h2><p>Bring the whole month into one tool: read a raw table, turn it into objects, clean, validate, calculate, sort and produce a report.</p><ul><li>The plan: six steps</li><li>From a table to objects</li><li>Clean and validate in one step</li><li>Calculate, group and sort</li><li>The final report</li></ul></section>
-<section><h2>Day 6: Month 1 review, project and test</h2><p>Review the whole month, deliver the first month’s project, and pass the weekly test (then the month exam).</p></section>
+<section><h2>Day 1: A list with an order</h2><p>Put many things under one name, reach any of them, and write each order as one record, so that a name and its amount are never parted.</p><ul><li>A list with an order</li><li>Change what is in it</li><li>One record for each order</li><li>Go over the records</li><li>A list, or fields with names?</li></ul></section>
+<section><h2>Day 2: Add, remove and find</h2><p>Add to a list and take from either end, remove the one that you mean and no other, build a list of what passes your question, and find a record by its number.</p><ul><li>The queue: add at the end, take from the front</li><li>In the middle: <code>splice</code></li><li>A new list of what passes</li><li>Is it in there? And where?</li><li>Do not remove while you go over it</li></ul></section>
+<section><h2>Day 3: The copy and the original</h2><p>Know when you have two lists and when you have two names for one, copy as deep as you need, hand a line out to names, and cut a long list into pages.</p><ul><li>A part of a list: <code>slice</code></li><li>Two names, one list</li><li>A real copy: <code>...</code></li><li>Take a list apart into names</li><li>Pages of ten</li></ul></section>
+<section><h2>Day 4: Put in order as people do</h2><p>Put numbers, names and numbered files in the right order without spoiling the original list, sort by two keys, and give equals the same rank.</p><ul><li>Why does 10 come before 9?</li><li>Do you sort the original, or a copy?</li><li>Put names in order for people</li><li>By city, and then by amount</li><li>The top three, and equals</li></ul></section>
+<section><h2>Day 5: Numbers that tell the truth</h2><p>Describe a list of numbers honestly, find an order that came twice, group records by city, read a table by its headings, and write a share that does not fool anybody.</p><ul><li>The mean, and the one in the middle</li><li>The same order twice</li><li>A list for each city</li><li>The headings name the fields</li><li>A share: of what?</li></ul></section>
+<section><h2>Day 6: Project of the month: the sales of the branches</h2><p>Write a complete program that reads a file with the mistakes that people make, turns it into a sorted and honest report, and then say in three sentences what it means. After it comes the test of the whole month.</p></section>
 <nav><a href="w03.html">Previous week</a> <a href="w05.html">Next week</a></nav>
 </main>
 </body>
