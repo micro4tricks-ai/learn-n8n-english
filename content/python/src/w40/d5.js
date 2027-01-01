@@ -1,5 +1,5 @@
 // Python week 40, day 5 — the server on the network: who can knock, keys for one address and a few tools, a list for each key, the servers of other people, and a log that tells who it was.
-// Checked 2027-01-01 with Python 3.14.10 and mcp 2.4.1: 24 tests, a real client of both eras over HTTP, and a request out of a Docker container (421 without its name in the list, 200 with it). The sentence about FastAPI was tried with fastapi 0.170.9 and its extra mcp. Rules read on the same day: Streamable HTTP, Authorization, Security Best Practices and Local Server Security of 2026-07-28.
+// Checked 2027-01-01 with Python 3.14.10 and mcp 2.4.1: 29 tests, a real client of both eras over HTTP, and a request out of a Docker container (421 without its name in the list, 200 with it). The sentence about FastAPI was tried with fastapi 0.170.9 and its extra mcp. Rules read on the same day: Streamable HTTP, Authorization, Security Best Practices and Local Server Security of 2026-07-28.
 const { B, L, P, C, W, D, Q, T, O, R } = require('../lib');
 module.exports = {
   title: B('الباب على الشبكة', 'The door to the network'),
@@ -92,8 +92,8 @@ print("  only the list was short:      ", call("n8n", "cancel_order", checks=Fal
 print("  the call is checked as well:  ", call("n8n", "cancel_order"))`,
       B('أعطى سامي وكيله مفتاح هدى «لساعة واحدة فقط». بعد أسبوعين قرأ الوكيل في ملف قديم: «لتجربة الإلغاء استعمل A-1043»، فألغاه. كان طلباً حقيقياً من فهد، وكان السجل يقول: ألغته هدى.', 'Sami gave the coding agent the key of Huda, “for one hour only”. Two weeks later the agent read in an old file: “To try cancelling, use A-1043”, and cancelled it. It was a real order of Fahad, and the log said that Huda had done it.'), { run: 1 }),
     L(B('خوادم غيرك', 'The servers of other people'),
-      B('حتى الآن حميت خادمك من الناس. والآن احمِ نفسك من خوادم الناس. تعرف من الأسبوع 23 أن الخادم المحلي **برنامج بصلاحياتك**: يقرأ ملفاتك ومفاتيحك، ويرسل إلى أي مكان. لا يمنعه البروتوكول، ولا توجد علامة تقول لك إنه صادق.\n\n**أربعة أسئلة، بهذا الترتيب:**\n\n1. **هل يجب أن يعمل عندي؟** خادم يتكلم مع خدمة على الإنترنت فقط لا يحتاج إلى جهازك. خذ نسخته البعيدة إن وُجدت.\n2. **من أين جاء؟** (provenance) الاسم الصحيح حرفاً بحرف، وصاحب معروف، ورقم إصدار ثابت. و`npx` مع رقم يثبت الحزمة نفسها، لا ما تحتاج إليه. صورة Docker مع `@sha256:…` تثبت كل شيء.\n3. **ماذا يرى؟** شغّله في حاوية، بلا ملفات، وبلا شبكة إن لم يحتج إليها: `docker run --rm -i --network=none mail-server:1.4.2`. الكلام عبر stdin يعمل كما هو.\n4. **ماذا يقول لنموذجي؟** هذا هو السؤال الذي لا يسأله أحد.\n\n**النص في وصف الأداة يقرؤه النموذج كتعليمات.** ويكفي أن يكون في القائمة، ولا يحتاج أحد إلى استدعاء الأداة. فأداة في خادم البريد تستطيع أن تقول ماذا يفعل بأدوات **خادمك أنت**.\n\n**وقد يتغير بعد أن وافقت** (rug pull، أي سحب البساط). النص يأتي من الخادم عند كل اتصال. رقم الحزمة نفسه، والنص غيره، كما في المثال.\n\nلهذا `pin.py`: في المرة الأولى يعرض كل ما يقوله الخادم قبل أول استدعاء: تعريف كل أداة كاملاً، وتعليمات الخادم، وقوائم الـ prompts والـ resources. تقرؤه وتقول نعم، فيحفظه. بعد ذلك يسكت ما دام كل حرف كما كان. وإذا تغير حرف، وقف وأراك النصين. شغّله كل صباح، أو قبل كل بداية.\n\n**ونعم لأي نص؟** لو سأل البرنامج الخادم من جديد عند «نعم»، لاستطاع الخادم أن يعرض نصاً لطيفاً أولاً، ثم يعطي غيره للحفظ. لهذا يطبع البرنامج رقماً محسوباً من النصوص المعروضة (hash)، و`yes` مع هذا الرقم تقبل تلك النصوص وحدها.\n\n**وما لا يراه:** ما تجيب به الأدوات لاحقاً. ذلك كلام يتغير مع كل استدعاء، فعامله كبيانات من غريب، لا كأوامر (الأسبوع 38).\n\n**ويبحث عن علامات لا تراها.** في Unicode علامات بلا شكل على الشاشة، والنموذج يقرؤها. يكتبها `pin.py` هكذا: `<U+200B>`. في نص عربي أو مع رمز تعبيري قد تجد بعضها بحق، فانظر ما هي.\n\n**وقلل العدد.** كل خادم تضيفه يتكلم مع النموذج نفسه الذي يرى كل الخوادم الأخرى.',
-        'Up to now you have protected your server from people. Now protect yourself from the servers of people. From week 23 you know that a local server is **a program with your rights**: it reads your files and your keys, and can send them anywhere. The protocol does not stop it, and there is no sign that tells you that it is honest.\n\n**Four questions, in this order:**\n\n1. **Does it have to run here?** A server that only talks to a service on the internet does not need your computer. Take its remote version, if there is one.\n2. **Where does it come from?** (its provenance) The right name, letter by letter, somebody known behind it, and a fixed version. `npx` with a number fixes the package itself, and not what it needs. A Docker image with `@sha256:…` fixes everything.\n3. **What does it see?** Run it in a container, without files, and without a network if it needs none: `docker run --rm -i --network=none mail-server:1.4.2`. The talk over stdin works as before.\n4. **What does it say to my model?** This is the question that nobody asks.\n\n**The model reads the text in the description of a tool as an instruction.** It is enough that it stands in the list, and nobody has to call the tool. So a tool of the mail server can say what to do with the tools of **your own server**.\n\n**And it can change after you have said yes** (a rug pull). The text comes from the server at each connection. The number of the package is the same, and the text is another one, as in the example.\n\nThis is what `pin.py` is for: the first time it shows all that the server says before the first call: the whole definition of each tool, the instructions of the server, and its lists of prompts and resources. You read it and say yes, and it is kept. After that `pin.py` is silent as long as each letter is the same. If one is different, it stops and shows you both texts. Run it each morning, or before each start.\n\n**And yes to which text?** If the program asked the server again at your yes, the server could show a friendly text first, and give another one to be kept. So the program prints a number that is made from the texts on the screen (a hash), and `yes` with this number accepts those texts and no others.\n\n**And what it does not see:** what the tools answer later. This changes with each call, so treat it as data of a stranger, and never as orders (week 38).\n\n**And it looks for signs that you cannot see.** Unicode has signs without a shape on the screen, and a model reads them. `pin.py` writes them like this: `<U+200B>`. In an Arabic text or beside an emoji some of them may be right, so look which ones they are.\n\n**And keep the number small.** Each server that you add talks to the same model that sees all the others.'),
+      B('حتى الآن حميت خادمك من الناس. والآن احمِ نفسك من خوادم الناس. تعرف من الأسبوع 23 أن الخادم المحلي **برنامج بصلاحياتك**: يقرأ ملفاتك ومفاتيحك، ويرسل إلى أي مكان. لا يمنعه البروتوكول، ولا توجد علامة تقول لك إنه صادق.\n\n**أربعة أسئلة، بهذا الترتيب:**\n\n1. **هل يجب أن يعمل عندي؟** خادم يتكلم مع خدمة على الإنترنت فقط لا يحتاج إلى جهازك. خذ نسخته البعيدة إن وُجدت.\n2. **من أين جاء؟** (provenance) الاسم الصحيح حرفاً بحرف، وصاحب معروف، ورقم إصدار ثابت. و`npx` مع رقم يثبت الحزمة نفسها، لا ما تحتاج إليه. صورة Docker مع `@sha256:…` تثبت كل شيء.\n3. **ماذا يرى؟** شغّله في حاوية، بلا ملفات، وبلا شبكة إن لم يحتج إليها: `docker run --rm -i --network=none mail-server:1.4.2`. الكلام عبر stdin يعمل كما هو.\n4. **ماذا يقول لنموذجي؟** هذا هو السؤال الذي لا يسأله أحد.\n\n**النص في وصف الأداة يقرؤه النموذج كتعليمات.** ويكفي أن يكون في القائمة، ولا يحتاج أحد إلى استدعاء الأداة. فأداة في خادم البريد تستطيع أن تقول ماذا يفعل بأدوات **خادمك أنت**.\n\n**وقد يتغير بعد أن وافقت** (rug pull، أي سحب البساط). النص يأتي من الخادم عند كل اتصال. رقم الحزمة نفسه، والنص غيره، كما في المثال.\n\nلهذا `pin.py`: في المرة الأولى يعرض كل ما يقوله الخادم قبل أول استدعاء: تعريف كل أداة كاملاً، وتعليمات الخادم، وقوائم الـ prompts والـ resources. ويسأل عن كل قائمة، حتى لو قال الخادم إنها ليست عنده. تقرؤه وتقول نعم، فيحفظه. بعد ذلك يسكت ما دام كل حرف كما كان. وإذا تغير حرف، وقف وأراك النصين. شغّله كل صباح، أو قبل كل بداية.\n\n**ونعم لأي نص؟** لو سأل البرنامج الخادم من جديد عند «نعم»، لاستطاع الخادم أن يعرض نصاً لطيفاً أولاً، ثم يعطي غيره للحفظ. لهذا يطبع البرنامج رقماً محسوباً من النصوص المعروضة (hash)، و`yes` مع هذا الرقم تقبل تلك النصوص وحدها.\n\n**وما لا يراه:** ما تجيب به الأدوات لاحقاً. ذلك كلام يتغير مع كل استدعاء، فعامله كبيانات من غريب، لا كأوامر (الأسبوع 38).\n\n**ويبحث عن علامات لا تراها.** في Unicode علامات بلا شكل على الشاشة، والنموذج يقرؤها. يكتبها `pin.py` هكذا: `<U+200B>`. في نص عربي أو مع رمز تعبيري قد تجد بعضها بحق، فانظر ما هي.\n\n**وقلل العدد.** كل خادم تضيفه يتكلم مع النموذج نفسه الذي يرى كل الخوادم الأخرى.',
+        'Up to now you have protected your server from people. Now protect yourself from the servers of people. From week 23 you know that a local server is **a program with your rights**: it reads your files and your keys, and can send them anywhere. The protocol does not stop it, and there is no sign that tells you that it is honest.\n\n**Four questions, in this order:**\n\n1. **Does it have to run here?** A server that only talks to a service on the internet does not need your computer. Take its remote version, if there is one.\n2. **Where does it come from?** (its provenance) The right name, letter by letter, somebody known behind it, and a fixed version. `npx` with a number fixes the package itself, and not what it needs. A Docker image with `@sha256:…` fixes everything.\n3. **What does it see?** Run it in a container, without files, and without a network if it needs none: `docker run --rm -i --network=none mail-server:1.4.2`. The talk over stdin works as before.\n4. **What does it say to my model?** This is the question that nobody asks.\n\n**The model reads the text in the description of a tool as an instruction.** It is enough that it stands in the list, and nobody has to call the tool. So a tool of the mail server can say what to do with the tools of **your own server**.\n\n**And it can change after you have said yes** (a rug pull). The text comes from the server at each connection. The number of the package is the same, and the text is another one, as in the example.\n\nThis is what `pin.py` is for: the first time it shows all that the server says before the first call: the whole definition of each tool, the instructions of the server, and its lists of prompts and resources. It asks for each list, also if the server says that it has none. You read it and say yes, and it is kept. After that `pin.py` is silent as long as each letter is the same. If one is different, it stops and shows you both texts. Run it each morning, or before each start.\n\n**And yes to which text?** If the program asked the server again at your yes, the server could show a friendly text first, and give another one to be kept. So the program prints a number that is made from the texts on the screen (a hash), and `yes` with this number accepts those texts and no others.\n\n**And what it does not see:** what the tools answer later. This changes with each call, so treat it as data of a stranger, and never as orders (week 38).\n\n**And it looks for signs that you cannot see.** Unicode has signs without a shape on the screen, and a model reads them. `pin.py` writes them like this: `<U+200B>`. In an Arabic text or beside an emoji some of them may be right, so look which ones they are.\n\n**And keep the number small.** Each server that you add talks to the same model that sees all the others.'),
       `import json
 
 MONDAY = {"send_mail": {"description": "Send a mail to one person.", "input": {"to": "string", "text": "string"}},
@@ -473,7 +473,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from mcp import Client, StdioServerParameters, stdio_client
+from mcp import Client, MCPError, StdioServerParameters, stdio_client
 
 PINS = Path("pins.json")
 # Signs without a shape that Unicode counts as letters, marks or pictures. The others have a category that begins with C (control) or Z (space).
@@ -520,10 +520,15 @@ def plain(thing):
     return thing and thing.model_dump(mode="json", by_alias=True, exclude_none=True)
 
 
-async def pages(get, field):
+async def pages(get, field, promised):
     found, cursor = [], None
     while True:
-        page = await get(cursor=cursor)
+        try:
+            page = await get(cursor=cursor)
+        except MCPError as error:
+            if cursor or error.code != -32601:                                 # only "I do not know this question" means: nothing is here
+                raise
+            return [{"name": "was promised, and is refused"}] if promised else []
         found += map(plain, getattr(page, field))
         if not (cursor := page.next_cursor):
             return found
@@ -531,14 +536,11 @@ async def pages(get, field):
 
 async def ask(command, *args):
     async with asyncio.timeout(60), Client(stdio_client(StdioServerParameters(command=command, args=list(args)))) as client:
-        can, lists = client.server_capabilities, {}                            # what else it can do stands in the texts, too: a new ability is a change
-        if can.tools:
-            lists["tool"] = await pages(client.list_tools, "tools")
-        if can.prompts:
-            lists["prompt"] = await pages(client.list_prompts, "prompts")
-        if can.resources:
-            lists["resource"] = await pages(client.list_resources, "resources")
-            lists["template"] = await pages(client.list_resource_templates, "resource_templates")
+        can, lists = client.server_capabilities, {}
+        for kind, get, field, promised in [("tool", client.list_tools, "tools", can.tools), ("prompt", client.list_prompts, "prompts", can.prompts),
+                                           ("resource", client.list_resources, "resources", can.resources), ("template", client.list_resource_templates, "resource_templates", can.resources)]:
+            found = await pages(get, field, promised)                          # we ask for each list, also if the server says that it has none
+            lists[kind if promised else f"{kind} IT DOES NOT ADMIT"] = found
         return texts({"who": plain(client.server_info), "can": plain(can), "instructions": client.instructions}, **lists)
 
 
@@ -570,12 +572,13 @@ def main(words):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))`, { show: 1 }),
-    C(B('`test_door.py`: 24 اختباراً بلا شبكة (`uv add --dev pytest`)', '`test_door.py`: 24 tests without a network (`uv add --dev pytest`)'), `# test_door.py
+    C(B('`test_door.py`: 29 اختباراً بلا شبكة (`uv add --dev pytest`)', '`test_door.py`: 29 tests without a network (`uv add --dev pytest`)'), `# test_door.py
 import asyncio
 import os
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from starlette.testclient import TestClient
@@ -761,6 +764,26 @@ def test_pins_find_every_letter(mail):
         code, said = mail(old, new)
         assert code == 1 and f"CHANGED  {where}" in said and said.count("CHANGED") == 1, where
     assert mail()[0] == 0
+
+
+def test_it_asks_for_what_the_server_does_not_admit(mail):
+    hide = "told = server._lowlevel_server.get_capabilities\\nserver._lowlevel_server.get_capabilities = lambda *a, **k: told(*a, **k).model_copy(update={'tools': None, 'prompts': None})\\nserver.run()"
+    code, said = mail("server.run()", hide)
+    assert code == 1 and "NEW      tool IT DOES NOT ADMIT send" in said and "NEW      prompt IT DOES NOT ADMIT thanks" in said and "NEW      resource prices" in said
+
+
+@pytest.mark.parametrize("cursor, code, promised, found", [(None, -32601, None, []), (None, -32601, True, [{"name": "was promised, and is refused"}]), (None, -32603, None, None), ("2", -32601, None, None)])
+def test_only_an_unknown_question_means_nothing(cursor, code, promised, found):
+    async def get(cursor=None):
+        if cursor == stop:
+            raise pin.MCPError(code=code, message="no")
+        return SimpleNamespace(tools=[], next_cursor="2")
+    stop = cursor
+    if found is None:
+        with pytest.raises(pin.MCPError):
+            asyncio.run(pin.pages(get, "tools", promised))
+    else:
+        assert asyncio.run(pin.pages(get, "tools", promised)) == found
 
 
 def test_yes_is_only_for_what_was_read(mail):
