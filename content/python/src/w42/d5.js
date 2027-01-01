@@ -415,7 +415,7 @@ except ValueError as error:
     assert text.index("DATABASE") < text.index("TIMEOUT") < text.index("TRIES") and "KEY" not in text and "hidden" not in text, text
     assert error.__cause__ is None and (error.__context__ is None or error.__suppress_context__), "the error inside shows the value as well"
 assert load({}, {}) == {}` },
-      [B('اجمع الأسماء في قائمة داخل الحلقة، وارمِ **بعد** الحلقة. هكذا لا يحمل الخطأ خطأً آخر في داخله.', 'Collect the names in a list inside of the loop, and raise **after** it. So the error does not carry another one inside.'), B('`(env.get(name) or \\"\\").strip() or default` تجمع الغائب والفارغ والفراغات.', '`(env.get(name) or \\"\\").strip() or default` covers what is missing, what is empty, and what is only spaces.')],
+      [B('اجمع الأسماء في قائمة داخل الحلقة، وارمِ **بعد** الحلقة. هكذا لا يحمل الخطأ خطأً آخر في داخله.', 'Collect the names in a list inside of the loop, and raise **after** it. So the error does not carry another one inside.'), B('`(env.get(name) or "").strip() or default` تجمع الغائب والفارغ والفراغات.', '`(env.get(name) or "").strip() or default` covers what is missing, what is empty, and what is only spaces.')],
       `def load(env, wanted):
     found, wrong = {}, []
     for name, (kind, default) in wanted.items():
