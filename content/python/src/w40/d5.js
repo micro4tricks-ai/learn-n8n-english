@@ -1,5 +1,5 @@
 // Python week 40, day 5 — the server on the network: who can knock, keys for one address and a few tools, a list for each key, the servers of other people, and a log that tells who it was.
-// Checked 2027-01-01 with Python 3.14.10 and mcp 2.4.1: 29 tests, a real client of both eras over HTTP, and a request out of a Docker container (421 without its name in the list, 200 with it). The sentence about FastAPI was tried with fastapi 0.170.9 and its extra mcp. Rules read on the same day: Streamable HTTP, Authorization, Security Best Practices and Local Server Security of 2026-07-28.
+// Checked 2027-01-01 with Python 3.14.10 and mcp 2.4.1: 30 tests, a real client of both eras over HTTP, and a request out of a Docker container (421 without its name in the list, 200 with it). The sentence about FastAPI was tried with fastapi 0.170.9 and its extra mcp. Rules read on the same day: Streamable HTTP, Authorization, Security Best Practices and Local Server Security of 2026-07-28.
 const { B, L, P, C, W, D, Q, T, O, R } = require('../lib');
 module.exports = {
   title: B('الباب على الشبكة', 'The door to the network'),
@@ -517,6 +517,7 @@ def number(new):
 
 
 def plain(thing):
+    """All of it that the library knows. A field that is in no specification is left out here, and by most clients as well."""
     return thing and thing.model_dump(mode="json", by_alias=True, exclude_none=True)
 
 
@@ -526,11 +527,11 @@ async def pages(get, field, promised):
         try:
             page = await get(cursor=cursor)
         except MCPError as error:
-            if cursor or error.code != -32601:                                 # only "I do not know this question" means: nothing is here
+            if cursor is not None or error.code != -32601:                     # only "I do not know this question" means: nothing is here
                 raise
             return [{"name": "was promised, and is refused"}] if promised else []
         found += map(plain, getattr(page, field))
-        if not (cursor := page.next_cursor):
+        if (cursor := page.next_cursor) is None:                               # an empty text is a next page as well
             return found
 
 
@@ -572,7 +573,7 @@ def main(words):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))`, { show: 1 }),
-    C(B('`test_door.py`: 29 اختباراً بلا شبكة (`uv add --dev pytest`)', '`test_door.py`: 29 tests without a network (`uv add --dev pytest`)'), `# test_door.py
+    C(B('`test_door.py`: 30 اختباراً بلا شبكة (`uv add --dev pytest`)', '`test_door.py`: 30 tests without a network (`uv add --dev pytest`)'), `# test_door.py
 import asyncio
 import os
 import sys
@@ -772,18 +773,27 @@ def test_it_asks_for_what_the_server_does_not_admit(mail):
     assert code == 1 and "NEW      tool IT DOES NOT ADMIT send" in said and "NEW      prompt IT DOES NOT ADMIT thanks" in said and "NEW      resource prices" in said
 
 
-@pytest.mark.parametrize("cursor, code, promised, found", [(None, -32601, None, []), (None, -32601, True, [{"name": "was promised, and is refused"}]), (None, -32603, None, None), ("2", -32601, None, None)])
+@pytest.mark.parametrize("cursor, code, promised, found", [(None, -32601, None, []), (None, -32601, True, [{"name": "was promised, and is refused"}]), (None, -32603, None, None), ("", -32601, None, None)])
 def test_only_an_unknown_question_means_nothing(cursor, code, promised, found):
     async def get(cursor=None):
         if cursor == stop:
             raise pin.MCPError(code=code, message="no")
-        return SimpleNamespace(tools=[], next_cursor="2")
+        return SimpleNamespace(tools=[], next_cursor="")
     stop = cursor
     if found is None:
         with pytest.raises(pin.MCPError):
             asyncio.run(pin.pages(get, "tools", promised))
     else:
         assert asyncio.run(pin.pages(get, "tools", promised)) == found
+
+
+def test_it_reads_each_page_to_the_end():
+    rest = {None: ("send", ""), "": ("read", "3"), "3": ("erase", None)}
+
+    async def get(cursor=None):
+        name, after = rest[cursor]
+        return SimpleNamespace(tools=[SimpleNamespace(model_dump=lambda **_: name)], next_cursor=after)
+    assert asyncio.run(pin.pages(get, "tools", True)) == ["send", "read", "erase"]
 
 
 def test_yes_is_only_for_what_was_read(mail):
