@@ -32,8 +32,8 @@
       'window.addEventListener("unhandledrejection",function(e){s("err",String(e.reason));});})();<\/script>' +
       '<script>window.__first=+(/:(\\d+):\\d+/.exec(new Error("").stack)||[0,1])[1]<\/script>';
     // the hook goes after the doctype: anything before it would put the page in the old «quirks» mode, where CSS measures differently
-    var dt = kind === 'html' ? (/^\s*<!doctype[^>]*>/i.exec(code) || [''])[0] : '';
-    var doc = kind === 'html' ? dt + hook + code.slice(dt.length)
+    var own = (/^\s*<!doctype[^>]*>/i.exec(code) || [''])[0], dt = own || '<!doctype html>';
+    var doc = kind === 'html' ? dt + hook + code.slice(own.length)
       : '<!doctype html><meta charset="utf-8"><body style="font-family:system-ui;margin:12px">' + (html || '') + '</body>' + hook + '<script>' + code.replace(/<\/script/gi, '<\\/script') + '\n<\/script>';
     function onMsg(e){
       var d = e.data;
