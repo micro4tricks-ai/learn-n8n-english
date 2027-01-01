@@ -8,11 +8,19 @@
   if(window.parent === window) return;   // opened on its own: nothing to do
   var mode = location.hash.slice(1);
   function up(m){ try{ parent.postMessage(m, '*'); }catch(e){} }
+  // the check of a page drill ({page, run}): runs in the page that was just written, when it has loaded (or after 3 seconds)
+  function whenLoaded(src, from){
+    if(document.readyState !== 'complete' && Date.now() - from < 3000){ setTimeout(function(){ whenLoaded(src, from); }, 20); return; }
+    var s = document.createElement('script');
+    s.textContent = src;
+    (document.body || document.documentElement).appendChild(s).remove();
+  }
   if(mode === 'page'){
     window.addEventListener('message', function once(e){
       if(e.source !== parent || !e.data || typeof e.data.page !== 'string') return;
       window.removeEventListener('message', once);
       document.open(); document.write(e.data.page); document.close();
+      if(typeof e.data.run === 'string' && e.data.run) whenLoaded(e.data.run, Date.now());
     });
     up({ hostReady: true });
     return;

@@ -325,6 +325,8 @@
   //                      `after` holds statements run before `verify`, each allowed to fail (rows a constraint must refuse)
   //   kind 'css'       — a CSS selector run on the drill's `html` snippet; it must pick the elements of the solution's selector
   //                      (compared by their text, or by the attribute `attr`), in the same order
+  //   kind 'page'      — a web page the learner writes a `part` of: 'html', 'css' or 'js' (the rest comes from `html` and `css` of the
+  //                      drill). The page is shown, and check.test looks at it in the same sandboxed frame (X.pageRun); `w` is its width
   //   kind 'n8n'       — a workflow the learner finishes in their own n8n; the site sends it `cases` and checks the replies
   //   kind 'ping'      — passes when the learner's n8n answers (the check that the installation works)
   function canonical(v){
@@ -512,6 +514,60 @@
         await fn(con, expect, assert, $input, function(){ ended = true; });
         return { ok: ended, out: out.join('\n'), error: ended ? '' : 'The code stopped before the check (a top-level return?).' };
       }catch(e){ return { ok: false, out: out.join('\n'), error: (e && e.name ? e.name + ': ' + e.message : String(e)) }; }
+    },
+    // ---- page drills: the learner's HTML, CSS or JavaScript in a real page ----
+    // the document that is shown; a whole page (<!doctype html>…) is taken as it was written. JavaScript is not in it: pageRun adds it
+    pageDoc: function(x, code){
+      var part = x.part || 'html', html = part === 'html' ? String(code || '') : x.html || '', css = (x.css || '') + (part === 'css' ? '\n' + (code || '') : '');
+      if(/<!doctype|<html[\s>]/i.test(html)) return css ? html.replace(/<\/head>/i, function(m){ return '<style>\n' + css + '\n</style>\n' + m; }) : html;
+      return '<!doctype html>\n<html lang="' + (x.dir === 'rtl' ? 'ar" dir="rtl' : 'en') + '">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page</title>\n' +
+        '<style>body { font: 16px/1.5 system-ui, sans-serif; margin: 12px; }\n' + css + '\n</style></head>\n<body>\n' + html + '\n</body>\n</html>';
+    },
+    // runs inside the page (its source is sent there by pageSource): adds the learner's script, then runs the test
+    pageRun: async function(job, done){
+      var out = [], err = null;
+      function canon(v){
+        if(Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+        if(v && typeof v === 'object') return '{' + Object.keys(v).sort().map(function(k){ return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+        return typeof v === 'number' ? String(v) : String(JSON.stringify(v));
+      }
+      function fail(text){ throw new Error(text); }
+      function expect(got, want, label){ if(canon(got) !== canon(want)) fail((label ? label + ' → ' : '') + 'expected ' + inspect(want) + ', got ' + inspect(got)); }
+      function assert(value, label){ if(!value) fail(label || 'assertion failed'); }
+      function near(got, want, label, by){ if(!(Math.abs(got - want) <= (by == null ? 1 : by))) fail((label ? label + ' → ' : '') + 'expected about ' + want + ', got ' + Math.round(got * 10) / 10); }
+      function $(s, root){ return (root || document).querySelector(s); }
+      function $$(s, root){ return [].slice.call((root || document).querySelectorAll(s)); }
+      function need(s, root){ return $(s, root) || fail('there is no ' + s + ' in the page'); }
+      function text(el){ return String((typeof el === 'string' ? need(el) : el).textContent).replace(/\s+/g, ' ').trim(); }
+      function css(el, prop){ return getComputedStyle(typeof el === 'string' ? need(el) : el).getPropertyValue(prop); }
+      function box(el){ return (typeof el === 'string' ? need(el) : el).getBoundingClientRect(); }
+      function click(el){ (typeof el === 'string' ? need(el) : el).click(); }
+      function type(el, value){
+        el = typeof el === 'string' ? need(el) : el; el.focus(); el.value = value;
+        el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      function key(el, name){
+        el = typeof el === 'string' ? need(el) : el;
+        el.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true })); el.dispatchEvent(new KeyboardEvent('keyup', { key: name, bubbles: true }));
+      }
+      function submit(el){ (typeof el === 'string' ? need(el) : el).requestSubmit(); }
+      function wait(ms){ return new Promise(function(ok){ setTimeout(ok, ms || 0); }); }
+      var con = makeConsole(function(kind, line){ out.push(line); });
+      for(var k in con) console[k] = con[k];
+      window.addEventListener('error', function(e){ if(!err && e.message) err = e.message.replace(/^Uncaught /, '') + (e.lineno ? ' (line ' + e.lineno + ')' : ''); });
+      window.addEventListener('unhandledrejection', function(e){ if(!err) err = 'not caught: ' + String(e.reason); });
+      try{
+        if(job.js != null){ var s = document.createElement('script'); s.textContent = job.js; document.body.appendChild(s); }
+        if(err) return done({ ok: false, out: out.join('\n'), error: err });
+        var names = ['$', '$$', 'need', 'text', 'css', 'box', 'click', 'type', 'key', 'submit', 'wait', 'expect', 'assert', 'near', 'logs'];
+        var AsyncFunction = Object.getPrototypeOf(async function(){}).constructor;
+        await AsyncFunction.apply(null, names.concat(job.test)).apply(null, [$, $$, need, text, css, box, click, type, key, submit, wait, expect, assert, near, out]);
+        done({ ok: !err, out: out.join('\n'), error: err || '' });
+      }catch(e){ done({ ok: false, out: out.join('\n'), error: err || String(e && e.message || e) }); }
+    },
+    pageSource: function(x, code){
+      var job = { test: x.check.test }; if(x.part === 'js') job.js = String(code || '');
+      return '(function(){\n' + inspect + '\n' + makeConsole + '\n(' + X.pageRun + ')(' + JSON.stringify(job) + ', function(r){ parent.postMessage({ checked: r }, "*"); });\n})();';
     },
     jsSource: function(){ return inspect + '\n' + makeConsole + '\nvar run = ' + X.runJs + ';\n'; },
     consoleSource: function(){ return inspect + '\n' + makeConsole + '\n'; },
@@ -1093,7 +1149,7 @@
   };
   function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
   function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
-  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'],
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], page: ['صفحة ويب', 'Web page'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'],
     en: ['الكتابة بالإنجليزية', 'Writing in English'], say: ['الاستماع والكتابة', 'Listening and writing'] };
   function exTitle(sl, x, i){
     if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
@@ -1107,6 +1163,20 @@
     ar: '1. اضغط **افتح Workflow البداية**: يُنسخ ويُفتح n8n في تبويب جديد. اضغط على اللوحة الفارغة ثم `Ctrl+V`.\n2. أكمل العقدة المطلوبة واحفظ (`Ctrl+S`).\n3. **تجربة سريعة:** اضغط **Execute workflow** في n8n (ينتظر الـ Webhook طلباً واحداً)، ثم **جرّب حالة** هنا. كرّر لكل حالة.\n4. **التصحيح الكامل:** انشر الـ Workflow (**Publish**)، ثم اضغط **صحّح كل الحالات** هنا.',
     en: '1. Press **Open the starter workflow**: it is copied and n8n opens in a new tab. Click the empty canvas and press `Ctrl+V`.\n2. Finish the node the task asks for and save (`Ctrl+S`).\n3. **Quick try:** press **Execute workflow** in n8n (the webhook waits for one request), then **Try one case** here. Repeat for each case.\n4. **Full check:** publish the workflow (**Publish**), then press **Check every case** here.'
   };
+  // the parts of a page drill that are given: the learner writes the rest
+  function pageParts(x){
+    var one = function(title, code){ return code ? '<details class="ans"><summary>' + esc(title) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc(code) + '</pre></details>' : ''; };
+    return one(B('الصفحة (HTML) جاهزة: اقرأها أولاً', 'The page (HTML) is ready: read it first'), (x.part || 'html') === 'html' ? '' : x.html) + one(B('التنسيق (CSS) الجاهز', 'The style (CSS) that is ready'), x.css);
+  }
+  // shows the learner's page under the editor; with `check` it is tested too
+  function pageFrame(box, x, code, check){
+    var old = box.querySelector('.run-frame'), f = document.createElement('iframe');
+    f.className = 'run-frame'; f.title = B('صفحتك', 'Your page');
+    if(x.w) f.style.width = x.w + 'px';
+    if(x.h) f.style.height = x.h + 'px';
+    if(old) old.replaceWith(f); else box.insertBefore(f, box.querySelector('.ex-hints'));
+    return window.SANDBOX.check(f, X.pageDoc(x, code), check ? X.pageSource(x, code) : x.part === 'js' ? X.pageSource({ part: 'js', check: { test: '' } }, code) : '');
+  }
   function exHtml(w, s){
     var sl = slotOf(w, s);
     return sl.list.map(function(x, i){
@@ -1133,6 +1203,7 @@
       if(x.stdin != null) extra += '<p class="sub-note">' + esc(B('المدخلات التي تصل إلى input()، سطر لكل مرة:', 'What input() receives, one line per call:')) + '</p><pre class="code" tabindex="0">' + esc(x.stdin) + '</pre>';
       if(kind === 'expr') extra += '<p class="sub-note">' + esc(B('العناصر الداخلة ($json هو الأول):', 'The incoming items ($json is the first):')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(X.exprCases(x)[0].input.map(function(j){ return { json: j }; }), null, 1)) + '</pre>';
       else if(kind === 'css') extra += '<p class="sub-note">' + esc(B('الصفحة التي تبحث فيها:', 'The page you search in:')) + '</p><pre class="code" dir="ltr" tabindex="0">' + esc(x.html) + '</pre>';
+      else if(kind === 'page') extra += pageParts(x);
       else if(kind === 'sql') extra += '<details class="ans"><summary>' + esc(B('الجداول', 'The tables')) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc((x.schema || []).filter(function(s){ return /^\s*CREATE/i.test(s); }).join('\n')) + '</pre></details>';
       else if(x.input) extra += '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>';
       if(x.say) extra += window.SITE && SITE.canSpeak
@@ -1142,8 +1213,8 @@
       var lines = code.split('\n').length, rows = kind === 'en' ? (x.rules ? Math.max(5, lines + 1) : 2) : kind === 'cmd' || kind === 'cron' || kind === 'css' ? 1 : kind === 'expr' ? Math.max(2, lines) : kind === 'sql' ? Math.max(3, lines + 1) : Math.min(22, Math.max(kind === 'json' ? 4 : 6, lines + 1));
       return head + extra +
         '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"' + (x.rules ? ' data-free' : '') + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
-        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' || (kind === 'en' && !x.starter) ? '' : btn('reset', 'ghost-btn', kind === 'en' ? B('أعد النص الأصلي', 'Restore the starting text') : B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
-        (kind === 'js' || kind === 'py' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
+        '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + (kind === 'page' ? btn('view', 'ghost-btn', B('اعرض الصفحة', 'Show the page')) : '') + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' || (kind === 'en' && !x.starter) ? '' : btn('reset', 'ghost-btn', kind === 'en' ? B('أعد النص الأصلي', 'Restore the starting text') : B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
+        (kind === 'js' || kind === 'py' || kind === 'page' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
     }).join('');
   }
   // updates everything around the editor, which is never rebuilt while the learner types
@@ -1280,6 +1351,7 @@
       : kind === 'en' ? Promise.resolve(enRun(x, code))
       : kind === 'cron' ? Promise.resolve(X.cronCheck(x, code))
       : kind === 'css' ? Promise.resolve(X.cssCheck(function(html){ return new DOMParser().parseFromString(html, 'text/html'); }, x, code))
+      : kind === 'page' ? pageFrame(box, x, code, true).then(function(r){ return { pass: !!r.ok, out: r.out, error: r.late ? B('لم ينتهِ الكود في الوقت المحدد. هل فيه حلقة لا تنتهي؟', 'The code did not end in time. Is there a loop that never ends?') : r.error }; })
       : kind === 'sql' ? sqlLib().then(function(SQL){ return X.sqlCheck(SQL, x, code); })
       : kind === 'json' ? Promise.resolve(X.jsonCheck(x, code)) : kind === 'expr' ? runExpr(x, code)
       : runExercise(x, code, function(msg){ st.running = msg; paintEx(w, s, i); }, kind).then(function(r){ return { pass: X.passed(x.check, r), out: r.out, error: r.error }; });
@@ -1384,6 +1456,11 @@
     if(what === 'check') return checkExercise(w, s, i);
     if(what === 'say' || what === 'slow'){ if(window.SITE && SITE.speak) SITE.speak(x.say, { rate: what === 'slow' ? 0.6 : 0.95 }); return; }
     if(what === 'ping') return checkPing(w, s, i);
+    if(what === 'view'){
+      var box = document.getElementById(sl.dom(i)), o = box.querySelector('.run-out');
+      pageFrame(box, x, box.querySelector('textarea').value, false).then(function(r){ o.textContent = [r.out, r.error && '✗ ' + r.error].filter(Boolean).join('\n'); o.hidden = !o.textContent; });
+      return;
+    }
     if(what === 'one' || what === 'all') return checkN8n(w, s, i, what);
     if(what === 'start' || what === 'sol'){ if(window.SITE && SITE.n8n && window.N8NWF) SITE.n8n.open(window.N8NWF.exWorkflow(x, what), t); return; }
     if(what === 'self'){ st.result = { pass: true, out: '', error: '', note: B('سُجّل التمرين منجزاً بتأكيدك.', 'Marked as done on your word.') }; exPassed(w, s, st); paintEx(w, s, i); return; }

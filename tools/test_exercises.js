@@ -150,7 +150,7 @@ function runExpr(code, x){
   assert.strictEqual(runExpr('{{ $json.nam }}', { input: [{ name: 'Sara' }], expect: 'Sara' }).pass, false);
   assert.strictEqual(runExpr('Sara', { cases: [{ input: [{ name: 'Sara' }], expect: 'Sara' }, { input: [{ name: 'Ali' }], expect: 'Ali' }] }).pass, false);   // a fixed answer fails the second case
 
-  const problems = []; let count = 0, skipped = 0, drills = 0, onN8n = 0, noLibs = 0, SQL = null;
+  const problems = []; let count = 0, skipped = 0, drills = 0, onN8n = 0, onPage = 0, noLibs = 0, SQL = null;
   for(const track of ['python', 'js', 'n8n']){
     const dir = path.join(ROOT, 'content', track, 'weeks');
     for(const f of fs.readdirSync(dir).filter(f => /^w\d\d\.js$/.test(f)).sort()){
@@ -181,6 +181,7 @@ function runExpr(code, x){
       for(const d of wk.days) for(const [i, x] of (d.drills || []).entries()){
         const where = track + '/' + f + ' day ' + d.d + ' drill ' + (i + 1), kind = x.kind || (track === 'python' ? 'py' : 'js');
         if(kind === 'n8n' || kind === 'ping'){ onN8n++; continue; }
+        if(kind === 'page'){ onPage++; continue; }   // these need a browser: tools/test_page_drills.js
         if(kind === 'py' && !PY){ skipped++; continue; }
         if(kind === 'py' && missingLibs(x.solution, x)){ noLibs++; continue; }
         drills++;

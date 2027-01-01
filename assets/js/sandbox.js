@@ -3,7 +3,9 @@
  * IndexedDB or the offline cache, even if someone talks a learner into running a hostile snippet.
  *   SANDBOX.worker({src, module}) → a stand-in for `new Worker(…)`: postMessage, terminate, onmessage, onerror.
  *                                   The workers live in one hidden frame (assets/js/runhost.js).
- *   SANDBOX.page(iframe, html)    → shows a whole HTML document in that (already sandboxed) frame. */
+ *   SANDBOX.page(iframe, html)    → shows a whole HTML document in that (already sandboxed) frame.
+ *   SANDBOX.check(iframe, html, src) → the same, then runs `src` inside that page when it has loaded, and gives back what it
+ *                                   posts as {checked: {ok, out, error}} (or {late: true} after 8 seconds). */
 (function(){
   var me = document.currentScript, v = me && (me.src.match(/[?&]v=(\w+)/) || [])[1];
   var URL_ = 'run.html' + (v ? '?v=' + v : '');
@@ -51,16 +53,31 @@
     return proxy;
   }
   // an HTML example: the frame loads run.html#page, then gets the document to show
-  function page(f, html){
+  function page(f, html, run){
     f.setAttribute('sandbox', 'allow-scripts');
     function onMsg(e){
       if(e.source !== f.contentWindow || !e.data || !e.data.hostReady) return;
       window.removeEventListener('message', onMsg);
-      f.contentWindow.postMessage({ page: String(html) }, '*');
+      f.contentWindow.postMessage({ page: String(html), run: run ? String(run) : '' }, '*');
     }
     window.addEventListener('message', onMsg);
     f.src = URL_ + '#page';
     return f;
   }
-  window.SANDBOX = { worker: worker, page: page, frame: frame };
+  // a page drill: shows the document, then runs the check in it. Only messages of this very frame count, and only the first one
+  function check(f, html, src){
+    return new Promise(function(res){
+      var end = function(r){ clearTimeout(t); window.removeEventListener('message', onMsg); res(r); };
+      var onMsg = function(e){
+        if(e.source !== f.contentWindow || !e.data || !e.data.checked) return;
+        var r = e.data.checked;
+        end({ ok: r.ok === true, out: String(r.out || ''), error: String(r.error || '') });
+      };
+      var t = setTimeout(function(){ if(src) f.remove(); end({ ok: false, out: '', error: '', late: true }); }, 8000);
+      window.addEventListener('message', onMsg);
+      page(f, html, src);
+      if(!src) end({ ok: true, out: '', error: '' });
+    });
+  }
+  window.SANDBOX = { worker: worker, page: page, check: check, frame: frame };
 })();
