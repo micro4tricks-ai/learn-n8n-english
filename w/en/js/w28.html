@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 28: Code quality: ESLint, Prettier, Git workflows and the month project · JavaScript and the web for automation</title>
-<meta name="description" content="Work like a professional team even when alone: ESLint catches bugs, Prettier unifies formatting, Git with branches, clear commits, PRs and review, hooks blocking bad code, readable code and a documented project — and deliver the seventh month’s project.">
+<title>Week 28: Code quality, and the project of month seven · JavaScript and the web for automation</title>
+<meta name="description" content="You guard your code with tools that run by themselves, write a history that can be read, review the code of others and let yours be reviewed. Then you hand over a project that somebody else can run without asking you.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w28.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w28.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
-<meta property="og:title" content="Week 28: Code quality: ESLint, Prettier, Git workflows and the month project · JavaScript and the web for automation">
-<meta property="og:description" content="Work like a professional team even when alone: ESLint catches bugs, Prettier unifies formatting, Git with branches, clear commits, PRs and review, hooks blocking bad code, readable code and a documented project — and deliver the seventh month’s project.">
+<meta property="og:title" content="Week 28: Code quality, and the project of month seven · JavaScript and the web for automation">
+<meta property="og:description" content="You guard your code with tools that run by themselves, write a history that can be read, review the code of others and let yours be reviewed. Then you hand over a project that somebody else can run without asking you.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w28.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w28.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 28: Code quality: ESLint, Prettier, Git workflows and the month project</h1>
-<p>Work like a professional team even when alone: ESLint catches bugs, Prettier unifies formatting, Git with branches, clear commits, PRs and review, hooks blocking bad code, readable code and a documented project — and deliver the seventh month’s project.</p>
+<h1>Week 28: Code quality, and the project of month seven</h1>
+<p>You guard your code with tools that run by themselves, write a history that can be read, review the code of others and let yours be reviewed. Then you hand over a project that somebody else can run without asking you.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=28">Start this week in the app</a></p>
-<section><h2>Day 1: ESLint</h2><p>A tool that catches common bugs before you run.</p><ul><li>The linter</li><li>Flat config</li><li>Rules that catch bugs</li></ul></section>
-<section><h2>Day 2: Prettier and formatting</h2><p>End formatting debates for good.</p><ul><li>A formatter, not a linter</li><li>Setup</li><li>In CI</li></ul></section>
-<section><h2>Day 3: Git workflows</h2><p>A clean Git history and changes reviewed before they land.</p><ul><li>Branches and PRs</li><li>Commit messages</li><li>Rebase, merge and conflicts</li></ul></section>
-<section><h2>Day 4: Hooks, review and readable code</h2><p>Block bad code at the door and write code others understand.</p><ul><li>Git hooks</li><li>Code review</li><li>Readable code</li></ul></section>
-<section><h2>Day 5: Project structure and documentation</h2><p>A project a newcomer understands and runs in 10 minutes.</p><ul><li>The structure</li><li>README and CHANGELOG</li><li>Decisions and releases</li></ul></section>
-<section><h2>Day 6: Month 7 review and project</h2><p>A TypeScript project at professional-team quality.</p></section>
+<section><h2>Day 1: A tool that reads the code before it runs</h2><p>You add ESLint to a project, read its report, repair the promise that nobody waits for, silence a rule with a written reason, and write a rule of your own.</p><ul><li>Right in the language, and wrong in the meaning</li><li>Installing it, and the file with the rules</li><li>The promise that nobody waits for</li><li><code>--fix</code>: what it repairs, and what it leaves</li><li>Silence it with a reason, and write a rule of your own</li></ul></section>
+<section><h2>Day 2: One look, and one command</h2><p>You give the code one look that nobody argues about, know the trap of line endings on Windows, and gather all of the checks into one command that tells everybody the work is done.</p><ul><li>One mistake among nine lines</li><li>Installing it: two commands and a small file</li><li>The editor, and the end of a line</li><li>One command: <code>npm run check</code></li><li>An old project, and two tools that quarrel</li></ul></section>
+<section><h2>Day 3: The memory of the project</h2><p>You keep your work in Git as small commits with one subject each, ask the history who changed something and why, undo without losing anything, and never let a secret in.</p><ul><li>A picture of the whole project, with a reason</li><li>One picture for one subject</li><li>A message that answers “why?”</li><li>Undoing without fear</li><li>What never goes in</li></ul></section>
+<section><h2>Day 4: Working together</h2><p>You work on a branch with a short life, solve a conflict and find its silent brother, write a pull request that says what was not checked, review the code of others, and put a guard at the door of the commit.</p><ul><li>A line for every change</li><li>The conflict, and its silent brother</li><li>A change request that says what was not checked</li><li>How do you read somebody else's code?</li><li>A guard at the door of the commit</li></ul></section>
+<section><h2>Day 5: Code that others understand</h2><p>You tidy old code without changing what it does, choose names that answer questions, know when to leave things that look alike apart, and write a README that works and a decision that can be understood a year later.</p><ul><li>Tidy the code, with a net under you</li><li>The name and the comment</li><li>When do you leave two things apart?</li><li>Ten minutes from copying to running</li><li>Why is it like this? And which version does the customer have?</li></ul></section>
+<section><h2>Day 6: Review and the project of the month: the handover</h2><p>You turn an old, messy program into a project that a team can take over: types, tests, guards, a clean history and papers. A checker copies it out of Git and tries it in fifty ways. Then comes the test of the week.</p></section>
 <nav><a href="w27.html">Previous week</a> <a href="w29.html">Next week</a></nav>
 </main>
 </body>

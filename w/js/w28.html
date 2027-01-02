@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 28: جودة الكود: ESLint وPrettier وسير عمل Git ومشروع الشهر · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تعمل مثل فريق محترف حتى لو كنت وحدك: ESLint يكشف الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks تمنع الكود السيئ، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.">
+<title>الأسبوع 28: جودة الكود ومشروع الشهر السابع · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تحرس كودك بأدوات تعمل وحدها، وتكتب تاريخاً يُقرأ، وتراجع كود غيرك ويراجع كودك. ثم تسلّم مشروعاً يشغّله شخص آخر دون أن يسألك.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w28.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
-<meta property="og:title" content="الأسبوع 28: جودة الكود: ESLint وPrettier وسير عمل Git ومشروع الشهر · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تعمل مثل فريق محترف حتى لو كنت وحدك: ESLint يكشف الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks تمنع الكود السيئ، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.">
+<meta property="og:title" content="الأسبوع 28: جودة الكود ومشروع الشهر السابع · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تحرس كودك بأدوات تعمل وحدها، وتكتب تاريخاً يُقرأ، وتراجع كود غيرك ويراجع كودك. ثم تسلّم مشروعاً يشغّله شخص آخر دون أن يسألك.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w28.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w28.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 28: جودة الكود: ESLint وPrettier وسير عمل Git ومشروع الشهر</h1>
-<p>تعمل مثل فريق محترف حتى لو كنت وحدك: ESLint يكشف الأخطاء، Prettier يوحّد الشكل، Git بفروع وcommits واضحة وPRs ومراجعة، hooks تمنع الكود السيئ، وكود مقروء ومشروع موثّق — وتسلّم مشروع الشهر السابع.</p>
+<h1>الأسبوع 28: جودة الكود ومشروع الشهر السابع</h1>
+<p>تحرس كودك بأدوات تعمل وحدها، وتكتب تاريخاً يُقرأ، وتراجع كود غيرك ويراجع كودك. ثم تسلّم مشروعاً يشغّله شخص آخر دون أن يسألك.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=28">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: ESLint</h2><p>أداة تكشف الأخطاء الشائعة قبل أن تشغّل.</p><ul><li>الـ linter</li><li>flat config</li><li>قواعد تكشف bugs</li></ul></section>
-<section><h2>اليوم 2: Prettier والتنسيق</h2><p>توقف نقاشات الشكل إلى الأبد.</p><ul><li>formatter لا linter</li><li>الإعداد</li><li>في CI</li></ul></section>
-<section><h2>اليوم 3: سير عمل Git</h2><p>تاريخ Git نظيف وتغييرات تُراجع قبل دخولها.</p><ul><li>فروع وPRs</li><li>رسائل commits</li><li>rebase وmerge والتعارضات</li></ul></section>
-<section><h2>اليوم 4: الـ hooks والمراجعة والكود المقروء</h2><p>تمنع دخول الكود السيئ وتكتب كوداً يفهمه غيرك.</p><ul><li>git hooks</li><li>code review</li><li>كود مقروء</li></ul></section>
-<section><h2>اليوم 5: هيكل المشروع والتوثيق</h2><p>مشروع يفهمه شخص جديد ويشغّله في 10 دقائق.</p><ul><li>الهيكل</li><li>README وCHANGELOG</li><li>القرارات والإصدارات</li></ul></section>
-<section><h2>اليوم 6: مراجعة الشهر السابع ومشروعه</h2><p>مشروع TypeScript بجودة فريق محترف.</p></section>
+<section><h2>اليوم 1: أداة تقرأ الكود قبل أن يعمل</h2><p>تضيف ESLint إلى مشروع، وتقرأ تقريره، وتصلح الوعد الذي لا ينتظره أحد، وتسكت قاعدة بسبب مكتوب، وتكتب قاعدة من عندك.</p><ul><li>سليم في اللغة، وخاطئ في المعنى</li><li>التثبيت، وملف القواعد</li><li>الوعد الذي لا ينتظره أحد</li><li>‏<code>--fix</code>: ماذا يصلح، وماذا يترك</li><li>أسكته بسبب، واكتب قاعدتك</li></ul></section>
+<section><h2>اليوم 2: شكل واحد، وأمر واحد</h2><p>تجعل للكود شكلاً واحداً لا يناقشه أحد، وتعرف فخ نهاية السطر على Windows، وتجمع كل الفحوص في أمر واحد يعرف به الجميع أن العمل انتهى.</p><ul><li>خطأ واحد بين تسعة أسطر</li><li>التثبيت: أمران وملف صغير</li><li>المحرر، ونهاية السطر</li><li>أمر واحد: <code>npm run check</code></li><li>مشروع قديم، وأداتان تتشاجران</li></ul></section>
+<section><h2>اليوم 3: ذاكرة المشروع</h2><p>تحفظ عملك في Git صوراً صغيرة لكل منها موضوع، وتسأل التاريخ من غيّر هذا ولماذا، وتتراجع دون أن تضيّع شيئاً، ولا يدخل سر أبداً.</p><ul><li>صورة للمشروع كله، ومعها سبب</li><li>صورة واحدة لموضوع واحد</li><li>رسالة تجيب عن «لماذا؟»</li><li>تراجع دون خوف</li><li>ما لا يدخل أبداً</li></ul></section>
+<section><h2>اليوم 4: العمل معاً</h2><p>تعمل على فرع قصير العمر، وتحل التعارض وتكشف أخاه الصامت، وتكتب طلب دمج يقول ما لم يُفحص، وتراجع كود غيرك، وتضع حارساً على باب الـcommit.</p><ul><li>خط لكل تغيير</li><li>التعارض، وأخوه الصامت</li><li>طلب تغيير يقول ما لم يُفحص</li><li>كيف تقرأ كود غيرك؟</li><li>حارس على باب الـcommit</li></ul></section>
+<section><h2>اليوم 5: كود يفهمه غيرك</h2><p>ترتّب كوداً قديماً دون أن يتغير ما يفعله، وتختار أسماء تجيب عن الأسئلة، وتعرف متى تترك المتشابهين منفصلين، وتكتب README يعمل وقراراً يُفهم بعد سنة.</p><ul><li>رتّب الكود وتحتك شبكة</li><li>الاسم والتعليق</li><li>متى تترك الشيئين منفصلين؟</li><li>عشر دقائق من النسخ إلى التشغيل</li><li>لماذا هو هكذا؟ وأي نسخة عند الزبون؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع الشهر: التسليم</h2><p>تحوّل برنامجاً قديماً فوضوياً إلى مشروع يستلمه فريق: أنواع واختبارات وحراس وتاريخ نظيف وأوراق، وينسخه فاحص من Git ويجرّبه بخمسين فحصاً. ثم اختبار الأسبوع.</p></section>
 <nav><a href="w27.html">الأسبوع السابق</a> <a href="w29.html">الأسبوع التالي</a></nav>
 </main>
 </body>
