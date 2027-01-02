@@ -185,6 +185,7 @@ for (const f of files) {
   const week = { track, n, month: src.month || Math.ceil(n / 4), level: src.level, title: src.title, goal: src.goal, days };
   // std: 2 = written to the full standard of docs/CONTENT.md (graded drills, typed questions, a project kit); checked by tools/test_content.js
   if (src.std) week.std = src.std;
+  if (src.files) week.files = src.files;         // files that all Node examples of the week import (a practice server, for one)
   if (src.checked) week.checked = src.checked;   // the date its facts were last checked against the official docs
   const ex = exercises(f);
   if (ex) week.exercises = ex;

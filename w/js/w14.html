@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 14: fetch والـ APIs · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تتخاطب مع أي API من جافاسكريبت: تجلب وترسل JSON، وتفهم الـ status والـ headers والمصادقة والـ CORS، وتبني عميل API صغيرًا يتعامل مع الأخطاء والمهلة والحدود والصفحات — مثل ما يفعل n8n داخل HTTP Request node.">
+<title>الأسبوع 14: fetch والـAPIs باحتراف · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تسأل أي خدمة من برنامجك وتفهم جوابها: تبني العنوان، وتقرأ الرقم قبل الجسم، وترسل دون تكرار، وتحمي المفتاح، وتقرأ قائمة طويلة بسرعة مسموحة. والمشروع عميل واحد تستعمله بعد ذلك مع كل خدمة.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w14.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w14.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w14.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w14.html">
-<meta property="og:title" content="الأسبوع 14: fetch والـ APIs · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تتخاطب مع أي API من جافاسكريبت: تجلب وترسل JSON، وتفهم الـ status والـ headers والمصادقة والـ CORS، وتبني عميل API صغيرًا يتعامل مع الأخطاء والمهلة والحدود والصفحات — مثل ما يفعل n8n داخل HTTP Request node.">
+<meta property="og:title" content="الأسبوع 14: fetch والـAPIs باحتراف · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تسأل أي خدمة من برنامجك وتفهم جوابها: تبني العنوان، وتقرأ الرقم قبل الجسم، وترسل دون تكرار، وتحمي المفتاح، وتقرأ قائمة طويلة بسرعة مسموحة. والمشروع عميل واحد تستعمله بعد ذلك مع كل خدمة.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w14.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w14.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 14: fetch والـ APIs</h1>
-<p>تتخاطب مع أي API من جافاسكريبت: تجلب وترسل JSON، وتفهم الـ status والـ headers والمصادقة والـ CORS، وتبني عميل API صغيرًا يتعامل مع الأخطاء والمهلة والحدود والصفحات — مثل ما يفعل n8n داخل HTTP Request node.</p>
+<h1>الأسبوع 14: fetch والـAPIs باحتراف</h1>
+<p>تسأل أي خدمة من برنامجك وتفهم جوابها: تبني العنوان، وتقرأ الرقم قبل الجسم، وترسل دون تكرار، وتحمي المفتاح، وتقرأ قائمة طويلة بسرعة مسموحة. والمشروع عميل واحد تستعمله بعد ذلك مع كل خدمة.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=14">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: fetch: أول طلب</h2><p>تجلب البيانات من API وتتأكد أن الرد سليم.</p><ul><li>الطلب والرد</li><li>fetch لا يفشل عند 404!</li><li>الأكواد التي ستقابلها</li></ul></section>
-<section><h2>اليوم 2: إرسال البيانات</h2><p>ترسل JSON وفورمز وparameters بالشكل الصحيح.</p><ul><li>POST بـ JSON</li><li>الـ query string</li><li>PUT وPATCH وDELETE</li></ul></section>
-<section><h2>اليوم 3: الـ headers والمصادقة والـ CORS</h2><p>ترسل المفاتيح بأمان وتفهم أخطاء CORS.</p><ul><li>الـ headers والتوكن</li><li>المفاتيح مكانها السيرفر</li><li>الـ CORS</li></ul></section>
-<section><h2>اليوم 4: عميل API متين</h2><p>دالة واحدة لكل طلباتك مع الأخطاء والمهلة والحدود.</p><ul><li>wrapper واحد</li><li>احترام Retry-After</li><li>كاش بسيط</li></ul></section>
-<section><h2>اليوم 5: الصفحات وتشكيل البيانات</h2><p>تحضر كل البيانات صفحة صفحة وتحوّلها إلى شكلك.</p><ul><li>skip وlimit</li><li>شكل بياناتك</li><li>الإجماليات والعرض</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>لوحة بيانات حية من APIs حقيقية.</p></section>
+<section><h2>اليوم 1: سؤال وجواب</h2><p>تسأل خادماً من برنامجك، وتبني العنوان بلا لصق، وتعرف من الرقم كيف سار الأمر قبل أن تقرأ الجواب.</p><ul><li>سؤال يذهب، وجواب يعود</li><li>العنوان، قطعة قطعة</li><li>لا تلصق العناوين بيدك</li><li>الجواب صندوق، وليس البيانات</li><li>‏404 ليس خطأ عند <code>fetch</code></li></ul></section>
+<section><h2>اليوم 2: حين لا يكون الجواب جيداً</h2><p>تعرف من الرقم من عليه أن يتصرف، وتفرّق بين سؤال لم يصل وجواب ضاع، وتعيد المحاولة كما يطلب الخادم.</p><ul><li>الرقم يقول: من يتصرف الآن؟</li><li>خطأ يحمل معلوماته</li><li>الجواب ليس JSON</li><li>لا جواب: واضح أم غامض؟</li><li>أعد كما يطلب الخادم</li></ul></section>
+<section><h2>اليوم 3: أن ترسل</h2><p>ترسل طلباً وتغيّره وتحذفه، وتوصل رسالة كل حقل إلى مكانها، وتضمن أن الطلب لا يُنفّذ مرتين.</p><ul><li>ثلاثة أشياء لإرسال طلب</li><li>الفعل يقول ماذا تريد</li><li>الخادم يرفض، حقلاً حقلاً</li><li>تدفع مرة واحدة</li><li>نماذج وملفات</li></ul></section>
+<section><h2>اليوم 4: من يسأل؟</h2><p>تدخل إلى خدمة بمفتاح لا يظهر في الكود، وتعرف لماذا لا تحفظ الصفحة سراً، وتحل رسالة CORS من مكانها الصحيح.</p><ul><li>من أنت؟ وهل هذا لك؟</li><li>المفتاح خارج الكود</li><li>الصفحة لا تحفظ سراً</li><li>المتصفح يسأل الخادم: هل أسمح؟</li><li>السؤال قبل السؤال</li></ul></section>
+<section><h2>اليوم 5: كثير، وبطيء، ومحدود</h2><p>تقرأ قائمة طويلة كاملة دون أن تُحجب، وتلغي ما لم يعد مفيداً، وتبني بحثاً يسأل أثناء الكتابة ولا يعرض جواباً قديماً.</p><ul><li>القائمة تأتي صفحات</li><li>بسرعة يسمح بها الخادم</li><li>إلغاء حقيقي</li><li>بحث يسأل وأنت تكتب</li><li>آخر كلمة قبل أن يغادر</li></ul></section>
+<section><h2>اليوم 6: عميل واحد لكل الخدمات</h2><p>تجمع الأسبوع كله في ملف واحد يسأل أي خدمة: بعنوان سليم، وخطأ مفهوم، وإعادة لا تضر، ومهلة وسرعة. ثم اختبار الأسبوع.</p></section>
 <nav><a href="w13.html">الأسبوع السابق</a> <a href="w15.html">الأسبوع التالي</a></nav>
 </main>
 </body>

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 13: الكود غير المتزامن: Promises وasync/await · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تفهم كيف تنتظر جافاسكريبت دون أن تتوقف: الـ event loop، والـ Promises، وasync/await، وتشغيل المهام بالتوازي بحدود، والمهلة والإلغاء وإعادة المحاولة — الأساس لكل API وكل سكربت أتمتة.">
+<title>الأسبوع 13: الانتظار: الوعود وasync/await · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تكتب برنامجاً ينتظر دون أن يتجمد: تفهم الخيط الواحد والوعود وawait، وتشغّل أعمالاً كثيرة معاً بحدّ، وتتصرف حين يتأخر الجواب أو يضيع. والمشروع يصنع أربعين بوليصة عند ثلاث شركات لا يُعتمد عليها، ويقول بصدق ما نجح وما رُفض وما لا نعرف عنه.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w13.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w13.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w13.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w13.html">
-<meta property="og:title" content="الأسبوع 13: الكود غير المتزامن: Promises وasync/await · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تفهم كيف تنتظر جافاسكريبت دون أن تتوقف: الـ event loop، والـ Promises، وasync/await، وتشغيل المهام بالتوازي بحدود، والمهلة والإلغاء وإعادة المحاولة — الأساس لكل API وكل سكربت أتمتة.">
+<meta property="og:title" content="الأسبوع 13: الانتظار: الوعود وasync/await · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تكتب برنامجاً ينتظر دون أن يتجمد: تفهم الخيط الواحد والوعود وawait، وتشغّل أعمالاً كثيرة معاً بحدّ، وتتصرف حين يتأخر الجواب أو يضيع. والمشروع يصنع أربعين بوليصة عند ثلاث شركات لا يُعتمد عليها، ويقول بصدق ما نجح وما رُفض وما لا نعرف عنه.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w13.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w13.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 13: الكود غير المتزامن: Promises وasync/await</h1>
-<p>تفهم كيف تنتظر جافاسكريبت دون أن تتوقف: الـ event loop، والـ Promises، وasync/await، وتشغيل المهام بالتوازي بحدود، والمهلة والإلغاء وإعادة المحاولة — الأساس لكل API وكل سكربت أتمتة.</p>
+<h1>الأسبوع 13: الانتظار: الوعود وasync/await</h1>
+<p>تكتب برنامجاً ينتظر دون أن يتجمد: تفهم الخيط الواحد والوعود و<code>await</code>، وتشغّل أعمالاً كثيرة معاً بحدّ، وتتصرف حين يتأخر الجواب أو يضيع. والمشروع يصنع أربعين بوليصة عند ثلاث شركات لا يُعتمد عليها، ويقول بصدق ما نجح وما رُفض وما لا نعرف عنه.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=13">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: متزامن وغير متزامن والـ event loop</h2><p>تعرف لماذا لا يسير الكود دائمًا بالترتيب المكتوب به.</p><ul><li>لماذا غير متزامن؟</li><li>الـ call stack والطوابير</li><li>callbacks ومشكلتها</li></ul></section>
-<section><h2>اليوم 2: الـ Promises</h2><p>تنشئ Promise وتتعامل معه بـ then وcatch وfinally.</p><ul><li>Promise = وعد بنتيجة</li><li>then وcatch وfinally</li><li>sleep وPromise.resolve</li></ul></section>
-<section><h2>اليوم 3: async وawait</h2><p>تكتب كودًا غير متزامن يُقرأ كأنه عادي.</p><ul><li>async/await</li><li>متتالية أم معًا؟</li><li>top-level await وfor await</li></ul></section>
-<section><h2>اليوم 4: أدوات الـ Promises والمهلة والإلغاء</h2><p>تختار الأداة الصحيحة لكل موقف وتمنع الانتظار إلى الأبد.</p><ul><li>all وallSettled وrace وany</li><li>مهلة للانتظار</li><li>الإلغاء بـ AbortController</li></ul></section>
-<section><h2>اليوم 5: التحكم في التوازي وإعادة المحاولة</h2><p>تشغّل مئات المهام دون أن تكسر الـ API أو السكربت.</p><ul><li>حد للتوازي</li><li>إعادة المحاولة بانتظار متزايد</li><li>الأخطاء التي لم يلتقطها أحد</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>سكربت غير متزامن كامل بحدود ومهلة وإعادة محاولة.</p></section>
+<section><h2>اليوم 1: الانتظار ليس عملاً</h2><p>تفهم كيف تنتظر JavaScript عشرة أشياء ويدها فارغة، ولماذا لا يعني «بعد صفر» الآن، ولماذا لا تلتقط <code>try</code> خطأً يأتي لاحقاً، وكيف تكرر سؤالاً كل دقيقة دون أن يتراكم.</p><ul><li>شيء واحد في كل لحظة</li><li>«بعد صفر» ليس الآن</li><li>‏<code>try</code> لا يلتقط ما يحدث لاحقاً</li><li>الجواب يأتي إلى دالة</li><li>التكرار كل دقيقة</li></ul></section>
+<section><h2>اليوم 2: الوعود: جواب في يدك</h2><p>تعرف ما الوعد وحالاته الثلاث، وتبني سلسلة خطوات بخطأ واحد لها كلها، وتغلّف دالة قديمة أو حدثاً يحدث مرة، وتعرف لماذا تأتي الوعود قبل المؤقتات.</p><ul><li>رقم في اليد بدل الوقوف</li><li>سلسلة خطوات</li><li>خطأ واحد لكل الخطوات</li><li>تصنع وعداً بنفسك</li><li>الطابور الأسرع</li></ul></section>
+<section><h2>اليوم 3: async وawait: انتظار يُقرأ بسهولة</h2><p>تكتب خطوات تنتظر كأنها أسطر عادية، وتلتقط أخطاءها بـ<code>try</code>، وتعرف وجه <code>await</code> المنسية، وتختار بين «واحداً بعد آخر» و«معاً»، وتكتب حلقة تنتظر فعلاً.</p><ul><li>السلسلة تصير أسطراً عادية</li><li>‏<code>try</code> تعمل من جديد</li><li>‏<code>await</code> المنسية</li><li>واحداً بعد آخر، أم معاً؟</li><li>حلقات تنتظر فعلاً</li></ul></section>
+<section><h2>اليوم 4: أعمال كثيرة معاً</h2><p>تختار بين <code>all</code> و<code>allSettled</code> و<code>any</code> و<code>race</code> بسؤال واحد، وتشغّل أربعين عملاً بأربعة في اللحظة، وتكتب تقريراً لا يخفي ما فشل، وتمنع بيع آخر علبة مرتين.</p><ul><li>كلها، أو لا شيء</li><li>كل واحد ونتيجته</li><li>أول من يصل</li><li>أربعة في كل مرة</li><li>آخر علبة بيعت مرتين</li></ul></section>
+<section><h2>اليوم 5: حين يطول الانتظار</h2><p>تضع مهلة لكل انتظار، وتوقف عملاً بدأ، وتمنع جواباً قديماً من الكتابة فوق الجديد، وتعيد المحاولة بعقل وبلا تكرار، وتحفظ جواباً يشترك فيه الجميع دون أن تحفظ الفشل.</p><ul><li>مهلة لكل انتظار</li><li>توقف فعلاً</li><li>الجواب القديم وصل أخيراً</li><li>مرة أخرى، بعقل</li><li>تذكّر الوعد نفسه</li></ul></section>
+<section><h2>اليوم 6: أربعون طرداً، ولا بوليصة مرتين</h2><p>تجمع الأسبوع كله في دالة واحدة تعمل مع ثلاث شركات لا يُعتمد عليها: بسرعة، وبلا تكرار، وتقول بصدق ما لا تعرفه. ثم اختبار الأسبوع.</p></section>
 <nav><a href="w12.html">الأسبوع السابق</a> <a href="w14.html">الأسبوع التالي</a></nav>
 </main>
 </body>

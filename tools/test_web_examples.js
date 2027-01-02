@@ -2,7 +2,7 @@
 //   run: 'js'    runs in jsdom (with its `html` page) and must log no error, or must log one with `err: 1` (fetch goes to the real network; skip with --offline)
 //   run: 'html'  every inline <script> must parse
 //   node: 1      a Node.js script: runs with this Node in a fresh temp folder (as an ES module) and must exit 0;
-//                `files: {name: text}` are written there first; with `ts: 1` it is main.ts (TypeScript, types stripped by Node); `net: 1` examples are skipped with --offline; `err: 1` must fail
+//                `files: {name: text}` of the week and of the example are written there first; with `ts: 1` it is main.ts (TypeScript, types stripped by Node); `net: 1` examples are skipped with --offline; `err: 1` must fail
 //   lang: 'js'   must parse (a snippet shown, not run)
 //   lang: 'ts'   TypeScript, shown only (not checked here)
 // usage: node tools/test_web_examples.js [--offline]
@@ -25,7 +25,8 @@ async function runJs(code, html, where, err){
   const w = dom.window;
   if(typeof fetch === 'function') w.fetch = offline ? () => Promise.reject(new Error('offline')) : fetch;
   w.alert = () => {};
-  if(!w.structuredClone) w.structuredClone = v => structuredClone(v);   // real browsers have it; jsdom does not
+  if(!w.structuredClone) w.structuredClone = v => structuredClone(v);   // real browsers have these; jsdom does not
+  for(const k of ['Response', 'Request', 'Headers', 'TextEncoder', 'TextDecoder']) if(!w[k]) w[k] = globalThis[k];
   try{ w.eval(code); }catch(e){ errors.push(e.message); }
   await new Promise(r => setTimeout(r, offline ? 50 : 4000));
   w.close();
@@ -34,11 +35,11 @@ async function runJs(code, html, where, err){
   // an example may log a handled error on purpose (console.error in a catch) — those contain "failed:"
   errors.filter(m => !/\bfailed:/.test(m)).forEach(m => problems.push(where + ': ' + m));
 }
-function runNode(code, x, where){
+function runNode(code, x, where, weekFiles){
   if(x.net && offline){ skipped++; return; }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jsex-'));
   try{
-    Object.entries(x.files || {}).forEach(([name, text]) => { fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true }); fs.writeFileSync(path.join(dir, name), text); });
+    Object.entries({ ...weekFiles, ...x.files }).forEach(([name, text]) => { fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true }); fs.writeFileSync(path.join(dir, name), text); });
     const main = x.ts ? 'main.ts' : 'main.mjs';   // ts: 1 → Node strips the types itself (23.6+)
     fs.writeFileSync(path.join(dir, main), code);
     const r = spawnSync(process.execPath, [main].concat(x.args || []), { cwd: dir, encoding: 'utf8', timeout: 20000, input: x.stdin || '' });
@@ -59,7 +60,7 @@ function runNode(code, x, where){
           const where = track + '/' + f + ' day ' + d.d + ' #' + (i + 1);
           if(x.run === 'js') await runJs(code, x.html, where, x.err);
           else if(x.run === 'html') [...code.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m, k) => parse(m[1], where + ' script ' + (k + 1)));
-          else if(x.node) runNode(code, x, where);
+          else if(x.node) runNode(code, x, where, wk.files);
           else if(x.lang === 'js' && /^\s*(import|export)\s/m.test(code)) parse(code, where, true);   // an ES module snippet
           else if(x.lang === 'js') parse('(async function(){\n' + code + '\n})', where);   // snippets may use return/await at the top (n8n Code node)
         }
