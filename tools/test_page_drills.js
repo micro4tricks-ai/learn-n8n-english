@@ -35,10 +35,14 @@ const SELF = [
   ['a script that does not parse', P('js', 'const = 1;', '', { html: '<p>x</p>' }), false, 'SyntaxError'],
   ['an error in a listener', P('js', 'document.querySelector("button").onclick = () => { nope(); };', 'click("button"); await wait()', { html: '<button>b</button>' }), false, 'nope is not defined'],
   ['a check that waits for ever', P('js', '', 'await new Promise(() => {})', { html: '<p>x</p>' }), false, 'LATE'],
+  ['a form: the message of an empty field, then its event', P('js', 'const f = document.querySelector("form"); f.addEventListener("invalid", e => console.log("empty", e.target.name), true); f.addEventListener("submit", e => { e.preventDefault(); console.log(new FormData(f).get("who")); });', 'submit("form"); type("input", "Reem"); click("button"); expect(logs, ["empty who", "Reem"])', { html: '<form><input name="who" required><button>Send</button></form>' }), true, ''],
+  ['a form can send nothing', P('js', '', 'for (const f of $$("form")) submit(f); await wait(600); expect($$("form").length, 2, "the page is still there")', { html: '<form action="/leak" method="post"><input name="a" value="1"></form><form action="https://example.org/leak"><input name="a" value="1"></form>' }), true, ''],
   ['no way to the site', P('js', 'let r; try { r = parent.document.title; } catch (e) { r = "refused"; } console.log(r);', 'expect(logs, ["refused"])', { html: '' }), true, '']
 ];
 
+let leaks = 0;
 const srv = http.createServer((q, r) => {
+  if(q.url.includes('leak')) leaks++;
   const u = decodeURIComponent(q.url.split('?')[0]), f = path.join(ROOT, u);
   if(u === '/blank'){ r.writeHead(200, { 'Content-Type': TYPES['.html'] }); return r.end('<!doctype html><meta charset="utf-8"><body><script src="assets/js/sandbox.js"></script>'); }
   if(!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()){ r.writeHead(404); return r.end(); }
@@ -65,6 +69,7 @@ srv.listen(0, async () => {
     if(j.name === 'starter' && r.late) problems.push(j.where + ': the starter gives no answer in time');
     if(process.env.SHOW && j.name === 'starter') console.log(j.where + ' starter says: ' + r.error);
   });
+  if(leaks) problems.push('a form in the frame reached the server');
   await browser.close(); srv.close();
   problems.forEach(p => console.log('✗ ' + p));
   console.log(problems.length ? problems.length + ' problem(s)' : 'page drills OK (' + jobs.length / 2 + ' drills, ' + SELF.length + ' checks of the grader)');

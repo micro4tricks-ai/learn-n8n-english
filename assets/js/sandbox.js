@@ -54,7 +54,7 @@
   }
   // an HTML example: the frame loads run.html#page, then gets the document to show
   function page(f, html, run){
-    f.setAttribute('sandbox', 'allow-scripts');
+    f.setAttribute('sandbox', 'allow-scripts allow-forms');   // forms: for their submit event only; run.html's policy lets no form send anything
     function onMsg(e){
       if(e.source !== f.contentWindow || !e.data || !e.data.hostReady) return;
       window.removeEventListener('message', onMsg);
