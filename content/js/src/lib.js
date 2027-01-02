@@ -17,6 +17,8 @@ module.exports = {
   // a page drill: the learner writes the `part` 'html', 'css' or 'js' of a web page; test looks at the page in a browser.
   // opts { html, css } give the other parts, { w, h } the size of the frame, { dir: 'rtl' } an Arabic page
   G: (part, task, starter, test, hints, solution, opts) => Object.assign({ kind: 'page', part, task, starter, check: { test }, hints, solution }, opts || {}),
+  // a graded TypeScript exercise: the types must be right, together with the test (assets/js/tsrun.js)
+  X: (task, starter, test, hints, solution, opts) => Object.assign({ kind: 'ts', task, starter, check: { test }, hints, solution }, opts || {}),
   // a graded command: every accepted way to type it, and what the terminal answers
   M: (task, accept, hints, out) => Object.assign({ kind: 'cmd', task, solution: [].concat(accept)[0], accept: [].concat(accept), hints }, out ? { out } : {}),
   // a multiple-choice question (the right option first; the page shuffles them); run: code that must print the right option
