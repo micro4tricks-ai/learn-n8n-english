@@ -175,11 +175,12 @@ function byBranch(orders: Order[], skip: string[] = []): Map<string, number> {
     X(B('‏`saveAll(ids, save)` تقول «حُفظ 3» قبل أن يُحفظ شيء، ولا رسالة من TypeScript. أصلحها: تنتظر الكل، وتعيد `{ saved, failed }`. الأول عدد ما نجح، والثاني أرقام ما فشل بالترتيب. وفشل واحد لا يوقف الباقي. الحفظ واحداً بعد واحد.', '`saveAll(ids, save)` says “3 saved” before anything is saved, and TypeScript has no message. Repair it: it waits for all, and returns `{ saved, failed }`. The first is how many worked, and the second the ids that failed, in order. One failure does not stop the others. Save one after the other.'),
       `async function saveAll(ids: string[], save: (id: string) => Promise<void>): Promise<{ saved: number; failed: string[] }> {
   let saved = 0;
+  const failed: string[] = [];
   ids.forEach(async id => {
-    await save(id);
-    saved += 1;
+    try { await save(id); saved += 1; }
+    catch { failed.push(id); }
   });
-  return { saved: ids.length, failed: [] };
+  return { saved: ids.length, failed };
 }`,
       `const log: string[] = [];
 const save = async (id: string): Promise<void> => {
@@ -191,7 +192,7 @@ const save = async (id: string): Promise<void> => {
 expect(await saveAll(["MK-1", "MK-2", "MK-3"], save), { saved: 2, failed: ["MK-2"] });
 expect(log, ["start MK-1", "end MK-1", "start MK-2", "start MK-3", "end MK-3"], "one after the other, and all of them are over");
 expect(await saveAll([], save), { saved: 0, failed: [] });`,
-      [B('‏`for (const id of ids)` مع `await` في داخلها.', 'A `for (const id of ids)` with an `await` inside it.'), B('‏`try { await save(id); saved += 1; } catch { failed.push(id); }`', '`try { await save(id); saved += 1; } catch { failed.push(id); }`')],
+      [B('‏`for (const id of ids)` مع `await` في داخلها.', 'A `for (const id of ids)` with an `await` inside it.'), B('العدد الذي تعيده هو ما عُدّ فعلاً: ‏`saved`، لا `ids.length`.', 'The number that you return is what was really counted: `saved`, and not `ids.length`.')],
       `async function saveAll(ids: string[], save: (id: string) => Promise<void>): Promise<{ saved: number; failed: string[] }> {
   let saved = 0;
   const failed: string[] = [];
