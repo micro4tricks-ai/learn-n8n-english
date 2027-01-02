@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 19: Data files in Node: CSV, Excel and PDF · JavaScript and the web for automation</title>
-<meta name="description" content="Handle the files companies live on: read CSV correctly (quotes, separators, Arabic), write CSV that opens in Excel without «garbage», process huge files with streams, read and write Excel, and produce PDF invoices.">
+<meta name="description" content="You take files that others wrote, and trust what you took from them. You read a CSV with any separator and encoding, turn texts into amounts and days without guessing, pass a file through that is larger than the memory, open Excel from the inside, read a PDF and print an invoice. The project puts th">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w19.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w19.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w19.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w19.html">
 <meta property="og:title" content="Week 19: Data files in Node: CSV, Excel and PDF · JavaScript and the web for automation">
-<meta property="og:description" content="Handle the files companies live on: read CSV correctly (quotes, separators, Arabic), write CSV that opens in Excel without «garbage», process huge files with streams, read and write Excel, and produce PDF invoices.">
+<meta property="og:description" content="You take files that others wrote, and trust what you took from them. You read a CSV with any separator and encoding, turn texts into amounts and days without guessing, pass a file through that is larger than the memory, open Excel from the inside, read a PDF and print an invoice. The project puts th">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w19.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w19.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 19: Data files in Node: CSV, Excel and PDF</h1>
-<p>Handle the files companies live on: read CSV correctly (quotes, separators, Arabic), write CSV that opens in Excel without «garbage», process huge files with streams, read and write Excel, and produce PDF invoices.</p>
+<p>You take files that others wrote, and trust what you took from them. You read a CSV with any separator and encoding, turn texts into amounts and days without guessing, pass a file through that is larger than the memory, open Excel from the inside, read a PDF and print an invoice. The project puts the statements of three suppliers in three forms together, and says honestly what it did not understand.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=19">Start this week in the app</a></p>
-<section><h2>Day 1: Reading CSV correctly</h2><p>Read real CSV without commas inside text breaking it.</p><ul><li>Why split(&quot;,&quot;) breaks</li><li>The delimiter and the BOM</li><li>Ready-made libraries</li></ul></section>
-<section><h2>Day 2: Writing CSV for Excel</h2><p>Produce CSV that opens in Excel with correct Arabic.</p><ul><li>Escaping properly</li><li>Arabic in Excel</li><li>Numbers and dates</li></ul></section>
-<section><h2>Day 3: Huge files and streams</h2><p>Process a 2 GB file with little memory.</p><ul><li>Line by line</li><li>pipeline and transform</li><li>NDJSON</li></ul></section>
-<section><h2>Day 4: Excel</h2><p>Read and write xlsx files with sheets and formatting.</p><ul><li>Reading with SheetJS</li><li>Writing with formatting using ExcelJS</li><li>Excel in automation</li></ul></section>
-<section><h2>Day 5: PDF</h2><p>Produce PDF invoices and read text from PDFs.</p><ul><li>HTML → PDF</li><li>pdf-lib for editing</li><li>Extracting text from PDF</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A complete file-processing pipeline.</p></section>
+<section><h2>Day 1: Reading CSV properly</h2><p>You read a CSV file from any supplier: commas inside a text, another separator, an old encoding, strange headers, and you know by numbers that all of it arrived.</p><ul><li>A comma inside a name</li><li>The separator is not always a comma</li><li>The letters behind the bytes</li><li>From rows to records</li><li>Did all of it arrive?</li></ul></section>
+<section><h2>Day 2: From texts to values, and into a file</h2><p>You turn amounts and dates into values without guessing, write a CSV that Excel does not spoil and nobody can abuse, make a wide table long, and send back what was rejected with its reason.</p><ul><li>“1,840”: how much is it?</li><li>02/01/2027: January or February?</li><li>A file that Excel does not spoil</li><li>From wide to long</li><li>What was rejected is not forgotten</li></ul></section>
+<section><h2>Day 3: Files that do not fit into memory</h2><p>You read a CSV of any size with a memory that stays the same: chunks, generators and a chain. You know what to keep, and you go on where the work stopped.</p><ul><li>A letter cut in two</li><li>A function that gives one after another</li><li>A chain, and the slow one at its end</li><li>What do you keep?</li><li>How far did you get?</li></ul></section>
+<section><h2>Day 4: Excel: what is inside the file</h2><p>You know what is inside an <code>.xlsx</code>, read dates and formulas without being fooled, write a pleasant file without a library, and change a file of somebody else without spoiling it.</p><ul><li>Open the box</li><li>A date is a number in disguise</li><li>Write a file that needs no repair</li><li>A formula and its shadow</li><li>A file that is not yours</li></ul></section>
+<section><h2>Day 5: PDF: a drawing, and not data</h2><p>You make an invoice as a PDF from a web page, get lines and columns out of the file of somebody else in Arabic and English, and know when not to trust what you read.</p><ul><li>A page is a drawing</li><li>An invoice from a web page</li><li>From letters to lines</li><li>Arabic, and what gets lost</li><li>Do you trust what you read?</li></ul></section>
+<section><h2>Day 6: Review, and the project: the statements of the suppliers</h2><p>You build a program that takes statements in three forms, puts them into one file and a report for Excel, and says honestly what it refused, and why.</p></section>
 <nav><a href="w18.html">Previous week</a> <a href="w20.html">Next week</a></nav>
 </main>
 </body>
