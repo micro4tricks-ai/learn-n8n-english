@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 19: ملفات البيانات: CSV وExcel وPDF في Node · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تتعامل مع الملفات التي تعتمد عليها الشركات: تقرأ CSV بشكل صحيح (اقتباسات، فواصل، عربية)، وتكتب CSV يفتح في Excel دون «كلام غريب»، وتعالج ملفات ضخمة بالـ streams، وتقرأ وتكتب Excel، وتُخرج فواتير PDF.">
+<meta name="description" content="تأخذ ملفات كتبها غيرك وتثق بما أخذته منها. تقرأ CSV بأي فاصل وترميز، وتحوّل النصوص إلى مبالغ وأيام بلا تخمين، وتمرر ملفاً أكبر من الذاكرة، وتفتح Excel من الداخل، وتقرأ PDF وتطبع فاتورة. والمشروع يجمع كشوف ثلاثة موردين بأشكال مختلفة، ويقول بصدق ما الذي لم يفهمه.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w19.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w19.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w19.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w19.html">
 <meta property="og:title" content="الأسبوع 19: ملفات البيانات: CSV وExcel وPDF في Node · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تتعامل مع الملفات التي تعتمد عليها الشركات: تقرأ CSV بشكل صحيح (اقتباسات، فواصل، عربية)، وتكتب CSV يفتح في Excel دون «كلام غريب»، وتعالج ملفات ضخمة بالـ streams، وتقرأ وتكتب Excel، وتُخرج فواتير PDF.">
+<meta property="og:description" content="تأخذ ملفات كتبها غيرك وتثق بما أخذته منها. تقرأ CSV بأي فاصل وترميز، وتحوّل النصوص إلى مبالغ وأيام بلا تخمين، وتمرر ملفاً أكبر من الذاكرة، وتفتح Excel من الداخل، وتقرأ PDF وتطبع فاتورة. والمشروع يجمع كشوف ثلاثة موردين بأشكال مختلفة، ويقول بصدق ما الذي لم يفهمه.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w19.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w19.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 19: ملفات البيانات: CSV وExcel وPDF في Node</h1>
-<p>تتعامل مع الملفات التي تعتمد عليها الشركات: تقرأ CSV بشكل صحيح (اقتباسات، فواصل، عربية)، وتكتب CSV يفتح في Excel دون «كلام غريب»، وتعالج ملفات ضخمة بالـ streams، وتقرأ وتكتب Excel، وتُخرج فواتير PDF.</p>
+<p>تأخذ ملفات كتبها غيرك وتثق بما أخذته منها. تقرأ CSV بأي فاصل وترميز، وتحوّل النصوص إلى مبالغ وأيام بلا تخمين، وتمرر ملفاً أكبر من الذاكرة، وتفتح Excel من الداخل، وتقرأ PDF وتطبع فاتورة. والمشروع يجمع كشوف ثلاثة موردين بأشكال مختلفة، ويقول بصدق ما الذي لم يفهمه.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=19">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: قراءة CSV بشكل صحيح</h2><p>تقرأ CSV حقيقياً دون أن تفسده الفواصل داخل النص.</p><ul><li>لماذا يفشل split(&quot;,&quot;)</li><li>الفاصل والـ BOM</li><li>المكتبات الجاهزة</li></ul></section>
-<section><h2>اليوم 2: كتابة CSV لـ Excel</h2><p>تُخرج CSV يفتح في Excel بالعربية بشكل صحيح.</p><ul><li>الهروب الصحيح</li><li>العربية في Excel</li><li>أرقام وتواريخ</li></ul></section>
-<section><h2>اليوم 3: الملفات الضخمة والـ streams</h2><p>تعالج ملف 2GB بذاكرة صغيرة.</p><ul><li>سطراً سطراً</li><li>pipeline وtransform</li><li>NDJSON</li></ul></section>
-<section><h2>اليوم 4: Excel</h2><p>تقرأ وتكتب ملفات xlsx بأوراق وتنسيق.</p><ul><li>القراءة بـ SheetJS</li><li>الكتابة بتنسيق بـ ExcelJS</li><li>Excel في الأتمتة</li></ul></section>
-<section><h2>اليوم 5: PDF</h2><p>تُخرج فواتير PDF وتقرأ النص من PDF.</p><ul><li>HTML ← PDF</li><li>pdf-lib للتعديل</li><li>استخراج نص من PDF</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>خط معالجة ملفات كامل.</p></section>
+<section><h2>اليوم 1: قراءة CSV بشكل صحيح</h2><p>تقرأ ملف CSV من أي مورّد: فواصل داخل النص، وفاصل مختلف، وترميز قديم، وعناوين غريبة، وتعرف بالأرقام أن كل شيء وصل.</p><ul><li>فاصلة داخل الاسم</li><li>الفاصل ليس فاصلة دائماً</li><li>الحروف خلف البايتات</li><li>من صفوف إلى سجلات</li><li>هل وصل كله؟</li></ul></section>
+<section><h2>اليوم 2: من نصوص إلى قيم، ثم إلى ملف</h2><p>تحوّل المبالغ والتواريخ بلا تخمين، وتكتب CSV لا يفسده Excel ولا يخترقه أحد، وتجعل الجدول العريض طويلاً، وتعيد المرفوض ومعه سببه.</p><ul><li>‏«1,840» كم هو؟</li><li>‏02/01/2027: يناير أم فبراير؟</li><li>ملف لا يفسده Excel</li><li>من عريض إلى طويل</li><li>ما رُفض لا يُنسى</li></ul></section>
+<section><h2>اليوم 3: ملفات لا تدخل في الذاكرة</h2><p>تقرأ ملف CSV من أي حجم بذاكرة ثابتة: قطع ومولّدات وسلسلة، وتعرف ما تحتفظ به، وتكمل من حيث توقف العمل.</p><ul><li>حرف مقطوع من وسطه</li><li>دالة تعطي واحداً بعد واحد</li><li>سلسلة، وفي آخرها من يبطئ</li><li>ما الذي تحتفظ به؟</li><li>أين وصلت؟</li></ul></section>
+<section><h2>اليوم 4: Excel: ما داخل الملف</h2><p>تعرف ما داخل ملف <code>.xlsx</code>، وتقرأ التواريخ والصيغ بلا خداع، وتكتب ملفاً مريحاً بلا مكتبة، وتغيّر ملف غيرك دون أن تفسده.</p><ul><li>افتح العلبة</li><li>التاريخ رقم متنكر</li><li>اكتب ملفاً لا يحتاج إلى إصلاح</li><li>الصيغة وظلها</li><li>ملف ليس لك</li></ul></section>
+<section><h2>اليوم 5: PDF: رسم، لا بيانات</h2><p>تصنع فاتورة PDF من صفحة ويب، وتستخرج السطور والأعمدة من ملف غيرك بالعربية والإنجليزية، وتعرف متى لا تثق بما قرأت.</p><ul><li>الصفحة رسم</li><li>فاتورة من صفحة ويب</li><li>من حروف إلى سطور</li><li>العربية، وما يضيع</li><li>هل تثق بما قرأت؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة، ومشروع: كشوف الموردين</h2><p>تبني برنامجاً يأخذ كشوفاً بثلاثة أشكال، ويجمعها في ملف واحد وتقرير Excel، ويقول بصدق ما الذي رفضه ولماذا.</p></section>
 <nav><a href="w18.html">الأسبوع السابق</a> <a href="w20.html">الأسبوع التالي</a></nav>
 </main>
 </body>

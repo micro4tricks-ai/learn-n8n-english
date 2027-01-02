@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 18: HTTP servers and webhooks with Express · JavaScript and the web for automation</title>
-<meta name="description" content="Build a server that receives requests: first with node:http to understand what happens, then with Express (routes, middleware, errors); receive webhooks from Stripe, Shopify and n8n safely (signatures, duplicates, fast replies); validate the data; and run the server properly.">
+<meta name="description" content="You move to the other side: now you are the one who answers. You build a server that understands a request and checks it, answers with an honest status, believes only signed events, does nothing twice, and stands in front of people behind a doorkeeper. The project is a gateway for orders that never ">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w18.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w18.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
 <meta property="og:title" content="Week 18: HTTP servers and webhooks with Express · JavaScript and the web for automation">
-<meta property="og:description" content="Build a server that receives requests: first with node:http to understand what happens, then with Express (routes, middleware, errors); receive webhooks from Stripe, Shopify and n8n safely (signatures, duplicates, fast replies); validate the data; and run the server properly.">
+<meta property="og:description" content="You move to the other side: now you are the one who answers. You build a server that understands a request and checks it, answers with an honest status, believes only signed events, does nothing twice, and stands in front of people behind a doorkeeper. The project is a gateway for orders that never ">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w18.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w18.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 18: HTTP servers and webhooks with Express</h1>
-<p>Build a server that receives requests: first with node:http to understand what happens, then with Express (routes, middleware, errors); receive webhooks from Stripe, Shopify and n8n safely (signatures, duplicates, fast replies); validate the data; and run the server properly.</p>
+<p>You move to the other side: now you are the one who answers. You build a server that understands a request and checks it, answers with an honest status, believes only signed events, does nothing twice, and stands in front of people behind a doorkeeper. The project is a gateway for orders that never loses an order it has answered, even when it is killed in the middle.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=18">Start this week in the app</a></p>
-<section><h2>Day 1: A server with node:http</h2><p>Understand request and response with no library.</p><ul><li>The first server</li><li>Reading the request body</li><li>The route</li></ul></section>
-<section><h2>Day 2: Express</h2><p>Build a tidy API with routes and middleware.</p><ul><li>Routes and parameters</li><li>Middleware</li><li>The error handler</li></ul></section>
-<section><h2>Day 3: Receiving webhooks safely</h2><p>Make sure a webhook is genuine, process it once and reply fast.</p><ul><li>Verifying the signature</li><li>Express and the raw body</li><li>Duplicates and fast replies</li></ul></section>
-<section><h2>Day 4: Validating the data</h2><p>Reject bad data with a helpful message before it reaches your database.</p><ul><li>A schema with Zod</li><li>The same idea without a library</li><li>400 or 422? And the error shape</li></ul></section>
-<section><h2>Day 5: Running the server properly</h2><p>A server that starts, stops and goes online safely.</p><ul><li>Health and a clean stop</li><li>Basic security</li><li>From your machine to the internet</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A real, production-ready webhook receiver.</p></section>
+<section><h2>Day 1: A server without any library</h2><p>You understand what happens between a request and an answer: you read the method, the path and the body, answer in one shape, are not brought down by an error or a stranger, and know who can reach you.</p><ul><li>Now you are the one who answers</li><li>Method and path: what do they want?</li><li>The body of a request: pieces, and a limit</li><li>One error does not bring the server down</li><li>Who can reach it?</li></ul></section>
+<section><h2>Day 2: Express</h2><p>You build an orderly server with Express: routes, a chain of functions in an order that you understand, input converted at the door, one place for errors, and an app that you can test.</p><ul><li>The same server with less code</li><li>A chain of functions: middleware</li><li>All that comes in is text, or stranger</li><li>One place for every error</li><li>An app without a door, so that you can test it</li></ul></section>
+<section><h2>Day 3: Nothing comes in unchecked</h2><p>Your server refuses what is not right with a message that mends the fault, takes no price and no status from the customer, and never saves the same order twice.</p><ul><li>The form does not protect you</li><li>Take what you know, and leave the rest</li><li>An answer for a program and a person</li><li>Describe the data once</li><li>The same order twice</li></ul></section>
+<section><h2>Day 4: Webhooks: when they call you</h2><p>You receive events from another service and can trust them: a signature, a time, saving before the answer, no work twice, and nothing missed while you are closed.</p><ul><li>Do not ask: let them tell you</li><li>A signature: is it really them?</li><li>A true message of last week</li><li>Answer first, and work afterwards</li><li>You were closed for an hour</li></ul></section>
+<section><h2>Day 5: A server in front of people</h2><p>You put your server behind a proxy, know who said 502 and who said 504, limit requests by the right address, and your server stops for an update without losing anybody.</p><ul><li>A doorkeeper before your server</li><li>502 and 504: who is speaking?</li><li>Who is this? And how often did they come?</li><li>Pages from other sites</li><li>Is it well? And how does it stop?</li></ul></section>
+<section><h2>Day 6: Review, and the project: a gateway for orders</h2><p>You build a whole server that stands on the street: it takes orders, believes a payment only with its signature, and never loses what it has answered, even if it is killed in the middle.</p></section>
 <nav><a href="w17.html">Previous week</a> <a href="w19.html">Next week</a></nav>
 </main>
 </body>

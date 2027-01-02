@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 17: Automation scripts and the command line with Node.js · JavaScript and the web for automation</title>
-<meta name="description" content="Write scripts that run by themselves every day: clear options, scheduling without overlaps, structured logs, «inbox» folders processed automatically, and alerts when something breaks — the same ideas n8n uses, in your own code.">
+<meta name="description" content="You write a tool that works for you and can be trusted: it has clear commands, says what it will do before it does it, can take it back, works at night with nobody there, and tells you when something fails or when it has gone silent. The project is a folder in which the files of the branches find th">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w17.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w17.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <meta property="og:title" content="Week 17: Automation scripts and the command line with Node.js · JavaScript and the web for automation">
-<meta property="og:description" content="Write scripts that run by themselves every day: clear options, scheduling without overlaps, structured logs, «inbox» folders processed automatically, and alerts when something breaks — the same ideas n8n uses, in your own code.">
+<meta property="og:description" content="You write a tool that works for you and can be trusted: it has clear commands, says what it will do before it does it, can take it back, works at night with nobody there, and tells you when something fails or when it has gone silent. The project is a folder in which the files of the branches find th">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w17.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w17.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 17: Automation scripts and the command line with Node.js</h1>
-<p>Write scripts that run by themselves every day: clear options, scheduling without overlaps, structured logs, «inbox» folders processed automatically, and alerts when something breaks — the same ideas n8n uses, in your own code.</p>
+<p>You write a tool that works for you and can be trusted: it has clear commands, says what it will do before it does it, can take it back, works at night with nobody there, and tells you when something fails or when it has gone silent. The project is a folder in which the files of the branches find their places by themselves.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=17">Start this week in the app</a></p>
-<section><h2>Day 1: Options with parseArgs</h2><p>Read options and flags properly with no packages.</p><ul><li>util.parseArgs</li><li>Validation and a usage message</li><li>One script or many commands?</li></ul></section>
-<section><h2>Day 2: Scheduling without overlaps</h2><p>Run a script every hour or every day safely.</p><ul><li>Who runs the script?</li><li>A lock that prevents double runs</li><li>Time zones and the next run</li></ul></section>
-<section><h2>Day 3: Structured logs</h2><p>Know what the script did and where it broke without watching it.</p><ul><li>JSON lines</li><li>The correlation id</li><li>Rotating logs</li></ul></section>
-<section><h2>Day 4: Inbox folders</h2><p>Process files arriving in a folder automatically without losing any.</p><ul><li>inbox → done/failed</li><li>fs.watch or polling?</li><li>Partial files and temporary names</li></ul></section>
-<section><h2>Day 5: Interaction and alerts</h2><p>Ask when a person is there, and alert when nobody is.</p><ul><li>Questions with readline</li><li>Readable output</li><li>An alert when something breaks</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>An automation script that «works while you sleep».</p></section>
+<section><h2>Day 1: A tool with a name and commands</h2><p>You gather your small programs into one tool with commands and help, which knows where each setting came from, and works by its name from any folder.</p><ul><li>One tool, several commands</li><li>Where did this value come from?</li><li>Output for the eye, and for a file</li><li>A name that works anywhere</li><li>An error that says what to do now</li></ul></section>
+<section><h2>Day 2: A plan, the work, and a way back</h2><p>You change hundreds of files without fear: you find them, show what will happen, discover clashes before the first change, and can put everything back.</p><ul><li>A plan, and then the work</li><li>Find all the files</li><li>Clashes: look before the first change</li><li>Moving, even between two disks</li><li>Undo: a notebook of what you did</li></ul></section>
+<section><h2>Day 3: It runs with nobody there</h2><p>You put your program on a schedule on Windows or Linux, so that it works in the conditions of the night, never runs twice at once, and makes up for the evening that was missed.</p><ul><li>It works by hand, and not by itself</li><li>The schedule of Windows</li><li>Cron on Linux</li><li>Two copies at once: the lock file</li><li>The evening that was missed</li></ul></section>
+<section><h2>Day 4: A log that answers in the morning</h2><p>Your program writes down what happened so that you find the answer to any question in a minute, with no secret in it, and the news reaches a person once, when it has to.</p><ul><li>What will you ask in the morning?</li><li>A line of JSON, and levels</li><li>What stays out of the log</li><li>A file for each day</li><li>Who will know?</li></ul></section>
+<section><h2>Day 5: An inbox that empties itself</h2><p>Your program takes files when they are complete, each of them once, puts aside what fails with its reason, and lives for months without getting stuck.</p><ul><li>Is the file complete?</li><li>To watch, or to look each minute</li><li>The same file a second time</li><li>What fails is not repeated for ever</li><li>A loop that lives for months</li></ul></section>
+<section><h2>Day 6: Review, and the project: a folder that tidies itself</h2><p>You bring the whole week together in one tool: it reads files and puts them in their place, it can be taken back, it works at night, and it tells you when it has gone silent.</p></section>
 <nav><a href="w16.html">Previous week</a> <a href="w18.html">Next week</a></nav>
 </main>
 </body>

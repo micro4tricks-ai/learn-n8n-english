@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 18: خوادم HTTP والـ Webhooks بـ Express · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تنشئ خادماً يستقبل الطلبات: أولاً بـ node:http لتفهم ما يحدث، ثم بـ Express (routes، middleware، أخطاء)، وتستقبل webhooks من Stripe و Shopify و n8n بأمان (توقيع، تكرار، رد سريع)، وتتحقق من البيانات، وتشغّل الخادم بشكل صحيح.">
+<meta name="description" content="تنتقل إلى الجهة الأخرى: أنت الآن من يجيب. تبني خادماً يفهم الطلب ويفحصه، ويجيب برقم صادق، ويصدّق الأحداث الموقّعة وحدها، ولا يعمل الشيء مرتين، ويقف أمام الناس خلف بواب. والمشروع بوابة طلبات لا تفقد طلباً أجابت عنه، حتى إن قُتلت في الوسط.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w18.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
 <meta property="og:title" content="الأسبوع 18: خوادم HTTP والـ Webhooks بـ Express · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تنشئ خادماً يستقبل الطلبات: أولاً بـ node:http لتفهم ما يحدث، ثم بـ Express (routes، middleware، أخطاء)، وتستقبل webhooks من Stripe و Shopify و n8n بأمان (توقيع، تكرار، رد سريع)، وتتحقق من البيانات، وتشغّل الخادم بشكل صحيح.">
+<meta property="og:description" content="تنتقل إلى الجهة الأخرى: أنت الآن من يجيب. تبني خادماً يفهم الطلب ويفحصه، ويجيب برقم صادق، ويصدّق الأحداث الموقّعة وحدها، ولا يعمل الشيء مرتين، ويقف أمام الناس خلف بواب. والمشروع بوابة طلبات لا تفقد طلباً أجابت عنه، حتى إن قُتلت في الوسط.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w18.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w18.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 18: خوادم HTTP والـ Webhooks بـ Express</h1>
-<p>تنشئ خادماً يستقبل الطلبات: أولاً بـ node:http لتفهم ما يحدث، ثم بـ Express (routes، middleware، أخطاء)، وتستقبل webhooks من Stripe و Shopify و n8n بأمان (توقيع، تكرار، رد سريع)، وتتحقق من البيانات، وتشغّل الخادم بشكل صحيح.</p>
+<p>تنتقل إلى الجهة الأخرى: أنت الآن من يجيب. تبني خادماً يفهم الطلب ويفحصه، ويجيب برقم صادق، ويصدّق الأحداث الموقّعة وحدها، ولا يعمل الشيء مرتين، ويقف أمام الناس خلف بواب. والمشروع بوابة طلبات لا تفقد طلباً أجابت عنه، حتى إن قُتلت في الوسط.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=18">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: خادم بـ node:http</h2><p>تفهم الطلب والرد دون أي مكتبة.</p><ul><li>أول خادم</li><li>قراءة جسم الطلب</li><li>الـ route</li></ul></section>
-<section><h2>اليوم 2: Express</h2><p>تبني API منظم بـ routes وmiddleware.</p><ul><li>routes ومعاملات</li><li>middleware</li><li>معالج الأخطاء</li></ul></section>
-<section><h2>اليوم 3: استقبال الـ webhooks بأمان</h2><p>تتأكد من أن الـ webhook حقيقي، وتعالجه مرة واحدة، وترد بسرعة.</p><ul><li>التحقق من التوقيع</li><li>Express والجسم الخام</li><li>التكرار والرد السريع</li></ul></section>
-<section><h2>اليوم 4: التحقق من البيانات</h2><p>ترفض البيانات الخاطئة برسالة مفيدة قبل أن تصل إلى قاعدتك.</p><ul><li>schema بـ Zod</li><li>الفكرة نفسها دون مكتبة</li><li>400 أم 422؟ وشكل الأخطاء</li></ul></section>
-<section><h2>اليوم 5: تشغيل الخادم بشكل صحيح</h2><p>خادم يبدأ ويتوقف وينكشف للإنترنت بأمان.</p><ul><li>health والإيقاف النظيف</li><li>أمان أساسي</li><li>من جهازك إلى الإنترنت</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مستقبل webhooks حقيقي جاهز للإنتاج.</p></section>
+<section><h2>اليوم 1: خادم بلا أي مكتبة</h2><p>تفهم ما يحدث بين طلب وجواب: تقرأ الطريقة والمسار والجسم، وتجيب بشكل واحد، ولا يُسقطك خطأ ولا غريب، وتعرف من يستطيع الوصول.</p><ul><li>أنت الآن من يجيب</li><li>الطريقة والمسار: ماذا يريد؟</li><li>جسم الطلب: قطع، وله حد</li><li>خطأ واحد لا يُسقط الخادم</li><li>من يستطيع أن يصل إليه؟</li></ul></section>
+<section><h2>اليوم 2: Express</h2><p>تبني خادماً منظماً بـExpress: طرق، وسلسلة من الدوال بترتيب تفهمه، ومدخلات تُحوّل عند الباب، ومكان واحد للأخطاء، وتطبيق تختبره.</p><ul><li>الخادم نفسه، بكود أقل</li><li>سلسلة من الدوال: middleware</li><li>كل ما يأتي نص، أو أغرب</li><li>مكان واحد لكل خطأ</li><li>تطبيق بلا باب: كي تختبره</li></ul></section>
+<section><h2>اليوم 3: لا شيء يدخل بلا فحص</h2><p>يرفض خادمك ما لا يصح برسالة تُصلح الخطأ، ولا يأخذ من الزبون سعراً ولا حالة، ولا يحفظ الطلب نفسه مرتين.</p><ul><li>النموذج لا يحميك</li><li>خذ ما تعرفه، واترك الباقي</li><li>جواب يفهمه برنامج وإنسان</li><li>صف البيانات مرة واحدة</li><li>الطلب نفسه مرتين</li></ul></section>
+<section><h2>اليوم 4: webhooks: حين يتصلون هم بك</h2><p>تستقبل أحداثاً من خدمة أخرى وتثق بها: توقيع، ووقت، وحفظ قبل الجواب، ولا عمل مرتين، ولا شيء يفوت حين تُغلق.</p><ul><li>لا تسأل: دعهم يخبروك</li><li>توقيع: هل هو حقاً؟</li><li>رسالة صحيحة من الأسبوع الماضي</li><li>أجب أولاً، واعمل بعد ذلك</li><li>كنت مغلقاً ساعة</li></ul></section>
+<section><h2>اليوم 5: خادم أمام الناس</h2><p>تضع خادمك خلف وسيط، وتعرف من قال 502 ومن قال 504، وتحدّ من الطلبات بالعنوان الصحيح، ويقف خادمك عند التحديث بلا أن يفقد أحداً.</p><ul><li>بواب أمام خادمك</li><li>‏502 و504: من يتكلم؟</li><li>من هذا؟ وكم مرة جاء؟</li><li>صفحات من مواقع أخرى</li><li>هل هو بخير؟ وكيف يقف؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة، ومشروع: بوابة الطلبات</h2><p>تبني خادماً كاملاً يقف في الشارع: يأخذ الطلبات، ويصدّق الدفع بالتوقيع فقط، ولا يفقد ما أجاب عنه حتى إن قُتل في الوسط.</p></section>
 <nav><a href="w17.html">الأسبوع السابق</a> <a href="w19.html">الأسبوع التالي</a></nav>
 </main>
 </body>
