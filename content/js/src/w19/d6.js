@@ -413,7 +413,7 @@ export async function* rowsOf(path, { separator, encoding = "utf-8" }) {  // giv
 export function toLine(values, { forExcel = false } = {}) {
   return \`\${values.map(value => {
     let text = String(value ?? "");
-    if (forExcel && typeof value === "string" && ["=", "+", "-", "@", "\\t", "\\r"].includes(text[0])) text = \`'\${text}\`;      // no formulas of others
+    if (forExcel && typeof value === "string") text = text.replace(/(^|[;\\t\\r\\n])(?=[=+@\\t\\r-])/g, "$1'");      // no formulas of others. In some countries Excel cuts at a ; too
     return [",", '"', "\\n", "\\r"].some(c => text.includes(c)) ? \`"\${text.replaceAll('"', '""')}"\` : text;
   }).join(",")}\\r\\n\`;
 }
