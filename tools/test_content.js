@@ -36,7 +36,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'json', 'cmd'], python: ['py', 'json', 'cmd', 'css', 'js'], english: ['en', 'json', 'cmd'] };
+const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'json', 'cmd', 'page'], python: ['py', 'json', 'cmd', 'css', 'js'], english: ['en', 'json', 'cmd'] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
@@ -75,6 +75,13 @@ function drill(x, where, track){
   if(kind === 'css'){
     if(typeof x.solution !== 'string' || !x.solution.trim() || typeof x.starter !== 'string') problems.push(where + ': needs starter and solution');
     if(typeof x.html !== 'string' || !/<\w/.test(x.html)) problems.push(where + ': a css drill needs html (the snippet searched)');
+    return;
+  }
+  if(kind === 'page'){
+    if(typeof x.solution !== 'string' || !x.solution.trim() || typeof x.starter !== 'string') problems.push(where + ': needs starter and solution');
+    if(!['html', 'css', 'js'].includes(x.part)) problems.push(where + ': a page drill says which part is written (html, css or js)');
+    if(x.part !== 'html' && !(typeof x.html === 'string' && /<\w/.test(x.html))) problems.push(where + ': this page drill needs html (the page it works on)');
+    if(!x.check || typeof x.check.test !== 'string' || !x.check.test.trim()) problems.push(where + ': a page drill needs check.test');
     return;
   }
   if(kind === 'sql'){

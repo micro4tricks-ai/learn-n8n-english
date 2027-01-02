@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 10: CSS basics: selectors, the box model and fonts · JavaScript and the web for automation</title>
-<meta name="description" content="Style pages with CSS: link it properly, select elements with selectors, understand the cascade and specificity, and control the box model, sizes, colours, backgrounds, borders, fonts and text — in Arabic and English.">
+<title>Week 10: CSS: the look from one file · JavaScript and the web for automation</title>
+<meta name="description" content="You write the look of a whole page, and know why each thing shows as it does: simple selectors, rules that do not fight, spaces from one scale, colours in variables that can be read in the sun and at night, and words that are easy to read in Arabic and English. The project is the look of last week's">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w10.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w10.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w10.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w10.html">
-<meta property="og:title" content="Week 10: CSS basics: selectors, the box model and fonts · JavaScript and the web for automation">
-<meta property="og:description" content="Style pages with CSS: link it properly, select elements with selectors, understand the cascade and specificity, and control the box model, sizes, colours, backgrounds, borders, fonts and text — in Arabic and English.">
+<meta property="og:title" content="Week 10: CSS: the look from one file · JavaScript and the web for automation">
+<meta property="og:description" content="You write the look of a whole page, and know why each thing shows as it does: simple selectors, rules that do not fight, spaces from one scale, colours in variables that can be read in the sun and at night, and words that are easy to read in Arabic and English. The project is the look of last week's">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w10.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w10.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 10: CSS basics: selectors, the box model and fonts</h1>
-<p>Style pages with CSS: link it properly, select elements with selectors, understand the cascade and specificity, and control the box model, sizes, colours, backgrounds, borders, fonts and text — in Arabic and English.</p>
+<h1>Week 10: CSS: the look from one file</h1>
+<p>You write the look of a whole page, and know why each thing shows as it does: simple selectors, rules that do not fight, spaces from one scale, colours in variables that can be read in the sun and at night, and words that are easy to read in Arabic and English. The project is the look of last week's page of the shop, without changing a word of it.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=10">Start this week in the app</a></p>
-<section><h2>Day 1: CSS: linking it, its rules and the basic selectors</h2><p>Write correct CSS rules and link them to the page, and select elements by type, class, id and attribute.</p><ul><li>A CSS rule</li><li>Three ways to add CSS</li><li>Type, class and id</li><li>Attribute and universal selectors</li><li>Grouping and combining</li></ul></section>
-<section><h2>Day 2: The cascade, specificity and inheritance</h2><p>Understand who wins when two rules clash, which properties are inherited, and how to solve «my CSS does not work» in DevTools.</p><ul><li>The cascade: order</li><li>Specificity: a selector’s strength</li><li>!important, and why to avoid it</li><li>Inheritance: inherit</li><li>«My CSS does not work»: ask DevTools</li></ul></section>
-<section><h2>Day 3: The box model and sizes</h2><p>Understand that every element is a box (content, padding, border and margin), and control sizes, units, display and logical properties for RTL.</p><ul><li>Every element is a box</li><li>box-sizing: border-box</li><li>Units: px, rem, em, % and vw</li><li>display: block, inline, inline-block and none</li><li>Logical properties for Arabic</li></ul></section>
-<section><h2>Day 4: Colours, backgrounds and borders</h2><p>Write colours in their formats, create backgrounds, gradients, borders, corners and shadows, and pick readable colours with enough contrast.</p><ul><li>Colour formats</li><li>Variables: the project’s colours in one place</li><li>Backgrounds and gradients</li><li>Borders, corners and shadows</li><li>Contrast: readable colours</li></ul></section>
-<section><h2>Day 5: Fonts, text and Arabic</h2><p>Choose and load Arabic and English fonts, set size, weight, spacing and alignment, and handle Arabic and mixed text correctly.</p><ul><li>font-family and fallback fonts</li><li>Loading fonts from Google Fonts</li><li>Size, weight and line height</li><li>Alignment, spacing and text styling</li><li>Mixed Arabic and English text</li></ul></section>
-<section><h2>Day 6: Review, project and weekly test</h2><p>Review CSS basics, style the whole landing page, and pass the weekly test.</p></section>
+<section><h2>Day 1: A rule, and whom it is for</h2><p>Write a CSS rule and know what is lost when it is wrong, keep it in a file, and choose elements by their kind, their class, their place and their state.</p><ul><li>A rule, and what happens when it is wrong</li><li>Where do you write it?</li><li>By kind, by class, by the one name</li><li>By the place and by an attribute</li><li>By the state and by the order</li></ul></section>
+<section><h2>Day 2: Who wins when rules disagree?</h2><p>Know before you open the page which rule will win and why, and what passes on from the parent, keep your file without a race, and find the reason for “it does not work” with five questions.</p><ul><li>Who wins when rules disagree?</li><li>Strength in three numbers</li><li>What passes from parent to child</li><li><code>!important</code>, and layers</li><li>“It does not work”: a fixed way</li></ul></section>
+<section><h2>Day 3: Everything is a box</h2><p>Work out the place of any element before you see it, know where each space comes from, and write one file for Arabic and English.</p><ul><li>Everything is a box</li><li>The width that you mean</li><li>Margins that fall into each other</li><li>A block, or inside the line?</li><li>Units, a scale of spaces, and sides that turn</li></ul></section>
+<section><h2>Day 4: Colours that can be read, in one place</h2><p>Build a family of colours from one, keep them in variables, put words that can be read on any picture, work out the contrast in place of guessing, and get the dark look ready.</p><ul><li>A colour that you can change with a number</li><li>The colours of a site in one place</li><li>A background, and words on a picture</li><li>Borders, corners and shadows</li><li>Can it be read? Count, and do not guess</li></ul></section>
+<section><h2>Day 5: Words that rest the eye, in two languages</h2><p>Choose a font and what stands in for it, build a scale of sizes, write lines that are easy to read, and put Arabic, English and numbers into one line without anything turning around.</p><ul><li>A list of fonts, and not one font</li><li>A font from a file of your own</li><li>Sizes on a scale, and weights</li><li>Lines that rest the eye</li><li>Arabic, English and numbers in one line</li></ul></section>
+<section><h2>Day 6: Review and project: the look of the shop</h2><p>You give last week's page its look with one file, without changing a word of its HTML: colours in variables, words that are easy to read, a form for a finger, and a dark look. A checker measures what the browser shows.</p></section>
 <nav><a href="w09.html">Previous week</a> <a href="w11.html">Next week</a></nav>
 </main>
 </body>

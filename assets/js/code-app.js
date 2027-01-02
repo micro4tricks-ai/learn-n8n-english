@@ -31,7 +31,9 @@
       'window.onerror=function(m,u,l){var n=l-window.__first+1;s("err",String(m).replace(/Failed to execute .write. on .Document.: /,"")+(n>0?" (line "+n+(HTML&&window.__first===1?" of the script":"")+")":""));};' +
       'window.addEventListener("unhandledrejection",function(e){s("err",String(e.reason));});})();<\/script>' +
       '<script>window.__first=+(/:(\\d+):\\d+/.exec(new Error("").stack)||[0,1])[1]<\/script>';
-    var doc = kind === 'html' ? hook + code
+    // the hook goes after the doctype: anything before it would put the page in the old «quirks» mode, where CSS measures differently
+    var own = (/^\s*<!doctype[^>]*>/i.exec(code) || [''])[0], dt = own || '<!doctype html>';
+    var doc = kind === 'html' ? dt + hook + code.slice(own.length)
       : '<!doctype html><meta charset="utf-8"><body style="font-family:system-ui;margin:12px">' + (html || '') + '</body>' + hook + '<script>' + code.replace(/<\/script/gi, '<\\/script') + '\n<\/script>';
     function onMsg(e){
       var d = e.data;

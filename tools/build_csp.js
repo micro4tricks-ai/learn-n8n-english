@@ -1,8 +1,8 @@
 // Writes a Content-Security-Policy <meta> into every page (between <!-- csp --> markers, right after <meta charset>).
 // GitHub Pages can't send headers, so the policy lives in the page. It allows this site's own scripts, the inline
 // scripts of each page by their SHA-256 hash, and only the outside services the site uses; injected markup can't
-// run script, load a remote script or post a form anywhere. run.html (the sandboxed code runner) gets none: it has
-// no origin of its own and runs the learner's code. Run by npm run build (after build_meta, before build_sw).
+// run script, load a remote script or post a form anywhere. run.html (the sandboxed code runner) is left out: it has
+// no origin of its own and runs the learner's code; its one rule, that no form can send anything, is written in the file. Run by npm run build (after build_meta, before build_sw).
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.resolve(__dirname, '..');
 const cfg = fs.readFileSync(path.join(ROOT, 'assets/js/config.js'), 'utf8');
@@ -15,7 +15,7 @@ pages.forEach(f => {
   let html = fs.readFileSync(p, 'utf8');
   const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => sha(m[1]));
   // the SQL playground runs sql.js (WebAssembly, served from this site) on the page itself. Pyodide and luxon come
-  // from jsDelivr, but only inside run.html's sandbox, which has no policy of its own and no access to this site.
+  // from jsDelivr, but only inside run.html's sandbox, which has no script policy and no access to this site.
   const lab = f === 'lab.html';
   // the pages that talk to the learner's own n8n: the lab, and the n8n journey (its drills and project checks)
   const ownN8n = lab || f === 'n8n.html';

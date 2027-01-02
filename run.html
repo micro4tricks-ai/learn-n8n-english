@@ -2,12 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- a form in the learner's page fires its submit event (allow-forms in sandbox.js), but can send nothing anywhere -->
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'">
 <meta name="robots" content="noindex">
 <title>Code runner</title>
 </head>
 <body>
 <!-- Loaded only inside <iframe sandbox="allow-scripts"> by assets/js/sandbox.js: the frame has no origin of its own,
      so the learner's code that runs here can't reach the site's storage, sign-in or offline cache. -->
-<script src="assets/js/runhost.js?v=202701027"></script>
+<script src="assets/js/runhost.js?v=2027010210"></script>
 </body>
 </html>

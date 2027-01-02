@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'js',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات جافاسكريبت', en: 'JavaScript basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الكائنات والدوال والبيانات', en: 'Objects, functions and data' } },
@@ -27,10 +27,10 @@ JOURNEY.outline({
   { ar: 'الدوال: عمل له اسم', en: 'Functions: work with a name' },
   { ar: 'القوائم بعمق: من البيانات إلى الجواب', en: 'Lists in depth: from data to answers' },
   { ar: 'الأخطاء: اقرأها، واصطدها، واحرس مكانها', en: 'Errors: read them, hunt them, and guard the place' },
-  { ar: 'HTML بعمق: الدلالة والفورمز', en: 'HTML in depth: semantics and forms' },
-  { ar: 'أساسيات CSS: المحددات والـ Box model والخطوط', en: 'CSS basics: selectors, the box model and fonts' },
-  { ar: 'التخطيط: Flexbox وGrid والتصميم المتجاوب', en: 'Layout: Flexbox, Grid and responsive design' },
-  { ar: 'الـ DOM والأحداث ومشروع الشهر', en: 'The DOM, events and the month project' },
+  { ar: 'HTML: صفحة تقول ما هي', en: 'HTML: a page that says what it is' },
+  { ar: 'CSS: الشكل من ملف واحد', en: 'CSS: the look from one file' },
+  { ar: 'التخطيط: كل شيء في مكانه', en: 'Layout: everything in its place' },
+  { ar: 'الصفحة تتحرك + مشروع الشهر الثالث', en: 'The page comes alive + the month-three project' },
   { ar: 'الكود غير المتزامن: Promises وasync/await', en: 'Async code: promises and async/await' },
   { ar: 'fetch والـ APIs', en: 'fetch and APIs' },
   { ar: 'الوحدات وnpm والأدوات', en: 'Modules, npm and tooling' },
