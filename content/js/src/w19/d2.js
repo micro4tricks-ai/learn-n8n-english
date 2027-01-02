@@ -304,7 +304,7 @@ export function toCsv(rows, { separator = ",", forExcel = false } = {}) {
   const field = value => {
     if (value === null || value === undefined) return "";
     let text = String(value);
-    if (forExcel && typeof value === "string") text = text.replace(/(^|[;\\t\\r\\n])(?=[=+@\\t\\r-])/g, "$1'");      // no formulas of others
+    if (forExcel && typeof value === "string") text = text.replace(/(^|[,;\\t\\r\\n])(?="*[=+@\\t\\r-])/g, "$1'");      // no formulas of others
     return [separator, '"', "\\n", "\\r"].some(c => text.includes(c)) || text !== text.trim() ? \`"\${text.replaceAll('"', '""')}"\` : text;
   };
   return (forExcel ? "\\uFEFF" : "") + rows.map(row => \`\${row.map(field).join(separator)}\\r\\n\`).join("");

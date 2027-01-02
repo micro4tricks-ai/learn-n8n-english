@@ -1,5 +1,5 @@
 // JavaScript week 19, day 6 — review, the project (the statements of all suppliers in one form, with a report for Excel) and the test of the week.
-// The project was checked 2027-01-02 in Node 24 on Windows 11 and in Node 26 in a Linux container: the solution gets 24 of 24, a folder with only the given files gets 0, and each of 106 single mistakes put in on purpose gets less than 24.
+// The project was checked 2027-01-02 in Node 24 on Windows 11 and in Node 26 in a Linux container: the solution gets 24 of 24, a folder with only the given files gets 0, and each of 107 single mistakes put in on purpose gets less than 24.
 const { B, Q, T, O } = require('../lib');
 module.exports = {
   title: B('مراجعة، ومشروع: كشوف الموردين', 'Review, and the project: the statements of the suppliers'),
@@ -196,8 +196,8 @@ check("too many faulty rows refuse the file, and just at the limit they do not",
   return all(same(states(result.summary), { "alpha-1.csv": "taken", "alpha-2.csv": "refused" }, "the states: 1 of 4, and 2 of 5, with a limit of 0.25"), mentions(result.summary.files[1].why, ["2", "5", "item"], "the why, with the first fault"), same(reasons(result), ["alpha-1.csv,5"], "rejected.csv: only rows of files that were taken"));
 });
 check("nobody gets a formula into Excel through rejected.csv", () => {
-  const good = Array.from({ length: 12 }, () => row()), result = go({ "alpha-1.csv": alpha(['=HYPERLINK("x"),Decaf,Olaya,1,1,1', ...good, "+1,Decaf,Olaya,1,1,1", "@x,Decaf,Olaya,1,1,1", "-1,Decaf,Olaya,1,1,1"], "1204.00") }), texts = (result.rejected ?? "").split("\\r\\n").slice(1, 5).map(line => line.slice(line.lastIndexOf(" | Decaf") - 20));
-  return all(same(reasons(result).length, 4, "rejected rows"), ["'=HYPERLINK", "'+1 |", "'@x |", "'-1 |"].map(start => !result.rejected.includes(start) && \`I miss \${start}\`).find(Boolean), texts.length !== 4 && "four lines");
+  const good = Array.from({ length: 16 }, () => row()), result = go({ "alpha-1.csv": alpha(['=HYPERLINK("x"),Decaf,Olaya,1,1,1', ...good, "+1,Decaf,Olaya,1,1,1", "@x,Decaf,Olaya,1,1,1", "-1,Decaf,Olaya,1,1,1", '"x;""=6+6;y",Decaf,Olaya,1,1,1'], "1605.00") }), texts = (result.rejected ?? "").split("\\r\\n").slice(1, 6).map(line => line.slice(line.lastIndexOf(" | Decaf") - 20));
+  return all(same(reasons(result).length, 5, "rejected rows"), ["'=HYPERLINK", "'+1 |", "'@x |", "'-1 |", ";'\\"\\"=6"].map(start => !result.rejected.includes(start) && \`I miss \${start}\`).find(Boolean), texts.length !== 5 && "five lines");
 });
 check("the same statement under two names counts once", () => {
   const text = alpha([row()], "100.00"), result = go({ "alpha-1.csv": text, "alpha-1 (1).csv": text, "alpha-2.csv": alpha([row(), row()], "200.00") });
@@ -413,7 +413,7 @@ export async function* rowsOf(path, { separator, encoding = "utf-8" }) {  // giv
 export function toLine(values, { forExcel = false } = {}) {
   return \`\${values.map(value => {
     let text = String(value ?? "");
-    if (forExcel && typeof value === "string") text = text.replace(/(^|[;\\t\\r\\n])(?=[=+@\\t\\r-])/g, "$1'");      // no formulas of others. In some countries Excel cuts at a ; too
+    if (forExcel && typeof value === "string") text = text.replace(/(^|[;\\t\\r\\n])(?="*[=+@\\t\\r-])/g, "$1'");      // no formulas of others. In some countries Excel cuts at a ; too, and drops a " behind it
     return [",", '"', "\\n", "\\r"].some(c => text.includes(c)) ? \`"\${text.replaceAll('"', '""')}"\` : text;
   }).join(",")}\\r\\n\`;
 }
