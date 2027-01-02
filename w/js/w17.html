@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 17: سكربتات أتمتة بـ Node.js وسطر الأوامر · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب سكربتات تعمل وحدها كل يوم: options واضحة، وجدولة دون تداخل، ولوج منظم، ومجلدات «وارد» تُعالج تلقائياً، وتنبيهات حين يقع شيء — الأفكار نفسها التي ينفّذها n8n، لكن بكودك.">
+<meta name="description" content="تكتب أداة تعمل بدلاً منك وتثق بها: لها أوامر واضحة، وتقول ماذا ستفعل قبل أن تفعله، وتعود عما فعلته، وتعمل في الليل بلا أحد، وتخبرك حين يفشل شيء أو حين تسكت. والمشروع مجلد تصل إليه ملفات الفروع، فتجد مكانها وحدها.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w17.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <meta property="og:title" content="الأسبوع 17: سكربتات أتمتة بـ Node.js وسطر الأوامر · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب سكربتات تعمل وحدها كل يوم: options واضحة، وجدولة دون تداخل، ولوج منظم، ومجلدات «وارد» تُعالج تلقائياً، وتنبيهات حين يقع شيء — الأفكار نفسها التي ينفّذها n8n، لكن بكودك.">
+<meta property="og:description" content="تكتب أداة تعمل بدلاً منك وتثق بها: لها أوامر واضحة، وتقول ماذا ستفعل قبل أن تفعله، وتعود عما فعلته، وتعمل في الليل بلا أحد، وتخبرك حين يفشل شيء أو حين تسكت. والمشروع مجلد تصل إليه ملفات الفروع، فتجد مكانها وحدها.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w17.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w17.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 17: سكربتات أتمتة بـ Node.js وسطر الأوامر</h1>
-<p>تكتب سكربتات تعمل وحدها كل يوم: options واضحة، وجدولة دون تداخل، ولوج منظم، ومجلدات «وارد» تُعالج تلقائياً، وتنبيهات حين يقع شيء — الأفكار نفسها التي ينفّذها n8n، لكن بكودك.</p>
+<p>تكتب أداة تعمل بدلاً منك وتثق بها: لها أوامر واضحة، وتقول ماذا ستفعل قبل أن تفعله، وتعود عما فعلته، وتعمل في الليل بلا أحد، وتخبرك حين يفشل شيء أو حين تسكت. والمشروع مجلد تصل إليه ملفات الفروع، فتجد مكانها وحدها.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=17">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: options بـ parseArgs</h2><p>تقرأ options و flags بشكل صحيح ودون مكتبات.</p><ul><li>util.parseArgs</li><li>التحقق ورسالة usage</li><li>سكربت واحد أم أوامر كثيرة؟</li></ul></section>
-<section><h2>اليوم 2: الجدولة من غير تداخل</h2><p>تشغّل سكربتاً كل ساعة أو كل يوم بأمان.</p><ul><li>من يشغّل السكربت؟</li><li>قفل يمنع التشغيل مرتين</li><li>المنطقة الزمنية والتشغيل القادم</li></ul></section>
-<section><h2>اليوم 3: لوج منظم</h2><p>تعرف ماذا فعل السكربت وأين وقع دون أن تكون جالساً أمامه.</p><ul><li>JSON lines</li><li>correlation id</li><li>تدوير اللوج</li></ul></section>
-<section><h2>اليوم 4: مجلدات الوارد</h2><p>تعالج تلقائياً الملفات التي تصل إلى مجلد دون أن يضيع شيء.</p><ul><li>inbox ← done/failed</li><li>fs.watch أم poll؟</li><li>ملفات جزئية وأسماء مؤقتة</li></ul></section>
-<section><h2>اليوم 5: التفاعل والتنبيهات</h2><p>تسأل حين يوجد إنسان، وتنبّه حين لا يوجد.</p><ul><li>أسئلة بـ readline</li><li>مخرجات مقروءة</li><li>تنبيه حين يقع شيء</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>سكربت أتمتة «يعمل وأنت نائم».</p></section>
+<section><h2>اليوم 1: أداة لها اسم وأوامر</h2><p>تجمع برامجك الصغيرة في أداة واحدة لها أوامر ومساعدة، تعرف من أين جاء كل إعداد، وتعمل باسمها من أي مجلد.</p><ul><li>أداة واحدة، وأوامر كثيرة</li><li>من أين جاءت هذه القيمة؟</li><li>مخرج للعين، ومخرج للملف</li><li>اسم يعمل من أي مكان</li><li>خطأ يقول ماذا تفعل الآن</li></ul></section>
+<section><h2>اليوم 2: خطة، ثم عمل، ثم طريق للعودة</h2><p>تغيّر مئات الملفات بلا خوف: تجدها، وتعرض ما سيحدث، وتكشف التصادم قبل أول تغيير، وتستطيع أن تعيد كل شيء.</p><ul><li>خطة، ثم عمل</li><li>جد الملفات كلها</li><li>التصادم: انظر قبل أول تغيير</li><li>النقل، ولو بين قرصين</li><li>التراجع: دفتر لما فعلته</li></ul></section>
+<section><h2>اليوم 3: يعمل ولا أحد أمامه</h2><p>تضع برنامجك على جدول في Windows أو Linux، فيعمل في ظروف الليل، ولا تعمل منه نسختان معاً، ويعوّض المساء الذي فات.</p><ul><li>عمل بيدك، ولا يعمل وحده</li><li>جدول Windows</li><li>‏cron في Linux</li><li>نسختان معاً: ملف القفل</li><li>المساء الذي فات</li></ul></section>
+<section><h2>اليوم 4: سجل يجيب في الصباح</h2><p>يكتب برنامجك ما حدث بحيث تجد جواب أي سؤال في دقيقة، بلا سر فيه، ويصل الخبر إلى إنسان مرة واحدة حين يلزم.</p><ul><li>ماذا ستسأل في الصباح؟</li><li>سطر JSON، ومستويات</li><li>ما لا يدخل السجل</li><li>ملف لكل يوم</li><li>من سيعرف؟</li></ul></section>
+<section><h2>اليوم 5: صندوق وارد يفرغ نفسه</h2><p>يأخذ برنامجك الملفات حين تكتمل، مرة واحدة لكل ملف، ويبعد ما يفشل مع سببه، ويعيش شهوراً بلا أن يتعطل.</p><ul><li>هل اكتمل الملف؟</li><li>أن تراقب، أو أن تنظر كل دقيقة</li><li>الملف نفسه مرة ثانية</li><li>ما يفشل لا يُعاد إلى الأبد</li><li>حلقة تعيش شهوراً</li></ul></section>
+<section><h2>اليوم 6: مراجعة، ومشروع: مجلد يرتب نفسه</h2><p>تجمع الأسبوع كله في أداة واحدة: تقرأ الملفات وتضعها في مكانها، ويمكن التراجع عنها، وتعمل في الليل، وتخبرك حين تسكت.</p></section>
 <nav><a href="w16.html">الأسبوع السابق</a> <a href="w18.html">الأسبوع التالي</a></nav>
 </main>
 </body>
