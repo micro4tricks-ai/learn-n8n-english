@@ -25,11 +25,12 @@ Python and JavaScript weeks have no word bank: every word is written as `{ t, m,
 |---|---|
 | `run: 1` | Python that runs on the page (Pyodide); `stdin: '…'` feeds `input()` |
 | `run: 'html'` / `run: 'js'` | runs in a sandboxed frame; `html: '…'` is the page a `js` example works on; `console.log` prints values as Node.js does (`JOURNEY.exercise.consoleSource`), and with `table`, `group`, `count` and `time` |
+| `run: 'ts'` | TypeScript that runs on the page (`assets/js/tsrun.js`): what the real compiler says, then what the code prints; `ts: {…}` adds compiler options to `strict`; `err: 1` when TypeScript must find an error |
 | `err: 1` | the example fails on purpose (the checker expects an error) |
 | `show: 1` | shown only, never run (needs a file, a key or a server) |
 | `lang: 'html' / 'css' / 'js' / 'text'` | a snippet that isn't Python (`js` snippets must parse) |
 | `node: 1` (JavaScript track) | a Node.js script, run by the checker as `main.mjs` in a fresh folder; `files: { name: text }` are written next to it (a week may have `files` too, for a practice server that all its examples import), `stdin` feeds it, `err: 1` must fail, `net: 1` is skipped with `--offline` |
-| `node: 1, ts: 1` | the same as TypeScript (`main.ts`, types stripped by Node 23.6+) |
+| `node: 1, ts: 1` | the same as TypeScript (`main.ts`, types stripped by Node 23.6+); the checker looks at the types too, `tsErr: 1` when they are wrong on purpose |
 | `lang: 'ts' / 'jsx'` | TypeScript or JSX shown only |
 
 `npm test` runs every `run: 1` example in a fresh folder with your Python (`PYTHON=path/to/python` to pick one; examples whose libraries aren't installed are skipped), every `run: 'js'` example in jsdom and every `node: 1` example with your Node. `node tools/run_week_examples.js N` runs one week's examples. In sources, regex escapes are written `\\d` (the build stops on a single backslash).

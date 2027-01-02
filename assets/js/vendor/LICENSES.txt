@@ -3,6 +3,8 @@ Third-party code kept in this folder
 - supabase.js  — @supabase/supabase-js 2.117.1, MIT, Copyright (c) 2020 Supabase. https://github.com/supabase/supabase-js
 - ts-fsrs.umd.js — ts-fsrs 5.4.2, MIT, Copyright (c) 2026 Open Spaced Repetition. https://github.com/open-spaced-repetition/ts-fsrs
 - sqljs/ — sql.js 1.14.2, MIT, https://github.com/sql-js/sql.js (full text below)
+- ts/lib.txt — the declarations of ES2025 from TypeScript 6.0.3, Apache-2.0, Copyright (c) Microsoft Corporation. https://github.com/microsoft/TypeScript
+  (joined and without comments by tools/build_ts_lib.js; the license: http://www.apache.org/licenses/LICENSE-2.0)
 - goatcounter.js — GoatCounter count.js, ISC, https://github.com/arp242/goatcounter (notice kept in the file)
 
 --- sql.js LICENSE ---

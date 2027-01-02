@@ -36,7 +36,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'json', 'cmd', 'page'], python: ['py', 'json', 'cmd', 'css', 'js'], english: ['en', 'json', 'cmd'] };
+const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'ts', 'json', 'cmd', 'page'], python: ['py', 'json', 'cmd', 'css', 'js'], english: ['en', 'json', 'cmd'] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');

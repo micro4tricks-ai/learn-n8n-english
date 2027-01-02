@@ -327,6 +327,9 @@
   //                      (compared by their text, or by the attribute `attr`), in the same order
   //   kind 'page'      — a web page the learner writes a `part` of: 'html', 'css' or 'js' (the rest comes from `html` and `css` of the
   //                      drill). The page is shown, and check.test looks at it in the same sandboxed frame (X.pageRun); `w` is its width
+  //   kind 'ts'        — TypeScript (assets/js/tsrun.js): the real compiler must find no error in the code together with check.test, where a line
+  //                      under `// @ts-expect-error why` must be refused; then the JavaScript that is left is checked like a js drill.
+  //                      `ts` holds compiler options on top of strict
   //   kind 'n8n'       — a workflow the learner finishes in their own n8n; the site sends it `cases` and checks the replies
   //   kind 'ping'      — passes when the learner's n8n answers (the check that the installation works)
   function canonical(v){
@@ -475,6 +478,8 @@
       var same = !mine.r === !want.r && (!mine.r || (mine.r.columns.length === want.r.columns.length && a.length === b.length && a.every(function(row, i){ return row === b[i]; })));
       return { pass: same, out: X.sqlText(mine.r) + (same ? '' : '\n\n' + B('المتوقع:', 'Expected:') + '\n' + X.sqlText(want.r)), error: '' };
     },
+    // a TypeScript drill whose types are right: the JavaScript that is left, with the learner's own text for the test to look at
+    tsJob: function(t, code){ return { code: t.js, test: 'const yourCode = ' + JSON.stringify(code) + ';\n' + t.testJs }; },
     key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
     // Python: the assertions follow the code, and the mark is printed only if the run got to the end
     // check.file: the learner writes a file (their own tests, for one); it is saved under that name, and the check runs it
@@ -854,12 +859,12 @@
         '<span class="dt">' + fmt(L(day.title)) + '</span><div class="mini-bar"><div class="mini-fill" style="width:' + st.pct + '%"></div></div></button>';
     }).join('');
   }
-  // «Run» under an example marked run (1 = Python, 'html' = a page preview, 'js' = JavaScript with its console) when the page
+  // «Run» under an example marked run (1 = Python, 'html' = a page preview, 'js' = JavaScript with its console, 'ts' = TypeScript: its errors, then the console) when the page
   // gives opts.runCode; `html` on a js example is the page it runs in. «Edit» makes the code editable first.
   function runBar(x){
     if(!x.run || !M.opts.runCode) return '';
     var kind = x.run === 1 || x.run === true ? 'py' : String(x.run);
-    return '<div class="jr-run"><button type="button" class="link-btn" data-jrun="' + esc(kind) + '"' + (x.html ? ' data-html="' + esc(x.html) + '"' : '') + '>▶ ' + T(kind === 'html' ? 'اعرض' : 'شغّل') + '</button>' +
+    return '<div class="jr-run"><button type="button" class="link-btn" data-jrun="' + esc(kind) + '"' + (x.html ? ' data-html="' + esc(x.html) + '"' : '') + (x.ts && x.run === 'ts' ? ' data-ts="' + esc(JSON.stringify(x.ts)) + '"' : '') + '>▶ ' + T(kind === 'html' ? 'اعرض' : 'شغّل') + '</button>' +
       '<button type="button" class="ghost-btn" data-jedit aria-pressed="false">' + T('عدّل الكود') + '</button>' + vsBtn(x) +
       (x.stdin != null ? '<label class="run-in"><span>' + T('ما ستكتبه لـ input() (سطر لكل مرة):') + '</span><textarea rows="2" dir="ltr" spellcheck="false">' + esc(x.stdin) + '</textarea></label>' : '') +
       '</div><pre class="run-out" hidden aria-live="polite"></pre>';
@@ -871,6 +876,7 @@
     if(!kinds.length) return '';
     return '<p class="sub-note run-note">' + esc(B('يعمل الكود على جهازك داخل المتصفح، ولا يُرسل إلى خادم لتشغيله.', 'The code runs on your own device, inside your browser. It is not sent to a server to be run.')) +
       (kinds.indexOf('py') !== -1 ? ' ' + esc(B('تشغيل Python يحمّل نحو 6 ميغابايت من الإنترنت، وقد يتكرر ذلك كلما فتحت الصفحة.', 'Running Python downloads about 6 MB, and may do so again each time you open the page.')) : '') +
+      (kinds.indexOf('ts') !== -1 ? ' ' + esc(B('تشغيل أمثلة TypeScript يحمّل نحو 1.2 ميغابايت في المرة الأولى.', 'Running TypeScript examples downloads about 1.2 MB the first time.')) : '') +
       ' <a href="privacy.html">' + esc(B('التفاصيل', 'Details')) + '</a></p>';
   }
   // content of the intensive hour (months 1–3, content/<track>/intensive)
@@ -884,6 +890,7 @@
     if(x.node) return x.ts ? 'ts' : 'mjs';
     if(x.run === 'html') return 'html';
     if(x.run === 'js') return 'js';
+    if(x.run === 'ts') return 'ts';
     if(x.run || M.track === 'python') return 'py';
     return '';
   }
@@ -1149,7 +1156,7 @@
   };
   function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
   function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
-  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], page: ['صفحة ويب', 'Web page'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'],
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], page: ['صفحة ويب', 'Web page'], ts: ['TypeScript', 'TypeScript'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'],
     en: ['الكتابة بالإنجليزية', 'Writing in English'], say: ['الاستماع والكتابة', 'Listening and writing'] };
   function exTitle(sl, x, i){
     if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
@@ -1214,7 +1221,7 @@
       return head + extra +
         '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"' + (x.rules ? ' data-free' : '') + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
         '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + (kind === 'page' ? btn('view', 'ghost-btn', B('اعرض الصفحة', 'Show the page')) : '') + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' || (kind === 'en' && !x.starter) ? '' : btn('reset', 'ghost-btn', kind === 'en' ? B('أعد النص الأصلي', 'Restore the starting text') : B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
-        (kind === 'js' || kind === 'py' || kind === 'page' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
+        (kind === 'js' || kind === 'ts' || kind === 'py' || kind === 'page' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
     }).join('');
   }
   // updates everything around the editor, which is never rebuilt while the learner types
@@ -1281,12 +1288,36 @@
     if(!SQLP) SQLP = SITE.loadScript(dir + 'sql-wasm.js' + v).then(function(){ return window.initSqlJs({ locateFile: function(f){ return dir + f + v; } }); });
     return SQLP;
   }
-  // code → {ok, out, error} (JavaScript in a fresh worker inside the sandboxed runner frame, Python through Pyodide)
+  // code → {ok, out, error} (JavaScript in a fresh worker inside the sandboxed runner frame, TypeScript the same after its check, Python through Pyodide)
   function runExercise(x, code, onStatus, kind){
     if(kind === 'py'){
       var mark = '__done_' + Math.random().toString(36).slice(2) + '__';
       return window.PYRUN.run(X.pySource(code, x.check, mark), onStatus, x.stdin || '').then(function(r){ return X.pyResult(r, mark); });
     }
+    if(kind === 'ts') return tsCheck(code, x.check.test || '', x.ts, onStatus).then(function(t){
+      if(t.errors.length) return { ok: false, out: '', error: window.TSRUN.say(t.errors) };
+      if(onStatus) onStatus(B('يجري التشغيل…', 'Running…'));
+      return runJsJob(X.tsJob(t, code));
+    });
+    return runJsJob({ code: code, test: x.check.test || '', input: x.input || null });
+  }
+  function tsCheck(code, test, opts, onStatus){
+    return loadAll((window.SANDBOX ? [] : ['sandbox.js']).concat(window.TSRUN ? [] : ['tsrun.js'])).then(function(){ return window.TSRUN.check(code, test, opts, onStatus); });
+  }
+  // a TypeScript example with «Run»: what the compiler says, then what the code prints. Wrong types do not stop it, as with Node.js
+  J.runTs = function(code, opts, onStatus){
+    return tsCheck(code, '', opts, onStatus).then(function(t){
+      var says = window.TSRUN.say(t.errors), head = says ? B('يقول TypeScript:', 'TypeScript says:') + '\n' + says.replace(/^(?! )/gm, '✗ ') : B('✓ لم يجد TypeScript خطأ', '✓ TypeScript found no error');
+      if(!t.js.trim()) return { ok: !says, out: head };
+      // what is still on its way (a timer, a promise that nobody awaits) gets half a second to print
+      return runJsJob({ code: t.js, test: /\b(setTimeout|Promise|async)\b/.test(t.js) ? 'await new Promise(function(r){ setTimeout(r, 500); });' : '' }).then(function(r){
+        var out = (r.out || '').replace(/\n+$/, '') + (r.error ? (r.out ? '\n' : '') + '✗ ' + r.error : '');
+        return { ok: !says && r.ok, out: head + (out ? '\n\n' + (says ? B('ومع ذلك يعمل الكود، فيطبع:', 'And the code still runs. It prints:') : B('ويطبع الكود:', 'The code prints:')) + '\n' + out : '') };
+      });
+    });
+  };
+  // one job in a fresh worker inside the sandboxed runner frame
+  function runJsJob(job){
     return loadAll(window.SANDBOX ? [] : ['sandbox.js']).then(function(){
       return new Promise(function(resolve){
         var src = X.jsSource() + 'onmessage = function(e){ run(e.data).then(function(r){ postMessage(r); }); };';
@@ -1295,7 +1326,7 @@
         var timer = setTimeout(function(){ end({ ok: false, out: '', error: B('استغرق الكود أكثر من 5 ثوانٍ فأوقفناه. غالباً فيه تكرار لا ينتهي.', 'The code took more than 5 seconds and was stopped. There is probably a loop that never ends.') }); }, 5000);
         wk.onmessage = function(e){ end(e.data); };
         wk.onerror = function(e){ if(e.preventDefault) e.preventDefault(); end({ ok: false, out: '', error: e.message }); };
-        wk.postMessage({ code: code, test: x.check.test || '', input: x.input || null });
+        wk.postMessage(job);
       });
     });
   }
@@ -1592,7 +1623,7 @@
       }
       var input = bar.querySelector('.run-in textarea');
       var runBtn = bar.querySelector('[data-jrun]');
-      M.opts.runCode(pre.innerText, out, runBtn, input ? input.value : '', runBtn.getAttribute('data-jrun') || 'py', runBtn.getAttribute('data-html') || '');
+      M.opts.runCode(pre.innerText, out, runBtn, input ? input.value : '', runBtn.getAttribute('data-jrun') || 'py', runBtn.getAttribute('data-html') || '', runBtn.getAttribute('data-ts') || '');
       if(M.opts.onActivity) M.opts.onActivity();
       return;
     }
