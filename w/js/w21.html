@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 21: جافاسكريبت في Code node في n8n بعمق · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب Code node كالمحترفين: تفهم شكل الـ items والوضعين، وتشير إلى nodes أخرى، وتحوّل وتجمّع وتدمج، وتتعامل مع التواريخ بـ Luxon، وتحفظ الحالة بين التشغيلات، وتتعامل مع الأخطاء والملفات — وتعرف متى لا تكتب كوداً أصلاً.">
+<meta name="description" content="تكتب عقدة Code كما يُكتب برنامج: شكلها صحيح، وكودها في ملف يُجرَّب على جهازك، وكل صف يعرف من أين جاء، وتتذكر الليلة ما حدث أمس، ولا يوقفها صف واحد. والمشروع workflow كامل يُبنى من ملفات.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w21.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w21.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w21.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w21.html">
 <meta property="og:title" content="الأسبوع 21: جافاسكريبت في Code node في n8n بعمق · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب Code node كالمحترفين: تفهم شكل الـ items والوضعين، وتشير إلى nodes أخرى، وتحوّل وتجمّع وتدمج، وتتعامل مع التواريخ بـ Luxon، وتحفظ الحالة بين التشغيلات، وتتعامل مع الأخطاء والملفات — وتعرف متى لا تكتب كوداً أصلاً.">
+<meta property="og:description" content="تكتب عقدة Code كما يُكتب برنامج: شكلها صحيح، وكودها في ملف يُجرَّب على جهازك، وكل صف يعرف من أين جاء، وتتذكر الليلة ما حدث أمس، ولا يوقفها صف واحد. والمشروع workflow كامل يُبنى من ملفات.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w21.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w21.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 21: جافاسكريبت في Code node في n8n بعمق</h1>
-<p>تكتب Code node كالمحترفين: تفهم شكل الـ items والوضعين، وتشير إلى nodes أخرى، وتحوّل وتجمّع وتدمج، وتتعامل مع التواريخ بـ Luxon، وتحفظ الحالة بين التشغيلات، وتتعامل مع الأخطاء والملفات — وتعرف متى لا تكتب كوداً أصلاً.</p>
+<p>تكتب عقدة Code كما يُكتب برنامج: شكلها صحيح، وكودها في ملف يُجرَّب على جهازك، وكل صف يعرف من أين جاء، وتتذكر الليلة ما حدث أمس، ولا يوقفها صف واحد. والمشروع workflow كامل يُبنى من ملفات.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=21">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الـ items والوضعين</h2><p>تفهم ما الداخل وما يجب أن يخرج.</p><ul><li>شكل البيانات</li><li>Run Once for All أم for Each؟</li><li>أخطاء الشكل الشائعة</li></ul></section>
-<section><h2>اليوم 2: الإشارة لـ nodes تانية والـ expressions</h2><p>تحضر البيانات من أي node قبلك وتعرف الفرق بين الكود والـ expression.</p><ul><li>$('اسم الـ node')</li><li>المتغيرات المدمجة</li><li>expression أم Code node؟</li></ul></section>
-<section><h2>اليوم 3: التحويلات الشائعة</h2><p>تقسّم وتجمّع وتدمج items بثقة.</p><ul><li>تقسيم item لـ items</li><li>تجميع items</li><li>دمج مصدرين بـ lookup</li></ul></section>
-<section><h2>اليوم 4: التواريخ والحالة والأدوات</h2><p>تستخدم Luxon والحالة المحفوظة والمساعدات المدمجة.</p><ul><li>Luxon</li><li>حالة بين التشغيلات</li><li>JMESPath ومساعدات تانية</li></ul></section>
-<section><h2>اليوم 5: الأخطاء والملفات والأداء</h2><p>Code node يفشل بوضوح، ويتعامل مع الملفات، ويُختبر خارج n8n.</p><ul><li>الأخطاء</li><li>الملفات (binary)</li><li>اختبر خارج n8n</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>workflow احترافي بأكواد نظيفة ومختبَرة.</p></section>
+<section><h2>اليوم 1: عقدة Code من الداخل</h2><p>تعرف ما يدخل إلى العقدة وما يجب أن يخرج منها، وتختار الوضع الصحيح، وتعرف ما ليس في الغرفة، وتتجنب الأخطاء التي لا تظهر، وتكتب رسالة خطأ يستفيد منها غيرك.</p><ul><li>ضيف في برنامج غيرك</li><li>وضعان، وثمن كل واحد</li><li>غرفة ليس فيها كل شيء</li><li>أخطاء بلا صوت</li><li>عقدة تقول ما بها</li></ul></section>
+<section><h2>اليوم 2: الكود في ملف، والتجربة على جهازك</h2><p>تكتب كود العقدة في ملف، وتجرّبه بلا n8n في غرفة تشبه غرفته، وتفحصه بأمثلة، وتبني منه الـworkflow، وتعرف قبل الاستيراد هل غيّر أحد شيئاً هناك.</p><ul><li>كود بلا بيت</li><li>غرفة على جهازك</li><li>أمثلة تفحص نفسها</li><li>برنامج يبني الـworkflow</li><li>نسختان من workflow واحد</li></ul></section>
+<section><h2>اليوم 3: الخيط بين الصفوف</h2><p>تعرف من أين جاء كل صف، وتمنع n8n من التخمين الخاطئ، وتفكك وتجمّع بلا أن يضيع شيء، وتربط قائمتين بالمفتاح، وتقول بالضبط ما الذي تغيّر بين ليلتين.</p><ul><li>من أي صف جاء هذا؟</li><li>n8n يخمّن، ولا يقول</li><li>واحد إلى كثير، وكثير إلى واحد</li><li>بالمفتاح، لا بالمكان</li><li>ما الذي تغيّر منذ الأمس؟</li></ul></section>
+<section><h2>اليوم 4: الوقت، والذاكرة بين ليلتين</h2><p>تأخذ اليوم الصحيح في المنطقة الصحيحة، وتكتب الفترات بلا فراغ، وتجعل الـworkflow يتذكر ما رآه، وتختار أين تضع علامة «تم»، وتسأل جواباً كبيراً سؤالاً قصيراً.</p><ul><li>أي يوم هو الآن؟</li><li>أين يبدأ أمس، وأين ينتهي؟</li><li>ماذا يتذكر الـworkflow؟</li><li>مرة واحدة، لا مرتين ولا صفراً</li><li>سؤال في سطر: JMESPath</li></ul></section>
+<section><h2>اليوم 5: حين يفشل شيء</h2><p>تُخرج الصف السيئ وحده وتكمل الليلة، وتسأل خدمة وتعيد السؤال بعقل، وتقرأ ملفاً وتكتبه، وتعرف أين ذهب الوقت، ومتى تكون العقدة الجاهزة أفضل من كودك.</p><ul><li>صف واحد يفشل، والليلة تكمل</li><li>خدمة تقول لا</li><li>ملف يمر من هنا</li><li>بطيء، ثم متوقف</li><li>متى لا تكتب كوداً؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة، ومشروع: تقرير الليل</h2><p>تبني workflow كاملاً من ملفات: يفحص طلبات الفروع، ويضيف السعر، ويحسب كل طلب مرة واحدة، ويصل تقريره كل ليلة، حتى حين ينقطع شيء في المنتصف.</p></section>
 <nav><a href="w20.html">الأسبوع السابق</a> <a href="w22.html">الأسبوع التالي</a></nav>
 </main>
 </body>
