@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 20: Regex, text processing and the month project · JavaScript and the web for automation</title>
-<meta name="description" content="Extract, clean and match text: regex from the basics to named groups and lookarounds, Arabic text (diacritics, hamzas, Eastern digits and sorting), safe extraction of phones, amounts and dates, fuzzy matching and templates — and deliver the fifth month’s project.">
+<meta name="description" content="You read what people write. You describe the form of a text with a pattern, take pieces out of it by name, understand how Arabic is stored, take out a phone, an amount and a day without guessing, match a name with a typing mistake in it, and measure how right you are. In the project of the month you">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w20.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w20.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w20.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w20.html">
 <meta property="og:title" content="Week 20: Regex, text processing and the month project · JavaScript and the web for automation">
-<meta property="og:description" content="Extract, clean and match text: regex from the basics to named groups and lookarounds, Arabic text (diacritics, hamzas, Eastern digits and sorting), safe extraction of phones, amounts and dates, fuzzy matching and templates — and deliver the fifth month’s project.">
+<meta property="og:description" content="You read what people write. You describe the form of a text with a pattern, take pieces out of it by name, understand how Arabic is stored, take out a phone, an amount and a day without guessing, match a name with a typing mistake in it, and measure how right you are. In the project of the month you">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w20.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w20.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 20: Regex, text processing and the month project</h1>
-<p>Extract, clean and match text: regex from the basics to named groups and lookarounds, Arabic text (diacritics, hamzas, Eastern digits and sorting), safe extraction of phones, amounts and dates, fuzzy matching and templates — and deliver the fifth month’s project.</p>
+<p>You read what people write. You describe the form of a text with a pattern, take pieces out of it by name, understand how Arabic is stored, take out a phone, an amount and a day without guessing, match a name with a typing mistake in it, and measure how right you are. In the project of the month you build a server that answers the messages of customers, and knows when to leave one to a person.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=20">Start this week in the app</a></p>
-<section><h2>Day 1: Regex basics</h2><p>Read and write simple patterns and know the flags.</p><ul><li>The pattern</li><li>The flags</li><li>test, match, replace and split</li></ul></section>
-<section><h2>Day 2: Groups and lookarounds</h2><p>Extract specific parts of text with clear names.</p><ul><li>Capture and named groups</li><li>Greedy and lazy</li><li>Lookahead and lookbehind</li></ul></section>
-<section><h2>Day 3: Arabic text</h2><p>Clean, search and sort Arabic correctly.</p><ul><li>Normalising for search</li><li>Eastern Arabic digits</li><li>Sorting and words</li></ul></section>
-<section><h2>Day 4: Safe extraction and validation</h2><p>Extract phones, amounts and dates without falling into regex traps.</p><ul><li>Phones and emails</li><li>Amounts and dates</li><li>The backtracking trap</li></ul></section>
-<section><h2>Day 5: Fuzzy matching and message templates</h2><p>Match names with typos and build messages from templates.</p><ul><li>Levenshtein distance</li><li>Message templates</li><li>The text-processing pipeline</li></ul></section>
-<section><h2>Day 6: Month 5 review and project</h2><p>A complete Node automation tool for daily work.</p></section>
+<section><h2>Day 1: A pattern, and not ten conditions</h2><p>You read a search pattern and write one: which letter, how many times, and where. Then you replace and cut with it. And you know when you do not need one.</p><ul><li>Eight conditions in one line</li><li>How many times?</li><li>The letters behind the slash</li><li>Replace, and cut</li><li>When do you not write a pattern?</li></ul></section>
+<section><h2>Day 2: Take the piece that you want</h2><p>You take what matters out of a text, with clear names, keep a pattern from taking more than it should, and read a whole log while you know what was not understood.</p><ul><li>Pieces with names</li><li>As little as will do</li><li>This or that</li><li>Look around, and take nothing</li><li>From lines to records</li></ul></section>
+<section><h2>Day 3: Arabic text as it is stored</h2><p>You understand why two texts that look alike differ, search in names that real people typed, clean in the right order, and show numbers and plurals as they should be.</p><ul><li>What you see, and what is stored</li><li>A key for searching, next to the original</li><li>The order of the cleaning steps</li><li>Numbers, plurals and direction</li><li>Sort, split and cut</li></ul></section>
+<section><h2>Day 4: Take it out, and do not guess</h2><p>You take the phone, the amount and the day out of real messages, say “I am not sure” when you should, avoid the pattern that stops a server, and measure how often you were right.</p><ul><li>One phone in ten forms</li><li>Which of these numbers is an amount?</li><li>Tomorrow? From which day?</li><li>The pattern that never ends</li><li>How good is it?</li></ul></section>
+<section><h2>Day 5: It looks like it, but is it?</h2><p>You find the item and the person in spite of typing mistakes, know when the program decides and when it asks, send messages without a gap in them, and put all the pieces together into one way.</p><ul><li>How many letters apart?</li><li>When may the program decide?</li><li>One person in two lists</li><li>A message from a template</li><li>From the message to the answer</li></ul></section>
+<section><h2>Day 6: Review, and the project of the month: the message desk</h2><p>You build a server that reads the messages of customers in Arabic and English, answers by itself what is sure, asks one question about what is missing, and leaves the rest to a person with the reason.</p></section>
 <nav><a href="w19.html">Previous week</a> <a href="w21.html">Next week</a></nav>
 </main>
 </body>

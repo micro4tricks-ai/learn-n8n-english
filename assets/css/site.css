@@ -306,6 +306,7 @@ pre.run-out.ok::before{content:'▶ ';color:#9fd8b6;}
 .md-body p{margin:0 0 8px;} .md-body p:last-child{margin-bottom:0;}
 .md-body ul,.md-body ol{margin:0 0 8px;padding-inline-start:22px;}
 .md-body .sql-wrap,.md-body .md-code{margin-bottom:10px;}
+.md-body .sql-wrap{max-height:none;} /* a table in a lesson is part of the text: no scrolling inside of it */
 .md-links{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;}
 
 .lib-card{display:flex;flex-direction:column;gap:8px;}
