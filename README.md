@@ -73,11 +73,11 @@ Every week has five study days (explanation → hands-on practice → words/term
 <table>
   <tr><th align="left">Per journey</th><th align="right">⚙️ n8n</th><th align="right">🐍 Python</th><th align="right">🟨 JavaScript</th><th align="right">📘 English</th></tr>
   <tr><td>Weeks / days</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td></tr>
-  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,200</td><td align="right">920</td><td align="right">1,200</td></tr>
-  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">1,060</td><td align="right">670</td><td align="right">—</td></tr>
-  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,441</td><td align="right">1,160</td><td align="right">1,440</td></tr>
-  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">2,161 + 2,030</td><td align="right">1,320 + 1,492</td><td align="right">2,160 + 2,016</td></tr>
-  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,531</td><td align="right">1,462</td><td align="right">1,922</td></tr>
+  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,200</td><td align="right">960</td><td align="right">1,200</td></tr>
+  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">1,060</td><td align="right">726</td><td align="right">—</td></tr>
+  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,441</td><td align="right">1,200</td><td align="right">1,440</td></tr>
+  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">2,161 + 2,030</td><td align="right">1,440 + 1,573</td><td align="right">2,160 + 2,016</td></tr>
+  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,531</td><td align="right">1,463</td><td align="right">1,922</td></tr>
   <tr><td>Weekly projects</td><td align="right">48</td><td align="right">48</td><td align="right">48</td><td align="right">48</td></tr>
   <tr><td>Monthly exams + final exam</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td></tr>
   <tr><td>Free library resources (with filters)</td><td align="right">301</td><td align="right">117</td><td align="right">123</td><td align="right">290</td></tr>
