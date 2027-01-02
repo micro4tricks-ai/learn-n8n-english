@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 22: أتمتة Google بـ Apps Script · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب جافاسكريبت يعمل داخل Google نفسه: تقرأ وتكتب Sheets بسرعة، وتنشئ قوائم ومحفزات، وتتواصل مع n8n وتستقبل منه، وتتحكم في Gmail و Drive و Docs و Calendar — وتعرف متى يكون Apps Script أفضل من n8n ومتى العكس.">
+<meta name="description" content="تجعل جدول Google يعمل وحده: يقرأ الصفوف ويكتبها دفعة واحدة، ويعمل في موعده داخل حدود Google، ويتبادل الطلبات مع n8n بتوقيع، ويرسل البريد ويحفظ الملفات، ولا يكرر ما أرسله. والمشروع جدول طلبات كامل تجربه على جهازك قبل أن تضعه في Google.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w22.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <meta property="og:title" content="الأسبوع 22: أتمتة Google بـ Apps Script · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب جافاسكريبت يعمل داخل Google نفسه: تقرأ وتكتب Sheets بسرعة، وتنشئ قوائم ومحفزات، وتتواصل مع n8n وتستقبل منه، وتتحكم في Gmail و Drive و Docs و Calendar — وتعرف متى يكون Apps Script أفضل من n8n ومتى العكس.">
+<meta property="og:description" content="تجعل جدول Google يعمل وحده: يقرأ الصفوف ويكتبها دفعة واحدة، ويعمل في موعده داخل حدود Google، ويتبادل الطلبات مع n8n بتوقيع، ويرسل البريد ويحفظ الملفات، ولا يكرر ما أرسله. والمشروع جدول طلبات كامل تجربه على جهازك قبل أن تضعه في Google.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w22.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 22: أتمتة Google بـ Apps Script</h1>
-<p>تكتب جافاسكريبت يعمل داخل Google نفسه: تقرأ وتكتب Sheets بسرعة، وتنشئ قوائم ومحفزات، وتتواصل مع n8n وتستقبل منه، وتتحكم في Gmail و Drive و Docs و Calendar — وتعرف متى يكون Apps Script أفضل من n8n ومتى العكس.</p>
+<p>تجعل جدول Google يعمل وحده: يقرأ الصفوف ويكتبها دفعة واحدة، ويعمل في موعده داخل حدود Google، ويتبادل الطلبات مع n8n بتوقيع، ويرسل البريد ويحفظ الملفات، ولا يكرر ما أرسله. والمشروع جدول طلبات كامل تجربه على جهازك قبل أن تضعه في Google.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=22">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: Sheets من الداخل</h2><p>تقرأ وتكتب الشيت بالطريقة السريعة.</p><ul><li>أول سكربت</li><li>من 2D إلى كائنات والعكس</li><li>الـ batch أهم قاعدة</li></ul></section>
-<section><h2>اليوم 2: القوائم والمحفزات</h2><p>تجعل السكربت يعمل وحده أو بزر.</p><ul><li>simple triggers وقائمة</li><li>installable triggers</li><li>الحدود والقفل</li></ul></section>
-<section><h2>اليوم 3: التواصل مع n8n والعالم</h2><p>يرسل Apps Script إلى n8n ويستقبل منه بأمان.</p><ul><li>UrlFetchApp</li><li>Web app يستقبل</li><li>n8n أم Apps Script يكتب في الشيت؟</li></ul></section>
-<section><h2>اليوم 4: Gmail وDrive وDocs وCalendar</h2><p>تؤتمت باقي خدمات Google من السكربت نفسه.</p><ul><li>Gmail</li><li>Docs قالب ← PDF</li><li>Calendar ودوال الشيت</li></ul></section>
-<section><h2>اليوم 5: العمل الاحترافي على Apps Script</h2><p>تطوّر محلياً بـ Git وتنشر بإصدارات وتختار الأداة الصحيحة.</p><ul><li>clasp وGit</li><li>النشر والصلاحيات</li><li>Apps Script أم n8n أم Node؟</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>شيت يعمل كتطبيق متصل بـ n8n.</p></section>
+<section><h2>اليوم 1: الجدول من الداخل</h2><p>تكتب JavaScript يعمل داخل جدول Google: تقرأ الشبكة بأنواعها، وتخرج من الكود مرتين لا ألف مرة، وتجد العمود باسمه، وتكتب هاتفاً يبقى هاتفاً.</p><ul><li>برنامج يسكن في جدول</li><li>شبكة من الصفوف</li><li>كل سؤال له ثمن</li><li>العمود باسمه، لا برقمه</li><li>الخلية تفهم ما كتبت</li></ul></section>
+<section><h2>اليوم 2: يعمل وحده</h2><p>تعطي الناس قائمة يضغطونها، وكوداً يستيقظ وحده كل صباح باسم حساب معروف، وعملاً أطول من ست دقائق يكمل من حيث وقف، وقفلاً يمنع رقمين متشابهين.</p><ul><li>زر للناس، لا محرّر</li><li>حين يكتب أحد في خلية</li><li>كود يستيقظ وحده</li><li>أطول من ست دقائق</li><li>اثنان في اللحظة نفسها</li></ul></section>
+<section><h2>اليوم 3: الجدول وn8n يتكلمان</h2><p>تسأل خدمة من داخل الجدول وتقرأ جوابها ولو كان خطأ، وترسل كل صف موقّعاً ومرة واحدة، وتفتح باباً لا يدخله غريب، وتحسب حصتك قبل أن تنفد.</p><ul><li>اسأل موقعاً من داخل الجدول</li><li>من الجدول إلى n8n، ومعه توقيع</li><li>باب إلى الجدول</li><li>عمود واحد يصير طابوراً</li><li>لا تسأل مرتين، واعرف حصتك</li></ul></section>
+<section><h2>اليوم 4: البريد والملفات والتقويم</h2><p>ترسل رسالة مرة واحدة وبعد تجربة، وتقرأ مرفقات البريد بلا أن تفوتك واحدة، وتخرج PDF من قالب، وتجعل التقويم يطابق الجدول، وتعرف بإذن من يعمل كل ذلك.</p><ul><li>رسالة لا تُسحب</li><li>البريد الوارد مصدر بيانات</li><li>مستند من قالب</li><li>موعد في التقويم، مرة واحدة</li><li>بإذن من يعمل هذا؟</li></ul></section>
+<section><h2>اليوم 5: كود يعتمد عليه غيرك</h2><p>تفصل قلباً يُختبر على جهازك، وتنقل الملفات بـ clasp بلا أن تمحو عمل أحد، وتعرف بالعطل في يومه وبالصمت أيضاً، وتعطي الخلايا دالة صحيحة، وتعرف متى تترك الجدول.</p><ul><li>قلب بلا Google</li><li>الملفات على جهازك: clasp</li><li>متى تعرف أنه توقف؟</li><li>دالة لخلية</li><li>أين ينتهي Apps Script؟</li></ul></section>
+<section><h2>اليوم 6: مراجعة، ومشروع: جدول الطلبات</h2><p>تبني جدولاً يعمل كبرنامج: يفحص ما يكتبه الناس، ويرسل كل طلب مرة واحدة موقّعاً، ويستقبل الحالة من باب مغلق على الغرباء، ويكتب إلى هدى كل صباح، ويقول حين يفشل.</p></section>
 <nav><a href="w21.html">الأسبوع السابق</a> <a href="w23.html">الأسبوع التالي</a></nav>
 </main>
 </body>
