@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 21: JavaScript in the n8n Code node in depth · JavaScript and the web for automation</title>
-<meta name="description" content="Write Code nodes like a pro: understand the shape of items and the two modes, reference other nodes, transform, aggregate and merge, work with dates in Luxon, keep state between runs, handle errors and files — and know when not to write code at all.">
+<meta name="description" content="You write a Code node the way a program is written: its form is right, its code is in a file that you try on your computer, each row knows where it came from, tonight remembers what happened yesterday, and one bad row does not stop it. The project is a whole workflow that is built from files.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w21.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w21.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w21.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w21.html">
 <meta property="og:title" content="Week 21: JavaScript in the n8n Code node in depth · JavaScript and the web for automation">
-<meta property="og:description" content="Write Code nodes like a pro: understand the shape of items and the two modes, reference other nodes, transform, aggregate and merge, work with dates in Luxon, keep state between runs, handle errors and files — and know when not to write code at all.">
+<meta property="og:description" content="You write a Code node the way a program is written: its form is right, its code is in a file that you try on your computer, each row knows where it came from, tonight remembers what happened yesterday, and one bad row does not stop it. The project is a whole workflow that is built from files.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w21.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w21.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 21: JavaScript in the n8n Code node in depth</h1>
-<p>Write Code nodes like a pro: understand the shape of items and the two modes, reference other nodes, transform, aggregate and merge, work with dates in Luxon, keep state between runs, handle errors and files — and know when not to write code at all.</p>
+<p>You write a Code node the way a program is written: its form is right, its code is in a file that you try on your computer, each row knows where it came from, tonight remembers what happened yesterday, and one bad row does not stop it. The project is a whole workflow that is built from files.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=21">Start this week in the app</a></p>
-<section><h2>Day 1: Items and the two modes</h2><p>Understand what goes in and what must come out.</p><ul><li>The shape of the data</li><li>Run Once for All or for Each?</li><li>Common shape mistakes</li></ul></section>
-<section><h2>Day 2: Referencing other nodes and expressions</h2><p>Pull data from any earlier node and know code from expressions.</p><ul><li>$('Node name')</li><li>Built-in variables</li><li>Expression or Code node?</li></ul></section>
-<section><h2>Day 3: Common transformations</h2><p>Split, aggregate and merge items with confidence.</p><ul><li>Splitting one item into many</li><li>Aggregating items</li><li>Merging two sources with a lookup</li></ul></section>
-<section><h2>Day 4: Dates, state and helpers</h2><p>Use Luxon, saved state and the built-in helpers.</p><ul><li>Luxon</li><li>State between runs</li><li>JMESPath and other helpers</li></ul></section>
-<section><h2>Day 5: Errors, files and performance</h2><p>A Code node that fails clearly, handles files and is tested outside n8n.</p><ul><li>Errors</li><li>Files (binary)</li><li>Test outside n8n</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A professional workflow with clean, tested code.</p></section>
+<section><h2>Day 1: The Code node from the inside</h2><p>You know what comes into the node and what has to go out of it, choose the right mode, know what is not in the room, avoid the mistakes that do not show, and write an error message that helps somebody else.</p><ul><li>A guest in another program</li><li>Two modes, and the price of each</li><li>A room without everything in it</li><li>Mistakes without a sound</li><li>A node that says what is wrong with it</li></ul></section>
+<section><h2>Day 2: The code in a file, and the trial on your computer</h2><p>You write the code of a node in a file, try it without n8n in a room that is like its own, check it with examples, build the workflow from it, and know before you import whether somebody changed something there.</p><ul><li>Code without a home</li><li>A room on your computer</li><li>Examples that check themselves</li><li>A program that builds the workflow</li><li>Two copies of one workflow</li></ul></section>
+<section><h2>Day 3: The thread between the rows</h2><p>You know where each row came from, keep n8n from guessing wrong, take rows apart and put them together without losing any, tie two lists by a key, and say exactly what changed between two nights.</p><ul><li>Which row does this one come from?</li><li>n8n makes a guess, and does not say so</li><li>One to many, and many to one</li><li>By the key, and not by the place</li><li>What changed since yesterday?</li></ul></section>
+<section><h2>Day 4: Time, and the memory between two nights</h2><p>You take the right day in the right zone, write periods without a gap, let a workflow remember what it saw, choose where to put the mark “done”, and ask a large answer a short question.</p><ul><li>Which day is it now?</li><li>Where does yesterday begin, and where does it end?</li><li>What does a workflow remember?</li><li>Once, and not twice or never</li><li>A question in one line: JMESPath</li></ul></section>
+<section><h2>Day 5: When something fails</h2><p>You take out just the bad row and the night goes on, ask a service and repeat the question sensibly, read and write a file, know where the time went, and when a ready node is better than your code.</p><ul><li>One row fails, and the night goes on</li><li>A service that says no</li><li>A file passes through here</li><li>Slow, and then stopped</li><li>When do you not write code?</li></ul></section>
+<section><h2>Day 6: Review, and a project: the night report</h2><p>You build a whole workflow from files: it checks the orders of the branches, adds the price, counts each order once, and its report arrives every night, even when something breaks off halfway.</p></section>
 <nav><a href="w20.html">Previous week</a> <a href="w22.html">Next week</a></nav>
 </main>
 </body>

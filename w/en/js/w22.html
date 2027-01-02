@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 22: Automating Google with Apps Script · JavaScript and the web for automation</title>
-<meta name="description" content="Write JavaScript that runs inside Google itself: read and write Sheets fast, add menus and triggers, call n8n and receive from it, control Gmail, Drive, Docs and Calendar — and know when Apps Script beats n8n and when it is the other way round.">
+<meta name="description" content="You make a Google sheet work by itself: it reads and writes rows in one go, runs at its time within the limits of Google, exchanges orders with n8n with a signature, sends mail and keeps files, and does not repeat what it sent. The project is a whole orders sheet that you try on your computer before">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w22.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w22.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w22.html">
 <meta property="og:title" content="Week 22: Automating Google with Apps Script · JavaScript and the web for automation">
-<meta property="og:description" content="Write JavaScript that runs inside Google itself: read and write Sheets fast, add menus and triggers, call n8n and receive from it, control Gmail, Drive, Docs and Calendar — and know when Apps Script beats n8n and when it is the other way round.">
+<meta property="og:description" content="You make a Google sheet work by itself: it reads and writes rows in one go, runs at its time within the limits of Google, exchanges orders with n8n with a signature, sends mail and keeps files, and does not repeat what it sent. The project is a whole orders sheet that you try on your computer before">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w22.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w22.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 22: Automating Google with Apps Script</h1>
-<p>Write JavaScript that runs inside Google itself: read and write Sheets fast, add menus and triggers, call n8n and receive from it, control Gmail, Drive, Docs and Calendar — and know when Apps Script beats n8n and when it is the other way round.</p>
+<p>You make a Google sheet work by itself: it reads and writes rows in one go, runs at its time within the limits of Google, exchanges orders with n8n with a signature, sends mail and keeps files, and does not repeat what it sent. The project is a whole orders sheet that you try on your computer before you put it in Google.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=22">Start this week in the app</a></p>
-<section><h2>Day 1: Sheets from the inside</h2><p>Read and write the sheet the fast way.</p><ul><li>The first script</li><li>From 2D to objects and back</li><li>Batching: the key rule</li></ul></section>
-<section><h2>Day 2: Menus and triggers</h2><p>Make the script run by itself or from a button.</p><ul><li>Simple triggers and a menu</li><li>Installable triggers</li><li>Limits and locking</li></ul></section>
-<section><h2>Day 3: Talking to n8n and the world</h2><p>Apps Script sends to n8n and receives from it safely.</p><ul><li>UrlFetchApp</li><li>A web app that receives</li><li>Should n8n or Apps Script write the sheet?</li></ul></section>
-<section><h2>Day 4: Gmail, Drive, Docs and Calendar</h2><p>Automate the rest of Google from the same script.</p><ul><li>Gmail</li><li>Docs template → PDF</li><li>Calendar and sheet functions</li></ul></section>
-<section><h2>Day 5: Professional Apps Script work</h2><p>Develop locally with Git, deploy by version and pick the right tool.</p><ul><li>clasp and Git</li><li>Deployment and permissions</li><li>Apps Script, n8n or Node?</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A sheet working as an app connected to n8n.</p></section>
+<section><h2>Day 1: The sheet from the inside</h2><p>You write JavaScript that runs inside a Google sheet: you read the grid and its types, leave your code twice and not a thousand times, find a column by its name, and write a phone that stays a phone.</p><ul><li>A program that lives in a sheet</li><li>A grid of rows</li><li>Each question has a price</li><li>The column by its name, not its number</li><li>A cell makes sense of what you write</li></ul></section>
+<section><h2>Day 2: It runs by itself</h2><p>You give people a menu to click, code that wakes up each morning in the name of a known account, work longer than six minutes that goes on where it stopped, and a lock against two equal numbers.</p><ul><li>A button for people, and not an editor</li><li>When somebody writes into a cell</li><li>Code that wakes up by itself</li><li>Longer than six minutes</li><li>Two at the same moment</li></ul></section>
+<section><h2>Day 3: The sheet and n8n talk</h2><p>You ask a service from inside the sheet and read its answer even if it is an error, send each row signed and once, open a door that no stranger gets through, and calculate your share before it is used up.</p><ul><li>Ask a website from inside the sheet</li><li>From the sheet to n8n, with a signature</li><li>A door into the sheet</li><li>One column becomes a queue</li><li>Do not ask twice, and know your share</li></ul></section>
+<section><h2>Day 4: Mail, files and the calendar</h2><p>You send a mail once and after a trial, read the attachments of your inbox without missing one, make a PDF from a template, keep the calendar in line with the sheet, and know with whose permission all of that runs.</p><ul><li>A mail that cannot be taken back</li><li>The inbox as a source of data</li><li>A document from a template</li><li>An event in the calendar, once</li><li>Whose permission is it?</li></ul></section>
+<section><h2>Day 5: Code that others depend on</h2><p>You take out a core that is tested on your computer, move the files with clasp without wiping out the work of others, learn of a failure on the same day and of silence too, give cells a right function, and know when to leave the sheet.</p><ul><li>A core without Google</li><li>The files on your computer: clasp</li><li>When do you find out that it stopped?</li><li>A function for a cell</li><li>Where does Apps Script end?</li></ul></section>
+<section><h2>Day 6: Review, and a project: the orders sheet</h2><p>You build a sheet that works like a program: it checks what people write, sends each order once and signed, receives the states through a door that is shut to strangers, writes to Huda each morning, and says when it fails.</p></section>
 <nav><a href="w21.html">Previous week</a> <a href="w23.html">Next week</a></nav>
 </main>
 </body>
