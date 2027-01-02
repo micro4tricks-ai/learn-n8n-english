@@ -3,7 +3,7 @@
 JOURNEY.outline({
  track: 'js',
  ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
- full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+ full: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
  months: [
   { n: 1, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'أساسيات جافاسكريبت', en: 'JavaScript basics' } },
   { n: 2, level: { ar: 'مبتدئ · مكثّف', en: 'Beginner · intensive' }, title: { ar: 'الكائنات والدوال والبيانات', en: 'Objects, functions and data' } },
@@ -33,7 +33,7 @@ JOURNEY.outline({
   { ar: 'الصفحة تتحرك + مشروع الشهر الثالث', en: 'The page comes alive + the month-three project' },
   { ar: 'الانتظار: الوعود وasync/await', en: 'Waiting: promises and async/await' },
   { ar: 'fetch والـAPIs باحتراف', en: 'fetch and APIs, done well' },
-  { ar: 'الوحدات وnpm والأدوات', en: 'Modules, npm and tooling' },
+  { ar: 'وحدات ES وnpm والأدوات الحديثة', en: 'ES modules, npm and modern tools' },
   { ar: 'أساسيات Node.js: الملفات والمسارات والعمليات ومشروع الشهر', en: 'Node.js basics: files, paths, processes and the month project' },
   { ar: 'سكربتات أتمتة بـ Node.js وسطر الأوامر', en: 'Automation scripts and the command line with Node.js' },
   { ar: 'خوادم HTTP والـ Webhooks بـ Express', en: 'HTTP servers and webhooks with Express' },
