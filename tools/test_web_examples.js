@@ -6,6 +6,7 @@
 //   lang: 'js'   must parse (a snippet shown, not run)
 //                TypeScript: the types must be right too (strict, with @types/node), or wrong with `tsErr: 1`
 //   run: 'ts'    TypeScript that runs on the page: checked with the page's own checker (assets/js/tsrun.js), then run; `err: 1` needs an error
+//   run: 'test'  tests in the style of Vitest on the page's own runner (assets/js/vtrun.js): all must pass, or one must fail with `err: 1`
 //   lang: 'ts'   TypeScript, shown only (not checked here)
 // usage: node tools/test_web_examples.js [--offline]
 const fs = require('fs'), path = require('path'), vm = require('vm'), os = require('os');
@@ -14,7 +15,7 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 const acorn = require('acorn');
 const ROOT = path.resolve(__dirname, '..');
 const offline = process.argv.includes('--offline');
-const problems = []; let ran = 0, parsed = 0, noded = 0, typed = 0, skipped = 0;
+const problems = []; let ran = 0, parsed = 0, noded = 0, typed = 0, tested = 0, skipped = 0;
 const parse = (code, where, module) => {
   try{ acorn.parse(code, { ecmaVersion: 'latest', sourceType: module ? 'module' : 'script', allowAwaitOutsideFunction: false }); parsed++; }
   catch(e){ problems.push(where + ': ' + e.message); }
@@ -62,6 +63,11 @@ async function runTs(code, x, where){
   }
   if(!says !== !x.err) problems.push(where + (says ? ' (ts): ' + says : ' (ts): marked err but nothing is wrong'));
 }
+async function runTests(code, x, where){
+  const runVt = require('./vt_env.js'), r = await runVt({ files: window.VTRUN.split(code, 'main.test.js') });
+  tested++;
+  if(!r.ok !== !!x.err) problems.push(where + ' (test): ' + (r.ok ? 'marked err but every test passes' : r.out.split('\n').filter(l => /FAIL|Error/.test(l)).slice(0, 2).join(' | ')));
+}
 function runNode(code, x, where, weekFiles){
   if(x.net && offline){ skipped++; return; }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'jsex-'));
@@ -92,6 +98,7 @@ function runNode(code, x, where, weekFiles){
           const where = track + '/' + f + ' day ' + d.d + ' #' + (i + 1);
           if(x.run === 'js') await runJs(code, x.html, where, x.err);
           else if(x.run === 'ts') await runTs(code, x, where);
+          else if(x.run === 'test') await runTests(code, x, where);
           else if(x.run === 'html') [...code.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m, k) => parse(m[1], where + ' script ' + (k + 1)));
           else if(x.node) runNode(code, x, where, wk.files);
           else if(x.lang === 'js' && /^\s*(import|export)\s/m.test(code)) parse(code, where, true);   // an ES module snippet
@@ -101,5 +108,5 @@ function runNode(code, x, where, weekFiles){
     }
   }
   if(problems.length){ console.log(problems.join('\n')); process.exit(1); }
-  console.log('web examples OK (' + ran + ' run in jsdom, ' + noded + ' run in Node, ' + parsed + ' parsed, ' + typed + ' with their types checked' + (skipped ? ', ' + skipped + ' need the network' : '') + ')');
+  console.log('web examples OK (' + ran + ' run in jsdom, ' + noded + ' run in Node, ' + parsed + ' parsed, ' + typed + ' with their types checked, ' + tested + ' with tests' + (skipped ? ', ' + skipped + ' need the network' : '') + ')');
 })();

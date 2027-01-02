@@ -330,6 +330,9 @@
   //   kind 'ts'        — TypeScript (assets/js/tsrun.js): the real compiler must find no error in the code together with check.test, where a line
   //                      under `// @ts-expect-error why` must be refused; then the JavaScript that is left is checked like a js drill.
   //                      `ts` holds compiler options on top of strict
+  //   kind 'test'      — tests in the style of Vitest (assets/js/vtrun.js). `given` holds the ready files (each after a line «// name.js») and the learner
+  //                      writes `file`. When that is a test file, `broken` lists changes [{why, from, to}] to the ready files: the tests must pass on
+  //                      the right code, and at least one must fail on every broken version. When it is not, `given` holds the tests to satisfy
   //   kind 'n8n'       — a workflow the learner finishes in their own n8n; the site sends it `cases` and checks the replies
   //   kind 'ping'      — passes when the learner's n8n answers (the check that the installation works)
   function canonical(v){
@@ -480,6 +483,22 @@
     },
     // a TypeScript drill whose types are right: the JavaScript that is left, with the learner's own text for the test to look at
     tsJob: function(t, code){ return { code: t.js, test: 'const yourCode = ' + JSON.stringify(code) + ';\n' + t.testJs }; },
+    // a drill on tests: the job for the runner (V is window.VTRUN), then what the learner is told about it
+    testJob: function(x, code, V){
+      var given = V.split(x.given || '', 'main.js'), mine = [x.file, String(code || '').replace(/\r\n?/g, '\n')];
+      var change = function(b){ return given.map(function(f){ return [f[0], f[1].split(b.from).join(b.to)]; }).concat([mine]); };
+      return { files: given.concat([mine]), broken: x.broken ? x.broken.map(change) : null, timeout: 1000, no: testWords() };
+    },
+    testResult: function(x, r){
+      var out = String(r.out || '');
+      if(r.error && r.out === undefined) return { pass: false, out: '', error: r.error };
+      if(!r.ok) return { pass: false, out: out, error: x.broken ? B('الكود المُعطى صحيح، واختباراتك لا تنجح معه. اقرأ الرسائل في الأسفل.', 'The given code is right, and your tests do not pass on it. Read the messages below.') : B('لم تنجح كل الاختبارات. اقرأ الرسائل في الأسفل.', 'Not all of the tests pass. Read the messages below.') };
+      if(!r.tests) return { pass: false, out: out, error: B('لم يعمل أي اختبار.', 'No test ran.') };
+      if(!x.broken) return { pass: true, out: out, error: '' };
+      var missed = r.missed || [], rows = x.broken.map(function(b, i){ return (missed.indexOf(i) === -1 ? ' ✓ ' : ' ✗ ') + J.L(b.why).replace(/`/g, ''); });
+      return { pass: !missed.length, out: out + '\n\n' + B('ثم شغّلنا اختباراتك على نسخ فيها خطأ (✓ لاحظته، ✗ لم تلاحظه):', 'Then your tests ran on versions with a mistake in them (✓ noticed, ✗ not noticed):') + '\n' + rows.join('\n'),
+        error: missed.length ? B('تنجح اختباراتك مع الكود الصحيح، لكنها لم تلاحظ ' + missed.length + ' من ' + x.broken.length + ' أخطاء. انظر القائمة في آخر التقرير.', 'Your tests pass on the right code, but they did not notice ' + missed.length + ' of ' + x.broken.length + ' mistakes. See the list at the end of the report.') : '' };
+    },
     key: function(n, i){ return 'exw' + pad(n) + '_' + i; },
     // Python: the assertions follow the code, and the mark is printed only if the run got to the end
     // check.file: the learner writes a file (their own tests, for one); it is saved under that name, and the check runs it
@@ -580,6 +599,13 @@
     passed: function(check, r){ return !!r.ok && (check.out == null || X.norm(r.out) === X.norm(check.out)); }
   };
 
+  function B(ar, en){ return window.LANG === 'en' ? en : ar; }
+  // what the small copy of Vitest says about the things it does not have
+  function testWords(){
+    return { api: B('النسخة الصغيرة من Vitest في هذه الصفحة لا تعرف {x}. شغّل هذا الاختبار بـ Vitest على جهازك.', 'The small copy of Vitest on this page does not know {x}. Run this test with Vitest on your computer.'),
+      module: B('لا توجد في هذه الصفحة وحدة اسمها {x}. شغّل هذا الاختبار بـ Vitest على جهازك.', 'This page has no module {x}. Run this test with Vitest on your computer.') };
+  }
+
   // ================= UI (browser only) =================
   if(typeof document === 'undefined') return;
 
@@ -588,7 +614,6 @@
     return window.TF ? window.TF(s, v) : s.replace(/\{(\w+)\}/g, function(_, k){ return v && v[k] != null ? v[k] : ''; });
   }
   var L = J.L;
-  function B(ar, en){ return window.LANG === 'en' ? en : ar; }
   function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
   // content text: `code` and **bold** (stars inside code stay as written, as in `2 ** 3`; bold text may hold code)
   function plain(s){
@@ -859,7 +884,7 @@
         '<span class="dt">' + fmt(L(day.title)) + '</span><div class="mini-bar"><div class="mini-fill" style="width:' + st.pct + '%"></div></div></button>';
     }).join('');
   }
-  // «Run» under an example marked run (1 = Python, 'html' = a page preview, 'js' = JavaScript with its console, 'ts' = TypeScript: its errors, then the console) when the page
+  // «Run» under an example marked run (1 = Python, 'html' = a page preview, 'js' = JavaScript with its console, 'test' = tests in the style of Vitest, 'ts' = TypeScript: its errors, then the console) when the page
   // gives opts.runCode; `html` on a js example is the page it runs in. «Edit» makes the code editable first.
   function runBar(x){
     if(!x.run || !M.opts.runCode) return '';
@@ -889,7 +914,7 @@
     if(x.lang) return EXT[x.lang] || '';
     if(x.node) return x.ts ? 'ts' : 'mjs';
     if(x.run === 'html') return 'html';
-    if(x.run === 'js') return 'js';
+    if(x.run === 'js' || x.run === 'test') return 'js';
     if(x.run === 'ts') return 'ts';
     if(x.run || M.track === 'python') return 'py';
     return '';
@@ -1156,7 +1181,7 @@
   };
   function exState(key){ return M.ex[key] || (M.ex[key] = { key: key, code: null, hints: 0, fails: 0, result: null, running: false, tried: {}, net: false }); }
   function exKind(x){ return (x && x.kind) || (M.track === 'python' ? 'py' : 'js'); }
-  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], page: ['صفحة ويب', 'Web page'], ts: ['TypeScript', 'TypeScript'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'],
+  var KIND = { js: ['JavaScript', 'JavaScript'], py: ['Python', 'Python'], expr: ['Expression', 'Expression'], json: ['JSON', 'JSON'], cmd: ['الطرفية', 'Terminal'], cron: ['Cron', 'Cron'], sql: ['SQL', 'SQL'], css: ['CSS selector', 'CSS selector'], page: ['صفحة ويب', 'Web page'], ts: ['TypeScript', 'TypeScript'], test: ['الاختبارات', 'Tests'], n8n: ['n8n على جهازك', 'your own n8n'], ping: ['n8n على جهازك', 'your own n8n'],
     en: ['الكتابة بالإنجليزية', 'Writing in English'], say: ['الاستماع والكتابة', 'Listening and writing'] };
   function exTitle(sl, x, i){
     if(sl.s === 'w') return B('تمرين الأسبوع البرمجي', 'Code exercise of the week');
@@ -1174,6 +1199,11 @@
   function pageParts(x){
     var one = function(title, code){ return code ? '<details class="ans"><summary>' + esc(title) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc(code) + '</pre></details>' : ''; };
     return one(B('الصفحة (HTML) جاهزة: اقرأها أولاً', 'The page (HTML) is ready: read it first'), (x.part || 'html') === 'html' ? '' : x.html) + one(B('التنسيق (CSS) الجاهز', 'The style (CSS) that is ready'), x.css);
+  }
+  // the ready files of a drill on tests, then the name of the file the learner writes
+  function testParts(x){
+    return '<p class="sub-note">' + esc(x.broken ? B('الكود الذي تختبره، وهو صحيح:', 'The code you test. It is right:') : B('الاختبارات جاهزة، وهي التي تحدد المطلوب:', 'The tests are ready. They say what is asked:')) + '</p><pre class="code" dir="ltr" tabindex="0">' + esc(x.given) + '</pre>' +
+      '<p class="sub-note">' + esc(B('اكتب الملف:', 'Write the file:')) + ' <code dir="ltr">' + esc(x.file) + '</code></p>';
   }
   // shows the learner's page under the editor; with `check` it is tested too
   function pageFrame(box, x, code, check){
@@ -1211,6 +1241,7 @@
       if(kind === 'expr') extra += '<p class="sub-note">' + esc(B('العناصر الداخلة ($json هو الأول):', 'The incoming items ($json is the first):')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(X.exprCases(x)[0].input.map(function(j){ return { json: j }; }), null, 1)) + '</pre>';
       else if(kind === 'css') extra += '<p class="sub-note">' + esc(B('الصفحة التي تبحث فيها:', 'The page you search in:')) + '</p><pre class="code" dir="ltr" tabindex="0">' + esc(x.html) + '</pre>';
       else if(kind === 'page') extra += pageParts(x);
+      else if(kind === 'test') extra += testParts(x);
       else if(kind === 'sql') extra += '<details class="ans"><summary>' + esc(B('الجداول', 'The tables')) + '</summary><pre class="code" dir="ltr" tabindex="0">' + esc((x.schema || []).filter(function(s){ return /^\s*CREATE/i.test(s); }).join('\n')) + '</pre></details>';
       else if(x.input) extra += '<p class="sub-note">' + esc(B('العناصر الداخلة إلى العقدة:', 'The items coming into the node:')) + '</p><pre class="code" tabindex="0">' + esc(JSON.stringify(x.input)) + '</pre>';
       if(x.say) extra += window.SITE && SITE.canSpeak
@@ -1221,7 +1252,7 @@
       return head + extra +
         '<textarea class="ex-code" dir="ltr" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off"' + (x.rules ? ' data-free' : '') + at + ' aria-labelledby="' + id + 't" rows="' + rows + '">\n' + esc(code) + '</textarea>' +
         '<div class="jr-run">' + btn('check', 'link-btn', B('تحقّق', 'Check')) + (kind === 'page' ? btn('view', 'ghost-btn', B('اعرض الصفحة', 'Show the page')) : '') + btn('hint', 'ghost-btn', '') + (kind === 'cmd' || kind === 'cron' || (kind === 'en' && !x.starter) ? '' : btn('reset', 'ghost-btn', kind === 'en' ? B('أعد النص الأصلي', 'Restore the starting text') : B('أعد الكود الأصلي', 'Restore the starting code'))) + '</div>' +
-        (kind === 'js' || kind === 'ts' || kind === 'py' || kind === 'page' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
+        (kind === 'js' || kind === 'ts' || kind === 'test' || kind === 'py' || kind === 'page' ? '<p class="sub-note">' + esc(B('مفتاح Tab يضيف مسافات داخل المحرر. اضغط Esc ثم Tab للخروج منه.', 'Tab indents inside the editor. Press Esc, then Tab, to leave it.')) + '</p>' : '') + tail;
     }).join('');
   }
   // updates everything around the editor, which is never rebuilt while the learner types
@@ -1316,14 +1347,20 @@
       });
     });
   };
-  // one job in a fresh worker inside the sandboxed runner frame
-  function runJsJob(job){
+  // tests: one job for the small copy of Vitest (assets/js/vtrun.js) in a worker of its own, with more time than an example
+  function runTestJob(make){
+    return loadAll(window.VTRUN ? [] : ['vtrun.js']).then(function(){ return runJsJob(make(window.VTRUN), 10, window.VTRUN.source() + 'run = vtJob;\n'); });
+  }
+  J.runTests = function(code){ return runTestJob(function(V){ return { files: V.split(code, 'main.test.js'), no: testWords() }; }); };
+  // one job in a fresh worker inside the sandboxed runner frame; `more` is code that stands beside run(), `sec` the seconds it may take
+  function runJsJob(job, sec, more){
+    sec = sec || 5;
     return loadAll(window.SANDBOX ? [] : ['sandbox.js']).then(function(){
       return new Promise(function(resolve){
-        var src = X.jsSource() + 'onmessage = function(e){ run(e.data).then(function(r){ postMessage(r); }); };';
+        var src = X.jsSource() + (more || '') + 'onmessage = function(e){ run(e.data).then(function(r){ postMessage(r); }); };';
         var wk = window.SANDBOX.worker({ src: src }), done = false;
         var end = function(r){ if(done) return; done = true; clearTimeout(timer); wk.terminate(); resolve(r); };
-        var timer = setTimeout(function(){ end({ ok: false, out: '', error: B('استغرق الكود أكثر من 5 ثوانٍ فأوقفناه. غالباً فيه تكرار لا ينتهي.', 'The code took more than 5 seconds and was stopped. There is probably a loop that never ends.') }); }, 5000);
+        var timer = setTimeout(function(){ end({ ok: false, out: '', error: B('استغرق الكود أكثر من ' + sec + ' ثوانٍ فأوقفناه. غالباً فيه تكرار لا ينتهي.', 'The code took more than ' + sec + ' seconds and was stopped. There is probably a loop that never ends.') }); }, sec * 1000);
         wk.onmessage = function(e){ end(e.data); };
         wk.onerror = function(e){ if(e.preventDefault) e.preventDefault(); end({ ok: false, out: '', error: e.message }); };
         wk.postMessage(job);
@@ -1383,6 +1420,7 @@
       : kind === 'cron' ? Promise.resolve(X.cronCheck(x, code))
       : kind === 'css' ? Promise.resolve(X.cssCheck(function(html){ return new DOMParser().parseFromString(html, 'text/html'); }, x, code))
       : kind === 'page' ? pageFrame(box, x, code, true).then(function(r){ return { pass: !!r.ok, out: r.out, error: r.late ? B('لم ينتهِ الكود في الوقت المحدد. هل فيه حلقة لا تنتهي؟', 'The code did not end in time. Is there a loop that never ends?') : r.error }; })
+      : kind === 'test' ? runTestJob(function(V){ return X.testJob(x, code, V); }).then(function(r){ return X.testResult(x, r); })
       : kind === 'sql' ? sqlLib().then(function(SQL){ return X.sqlCheck(SQL, x, code); })
       : kind === 'json' ? Promise.resolve(X.jsonCheck(x, code)) : kind === 'expr' ? runExpr(x, code)
       : runExercise(x, code, function(msg){ st.running = msg; paintEx(w, s, i); }, kind).then(function(r){ return { pass: X.passed(x.check, r), out: r.out, error: r.error }; });

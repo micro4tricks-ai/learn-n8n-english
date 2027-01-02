@@ -19,6 +19,8 @@ module.exports = {
   G: (part, task, starter, test, hints, solution, opts) => Object.assign({ kind: 'page', part, task, starter, check: { test }, hints, solution }, opts || {}),
   // a graded TypeScript exercise: the types must be right, together with the test (assets/js/tsrun.js)
   X: (task, starter, test, hints, solution, opts) => Object.assign({ kind: 'ts', task, starter, check: { test }, hints, solution }, opts || {}),
+  // a graded drill on tests (assets/js/vtrun.js): given = the ready files, file = the one that is written; broken = [[why, from, to]…] for a test file
+  V: (task, given, file, starter, broken, hints, solution) => Object.assign({ kind: 'test', task, given, file, starter, hints, solution }, broken ? { broken: broken.map(b => ({ why: b[0], from: b[1], to: b[2] })) } : {}),
   // a graded command: every accepted way to type it, and what the terminal answers
   M: (task, accept, hints, out) => Object.assign({ kind: 'cmd', task, solution: [].concat(accept)[0], accept: [].concat(accept), hints }, out ? { out } : {}),
   // a multiple-choice question (the right option first; the page shuffles them); run: code that must print the right option

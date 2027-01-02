@@ -46,6 +46,11 @@ async function runTs(code, x){
   const t = checkTs(code, x);
   return t.errors.length ? { ok: false, out: '', error: window.TSRUN.say(t.errors) } : runJs(X.tsJob(t, code).code, { check: { test: X.tsJob(t, code).test } });
 }
+// drills on tests: the small copy of Vitest of the page (assets/js/vtrun.js)
+async function runTests(code, x){
+  const runVt = require('./vt_env.js');
+  return X.testResult(x, await runVt(X.testJob(x, code, window.VTRUN)));
+}
 function runPy(code, x){
   const mark = '__done__';
   const cwd = fs.mkdtempSync(path.join(require('os').tmpdir(), 'pydrill-'));   // drills on files write here, never in the repo
@@ -225,6 +230,7 @@ function runExpr(code, x){
             else if(kind === 'css'){ r = X.cssCheck(parseHtml, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution picks no element' }; }
             else if(kind === 'sql'){ SQL = SQL || await require('sql.js')(); r = X.sqlCheck(SQL, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution returns no rows' }; }
             else if(kind === 'json') r = X.jsonCheck(x, code);
+            else if(kind === 'test') r = await runTests(code, x);
             else if(kind === 'expr') r = runExpr(code, x);
             else {
               if(kind === 'py' && [code, (x.check || {}).test || ''].some(c => BANNED.test(c))) problems.push(where + ': imports a module the page can’t run');
