@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>الأسبوع 26: TypeScript المتقدم: الأنواع العامة والمساعدة · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب كوداً مرناً وآمناً في الوقت نفسه: generics بقيود، والأنواع المساعدة (Partial و Pick و Omit و ReturnType)، و keyof و typeof والوصول بالفهرس، والـ mapped والـ conditional types، وأنواع مستنتجة من Zod، ونمط Result للأخطاء — وتبني عميل API كامل الأنواع.">
+<title>الأسبوع 26: TypeScript الاحترافي · جافاسكريبت والويب للأتمتة</title>
+<meta name="description" content="تكتب دوال يتبع فيها الجواب ما دخل، وتشتق كل الأنواع من أصل واحد، وتجعل الاستعمال الخاطئ رسالة قبل التشغيل. وتعرف متى يكون النوع البسيط المكتوب بيدك أفضل.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w26.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w26.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w26.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w26.html">
-<meta property="og:title" content="الأسبوع 26: TypeScript المتقدم: الأنواع العامة والمساعدة · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب كوداً مرناً وآمناً في الوقت نفسه: generics بقيود، والأنواع المساعدة (Partial و Pick و Omit و ReturnType)، و keyof و typeof والوصول بالفهرس، والـ mapped والـ conditional types، وأنواع مستنتجة من Zod، ونمط Result للأخطاء — وتبني عميل API كامل الأنواع.">
+<meta property="og:title" content="الأسبوع 26: TypeScript الاحترافي · جافاسكريبت والويب للأتمتة">
+<meta property="og:description" content="تكتب دوال يتبع فيها الجواب ما دخل، وتشتق كل الأنواع من أصل واحد، وتجعل الاستعمال الخاطئ رسالة قبل التشغيل. وتعرف متى يكون النوع البسيط المكتوب بيدك أفضل.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w26.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w26.html" hreflang="en" lang="en">English</a></nav>
-<h1>الأسبوع 26: TypeScript المتقدم: الأنواع العامة والمساعدة</h1>
-<p>تكتب كوداً مرناً وآمناً في الوقت نفسه: generics بقيود، والأنواع المساعدة (Partial و Pick و Omit و ReturnType)، و keyof و typeof والوصول بالفهرس، والـ mapped والـ conditional types، وأنواع مستنتجة من Zod، ونمط Result للأخطاء — وتبني عميل API كامل الأنواع.</p>
+<h1>الأسبوع 26: TypeScript الاحترافي</h1>
+<p>تكتب دوال يتبع فيها الجواب ما دخل، وتشتق كل الأنواع من أصل واحد، وتجعل الاستعمال الخاطئ رسالة قبل التشغيل. وتعرف متى يكون النوع البسيط المكتوب بيدك أفضل.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=26">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: الأنواع العامة</h2><p>تكتب دالة واحدة تعمل مع أي نوع دون أن تضيّع الأمان.</p><ul><li>النوع كمعامل</li><li>القيود</li><li>أنواع عامة للكلاسات والدوال async</li></ul></section>
-<section><h2>اليوم 2: الأنواع المساعدة</h2><p>تشتق أنواعاً جديدة من القديمة بدلاً من تكرارها.</p><ul><li>Partial و Required و Pick و Omit</li><li>ReturnType وParameters وAwaited</li><li>اختيار المناسب</li></ul></section>
-<section><h2>اليوم 3: keyof وtypeof والفهرسة</h2><p>تستخرج أنواعاً من قيم وكائنات موجودة.</p><ul><li>keyof</li><li>typeof للأنواع</li><li>الوصول بالفهرس</li></ul></section>
-<section><h2>اليوم 4: mapped وconditional types</h2><p>تفهم كيف صُنعت الأنواع المساعدة وتنشئ أنواعك.</p><ul><li>mapped types</li><li>conditional types</li><li>template literal types</li></ul></section>
-<section><h2>اليوم 5: Zod والـ Result وعميل API بأنواع</h2><p>تربط التحقق وقت التشغيل بالأنواع وتتعامل مع الأخطاء صراحة.</p><ul><li>النوع من الـ schema</li><li>نمط Result</li><li>عميل API كامل الأنواع</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مكتبة أدوات بأنواع قوية تستخدمها في كل شيء.</p></section>
+<section><h2>اليوم 1: نوع يقرره من ينادي</h2><p>تكتب دالة تعمل مع أي نوع ولا تنساه، وتضع شرطاً على النوع حين تحتاج إلى حقل، وتربط ما يدخل بما يخرج في دوال تأخذ دوال، وتعرف متى يكون هذا كله كثيراً.</p><ul><li>النوع الذي ضاع</li><li>من يملأ النوع؟</li><li>شرط على النوع</li><li>دالة تأخذ دالة</li><li>متى يكون كثيراً؟</li></ul></section>
+<section><h2>اليوم 2: نوع واحد، والباقي منه</h2><p>تشتق من نوع واحد أشكال الجديد والمعدّل والمعروض، وتعرف ما تسكت عنه <code>Omit</code>، وتأخذ شكلاً من اتحاد ونوعاً من دالة، وتقرر متى لا يجوز ربط نوعين.</p><ul><li>نوع واحد، والباقي منه</li><li>‏<code>Partial</code> للتعديل</li><li>ما لا تقوله لك <code>Omit</code></li><li>شكل من اتحاد، وكلمات من قائمة</li><li>نوع من دالة، ومتى لا تربط</li></ul></section>
+<section><h2>اليوم 3: أنواع من القيم</h2><p>تكتب دالة تقبل أسماء الحقول الصحيحة وحدها، وتأخذ نوع حقل أو عنصر، وتشتق نوعاً من جدول، وتعرف لماذا تعطي <code>Object.keys</code> نصوصاً، وتربط وسيطين ببعضهما.</p><ul><li>‏<code>keyof</code>: أسماء الحقول نوع</li><li>نوع حقل واحد</li><li>‏<code>typeof</code>: من جدول إلى نوع</li><li>لماذا تعطي <code>Object.keys</code> نصوصاً؟</li><li>وسيطان يتبع أحدهما الآخر</li></ul></section>
+<section><h2>اليوم 4: أنواع تحسب</h2><p>تعطي شيئاً لكل حقل، وتسأل داخل النوع، وتأخذ جزءاً منه بـ<code>infer</code>، وتصف شكل نص، وتختبر الأنواع، وتعرف متى تكتب ثلاثة أسطر بيدك بدلاً منها.</p><ul><li>شيء لكل حقل</li><li>سؤال داخل النوع</li><li>‏<code>infer</code>: خذ الجزء الذي في الداخل</li><li>نصوص لها شكل</li><li>افحص النوع، واعرف متى تقف</li></ul></section>
+<section><h2>اليوم 5: مكتبة يصعب استعمالها خطأ</h2><p>تصنع خطأ يحمل بيانات، وتعيد الفشل كنتيجة، وتختم الأرقام المتشابهة، وتستبدل <code>true</code> و<code>false</code> بأسماء، وتكتب عميلاً بأنواع لواجهة برمجية.</p><ul><li>خطأ له اسم وبيانات</li><li>نتيجة بدل خطأ مرمي</li><li>أرقام مختومة</li><li>اختيار له اسم، بدل صح وخطأ</li><li>عميل بأنواع لواجهة برمجية</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع: مكتبة mokha-kit</h2><p>تجمع ما تكرر في برامجك في مكتبة من خمسة ملفات، يتبع فيها الجواب السؤال، ويصير الاستعمال الخاطئ رسالة قبل التشغيل. ثم اختبار الأسبوع.</p></section>
 <nav><a href="w25.html">الأسبوع السابق</a> <a href="w27.html">الأسبوع التالي</a></nav>
 </main>
 </body>
