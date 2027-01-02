@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 27: الاختبارات بـ Vitest · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب اختبارات تمنحك الثقة لتغيير الكود: unit وintegration، كود async ووقت وهمي، mocks للـ APIs، اختبار خوادم HTTP والـ webhooks، والتغطية وTDD وCI — بـ Vitest وبـ node:test المدمج.">
+<meta name="description" content="تكتب اختبارات تفشل حين يجب أن تفشل، وتسكت حين يكون الكود سليماً. وتختبر المال والوقت والرسائل والخادم دون أن تنتظر أو ترسل شيئاً حقيقياً.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w27.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w27.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w27.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w27.html">
 <meta property="og:title" content="الأسبوع 27: الاختبارات بـ Vitest · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب اختبارات تمنحك الثقة لتغيير الكود: unit وintegration، كود async ووقت وهمي، mocks للـ APIs، اختبار خوادم HTTP والـ webhooks، والتغطية وTDD وCI — بـ Vitest وبـ node:test المدمج.">
+<meta property="og:description" content="تكتب اختبارات تفشل حين يجب أن تفشل، وتسكت حين يكون الكود سليماً. وتختبر المال والوقت والرسائل والخادم دون أن تنتظر أو ترسل شيئاً حقيقياً.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w27.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w27.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 27: الاختبارات بـ Vitest</h1>
-<p>تكتب اختبارات تمنحك الثقة لتغيير الكود: unit وintegration، كود async ووقت وهمي، mocks للـ APIs، اختبار خوادم HTTP والـ webhooks، والتغطية وTDD وCI — بـ Vitest وبـ node:test المدمج.</p>
+<p>تكتب اختبارات تفشل حين يجب أن تفشل، وتسكت حين يكون الكود سليماً. وتختبر المال والوقت والرسائل والخادم دون أن تنتظر أو ترسل شيئاً حقيقياً.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=27">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: أول اختبارات</h2><p>تكتب اختبارات واضحة للدوال النقية.</p><ul><li>لماذا نختبر؟</li><li>الكلام نفسه بـ Vitest</li><li>شكل الاختبار الجيد</li></ul></section>
-<section><h2>اليوم 2: الكود غير المتزامن والوقت</h2><p>تختبر Promises والمهلات والـ retry بسرعة.</p><ul><li>اختبارات async</li><li>الوقت الوهمي</li><li>العزل</li></ul></section>
-<section><h2>اليوم 3: الـ mocks والـ fakes</h2><p>تختبر كوداً يتصل بـ APIs دون أن يتصل بها فعلاً.</p><ul><li>بدائل الاختبار</li><li>mock لـ fetch</li><li>صمّم ليكون قابلاً للاختبار</li></ul></section>
-<section><h2>اليوم 4: اختبار الخوادم والـ webhooks</h2><p>تختبر الـ API كاملاً من الطلب إلى الرد.</p><ul><li>integration test</li><li>اختبار webhook بتوقيع</li><li>supertest وVitest</li></ul></section>
-<section><h2>اليوم 5: التغطية وTDD وCI</h2><p>تعرف ما غطته اختباراتك، وتكتب الاختبار أولاً، وتشغّله آلياً.</p><ul><li>code coverage</li><li>TDD</li><li>في CI</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مشروع بثقة كاملة عند التغيير.</p></section>
+<section><h2>اليوم 1: أول اختبار</h2><p>تكتب اختبارات بـ Vitest لدوال نقية، وتقرأ رسالة الفشل قراءة صحيحة، وتختار القيم التي تكشف الأخطاء، وتشغّل كل ذلك في الصفحة وعلى جهازك.</p><ul><li>لماذا نكتب اختباراً؟</li><li>Vitest على جهازك</li><li>اقرأ الفشل</li><li>أي سؤال تسأل؟</li><li>اسم، وثلاث خطوات، وجدول حواف</li></ul></section>
+<section><h2>اليوم 2: اختبار له قيمة</h2><p>تفصل القرار عن التنفيذ كي يُختبر، وتُدخل الساعة والحظ من الباب، وتفحص السلوك لا الداخل، وتتأكد أن اختبارك يلاحظ الخطأ، وتحوّل كل شكوى إلى اختبار.</p><ul><li>القرار وحده، والتنفيذ وحده</li><li>الساعة والحظ يدخلان من الباب</li><li>افحص السلوك، لا الداخل</li><li>هل سيلاحظ؟</li><li>الخطأ يصير اختباراً</li></ul></section>
+<section><h2>اليوم 3: بدائل تحل محل العالم</h2><p>تختبر كوداً يرسل ويدفع ويسأل الشبكة دون أن يلمسها: ببدائل تسجّل وتفشل بالطلب، عند الحدود فقط، ومن أجوبة حقيقية، وتنظّف بعدك.</p><ul><li>بديل مكان الحقيقي</li><li>مسجّل جاهز: <code>vi.fn</code></li><li>عند الحدود فقط</li><li>البديل الذي يكذب</li><li>بديل لشيء موجود، ثم التنظيف</li></ul></section>
+<section><h2>اليوم 4: الوقت والوعود</h2><p>تختبر كوداً ينتظر ويعيد المحاولة ويسأل «أي يوم هذا؟» في أجزاء من الثانية وبالنتيجة نفسها كل مرة، وتضمن أن كل اختبار ينجح وحده وبأي ترتيب.</p><ul><li>الاختبار الذي انتهى مبكراً</li><li>لا تنتظر: أدر الساعة</li><li>مواعيد ووعود معاً</li><li>أي يوم هو اليوم؟</li><li>كل اختبار وحده</li></ul></section>
+<section><h2>اليوم 5: القطع معاً</h2><p>تختبر الوصلات بين القطع، وخادماً كاملاً على منفذ حر، وصفحة كما يقرؤها الزبون، وتقرأ جدول التغطية بعين ناقدة، وتجعل كل ذلك يعمل وحده عند كل رفع.</p><ul><li>قطعتان سليمتان، وبينهما خطأ</li><li>الخادم كله، بعنوان مؤقت</li><li>الصفحة كما تُقرأ</li><li>التغطية: ما لم يعمل أبداً</li><li>عند كل رفع، دون أن تتذكر</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع: حارس المتجر</h2><p>تكتب اختبارات لمتجر صغير جاهز، ويجرّبها فاحص على 39 نسخة في كل منها خطأ واحد، وعلى نسخة كُتب داخلها من جديد. ثم اختبار الأسبوع.</p></section>
 <nav><a href="w26.html">الأسبوع السابق</a> <a href="w28.html">الأسبوع التالي</a></nav>
 </main>
 </body>

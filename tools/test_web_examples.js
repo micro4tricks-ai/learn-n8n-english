@@ -101,6 +101,7 @@ function runNode(code, x, where, weekFiles){
           else if(x.run === 'test') await runTests(code, x, where);
           else if(x.run === 'html') [...code.matchAll(/<script>([\s\S]*?)<\/script>/g)].forEach((m, k) => parse(m[1], where + ' script ' + (k + 1)));
           else if(x.node) runNode(code, x, where, wk.files);
+          else if(x.lang === 'js' && /^\/\/ [\w./-]+\.m?js\r?$/m.test(code)) code.split(/^\/\/ [\w./-]+\.m?js\r?$/m).forEach((part, k) => part.trim() && parse(part, where + ' file ' + k, true));   // several files, each after its name
           else if(x.lang === 'js' && /^\s*(import|export)\s/m.test(code)) parse(code, where, true);   // an ES module snippet
           else if(x.lang === 'js') parse('(async function(){\n' + code + '\n})', where);   // snippets may use return/await at the top (n8n Code node)
         }

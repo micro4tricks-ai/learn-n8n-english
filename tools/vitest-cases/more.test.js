@@ -1,4 +1,4 @@
-import { expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 const A = [[1,2,3,4,5,6,7,8,9,10,11,12], [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15], ["House blend", "Yirgacheffe", "Decaf", "Brava"], ["House blend", "Yirgacheffe"], [{ id: 1, name: "House blend", price: 25 }], [{ id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }], [0], { a: 0, b: "House blend 250 g, whole beans, dark roast" }, { order: { id: "MK-1042", customer: "Huda", total: 92 } }, { order: { id: "MK-1042", customer: "Huda", lines: [1, 2] }, x: 1 }, [["House blend", 2], ["Decaf", 1], ["Brava", 9]], "House blend 250 g, whole beans, dark roast", { a: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17] }, new Map([["House blend", 25], ["Yirgacheffe", 30], ["Decaf", 28]]), new Set(["House blend", "Yirgacheffe", "Decaf", "Brava"]), { name: "House blend", size: 250, price: 25, stock: 12 }, { ok: true, status: 200, body: { id: 7 } }, new Error("The card was refused by the bank after three tries"), { list: [], map: new Map(), e: new Error("no") }, [undefined], { when: new Date(0), n: 5 }, [[]], [{}], { a: undefined }, { fn() {}, s: Symbol("x") }, { "first name": 1 }];
 A.forEach((v, i) => it("v" + i, () => { expect(v).toBe("zz"); }));
 it("not contain text", () => { expect("abc").not.toContain("b"); });
@@ -26,3 +26,14 @@ it("bigger list", () => { expect([5, 6, 7]).toEqual([5, 7, 6]); });
 it("toMatchObject missing", () => { expect({ a: 1 }).toMatchObject({ b: 2 }); });
 it("throw undefined", () => { throw undefined; });
 it("toBe undefined", () => { expect(undefined).toBe(5); });
+describe("long messages of an error", () => {
+  const long = () => { throw new Error("Cannot read properties of undefined (reading 'price'), and more"); };
+  it("text", () => { expect(long).toThrow("404"); });
+  it("long text", () => { expect(long).toThrow("the price of this coffee is not known to anybody here"); });
+  it("pattern", () => { expect(long).toThrow(/404/); });
+  it("not at all", () => { expect(long).not.toThrow(); });
+  it("not this text", () => { expect(long).not.toThrow("Cannot read properties of undefined (reading 'price'), and"); });
+  it("awaited", async () => { await expect(Promise.reject(new Error("Cannot read properties of undefined (reading 'price')"))).rejects.toThrow("404"); });
+});
+it("rejects zero", async () => { await expect(Promise.resolve(0)).rejects.toThrow(); });
+it("rejects text", async () => { await expect(Promise.resolve("Decaf")).rejects.toThrow(); });

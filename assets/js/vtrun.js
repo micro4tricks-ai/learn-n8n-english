@@ -399,10 +399,10 @@
         }
         var who = mode === 'rejects' ? '[Function]' : '[Function' + (got.name ? ' ' + got.name : '') + ']', e = thrown && thrown.e, msg = e && e.message !== undefined ? String(e.message) : String(e);
         var brief = e instanceof Error || isObj(e) && e.name ? e.name + ': ' + e.message : String(e);
-        if(!a.length) return bool(thrown, 'expected ' + who + ' to throw an error', 'expected ' + who + ' to not throw an error but ' + text(brief) + ' was thrown', thrown ? [brief, undefined] : null);
+        if(!a.length) return bool(thrown, 'expected ' + who + ' to throw an error', 'expected ' + who + ' to not throw an error but ' + line(brief) + ' was thrown', thrown ? [brief, undefined] : null);
         if(!thrown) return bool(false, typeof w === 'function' ? "expected function to throw an error, but it didn't" : 'expected ' + who + ' to throw an error', '', typeof w === 'function' ? null : [undefined, null]);
-        if(typeof w === 'string') return bool(msg.indexOf(w) !== -1, 'expected ' + who + ' to throw error including ' + text(w) + ' but got ' + text(msg), 'expected ' + who + ' to throw error not including ' + text(w), [msg, w]);
-        if(tagOf(w) === 'RegExp') return bool(w.test(msg), 'expected ' + who + ' to throw error matching ' + line(w) + ' but got ' + text(msg), 'expected ' + who + ' to throw error not matching ' + line(w), [msg, w]);
+        if(typeof w === 'string') return bool(msg.indexOf(w) !== -1, 'expected ' + who + ' to throw error including ' + line(w) + ' but got ' + line(msg), 'expected ' + who + ' to throw error not including ' + line(w), [msg, w]);
+        if(tagOf(w) === 'RegExp') return bool(w.test(msg), 'expected ' + who + ' to throw error matching ' + line(w) + ' but got ' + line(msg), 'expected ' + who + ' to throw error not matching ' + line(w), [msg, w]);
         if(typeof w === 'function') return bool(e instanceof w, 'expected error to be instance of ' + w.name, 'expected error not to be instance of ' + w.name, [e, w]);
         if(matcher(w)) return bool(w.asymmetricMatch(e), 'expected error to match asymmetric matcher', 'expected error not to match asymmetric matcher', [e, w]);
         if(w instanceof Error) return bool(equal(e, w), 'expected a thrown error to be ' + line(w), 'expected a thrown error not to be ' + line(w), [e, w]);
@@ -447,7 +447,7 @@
         throw unknown('expect(…).' + String(k));
       } });
     }
-    function plainText(v){ return v instanceof Error ? v.name + ': ' + v.message : isObj(v) ? line(v) : String(v); }
+    function plainText(v){ return v instanceof Error ? v.name + ': ' + v.message : line(v); }
     var expect = function(got, note){ return expectations(got, note, false, null); };
     function typeTest(T){ return function(v){ return T === String ? typeof v === 'string' || v instanceof String : T === Number ? typeof v === 'number' || v instanceof Number : T === Boolean ? typeof v === 'boolean' || v instanceof Boolean : T === Function ? typeof v === 'function' : T === Object ? isObj(v) : T === BigInt ? typeof v === 'bigint' : T === Symbol ? typeof v === 'symbol' : v instanceof T || (T === real.Date || T === G.Date) && tagOf(v) === 'Date'; }; }
     function asym(not){

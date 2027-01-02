@@ -116,7 +116,15 @@
 ["bigger list","failed",[["expected [ 5, 6, 7 ] to deeply equal [ 5, 7, 6 ]","- Expected\n+ Received\n\n  [\n    5,\n-   7,\n    6,\n+   7,\n  ]"]]],
 ["toMatchObject missing","failed",[["expected { a: 1 } to match object { b: 2 }\n(1 matching property omitted from actual)","- Expected\n+ Received\n\n  {\n-   \"b\": 2,\n+   \"a\": 1,\n  }"]]],
 ["throw undefined","failed",[["undefined",""]]],
-["toBe undefined","failed",[["expected undefined to be 5 // Object.is equality","- Expected:\n5\n\n+ Received:\nundefined"]]]
+["toBe undefined","failed",[["expected undefined to be 5 // Object.is equality","- Expected:\n5\n\n+ Received:\nundefined"]]],
+["long messages of an error > text","failed",[["expected [Function long] to throw error including '404' but got 'Cannot read properties of undefined (…'","Expected: \"404\"\nReceived: \"Cannot read properties of undefined (reading 'price'), and more\""]]],
+["long messages of an error > long text","failed",[["expected [Function long] to throw error including 'the price of this coffee is not known…' but got 'Cannot read properties of undefined (…'","Expected: \"the price of this coffee is not known to anybody here\"\nReceived: \"Cannot read properties of undefined (reading 'price'), and more\""]]],
+["long messages of an error > pattern","failed",[["expected [Function long] to throw error matching /404/ but got 'Cannot read properties of undefined (…'","- Expected:\n/404/\n\n+ Received:\n\"Cannot read properties of undefined (reading 'price'), and more\""]]],
+["long messages of an error > not at all","failed",[["expected [Function long] to not throw an error but 'Error: Cannot read properties of unde…' was thrown","- Expected:\nundefined\n\n+ Received:\n\"Error: Cannot read properties of undefined (reading 'price'), and more\""]]],
+["long messages of an error > not this text","failed",[["expected [Function long] to throw error not including 'Cannot read properties of undefined (…'","Expected: \"Cannot read properties of undefined (reading 'price'), and\"\nReceived: \"Cannot read properties of undefined (reading 'price'), and more\""]]],
+["long messages of an error > awaited","failed",[["expected [Function] to throw error including '404' but got 'Cannot read properties of undefined (…'","Expected: \"404\"\nReceived: \"Cannot read properties of undefined (reading 'price')\""]]],
+["rejects zero","failed",[["promise resolved \"+0\" instead of rejecting","- Expected:\nError {\n  \"message\": \"rejected promise\",\n}\n\n+ Received:\n0"]]],
+["rejects text","failed",[["promise resolved \"'Decaf'\" instead of rejecting","- Expected:\nError {\n  \"message\": \"rejected promise\",\n}\n\n+ Received:\n\"Decaf\""]]]
 ],
 "only.test.js": [
 ["a","skipped"],
