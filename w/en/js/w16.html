@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 16: Node.js basics: files, paths, processes and the month project · JavaScript and the web for automation</title>
-<meta name="description" content="Work with Node on your computer or server: read and write files and folders, build paths that work on Windows and Linux, handle arguments, stdin and exit codes, run other programs — and deliver the fourth month’s project: a command-line tool that fetches from an API and produces reports.">
+<meta name="description" content="You write a program that works by itself each evening and can be trusted: it saves without losing anything, finds its files from anywhere, has clear commands and answers, and stops cleanly. The project is a copy of the shop's orders on your own disk, which goes on from where it stopped, even after t">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w16.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w16.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w16.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w16.html">
 <meta property="og:title" content="Week 16: Node.js basics: files, paths, processes and the month project · JavaScript and the web for automation">
-<meta property="og:description" content="Work with Node on your computer or server: read and write files and folders, build paths that work on Windows and Linux, handle arguments, stdin and exit codes, run other programs — and deliver the fourth month’s project: a command-line tool that fetches from an API and produces reports.">
+<meta property="og:description" content="You write a program that works by itself each evening and can be trusted: it saves without losing anything, finds its files from anywhere, has clear commands and answers, and stops cleanly. The project is a copy of the shop's orders on your own disk, which goes on from where it stopped, even after t">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w16.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w16.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 16: Node.js basics: files, paths, processes and the month project</h1>
-<p>Work with Node on your computer or server: read and write files and folders, build paths that work on Windows and Linux, handle arguments, stdin and exit codes, run other programs — and deliver the fourth month’s project: a command-line tool that fetches from an API and produces reports.</p>
+<p>You write a program that works by itself each evening and can be trusted: it saves without losing anything, finds its files from anywhere, has clear commands and answers, and stops cleanly. The project is a copy of the shop's orders on your own disk, which goes on from where it stopped, even after the power went.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=16">Start this week in the app</a></p>
-<section><h2>Day 1: Files with fs/promises</h2><p>Read and write JSON, text files and folders safely.</p><ul><li>Reading and writing</li><li>When the file is missing</li><li>State between runs</li></ul></section>
-<section><h2>Day 2: Paths</h2><p>Build correct paths on any system and from any place.</p><ul><li>path.join and path.resolve</li><li>The path of the code file itself</li><li>Safe file names</li></ul></section>
-<section><h2>Day 3: The process: arguments, input and exit</h2><p>Write a script that talks properly with the command line and other tools.</p><ul><li>argv and exit codes</li><li>stdout, stderr and stdin</li><li>Stopping cleanly</li></ul></section>
-<section><h2>Day 4: Running other programs and system info</h2><p>Run system commands from Node safely.</p><ul><li>execFile</li><li>spawn for long output</li><li>os and the temp folder</li></ul></section>
-<section><h2>Day 5: A real command-line tool</h2><p>Bring the week together in a tool that runs daily without trouble.</p><ul><li>Safe writes</li><li>Finding files with glob</li><li>The shape of the tool</li></ul></section>
-<section><h2>Day 6: Month 4 review and project</h2><p>A real reporting tool from an API to files to n8n.</p></section>
+<section><h2>Day 1: A file that you do not lose</h2><p>You read a file that came from anywhere, understand what file errors say, save without putting the old one at risk, and your program remembers what it did yesterday.</p><ul><li>Read, write, and know what you wiped out</li><li>Not there, not allowed, or busy</li><li>Strange letters, and one that you cannot see</li><li>Save without putting the old one at risk</li><li>A small notebook from one run to the next</li></ul></section>
+<section><h2>Day 2: Where is the file?</h2><p>You write a program that finds its files wherever it is started, make a safe file name from what people type, and stop a name that climbs out of its folder.</p><ul><li>There are two kinds of “here”</li><li>Build a path, and do not glue it</li><li>A file name from what people type</li><li>A name that climbs out of the folder</li><li>Find all the files, and the right ones</li></ul></section>
+<section><h2>Day 3: A program you can talk to</h2><p>You make a tool with clear options that gives its result to a person or to another program, asks before what cannot be undone, and says at the end whether it worked.</p><ul><li>A command has options, and a mistake in them is told</li><li>Two mouths: one for the result, and one for talk</li><li>Read what is poured in</li><li>Ask before what cannot be undone</li><li>The last number, and the last sentence</li></ul></section>
+<section><h2>Day 4: A program that knows how to stop</h2><p>You know what keeps your program alive, and make it finish, save and close when it is asked to stop, and not go on after an error that it does not understand.</p><ul><li>When does a program end by itself?</li><li>Ctrl+C, and the signals</li><li>Finish what is in your hand, and then stop</li><li>A deadline</li><li>The error that nobody caught</li></ul></section>
+<section><h2>Day 5: Other programs, and large files</h2><p>You run another program safely and understand how it ended, read a file larger than your memory, and work in a temp folder that leaves nothing behind.</p><ul><li>Run another program</li><li>Never glue a command together</li><li>How did the other program end?</li><li>A file larger than your memory</li><li>Live talk, and a work folder of your own</li></ul></section>
+<section><h2>Day 6: Review, and the project of month four</h2><p>You build a tool that works each evening by itself: it copies from a service on the network, goes on from where it stopped, and takes no harm if the power goes at any line.</p></section>
 <nav><a href="w15.html">Previous week</a> <a href="w17.html">Next week</a></nav>
 </main>
 </body>
