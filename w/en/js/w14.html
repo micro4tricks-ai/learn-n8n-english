@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 14: fetch and APIs · JavaScript and the web for automation</title>
-<meta name="description" content="Talk to any API from JavaScript: get and send JSON, understand status codes, headers, auth and CORS, and build a small API client that handles errors, timeouts, limits and pages — just like n8n does inside the HTTP Request node.">
+<title>Week 14: fetch and APIs, done well · JavaScript and the web for automation</title>
+<meta name="description" content="You ask any service from your program and understand its answer: you build the address, read the number before the body, send without doing it twice, keep the key safe, and read a long list at a pace that is allowed. The project is one client that you then use with every service.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w14.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w14.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w14.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w14.html">
-<meta property="og:title" content="Week 14: fetch and APIs · JavaScript and the web for automation">
-<meta property="og:description" content="Talk to any API from JavaScript: get and send JSON, understand status codes, headers, auth and CORS, and build a small API client that handles errors, timeouts, limits and pages — just like n8n does inside the HTTP Request node.">
+<meta property="og:title" content="Week 14: fetch and APIs, done well · JavaScript and the web for automation">
+<meta property="og:description" content="You ask any service from your program and understand its answer: you build the address, read the number before the body, send without doing it twice, keep the key safe, and read a long list at a pace that is allowed. The project is one client that you then use with every service.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w14.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w14.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 14: fetch and APIs</h1>
-<p>Talk to any API from JavaScript: get and send JSON, understand status codes, headers, auth and CORS, and build a small API client that handles errors, timeouts, limits and pages — just like n8n does inside the HTTP Request node.</p>
+<h1>Week 14: fetch and APIs, done well</h1>
+<p>You ask any service from your program and understand its answer: you build the address, read the number before the body, send without doing it twice, keep the key safe, and read a long list at a pace that is allowed. The project is one client that you then use with every service.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=14">Start this week in the app</a></p>
-<section><h2>Day 1: fetch: the first request</h2><p>Get data from an API and check the reply is sound.</p><ul><li>Request and response</li><li>fetch does not fail on 404!</li><li>The codes you will meet</li></ul></section>
-<section><h2>Day 2: Sending data</h2><p>Send JSON, forms and parameters the right way.</p><ul><li>POST with JSON</li><li>The query string</li><li>PUT, PATCH and DELETE</li></ul></section>
-<section><h2>Day 3: Headers, auth and CORS</h2><p>Send keys safely and understand CORS errors.</p><ul><li>Headers and tokens</li><li>Keys belong on the server</li><li>CORS</li></ul></section>
-<section><h2>Day 4: A robust API client</h2><p>One function for all your requests with errors, timeouts and limits.</p><ul><li>One wrapper</li><li>Respecting Retry-After</li><li>A simple cache</li></ul></section>
-<section><h2>Day 5: Pages and shaping data</h2><p>Fetch all the data page by page and shape it your way.</p><ul><li>skip and limit</li><li>Your own data shape</li><li>Totals and display</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A live dashboard from real APIs.</p></section>
+<section><h2>Day 1: A question and an answer</h2><p>You ask a server from your program, build the address without glue, and know from a number how it went before you read the answer.</p><ul><li>A question goes out, and an answer comes back</li><li>The address, part by part</li><li>Do not glue addresses by hand</li><li>The answer is a box, and not the data</li><li>A 404 is no error for <code>fetch</code></li></ul></section>
+<section><h2>Day 2: When the answer is not good</h2><p>You know from the number whose turn it is, tell a question that never arrived from an answer that got lost, and try again as the server asks.</p><ul><li>The number says: whose turn is it now?</li><li>An error that carries its facts</li><li>The answer is not JSON</li><li>No answer: is it clear or unclear?</li><li>Try again as the server asks</li></ul></section>
+<section><h2>Day 3: Sending</h2><p>You send an order, change it and remove it, bring the message for each field to its place, and make sure that no order is done twice.</p><ul><li>Three things to send an order</li><li>The method says what you want</li><li>The server says no, field by field</li><li>Paying once</li><li>Forms and files</li></ul></section>
+<section><h2>Day 4: Who is asking?</h2><p>You get into a service with a key that is not in the code, know why a page cannot keep a secret, and solve a CORS message in the right place.</p><ul><li>Who are you? And is this for you?</li><li>The key stays out of the code</li><li>A page cannot keep a secret</li><li>The browser asks the server: may I?</li><li>The question before the question</li></ul></section>
+<section><h2>Day 5: Much, slow and limited</h2><p>You read a long list to the end without being blocked, cancel what is of no use any more, and build a search that asks while people type and never shows an old answer.</p><ul><li>A list comes in pages</li><li>At a pace that the server allows</li><li>Cancelling for real</li><li>A search that asks while you type</li><li>The last word before they leave</li></ul></section>
+<section><h2>Day 6: One client for all services</h2><p>You bring the whole week together in one file that asks any service: with a sound address, an error that says something, a second try that does no harm, a time limit and a pace. Then the test of the week.</p></section>
 <nav><a href="w13.html">Previous week</a> <a href="w15.html">Next week</a></nav>
 </main>
 </body>

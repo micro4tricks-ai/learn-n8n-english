@@ -28,7 +28,7 @@ Python and JavaScript weeks have no word bank: every word is written as `{ t, m,
 | `err: 1` | the example fails on purpose (the checker expects an error) |
 | `show: 1` | shown only, never run (needs a file, a key or a server) |
 | `lang: 'html' / 'css' / 'js' / 'text'` | a snippet that isn't Python (`js` snippets must parse) |
-| `node: 1` (JavaScript track) | a Node.js script, run by the checker as `main.mjs` in a fresh folder; `files: { name: text }` are written next to it, `stdin` feeds it, `err: 1` must fail, `net: 1` is skipped with `--offline` |
+| `node: 1` (JavaScript track) | a Node.js script, run by the checker as `main.mjs` in a fresh folder; `files: { name: text }` are written next to it (a week may have `files` too, for a practice server that all its examples import), `stdin` feeds it, `err: 1` must fail, `net: 1` is skipped with `--offline` |
 | `node: 1, ts: 1` | the same as TypeScript (`main.ts`, types stripped by Node 23.6+) |
 | `lang: 'ts' / 'jsx'` | TypeScript or JSX shown only |
 

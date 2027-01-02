@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 13: Async code: promises and async/await · JavaScript and the web for automation</title>
-<meta name="description" content="Understand how JavaScript waits without freezing: the event loop, promises, async/await, running things in parallel with limits, timeouts, cancellation and retries — the base of every API call and every automation script.">
+<title>Week 13: Waiting: promises and async/await · JavaScript and the web for automation</title>
+<meta name="description" content="You write a program that waits without freezing: you understand the one thread, promises and await, run many jobs at once with a limit, and know what to do when an answer is late or gets lost. The project makes forty labels at three companies that you cannot rely on, and says honestly what worked, w">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w13.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w13.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w13.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w13.html">
-<meta property="og:title" content="Week 13: Async code: promises and async/await · JavaScript and the web for automation">
-<meta property="og:description" content="Understand how JavaScript waits without freezing: the event loop, promises, async/await, running things in parallel with limits, timeouts, cancellation and retries — the base of every API call and every automation script.">
+<meta property="og:title" content="Week 13: Waiting: promises and async/await · JavaScript and the web for automation">
+<meta property="og:description" content="You write a program that waits without freezing: you understand the one thread, promises and await, run many jobs at once with a limit, and know what to do when an answer is late or gets lost. The project makes forty labels at three companies that you cannot rely on, and says honestly what worked, w">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w13.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w13.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 13: Async code: promises and async/await</h1>
-<p>Understand how JavaScript waits without freezing: the event loop, promises, async/await, running things in parallel with limits, timeouts, cancellation and retries — the base of every API call and every automation script.</p>
+<h1>Week 13: Waiting: promises and async/await</h1>
+<p>You write a program that waits without freezing: you understand the one thread, promises and <code>await</code>, run many jobs at once with a limit, and know what to do when an answer is late or gets lost. The project makes forty labels at three companies that you cannot rely on, and says honestly what worked, what was refused, and what we do not know.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=13">Start this week in the app</a></p>
-<section><h2>Day 1: Sync, async and the event loop</h2><p>Learn why code does not always run in the order it is written.</p><ul><li>Why asynchronous?</li><li>The call stack and the queues</li><li>Callbacks and their problem</li></ul></section>
-<section><h2>Day 2: Promises</h2><p>Create a promise and handle it with then, catch and finally.</p><ul><li>A promise = a promise of a result</li><li>then, catch and finally</li><li>sleep and Promise.resolve</li></ul></section>
-<section><h2>Day 3: async and await</h2><p>Write async code that reads like normal code.</p><ul><li>async/await</li><li>In sequence or in parallel?</li><li>Top-level await and for await</li></ul></section>
-<section><h2>Day 4: Promise tools, timeouts and cancellation</h2><p>Pick the right tool for each case and never wait forever.</p><ul><li>all, allSettled, race and any</li><li>A timeout for waiting</li><li>Cancelling with AbortController</li></ul></section>
-<section><h2>Day 5: Concurrency control and retries</h2><p>Run hundreds of jobs without breaking the API or the script.</p><ul><li>A concurrency limit</li><li>Retrying with a growing wait</li><li>Errors nobody caught</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A complete async script with limits, timeouts and retries.</p></section>
+<section><h2>Day 1: Waiting is not working</h2><p>You understand how JavaScript waits for ten things with an empty hand, why “after 0” is not now, why a <code>try</code> does not catch an error that comes later, and how to repeat a question every minute without it piling up.</p><ul><li>One thing at a time</li><li>“After 0” is not now</li><li><code>try</code> does not catch what happens later</li><li>The answer comes to a function</li><li>Again, every minute</li></ul></section>
+<section><h2>Day 2: Promises: an answer in your hand</h2><p>You know what a promise is and its three states, build a chain of steps with one catch for them all, wrap an old function or an event that happens once, and know why promises come before timers.</p><ul><li>A number in your hand</li><li>A chain of steps</li><li>One catch for all steps</li><li>You make a promise yourself</li><li>The faster queue</li></ul></section>
+<section><h2>Day 3: async and await: waiting that reads well</h2><p>You write steps that wait as if they were plain lines, catch their errors with <code>try</code>, know the face of a forgotten <code>await</code>, choose between “one after the other” and “together”, and write a loop that really waits.</p><ul><li>The chain becomes plain lines</li><li><code>try</code> works again</li><li>The forgotten <code>await</code></li><li>One after the other, or together?</li><li>Loops that really wait</li></ul></section>
+<section><h2>Day 4: Many things together</h2><p>You choose between <code>all</code>, <code>allSettled</code>, <code>any</code> and <code>race</code> with one question, run forty jobs with four at a moment, write a report that hides no failure, and keep the last box from being sold twice.</p><ul><li>All of them, or nothing</li><li>Each one with its result</li><li>The first to arrive</li><li>Four at a time</li><li>The last box was sold twice</li></ul></section>
+<section><h2>Day 5: When it takes too long</h2><p>You give each wait a limit, stop work that has begun, keep an old answer from writing over a new one, try again with sense and without doing things twice, and keep one answer for everybody without keeping a failure.</p><ul><li>A limit for each wait</li><li>Really stop</li><li>The old answer came last</li><li>Once more, with sense</li><li>Remember the promise itself</li></ul></section>
+<section><h2>Day 6: Forty parcels, and no label twice</h2><p>You bring the whole week together in one function that works with three companies you cannot rely on: fast, never twice, and honest about what it does not know. Then the test of the week.</p></section>
 <nav><a href="w12.html">Previous week</a> <a href="w14.html">Next week</a></nav>
 </main>
 </body>
