@@ -36,7 +36,7 @@ function question(x, where){
   x.o.forEach((o, i) => bi(o, where + ' option ' + i));
   if(!(Number.isInteger(x.a) && x.a >= 0 && x.a < x.o.length)) problems.push(where + ': bad answer index');
 }
-const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'json', 'cmd', 'page'], python: ['py', 'json', 'cmd', 'css', 'js'], english: ['en', 'json', 'cmd'] };
+const KINDS = { n8n: ['js', 'py', 'expr', 'json', 'cmd', 'cron', 'sql', 'css', 'n8n', 'ping'], js: ['js', 'ts', 'test', 'json', 'cmd', 'page'], python: ['py', 'json', 'cmd', 'css', 'js'], english: ['en', 'json', 'cmd'] };
 // a graded drill of a day (assets/js/journey.js lists the kinds); tools/test_exercises.js runs the solutions
 function drill(x, where, track){
   const kind = x.kind || (track === 'python' ? 'py' : 'js');
@@ -82,6 +82,15 @@ function drill(x, where, track){
     if(!['html', 'css', 'js'].includes(x.part)) problems.push(where + ': a page drill says which part is written (html, css or js)');
     if(x.part !== 'html' && !(typeof x.html === 'string' && /<\w/.test(x.html))) problems.push(where + ': this page drill needs html (the page it works on)');
     if(!x.check || typeof x.check.test !== 'string' || !x.check.test.trim()) problems.push(where + ': a page drill needs check.test');
+    return;
+  }
+  if(kind === 'test'){
+    if(typeof x.solution !== 'string' || !x.solution.trim() || typeof x.starter !== 'string') problems.push(where + ': needs starter and solution');
+    if(typeof x.given !== 'string' || !/^\/\/ [\w.\/-]+\.js$/m.test(x.given)) problems.push(where + ': a drill on tests needs given (ready files, each after a line «// name.js»)');
+    if(!/^[\w.\/-]+\.js$/.test(x.file || '')) problems.push(where + ': a drill on tests needs file (the name of the file that is written)');
+    if(/\.test\.js$/.test(x.file || '') !== Array.isArray(x.broken)) problems.push(where + ': broken (versions with a mistake) goes with a test file, and only with one');
+    if(x.broken && x.broken.length < 2) problems.push(where + ': needs 2 or more broken versions');
+    (x.broken || []).forEach((b, i) => { bi(b.why, where + ' broken ' + (i + 1)); if(!b.from || b.to === undefined || b.from === b.to || String(x.given).split(b.from).length !== 2) problems.push(where + ': broken ' + (i + 1) + ': from must stand exactly once in given, and differ from to'); });
     return;
   }
   if(kind === 'sql'){

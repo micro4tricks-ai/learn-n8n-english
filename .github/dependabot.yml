@@ -3,6 +3,9 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # the page loads this very version (assets/js/tsrun.js) and the tests must use the same one; version 7 has another API
+      - dependency-name: typescript
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

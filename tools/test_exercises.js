@@ -36,6 +36,21 @@ const missingLibs = (code, x) => (!HAVE_LIBS && uses(LIBS, code, x)) || (!HAVE_D
 const runJs = (code, x) => { try { return vm.runInNewContext(X.jsSource() + 'run(job)',
   { job: { code, test: x.check.test || '', input: x.input || null }, setTimeout, clearTimeout, performance, URL, URLSearchParams, Request, Response, Headers, TextEncoder, TextDecoder, structuredClone }, { timeout: 3000 });
   } catch(e){ if(e.code !== 'ERR_SCRIPT_EXECUTION_TIMEOUT') throw e; return { ok: false, out: '', error: 'stopped: the code did not end' }; } };
+// TypeScript drills: the page's own checker (assets/js/tsrun.js) with the npm package and the same declarations the page loads
+let tsCheck = null;
+function checkTs(code, x){
+  if(!tsCheck){ require('../assets/js/tsrun.js'); tsCheck = window.TSRUN.core(require('typescript'), fs.readFileSync(path.join(ROOT, 'assets/js/vendor/ts/lib.txt'), 'utf8')); }
+  return tsCheck(code, x.check.test || '', x.ts);
+}
+async function runTs(code, x){
+  const t = checkTs(code, x);
+  return t.errors.length ? { ok: false, out: '', error: window.TSRUN.say(t.errors) } : runJs(X.tsJob(t, code).code, { check: { test: X.tsJob(t, code).test } });
+}
+// drills on tests: the small copy of Vitest of the page (assets/js/vtrun.js)
+async function runTests(code, x){
+  const runVt = require('./vt_env.js');
+  return X.testResult(x, await runVt(X.testJob(x, code, window.VTRUN)));
+}
 function runPy(code, x){
   const mark = '__done__';
   const cwd = fs.mkdtempSync(path.join(require('os').tmpdir(), 'pydrill-'));   // drills on files write here, never in the repo
@@ -126,6 +141,22 @@ function runExpr(code, x){
     assert.strictEqual(X.sqlCheck(SQL, C, 'CREATE TABLE p (sku TEXT, price NUMERIC);').pass, false);
   }
 
+  // the TypeScript grader: wrong types, types that are too loose, silenced errors and wrong values never pass
+  {
+    const D = { check: { test: 'expect(total([{ price: 2 }, { price: 3 }]), 5, "two lines");\n// @ts-expect-error a price that is text\n() => total([{ price: "2" }]);\nconst gives: __Same<ReturnType<typeof total>, number> = true; //: total gives a number' } };
+    const say = async code => { const r = await runTs(code, D); return r.ok ? 'pass' : r.error; };
+    const good = 'type Line = { price: number };\nexport const total = (lines: Line[]) => lines.reduce((sum, l) => sum + l.price, 0);';
+    assert.strictEqual(await say(good), 'pass');
+    assert.match(await say(good.replace('sum + l', 'sum - l')), /two lines → expected 5/);
+    assert.match(await say(good.replace('price: number', 'price: any').replace('(lines: Line[])', '(lines: Line[]): number')), /^TypeScript accepts what it must refuse: a price that is text$/);
+    assert.match(await say(good.replace('(lines: Line[])', '(lines: Line[]): unknown')), /^Not as asked: total gives a number/);
+    assert.match(await say(good.replace('l.price', 'l.prise')), /^line 2: Property 'prise' does not exist/);
+    assert.match(await say('// @ts-ignore\n' + good), /^Remove @ts-ignore/);
+    assert.match(await say(good + '\n/*'), /^line \d/);
+    assert.match(await say('const total = (;'), /^line 1/);
+    assert.strictEqual((await runTs('const a = [1];\nconst b: number = a[0];', { check: { test: '' }, ts: { noUncheckedIndexedAccess: true } })).ok, false);
+  }
+
   assert.strictEqual(X.jsonCheck({ expect: { a: [1, 2] } }, '{ "a": [1, 2] }').pass, true);
   assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, "{ 'a': 1 }").pass, false);          // not JSON
   assert.strictEqual(X.jsonCheck({ expect: { a: 1 } }, '{ "a": 2 }').pass, false);
@@ -199,11 +230,12 @@ function runExpr(code, x){
             else if(kind === 'css'){ r = X.cssCheck(parseHtml, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution picks no element' }; }
             else if(kind === 'sql'){ SQL = SQL || await require('sql.js')(); r = X.sqlCheck(SQL, x, code); if(name === 'solution' && r.pass && /^\(/.test(r.out)) r = { pass: false, error: 'the solution returns no rows' }; }
             else if(kind === 'json') r = X.jsonCheck(x, code);
+            else if(kind === 'test') r = await runTests(code, x);
             else if(kind === 'expr') r = runExpr(code, x);
             else {
               if(kind === 'py' && [code, (x.check || {}).test || ''].some(c => BANNED.test(c))) problems.push(where + ': imports a module the page can’t run');
-              if(name === 'solution' && !parses(code, kind === 'py', x)){ problems.push(where + ': the solution does not parse'); continue; }
-              const out = kind === 'py' ? runPy(code, x) : await runJs(code, x);
+              if(kind !== 'ts' && name === 'solution' && !parses(code, kind === 'py', x)){ problems.push(where + ': the solution does not parse'); continue; }
+              const out = kind === 'py' ? runPy(code, x) : kind === 'ts' ? await runTs(code, x) : await runJs(code, x);
               r = { pass: X.passed(x.check, out), error: out.error, out: out.out };
             }
           }catch(e){ r = { pass: false, error: e.message }; }

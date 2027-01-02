@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الأسبوع 25: أساسيات TypeScript · جافاسكريبت والويب للأتمتة</title>
-<meta name="description" content="تكتب TypeScript يلتقط الأخطاء قبل أن تشغّل: الأنواع والاستنتاج، والكائنات والـ interfaces، والـ unions والتضييق، و any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف أن Node أصبح يشغّل .ts مباشرة.">
+<meta name="description" content="تجعل الأخطاء تظهر قبل التشغيل: تصف بياناتك بأنواع لا تسمح بالمستحيل، وتضيّق القيمة بأسئلة عادية، وتفحص ما يدخل من الخارج عند باب واحد، وتنقل مشروعاً قديماً ملفاً بعد ملف. وتعرف أيضاً ما لا تجده الأنواع.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w25.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <meta property="og:title" content="الأسبوع 25: أساسيات TypeScript · جافاسكريبت والويب للأتمتة">
-<meta property="og:description" content="تكتب TypeScript يلتقط الأخطاء قبل أن تشغّل: الأنواع والاستنتاج، والكائنات والـ interfaces، والـ unions والتضييق، و any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف أن Node أصبح يشغّل .ts مباشرة.">
+<meta property="og:description" content="تجعل الأخطاء تظهر قبل التشغيل: تصف بياناتك بأنواع لا تسمح بالمستحيل، وتضيّق القيمة بأسئلة عادية، وتفحص ما يدخل من الخارج عند باب واحد، وتنقل مشروعاً قديماً ملفاً بعد ملف. وتعرف أيضاً ما لا تجده الأنواع.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../index.html">رحلة المبرمج</a> · <a href="./index.html">جافاسكريبت والويب للأتمتة</a> · <a href="../../w/en/js/w25.html" hreflang="en" lang="en">English</a></nav>
 <h1>الأسبوع 25: أساسيات TypeScript</h1>
-<p>تكتب TypeScript يلتقط الأخطاء قبل أن تشغّل: الأنواع والاستنتاج، والكائنات والـ interfaces، والـ unions والتضييق، و any مقابل unknown، وإعداد مشروع Node بـ tsconfig — وتعرف أن Node أصبح يشغّل .ts مباشرة.</p>
+<p>تجعل الأخطاء تظهر قبل التشغيل: تصف بياناتك بأنواع لا تسمح بالمستحيل، وتضيّق القيمة بأسئلة عادية، وتفحص ما يدخل من الخارج عند باب واحد، وتنقل مشروعاً قديماً ملفاً بعد ملف. وتعرف أيضاً ما لا تجده الأنواع.</p>
 <p><a class="link-btn" href="../../js.html#journey?w=25">ابدأ الأسبوع داخل التطبيق</a></p>
-<section><h2>اليوم 1: لماذا TypeScript؟</h2><p>تفهم الأنواع وكيف تشغّل الكود وتفحصه.</p><ul><li>الأنواع تلتقط الخطأ مبكراً</li><li>الاستنتاج</li><li>Node يشغّل .ts — لكنه لا يفحص</li></ul></section>
-<section><h2>اليوم 2: أنواع الكائنات</h2><p>تصف شكل بياناتك بدقة.</p><ul><li>type وinterface</li><li>مصفوفات وtuples وRecord</li><li>أنواع الدوال</li></ul></section>
-<section><h2>اليوم 3: الـ unions والتضييق</h2><p>تكتب أنواعاً لكل الحالات وتجعل tsc يتأكد من أنك غطيتها.</p><ul><li>union وliteral</li><li>التضييق</li><li>discriminated unions</li></ul></section>
-<section><h2>اليوم 4: any وunknown وas const وsatisfies</h2><p>تتعامل مع البيانات الغريبة دون أن تعطّل الحماية.</p><ul><li>any مقابل unknown</li><li>as والـ assertions</li><li>as const وsatisfies</li></ul></section>
-<section><h2>اليوم 5: TypeScript في مشروع حقيقي</h2><p>تُعدّ tsconfig وتنقل مشروع JS تدريجياً.</p><ul><li>tsconfig لـ Node</li><li>أنواع المكتبات</li><li>من JS إلى TS تدريجياً</li></ul></section>
-<section><h2>اليوم 6: مراجعة الأسبوع ومشروعه</h2><p>مشروع Node بـ TypeScript صارم.</p></section>
+<section><h2>اليوم 1: لماذا TypeScript؟</h2><p>تكتب أول أنواعك عند أبواب الدوال، وتترك الباقي يُستنتج، وتقرأ رسائل TypeScript بلا خوف، وتعرف من يمحو الأنواع ومن يفحصها، وتجهّز مشروعاً على جهازك.</p><ul><li>الخطأ الذي لم يصرخ</li><li>ماذا تكتب، وماذا تترك لها</li><li>برنامجان: واحد يمحو وواحد يفحص</li><li>كيف تقرأ رسالة</li><li>مشروع على جهازك</li></ul></section>
+<section><h2>اليوم 2: وصف الأشكال</h2><p>تعطي كل شكل اسماً، وتصف ما تستعمله فقط، وتقول ما قد يغيب وما لا يتغير، وتكتب أنواع القوائم والجداول والدوال، وتنقل الأنواع بين الملفات.</p><ul><li>اسم للشكل</li><li>قد يغيب، ولا يتغيّر</li><li>قوائم وجداول وأزواج</li><li>نوع الدالة</li><li>‏<code>interface</code> أو <code>type</code>؟</li></ul></section>
+<section><h2>اليوم 3: هذا أو ذاك</h2><p>تحوّل النصوص المفتوحة إلى كلمات من قائمة، وتضيّق القيمة بأسئلة عادية، وتصف الحالات الحقيقية فقط، وتضع إنذاراً للحالة التي ستُنسى، وتعرف أين يضيع التضييق.</p><ul><li>كلمة من قائمة</li><li>التضييق: اسأل، فتعرف</li><li>حقل يقول أي نوع</li><li>إنذار للحالة المنسية</li><li>أين يضيع التضييق</li></ul></section>
+<section><h2>اليوم 4: عند الأبواب</h2><p>تعرف أين تسكت TypeScript ولماذا، وتستقبل البيانات كـ<code>unknown</code>، وتكتب باباً يفحص ما تستعمله، وتجعل قائمة واحدة أو وصفاً واحداً يعطي الفحص والنوع معاً.</p><ul><li>‏<code>any</code> تُطفئ، و<code>unknown</code> تسأل</li><li>‏<code>as</code>: وعد لا فحص</li><li>افحص عند الحدود</li><li>قائمة واحدة لعملين</li><li>وصف واحد: الفحص والنوع</li></ul></section>
+<section><h2>اليوم 5: TypeScript في مشروع حقيقي</h2><p>تنقل مشروعاً قديماً ملفاً بعد ملف بلا توقف، وتفحص ملف JavaScript بتعليقات، وتختار الخيارات التي تنفع، وتعطي مكتبة أنواعاً، وتعرف أي انتظار منسي لا تجده TypeScript.</p><ul><li>مشروع قديم، ملفاً بعد ملف</li><li>أنواع في تعليقات ملف <code>.js</code></li><li>ما لا يفحصه <code>strict</code></li><li>أنواع المكتبات</li><li>الانتظار المنسي</li></ul></section>
+<section><h2>اليوم 6: مراجعة ومشروع: إغلاق اليوم</h2><p>تحوّل برنامجاً قديماً يخطئ بصمت إلى خمسة ملفات TypeScript: أنواع لا تسمح بالمستحيل، وباب يقول أين الخطأ، وإنذار للحالة الجديدة. ثم اختبار الأسبوع.</p></section>
 <nav><a href="w24.html">الأسبوع السابق</a> <a href="w26.html">الأسبوع التالي</a></nav>
 </main>
 </body>

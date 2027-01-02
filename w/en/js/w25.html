@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 25: TypeScript basics · JavaScript and the web for automation</title>
-<meta name="description" content="Write TypeScript that catches bugs before they run: types and inference, objects and interfaces, unions and narrowing, any vs unknown, and setting up a Node project with tsconfig — and know that Node now runs .ts directly.">
+<meta name="description" content="You make mistakes show before the program runs: you describe your data with types that do not allow the impossible, narrow a value with plain questions, check at one gate what comes in from outside, and move an old project file after file. And you know what types do not find.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w25.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w25.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w25.html">
 <meta property="og:title" content="Week 25: TypeScript basics · JavaScript and the web for automation">
-<meta property="og:description" content="Write TypeScript that catches bugs before they run: types and inference, objects and interfaces, unions and narrowing, any vs unknown, and setting up a Node project with tsconfig — and know that Node now runs .ts directly.">
+<meta property="og:description" content="You make mistakes show before the program runs: you describe your data with types that do not allow the impossible, narrow a value with plain questions, check at one gate what comes in from outside, and move an old project file after file. And you know what types do not find.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w25.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w25.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 25: TypeScript basics</h1>
-<p>Write TypeScript that catches bugs before they run: types and inference, objects and interfaces, unions and narrowing, any vs unknown, and setting up a Node project with tsconfig — and know that Node now runs .ts directly.</p>
+<p>You make mistakes show before the program runs: you describe your data with types that do not allow the impossible, narrow a value with plain questions, check at one gate what comes in from outside, and move an old project file after file. And you know what types do not find.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=25">Start this week in the app</a></p>
-<section><h2>Day 1: Why TypeScript?</h2><p>Understand types and how to run and check code.</p><ul><li>Types catch mistakes early</li><li>Inference</li><li>Node runs .ts — but does not check</li></ul></section>
-<section><h2>Day 2: Object types</h2><p>Describe the shape of your data precisely.</p><ul><li>type and interface</li><li>Arrays, tuples and Record</li><li>Function types</li></ul></section>
-<section><h2>Day 3: Unions and narrowing</h2><p>Type every case and let tsc confirm you handled them.</p><ul><li>Union and literal</li><li>Narrowing</li><li>Discriminated unions</li></ul></section>
-<section><h2>Day 4: any, unknown, as const and satisfies</h2><p>Handle unknown data without switching off the protection.</p><ul><li>any vs unknown</li><li>as and assertions</li><li>as const and satisfies</li></ul></section>
-<section><h2>Day 5: TypeScript in a real project</h2><p>Set up tsconfig and migrate a JS project gradually.</p><ul><li>tsconfig for Node</li><li>Library types</li><li>From JS to TS gradually</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A Node project in strict TypeScript.</p></section>
+<section><h2>Day 1: Why TypeScript?</h2><p>You write your first types at the doors of functions, let the rest be worked out, read the messages of TypeScript without fear, know who takes the types away and who checks them, and set up a project on your computer.</p><ul><li>The mistake that made no sound</li><li>What to write, and what to leave to it</li><li>Two programs: one removes, one checks</li><li>How to read a message</li><li>A project on your computer</li></ul></section>
+<section><h2>Day 2: Describing shapes</h2><p>You give each shape a name, describe only what you use, say what may be missing and what never changes, write the types of lists, tables and functions, and move types between files.</p><ul><li>A name for a shape</li><li>May be missing, and never changes</li><li>Lists, tables and pairs</li><li>The type of a function</li><li>An <code>interface</code> or a <code>type</code>?</li></ul></section>
+<section><h2>Day 3: This or that</h2><p>You turn open texts into words out of a list, narrow a value with plain questions, describe only the cases that are real, set an alarm for the case that will be forgotten, and know where narrowing gets lost.</p><ul><li>A word out of a list</li><li>Narrowing: ask, and you know</li><li>A field that tells the kind</li><li>An alarm for the case you forgot</li><li>Where narrowing gets lost</li></ul></section>
+<section><h2>Day 4: At the gates</h2><p>You know where TypeScript goes silent and why, take data in as <code>unknown</code>, write a gate that checks what you use, and let one list or one description give both the check and the type.</p><ul><li><code>any</code> turns it off, and <code>unknown</code> asks</li><li><code>as</code>: a promise, and no check</li><li>Check at the edge</li><li>One list for two jobs</li><li>One description: the check and the type</li></ul></section>
+<section><h2>Day 5: TypeScript in a real project</h2><p>You move an old project file after file without stopping it, check a JavaScript file with comments, choose the options that help, give types to a library, and know which forgotten await TypeScript does not find.</p><ul><li>An old project, file after file</li><li>Types in the comments of a <code>.js</code> file</li><li>What <code>strict</code> does not check</li><li>The types of libraries</li><li>The await that was forgotten</li></ul></section>
+<section><h2>Day 6: Review and project: the close of the day</h2><p>You turn an old program that is wrong in silence into five TypeScript files: types that do not allow the impossible, a gate that says where the fault is, and an alarm for a new case. Then comes the test of the week.</p></section>
 <nav><a href="w24.html">Previous week</a> <a href="w26.html">Next week</a></nav>
 </main>
 </body>

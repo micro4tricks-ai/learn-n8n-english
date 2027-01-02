@@ -1,6 +1,6 @@
 /* Section types for the code journeys, python.html and js.html (`track` on the section says which):
  *   journey   — the 48-week journey (journey.js), with «Run» on the examples: Python through pyrun.js,
- *               HTML and JavaScript in the sandboxed frame (sandbox.js)
+ *               HTML and JavaScript in the sandboxed frame (sandbox.js), TypeScript after its check (tsrun.js), tests in the style of Vitest (vtrun.js)
  *   pyterms   — the words of the journey weeks (content/<track>/terms.js) by month, with search */
 (function(){
   var S = window.SITE, X = window.SECTIONS, B = S.B, L = S.L, esc = S.esc;
@@ -72,12 +72,23 @@
   }
 
   // the output of a run: what was printed, then the error (if any) in red
-  function runCode(code, out, btn, stdin, kind, html){
+  function runCode(code, out, btn, stdin, kind, html, opts){
     if(kind === 'html' || kind === 'js') return runWeb(code, out, btn, kind, html);
     out.hidden = false;
     out.className = 'run-out';
     out.textContent = B('يجري التشغيل…', 'Running…');
     btn.disabled = true;
+    if(kind === 'ts'){
+      JOURNEY.runTs(code, opts ? JSON.parse(opts) : null, function(msg){ out.textContent = msg; }).then(function(r){ out.textContent = r.out; out.classList.add(r.ok ? 'ok' : 'bad'); },
+        function(){ out.textContent = B('تعذّر تحميل TypeScript. تأكد من الاتصال بالإنترنت وجرّب مرة أخرى.', 'Could not load TypeScript. Check your connection and try again.'); out.classList.add('bad'); })
+        .then(function(){ btn.disabled = false; });
+      return;
+    }
+    if(kind === 'test'){
+      JOURNEY.runTests(code).then(function(r){ out.textContent = (r.out || '') + (r.error ? (r.out ? '\n' : '') + r.error : ''); out.classList.add(r.ok ? 'ok' : 'bad'); }, function(){ out.textContent = B('تعذّر تشغيل الاختبارات. تأكد من الاتصال وجرّب مرة أخرى.', 'Could not run the tests. Check your connection and try again.'); out.classList.add('bad'); })
+        .then(function(){ btn.disabled = false; });
+      return;
+    }
     window.PYRUN.run(code, function(msg){ out.textContent = msg; }, stdin).then(function(r){
       btn.disabled = false;
       var text = (r.out || '').replace(/\n+$/, '');

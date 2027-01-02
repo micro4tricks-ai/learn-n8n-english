@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 27: Testing with Vitest · JavaScript and the web for automation</title>
-<meta name="description" content="Write tests that give you the confidence to change code: unit and integration tests, async code and fake time, mocks for APIs, testing HTTP servers and webhooks, coverage, TDD and CI — with Vitest and the built-in node:test.">
+<meta name="description" content="You write tests that fail when they should, and stay quiet when the code is right. And you test money, time, messages and the server without waiting for anything or sending anything real.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w27.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w27.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w27.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w27.html">
 <meta property="og:title" content="Week 27: Testing with Vitest · JavaScript and the web for automation">
-<meta property="og:description" content="Write tests that give you the confidence to change code: unit and integration tests, async code and fake time, mocks for APIs, testing HTTP servers and webhooks, coverage, TDD and CI — with Vitest and the built-in node:test.">
+<meta property="og:description" content="You write tests that fail when they should, and stay quiet when the code is right. And you test money, time, messages and the server without waiting for anything or sending anything real.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w27.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w27.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 27: Testing with Vitest</h1>
-<p>Write tests that give you the confidence to change code: unit and integration tests, async code and fake time, mocks for APIs, testing HTTP servers and webhooks, coverage, TDD and CI — with Vitest and the built-in node:test.</p>
+<p>You write tests that fail when they should, and stay quiet when the code is right. And you test money, time, messages and the server without waiting for anything or sending anything real.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=27">Start this week in the app</a></p>
-<section><h2>Day 1: First tests</h2><p>Write clear tests for pure functions.</p><ul><li>Why test?</li><li>The same in Vitest</li><li>The shape of a good test</li></ul></section>
-<section><h2>Day 2: Async code and time</h2><p>Test promises, timeouts and retries quickly.</p><ul><li>Async tests</li><li>Fake time</li><li>Isolation</li></ul></section>
-<section><h2>Day 3: Mocks and fakes</h2><p>Test code that calls APIs without really calling them.</p><ul><li>Test doubles</li><li>Mocking fetch</li><li>Design for testing</li></ul></section>
-<section><h2>Day 4: Testing servers and webhooks</h2><p>Test the API end to end, from request to reply.</p><ul><li>Integration tests</li><li>Testing a signed webhook</li><li>supertest and Vitest</li></ul></section>
-<section><h2>Day 5: Coverage, TDD and CI</h2><p>Know what your tests cover, write the test first, and run it automatically.</p><ul><li>Code coverage</li><li>TDD</li><li>In CI</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A project you can change with full confidence.</p></section>
+<section><h2>Day 1: Your first test</h2><p>You write tests with Vitest for pure functions, read the message of a failure the right way, choose the values that uncover mistakes, and run it all on the page and on your computer.</p><ul><li>Why write a test?</li><li>Vitest on your computer</li><li>Read a failure</li><li>Which question do you ask?</li><li>A name, three steps, and a table of edges</li></ul></section>
+<section><h2>Day 2: A test that is worth something</h2><p>You keep the decision apart from the doing so that it can be tested, let the clock and chance in by the door, check behaviour and not the inside, make sure that your test notices a mistake, and turn each complaint into a test.</p><ul><li>The decision apart, and the doing apart</li><li>The clock and chance come in by the door</li><li>Check the behaviour, not the inside</li><li>Would it notice?</li><li>A mistake becomes a test</li></ul></section>
+<section><h2>Day 3: Stand-ins for the world</h2><p>You test code that sends, pays and asks the network without touching any of them: with stand-ins that record and that fail on demand, only at the border, taken from real answers, and you clean up after yourself.</p><ul><li>A stand-in for the real thing</li><li>A ready recorder: <code>vi.fn</code></li><li>Only at the border</li><li>The stand-in that lies</li><li>A stand-in for what exists, and cleaning up</li></ul></section>
+<section><h2>Day 4: Time and promises</h2><p>You test code that waits, tries again and asks “which day is it?”, in fractions of a second and with the same result each time. And you make sure that every test passes alone and in any order.</p><ul><li>The test that ended too early</li><li>Do not wait: turn the clock</li><li>Appointments and promises together</li><li>Which day is it today?</li><li>Every test alone</li></ul></section>
+<section><h2>Day 5: The pieces together</h2><p>You test the seams between the pieces, a whole server on a free port, and a page as the customer reads it. You read the table of coverage with a critical eye, and make all of this run by itself on every push.</p><ul><li>Two sound pieces, and a mistake between them</li><li>The whole server, at an address for a moment</li><li>The page, as it is read</li><li>Coverage: what has never run</li><li>On every push, without remembering</li></ul></section>
+<section><h2>Day 6: Review and project: the guard of the shop</h2><p>You write the tests for a small shop that is ready, and a checker tries them on 39 copies with one mistake in each, and on a copy whose inside was written anew. Then comes the test of the week.</p></section>
 <nav><a href="w26.html">Previous week</a> <a href="w28.html">Next week</a></nav>
 </main>
 </body>

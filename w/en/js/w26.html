@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Week 26: Advanced TypeScript: generics and utility types · JavaScript and the web for automation</title>
-<meta name="description" content="Write code that is flexible and safe at once: generics with constraints, utility types (Partial, Pick, Omit, ReturnType), keyof, typeof and indexed access, mapped and conditional types, types inferred from Zod, and the Result pattern for errors — and build a fully typed API client.">
+<title>Week 26: Professional TypeScript · JavaScript and the web for automation</title>
+<meta name="description" content="You write functions whose answer follows what went in, derive all types from one original, and let wrong use become a message before the code runs. And you know when a simple type written by hand is better.">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w26.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w26.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w26.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w26.html">
-<meta property="og:title" content="Week 26: Advanced TypeScript: generics and utility types · JavaScript and the web for automation">
-<meta property="og:description" content="Write code that is flexible and safe at once: generics with constraints, utility types (Partial, Pick, Omit, ReturnType), keyof, typeof and indexed access, mapped and conditional types, types inferred from Zod, and the Result pattern for errors — and build a fully typed API client.">
+<meta property="og:title" content="Week 26: Professional TypeScript · JavaScript and the web for automation">
+<meta property="og:description" content="You write functions whose answer follows what went in, derive all types from one original, and let wrong use become a message before the code runs. And you know when a simple type written by hand is better.">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w26.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -19,15 +19,15 @@
 <body>
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w26.html" hreflang="ar" lang="ar">العربية</a></nav>
-<h1>Week 26: Advanced TypeScript: generics and utility types</h1>
-<p>Write code that is flexible and safe at once: generics with constraints, utility types (Partial, Pick, Omit, ReturnType), keyof, typeof and indexed access, mapped and conditional types, types inferred from Zod, and the Result pattern for errors — and build a fully typed API client.</p>
+<h1>Week 26: Professional TypeScript</h1>
+<p>You write functions whose answer follows what went in, derive all types from one original, and let wrong use become a message before the code runs. And you know when a simple type written by hand is better.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=26">Start this week in the app</a></p>
-<section><h2>Day 1: Generics</h2><p>Write one function that works with any type without losing safety.</p><ul><li>A type as a parameter</li><li>Constraints</li><li>Generic classes and async functions</li></ul></section>
-<section><h2>Day 2: Utility types</h2><p>Derive new types from existing ones instead of repeating them.</p><ul><li>Partial, Required, Pick and Omit</li><li>ReturnType, Parameters and Awaited</li><li>Choosing well</li></ul></section>
-<section><h2>Day 3: keyof, typeof and indexing</h2><p>Extract types from existing values and objects.</p><ul><li>keyof</li><li>typeof for types</li><li>Indexed access</li></ul></section>
-<section><h2>Day 4: Mapped and conditional types</h2><p>Understand how utility types are built and make your own.</p><ul><li>Mapped types</li><li>Conditional types</li><li>Template literal types</li></ul></section>
-<section><h2>Day 5: Zod, Result and a typed API client</h2><p>Connect run-time validation to types and handle errors explicitly.</p><ul><li>The type from the schema</li><li>The Result pattern</li><li>A fully typed API client</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A strongly typed utility library you use everywhere.</p></section>
+<section><h2>Day 1: A type that the caller decides</h2><p>You write a function that works with any type and does not forget it, set a condition when you need a field, link what goes in with what comes out in functions that take functions, and know when all this is too much.</p><ul><li>The type that got lost</li><li>Who fills in the type?</li><li>A condition on the type</li><li>A function that takes a function</li><li>When is it too much?</li></ul></section>
+<section><h2>Day 2: One type, and the others from it</h2><p>You derive the new, the changed and the shown form from one type, know where <code>Omit</code> is silent, take a shape out of a union and a type out of a function, and decide when two types should not be linked.</p><ul><li>One type, and the others from it</li><li><code>Partial</code> for a change</li><li>What <code>Omit</code> does not tell you</li><li>One shape out of a union, some words out of a list</li><li>A type out of a function, and when not to link</li></ul></section>
+<section><h2>Day 3: Types from values</h2><p>You write a function that takes only the right names of fields, take the type of a field or an item, derive a type from a table, know why <code>Object.keys</code> gives texts, and link two parameters.</p><ul><li><code>keyof</code>: the names of the fields are a type</li><li>The type of one field</li><li><code>typeof</code>: from a table to a type</li><li>Why does <code>Object.keys</code> give texts?</li><li>Two parameters, where one follows the other</li></ul></section>
+<section><h2>Day 4: Types that compute</h2><p>You give something to each field, ask a question inside a type, take a part out with <code>infer</code>, describe the pattern of a text, test your types, and know when to write three lines by hand.</p><ul><li>Something for every field</li><li>A question inside a type</li><li><code>infer</code>: take the part that is inside</li><li>Texts with a pattern</li><li>Test the type, and know when to stop</li></ul></section>
+<section><h2>Day 5: A library that is hard to use wrongly</h2><p>You make an error that carries data, return failure as a result, stamp ids that look alike, replace <code>true</code> and <code>false</code> with names, and write a typed client for an API.</p><ul><li>An error with a name and data</li><li>A result in place of a thrown error</li><li>Stamped ids</li><li>A choice with a name, in place of true and false</li><li>A typed client for an API</li></ul></section>
+<section><h2>Day 6: Review and project: the library mokha-kit</h2><p>You put what your programs repeat into a library of five files, in which the answer follows the question, and wrong use becomes a message before the code runs. Then comes the test of the week.</p></section>
 <nav><a href="w25.html">Previous week</a> <a href="w27.html">Next week</a></nav>
 </main>
 </body>

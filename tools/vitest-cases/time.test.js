@@ -1,0 +1,24 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+describe("fake", () => {
+  beforeEach(() => { vi.useFakeTimers({ now: new Date("2027-01-02T08:00:00Z") }); });
+  afterEach(() => { vi.useRealTimers(); });
+  it("timeout", () => { const f = vi.fn(); setTimeout(f, 1000, "a"); vi.advanceTimersByTime(999); expect(f).not.toHaveBeenCalled(); vi.advanceTimersByTime(1); expect(f).toHaveBeenCalledWith("a"); expect(new Date().toISOString()).toBe("2027-01-02T08:00:01.000Z"); });
+  it("interval", () => { const f = vi.fn(); const id = setInterval(f, 100); vi.advanceTimersByTime(350); expect(f).toHaveBeenCalledTimes(3); clearInterval(id); vi.advanceTimersByTime(350); expect(f).toHaveBeenCalledTimes(3); expect(vi.getTimerCount()).toBe(0); });
+  it("order", () => { const l = []; setTimeout(() => l.push("b"), 20); setTimeout(() => l.push("a"), 10); setTimeout(() => l.push("a2"), 10); vi.runAllTimers(); expect(l).toEqual(["a", "a2", "b"]); });
+  it("pending", () => { let n = 0; setInterval(() => n++, 10); vi.runOnlyPendingTimers(); expect(n).toBe(1); });
+  it("next", () => { let n = 0; setTimeout(() => n++, 10); setTimeout(() => n++, 20); vi.advanceTimersToNextTimer(); expect(n).toBe(1); });
+  it("sync does not run promises", () => { const l = []; (async () => { await new Promise(r => setTimeout(r, 10)); l.push("after"); })(); vi.advanceTimersByTime(10); expect(l).toEqual([]); });
+  it("async runs them", async () => { const l = []; (async () => { for (let i = 0; i < 3; i++) { await new Promise(r => setTimeout(r, 10)); l.push(i); } })(); await vi.advanceTimersByTimeAsync(20); expect(l).toEqual([0, 1]); await vi.runAllTimersAsync(); expect(l).toEqual([0, 1, 2]); });
+  it("setSystemTime keeps timers", () => { const f = vi.fn(); setTimeout(f, 1000); vi.setSystemTime(new Date("2030-01-01T00:00:00Z")); expect(f).not.toHaveBeenCalled(); expect(Date.now()).toBe(Date.parse("2030-01-01T00:00:00Z")); vi.advanceTimersByTime(1000); expect(f).toHaveBeenCalledOnce(); });
+  it("perf", () => { const t = performance.now(); vi.advanceTimersByTime(40); expect(performance.now() - t).toBe(40); });
+  it("instanceof", () => { expect(new Date()).toBeInstanceOf(Date); expect(new Date(5).getTime()).toBe(5); expect(typeof Date()).toBe("string"); expect(Date.UTC(1970, 0, 1)).toBe(0); });
+  it("count", () => { setTimeout(() => {}, 1); setInterval(() => {}, 1); expect(vi.getTimerCount()).toBe(2); vi.clearAllTimers(); expect(vi.getTimerCount()).toBe(0); });
+  it("timer throws", () => { setTimeout(() => { throw new Error("in timer"); }, 5); vi.runAllTimers(); });
+  it("nested same tick", () => { const l = []; setTimeout(() => { l.push(1); setTimeout(() => l.push(2), 0); }, 5); vi.advanceTimersByTime(5); expect(l).toEqual([1, 2]); });
+  it("is fake", () => { expect(vi.isFakeTimers()).toBe(true); });
+});
+it("is real", () => { expect(vi.isFakeTimers()).toBe(false); });
+it("only date", async () => { vi.setSystemTime(new Date("2027-03-10T09:00:00Z")); expect(new Date().getUTCHours()).toBe(9); await new Promise(r => setTimeout(r, 5)); vi.useRealTimers(); expect(Date.now()).toBeGreaterThan(Date.parse("2026-01-01")); });
+it("waitFor", async () => { let n = 0; await vi.waitFor(() => { n++; expect(n).toBe(3); }, { interval: 5 }); expect(n).toBe(3); });
+it("waitFor fails", async () => { await vi.waitFor(() => { expect(1).toBe(2); }, { timeout: 60, interval: 10 }); });
+it("forgotten async test", () => { Promise.reject(new Error("lost")).catch(() => {}); });

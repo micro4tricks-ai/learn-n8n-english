@@ -73,17 +73,17 @@ Every week has five study days (explanation → hands-on practice → words/term
 <table>
   <tr><th align="left">Per journey</th><th align="right">⚙️ n8n</th><th align="right">🐍 Python</th><th align="right">🟨 JavaScript</th><th align="right">📘 English</th></tr>
   <tr><td>Weeks / days</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td><td align="right">48 / 288</td></tr>
-  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,200</td><td align="right">960</td><td align="right">1,200</td></tr>
-  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">1,060</td><td align="right">726</td><td align="right">—</td></tr>
-  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,441</td><td align="right">1,200</td><td align="right">1,440</td></tr>
-  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">2,161 + 2,030</td><td align="right">1,440 + 1,573</td><td align="right">2,160 + 2,016</td></tr>
-  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,531</td><td align="right">1,463</td><td align="right">1,922</td></tr>
+  <tr><td>Lessons with examples</td><td align="right">1,021</td><td align="right">1,200</td><td align="right">1,000</td><td align="right">1,200</td></tr>
+  <tr><td>Examples you can run</td><td align="right">—</td><td align="right">1,060</td><td align="right">774</td><td align="right">—</td></tr>
+  <tr><td>Hands-on practice tasks</td><td align="right">1,440</td><td align="right">1,441</td><td align="right">1,240</td><td align="right">1,440</td></tr>
+  <tr><td>Daily quiz questions + weekly test bank</td><td align="right">2,025 + 2,001</td><td align="right">2,161 + 2,030</td><td align="right">1,560 + 1,651</td><td align="right">2,160 + 2,016</td></tr>
+  <tr><td>Terms / words taught</td><td align="right">1,407</td><td align="right">1,531</td><td align="right">1,465</td><td align="right">1,922</td></tr>
   <tr><td>Weekly projects</td><td align="right">48</td><td align="right">48</td><td align="right">48</td><td align="right">48</td></tr>
   <tr><td>Monthly exams + final exam</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td><td align="right">11 + 1</td></tr>
   <tr><td>Free library resources (with filters)</td><td align="right">301</td><td align="right">117</td><td align="right">123</td><td align="right">290</td></tr>
 </table>
 
-Counted on January 1, 2027. Each weekly test draws 12 or 15 questions from its bank, so another try brings new questions.
+Counted on January 2, 2027. Each weekly test draws 12 or 15 questions from its bank, so another try brings new questions.
 
 Content is written from the topics of a large reference shelf of programming books, never copied from them: every example is original, and every link points to free or official resources.
 
@@ -142,7 +142,7 @@ Most examples have a **Run** button: Python runs in the browser (Pyodide, with p
 | 11 | 41–44 | Advanced | Performance, architecture and security: the event loop and streams, patterns, web security, the edge |
 | 12 | 45–48 | Advanced | Professional work in production: Docker, CI/CD and monitoring, freelancing, capstone |
 
-Browser examples run on the page; Node.js and TypeScript examples are checked in Node and come with a note on how to run them on your computer (`node main.mjs` / `node main.ts`).
+Browser examples run on the page, and in the TypeScript and testing weeks the page also checks types and runs tests. Node.js examples are checked in Node and come with a note on how to run them on your computer (`node main.mjs` / `node main.ts`).
 
 ## English for Developers
 
@@ -225,7 +225,7 @@ On every page: **site-wide search** (`Ctrl K` or `/`) across ~10,900 entries in 
 | Pages | HTML5, CSS3 (logical RTL/LTR styles through `html[dir]`) |
 | Logic | Vanilla JavaScript, no framework |
 | Audio | Browser speech synthesis and recognition (Web Speech API), MediaRecorder |
-| Learning tools | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT, vendored), [Pyodide](https://pyodide.org), [sql.js](https://sql.js.org), [Luxon](https://moment.github.io/luxon/) — sql.js vendored; Pyodide and Luxon from jsDelivr on first use, inside the sandboxed runner |
+| Learning tools | [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT, vendored), [Pyodide](https://pyodide.org), [sql.js](https://sql.js.org), [Luxon](https://moment.github.io/luxon/) — [TypeScript](https://www.typescriptlang.org) (Apache-2.0) — sql.js vendored; Pyodide, TypeScript and Luxon from jsDelivr on first use, inside the sandboxed runner |
 | Offline | Service worker + web app manifest |
 | Storage | `localStorage`, plus optional [Supabase](https://supabase.com) (email-link sign-in, Postgres with row-level security) |
 | Tooling | Node.js scripts (`jsdom`, `acorn`, `sql.js`) for building data, string extraction and tests; GitHub Actions for tests and a weekly link check |
@@ -352,7 +352,7 @@ Suggestions, corrections and new free resources are welcome.
 
 No ads and no tracking cookies. Without an account, everything you do stays in your own browser's `localStorage`. If you choose to sign in, your email address, your journey progress, your test attempts, your review, mistakes, lab and prompts data, your favourites, your speaking and Workplace English results, your project links, and the lessons and library items you marked as done are stored in the project's Supabase database, where row-level security lets only your account read them; the project owner, as database administrator, can read them too. Signing out keeps your progress on the device.
 
-A few features talk to other services only when you use them: speaking practice uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground downloads its engine from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies) is **on** while a site code is set in `assets/js/config.js`; the «useful / not useful» buttons add an anonymous count. Fonts and the counter script are served by the site itself. You can delete your account and its data from «My account». Full text: [privacy page](https://micro4tricks-ai.github.io/learn-n8n-english/privacy.html).
+A few features talk to other services only when you use them: speaking practice uses the browser's speech recognition (Chrome sends the audio to Google), the template search calls api.n8n.io, the Python playground and the TypeScript drills download their engines from jsDelivr, and the discussion boxes load giscus (GitHub). Workflow JSON you paste in the lab and your recordings never leave the browser. Visit counting (GoatCounter, no cookies) is **on** while a site code is set in `assets/js/config.js`; the «useful / not useful» buttons add an anonymous count. Fonts and the counter script are served by the site itself. You can delete your account and its data from «My account». Full text: [privacy page](https://micro4tricks-ai.github.io/learn-n8n-english/privacy.html).
 
 ## Content and credits
 
