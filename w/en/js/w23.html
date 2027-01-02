@@ -5,13 +5,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Week 23: Browser automation with Playwright · JavaScript and the web for automation</title>
-<meta name="description" content="Control a real browser with code when there is no API: open pages, find elements in a stable way, fill forms and upload and download files, keep logins, capture network data, and run it all reliably on a server — with permission and ethics.">
+<meta name="description" content="You make a real browser work in your place on a website that has no other door: it finds elements the way people see them, fills in forms and downloads files, signs in once and keeps the key, knows a strange night, and never sends an order twice. The project is a whole night visit to the website of ">
 <link rel="canonical" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w23.html">
 <link rel="alternate" hreflang="ar" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w23.html">
 <link rel="alternate" hreflang="en" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w23.html">
 <link rel="alternate" hreflang="x-default" href="https://micro4tricks-ai.github.io/learn-n8n-english/w/js/w23.html">
 <meta property="og:title" content="Week 23: Browser automation with Playwright · JavaScript and the web for automation">
-<meta property="og:description" content="Control a real browser with code when there is no API: open pages, find elements in a stable way, fill forms and upload and download files, keep logins, capture network data, and run it all reliably on a server — with permission and ethics.">
+<meta property="og:description" content="You make a real browser work in your place on a website that has no other door: it finds elements the way people see them, fills in forms and downloads files, signs in once and keeps the key, knows a strange night, and never sends an order twice. The project is a whole night visit to the website of ">
 <meta property="og:url" content="https://micro4tricks-ai.github.io/learn-n8n-english/w/en/js/w23.html">
 <meta property="og:image" content="https://micro4tricks-ai.github.io/learn-n8n-english/docs/social-preview.png">
 <link rel="stylesheet" href="../../../assets/css/site.css">
@@ -20,14 +20,14 @@
 <main class="wrap static-week">
 <nav><a href="../../../index.html">Developer Journey</a> · <a href="./index.html">JavaScript and the web for automation</a> · <a href="../../../w/js/w23.html" hreflang="ar" lang="ar">العربية</a></nav>
 <h1>Week 23: Browser automation with Playwright</h1>
-<p>Control a real browser with code when there is no API: open pages, find elements in a stable way, fill forms and upload and download files, keep logins, capture network data, and run it all reliably on a server — with permission and ethics.</p>
+<p>You make a real browser work in your place on a website that has no other door: it finds elements the way people see them, fills in forms and downloads files, signs in once and keeps the key, knows a strange night, and never sends an order twice. The project is a whole night visit to the website of a supplier that you run on your computer.</p>
 <p><a class="link-btn" href="../../../js.html#journey?w=23">Start this week in the app</a></p>
-<section><h2>Day 1: Getting started</h2><p>Run your first Playwright script and know when to use it.</p><ul><li>Why Playwright?</li><li>The first script</li><li>codegen writes the start for you</li></ul></section>
-<section><h2>Day 2: Locators and auto-waiting</h2><p>Find elements in a way that does not break with every design change.</p><ul><li>Locators by meaning</li><li>Auto-waiting</li><li>Strict mode and lists</li></ul></section>
-<section><h2>Day 3: Forms and files</h2><p>Fill multi-step forms and upload and download files.</p><ul><li>Filling a form from data</li><li>Downloads</li><li>Dialogs and frames</li></ul></section>
-<section><h2>Day 4: Sessions and the network</h2><p>Avoid logging in every time, and take data straight from the network.</p><ul><li>Saving the login</li><li>Take the data from the network</li><li>Intercepting requests</li></ul></section>
-<section><h2>Day 5: Reliability and running it</h2><p>A browser script that runs daily, and when it fails you know why.</p><ul><li>Tracing and screenshots</li><li>On the server</li><li>Test your own site</li></ul></section>
-<section><h2>Day 6: Week review and project</h2><p>A reliable browser robot connected to n8n.</p></section>
+<section><h2>Day 1: A browser that obeys</h2><p>You know when you need a browser and when you do not, start it from your code, wait until a page is ready, close it whatever happens, and see what it does.</p><ul><li>When do you need a browser?</li><li>The first script</li><li>Browser, context, page</li><li>“Loaded” does not mean “ready”</li><li>Watch what it does</li></ul></section>
+<section><h2>Day 2: Find it the way people do</h2><p>You describe a button, a field and a row as a person does, understand why a click did not succeed, turn a table into data that you can trust, and know which of two results came.</p><ul><li>By name and role, and not by place</li><li>Exactly one, or an error</li><li>What does a click wait for?</li><li>From a table to data</li><li>Either this or that</li></ul></section>
+<section><h2>Day 3: Fill, send, download</h2><p>You fill in a form and read it before you send it, answer a confirm box knowingly, bring files down and up, go into an iframe and a new tab, and send an order once, even when the answer gets lost.</p><ul><li>Fill it in, then read what you wrote</li><li>“Are you sure?”</li><li>A file comes down, a file goes up</li><li>A page inside a page, and a new tab</li><li>Did the order arrive, or not?</li></ul></section>
+<section><h2>Day 4: The key, and what is under the page</h2><p>You keep a sign-in and protect it, do not lock the account by trying again, take the data from the network in place of the drawing and with few requests, and make a bad night to test your program.</p><ul><li>Sign in once, and keep the key</li><li>A sign-in is not repeated</li><li>What is under the page</li><li>The same sign-in, without a page</li><li>Leave out what you do not need, make up what does not happen</li></ul></section>
+<section><h2>Day 5: A visit every night</h2><p>You let your program notice a strange night, repeat a visit only when that helps, leave evidence when it fails, survive a new design, and run on a server as a polite guest.</p><ul><li>A 200, and everything is wrong</li><li>Do the whole visit again</li><li>Evidence from the night</li><li>The page in one place, the decision in another</li><li>Where does it run, and with whom?</li></ul></section>
+<section><h2>Day 6: Review, and a project: the night visit</h2><p>You build a program that visits the website of the supplier each night: it signs in once, reads the prices and doubts them, downloads the new invoices, sends each order once, leaves a picture when it fails, and a report in any case.</p></section>
 <nav><a href="w22.html">Previous week</a> <a href="w24.html">Next week</a></nav>
 </main>
 </body>
